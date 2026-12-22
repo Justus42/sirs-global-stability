@@ -84,6 +84,28 @@ Laut Abstract Existenz und Eindeutigkeit bei zusammenhängendem Netz und „a se
 Stabilität. Laut Gatti und Como: endliches **ungerichtetes** Netz, Zusatzbedingungen an Netz und Raten. **Die genauen
 Bedingungen sind ungeklärt.** Ob sie Zwei-Städte-Fälle abdecken, ist deshalb offen.
 
+### Yang, Draief und Yang 2015 [V, nachgetragen am 22.12.2026]
+
+„The Impact of the Network Topology on the Viral Prevalence: A Node-Based Approach“, PLoS ONE 10(7), e0134507,
+[doi 10.1371/journal.pone.0134507](https://doi.org/10.1371/journal.pone.0134507). Hinweis von Justus, Volltext laut PubMed
+Central (PMC4519130), eine Korrektur betrifft nur Abbildung 1. Ältere Arbeit derselben Autoren, **anderes Modell** (SLBS): empfänglich, latent (l), ausgebrochen (b).
+Beide befallenen Zustände stecken an, beide heilen direkt zu „empfänglich“, eine Immunität gibt es nicht.
+
+- **Voraussetzungen:** einfacher ungerichteter Graph ohne isolierte Knoten, Adjazenzmatrix A, für alle Knoten **gleiche**
+  Raten, β1 > β2, γ2 > γ1. Schwellen: R_0 = (α+γ1)γ2/(β1γ2+β2α) und R_1 = γ1/β1, verglichen mit dem größten Eigenwert λ von A.
+- **Theorem 1 und 2:** λ < R_0: Der virusfreie Zustand ist lokal und global asymptotisch stabil. λ > R_0: Er ist instabil.
+- **Theorem 3:** λ < R_1: Aussterben exponentiell schnell. **Theorem 5:** hinreichende Bedingung für das Aussterben über die Knotengrade.
+- **Theorem 4:** λ > R_0: Die Summe aller l_i + b_i bleibt auf Dauer über einer positiven Schranke (Persistenz).
+- **Methode:** Linearisierung, ein Lemma mit positivem Eigenvektor (Lemma 2 dort), Vergleichssystem.
+
+**Kein Satz zum endemischen Gleichgewicht**, weder Existenz noch Stabilität. Die Arbeit deckt deshalb **keinen**
+Zwei-Städte-Fall unserer Vermutung ab.
+
+Setzt man formal β2 = 0 und γ1 = 0, entsteht unser Modell mit W = β1·A, γ_i = α, δ_i = γ2. Auch dann bliebe es bei
+Aussagen über Aussterben und Persistenz, die Lin und So sowie Gatti und Como allgemeiner haben. Der Beweis von Theorem 2
+trägt dafür nicht unverändert, weil die Matrix B dann nicht mehr irreduzibel ist. Theorem 4 wäre für Starts mit y = 0, z ≠ 0
+sogar falsch (eigene Überlegung, ungeprüft).
+
 ### Weitere
 
 | Arbeit | Ergebnis | Bezug zu unserem Modell |
@@ -110,7 +132,7 @@ sind kein Gegenbeispiel.
 | eine Stadt allein nicht endemisch, W nicht Rang eins | kein Ergebnis gefunden |
 | zwei identische Städte mit beliebiger symmetrischer Kopplung | kein Ergebnis gefunden |
 
-Vorbehalt: Yang u. a. könnten für symmetrisches W weitere Fälle abdecken.
+Vorbehalt: Yang u. a. 2017 (nicht die Arbeit von 2015) könnten für symmetrisches W weitere Fälle abdecken.
 
 **Folgen für Stufe 1:**
 
@@ -141,4 +163,4 @@ Alle Suchen am 22.12.2026.
 
 **Lücken:** Google Scholar, MathSciNet und zbMATH wurden nicht durchsucht. Nicht im Volltext verfügbar: Muroya u. a. 2013
 (Seite `www.rs.tus.ac.jp` freigegeben, Verbindung bricht trotzdem ab), Yang u. a. 2017 (TU Delft: nur auf dem Campus oder
-unter Sperrfrist), Muroya und Kuniya 2014, Li u. a. 2014, Chen und Sun 2014. Am wichtigsten ist Yang u. a. 2017.
+unter Sperrfrist), Muroya und Kuniya 2014, Li u. a. 2014, Chen und Sun 2014. Am wichtigsten ist Yang u. a. 2017. Auch Justus hat keinen Volltext. Die Lücke bleibt offen.
