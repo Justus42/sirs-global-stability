@@ -1,7 +1,7 @@
 # Zwei Städte mit gekoppeltem Logarithmus
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Kein Mathematiker hat das geprüft.
-Lean: siehe Abschnitt 6.
+Lean: siehe Abschnitt 9.
 
 **Antwort auf die Auftragsfrage:** Ja. Die Funktion von Gatti und Como lässt sich mit einer kleinen Änderung
 der Gewichte auf W nicht vom Rang eins **und** γ_1 ≠ γ_2 erweitern. Ein Strafterm für y_1/y_2 ist nicht nötig.
@@ -77,6 +77,8 @@ Das sind zwölf Zahlen, die positiv sein müssen (acht Unterdeterminanten, vier 
 
 Beide erfüllen B, exakt mit Brüchen gerechnet.
 
+In Lean kommt **E3** für B0 dazu: W = [[1, 101/100], [51/50, 1]], γ = δ = (201/200, 101/100), Gleichgewicht wie E1.
+
 - **E1** liegt weit weg vom Rang eins (Determinante −5), hat γ_1 ≠ γ_2, und keine Stadt ist allein endemisch
   (W_ii < γ_i). Damit fällt es weder unter Gatti und Como noch unter Theorem 4.1 von Lin und So. Vorbehalt wie in
   `literatur/`: Yang u. a. 2017 ist nicht gelesen; laut Zweitquelle setzt die Arbeit ein ungerichtetes Netz voraus.
@@ -118,7 +120,6 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 - **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0. Ein Verlauf bleibt
   deshalb in {V ≤ V(Start)}, dort ist h ≥ const > 0, und V' verschwindet nur im Gleichgewicht. LaSalle und eine
   Persistenzaussage je Stadt werden voraussichtlich nicht gebraucht. Dieser Schritt ist **nicht ausgeführt** und nicht Teil der Behauptung.
-- **Lean:** in Arbeit.
 
 ## 7. Eigene Widerlegungsversuche (Hinweis, kein Beleg)
 
@@ -136,3 +137,24 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 
 Python 3 mit numpy und scipy. `python check_exact.py` (1 s), `python compare_classical.py` (wenige s),
 `python search.py 1` (1 min).
+
+## 9. Lean
+
+Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Ob das als geprüft gilt, entscheidet
+der Prüfer nach Abschnitt 4 des Protokolls.
+
+| Klartext | Lean |
+|---|---|
+| Funktion V, ihre Ableitung entlang von Lösungen | `Coupled.lean`: `coupledV`, `hasDerivWithinAt_coupledV` |
+| strenges Minimum; V groß, wenn beide Städte nahe y = 0 | `coupledV_pos`, `coupledV_ge` |
+| „V' < 0 in jedem Zustand mit y ≥ 0, y ≠ 0 außer im Gleichgewicht“ | `CoupledStrictlyDecreasing` |
+| Gleichung (1) | `CoupledTheorem.lean`: `coupledVdot_eq` |
+| Bedingung B0, Satz 1 | `CondB0`, `strictlyDecreasing_of_condB0` |
+| Bedingung B, Satz 2 (B1 als „Form positiv definit“, nicht über Unterdeterminanten) | `CondB`, `strictlyDecreasing_of_condB` |
+| λ_i > 0, also alle Gewichte positiv | `weights_pos`, `weights_pos_of_κ` |
+| P_1 m_1 + P_2 m_2 = γ_1 − γ_2 | `m_eq_γ` |
+| Bekannter Rang-eins-Fall mit γ_1 = γ_2 (bekannt, Gatti und Como) | `condB0_of_rankOne`, `strictlyDecreasing_of_rankOne` |
+| E1, E2 (Bedingung B), E3 (Bedingung B0), je mit R0 > 1, det W ≠ 0, γ_1 ≠ γ_2 | `CoupledExamples.lean` |
+
+**Nicht in Lean:** dass die klassische Bauform bei E2 versagt (nur exakte Rechnung), dass die Bedingungen auf offenen Mengen
+gelten, und die Folgerung „jeder Verlauf läuft ins Gleichgewicht“. Das endemische Gleichgewicht ist eine Voraussetzung der Sätze.
