@@ -9,7 +9,7 @@ oder kann sie für immer schwanken?
 **Hauptsatz.** In diesem Modell entscheidet allein R0:
 
 - **R0 ≤ 1:** Die Krankheit stirbt aus, egal wie es anfängt.
-- **R0 > 1:** Sie bleibt, und zwar auf genau einem festen Niveau. Jeder Verlauf mit mindestens einer infizierten Stadt endet dort.
+- **R0 > 1:** Sie bleibt, und zwar auf genau einem festen Niveau. Jeder Verlauf mit mindestens einer infizierten Stadt endet dort. Startet niemand infiziert, bleibt die Krankheit weg.
 - Der Endzustand ist jeweils stabil: Kleine Störungen bleiben klein.
 
 **Was das Modell alles zugleich enthält:**
@@ -25,7 +25,7 @@ oder kann sie für immer schwanken?
 - Es gibt überall Genesung und Immunitätsverlust.
 - Infizierte und Immune sterben mindestens so schnell wie Empfängliche.
 - Wo schneller geimpft als genesen wird, sterben Immune höchstens so schnell wie Infizierte.
-- Eine Stadt ohne Geburten hat auch keine Todesfälle.
+- Eine Stadt ohne Geburten hat auch keine Todesfälle, ihre Größe bleibt gleich.
 - Die Sättigungskurve beginnt bei null mit Steigung 1 und fällt nie. Die Ansteckung je Infiziertem nimmt mit deren Zahl nie zu. Lean verlangt dazu eine technische Bedingung (lokal Lipschitz-stetig), die für nichtnegative Zahlen aus den übrigen folgt.
 
 Im einfachen Modell bleiben davon nur die ersten beiden übrig.
@@ -69,7 +69,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
-(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
+(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Mit Sättigung, verschiedenen Sterberaten und nicht zu schneller Impfung beweisen es Tang, Teng und Abdurahman (2017) für eine Stadt. Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.

@@ -195,6 +195,16 @@ sources:
     location: "J. Math. Biol. 11 (1981), 95-103"
     relationship: background
     note: "Known to us through later papers. One population: criterion for global stability with stages of immunity."
+  - title: "A new Lyapunov function for SIRS epidemic models"
+    authors: ["Qian Tang", "Zhidong Teng", "Xamxinur Abdurahman"]
+    id: "doi:10.1007/s40840-016-0315-5"
+    type: paper
+    location: "Bull. Malays. Math. Sci. Soc. 40 (2017), 237-258"
+    relationship: background
+    note: >-
+      One population, with births, three death rates, vaccination and an infection function g(I). Corollary 3.1 proves global stability
+      for R0 <= 1 and R0 > 1 if infection is proportional to S and (d1 + d3) gamma > (d2 + d3) eta, where eta is the
+      vaccination rate. No order of the death rates is assumed; g is continuously differentiable and all death rates are positive.
   - title: "Complete global stability for an SIRS epidemic model with generalized non-linear incidence and vaccination"
     authors: ["Aadil Lahrouz", "Lahcen Omari", "Driss Kiouach", "Aziza Belmaâti"]
     id: "doi:10.1016/j.amc.2011.12.024"
@@ -296,6 +306,7 @@ review:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs (statements, proofs and texts)"
     - "Claude Sonnet 5.6 (one change to the check scripts only)"
     - "GPT 6.2 Sol (OpenAI, in an ordinary ChatGPT chat): read the eight statements in Challenge.lean and the accompanying texts at commit 60af42b; did not run Lean and did not read the proofs"
+    - "TEMPLATE: model name: recalculated the paper proof of the main theorem (verallgemeinerung/hauptsatz/SATZ.md at commit ae923bb), compared its statement with SIRS.threshold and ran its own numerical tests; did not read the Lean proofs or the paper proofs of the other theorems, did not run Lean, did not check novelty"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -305,11 +316,13 @@ review:
     GPT 6.2 Sol found no error in the eight statements, compared SIRS.threshold_basic with the paper of Gatti and Como, and recomputed
     the derivative of V in the basic model and the instability of the example with three stages. It asked for corrections in
     the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). It did not check the proofs.
+    The reading of the paper proof of the main theorem found no mathematical error, but gaps in the presentation
+    (pruefungen/gegenlesen-hauptsatz.md, in German). The paper proof was completed afterwards; that reading does not cover the changes.
 
 alignment:
   namespace: SIRS
   statements:
-    - source: "One population: partly known, Thieme and van den Driessche 1999. Several cities: no source found without additional conditions; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
+    - source: "One population: partly known, Thieme and van den Driessche 1999, and Tang, Teng and Abdurahman 2017 with vaccination below a bound. Several cities: no source found without additional conditions; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
       lean: SIRS.threshold
       module: Challenge
       status: proved

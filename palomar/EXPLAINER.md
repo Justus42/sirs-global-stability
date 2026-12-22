@@ -39,7 +39,8 @@ yᵢ' = xᵢ Σⱼ Wᵢⱼ gᵢⱼ(yⱼ) − (γᵢ + μIᵢ) yᵢ
 zᵢ' = γᵢ yᵢ + νᵢ xᵢ − (δᵢ + μRᵢ) zᵢ
 ```
 
-Here *x*, *y*, *z* are measured in units of the normal size of the city.
+Here *x*, *y*, *z* are measured in units of the normal size of the city. They are never negative. A city without births
+keeps its size, so there *x + y + z = 1*. Only such states are considered below.
 
 One number summarises the rates, the basic reproduction number *R₀*: how many people one infected person infects
 at the start. For several cities it is the spectral radius (largest eigenvalue) of the matrix with entries
@@ -66,7 +67,9 @@ All rates may differ from city to city, and city A may infect city B more strong
 - **If *R₀ ≤ 1*, the disease dies out**, whatever the start.
 - **If *R₀ > 1*, the disease stays, at one fixed level.** There is exactly one state in which the disease
   persists (the *endemic equilibrium*). Every start with at least one infected city converges to it.
-- In both cases the final state is *stable*: a small disturbance stays small.
+  Without any infection at the start, the state without the disease is approached.
+- In both cases the final state is *stable*: solutions that start close enough to it stay as close to it as one likes.
+  For *R₀ > 1* the state without the disease is not stable.
 
 The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves, so
 nothing is asked of the rates except that they are positive.
@@ -181,7 +184,7 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With vaccination and a general infection function too: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a general infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound). With any vaccination rate: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
@@ -256,6 +259,9 @@ The main work was done by AI models.
 - **GPT 6.2 Sol** (OpenAI): the other literature report, and a reading of the eight statements and these texts before
   submission, without running Lean and without reading the proofs. Both literature reports served as pointers and were checked against the
   original papers where these could be read.
+- **TEMPLATE: model name**, asked by the maintainer: a check of the paper proof of the main theorem by its own calculation, and
+  its own numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled. It did not
+  read the Lean proofs or the paper proofs of the other theorems, did not run Lean, and did not check novelty.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 
@@ -279,6 +285,7 @@ The main work was done by AI models.
 - Y. Muroya, T. Kuniya, Y. Enatsu. *Global stability of a delayed multi-group SIRS epidemic model with nonlinear incidence rates and relapse of infection.* [Discrete Contin. Dyn. Syst. Ser. B 20 (2015), 3057–3091](https://doi.org/10.3934/dcdsb.2015.20.3057). Abstract only.
 - D. Fan, P. Hao, D. Sun, J. Wei. *Global stability of multi-group SEIRS epidemic models with vaccination.* [Int. J. Biomath. 11 (2018), 1850006](https://doi.org/10.1142/S1793524518500067). Not read.
 - G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Analysis: Real World Applications 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only.
+- Q. Tang, Z. Teng, X. Abdurahman. *A new Lyapunov function for SIRS epidemic models.* [Bull. Malays. Math. Sci. Soc. 40 (2017), 237–258](https://doi.org/10.1007/s40840-016-0315-5). One population.
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205).
 - Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
 - Nyamoradi, Allali, Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
