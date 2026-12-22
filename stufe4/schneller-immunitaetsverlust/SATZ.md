@@ -1,13 +1,15 @@
 # Schneller Immunitätsverlust: Konvergenz für beliebig viele Städte (Runde 2, Vorgriff auf Stufe 4)
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Der Lean-Beweis ist fertig, die Prüfung nach Abschnitt 4 des
-Protokolls steht aus. Kein Mathematiker hat das gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Prüfung nach Abschnitt 4 des Protokolls: siehe `pruefungen/pr-014.md`, maßgeblich für den Status ist
+`STATUS.md`. Kein Mathematiker hat das gelesen.
 
 ## Kurz
 
-Die Behauptung des Gegenspielers stimmt, und sie ist in Lean ohne geliehenen Baustein bewiesen (ungeprüft). **Verlieren in jeder Stadt
-die Immunen ihren Schutz mindestens so schnell, wie Infizierte genesen (δ_i ≥ γ_i), dann läuft jeder Verlauf mit Infizierten ins
-endemische Gleichgewicht, für jedes Netz mit R0 > 1.** Das schließt δ_i = γ_i ein und reicht etwas darunter. Die Persistenz wird nicht gebraucht.
+Die Behauptung des Gegenspielers stimmt, und der Lean-Beweis kommt ohne geliehenen Baustein aus. **Verlieren in jeder Stadt die Immunen ihren
+Schutz mindestens so schnell, wie Infizierte genesen (δ_i ≥ γ_i), dann läuft jeder Verlauf mit Infizierten ins endemische Gleichgewicht, für
+jedes irreduzible Netz mit R0 > 1.** Der Satz schließt δ_i = γ_i ein und reicht etwas darunter. Die Persistenz wird nicht gebraucht.
+
+Irreduzibel heißt: Von jeder Stadt kann die Infektion, auch über Umwege, in jede andere gelangen. Ohne diese Voraussetzung kann die Aussage falsch sein.
 
 ## Voraussetzungen
 
@@ -31,11 +33,11 @@ endemische Gleichgewicht, für jedes Netz mit R0 > 1.** Das schließt δ_i = γ_
 (`Params.globalExistence`) aus dem Nachbarauftrag. Aus demselben Auftrag stammen: Lösungen bleiben zulässig, y_i(t) > 0 für t > 0, Existenz des
 Gleichgewichts. Satz 1 und 2 setzen nichts davon voraus. **Eine offene Lücke im Beweis ist mir nicht bekannt.**
 
-Wie weit S unter δ_i = γ_i reicht, hängt von w_i ab (nötiges δ_i/γ_i):
+Wie weit S unter δ_i = γ_i reicht, hängt von w_i ab (nötiges δ_i/γ_i, aufgerundet):
 
 | w_i/γ_i | 1,1 | 1,5 | 2 | 3 | 5 | 10 | 50 |
 |---|---|---|---|---|---|---|---|
-| δ_i/γ_i über | 0,687 | 0,726 | 0,762 | 0,810 | 0,864 | 0,919 | 0,981 |
+| δ_i/γ_i über | 0,687 | 0,726 | 0,762 | 0,810 | 0,864 | 0,920 | 0,981 |
 
 ## Prüfung des Arguments aus Pull Request 12, Abschnitt 3
 
