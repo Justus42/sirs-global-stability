@@ -1,12 +1,16 @@
 # Ein gemeinsamer Hauptsatz für Netzwerk-SIRS
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist **nicht** geprüft. Der Lean-Beweis entsteht in
-`lean/SIRS/Unified/`, sein Stand steht in `verallgemeinerung/HAUPTSATZ_LEAN.md`.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit ist **nicht** geprüft, kein Mathematiker hat den Beweis gelesen. Der Lean-Beweis steht in `lean/SIRS/Unified/`, Klartext dazu in `verallgemeinerung/HAUPTSATZ_LEAN.md`.
+
+**Was gegengelesen ist.** Eine zweite Sitzung hat die Fassung vom Commit `abf0438` geprüft (Pull Request 69, `pruefungen/hauptsatz-handbeweis.md`). **Danach geändert und von ihr so nicht gelesen:**
+1. Sättigung je Städtepaar, g_ij statt g_j, in Aussage und Beweis. Der Prüfer hat diesen Schritt vorgeschlagen und kurz begründet, aber nicht am fertigen Text geprüft.
+2. Ergänzte Begründungen nach seinen Befunden: ρ > 0 und ℓ < 1 in Fall IIa, w in geschlossenen Städten, die Tabelle zum größten Glied in Abschnitt 4, die Eindeutigkeit ohne (K) in Abschnitt 5.
+3. Einschränkungen im Text (Abschnitte 1, 2 und 6).
 
 ## 1. Antwort
 
-**Die Erweiterungen passen zusammen.** Ein Satz enthält zugleich: Geburten mit fester Rate, drei verschiedene Sterberaten, Impfung der Empfänglichen mit beliebiger Rate, Ansteckung mit Sättigung, beliebig viele Städte.
-Die Raten sind je Stadt frei. Sonderfälle sind das Modell von Gatti und Como und das geprüfte Modell mit Geburten.
+**Die Erweiterungen passen zusammen.** Ein Satz enthält zugleich: Geburten mit fester Rate, drei verschiedene Sterberaten, Impfung der Empfänglichen, Ansteckung mit Sättigung, beliebig viele Städte.
+Die Raten dürfen sich von Stadt zu Stadt unterscheiden, im Rahmen der Voraussetzungen in Abschnitt 2. Jedes Städtepaar darf seine eigene Sättigungskurve haben. Sonderfälle sind das Modell von Gatti und Como und das geprüfte Modell mit Geburten.
 
 Der Beweis setzt die drei Einzelbeweise **nicht** zusammen. Er benutzt eine neue, einfachere Funktion V: die übliche, plus **ein** Glied in x + y + t·z. Die Funktion mit Fallunterscheidung und Knick aus Pull Request 57 wird nicht gebraucht.
 
@@ -15,8 +19,8 @@ Der Beweis setzt die drei Einzelbeweise **nicht** zusammen. Er benutzt eine neue
 x, y, z sind die Zahlen der Empfänglichen, Infizierten und Immunen, gemessen an der normalen Größe der Stadt.
 
 ```
-x_i' = μS_i (1 − x_i) − ν_i x_i + δ_i z_i − x_i Σ_j W_ij g_j(y_j)
-y_i' = x_i Σ_j W_ij g_j(y_j) − (γ_i + μI_i) y_i
+x_i' = μS_i (1 − x_i) − ν_i x_i + δ_i z_i − x_i Σ_j W_ij g_ij(y_j)
+y_i' = x_i Σ_j W_ij g_ij(y_j) − (γ_i + μI_i) y_i
 z_i' = γ_i y_i + ν_i x_i − (δ_i + μR_i) z_i
 ```
 
@@ -27,9 +31,9 @@ z_i' = γ_i y_i + ν_i x_i − (δ_i + μR_i) z_i
 1. W ≥ 0 irreduzibel, γ, δ > 0, ν ≥ 0.
 2. **0 ≤ μS ≤ μI und μS ≤ μR.** Wo schneller geimpft als genesen wird (ν > γ), zusätzlich **μR ≤ μI**.
 3. Eine Stadt mit μS = 0 ist geschlossen: μI = μR = 0, und dort ist x + y + z = 1.
-4. Sättigung: g_j(0) = 0, g_j steigt (Plateaus erlaubt), g_j(y)/y fällt und geht für y → 0 gegen 1. Beispiele: y, y/(1 + cy), 1 − e^(−cy) geteilt durch c, min(y, c).
+4. Sättigung, für jedes Städtepaar: g_ij(0) = 0, g_ij steigt (Plateaus erlaubt), g_ij(y)/y fällt und geht für y → 0 gegen 1. Beispiele: y, y/(1 + cy), 1 − e^(−cy) geteilt durch c, min(y, c).
 
-„g_j(y)/y geht gegen 1“ ist nur eine Normierung: Eine andere Steigung steckt man in W. Aus 4 folgt |g(a) − g(b)| ≤ |a − b| auf [0, ∞), g muss also nicht differenzierbar sein.
+„g_ij(y)/y geht gegen 1“ ist nur eine Normierung: Eine andere Steigung steckt man in W. Aus 4 folgt |g(a) − g(b)| ≤ |a − b| auf [0, ∞), g muss also nicht differenzierbar sein.
 
 **R0** ist der Spektralradius der Matrix `x0_i W_ij / (γ_j + μI_j)`. x0_i ist die Zahl der Empfänglichen ohne Infektion:
 
@@ -47,11 +51,11 @@ x0 = μS(δ + μR) / ( μS(δ + μR) + ν μR ) ,    in geschlossenen Städten  
 |---|---|
 | Gatti und Como | μS = μI = μR = 0, ν = 0, g(y) = y |
 | Mit Geburten (`SIRS.Demography`) | μS = μI = μR, ν = 0, g(y) = y |
-| Impfung, SIRS (Pull Request 56, Teil A für SIRS) | μS = μI = μR, g(y) = y |
+| Impfung, SIRS (Pull Request 56, Teil A für SIRS), ohne den Randfall γ = 0 | μS = μI = μR, g(y) = y |
 | Todesfälle, Satz 1 (Pull Request 57) | ν = 0, g(y) = y, dort ist statt 2. nur (K) verlangt |
 | Sättigung, Satz 1 für SIRS und Satz 5(b) mit f(S) = S (Pull Request 52) | ν = 0. Die Bedingungen (T) und (T') entfallen |
 
-Nicht enthalten: Geburten proportional zur Stadtgröße, Ansteckung nach Anteil bei schwankender Größe, unendliche Steigung von g in 0, ein zusätzliches äußeres G_i, Impfung bei der Geburt, Latenzzeit, mehrere Immunstufen.
+Nicht enthalten: der Randfall γ = 0 (keine Genesung), den Pull Request 56 bei positiver Sterberate erlaubt, Geburten proportional zur Stadtgröße, Ansteckung nach Anteil bei schwankender Größe, unendliche Steigung von g in 0, ein zusätzliches äußeres G_i, Impfung bei der Geburt, Latenzzeit, mehrere Immunstufen.
 
 **Schwächste Bedingung, die der Beweis bei R0 > 1 trägt.** Mit r = γ + μI, e = δ + μR und der positiven Lösung τ von γτ² − (r − e)τ − δ = 0 reicht für offene Städte (alle Sterberaten > 0) statt 2.
 
@@ -59,7 +63,7 @@ Nicht enthalten: Geburten proportional zur Stadtgröße, Ansteckung nach Anteil 
 (K)    (γ − ν) τ  ≤  γ − ν + μI − μS .
 ```
 
-Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. **Ohne (K)** ist das Gleichgewicht weiter eindeutig und stabil gegen kleine Störungen (Abschnitt 5), die Frage nach allen Verläufen ist offen.
+Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. **Ohne (K)** ist das Gleichgewicht weiter eindeutig, und wenn alle Raten außer ν positiv und die g_ij in y_j* differenzierbar sind, auch stabil gegen kleine Störungen (Abschnitt 5). Die Frage nach allen Verläufen ist offen.
 
 ## 3. Beweis für R0 > 1
 
@@ -69,9 +73,9 @@ Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), s
 V = Σ_i c_i [ G(x_i) + G(y_i) + w_i G(P_i) + κ_i G(z_i) ] ,        P_i = x_i + y_i + t_i z_i ,
 ```
 
-c > 0 so, dass β_ij = c_i x_i* W_ij g_j(y_j*) gleiche Zeilen- und Spaltensummen hat. t, w, κ > 0 werden je Stadt gewählt.
+c > 0 so, dass β_ij = c_i x_i* W_ij g_ij(y_j*) gleiche Zeilen- und Spaltensummen hat. t, w, κ > 0 werden je Stadt gewählt.
 
-**Schritt 1, Netz.** Sei φ_j = g_j(y_j)/g_j(y_j*). Nach Voraussetzung 4 liegt φ_j zwischen 1 und v_j, also h(φ_j) ≤ h(v_j). Mit p φ_j/v_i ≥ 1 + ln p + ln φ_j − ln v_i folgt
+**Schritt 1, Netz.** Sei φ_ij = g_ij(y_j)/g_ij(y_j*). Nach Voraussetzung 4 liegt φ_ij zwischen 1 und v_j, also h(φ_ij) ≤ h(v_j). Mit p φ_ij/v_i ≥ 1 + ln p + ln φ_ij − ln v_i folgt
 
 ```
 V' ≤ Σ_ij β_ij [ h(v_j) − h(v_i) ] − Σ_i c_i E_i = − Σ_i c_i E_i ,
@@ -107,11 +111,11 @@ E/D = (1 − s − ℓ) h(1/π) + 2(1 − s) h(1/b) + ℓ h(b²) + (A − s − 
 ```
 
 1 − s − ℓ > 0 folgt aus μS > 0, denn μS = ρP* − (ρ − α)x*. Und A ≥ s + ℓ heißt ae ≥ δν: Aus f(t) = 0 folgt (e + tγ)ρ + δγ = er, und damit D(s + ℓ) = δx*(νr − aγ)/((e + tγ)ρ).
-In geschlossenen Städten ist π = 1, t = 1, die Glieder mit R, ℓ, B entfallen, und A ≥ s gilt wegen a = ν.
+In geschlossenen Städten hat die Formel für w eine 0 im Nenner. Dort ist P = 1 fest, das Glied G(P) ändert sich nicht, und w = 1 geht. Es ist π = 1, t = 1, die Glieder mit R, ℓ, B entfallen, und A ≥ s gilt wegen a = ν.
 
 **Fall II, ν < γ.** c = (r − a)/(γ − ν) ist die Stelle mit α = ρ. (K) heißt c > 0 und f(c) ≥ 0. Immer κ = D/(γP*), also k = 1, und 0 < ξ' < 1. Sei H(t) = f(t)z* − (1 − ν/γ)ρ(t)x*, H(0) < 0.
 
-- **IIa, H(c) ≥ 0:** Wähle t in (0, c] mit H(t) = 0. Dann ist ρ > 0 und α ≤ ρ. Mit w = D/(ρP*) ist R = 1, χ = ξ'.
+- **IIa, H(c) ≥ 0:** Wähle t in (0, c] mit H(t) = 0. Dann ist α ≤ ρ. Auch ρ > 0: Wäre ρ ≤ 0, dann wegen H(t) = 0 auch f(t) ≤ 0, also te ≤ δ + tρ ≤ δ. Zugleich wäre t ≥ r/γ, zusammen er ≤ δγ, falsch in offenen Städten. Mit w = D/(ρP*) ist R = 1, χ = ξ'.
 - **IIb, H(c) < 0 < f(c):** t = c, w so, dass χ = ξ' ist. Dann ist α = ρ > 0 und R > 1.
 - **IIc, H(c) < 0 = f(c):** t = c, χ = λ' = 0, R = 1 + 2P*/(tz*).
 
@@ -123,6 +127,8 @@ Ist 0 ≤ λ ≤ χ < 1, dann ist der Rest mindestens (1 − λ)[h(1/π) + 2h(1/
 C = 2h(1/π) + h(πb²) + 2h(1/b) + (1 − b)² − h(b²) .    Mit q = πb:   C = b(q² − 2q + 2)/q + 2/b + ln b + ln q − 3
                                                                        ≥ b/q + 1/b + ln q − 2 ≥ 2/√q + ln q − 2 = 2h(1/√q) ≥ 0 .
 ```
+
+*Warum ℓ < 1 ist, wenn λ = −ℓ < 0:* Im Gleichgewicht ist μS = ρP* + (α − ρ)x* + f z*. In IIa heißt das λ = μS/(ρP*) − 1 > −1. In IIb kommt λ < 0 nicht vor.
 
 *IIc und geschlossene Städte.* (1) ist mindestens (2) plus (R − 1)(π − 1)²/π − χ(1 − 1/π)(u − p) mit χ = ξ'. Bei π = 1 fällt der Zusatz weg. Sonst gilt σu + χp ≤ π mit σ = tz*/P*, und R − 1 = 2/σ.
 Für π > 2 ist χ(π − 1)(u − p)/π ≤ (π − 1)/σ ≤ 2(π − 1)²/(σπ). Für π ≤ 2 zerlege u − p = (u − πb) + πb(1 − b). Der erste Teil ist höchstens σ(u − πb)²/(π²b²) + χ²b²(π − 1)²/(4σ), der zweite
@@ -137,7 +143,7 @@ Nur für ν = γ reicht μS ≤ μI. ∎
 Stabilität und Eindeutigkeit des Gleichgewichts.
 
 **Schritt 5, Existenz.** Aus x' + y' = 0 und z' = 0 folgt x_i = x0_i − T_i y_i mit T_i > 0 (offen: T = (er − δγ)/(ae − δν), geschlossen: T = (γ + δ)/(δ + ν)). Gesucht ist ein Fixpunkt von
-y_i ↦ x0_i F_i/(r_i + T_i F_i), F_i = Σ_j W_ij g_j(y_j). Die Abbildung ist monoton und beschränkt. Ist R0 > 1, gibt es v ≥ 0, v ≠ 0 und q > 1 mit Σ_j x0_i W_ij v_j ≥ q r_i v_i. Wegen g_j(y)/y → 1 ist εv für kleines ε
+y_i ↦ x0_i F_i/(r_i + T_i F_i), F_i = Σ_j W_ij g_ij(y_j). Die Abbildung ist monoton und beschränkt. Ist R0 > 1, gibt es v ≥ 0, v ≠ 0 und q > 1 mit Σ_j x0_i W_ij v_j ≥ q r_i v_i. Wegen g_ij(y)/y → 1 ist εv für kleines ε
 eine Unterlösung. Knaster-Tarski gibt den Fixpunkt.
 
 ## 4. Beweis für R0 ≤ 1
@@ -156,24 +162,36 @@ Mit s z̃ = Q − y − x̃ folgt x̃' = −(a + δ/s)x̃ + (δ/s)(Q − y) − 
 y_i/v_i ,     K1 (x̃_i + ηy_i) ,     K2 Q_i ,     −k1 Q_i ,     −k2 x̃_i ,
 ```
 
-η klein, K1 groß gegen 1/η, K2 groß gegen K1, k1 klein, k2 klein gegen k1. Ist y_i/v_i das Größte und positiv, dann ist x̃_i ≤ y_i(1/(K1 v_i) − η) < 0, also y_i' ≤ (x_i/x0_i − 1) r_i y_i < 0. Bei jedem anderen Glied
-sieht man an den Formeln, dass es fällt, wenn es das Größte und positiv ist. Das Größte fällt also ständig, bis alle ≤ 0 sind, und das ist nur (x0, 0, z0). Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist.
+η klein, K1 groß gegen 1/η, K2 groß gegen K1, k1 klein, k2 klein gegen k1. Ist y_i/v_i das Größte und positiv, dann ist x̃_i ≤ y_i(1/(K1 v_i) − η) < 0, also y_i' ≤ (x_i/x0_i − 1) r_i y_i < 0. Für die anderen Glieder sei M > 0 das Größte und G = r − sγ − λ ≥ 0.
+
+| Größtes Glied | Warum es fällt | Bedingung |
+|---|---|---|
+| K1 (x̃ + ηy) | Ableitung ≤ −(a + δ/s)M/K1 + (δ/s)M/K2 + y[η(a + δ/s) − δ/s − ηr], und η xF ≤ xF | η ≤ (δ/s)/(a + δ/s), η ≤ 1, K2 = 2 K1 |
+| K2 Q | Q' = −λQ − Gy < 0 | λ > 0 |
+| −k1 Q | (−Q)' = λQ + Gy ≤ −λM/k1 + G v_i M | k1 G v_i < λ |
+| −k2 x̃ | x < x0, also xF ≤ r v_i M, dazu −Q ≤ M/k1 und y ≤ v_i M | k2 (δ/(s k1) + (δ/s)v_i + r v_i) < a + δ/s |
+
+Man wählt η, K1 (mit K1 η v_i > 1), K2, k1, k2 in dieser Reihenfolge. In geschlossenen Städten ist Q = 0, das zweite und dritte Glied der Tabelle sind dort nie das Größte und positiv.
+Das Größte fällt also ständig, bis alle ≤ 0 sind, und das ist nur (x0, 0, z0). Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist.
 Dasselbe ohne das erste Glied zeigt: Ohne Infektion läuft jede Lösung nach (x0, 0, z0), auch bei R0 > 1. ∎
 
 ## 5. Ohne (K): Stabilität gegen kleine Störungen
 
-Alle Raten > 0 (ν ≥ 0), sonst beliebig, g_j in y_j* differenzierbar. Dann ist 0 ≤ ε_j = y_j* g_j'(y_j*)/g_j(y_j*) ≤ 1. Für einen Eigenwert Λ mit Re Λ ≥ 0 gibt Elimination von x und z für die relativen Abweichungen v_i von y_i
+Alle Raten > 0 (ν ≥ 0), sonst beliebig, g_ij in y_j* differenzierbar. Dann ist 0 ≤ ε_ij = y_j* g_ij'(y_j*)/g_ij(y_j*) ≤ 1. Für einen Eigenwert Λ mit Re Λ ≥ 0 gibt Elimination von x und z für die relativen Abweichungen v_i von y_i
 
 ```
-v_i · [ 1 + Λ/r + (F*/r) K(Λ) ] = Σ_j (Anteil von j am Druck in i) ε_j v_j ,      K(Λ) = [ (Λ + r)(Λ + e) − δγ ] / [ (Λ + a)(Λ + e) − δν ] .
+v_i · [ 1 + Λ/r + (F*/r) K(Λ) ] = Σ_j (Anteil von j am Druck in i) ε_ij v_j ,      K(Λ) = [ (Λ + r)(Λ + e) − δγ ] / [ (Λ + a)(Λ + e) − δν ] .
 ```
 
 Auf der imaginären Achse hat Re K das Vorzeichen von ω⁴ + ω²(ar + e² + δγ + δν) + (er − δγ)(ae − δν) > 0. K ist rechts davon analytisch und geht gegen 1, also ist dort Re K > 0. Die Klammer hat also Betrag > 1, rechts steht höchstens
 das größte |v_j|. Widerspruch. ∎
 
+**Eindeutigkeit, ebenfalls ohne (K) und ohne Differenzierbarkeit.** Sei Φ_i(y) = x0_i F_i/(r_i + T_i F_i) die Abbildung aus Schritt 5 und 0 < θ < 1. Weil g_ij(y)/y fällt, ist F(θy) ≥ θF(y), also Φ(θy) > θΦ(y). Sind y, ŷ zwei
+Fixpunkte mit Infektion und ist θ = min ŷ_i/y_i < 1, dann ist ŷ = Φ(ŷ) ≥ Φ(θy) > θy in jeder Stadt, ein Widerspruch. Ebenso mit vertauschten Rollen. ∎
+
 ## 6. Nachgerechnet
 
-`sh run_all.sh`, etwa eine Minute, Ausgaben in `results/`. Gleitkomma, ein Hinweis, kein Beleg. Vom selben Verfasser wie der Beweis. V' wird direkt aus dem Modell gerechnet, ohne (1) und (2).
+`sh run_all.sh`, etwa eine Minute, Ausgaben in `results/`. Gleitkomma, ein Hinweis, kein Beleg. Vom selben Verfasser wie der Beweis. V' wird direkt aus dem Modell gerechnet, ohne (1) und (2). Gerechnet ist mit einer Kurve g_j je ansteckender Stadt, nicht je Städtepaar.
 
 | Lauf | Ergebnis | Kontrolle: neue Gewichte mal 0,3 |
 |---|---|---|
@@ -182,11 +200,10 @@ das größte |v_j|. Widerspruch. ∎
 | geschlossene Städte (`closed`) | V' nie > 0 | in jedem vierten Netz verletzt |
 | beliebige Sterberaten (`outside`) | in etwa 5 % der Netze V' > 0: Ohne (K) versagt diese Funktion | |
 
-**Gegenbeispiele:** Instabile oder mehrfache Gleichgewichte kann es nach Abschnitt 5 und Schritt 5 auch ohne (K) nicht geben. Eine lineare Optimierung über Funktionen Σ w_k G(x + y + t_k z) fand je Stadt für jede geprüfte Wahl
-der Raten mit Voraussetzung 2 passende Gewichte, ohne sie nicht immer. Das Suchprogramm ist nicht abgelegt.
+**Gegenbeispiele:** Mehrere Gleichgewichte mit Infektion gibt es nach Abschnitt 5 auch ohne (K) nicht, und unter den dort genannten Bedingungen auch keine, die gegen kleine Störungen instabil sind.
 
 ## 7. Schwache Stellen
 
 1. Zuerst angreifen: Formel (1), die Behauptung A ≥ s + ℓ, die Ungleichung C ≥ 0, Fall IIc.
 2. Dass eine so einfache Funktion genügt, ist ein Grund, besonders misstrauisch zu prüfen. Sie könnte bekannt sein. Danach wurde nicht gesucht.
-3. Existenz der Lösungen, die Sätze über v bei R0 ≤ 1 und R0 > 1 und der Schluss von V auf Konvergenz sind hier benutzt. In Lean gibt es sie für die alten Modelle schon.
+3. Existenz der Lösungen, die Sätze über v bei R0 ≤ 1 und R0 > 1 und der Schluss von V auf Konvergenz sind hier benutzt. In Lean sind sie bewiesen.
