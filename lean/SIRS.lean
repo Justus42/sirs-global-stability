@@ -4,3 +4,9 @@ import SIRS.OneCity
 import SIRS.Examples
 import SIRS.TwoCity.CoupledExamples
 import SIRS.TwoCity.ClassicalExample
+import SIRS.Dynamics.Existence
+import SIRS.Dynamics.Positivity
+import SIRS.Dynamics.Convergence
+import SIRS.Dynamics.Equilibrium
+import SIRS.Dynamics.ClassicalV
+import SIRS.TwoCity.ClassicalConvergence
