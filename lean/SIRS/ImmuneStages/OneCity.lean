@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Two stages of immunity: the inequality for one city
 
-`cityLoss_nonneg` and `eq_one_of_cityLoss`: the quantity by which the function `V` of
-`SIRS/ImmuneStages/LyapunovV.lean` decreases in one city is nonnegative, and zero only at the
-equilibrium.
+`city_pos` and `cityLoss_one`: the quantity `cityLoss`, by which the function `V` of
+`SIRS/ImmuneStages/LyapunovV.lean` decreases in one city up to a positive factor, is zero at the
+equilibrium and positive at every other state with positive fractions.
 
 The variables, for a city with equilibrium `(X, Y, Z₁, Z₂)`, `M = Z₁ + Z₂`, `N = Y + M` and state
 `(X s, Y v, Z₁ u₁, Z₂ u)`: `t = Y v / N`, `p = M u₁ / N`, `y = M u / N`, `ζ = Z₁ / M`,
