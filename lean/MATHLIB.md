@@ -5,6 +5,10 @@ Stand: Mathlib v4.37.1 (Commit `58f6e1a`), Quelltext durchsucht am 22.12.2026. P
 
 ## Kurzantwort
 
+**Nachtrag 22.12.2026:** Die Vermutung ist in Lean bewiesen (`globalStabilityConjecture` in `SIRS/Global/Main.lean`, Urteil in
+`pruefungen/pr-026.md`). Was dafür nötig war und in Mathlib fehlt, steht in `SIRS/`. LaSalle,
+Perron-Frobenius und Brouwer wurden nicht gebraucht.
+
 Modell und Vermutung lassen sich sauber formulieren (`SIRS/Model.lean`). Für den Schritt von „V sinkt“ zu
 „jeder Verlauf läuft ins Gleichgewicht“ fehlt in Mathlib kein tiefes Gebiet, aber mehrere Standardsätze:
 LaSalle, Fortsetzung für alle Zeiten auf einer kompakten Menge und Invarianz des Zustandsraums.
@@ -49,8 +53,11 @@ Alles für beliebig viele Städte, Dateien in `SIRS/Dynamics/`.
    - *Nur V' ≤ 0:* braucht LaSalle, also zusätzlich den Fluss auf dem Zustandsraum und die Untersuchung der
      Menge V' = 0. **Fehlt.**
 5. **Gleichgewicht:** Die Existenz bei R0 > 1 steht in Lean (`exists_isEndemic` in `Equilibrium.lean`), ohne
-   Perron-Frobenius und ohne Brouwer. Die Eindeutigkeit folgt bisher nur dort, wo die Konvergenz aller Lösungen gezeigt ist
-   (`globallyStable_of_tendsto` in `ClassicalV.lean`). Ein allgemeiner Satz dazu **fehlt**.
+   Perron-Frobenius und ohne Brouwer. Die Eindeutigkeit folgt aus der Konvergenz aller Lösungen
+   (`globallyStable_of_tendsto` in `ClassicalV.lean`). Bei gültigen Raten und R0 > 1 gilt sie damit immer
+   (`globallyStable` in `SIRS/Global/Main.lean`).
+6. **Gewichte ohne Perron-Frobenius:** Zu einer irreduziblen Matrix gibt es c > 0, sodass c_i A_ij gleiche Zeilen- und Spaltensummen hat.
+   In Lean: `exists_balancing_weights` (`SIRS/Global/Weights.lean`).
 
 Keine der verbleibenden Lücken steckt als Annahme in einem Satz.
 

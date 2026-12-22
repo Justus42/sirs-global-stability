@@ -4,7 +4,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 
 | File | Content |
 |---|---|
-| `SIRS/Model.lean` | model, `R0`, endemic equilibrium, the conjecture as a `Prop`; no proof of the conjecture |
+| `SIRS/Model.lean` | model, `R0`, endemic equilibrium, the conjecture as a `Prop` (the statement only) |
 | `SIRS/Lyapunov.lean` | the function `V`, its derivative along solutions, "`V` decreases" as a `Prop` |
 | `SIRS/OneCity.lean` | one city: `V' ≤ 0` (known result, used as positive control) |
 | `SIRS/Examples.lean` | concrete rates that satisfy the hypotheses, for one and two cities |
@@ -14,6 +14,8 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/Dynamics/Positivity.lean` | any number of cities: the infection reaches every city at once and stays |
 | `SIRS/Dynamics/Convergence.lean`, `ClassicalV.lean` | any number of cities: a strictly decreasing function forces convergence |
 | `SIRS/Dynamics/Equilibrium.lean` | any number of cities: an endemic equilibrium exists if `1 < R0` |
+| `SIRS/FastWaning/` | any number of cities: convergence if immunity is lost fast enough |
+| `SIRS/Global/` | any number of cities, all rates: `globalStabilityConjecture`, the proof of the conjecture as stated in `Model.lean` |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |

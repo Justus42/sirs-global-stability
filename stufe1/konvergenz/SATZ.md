@@ -1,7 +1,7 @@
 # Von „V sinkt“ zu „jeder Verlauf läuft ins Gleichgewicht“ (Stufe 1, Runde 2)
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Der Lean-Beweis ist fertig, die Prüfung nach Abschnitt 4 des
-Protokolls steht aus. Kein Mathematiker hat das gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** nach Abschnitt 4 des Protokolls
+(`pruefungen/pr-013.md`). Kein Mathematiker hat das gelesen.
 
 ## Kurz
 
@@ -79,8 +79,8 @@ unendlich wird, wie beim gekoppelten Logarithmus, passt „zulässig und y ≠ 0
 
 ## Verbleibende Lücken
 
-- **Raten außerhalb der Bedingungen:** nichts bewiesen. Die Vermutung für zwei Städte ist damit nicht entschieden.
-- **Eindeutigkeit des Gleichgewichts** folgt hier nur dort, wo Konvergenz bewiesen ist. Ein allgemeiner Satz fehlt auf diesem Zweig.
+- **Raten außerhalb der Bedingungen:** hier nichts bewiesen. Der Satz ohne Bedingung an die Raten steht in `stufe4/vermutung/LEAN.md`.
+- **Eindeutigkeit des Gleichgewichts** folgt hier nur dort, wo Konvergenz bewiesen ist. Für alle gültigen Raten mit R0 > 1 folgt sie aus `stufe4/vermutung/LEAN.md`.
 - **Neuheit ungeprüft.** Für schnellen Immunitätsverlust gibt es möglicherweise Vorläufer, siehe Bericht des Gegenspielers zu Runde 2 (Pull Request 12).
 - Der Fall R0 ≤ 1 ist nicht behandelt, dazu wird hier nichts behauptet. Er gehört nicht zur Vermutung.
 
