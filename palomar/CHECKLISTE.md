@@ -24,7 +24,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | erfüllt |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 822 Zeilen, 37 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 823 Zeilen, 37 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | ausgefüllt, keine offene Stelle |
@@ -39,14 +39,14 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 
 | Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
 |---|---|---|---|
-| `threshold` | 267 | **Hauptsatz** | `Unified/` |
-| `lyapunov` | 275 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
-| `threshold_basic` | 370 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
-| `lyapunov_basic` | 377 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
-| `threshold_stages` | 522 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
-| `threshold_two_stages` | 654 | zwei Infektionsstadien | `TwoStage/` |
-| `threshold_immune_stages` | 751 | zwei Immunstufen | `ImmuneStages/` |
-| `three_stages_unstable` | 813 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
+| `threshold` | 268 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 276 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
+| `threshold_basic` | 371 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 378 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 523 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 655 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 752 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 814 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
 Entscheidungen, die Justus oder der Koordinator noch ändern können:
 
@@ -61,11 +61,11 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat alle acht
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 258, 346, 473, 645, 742, 801 |
-| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 193, 306, 486, 604, 679 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 259, 347, 474, 646, 743, 802 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 194, 307, 487, 605, 680 |
 | Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten.** Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
-| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz.** Sonst sind es Anteile mit Summe 1 | 228 |
-| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 479, 620 |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz.** Sonst sind es Anteile mit Summe 1 | 229 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 480, 621 |
 | Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 148 |
 
 ## Hinweise für die Texte aus den Prüfberichten und der Literatur

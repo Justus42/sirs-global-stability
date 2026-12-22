@@ -6,7 +6,7 @@ Entwurf vom 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Haup
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
 oder kann sie für immer schwanken?
 
-**Hauptsatz.** In diesem Modell entscheidet allein R0:
+**Hauptsatz.** In diesem Modell entscheidet unter den Bedingungen unten allein R0:
 
 - **R0 ≤ 1:** Die Krankheit stirbt aus, egal wie es anfängt.
 - **R0 > 1:** Sie bleibt, und zwar auf genau einem festen Niveau. Jeder Verlauf mit mindestens einer infizierten Stadt endet dort. Startet niemand infiziert, bleibt die Krankheit weg.
@@ -26,7 +26,7 @@ oder kann sie für immer schwanken?
 - Infizierte und Immune sterben mindestens so schnell wie Empfängliche.
 - Wo schneller geimpft als genesen wird, sterben Immune höchstens so schnell wie Infizierte.
 - Eine Stadt ohne Geburten hat auch keine Todesfälle, ihre Größe bleibt gleich.
-- Die Sättigungskurve beginnt bei null mit Steigung 1 und fällt nie. Die Ansteckung je Infiziertem nimmt mit deren Zahl nie zu. Lean verlangt dazu eine technische Bedingung (lokal Lipschitz-stetig), die für nichtnegative Zahlen aus den übrigen folgt.
+- Die Sättigungskurve beginnt bei null mit Steigung 1 und fällt nie. Die Anfangssteigung muss also endlich und positiv sein, Kurven wie √y sind ausgeschlossen. Die Ansteckung je Infiziertem nimmt mit deren Zahl nie zu. Lean verlangt dazu eine technische Bedingung (lokal Lipschitz-stetig), die für nichtnegative Zahlen aus den übrigen folgt.
 
 Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 
@@ -41,7 +41,7 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 Bei mehreren Infektionsstadien zählt als „Start mit Infektion“ nur, wenn jemand in einem Stadium ist, aus dem noch Ansteckungen möglich sind, jetzt oder in einem späteren Stadium.
 Sind alle Infizierten darüber hinaus, erlischt die Infektion auch bei R0 > 1.
 
-**Ab drei Stufen kann es scheitern. Das ist seit 1981 bekannt** (Hethcote, Stech, van den Driessche). Wir haben dafür nur ein Beispiel mit einer einzigen Stadt und R0 = 152/133 formal in Lean bewiesen: Das feste Niveau ist dort nicht stabil. Manche Verläufe, die beliebig nah daran
+**Ab drei Stufen kann es scheitern. Das ist seit 1981 bekannt** (Hethcote, Stech, van den Driessche). Wir haben dafür nur ein Beispiel mit einer einzigen Stadt und R0 = 152/133 = 8/7 formal in Lean bewiesen: Das feste Niveau ist dort nicht stabil. Manche Verläufe, die beliebig nah daran
 starten, entfernen sich wieder. Bewiesen ist nicht, wie weit, und auch nicht, dass sie für immer schwingen. Dieselben Gleichungen lassen sich als drei Immunstufen oder als drei Infektionsstadien lesen.
 
 **Beweisidee.** Man findet eine Größe V, die sich wie die Höhe in einem Tal verhält: null im Gleichgewicht und positiv in jedem anderen Zustand, in dem in allen Städten alle Gruppen vorkommen.

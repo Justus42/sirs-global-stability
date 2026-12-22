@@ -177,8 +177,9 @@ structure Params (ι : Type*) where
   μR : ι → ℝ
 
 /-- **Saturation.** The infectiousness `g y` grows with the number `y` of infected people, but at most
-in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` only fixes
-the unit. Examples are `g y = y` and `g y = y / (1 + |y|)`.
+in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` says
+that the initial slope is finite and positive, so `√y` is excluded; the value `1` only fixes the unit.
+Examples are `g y = y` and `g y = y / (1 + |y|)`.
 
 `lipschitz` matters only for `y < 0`, which never occurs in the model; for `y ≥ 0` it follows from the
 other conditions. -/
@@ -806,8 +807,8 @@ def example₃ : Params := { β := 152, γ := 133, δ₁ := 1, δ₂ := 1, δ₃
 end ImmuneStages.ThreeStages
 
 /-- **With three stages the threshold behaviour can fail.** This phenomenon has been known since Hethcote, Stech
-and van den Driessche (1981); here is a formal proof for one choice of the rates. For the rates `example₃`, `R0 = 152 / 133 > 1` and
-there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
+and van den Driessche (1981); here is a formal proof for one choice of the rates. For the rates `example₃`,
+`R0 = 152 / 133 = 8 / 7 > 1` and there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
 solutions which start arbitrarily close to the equilibrium reach that distance. Hence `ThresholdLaw` is false.
 Nothing is claimed about the size of that distance or about what these solutions do later. -/
 theorem three_stages_unstable :

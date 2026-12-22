@@ -5,16 +5,16 @@ version: "v0.4"
 project:
   name: "A global threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
-    When immunity fades, recovered people become susceptible again, and an infection can return. If several cities
-    infect each other, does the epidemic settle at a fixed level, or can it oscillate forever? We prove in Lean 4 with
-    Mathlib that it settles in an SIRS model (susceptible, infected, immune, susceptible) with finitely many cities,
-    constant births, separate death rates for the three groups, vaccination of the susceptible, and a saturating
+    When immunity fades, recovered people become susceptible again. If several cities infect each other, does such an
+    epidemic settle at a fixed level, or can it oscillate forever? For multi-group models in mathematical epidemiology
+    this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured the answer for the
+    network SIRS model. We prove in Lean 4 with Mathlib that the epidemic settles, in a larger model with finitely many cities,
+    constant births, separate death rates for susceptible, infected and immune people, vaccination, and a saturating
     infection rate for every pair of cities. All rates may differ between the cities.
 
     The basic reproduction number R0 decides the outcome. If R0 <= 1, the disease-free state is stable and every
-    solution converges to it. If R0 > 1, there is exactly one endemic equilibrium; it is stable, every solution with an
-    infection at the start converges to it, and we give a strict Lyapunov function. Existence and uniqueness of
-    solutions are proved as well.
+    solution converges to it. If R0 > 1, there is exactly one endemic equilibrium; it is stable, and every solution with
+    an infection at the start converges to it. Existence and uniqueness of solutions are proved as well.
 
     We assume that the matrix of infection rates is nonnegative and irreducible, that recovery and loss of immunity have
     positive rates, and that solutions start from nonnegative values. Infected and immune people die at least as fast as
@@ -22,10 +22,11 @@ project:
     Cities without births have no deaths either, and their population is normalised to 1. Each saturation curve has a
     positive finite slope at zero and never falls, and its ratio to the number of infected people never rises.
 
-    Without births, deaths, vaccination and saturation this is the network SIRS model of Gatti and Como (2026), which
-    is also treated in its original form. They proved the case R0 <= 1 and, for R0 > 1, existence, uniqueness and local
-    stability of the endemic equilibrium. They conjectured convergence from every infected start, and proved it for
-    matrices of rank one with equal recovery rates.
+    The proof for R0 > 1 gives a strict Lyapunov function. For the model of Gatti and Como, which is also treated
+    in its original form, it combines known logarithmic terms with known weights between the cities. The larger model
+    needs a further term in our proof and, for each city, an inequality that is the main work. For their model, Gatti
+    and Como proved the case R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic
+    equilibrium, but convergence to it only for matrices of rank one with equal recovery rates.
 
     Three further theorems prove the same behaviour with several stages, but without vaccination, saturation or deaths
     from the disease: any number of stages of infection, if the recovery rate is the same in all stages of a city; two
@@ -145,6 +146,16 @@ sources:
       Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
       asks whether it is needed. SIRS.threshold shows that it is not, if infection is proportional to the number of
       susceptible people and immunity is lost at a positive rate. Incidence nonlinear in the susceptible is not covered.
+  - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
+    authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
+    id: "doi:10.1007/s12190-026-02864-2"
+    type: paper
+    location: "J. Appl. Math. Comput. 72 (2026), 212"
+    relationship: background
+    note: >-
+      Several groups whose contacts depend on the current group sizes. Without deaths from the disease, global stability for
+      R0 > 1 is proved under an additional condition; the case without it is called unsolved. SIRS.threshold does not settle
+      that question: it applies only to the limiting system with constant group sizes.
   - title: "Analysis of a general multi-group reaction-diffusion epidemic model with nonlinear incidence and temporary acquired immunity"
     authors: ["Y. Luo", "L. Zhang", "Z. Teng", "T. Zheng"]
     id: "doi:10.1016/j.matcom.2020.11.002"
@@ -156,7 +167,7 @@ sources:
       no further condition. The exact hypotheses are not known to us. The paper may anticipate SIRS.threshold in
       whole or in part.
   - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
-    authors: ["Nyamoradi", "Allali", "Ahmad"]
+    authors: ["Nemat Nyamoradi", "Karam Allali", "Bashir Ahmad"]
     id: "doi:10.22034/cmde.2025.64267.2901"
     type: paper
     location: "Comput. Methods Differ. Equ. 14 (2026), 908-918"
@@ -183,7 +194,7 @@ sources:
       Known to us through later papers. One population with a chain of immune stages: oscillations can arise from three
       stages on. SIRS.three_stages_unstable is a formal proof of an instance of this known phenomenon.
   - title: "Global stability in cyclic epidemic models with disease fatalities"
-    authors: ["Thieme", "P. van den Driessche"]
+    authors: ["Horst R. Thieme", "P. van den Driessche"]
     id: "doi:10.1090/fic/021/38"
     type: paper
     location: "Fields Inst. Commun. 21 (1999), 459-472"
@@ -316,6 +327,8 @@ review:
     pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
     stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was
     written after that and read by the same session (pruefungen/pr-087.md); later changes to these texts were read by another session (pruefungen/pr-093.md).
+    Another session tried to refute the package as a sceptical referee. It found no error in the statements or proofs and asked
+    for corrections in the texts, which were made (pruefungen/palomar-red-team.md, in German).
     GPT 6.2 Sol found no error in the eight statements, compared SIRS.threshold_basic with the paper of Gatti and Como, and recomputed
     the derivative of V in the basic model and the instability of the example with three stages. It asked for corrections in
     the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). That reading did not check the proofs.
