@@ -1,0 +1,1 @@
+births: condition holds in 29 networks (14 with d i* > b somewhere), spread of the ends 1.7e-16; fails in 51, spread 4.4e-16

@@ -14,8 +14,8 @@ bei R0 ≤ 1 stirbt die Infektion aus. Beliebig viele Städte, beliebige Raten.
 | SIRS mit Geburten, SEIRS, zwei ansteckende Stadien mit κ ≤ γ, dazu Typ II aus [IV] | **Ja**, unter Bedingung (S), sonst ohne neue Voraussetzung |
 | Schwächste Bedingung, **eine** SIRS-Stadt | Bedingung (C), etwas schwächer als (S). Sie reicht. Ist sie irgendwo verletzt, gibt es Raten mit einem instabilen Gleichgewicht |
 | Schwächste Bedingung, **viele** SIRS-Städte | Bedingung (C2) reicht für Stabilität gegen kleine Störungen und ist dafür scharf. **Ob sie für alle Verläufe reicht, ist offen** |
-| Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe nur unter (X), **sonst offen** |
-| Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen auch sonst, wenn f und g im Gleichgewicht differenzierbar sind und f' dort nicht überall 0 ist. **Rest offen, kein Gegenbeispiel gefunden** (Abschnitt 6b) |
+| Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe hier nur unter (X). **Inzwischen für jedes steigende f, ohne (X):** `verallgemeinerung/allgemeines-f/SATZ.md` |
+| Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen auch sonst, wenn f und g im Gleichgewicht differenzierbar sind und f' dort nicht überall 0 ist. Spätere Texte zeigen mehr, **ein Rest bleibt offen, kein Gegenbeispiel gefunden** (Tabelle in Abschnitt 6b) |
 | Ansteckung stärker als proportional | **Nein im Allgemeinen.** Exakte Beispiele mit mehreren Gleichgewichten und mit Schwingungen |
 
 ## 2. Modell und Bedingungen
@@ -205,18 +205,21 @@ x' = a(1 − x) − J + δz, y' = J − ry, z' = γy − dz, J = f(x)F. Die Summ
 
 ### Was das für die offene Frage heißt
 
+**Nachtrag 22.12.2026:** Zwei spätere Texte beantworten mehr, als dieser Abschnitt zeigt. Die Tabelle ist entsprechend ergänzt, Sätze und Beweise hier sind unverändert. **[AF]** ist `verallgemeinerung/allgemeines-f/SATZ.md` (Status behauptet, Handbeweis,
+geprüft in `pruefungen/pr-089.md`), **[HS]** ist `verallgemeinerung/hauptsatz/SATZ.md` (verlangt δ > 0 in jeder Stadt, auch in Lean).
+
 | Fall, immer mit (H), (7), R0 > 1 | Antwort |
 |---|---|
 | f(S) = S, gleiche Sterberaten, alle g | **Ja, (H) reicht.** (H\*) ist unnötig |
-| f(S) = S, verschiedene Sterberaten mit (6), alle g | **Ja, wenn (T) in jeder Stadt gilt** (oder (T')). Sonst offen. Dort lief in der Simulation alles ins Gleichgewicht |
-| Allgemeines **glattes** f, gleiche Sterberaten, eine Stadt | Ja, wenn zusätzlich g differenzierbar ist (Satz 4a, bekannt) |
-| Allgemeines **glattes** f, gleiche Sterberaten, Netz | Ja, wenn f (X) erfüllt (Satz 4c), sonst offen. **Bewiesen ist (X) nur für f(S) = S,** für andere f gibt es nur Hinweise auf einem Gitter |
-| Allgemeines f, verschiedene Sterberaten | Nur gegen kleine Störungen: **ja, auch ohne (6)**, wenn f und g im Gleichgewicht differenzierbar sind und dort f_k' > 0 in mindestens einer Stadt ist (Satz 5a). Für alle Verläufe offen |
-| f oder g nur wie in (H), also nicht differenzierbar | Bei f(S) = S gelten die ersten beiden Zeilen auch dann. Bei anderem f ist nur gezeigt, dass es genau ein endemisches Gleichgewicht gibt |
+| f(S) = S, verschiedene Sterberaten mit (6), alle g | **Ja.** Hier gezeigt, wenn (T) oder (T') in jeder Stadt gilt, **ohne diese Bedingungen in [HS]**, dort mit δ > 0 in jeder Stadt |
+| Allgemeines f, gleiche Sterberaten, eine Stadt | **Ja** nach [AF]. Hier gezeigt für glatte f und g (Satz 4a, bekannt) |
+| Allgemeines f, gleiche Sterberaten, Netz | **Ja, für jedes f, nach [AF].** (X) ist dafür unnötig. Hier gezeigt nur für glattes f mit (X) (Satz 4c), und bewiesen ist (X) nur für f(S) = S |
+| Allgemeines f, verschiedene Sterberaten | Nur gegen kleine Störungen: **ja, auch ohne (6)**, wenn f und g im Gleichgewicht differenzierbar sind und dort f_k' > 0 in mindestens einer Stadt ist (Satz 5a). Für alle Verläufe: ja, wenn die Raten (A) und (D) aus [AF] erfüllen, **sonst offen** |
+| f oder g nur wie in (H), also nicht differenzierbar | Alle Aussagen aus [AF] und [HS] gelten auch dann. Die Sätze 4 und 5(a) hier verlangen bei anderem f Differenzierbarkeit |
 | Gegenbeispiel unter (H) | **Keines gefunden.** Ein zweites endemisches Gleichgewicht gibt es nie. Sind f und g im Gleichgewicht differenzierbar, hat es keinen Eigenwert mit positivem Realteil. Stabil ist es nachweislich, wenn dazu f_k' > 0 in mindestens einer Stadt ist |
 | Läse man „g(I)/I steigt“ | Nein, Beispiele A und B aus Abschnitt 7. Das ist aber nicht (H) |
 
-„Glatt“ heißt wie in Satz 4: f stetig differenzierbar mit f' > 0. (H) allein verlangt das nicht. **Im Netz ist die Frage für alle Verläufe also bisher nur für f(S) = S beantwortet,** und auch dort bei verschiedenen Sterberaten nur unter (T) oder (T').
+„Glatt“ heißt wie in Satz 4: f stetig differenzierbar mit f' > 0. (H) allein verlangt das nicht. **Im Netz offen ist damit für alle Verläufe noch:** allgemeines f bei verschiedenen Sterberaten, wenn (A) oder (D) aus [AF] verletzt ist, und f(S) = S ohne (6), soweit weder [AF] noch die Bedingung (K) aus [HS] greift.
 
 Satz 4 ist für Summe 1 bewiesen. Bei gleichen Sterberaten strebt die Summe gegen 1, und der Schluss am Ende dieses Abschnitts überträgt das Ergebnis.
 

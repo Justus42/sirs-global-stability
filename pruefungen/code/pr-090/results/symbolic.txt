@@ -1,0 +1,28 @@
+ok   (1) s' 
+ok   (1) i' 
+ok   (1) rho' 
+ok   (2) N'/N 
+ok   (2) L 
+ok   S' = La - mu S - (d delta/gamma) z 
+ok   equilibrium J = nu* + delta rho* - mu s* 
+ok   (3) rho_0 = z0/(S - d z0/gamma) 
+ok   (3) rho_0 = 1 at the stated S 
+ok   (3) rho_0(S*) = rho* 
+ok   (6) with (5) 
+ok   (6) with k0 + 1/10 in U only (control, must not hold)
+ok   step 2, item 1 (D_1) 
+ok   step 2, item 2 (D_2) 
+ok   step 2, item 3 (D) 
+ok   (6) with (8), d = 0 
+ok   (8) with the last term dropped (control, must not hold)
+ok   (6) with (9), births 
+ok   (9) with e instead of e - delta i* (control, must not hold)
+ok   births: at the equilibrium rho' = 0 
+ok   births: at the equilibrium s' = 0 
+ok   step 4: (q-1)(1/si-1/q) + (1-c)^2 is a square 
+ok   step 4: h(c^2) = (1-c)^2 + 2 h(c) 
+ok   step 6: h(t) - t/2 + ln 2 = h(t/2) 
+ok   section 6: phi' = h(v)/v^2 
+ok   section 6: d/dv [h(1/v) - h(v)] = -(v-1)^2/v^2 
+ok   section 5: bound for i' 
+all as expected: True 27

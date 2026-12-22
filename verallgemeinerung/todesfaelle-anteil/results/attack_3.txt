@@ -1,0 +1,1 @@
+seed 3  250 minimisations, smallest D/(J+A), 60 digits: 5.2632e-22  negative: 0

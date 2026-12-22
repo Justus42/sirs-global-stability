@@ -9,13 +9,14 @@ Infizierte sterben zusätzlich mit Rate d_i ≥ 0, die Stadtgröße N_i = x_i + 
 
 | Modell, beliebig viele Städte | Ansteckung nach Anzahl, x_i Σ W_ij y_j | Ansteckung nach Anteil, x_i Σ W_ij y_j/N_j |
 |---|---|---|
-| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global offen** |
-| **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), sonst offen |
+| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** **Ja, ohne Zusatzbedingung.** Lokal hier (Abschnitt 5), global in `verallgemeinerung/todesfaelle-anteil/SATZ.md` |
+| **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), nach `todesfaelle-anteil/SATZ.md`, Abschnitt 6, schon falls d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)). Sonst offen |
 
 - Satz 1 erlaubt beliebig große d_i und **drei verschiedene Sterberaten** für Empfängliche, Infizierte und Immune, μ_1, μ_2, μ_3. Ist μ_1 ≤ min(μ_2, μ_3), gilt er ohne weitere Bedingung. Sonst
   verlangt er Bedingung (A) aus Abschnitt 2. Außerhalb von (A) ist das Gleichgewicht eindeutig und lokal stabil, global ist die Frage offen.
 - **Warum Modell D scheitert:** Gibt es mehr Geburten als natürliche Todesfälle (b_i > μ_i), dann wächst dort jede Stadt ohne Infektion unbegrenzt, nur die Krankheit begrenzt sie. Stecken sich Menschen mehr bei der anderen Stadt an als in der eigenen, dann
   drückt die Stadt mit mehr Infizierten die andere immer weiter herunter und wächst selbst davon.
+- **Nachtrag vom selben Tag:** Die Verweise auf `todesfaelle-anteil` in der Tabelle sind später dazugekommen. Status auch dort: behauptet, Prüfung in `pruefungen/pr-090.md`.
 - d_i ≤ b_i in Satz 2 ist streng: Die Sterberate durch die Krankheit darf höchstens so groß sein wie die Geburtenrate. Hinweise auf ein Scheitern ohne die Bedingung fand ich nicht.
 
 ## 2. Modell I und Satz 1
@@ -219,8 +220,8 @@ Realteil² ≥ (μ + F')² − 2(μ + F')ω²/r + ω⁴/r² ,     Imaginärteil�
 
 Es ist F(1 − q) = (d + μ + γμ/e) y*/x* > d y*/N* = a. Also |H(iω)| < 1. H geht im Unendlichen gegen 0, nach dem Maximumprinzip ist |H| < 1 für Re λ ≥ 0. Schluss wie bei Satz 2. ∎
 
-**Global ist C offen.** Dafür spricht (nur Hinweise): 60 simulierte Netze liefen alle ins Gleichgewicht. Eine lineare Optimierung fand in 11 von 11 Fällen auf den gezogenen Zuständen eine Funktion Ψ(z, S), mit der
-V = Σ c[G(x) + G(y) + Ψ] fällt. Einmal war die Reserve sehr klein. Eine Formel für Ψ fehlt. Die naheliegenden Ansätze stehen in `versuche/todesfaelle-funktionen.md`.
+**Global:** inzwischen gelöst in `verallgemeinerung/todesfaelle-anteil/SATZ.md` (behauptet). Stand vor diesem Beweis, nur Hinweise: 60 simulierte Netze liefen alle ins Gleichgewicht. Eine lineare Optimierung fand in 11 von 11 Fällen auf den gezogenen Zuständen eine Funktion Ψ(z, S), mit der
+V = Σ c[G(x) + G(y) + Ψ] fällt. Einmal war die Reserve sehr klein. Eine Formel für Ψ fehlte damals. Die naheliegenden Ansätze stehen in `versuche/todesfaelle-funktionen.md`.
 
 ## 6. Modell D: exaktes Gegenbeispiel
 
@@ -306,12 +307,12 @@ Vor dem Beweis habe ich in Modell I nach Gegenbeispielen gesucht. Instabile Glei
 - **Satz 1: ja, nach einer Prüfung.** Mittlerer bis hoher Aufwand. E ≥ 0 braucht nur lineare Interpolation und ln t ≤ t − 1. Unangenehm sind die Fallunterscheidungen in Φ und der Knick bei n = 1. Neu
   gegenüber `lean/SIRS/Demography/` sind veränderliche Stadtgröße, Existenz ohne feste Summe und Städte mit ε = 0. Mit d_i > 0 und η_i ≥ 0 überall entfällt Schritt 6.
 - **Gegenbeispiel D: ja, geringer Aufwand**, falls nur „das Polynom hat eine positive Nullstelle“ verlangt ist.
-- **Satz 2: vorerst nein.** Die Bedingung d ≤ b ist vermutlich nicht nötig.
+- **Satz 2: vorerst nein.** Die Bedingung d ≤ b ist nicht nötig (Tabelle in Abschnitt 1).
 
 ## 10. Schwache Stellen
 
 1. Gelesen hat die Beweise nur ein Prüfer desselben Modells, das kann dieselben blinden Flecken haben. Beim nächsten Lesen zuerst angreifen: Schritt 2 (Ende 1/D = 1/X), Schritt 4 und in Schritt 7 den Knick und Punkt 3.
 2. Dass Satz 1 ohne die Bedingung von 2013 auskommt, ist ein Grund, besonders misstrauisch zu prüfen.
 3. Existenz und Eindeutigkeit der Lösungen, Perron-Frobenius, Eigenschaften der ω-Grenzmenge, der Satz über hintereinandergeschaltete Systeme und die stabile Mannigfaltigkeit sind benutzt, nicht bewiesen.
-4. Offen: Modell C global, Modell B mit d > b global, Modell I außerhalb von (A) global, nichtlineare Ansteckung. Wanderung zwischen Städten, Latenzzeit und μ = 0 sind nicht behandelt.
+4. Offen: Modell B außerhalb der Bedingung in der Tabelle in Abschnitt 1, Modell I außerhalb von (A) global, nichtlineare Ansteckung. Wanderung zwischen Städten, Latenzzeit und μ = 0 sind nicht behandelt.
 5. Nicht untersucht ist, wie schnell sich das Gleichgewicht einstellt.
