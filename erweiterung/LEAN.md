@@ -79,7 +79,62 @@ In `Example.lean`: drei Städte im gerichteten Ring, W_12 = 2, W_23 = 4, W_31 = 
 - `ringBirths`: γ = (1, 2, 3), μ = (1/2, 1/50, 0). R0 > 1, es gibt ein stabiles Gleichgewicht mit Infektion.
 - `ringBirthsCritical`: γ = (1, 3, 6), μ = (1, 1, 0). R0 ist **genau 1**, jede zulässige Lösung läuft zum krankheitsfreien Zustand.
 
-**Lücken: keine bekannt.** Kein `sorry`, keine Zusatzannahme. `#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`.
-Vorhandene Definitionen und Sätze sind unverändert.
+## B. SEIRS: Latenzzeit, mit oder ohne Geburten
+
+**Satz** (`SIRS.Latency.thresholdTheorem` in `lean/SIRS/Latency/Main.lean`, Wortlaut in `Statement.lean`).
+
+Modell, für jede Stadt i, mit x + a + y + z = 1. a heißt „latent“: angesteckt, aber noch nicht ansteckend.
+
+```
+x_i' = μ_i (1 − x_i) + δ_i z_i − x_i Σ_j W_ij y_j
+a_i' = x_i Σ_j W_ij y_j − (α_i + μ_i) a_i
+y_i' = α_i a_i − (γ_i + μ_i) y_i
+z_i' = γ_i y_i − (δ_i + μ_i) z_i
+```
+
+Voraussetzungen, mehr nicht: 1 und 2 wie in A, alle α_i, γ_i, δ_i > 0, alle μ_i ≥ 0. Alle Raten dürfen je Stadt verschieden sein.
+
+R0 ist der Spektralradius der Matrix K mit **K_ij = W_ij α_j / ((α_j + μ_j)(γ_j + μ_j))**, über den komplexen Zahlen.
+„Zulässig“ heißt x, a, y, z ≥ 0 in jeder Stadt. „Mit Infektion“ heißt a_i ≠ 0 **oder** y_i ≠ 0 in mindestens einer Stadt. „Krankheitsfrei“ heißt x = 1, sonst alles 0.
+
+Die Folgerungen sind Wort für Wort dieselben wie in A (`ThresholdLaw`), mit diesen Bedeutungen. Abstand ist die größte Abweichung eines a_i, y_i oder z_i.
+
+### Der Satz über V
+
+`SIRS.Latency.exists_lyapunov_function`. Voraussetzungen wie oben und ein zulässiges Gleichgewicht e = (x*, a*, y*, z*) mit Infektion.
+
+Es gibt c_i > 0, sodass die Matrix c_i x_i* W_ij y_j* gleiche Zeilen- und Spaltensummen hat. Für **jedes** solche c hat
+
+```
+V = Σ_i c_i [ G(x_i) + G(a_i) + (α_i + μ_i + δ_i z_i*)/α_i · G(y_i) + δ_i (a_i* + y_i*)/(δ_i + μ_i) · G(z_i) ]
+```
+
+dieselben Eigenschaften wie in A, auf allen Zuständen mit x, a, y, z > 0 in jeder Stadt. Die Gewichte sind die aus `SATZ.md`: Wegen (γ + μ) y* = α a* ist
+(B + D a*)/((γ + μ) y*) = c (α + μ + δ z*)/α. Die Formel für V' steht in `Latency.Vdot_eq`.
+
+### Beweis
+
+| Schritt | Lean, Ordner `lean/SIRS/Latency/` |
+|---|---|
+| Gleichgewichte und R0 aus dem Modell ohne Latenzzeit, über (a, y, z) ↦ (y, a + z) | `Reduction.lean` |
+| Existenz, Eindeutigkeit, Infektion sofort überall | `Dynamics.lean` |
+| Schritt 3 des Handbeweises, R > 0 außer im Gleichgewicht | `loss_pos`, die Abschätzung selbst ist `coupling_lt` (`LyapunovV.lean`) |
+| Formel für V', V' < 0 | `Vdot_eq`, `Vdot_neg` (`LyapunovV.lean`) |
+| R0 ≤ 1 | `extinction_of_R0_le_one` (`Main.lean`) |
+
+Abweichungen vom Handbeweis: Fall 2 von Schritt 3 läuft über 2 ln ρ < ρ − 1/ρ statt über die Funktionen A und E. Bei R0 ≤ 1 fällt das Maximum von a_i(1 + a_i)/w_i, y_i/v_i und
+passenden Vielfachen von z_i. Der Faktor 1 + a_i ist für R0 = 1 nötig, sonst kann das Maximum stehen bleiben.
+
+### Beispiele
+
+In `Example.lean`, derselbe Ring, α = (1/2, 1, 2), δ = 1/100:
+
+- `ringLatent`: γ = (1, 2, 3), μ = (1/2, 1/50, 0). R0 > 1, es gibt ein stabiles Gleichgewicht mit Infektion.
+- `ringLatentCritical`: γ = (2, 4, 6), μ = 0. R0 ist **genau 1**, jede zulässige Lösung läuft zum krankheitsfreien Zustand.
+
+## Lücken
+
+**Keine bekannt**, weder in A noch in B. Kein `sorry`, keine Zusatzannahme. `#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`.
+Vorhandene Definitionen und Sätze sind unverändert. In den Teilen A und B des Handbeweises ist beim Formalisieren kein Fehler aufgefallen. Teil C ist nicht formalisiert.
 
 Prüfen: `cd lean && lake exe cache get && scripts/check.sh`
