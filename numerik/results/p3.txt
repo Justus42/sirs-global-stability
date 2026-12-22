@@ -1,0 +1,72 @@
+{
+ "symbolic (max value, stationary+concave, identical at z*)": [
+  true,
+  true,
+  true
+ ],
+ "exact V'>0 at the critical state (hits, trials)": [
+  500,
+  500
+ ],
+ "identical cities, exact example": {
+  "W": "[[5,5],[5,5]]",
+  "gamma": "1",
+  "delta": "1/100",
+  "x_star": "1/10",
+  "y_star": "9/1010",
+  "y": [
+   "1/1000000",
+   "37/200000000"
+  ],
+  "z": [
+   "71/100",
+   "99/100"
+  ],
+  "Vdot_exact_positive": true,
+  "Vdot": 0.00426478272258901
+ },
+ "different cities, moderate": {
+  "pairs": 200,
+  "positive": 200
+ },
+ "identical cities, moderate": {
+  "pairs": 200,
+  "positive": 12,
+  "sufficient_condition": 1,
+  "of_these_positive": 1,
+  "other_weights_found": 200
+ },
+ "different cities, wide": {
+  "pairs": 200,
+  "positive": 199
+ },
+ "identical cities, wide": {
+  "pairs": 200,
+  "positive": 78,
+  "sufficient_condition": 58,
+  "of_these_positive": 58,
+  "other_weights_found": 149
+ },
+ "different cities, slow": {
+  "pairs": 200,
+  "positive": 200
+ },
+ "identical cities, slow": {
+  "pairs": 200,
+  "positive": 132,
+  "sufficient_condition": 114,
+  "of_these_positive": 114,
+  "other_weights_found": 106
+ },
+ "different cities, extreme": {
+  "pairs": 200,
+  "positive": 194
+ },
+ "identical cities, extreme": {
+  "pairs": 200,
+  "positive": 112,
+  "sufficient_condition": 93,
+  "of_these_positive": 93,
+  "other_weights_found": 115
+ }
+}

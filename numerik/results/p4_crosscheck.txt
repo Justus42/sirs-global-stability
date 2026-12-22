@@ -1,0 +1,2 @@
+example: smallest sum 0.004499, random weights surviving: 0 of 3000
+identical: smallest sum 0.001386, random weights surviving: 0 of 3000
