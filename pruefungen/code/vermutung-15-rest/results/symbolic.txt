@@ -1,0 +1,28 @@
+equilibrium, S' = 0: True
+equilibrium, A' = 0: True
+equilibrium, I' = 0: True
+equilibrium, R' = 0: True
+S + A + I + R stays 1: True
+R0 = X0/x*: True
+q = beta_I y*/(beta_A a* + beta_I y*): True
+(5) x*/a* = T/(R0-1): True
+(3) A g (G-T): True
+x' = A (X0 - x) - delta (a+y) - J: True
+step 0: L' = r(R0-1)a + (x-X0)(beta_A a + beta_I y): True
+V0'/B = sigma eps + q W: True
+v^ = eps + (1+eps) w: True
+(4) S' = -B (sigma eps + R): True
+V'/B = -(1-q) R - q (R - W): True
+circle: 2 Delta = 4 - (T-2)^2 - (G-2)^2: True
+(6): True
+R as sum of squares: True
+case 1: True
+case 2 (X = -t): True
+case 2, W: True
+case 3, W: True
+case 3, Q: True
+case 4, F(1) = TG/2: True
+case 4, K(f,1): True
+case 4, interior minimum: True
+case 4, value at f = h: True
+case 4, psi in z: True

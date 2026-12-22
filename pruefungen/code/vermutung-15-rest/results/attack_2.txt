@@ -1,0 +1,3 @@
+theorem: V' >= 0 (exact sign) for 0 of 2110 rate sets
+control, rates outside (B): V' >= 0 (exact sign) for 766 of 2110 rate sets
+control, x > X0: V' >= 0 (exact sign) for 10 of 1684 rate sets
