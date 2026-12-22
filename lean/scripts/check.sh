@@ -26,8 +26,13 @@ echo "== 3. axiom audit"
 audit "${modules[@]}"
 
 echo "== 4. kernel replay"
-# One module at a time: replaying all at once peaked at 9 GB and took a GitHub runner down.
+# `leanchecker SIRS` would mean "SIRS and everything below it, all at once". That needs over 7 GB and
+# took a GitHub runner down. So replay the submodules one by one; the root may only contain imports.
+if grep -vE '^(import SIRS\.[A-Za-z0-9_.]+)?$' SIRS.lean; then
+  echo "FAIL: SIRS.lean may only contain imports"; exit 1
+fi
 for m in "${modules[@]}"; do
+  [ "$m" = SIRS ] && continue
   replay "$m"
   echo "kernel accepts $m"
 done
