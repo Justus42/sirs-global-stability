@@ -31,6 +31,7 @@ verschiedenen Raten verbunden sind. Dazu kommen die ausdrückliche Funktion V un
 **Leseweg bei Thieme, van den Driessche.** Gelesen ist der vollständige ausgelesene Text der Autorenfassung (15 Seiten), abgerufen über das Werkzeug alphaXiv, nicht das PDF selbst und nicht die Druckfassung. Der Text hat Zeichenfehler,
 zum Beispiel erscheint das ε der zusätzlichen Sterberate als ≤. Seiten der Autorenfassung: Aussage über n = 1, 2 in der Einleitung S. 3, Voraussetzungen S. 7, Kriterium (Proposition 3.1) und Verweis auf Theorem 3.1 von Stech, Williams S. 9,
 Corollary 4.1 S. 11, Theorem 5.1 S. 13 (Modell S. 12), Theorem 6.1 S. 15 (Modell S. 14).
+**Nur eine Sitzung hat diesen Text gelesen.** Eine zweite konnte die Angaben nicht am Original vergleichen, weil der Host dort gesperrt ist.
 
 **Unser Fall ohne Geburten** folgt nicht aus Theorem 6.1, denn es verlangt μ > 0. Er stützt sich auf die Aussage in der Einleitung (S. 3) und auf das Kriterium, das dort Stech, Williams 1981 zugeschrieben wird.
 
