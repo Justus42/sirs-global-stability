@@ -288,16 +288,19 @@ Stand der Literaturprüfung vom 22.12.2026, Einzelheiten in `literatur/2026-12-2
 
 | Aussage hier | Stand |
 |---|---|
-| Satz 1, eine Stadt | **bekannt**, bei Thieme und van den Driessche sogar mit Geburten und Todesfällen |
+| Satz 1, eine Stadt | **bekannt** nach der Einleitung von Thieme und van den Driessche (S. 3) und nach dem Kriterium, das sie Stech und Williams 1981 zuschreiben. Ihr Theorem 6.1 behandelt den Fall **mit** Geburten (μ > 0), unser Fall folgt daraus nicht |
 | Satz 1, Netze (ohne Geburten und Todesfälle) | nichts gefunden. An der Grenze zwischen zwei und drei Stufen **könnte nur das neu sein**, dazu die Funktion V. Kein Nachweis von Neuheit |
 | Satz 2, drei Stufen | Phänomen **bekannt seit 1981**. Unser Beispiel mit ganzen Zahlen bestätigt es |
 | Satz 3 | **im Kern bekannt:** Teil 1 ist Theorem 2.1 bei Stech und Williams, Teil 2 im Wesentlichen ihr Theorem 3.1. Der Wert Θ_3 = 324 stand in keiner gesehenen Quelle, folgt aber direkt aus ihrer Bedingung |
 | Satz 4 | in einer kurzen früheren Suche nichts gefunden, in der neuen Notiz nicht eigens behandelt |
 | Zwei-Städte-Beispiel (Abschnitt 5) | nicht geklärt. Brauer, van den Driessche, Wang 2008 ([doi](https://doi.org/10.1016/j.mbs.2008.05.001)) behandeln Schwingungen bei verbundenen Orten, davon ist nur der Titel bekannt |
 
-**Im Original gelesen (arXiv, bei Thieme und van den Driessche die Autorenfassung, gelesen vom Literatur-Thread):**
+**Nur von einer Sitzung gelesen, als ausgelesener Text der Autorenfassung (mit Zeichenfehlern, nicht das PDF, nicht die Druckfassung):**
 - Thieme, van den Driessche 1999, „Global stability in cyclic epidemic models with disease fatalities“, Fields Inst. Commun. 21, 459–472 ([doi](https://doi.org/10.1090/fic/021/38),
-  [Autorenfassung](https://math.la.asu.edu/~thieme/rev17f.pdf)): eine Stadt. Die Einleitung nennt die globale Stabilität für eine und zwei Stufen als bekannt. Theorem 6.1 beweist sie für zwei Stufen mit Geburten und Tod in jeder Stufe, ohne Zusatzbedingung.
+  [Autorenfassung](https://math.la.asu.edu/~thieme/rev17f.pdf)): eine Stadt. Die Einleitung nennt die globale Stabilität für eine und zwei Stufen als bekannt (S. 3). Theorem 6.1 (S. 15) beweist sie für zwei Stufen mit Geburten und Tod
+  in jeder Stufe, ohne weitere Bedingung an die Raten. Geburten sind dabei vorausgesetzt (μ > 0).
+
+**Im Original gelesen (arXiv):**
 - Gonçalves, Abramson, Gomes, [arXiv 0912.1250](https://arxiv.org/abs/0912.1250): eine Stadt, Gamma-verteilte Dauern, gleiche Art von charakteristischer Gleichung, Schwingungen. Dort steht, jeder Formparameter der Immunität
   über 1 könne Schwingungen erlauben. Das passt nur zu Satz 3, wenn auch die Ansteckungsdauer nicht exponentiell ist (Formparameter 2 ist unser m = 2). Der Prüfer hat den Volltext nachgesehen und stützt diese Lesart.
 - Nevermann, Gros, [arXiv 2411.02146](https://arxiv.org/abs/2411.02146): eine Stadt, Einfluss der Verteilung der Immunitätsdauer auf Schwingungen, auch Erlang.

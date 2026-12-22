@@ -10,9 +10,10 @@ Der Handbeweis für R0 > 1 steht in `verallgemeinerung/immunstufen/SATZ.md`, Sat
 > Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem stark zusammenhängenden Netz mit beliebigen Raten genügen, und geben eine Lyapunov-Funktion an.
 
 - **Die Grenze zwischen zwei und drei Stufen ist also keine neue Entdeckung.** Das Gegenbeispiel unten bestätigt ein bekanntes Phänomen, mit ganzen Zahlen und in Lean.
-- **Bei einer Stadt ist sogar mehr bekannt als hier:** Theorem 6.1 bei Thieme und van den Driessche gilt für zwei Stufen auch mit Geburten und Todesfällen. Unser Satz hat keine.
+- **Eine Stadt ohne Geburten, also unser Fall:** Dass er bekannt ist, stützt sich auf zwei Stellen bei Thieme und van den Driessche: die Aussage in der Einleitung (S. 3) und das Kriterium, das sie Stech und Williams 1981 zuschreiben.
+- **Eine Stadt mit Geburten:** Das beweist dort Theorem 6.1 für zwei Stufen, auch mit Todesfällen in jeder Stufe. Es setzt Geburten voraus (μ > 0), unser Fall folgt daraus also nicht. Unser Satz enthält umgekehrt keine Geburten.
 - **Neu sein könnte nur, dass zwei Stufen auf jedem Netz genügen**, dazu die Funktion V und der Beweis in Lean. Dazu wurde nichts gefunden. Das ist kein Nachweis von Neuheit.
-- **Quellenlage:** Die beiden Arbeiten von 1981 sind **nur aus zweiter Hand** bekannt, über andere Arbeiten. Die Arbeit von 1999 hat der Literatur-Thread in der Autorenfassung gelesen.
+- **Quellenlage:** Die beiden Arbeiten von 1981 sind **nur aus zweiter Hand** bekannt, über andere Arbeiten. Die Arbeit von 1999 hat nur eine Sitzung gelesen, und zwar als ausgelesenen Text der Autorenfassung mit Zeichenfehlern, nicht das PDF und nicht die Druckfassung.
 
 Fundstellen, Suchweg und Lücken: `literatur/2026-12-22_kernergebnisse.md`, Abschnitt 2.
 
@@ -129,7 +130,7 @@ und dass es dauerhaft schwingt. Dass ab drei Immunstufen Schwingungen möglich s
 
 ## Offen und Lücken
 
-- **Geburten und Todesfälle (μ_i > 0) sind hier für Netze offen.** Für eine Stadt ist der Fall bekannt (Thieme, van den Driessche 1999, Theorem 6.1). Gleichgewichte und R0 ≤ 1 gingen vermutlich ohne Mühe mit (nicht ausgeführt). Bei R0 > 1 trägt die Funktion V nicht einfach herüber: Von Hand bleibt ein gemischtes Glied mit
+- **Geburten und Todesfälle (μ_i > 0) sind hier für Netze offen.** Für eine Stadt ist der Fall μ > 0 bekannt (Thieme, van den Driessche 1999, Theorem 6.1). Gleichgewichte und R0 ≤ 1 gingen vermutlich ohne Mühe mit (nicht ausgeführt). Bei R0 > 1 trägt die Funktion V nicht einfach herüber: Von Hand bleibt ein gemischtes Glied mit
   (x/x* − 1)(z₂/z₂* − 1) übrig. Eine kurze Rechnung (Gleitkomma, eine Stadt, je 1.500 zufällige Ratensätze, nur Hinweis, Skript nicht abgelegt) fand für drei naheliegende Gewichte von G(x) jeweils viele Zustände mit V' > 0.
   Als Kontrolle ergab das Gewicht aus dem Satz bei μ = 0 keinen einzigen. Das spricht gegen diese Gewichte, nicht gegen den Satz mit Geburten.
 - Satz 3 und 4 aus `SATZ.md` und das Zwei-Städte-Beispiel sind nicht formalisiert.
