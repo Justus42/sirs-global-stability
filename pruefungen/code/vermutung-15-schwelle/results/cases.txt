@@ -1,0 +1,7 @@
+ok   sigma w >= 0, not the equilibrium: N >= Q -> unsat
+ok   sigma > 0 > w: N >= Q -> unsat
+ok   sigma < 0 < w, step a: b w - w^2/(1+w) > b^2 with 0 < b <= 1 -> unsat
+ok   sigma < 0 < w, step b: (tau b + X)^2 <= b^2 tau m, X = e w > 0, tau >= m = T+G > 0 -> unsat
+ok   equilibrium: N >= Q -> sat
+ok   control tau = (T+G)/20, T = 5, G = 1/2: N >= Q -> sat
+ok   control G = -1/2, T = 1, tau = T+G: N >= Q -> sat

@@ -1,0 +1,4 @@
+limit 1+T/(T+G) as delta = mu -> 0, nu = kappa = 0, alpha = 1
+  gamma = 1 [1.7717391304347827, 1.9960297776596125, 1.999960002999776]
+  gamma = 0 [1.5, 1.5, 1.5]
+beta_I = 0, a(0) = 0 < y(0): a' = a (beta_A x - r) = 0, so a = 0 for all t although R0 > 1

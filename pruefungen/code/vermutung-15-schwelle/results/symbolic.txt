@@ -1,0 +1,22 @@
+ok   equilibrium x*=X0/R0, a*=(X0-x*)/T, y*=al a*/g, equation 1
+ok     the same with bA = 0, equation 1
+ok   equilibrium x*=X0/R0, a*=(X0-x*)/T, y*=al a*/g, equation 2
+ok     the same with bA = 0, equation 2
+ok   equilibrium x*=X0/R0, a*=(X0-x*)/T, y*=al a*/g, equation 3
+ok     the same with bA = 0, equation 3
+ok   equilibrium x*=X0/R0, a*=(X0-x*)/T, y*=al a*/g, equation 4
+ok     the same with bA = 0, equation 4
+ok   sum of the four equations is 0
+ok   tau = T/(R0-1)
+ok   G g = alpha+kappa+gamma+mu-nu
+ok   V0'/B = sigma eps + q W
+ok   u' = -A u + (A-r-de) a - de y, free of q
+ok   y' = al a - g y
+ok   (1) sigma eps + W = sigma v^ + N
+ok   (2) -S1' = B(sigma v^ + Q)
+ok   q = 1: V'/B = N - Q
+ok   eps - v^ = -e w
+ok   numerator of Re H
+ok   lower bound: A(r+de) - de al = (mu+nu) r + de(ka+mu) + A de
+ok   (1-c)^2 - [b w - w^2/(1+w)] = (c(1+w)-1)^2/(1+w)
+failures: 0
