@@ -50,7 +50,11 @@ unendlich wird, wie beim gekoppelten Logarithmus, passt „zulässig und y ≠ 0
 - **Satz 7.** Gültige Raten, R0 > 1, δ_i ≥ ¾ γ_i in beiden Städten. Dann gilt dasselbe, und über Gleichgewicht und Lösungen wird **nichts**
   vorausgesetzt: Beide existieren nach Satz 1 und 3.
 
-**Beispiel:** W = [[1, 2], [1, 4]], γ = (1, 3), δ = (1, 1) erfüllt Satz 6 (in Lean). Satz 7 greift dort nicht, weil δ_2 < ¾ γ_2 ist.
+**Beispiele, beide in Lean, je zwei verschiedene Städte:**
+
+- Satz 6: W = [[1, 2], [1, 4]], γ = (1, 3), δ = (1, 1). Satz 7 greift dort nicht, weil δ_2 < ¾ γ_2 ist.
+- Satz 7: W = [[1, 2], [3, 1]], γ = δ = (3/2, 2).
+
 **Kontrolle:** Für eine Stadt folgt auf demselben Weg die Vermutung vollständig. Dieser Fall ist bekannt.
 
 ## Beweisideen
@@ -91,7 +95,7 @@ In Lean heißen die Städte 0 und 1. Alle Namen in `SIRS`.
 | Satz 5 | `tendsto_of_VStrictlyDecreasing`, `globallyStable_of_VStrictlyDecreasing` | `Dynamics/ClassicalV.lean` |
 | Satz 6 | `twoCity_tendsto`, `twoCity_globallyStable` | `TwoCity/ClassicalConvergence.lean` |
 | Satz 7 | `twoCity_globallyStable_of_rates` | `TwoCity/ClassicalConvergence.lean` |
-| Beispiel, Kontrolle | `Examples.mixed_globallyStable`, `oneCity_conjecture` | `TwoCity/ClassicalConvergence.lean` |
+| Beispiele, Kontrolle | `Examples.mixed_globallyStable`, `Examples.fast_globallyStable`, `oneCity_conjecture` | `TwoCity/ClassicalConvergence.lean` |
 
 „Gültig“ ist `Params.Valid`, „alle Raten ≥ 0“ ist `Params.Nonneg`. `GloballyStable` (in `Model.lean`) heißt: genau ein endemisches Gleichgewicht, und jede
 Lösung mit zulässigem Start und y(0) ≠ 0 läuft dorthin. `GlobalExistence` heißt: Zu jedem zulässigen Start gibt es eine Lösung für alle Zeiten, die zulässig bleibt.
