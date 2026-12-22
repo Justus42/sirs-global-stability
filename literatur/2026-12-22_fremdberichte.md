@@ -63,7 +63,7 @@ Gesucht waren SIRS-artige Modelle mit mehreren Gruppen und Immunitätsverlust. K
 | Erweiterung | Gefunden |
 |---|---|
 | Ansteckung in zwei Stadien, mehrere Gruppen, mit Impfung | Ottaviano u. a., arXiv 2202.02993: global nur unter Bedingungen (siehe Runde 2 und 3) |
-| Zwei Stadien, **eine** Gruppe | Ottaviano u. a., arXiv 2109.05122 [T]: bewiesen für β_A < δ_I (Theorem 14) oder gleiche Raten beider Stadien (Theorem 12). Ohne Bedingung steht es dort als **Conjecture 15**. Ob das Modell von 2023 daran etwas ändert, ist ungelesen |
+| Zwei Stadien, **eine** Gruppe | Ottaviano u. a., arXiv 2109.05122 [T]: bewiesen für gleiche Raten beider Stadien (Theorem 12). Für β_A < δ_I als Theorem 14 veröffentlicht, nach unserer Lesart mit Beweislücke, aber nicht widerlegt (Pull Request 74, Einzelheiten in `2026-12-22_vermutung-15.md`, Abschnitt 2). Ohne Bedingung steht es dort als **Conjecture 15**. Ob das Modell von 2023 daran etwas ändert, ist ungelesen |
 | Sättigung oder allgemeine Ansteckungsrate, mehrere Gruppen | Tang, Teng, Jiang 2015 und Muroya u. a. 2015, beide ungelesen (Abschnitt 3) |
 | Tod durch die Krankheit, mehrere Gruppen | doi 10.1007/s12190-026-02864-2 (2026) [A]: endemische Stabilität nur unter Zusatzbedingung und laut Suchauszug nur ohne Tod durch die Krankheit; der Fall ohne die Bedingung heißt dort offen |
 | Rückfall statt Immunitätsverlust, mehrere Gruppen | Wang u. a. 2014, doi 10.1080/17513758.2014.912682 [T, ohne Formeln]: Immune werden wieder ansteckend, nicht empfänglich. Global unter Annahmen an die Ansteckungsrate. Kein SIRS |
