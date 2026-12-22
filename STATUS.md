@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 läuft. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
+Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 ist beendet. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
 
 **Vorgeschlagene Kernergebnisse** (von Justus noch nicht bestätigt), beide in Lean bewiesen und geprüft:
 
@@ -34,12 +34,12 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
 
 ## Offen
 
-- **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): **nicht entschieden**, der Angriff ist beendet. Drei Teilsätze, alle gegengelesen und „behauptet“:
-  `vermutung-15` (`pr-073`), `vermutung-15-rest` und `vermutung-15-schwelle` (R0 bis zu einer Grenze zwischen 1 und 2). Was offen bleibt, steht in `vermutung-15-schwelle/STAND.md`.
+- **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): **nicht entschieden**, kein Gegenbeispiel gefunden. Vier Teilsätze, alle gegengelesen und „behauptet“:
+  `vermutung-15` (`pr-073`), `vermutung-15-rest`, `vermutung-15-schwelle` (R0 bis zu einer Grenze zwischen 1 und 2) und `vermutung-15-lange-immunitaet` (jedes R0 über 1 bei langer Immunität und nicht zu schneller Impfung, `pr-084`). Was offen bleibt, steht in `vermutung-15-schwelle/STAND.md`.
 - **Mathematik:** Impfung mit Latenzzeit, zwei Immunstufen mit Geburten, zwei Stadien mit κ > γ im Restfall.
 - **Neuheit ist für kein Ergebnis belegt** (`literatur/2026-12-22_kernergebnisse.md`). Der Hauptsatz ist für eine Stadt teilweise bekannt. Für Netze fanden wir nur Sätze unter Zusatzbedingungen.
   Im Volltext ungelesen und möglicherweise vorwegnehmend: Luo u. a. 2021 (wichtigste Lücke), Lahrouz u. a. 2012, Fan u. a. 2018, Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15: Essak und Boukanjime 2023.
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
-- **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Der Palomar-Entwurf (Pull Request 36) wird auf den neuen Hauptsatz umgestellt,
-  die neue Fassung ist noch nicht hochgeladen. Einreichen kann nur Justus.
+- **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Die Palomar-Fassung (`palomar/`, `lean/Challenge.lean`) ist von einer anderen Sitzung gelesen, Lean und Texte bestanden (`pr-036`).
+  Einreichen kann nur Justus.
