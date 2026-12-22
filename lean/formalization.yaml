@@ -14,26 +14,25 @@ project:
     The basic reproduction number R0 decides the outcome. If R0 <= 1, the disease-free state is stable and every
     solution converges to it. If R0 > 1, there is exactly one endemic equilibrium; it is stable, every solution with an
     infection at the start converges to it, and we give a strict Lyapunov function. Existence and uniqueness of
-    solutions are proved as well. Solutions start from nonnegative values, and a city without births has a constant
-    population.
+    solutions are proved as well.
 
-    We assume that the matrix of infection rates is nonnegative and irreducible, and that recovery and loss of immunity
-    have positive rates. Infected and immune people die at least as fast as susceptible people and, where vaccination is
-    faster than recovery, the immune die at most as fast as the infected. As the number of infected people grows, new
-    infections per susceptible person start with a finite slope, never fall, and grow at most in proportion.
+    We assume that the matrix of infection rates is nonnegative and irreducible, that recovery and loss of immunity have
+    positive rates, and that solutions start from nonnegative values. Infected and immune people die at least as fast as
+    susceptible people; where vaccination is faster than recovery, the immune die at most as fast as the infected.
+    Cities without births have no deaths either, and their population is normalised to 1. Each saturation curve has a
+    positive finite slope at zero and never falls, and its ratio to the number of infected people never rises.
 
     Without births, deaths, vaccination and saturation this is the network SIRS model of Gatti and Como (2026), which
     is also treated in its original form. They proved the case R0 <= 1 and, for R0 > 1, existence, uniqueness and local
     stability of the endemic equilibrium. They conjectured convergence from every infected start, and proved it for
     matrices of rank one with equal recovery rates.
 
-    Three separate theorems allow several stages, but no vaccination, saturation or deaths from the disease. The same
-    behaviour holds for any number of stages of infection, if the recovery rate is the same in all stages of a city; for
-    two successive stages of infection, if recovery from the first is at most as fast as from the second, which
-    includes a latent period; and for two successive stages of immunity, without births and deaths. In the first two
-    theorems, an infection at the start must still be able to cause further infections. With three stages of immunity the endemic
-    equilibrium can be unstable. This has been known since Hethcote, Stech and van den Driessche (1981); we give a formal
-    proof for one example with a single city.
+    Three separate theorems, without vaccination, saturation or deaths from the disease, prove the same behaviour for
+    any number of stages of infection with the same recovery rate in all stages of a city; for two successive stages of
+    infection, if recovery from the first is at most as fast as from the second (this includes a latent period); and
+    for two successive stages of immunity, without births and deaths. In the first two, an infection at the start must
+    still be able to cause further infections. With three stages of immunity the endemic equilibrium can be unstable,
+    as has been known since Hethcote, Stech and van den Driessche (1981); we prove this formally for one example.
 
     Novelty is unknown. For one population, corresponding theorems are known. For several, we know proofs only under
     additional conditions, but the literature search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of
