@@ -3,8 +3,8 @@ import SIRS.Model
 /-!
 # The threshold statement
 
-Definitions for the full threshold theorem, and the theorem itself as a `Prop`. Only `SIRS/Model.lean`
-is used. The proof is `thresholdTheorem` in `SIRS/Threshold/Main.lean`.
+Definitions for the full threshold theorem, and the theorem itself as a `Prop`. Only
+`SIRS/Model.lean` is used. The proof is `thresholdTheorem` in `SIRS/Threshold/Main.lean`.
 -/
 
 open Filter Topology
@@ -18,9 +18,9 @@ def diseaseFree (ι : Type*) : State ι := (0, 0)
 
 variable [Fintype ι]
 
-/-- **Lyapunov stability** of the state `e` among admissible states: solutions that start close enough
-to `e` stay as close to `e` as desired for all times `t ≥ 0`. The distance of two states is the largest
-difference of a fraction `y i` or `z i`. -/
+/-- **Lyapunov stability** of the state `e` among admissible states: solutions that start close
+enough to `e` stay as close to `e` as desired for all times `t ≥ 0`. The distance of two states is the
+largest difference of a fraction `y i` or `z i`. -/
 def LyapunovStable (P : Params ι) (e : State ι) : Prop :=
   ∀ ε > 0, ∃ η > 0, ∀ u : ℝ → State ι, P.IsSolution u → (u 0).Admissible → dist (u 0) e < η →
     ∀ t, 0 ≤ t → dist (u t) e < ε
