@@ -12,3 +12,4 @@ import SIRS.Dynamics.ClassicalV
 import SIRS.TwoCity.ClassicalConvergence
 import SIRS.TwoCity.CoupledConvergence
 import SIRS.FastWaning.Example
+import SIRS.Global.Example
