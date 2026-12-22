@@ -1,7 +1,7 @@
 # Todesfälle durch die Krankheit: Läuft bei R0 > 1 jeder Verlauf ins Gleichgewicht?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist
-**nicht** geprüft (Abschnitt 8). Rechnungen in Gleitkomma sind Hinweise, keine Belege. Das Gegenbeispiel ist exakt gerechnet.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer (Claude Opus 5.6 in frischer Sitzung) hat sie am Stand `f71851d` gelesen und keinen
+Fehler gefunden (`pruefungen/pr-057.md`). Seine fünf Hinweise sind danach eingearbeitet, diese Änderungen hat er nicht gelesen. Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 8). Rechnungen in Gleitkomma sind Hinweise, keine Belege. Das Gegenbeispiel ist exakt gerechnet.
 
 ## 1. Antwort
 
@@ -10,11 +10,11 @@ Infizierte sterben zusätzlich mit Rate d_i ≥ 0, die Stadtgröße N_i = x_i + 
 | Modell, beliebig viele Städte | Ansteckung nach Anzahl, x_i Σ W_ij y_j | Ansteckung nach Anteil, x_i Σ W_ij y_j/N_j |
 |---|---|---|
 | **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global offen** |
-| **Geburten b_i N_i** | **Modell D. Nein.** Exaktes Gegenbeispiel mit zwei Städten | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), sonst offen |
+| **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), sonst offen |
 
 - Satz 1 erlaubt beliebig große d_i und **drei verschiedene Sterberaten** für Empfängliche, Infizierte und Immune, μ_1, μ_2, μ_3. Ist μ_1 ≤ min(μ_2, μ_3), gilt er ohne weitere Bedingung. Sonst
   verlangt er Bedingung (A) aus Abschnitt 2. Außerhalb von (A) ist das Gleichgewicht eindeutig und lokal stabil, global ist die Frage offen.
-- **Warum Modell D scheitert:** Ohne Infektion wächst dort jede Stadt unbegrenzt, nur die Krankheit begrenzt sie. Stecken sich Menschen mehr bei der anderen Stadt an als in der eigenen, dann
+- **Warum Modell D scheitert:** Gibt es mehr Geburten als natürliche Todesfälle (b_i > μ_i), dann wächst dort jede Stadt ohne Infektion unbegrenzt, nur die Krankheit begrenzt sie. Stecken sich Menschen mehr bei der anderen Stadt an als in der eigenen, dann
   drückt die Stadt mit mehr Infizierten die andere immer weiter herunter und wächst selbst davon.
 - d_i ≤ b_i in Satz 2 ist streng: Die Sterberate durch die Krankheit darf höchstens so groß sein wie die Geburtenrate. Hinweise auf ein Scheitern ohne die Bedingung fand ich nicht.
 
@@ -153,7 +153,8 @@ Geburten b_i N_i, Ansteckung nach Anteil. Die Anteile (wieder x, y, z genannt, S
 x' = b(1 − x) + δz − x f + d x y ,    y' = x f − (γ + d + b) y + d y² ,    z' = γy − (δ + b) z + d y z ,    f_i = Σ_j W_ij y_j
 ```
 
-**Voraussetzungen:** b, γ, δ > 0, d ≥ 0, W ≥ 0 irreduzibel, R0 = Spektralradius von W_ij/(γ_j + d_j + b_j) > 1.
+**Voraussetzungen:** Die natürliche Sterberate μ_i ist innerhalb einer Stadt für Empfängliche, Infizierte und Immune gleich, sonst hebt sie sich nicht heraus. Drei verschiedene Sterberaten wie in
+Modell I sind hier also nicht abgedeckt, nur der Zuschlag d_i der Infizierten. Weiter b, γ, δ > 0, d ≥ 0, W ≥ 0 irreduzibel, R0 = Spektralradius von W_ij/(γ_j + d_j + b_j) > 1.
 
 **Satz 2.** Es gibt genau ein Gleichgewicht der Anteile mit Infizierten, und es ist stabil gegen kleine Störungen. **Ist d_i ≤ b_i in jeder Stadt**, dann läuft jeder Verlauf der Anteile mit
 mindestens einem Infizierten dorthin.
@@ -223,7 +224,12 @@ V = Σ c[G(x) + G(y) + Ψ] fällt. Einmal war die Reserve sehr klein. Eine Forme
 
 ## 6. Modell D: exaktes Gegenbeispiel
 
-Wie Modell I, aber mit b(x + y + z) statt Λ. Zwei gleiche Städte, b = 2, μ = 1, d = 4, γ = 1, δ = 1, Ansteckung nur durch die andere Stadt: f_1 = (3/5) y_2, f_2 = (3/5) y_1.
+Wie Modell I, aber mit b(x + y + z) statt Λ und mit **b > μ**, also mehr Geburten als natürlichen Todesfällen. Für b ≤ μ gibt es bei d > 0 kein Gleichgewicht mit Infizierten, weil N' = (b − μ)N − d y < 0 wäre.
+
+**Was „Nein“ hier heißt:** Bei b > μ gibt es keinen krankheitsfreien Gleichgewichtszustand mit Einwohnern, die übliche Definition von R0 greift also nicht. Die Frage „bei R0 > 1“ lässt sich für Modell D so nicht stellen.
+Gezeigt ist genau: Es gibt genau ein Gleichgewicht mit Infizierten, und es ist instabil.
+
+Zwei gleiche Städte, b = 2, μ = 1, d = 4, γ = 1, δ = 1, Ansteckung nur durch die andere Stadt: f_1 = (3/5) y_2, f_2 = (3/5) y_1.
 
 - Gleichgewicht: x = 10, y = 4, z = 2 in beiden Städten. Es ist das einzige mit Infizierten: In jeder Stadt ist f durch b, μ, d, γ, δ festgelegt, daraus folgen y und dann x und z.
 - Für Störungen, die in beiden Städten entgegengesetzt sind, ist das charakteristische Polynom 5λ³ + 77λ² + 122λ − 60. Es ist bei 0 negativ, hat also **eine positive Nullstelle (etwa 0,39)**.
@@ -241,13 +247,15 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
-| `identity.py` | alle Umformungen aus Abschnitt 2 bis 4, exakt symbolisch | stimmen | falsches Gewicht fällt auf |
+| `identity.py` | exakt symbolisch: (1), die Formeln für E in den Schritten 2, 3, 4 und 6, die Umformungen in Schritt 2 und das Ende 1/n = 1/X in Schritt 3, die Formel für Y in Abschnitt 4. **Nicht** darin: Formel (3) (nur numerisch in `check_theorem1.py`), die Endpunkte in Schritt 4, die Linearisierungen in Abschnitt 4 und 5 | stimmen | falsches Gewicht fällt auf |
 | `check_theorem1.py` | V' direkt aus V und Modell I, 600 Netze mit 1 bis 5 Städten, 1,8 Mio. Zustände. 523 Netze verletzen die bekannte Bedingung aus Abschnitt 8 | nie > 0, Formel (3) stimmt auf 10⁻¹⁰ | ohne Φ 577 Netze > 0, halbes Φ 390, f ohne Knick bei e^σ 25 |
 | `check_theorem1.py wide` | dasselbe mit μ_1 > min(μ_2, μ_3) in jeder Stadt und (A), 600 Netze, 1,8 Mio. Zustände | nie > 0, Formel stimmt | wie oben |
 | `check_theorem2.py` | V' in Modell B mit d ≤ b, 1.500 Netze, 4,5 Mio. Zustände | nie > 0 | ohne das quadratische Glied 245 Netze > 0, bei d = 20b 112 |
 | `counterexample.py` | Abschnitt 6, exakt | instabil | mit κ = 1/2: stabil |
 | `hints.py` | Modell C und Modell B außerhalb d ≤ b: Verstärkung einer Stadt, je 60 Netze simuliert, Funktion Ψ für C | Verstärkung immer < 1, alle Netze laufen ins Gleichgewicht | Modell D wird erkannt, übertriebener Störterm macht Ψ unmöglich |
 | `hints.py rates` | Modell I **außerhalb** von (A), 15 Fälle: gibt es Ψ(z, x + y), sodass Σ c[G(x) + G(y) + Ψ] auf den gezogenen Zuständen fällt? | ja, in allen 15 | Rückkehrterm mal 4: unmöglich |
+
+**Zustände nahe y = 0** (Protokoll, Abschnitt 4) treffen `check_theorem1.py` und `check_theorem2.py` nur zufällig, nicht gezielt. Gezielt gesucht hat der Prüfer, ohne Fund (`pruefungen/pr-057.md`).
 
 Vor dem Beweis habe ich in Modell I nach Gegenbeispielen gesucht. Instabile Gleichgewichte gibt es dort nach dem Zusatz zu Satz 1 nicht, auch nicht bei einer Stadt.
 
@@ -302,7 +310,7 @@ Vor dem Beweis habe ich in Modell I nach Gegenbeispielen gesucht. Instabile Glei
 
 ## 10. Schwache Stellen
 
-1. Niemand außer dem Verfasser hat die Beweise gelesen. Zuerst angreifen: Schritt 2 (Ende 1/D = 1/X), Schritt 4 und in Schritt 7 den Knick und Punkt 3.
+1. Gelesen hat die Beweise nur ein Prüfer desselben Modells, das kann dieselben blinden Flecken haben. Beim nächsten Lesen zuerst angreifen: Schritt 2 (Ende 1/D = 1/X), Schritt 4 und in Schritt 7 den Knick und Punkt 3.
 2. Dass Satz 1 ohne die Bedingung von 2013 auskommt, ist ein Grund, besonders misstrauisch zu prüfen.
 3. Existenz und Eindeutigkeit der Lösungen, Perron-Frobenius, Eigenschaften der ω-Grenzmenge, der Satz über hintereinandergeschaltete Systeme und die stabile Mannigfaltigkeit sind benutzt, nicht bewiesen.
 4. Offen: Modell C global, Modell B mit d > b global, Modell I außerhalb von (A) global, nichtlineare Ansteckung. Wanderung zwischen Städten, Latenzzeit und μ = 0 sind nicht behandelt.
