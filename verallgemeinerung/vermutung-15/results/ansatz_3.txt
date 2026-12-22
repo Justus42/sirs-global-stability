@@ -1,0 +1,2 @@
+rates e^(+-3): 1160 parameter sets, first theta that works {0: 1089, 0.25: 70, 0.5: 1}, none 0
+control: 1093 of 1160 rejected
