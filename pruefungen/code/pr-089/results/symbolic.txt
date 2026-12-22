@@ -1,0 +1,9 @@
+m eq True True
+eta' True
+(3) True
+b(1-xs)=r ys True K(1-xs)/ys True
+(3) a=0 True True True
+(3) delta=0 True
+P(0) with theta frozen below 3/5: -1/12
+share of infected dying, percent: 0.016124653354750447 1.8266645421656782
+(3) equal death rates, total 1: True
