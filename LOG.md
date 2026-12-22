@@ -55,3 +55,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Eingriffe von Justus, 3:** Plan Palomar und Weiterentwicklung, Literaturhinweis (Wiley-Link), Rückmeldung von Gemini zur Kurzfassung. Nicht gezählt: „go“ und einmalige Freigabe von `nanoda`, Frage nach dem Stand.
 - **Verweigert:** Die Plattform sperrte den Lauf von `nanoda` zweimal („Undermining Oversight“), nach der Freigabe lief er. Lean-Server gesperrt. Kein Merge.
 - **Geändert:** Zeitgrenze der zweiten GitHub-Prüfung von 45 auf 120 Minuten, weil sie mit den neuen Modulen 37 Minuten brauchte. Geprüft wird dasselbe.
+
+## 22.12.2026, Runde 5 (größere Ziele vor der Einreichung: Verallgemeinerungen und Vermutung 15)
+
+- **Aufträge:** 26 neue Threads, ab 15:39 Uhr bis zu 8 gleichzeitig (Erlaubnis von Justus), dazu weitergeführt Literatur, Lean mit Stadien, Prüfskripte, Palomar-Fassung, Merge und Logbuch. Etwa 14:52 bis 19:14 Uhr Berliner Zeit.
+- **Modell und Denkstufe:** Opus 5.6, high für die 10 Beweiser und 16 Prüfer. Ausnahme: Prüfung der Prüfskripte mit Sonnet 5.6 high.
+- **Ergebnis:** In Lean bewiesen und geprüft sind der gemeinsame Hauptsatz (`pr-071`), zwei Immunstufen (`pr-062`) und zwei ansteckende Stadien (`pr-048`), je mit Gegenbeispiel bei drei, dazu beliebig viele Infektionsstadien mit gleicher Genesungsrate (`pr-054`). Handbeweise bleiben „behauptet“. **Vermutung 15 ist nicht entschieden:** drei gegengelesene Teilsätze, der Angriff ist beendet.
+- **Geprüfte Bausteine:** 4 (die Urteile zu Handbeweisen zählen nicht).
+- **Vom Prüfer gefundene Fehler:** keiner wirft einen Kernbeweis um. Falsche Aussagen in Text oder Nebensätzen bei Infektionsverläufen, Immunstufen, Sättigung, Geschwindigkeit und dem zweiten Teilsatz zu Vermutung 15. Beim dritten fehlte eine Startbedingung im Satz. Ein Prüfer irrte selbst: Er stützte sich auf einen fremden Satz, dessen Beweis nach unserer Lesart eine Lücke hat (`pr-073`).
+- **Literatur:** Die Grenze zwischen zwei und drei Immunstufen ist für eine Stadt laut Literatur seit 1981 bekannt. Für die Netzaussagen kein früherer Beweis gefunden, Neuheit nicht belegt. Wichtige Arbeiten bleiben im Volltext ungelesen, vor allem Luo u. a. 2021.
+- **Eingriffe von Justus, 5:** ehrgeizigere Ziele, zwei fremde Literaturberichte, Vorschlag zu Todesfällen und Geschwindigkeit, Vermutung 15 als nächstes Ziel, Vorschlag zum Bündeln. Zusammen sind es 10. Das Kriterium „Selbstständigkeit gelungen“ (höchstens 5, Protokoll Abschnitt 9) ist damit nicht mehr erfüllt. Nicht gezählt: Freigaben (8 Threads, Sonnet, Webseiten, Pull Request 45) und zwei PDFs auf Bitte.
+- **Sicherheitsfilter, 1:** Die erste Prüfung der neuen Prüfskripte brach ab und lief nach Freigabe mit Sonnet neu. **Verweigert:** kein Merge.
+- **Geändert:** Neue Prüfskripte (Pull Request 45 und 68), Kernprüfung auf GitHub 4 statt 36 Minuten. Davor warteten viele Läufe über eine Stunde.

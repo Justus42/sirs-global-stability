@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 läuft. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
+Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 ist beendet. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
 
 **Vorgeschlagene Kernergebnisse** (von Justus noch nicht bestätigt), beide in Lean bewiesen und geprüft:
 
