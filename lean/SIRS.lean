@@ -31,6 +31,7 @@ import SIRS.Dynamics.Equilibrium
 import SIRS.Dynamics.ClassicalV
 import SIRS.TwoCity.ClassicalConvergence
 import SIRS.TwoCity.CoupledConvergence
+import SIRS.Stages.Example
 import SIRS.FastWaning.Example
 import SIRS.Global.Example
 import SIRS.Threshold.Example
