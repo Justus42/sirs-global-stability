@@ -1,0 +1,192 @@
+# Ein gemeinsamer Hauptsatz für Netzwerk-SIRS
+
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist **nicht** geprüft. Der Lean-Beweis entsteht in
+`lean/SIRS/Unified/`, sein Stand steht in `verallgemeinerung/HAUPTSATZ_LEAN.md`.
+
+## 1. Antwort
+
+**Die Erweiterungen passen zusammen.** Ein Satz enthält zugleich: Geburten mit fester Rate, drei verschiedene Sterberaten, Impfung der Empfänglichen mit beliebiger Rate, Ansteckung mit Sättigung, beliebig viele Städte.
+Die Raten sind je Stadt frei. Sonderfälle sind das Modell von Gatti und Como und das geprüfte Modell mit Geburten.
+
+Der Beweis setzt die drei Einzelbeweise **nicht** zusammen. Er benutzt eine neue, einfachere Funktion V: die übliche, plus **ein** Glied in x + y + t·z. Die Funktion mit Fallunterscheidung und Knick aus Pull Request 57 wird nicht gebraucht.
+
+## 2. Modell und Satz
+
+x, y, z sind die Zahlen der Empfänglichen, Infizierten und Immunen, gemessen an der normalen Größe der Stadt.
+
+```
+x_i' = μS_i (1 − x_i) − ν_i x_i + δ_i z_i − x_i Σ_j W_ij g_j(y_j)
+y_i' = x_i Σ_j W_ij g_j(y_j) − (γ_i + μI_i) y_i
+z_i' = γ_i y_i + ν_i x_i − (δ_i + μR_i) z_i
+```
+
+γ Genesung, δ Verlust der Immunität, ν Impfung, μS, μI, μR die Sterberaten von Empfänglichen, Infizierten und Immunen. Geboren wird mit fester Rate μS_i.
+
+**Voraussetzungen**
+
+1. W ≥ 0 irreduzibel, γ, δ > 0, ν ≥ 0.
+2. **0 ≤ μS ≤ μI und μS ≤ μR.** Wo schneller geimpft als genesen wird (ν > γ), zusätzlich **μR ≤ μI**.
+3. Eine Stadt mit μS = 0 ist geschlossen: μI = μR = 0, und dort ist x + y + z = 1.
+4. Sättigung: g_j(0) = 0, g_j steigt (Plateaus erlaubt), g_j(y)/y fällt und geht für y → 0 gegen 1. Beispiele: y, y/(1 + cy), 1 − e^(−cy) geteilt durch c, min(y, c).
+
+„g_j(y)/y geht gegen 1“ ist nur eine Normierung: Eine andere Steigung steckt man in W. Aus 4 folgt |g(a) − g(b)| ≤ |a − b| auf [0, ∞), g muss also nicht differenzierbar sein.
+
+**R0** ist der Spektralradius der Matrix `x0_i W_ij / (γ_j + μI_j)`. x0_i ist die Zahl der Empfänglichen ohne Infektion:
+
+```
+x0 = μS(δ + μR) / ( μS(δ + μR) + ν μR ) ,    in geschlossenen Städten  x0 = δ/(δ + ν) ,        z0 = ν x0/(δ + μR) .
+```
+
+**Satz.** Zu jedem Start mit x, y, z ≥ 0 gibt es genau eine Lösung für t ≥ 0, sie bleibt ≥ 0.
+- **R0 ≤ 1:** Es gibt kein Gleichgewicht mit Infektion. Der Zustand (x0, 0, z0) ist stabil, und jede Lösung läuft dorthin.
+- **R0 > 1:** Es gibt genau ein Gleichgewicht mit Infektion. Es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin. (x0, 0, z0) ist nicht stabil.
+
+**Was darin steckt**
+
+| Modell | Einstellung |
+|---|---|
+| Gatti und Como | μS = μI = μR = 0, ν = 0, g(y) = y |
+| Mit Geburten (`SIRS.Demography`) | μS = μI = μR, ν = 0, g(y) = y |
+| Impfung, SIRS (Pull Request 56, Teil A für SIRS) | μS = μI = μR, g(y) = y |
+| Todesfälle, Satz 1 (Pull Request 57) | ν = 0, g(y) = y, dort ist statt 2. nur (K) verlangt |
+| Sättigung, Satz 1 für SIRS und Satz 5(b) mit f(S) = S (Pull Request 52) | ν = 0. Die Bedingungen (T) und (T') entfallen |
+
+Nicht enthalten: Geburten proportional zur Stadtgröße, Ansteckung nach Anteil bei schwankender Größe, unendliche Steigung von g in 0, ein zusätzliches äußeres G_i, Impfung bei der Geburt, Latenzzeit, mehrere Immunstufen.
+
+**Schwächste Bedingung, die der Beweis bei R0 > 1 trägt.** Mit r = γ + μI, e = δ + μR und der positiven Lösung τ von γτ² − (r − e)τ − δ = 0 reicht für offene Städte (alle Sterberaten > 0) statt 2.
+
+```
+(K)    (γ − ν) τ  ≤  γ − ν + μI − μS .
+```
+
+Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. **Ohne (K)** ist das Gleichgewicht weiter eindeutig und stabil gegen kleine Störungen (Abschnitt 5), die Frage nach allen Verläufen ist offen.
+
+## 3. Beweis für R0 > 1
+
+`*` ist das Gleichgewicht, h(q) = q − 1 − ln q ≥ 0, G(q) = q − q* − q* ln(q/q*). Je Stadt: a = μS + ν, r = γ + μI, e = δ + μR, p = x/x*, v = y/y*, u = z/z*, J* = r y*, D = δz*.
+
+```
+V = Σ_i c_i [ G(x_i) + G(y_i) + w_i G(P_i) + κ_i G(z_i) ] ,        P_i = x_i + y_i + t_i z_i ,
+```
+
+c > 0 so, dass β_ij = c_i x_i* W_ij g_j(y_j*) gleiche Zeilen- und Spaltensummen hat. t, w, κ > 0 werden je Stadt gewählt.
+
+**Schritt 1, Netz.** Sei φ_j = g_j(y_j)/g_j(y_j*). Nach Voraussetzung 4 liegt φ_j zwischen 1 und v_j, also h(φ_j) ≤ h(v_j). Mit p φ_j/v_i ≥ 1 + ln p + ln φ_j − ln v_i folgt
+
+```
+V' ≤ Σ_ij β_ij [ h(v_j) − h(v_i) ] − Σ_i c_i E_i = − Σ_i c_i E_i ,
+E = J* ln p − (1 − 1/p)(μS + δz − a x) − w (1 − P*/P) P' − κ (1 − z*/z) z' .
+```
+
+Es genügt **E ≥ 0 je Stadt**, mit Gleichheit nur im Gleichgewicht.
+
+**Schritt 2, eine Stadt.** Setze α = a − tν, ρ = r − tγ, f(t) = te − δ − tρ. Dann ist P' = μS − ρP − (α − ρ)x − f z. Sei π = P/P* und
+
+```
+ξ' = (γ − ν)x*/(γP*) ,   k = κγP*/D ,   R = wρP*/D ,   χ = w f z*/D ,   λ' = w(α − ρ)x*/D ,   A = a x*/D ,   B = μS/D .
+```
+
+Aus μS + D = J* + a x* und γP* = (γ − ν)x* + (e + tγ)z* folgt durch Einsetzen
+
+```
+E/D = ln p − u + u/p + R (π − 1)²/π + (1 − 1/π)[ χ(u − 1) + λ'(p − 1) ] + k(1 − 1/u)[ (1 − ξ')u − π + ξ'p ] + A h(p) + B h(1/p) .   (1)
+```
+
+Es ist stets ξ'p < π. Schreibe p = πb². **Grundrechnung:** Für 0 ≤ χ < 1, χp < π, ξ' = χ, k = 1 ist
+
+```
+ln p − u + u/p + (π−1)²/π + χ(1 − 1/π)(u − p) + (1 − 1/u)[(1 − χ)u − π + χp]
+     = h(1/π) + 2h(1/b) + χ(1 − b)² + (π − χp)(u − πb)²/(uπ²b²) .                                                               (2)
+```
+
+**Fall I, ν ≥ γ.** t = τ, also f(t) = 0 und ρ = e − δ/t > 0. κ = δ/(e + tγ), w = δγ/(er − δγ). Mit s = (ν − γ)x*/((e + tγ)z*) ist k = R = 1/(1 − ξ') = 1 − s, 0 ≤ s < 1, χ = 0. Nach (K) ist
+λ' = −ℓ mit ℓ ≥ 0. Wegen (1 − 1/π)(p − 1) = h(p) − h(b²) + h(1/π) wird (1) zu
+
+```
+E/D = (1 − s − ℓ) h(1/π) + 2(1 − s) h(1/b) + ℓ h(b²) + (A − s − ℓ) h(p) + B h(1/p) + s(u − p)²/(up) + (1 − s)(u − πb)²/(uπb²) .
+```
+
+1 − s − ℓ > 0 folgt aus μS > 0, denn μS = ρP* − (ρ − α)x*. Und A ≥ s + ℓ heißt ae ≥ δν: Aus f(t) = 0 folgt (e + tγ)ρ + δγ = er, und damit D(s + ℓ) = δx*(νr − aγ)/((e + tγ)ρ).
+In geschlossenen Städten ist π = 1, t = 1, die Glieder mit R, ℓ, B entfallen, und A ≥ s gilt wegen a = ν.
+
+**Fall II, ν < γ.** c = (r − a)/(γ − ν) ist die Stelle mit α = ρ. (K) heißt c > 0 und f(c) ≥ 0. Immer κ = D/(γP*), also k = 1, und 0 < ξ' < 1. Sei H(t) = f(t)z* − (1 − ν/γ)ρ(t)x*, H(0) < 0.
+
+- **IIa, H(c) ≥ 0:** Wähle t in (0, c] mit H(t) = 0. Dann ist ρ > 0 und α ≤ ρ. Mit w = D/(ρP*) ist R = 1, χ = ξ'.
+- **IIb, H(c) < 0 < f(c):** t = c, w so, dass χ = ξ' ist. Dann ist α = ρ > 0 und R > 1.
+- **IIc, H(c) < 0 = f(c):** t = c, χ = λ' = 0, R = 1 + 2P*/(tz*).
+
+*IIa und IIb.* Sei λ = χ + λ'. In IIa ist λ ≤ χ wegen α ≤ ρ, in IIb ist λ = χ. (1) ist mindestens die rechte Seite von (2) plus λ(1 − 1/π)(p − 1) + A h(p) + B h(1/p).
+Ist λ = −ℓ < 0, dann ist wieder A ≥ ℓ und ℓ < 1: Aus der Wahl von t folgt (e + tγ)ρ = (1 − χ)(er − δγ), und A ≥ ℓ heißt dann wieder ae ≥ δν. Alles ist ≥ 0.
+Ist 0 ≤ λ ≤ χ < 1, dann ist der Rest mindestens (1 − λ)[h(1/π) + 2h(1/b)] + λC mit
+
+```
+C = 2h(1/π) + h(πb²) + 2h(1/b) + (1 − b)² − h(b²) .    Mit q = πb:   C = b(q² − 2q + 2)/q + 2/b + ln b + ln q − 3
+                                                                       ≥ b/q + 1/b + ln q − 2 ≥ 2/√q + ln q − 2 = 2h(1/√q) ≥ 0 .
+```
+
+*IIc und geschlossene Städte.* (1) ist mindestens (2) plus (R − 1)(π − 1)²/π − χ(1 − 1/π)(u − p) mit χ = ξ'. Bei π = 1 fällt der Zusatz weg. Sonst gilt σu + χp ≤ π mit σ = tz*/P*, und R − 1 = 2/σ.
+Für π > 2 ist χ(π − 1)(u − p)/π ≤ (π − 1)/σ ≤ 2(π − 1)²/(σπ). Für π ≤ 2 zerlege u − p = (u − πb) + πb(1 − b). Der erste Teil ist höchstens σ(u − πb)²/(π²b²) + χ²b²(π − 1)²/(4σ), der zweite
+höchstens χ(1 − b)² + χb²(π − 1)²/4. Wegen χb² < 1 ist das durch (2) und den Zusatz gedeckt.
+
+In allen Fällen ist E = 0 nur bei π = b = 1 und u = 1, also im Gleichgewicht. ∎
+
+**Schritt 3, aus Voraussetzung 2 folgt (K).** ν < γ: c ≥ 1, und f(c) ≥ c(e − μS) − δ ≥ c(δ + μR − μS) − δ ≥ 0. ν ≥ γ: Wegen μR ≤ μI ist τ ≥ 1, und α − ρ = μS − μI + (ν − γ)(1 − τ) ≤ 0.
+Nur für ν = γ reicht μS ≤ μI. ∎
+
+**Schritt 4, Schluss.** Startet eine Lösung mit Infektion, sind für t > 0 alle x, y, z positiv. V ist dort definiert, seine Niveaumengen sind kompakt und halten Abstand vom Rand, und V' < 0 außer im Gleichgewicht. Daraus folgen Konvergenz,
+Stabilität und Eindeutigkeit des Gleichgewichts.
+
+**Schritt 5, Existenz.** Aus x' + y' = 0 und z' = 0 folgt x_i = x0_i − T_i y_i mit T_i > 0 (offen: T = (er − δγ)/(ae − δν), geschlossen: T = (γ + δ)/(δ + ν)). Gesucht ist ein Fixpunkt von
+y_i ↦ x0_i F_i/(r_i + T_i F_i), F_i = Σ_j W_ij g_j(y_j). Die Abbildung ist monoton und beschränkt. Ist R0 > 1, gibt es v ≥ 0, v ≠ 0 und q > 1 mit Σ_j x0_i W_ij v_j ≥ q r_i v_i. Wegen g_j(y)/y → 1 ist εv für kleines ε
+eine Unterlösung. Knaster-Tarski gibt den Fixpunkt.
+
+## 4. Beweis für R0 ≤ 1
+
+Es gibt v > 0 mit Σ_j x0_i W_ij v_j ≤ r_i v_i. Sei x̃ = x − x0, z̃ = z − z0 und s > 0 die positive Lösung von νs² + (e − a)s − δ = 0, λ = a − sν. Dann ist se − δ = λs und
+
+```
+Q = x̃ + y + s z̃ ,     Q' = − λQ − (r − sγ − λ) y .
+```
+
+*λ ≥ 0 und r − sγ ≥ λ:* Wegen μS ≤ μR ist s ≤ 1, also λ = μS + ν(1 − s) ≥ 0. Für ν ≤ γ ist μI + γ(1 − s) ≥ λ. Für ν > γ ist λ = μR − δ(1/s − 1) ≤ μR ≤ μI. λ = 0 gilt nur in geschlossenen Städten, dort ist Q = 0.
+
+Mit s z̃ = Q − y − x̃ folgt x̃' = −(a + δ/s)x̃ + (δ/s)(Q − y) − xF. Man betrachtet das Größte von
+
+```
+y_i/v_i ,     K1 (x̃_i + ηy_i) ,     K2 Q_i ,     −k1 Q_i ,     −k2 x̃_i ,
+```
+
+η klein, K1 groß gegen 1/η, K2 groß gegen K1, k1 klein, k2 klein gegen k1. Ist y_i/v_i das Größte und positiv, dann ist x̃_i ≤ y_i(1/(K1 v_i) − η) < 0, also y_i' ≤ (x_i/x0_i − 1) r_i y_i < 0. Bei jedem anderen Glied
+sieht man an den Formeln, dass es fällt, wenn es das Größte und positiv ist. Das Größte fällt also ständig, bis alle ≤ 0 sind, und das ist nur (x0, 0, z0). Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist.
+Dasselbe ohne das erste Glied zeigt: Ohne Infektion läuft jede Lösung nach (x0, 0, z0), auch bei R0 > 1. ∎
+
+## 5. Ohne (K): Stabilität gegen kleine Störungen
+
+Alle Raten > 0 (ν ≥ 0), sonst beliebig, g_j in y_j* differenzierbar. Dann ist 0 ≤ ε_j = y_j* g_j'(y_j*)/g_j(y_j*) ≤ 1. Für einen Eigenwert Λ mit Re Λ ≥ 0 gibt Elimination von x und z für die relativen Abweichungen v_i von y_i
+
+```
+v_i · [ 1 + Λ/r + (F*/r) K(Λ) ] = Σ_j (Anteil von j am Druck in i) ε_j v_j ,      K(Λ) = [ (Λ + r)(Λ + e) − δγ ] / [ (Λ + a)(Λ + e) − δν ] .
+```
+
+Auf der imaginären Achse hat Re K das Vorzeichen von ω⁴ + ω²(ar + e² + δγ + δν) + (er − δγ)(ae − δν) > 0. K ist rechts davon analytisch und geht gegen 1, also ist dort Re K > 0. Die Klammer hat also Betrag > 1, rechts steht höchstens
+das größte |v_j|. Widerspruch. ∎
+
+## 6. Nachgerechnet
+
+`sh run_all.sh`, etwa eine Minute, Ausgaben in `results/`. Gleitkomma, ein Hinweis, kein Beleg. Vom selben Verfasser wie der Beweis. V' wird direkt aus dem Modell gerechnet, ohne (1) und (2).
+
+| Lauf | Ergebnis | Kontrolle: neue Gewichte mal 0,3 |
+|---|---|---|
+| Voraussetzung 2 (`ord`) | V' nie > 0 | fast immer verletzt |
+| gleiche Sterberaten, jede Impfrate (`equal`) | V' nie > 0 | fast immer verletzt |
+| geschlossene Städte (`closed`) | V' nie > 0 | in jedem vierten Netz verletzt |
+| beliebige Sterberaten (`outside`) | in etwa 5 % der Netze V' > 0: Ohne (K) versagt diese Funktion | |
+
+**Gegenbeispiele:** Instabile oder mehrfache Gleichgewichte kann es nach Abschnitt 5 und Schritt 5 auch ohne (K) nicht geben. Eine lineare Optimierung über Funktionen Σ w_k G(x + y + t_k z) fand je Stadt für jede geprüfte Wahl
+der Raten mit Voraussetzung 2 passende Gewichte, ohne sie nicht immer. Das Suchprogramm ist nicht abgelegt.
+
+## 7. Schwache Stellen
+
+1. Zuerst angreifen: Formel (1), die Behauptung A ≥ s + ℓ, die Ungleichung C ≥ 0, Fall IIc.
+2. Dass eine so einfache Funktion genügt, ist ein Grund, besonders misstrauisch zu prüfen. Sie könnte bekannt sein. Danach wurde nicht gesucht.
+3. Existenz der Lösungen, die Sätze über v bei R0 ≤ 1 und R0 > 1 und der Schluss von V auf Konvergenz sind hier benutzt. In Lean gibt es sie für die alten Modelle schon.
