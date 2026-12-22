@@ -1,0 +1,1 @@
+ext seed 1: 90 networks with arbitrary rates; infected + distance of x from X at the end, by R0: 1.0: 3.1e-04, 0.99: 2.8e-14, 0.5: 3.5e-14; solver failures 0; identity (6): error 7e-15 with the Perron vector of the scaled matrix, 2e+00 with that of K as defined in section 3

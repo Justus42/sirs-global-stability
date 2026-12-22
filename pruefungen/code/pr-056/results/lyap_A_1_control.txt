@@ -1,0 +1,2 @@
+part A seed 1 CONTROL z0: 400 networks, 961413 random states plus climbing, V' > 0 in 38 networks, largest V'/scale 0.95; cities nu > min rho: 443, nu = rho: 66, networks with a stage of weight v = 0: 105
+part A seed 1 CONTROL fifth: 400 networks, 570132 random states plus climbing, V' > 0 in 46 networks, largest V'/scale 0.59; cities nu > min rho: 455, nu = rho: 77, networks with a stage of weight v = 0: 92

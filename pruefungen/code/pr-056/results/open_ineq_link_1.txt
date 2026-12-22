@@ -1,0 +1,1 @@
+link seed 1: 300 rate sets, largest (V' + left-hand side)/scale -1.2e-16  (<= 0 means V' <= -left-hand side)

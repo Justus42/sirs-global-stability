@@ -1,0 +1,1 @@
+part B seed 2: 400 networks, 333329 random states plus climbing, V' > 0 in 0 networks, largest V'/scale -1.9e-05; cities nu > min rho: 0, nu = rho: 0, networks with a stage of weight v = 0: 58

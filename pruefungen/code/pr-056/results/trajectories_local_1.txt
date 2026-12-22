@@ -1,0 +1,1 @@
+local seed 1: 3000 SAIRS/SEIRS networks, 1 to 5 cities, largest Re/|ev| -9.60e-02; directed search in one city, largest Re/|ev| of an oscillating eigenvalue -1.19e-03
