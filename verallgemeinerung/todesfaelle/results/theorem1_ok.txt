@@ -1,0 +1,1 @@
+ok: 600 networks (523 violate mu x* >= de z* somewhere), 1800000 states, networks with V'>0: 0, largest V'/size -5.36e-09, formula off by at most 9.3e-11

@@ -1,0 +1,2 @@
+C: largest gain 0.9999995768496694
+B: largest gain 0.9999999997941907 of 1335652
