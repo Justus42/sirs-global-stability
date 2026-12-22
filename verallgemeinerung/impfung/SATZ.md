@@ -1,7 +1,8 @@
 # Impfung der Empfänglichen: Läuft jeder Verlauf ins Gleichgewicht?
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer aus einer anderen Sitzung hat sie gelesen und keinen Fehler gefunden
-(`pruefungen/pr-056.md`, Stand `ddec5d9`). Danach sind seine Befunde zum Text eingearbeitet, diese Änderungen hat er nicht gelesen. Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 9).
+(`pruefungen/pr-056.md`, Stand `ddec5d9`). Danach ist nur der Text um die Sätze herum geändert, das hat er nicht gelesen: seine Befunde sind eingearbeitet,
+und Befund 1 (eine Stadt durch Theorem 14 erledigt) ist nach `pruefungen/pr-073.md` wieder zurückgenommen (Abschnitt 2). Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 9).
 Teil B stützt sich zusätzlich auf den Satz aus Pull Request 46 (`verallgemeinerung/infektionsverlauf/SATZ.md`, Kopf `f3440a5`). Auch dessen Beweis hat ein Prüfer bestätigt (`pruefungen/pr-046.md`, Stand `8cc6bb7`, Beweis
 seither unverändert), sein Status bleibt behauptet.
 
@@ -16,8 +17,8 @@ Alles gilt für beliebig viele Städte mit beliebigen, verschiedenen Raten.
 | Mehrere Infektionsstadien mit derselben direkten Genesungsrate, etwa SAIRS mit κ = γ | **Ja, für jede Impfrate** |
 | SAIRS mit ν ≤ κ ≤ γ und ν < γ | **Ja** (Teil B) |
 | SAIRS mit ν < γ < κ | **Ja**, falls δ(κ − ν) < (γ − ν)(α + κ − ν) (Teil B) |
-| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen ab zwei Städten.** Für eine Stadt nur offen, wenn β_A ≥ γ, sonst folgt es aus Theorem 14 in arXiv 2109.05122 |
-| SEIRS (κ = 0) mit ν > 0 | **Offen ab zwei Städten.** Für eine Stadt folgt es aus Theorem 14 in arXiv 2109.05122. Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung (Abschnitt 7) |
+| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen**, auch für eine Stadt. Für eine Stadt mit β_A < γ behauptet es Theorem 14 in arXiv 2109.05122, dessen Beweis hat aber nach unserer Lesart eine Lücke (Abschnitt 2). Teilergebnis für eine Stadt in Pull Request 73 |
+| SEIRS (κ = 0) mit ν > 0 | **Offen**, auch für eine Stadt. Für eine Stadt behauptet es ebenfalls Theorem 14, mit derselben Lücke (Abschnitt 2). Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung (Abschnitt 7) |
 | Impfung nur bei der Geburt, **eine** Immunstufe | **Ja** in jedem Fall, der ohne Impfung mitsamt Stabilität bewiesen ist (Schritt 4, Ende) |
 
 β_A ist die Ansteckungsrate des ersten Stadiums bei einer Stadt. Bei SEIRS ist sie 0, also immer kleiner als γ.
@@ -43,13 +44,20 @@ Weitere Voraussetzungen nennt sie nicht.
 |---|---|---|
 | δ = 0, lebenslange Immunität | ja, Theorem 11 | nicht behandelt |
 | κ = γ | bei gleicher Ansteckungskraft, Theorem 12 | **ja, beliebige Ansteckungskraft, jedes ν** |
-| β_A < γ | ja, Theorem 14 (geometrische Methode) | nur soweit die nächsten Zeilen zutreffen. SEIRS (β_A = κ = 0) gehört hierher, die Arbeit schließt beides nicht aus |
-| ν ≤ κ < γ | für β_A ≥ γ nein | **ja** (Teil B) |
-| ν < γ < κ | für β_A ≥ γ nein | **ja unter der Bedingung in Abschnitt 1** (Teil B) |
-| κ < ν, κ ≠ γ, β_A ≥ γ | nein | **offen** |
-| übriger Bereich mit κ > γ, β_A ≥ γ | nein | **offen** |
+| β_A < γ | behauptet, Theorem 14. **Der Beweis hat nach unserer Lesart eine Lücke**, siehe unten | **offen**, soweit weder die nächsten Zeilen noch der Teilsatz in Pull Request 73 zutreffen. SEIRS (β_A = κ = 0) gehört hierher, die Arbeit schließt beides nicht aus |
+| ν ≤ κ < γ | für β_A < γ nur behauptet (Zeile darüber), sonst nein | **ja** (Teil B) |
+| ν < γ < κ | ebenso | **ja unter der Bedingung in Abschnitt 1** (Teil B) |
+| κ < ν, κ ≠ γ | ebenso | **offen**, Teilsatz in Pull Request 73 |
+| übriger Bereich mit κ > γ | ebenso | **offen**, Teilsatz in Pull Request 73 |
 | lokale Stabilität | ja, Theorem 10 | ja, auch für viele Städte |
 | R0 = 1 mit Impfung | nein, nur ν = 0 (Theorem 16) | **ja** |
+
+**Zu Theorem 14 in arXiv 2109.05122.** Der Beweis stützt sich auf ein aus Lu und Lu 2017 zitiertes Kriterium, das für jede Zeile einer Matrix einzeln ein negatives Zeitmittel verlangt. In der dort zitierten Form reicht das nicht, man bräuchte das
+Mittel des Maximums der Zeilen. Gegenbeispiele zum Kriterium stehen in `pruefungen/pr-073.md`, Abschnitt 3 (Pull Request 74). **Das Theorem ist damit nicht widerlegt**, seine Aussage kann stimmen. Der Einwand ist unsere eigene Lesart:
+Kein Mathematiker hat ihn geprüft, Lu und Lu 2017 lag uns nicht im Original vor, und die Zeitschriftenfassung der Arbeit haben wir nicht gesehen. Die Sätze A bis D benutzen Theorem 14 nicht.
+
+**Was Pull Request 73 davon abdeckt** (`verallgemeinerung/vermutung-15/SATZ.md`, Status behauptet, von einem Prüfer bestätigt): eine Stadt, β_A > 0, jede Impfrate, sofern der Anteil q = αβ_I/((γ + μ)β_A + αβ_I) des zweiten Stadiums
+an den Ansteckungen unter einer positiven, nur von den Raten abhängigen Schranke liegt. Das trifft einen Teil des Falls β_A < γ. **SEIRS deckt es nicht ab**, dort ist β_A = 0, also q = 1.
 
 **Viele Gruppen:** arXiv 2202.02993, im Volltext nachgesehen. Dort haben alle Gruppen dieselben Raten α, δ, κ, γ. Global bewiesen sind zwei Fälle, beide mit Impfung: δ = 0, lebenslange Immunität, für beliebige Netze und Raten
 (Theorem 14, hier nicht behandelt), und κ = γ unter (μ_i + ν_i)S_i* ≥ δR_i* und γ > ν_i (Theorem 15). Die beiden Bedingungen aus Theorem 15 entfallen hier. Der Fall κ ≠ γ mit δ > 0 heißt dort offen.
@@ -222,9 +230,9 @@ Sei λ mit Re λ ≥ 0 ein Eigenwert, (x̂, â, ŷ) die Abweichung, r = α + κ 
 Auf der imaginären Achse ist Re H · |A + iω|² = A(r + δ) + ω² + δα(Ag − ω²)/(g² + ω²) ≥ A(r + δ) + ω² − δα > 0, denn A ≥ δ und r ≥ α. H ist rechts davon beschränkt und analytisch und geht im Unendlichen gegen 1, also ist dort überall Re H > 0.
 Der Faktor links hat deshalb einen Betrag > r. Wegen |ŷ_j|/y_j* ≤ |â_j|/a_j* steht rechts für die Stadt mit dem größten |â_i|/a_i* höchstens r|â_i|. Also ist â = 0, dann ŷ = 0 und x̂ = 0. ∎
 
-## 7. Was ab zwei Städten bei SEIRS und schneller Impfung fehlt
+## 7. Was bei SEIRS und schneller Impfung fehlt
 
-Für **eine** Stadt ist SEIRS mit Impfung durch Theorem 14 in arXiv 2109.05122 erledigt, SAIRS bei β_A < γ ebenso. Offen sind mehrere Städte, und bei einer Stadt SAIRS mit β_A ≥ γ.
+Der Fall ist auch für **eine** Stadt offen. Theorem 14 in arXiv 2109.05122 behauptet ihn dort für β_A < γ, SEIRS eingeschlossen, aber der Beweis hat nach unserer Lesart eine Lücke (Abschnitt 2).
 
 Bei zwei verschiedenen Genesungsraten und ν > κ wird z in (2) negativ, und Schritt 3 geht nicht, weil N keine geschlossene Gleichung mehr hat. Drei Anläufe, Einzelheiten in `versuche/impfung-latenzzeit.md`. Der dritte ist nicht widerlegt:
 
@@ -244,7 +252,7 @@ m[ h(1/s) + x*h(s) ] + D[ ln s − u + u/s ] + ea*[ ln s − ε + ε/s ]
    + QM(1 − 1/u)(u − v) + Qa*(1 − 1/v)(v − ε) + B h(1 + θ(ρ − 1))  ≥ 0 ,   mit Gleichheit nur im Gleichgewicht?
 ```
 
-**Wenn ja, gilt der Satz auch für SEIRS und SAIRS mit κ < ν ≤ γ unter (S), bei beliebig vielen Städten.** Neu wäre das für SEIRS erst ab zwei Städten. Bei der Latenzzeit in Tagen und Impfung und Immunität in Monaten ist (S) erfüllt. Die Funktion ist die aus Pull Request 46 für Typ I, mit QM/((d̂+m)z*) vor G(z) und Qa*/((ĝ+m)ŷ*) vor G(y).
+**Wenn ja, gilt der Satz auch für SEIRS und SAIRS mit κ < ν ≤ γ unter (S), bei beliebig vielen Städten.** Für SEIRS in einer Stadt wäre die Aussage nicht neu, denn Theorem 14 behauptet sie schon. Bei der Latenzzeit in Tagen und Impfung und Immunität in Monaten ist (S) erfüllt. Die Funktion ist die aus Pull Request 46 für Typ I, mit QM/((d̂+m)z*) vor G(z) und Qa*/((ĝ+m)ŷ*) vor G(y).
 
 **Hinweis, kein Beleg:** In 4.000 Parametersätzen mit gezielter Suche wurde sie nie verletzt. Für e > ĝ, also ν > γ, fällt sie in 714 von 2.000 Sätzen (Kontrolle).
 
@@ -268,10 +276,12 @@ Zustände mit z ≤ 0 lassen `check_v.py` und `sairs.py` aus, weil V dort nicht 
 
 Kurze Suche, kein MathSciNet, zbMATH oder Google Scholar. Die Zitatliste bei Semantic Scholar war gesperrt (zu viele Anfragen).
 
-- **2109.05122 und 2202.02993:** siehe Abschnitt 2, einschlägige Teile im Volltext gelesen. SEIRS mit Impfung in einer Stadt folgt aus Theorem 14 der ersten Arbeit mit β_A = κ = 0. Die Arbeit selbst nennt diesen Fall dort nicht eigens.
+- **2109.05122 und 2202.02993:** siehe Abschnitt 2, einschlägige Teile im Volltext gelesen. SEIRS mit Impfung in einer Stadt ist der Sonderfall β_A = κ = 0 von Theorem 14 der ersten Arbeit. Veröffentlicht als Behauptung ist er also, durch den
+  gedruckten Beweis nach unserer Lesart nicht gedeckt (Abschnitt 2). Die Arbeit selbst nennt diesen Fall dort nicht eigens.
+- Eine weitere Arbeit mit demselben Kriterium (doi 10.1016/j.amc.2020.125648) behauptet nach `pruefungen/pr-073.md` ebenfalls SEIRS mit Impfung in einer Stadt. Ich habe sie nicht gelesen.
 - **„Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment“**, Nonlinear Anal. Real World Appl. 73 (2023) 103887: nur Suchauszug. Eine Gruppe, das endemische Gleichgewicht ist laut Abstract „globally stable under certain
   conditions“. Welche Bedingungen, konnte ich nicht lesen. **Lücke.**
-- **Fan, Hao, Sun, Wei 2018**, „Global stability of multi-group SEIRS epidemic models with vaccination“ (Int. J. Biomath. 11, 1850006): nur Suchauszug, Bedingungen unbekannt. **Wichtigste Lücke**, denn die Arbeit könnte den hier offenen Fall enthalten, SEIRS ab zwei Städten.
+- **Fan, Hao, Sun, Wei 2018**, „Global stability of multi-group SEIRS epidemic models with vaccination“ (Int. J. Biomath. 11, 1850006): nur Suchauszug, Bedingungen unbekannt. **Wichtigste Lücke**, denn die Arbeit könnte den hier offenen Fall SEIRS enthalten.
 - Eine Arbeit nach 2023, die Vermutung 15 beweist oder widerlegt, wurde nicht gefunden. Das heißt nicht, dass es keine gibt.
 - Für eine Stadt mit SIRS ist das Modell nach (1) zweidimensional, dort ist die Aussage mit klassischen Mitteln erreichbar und vermutlich lange bekannt.
 
@@ -280,7 +290,7 @@ Kurze Suche, kein MathSciNet, zbMATH oder Google Scholar. Die Zitatliste bei Sem
 - **SIRS mit Impfung: ja, kleiner Aufwand.** Für ν < ρ genügt die Umrechnung auf den Fall mit Geburten. Für ν > ρ braucht es die Funktion aus Schritt 3, die Ungleichung ist ein quadratisches Polynom. Mehrarbeit machen Starts mit z < 0 und der Sonderfall ν = ρ.
 - **R0 ≤ 1 mit Impfung: ja**, wenn die Schwelle ohne Impfung schon in Lean steht.
 - **SAIRS mit ν ≤ κ ≤ γ: erst nach Typ I aus Pull Request 46**, dann fast geschenkt.
-- **SEIRS mit Impfung: nein.** Ab zwei Städten fehlt der Beweis, für eine Stadt gibt es nur den mit der geometrischen Methode.
+- **SEIRS mit Impfung: nein.** Der Beweis fehlt, auch für eine Stadt.
 
 ## 11. Schwache Stellen
 
