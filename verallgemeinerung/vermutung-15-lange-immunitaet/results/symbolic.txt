@@ -1,0 +1,31 @@
+ok     births: x equation
+ok     births: a and y equation
+ok     (1) derivative of G(x)+V0
+ok     (2) both brackets >= psi(s)
+ok     beta = alpha (gamma - kappa)/m
+ok     transfer function x -> z
+ok     (5) frequency condition
+ok     (6) explicit form for kappa > gamma
+ok     psi = (s-1)^2 Phi/s
+ok     (8) vertex value
+ok     (9) value at Z = -A
+ok         2 + n - eps A = eps (A^2/t - p t)
+ok     (10) value at Z = delta - t r
+ok          rewritten with v
+ok     Phi above its tangent (7-s)/8
+ok     dPhi/ds = -(1+sqrt s)^-3
+ok     p = 0: (B1) on [0,7]
+ok     p = 0: (B2) on [1/14,7]
+ok     p = 1/3: (B1) on [0,1]
+ok     p = 1/3: (B2) on [1/14,1]
+ok     p = 1/3: (D1), (D2), divided by t, on [0,1/4]
+ok     p = 1/3: (D1), (D2) on [1/4,1]
+ok     pt = 1/3: (B1) on [1,4/3]
+ok     pt = 1/3: (B2) on [1,4/3]
+ok     pt = 1/3: (D1), (D2) on [1,4/3]
+ok     pt^2 = 4/9: (B1) on [4/3,3/2]
+ok     pt^2 = 4/9: (B2) on [4/3,3/2]
+ok     pt^2 = 4/9: (D1), (D2) on [4/3,3/2]
+ok     (A) s0 = 1/5, t <= 4
+ok     (A) s0 = 1/4, t > 4
+all ok 30 checks
