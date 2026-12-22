@@ -1,0 +1,3 @@
+row 1 average of the row sum -0.5
+row 2 average of the row sum -0.5
+growth factor per period 3.3256146e+8

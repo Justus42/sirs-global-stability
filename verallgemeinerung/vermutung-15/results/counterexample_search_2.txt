@@ -1,0 +1,6 @@
+gap 1
+  parameter sets 818, runs 4908, not at the equilibrium at the end 0, integrator failures 0, largest Re/|lambda| -0.1334
+gap 2
+  parameter sets 725, runs 4350, not at the equilibrium at the end 0, integrator failures 0, largest Re/|lambda| -0.1329
+control, 12 waning steps
+  parameter sets 24, runs 144, not at the equilibrium at the end 55, integrator failures 0, largest Re/|lambda| 0.0789
