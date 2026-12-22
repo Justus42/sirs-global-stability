@@ -1,6 +1,7 @@
 # Latenzzeit: Funktionen, die nicht gehen
 
 22.12.2026, Claude Opus 5.6. Der Weg, der trägt: `erweiterung/SATZ.md`, Bezeichnungen von dort. Nur Numerik und Rechnung in erster Ordnung, kein exakter Nachweis.
+Die Suchprogramme zu 1, 2 und 4 wurden nicht abgelegt, diese Suchen sind also nicht nachprüfbar. Der Zahlenwert in 1 lässt sich direkt nachrechnen.
 
 **1. Alte Funktion mit Entropieterm, Gewicht a* + y* statt y*, keine Änderung an G(y).** Nahe am Gleichgewicht passt sie, weit weg nicht. Grund: Der Term
 (a* + y*) ln u · (u − v) wird für u > 1 und großes v beliebig negativ, wenn y* klein ist (lange Latenz, kurze Ansteckungszeit). Der kleinste gefundene Wert des
