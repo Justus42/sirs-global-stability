@@ -184,7 +184,7 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a general infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound). With any vaccination rate: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound). With any vaccination rate: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
@@ -258,7 +258,7 @@ The main work was done by AI models.
   summary.
 - **GPT 6.2 Sol** (OpenAI): the other literature report, and two readings before submission. The first covered the eight
   statements and these texts, but no proofs. The second checked the paper proof of the main theorem by its own calculation and
-  numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled. It did not read the
+  numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled; it has not read these additions. It did not read the
   paper proofs of the other theorems and did not check novelty. Neither reading ran Lean or read the Lean proofs. Both literature reports served as pointers and were checked against the
   original papers where these could be read.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals

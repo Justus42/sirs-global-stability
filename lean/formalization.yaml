@@ -312,7 +312,7 @@ review:
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
     pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
     stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was
-    written after that and read by the same session (pruefungen/pr-087.md).
+    written after that and read by the same session (pruefungen/pr-087.md); later changes to these texts were read by another session (pruefungen/pr-093.md).
     GPT 6.2 Sol found no error in the eight statements, compared SIRS.threshold_basic with the paper of Gatti and Como, and recomputed
     the derivative of V in the basic model and the instability of the example with three stages. It asked for corrections in
     the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). That reading did not check the proofs.

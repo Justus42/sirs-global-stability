@@ -69,7 +69,8 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
-(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Mit Sättigung, verschiedenen Sterberaten und nicht zu schneller Impfung beweisen es Tang, Teng und Abdurahman (2017) für eine Stadt. Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
+(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
+**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
