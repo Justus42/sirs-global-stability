@@ -1,0 +1,1 @@
+open inequality, nu > ga (control), seed 1: 400 directed searches over rates and state, negative in 70, smallest value/scale -1.00e+00

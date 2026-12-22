@@ -1,0 +1,10 @@
+(1)  x' = A(1-x) - delta N - J: True
+(2)  x': True  z': True  R: True
+R0 for one city equals formula (5) of arXiv 2109.05122: True
+condition delta kappa' < gamma'(alpha + kappa') becomes delta(ka-nu) < (ga-nu)(al+ka-nu): by substitution kappa'=ka-nu, gamma'=ga-nu
+(5) exactly: True
+P and discriminant: True True
+(4) exactly: True
+Re H |A+iw|^2: True
+section 7 model x', a', y^', z': True True True True
+gh - e = ga - nu: True   m >= 0 iff (S): True
