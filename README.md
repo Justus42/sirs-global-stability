@@ -28,7 +28,8 @@ found, but important papers could not be read in full, so novelty is not establi
 ## How this project works
 
 The research is done by AI (Claude Opus 5.6): one coordinator and several parallel threads, following the
-rules in [`PROTOKOLL.md`](PROTOKOLL.md) (German). The repository owner is a physician, not a mathematician.
+rules in [`PROTOKOLL.md`](PROTOKOLL.md) (German). Smaller contributions by other AI models are listed in
+[`palomar/EXPLAINER.md`](palomar/EXPLAINER.md#who-did-what). The repository owner is a physician, not a mathematician.
 He starts the project, sets the rules and decides what is published. No mathematician has checked the work.
 
 It is also an experiment in how far such a project gets without human intervention. The criteria were fixed

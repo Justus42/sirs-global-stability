@@ -2,6 +2,7 @@
 
 > **Draft, 22 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
 > are checked by Lean and were reviewed by separate sessions of the same AI model. No mathematician has read them.
+> Who did what is listed [below](#who-did-what).
 
 ## The question
 
@@ -233,6 +234,21 @@ particular disease. They give no advice on any measure, and in particular none o
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
 - **Migration, seasons, changing behaviour and chance** are not in the models.
 
+## Who did what
+
+The main work was done by AI models.
+
+- **Claude Opus 5.6** (Anthropic), in many parallel sessions of Claude Code: the functions *V*, the proofs on paper and in
+  Lean, the literature search, the reviews of statements and proofs, and the texts.
+- **Claude Opus 5.6** in a separate chat: drafts of the project rules, the goal and the preparatory work, and proposals on
+  further goals.
+- **Claude Sonnet 5.6** (Anthropic): review of the scripts that check the Lean files.
+- **Gemini 4 Neon** (Google): one of two literature reports, and comments on the short German summary.
+- **GPT 6.2 Sol** (OpenAI): the other literature report. Both reports served as pointers and were checked against the
+  original papers where these could be read.
+- **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers and decided on
+  goals and publication. According to the project's records, no idea for a proof came from the maintainer.
+
 ## References
 
 - G. Gatti, G. Como. *On the dynamic behavior of the network SIRS epidemic model.* [arXiv:2604.21065v2](https://arxiv.org/abs/2604.21065v2), 2026.
@@ -255,5 +271,5 @@ particular disease. They give no advice on any measure, and in particular none o
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205).
 - Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
 - Nyamoradi, Allali, Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
-- A. d'Onofrio, P. Manfredi, E. Salinelli. [Far East J. Math. Sci. 117 (2019), 147–160](https://doi.org/10.17654/MS117020147).
+- A. d'Onofrio, P. Manfredi, E. Salinelli. *Lyapunov stability of an SIRS epidemic model with varying population: ecological vs physical approaches.* [Far East J. Math. Sci. 117 (2019), 147–160](https://doi.org/10.17654/MS117020147).
 - L. Yang, M. Draief, X. Yang. *Heterogeneous virus propagation in networks: a theoretical study.* [Math. Methods Appl. Sci. 40 (2017), 1396–1413](https://doi.org/10.1002/mma.4061). Abstract only.

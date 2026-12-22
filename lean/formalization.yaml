@@ -33,10 +33,14 @@ project:
     and the literature search had gaps. The proofs were written by an AI model and have not been read by a
     mathematician.
   authors:
-    - "TEMPLATE: name of the responsible human author"
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TEMPLATE: name of the responsible human maintainer"
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
 
 classification:
   arxiv: [math.DS, q-bio.PE]
@@ -155,7 +159,7 @@ sources:
       States global stability for one population with two infectious stages and no direct recovery from the first.
       The printed hypotheses do not cover infection proportional to x*y, and the convergence of solutions is taken over
       from a paper on a different model.
-  - title: "TEMPLATE: title of the paper in Far East J. Math. Sci. 117 (2019), 147-160"
+  - title: "Lyapunov stability of an SIRS epidemic model with varying population: ecological vs physical approaches"
     authors: ["A. d'Onofrio", "P. Manfredi", "E. Salinelli"]
     id: "doi:10.17654/MS117020147"
     type: paper
@@ -229,16 +233,39 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments
-        and web search. The functions V, the paper proofs, the Lean proofs, the literature search, the reviews
-        and all texts were produced by the model.
+        and web search. The functions V, the paper proofs, the Lean proofs, the literature search, the
+        reviews of statements and proofs and all texts of this entry were produced by the model.
       cost:
-        wall_time: "TEMPLATE: total from LOG.md"
-        spend_usd: "TEMPLATE: subscription-based or not tracked"
+        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. Computing time was not recorded."
+        spend_usd: "not recorded"
         hardware: "Cloud containers and GitHub Actions"
       prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+    - method: other
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude app"
+      tool_setup: >-
+        A separate chat with the maintainer, before and during the project. It drafted the rules, the goal and the
+        preparatory work, and made proposals on further goals and on narrowing the results down.
+    - method: agent
+      models: ["Claude Sonnet 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One session that reviewed the check scripts of the repository (pruefungen/pr-045.md). It took no part in the
+        scripts or the proofs.
+    - method: other
+      models: ["Gemini 4 Neon (Google), setting high"]
+      tool_setup: >-
+        One of two literature reports, and comments on the short German summary (palomar/KURZFASSUNG.md).
+    - method: other
+      models: ["GPT 6.2 Sol (OpenAI)"]
+      tool_setup: "The other literature report."
   notes: >-
-    The human maintainer chose the problem, set the rules of the project, supplied one paper and decides what
-    is published. TEMPLATE: check this sentence before submission.
+    The main work was done by the AI models listed above: the mathematics, the Lean proofs, the literature search, the
+    reviews and the texts. The two literature reports by other models were used as pointers, not as evidence: Claude
+    Opus 5.6 checked them against the originals where these could be read, and otherwise marked the gap
+    (literatur/2026-12-22_fremdberichte.md, in German). The human maintainer, a physician and not a mathematician,
+    started the project, supplied several papers and decided on goals and publication. According to the
+    project's records, no idea for a proof came from the maintainer.
 
 fidelity:
   divergences: >-
@@ -252,13 +279,14 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
+    - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs (statements, proofs and texts)"
+    - "Claude Sonnet 5.6 (check scripts only)"
     - "TEMPLATE: model of another family that reads statement and proof before submission"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
     pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
-    stated only there, and these texts (pruefungen/pr-036.md). TEMPLATE: confirm that all of these reports are on the main branch.
+    stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was written after that.
 
 alignment:
   namespace: SIRS
@@ -266,12 +294,12 @@ alignment:
     - source: "One population: partly known, Thieme and van den Driessche 1999. Several cities: no source found without additional conditions; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
       lean: SIRS.threshold
       module: Challenge
-      status: "TEMPLATE: proved, once the review is complete"
+      status: proved
       note: "One statement with three parts: solutions, R0 <= 1, R0 > 1."
     - source: "No source known for the function as a whole"
       lean: SIRS.lyapunov
       module: Challenge
-      status: "TEMPLATE: proved, once the review is done"
+      status: proved
       note: "The building block G and the choice of the weights c are known technique (Goh; Guo, Li and Shuai)."
     - source: "Gatti and Como, Lemma 1, Corollary 1 (i) and (ii), Theorems 2 and 3, and the conjecture after Theorem 3"
       lean: SIRS.threshold_basic
@@ -288,22 +316,22 @@ alignment:
     - source: "No source found, not searched thoroughly"
       lean: SIRS.threshold_stages
       module: Challenge
-      status: "TEMPLATE: proved, once the review is complete"
+      status: proved
       note: "The recovery rate is the same in all stages of a city."
     - source: "No source known for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026"
       lean: SIRS.threshold_two_stages
       module: Challenge
-      status: "TEMPLATE: proved, once the review is complete"
+      status: proved
       note: "Direct recovery from the first stage is at most as fast as from the second. Contains the model with a latent period."
     - source: "One population: known, Thieme and van den Driessche 1999 and references there. Several cities: no source found"
       lean: SIRS.threshold_immune_stages
       module: Challenge
-      status: "TEMPLATE: proved, once the review is complete"
+      status: proved
       note: "No births and deaths."
     - source: "Known phenomenon, Hethcote, Stech and van den Driessche 1981; formal proof for one choice of the rates"
       lean: SIRS.three_stages_unstable
       module: Challenge
-      status: "TEMPLATE: proved, once the review is complete"
+      status: proved
       note: "Only instability of the equilibrium, no statement on lasting oscillations."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

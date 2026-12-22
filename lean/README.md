@@ -38,7 +38,8 @@ lake exe cache get
 scripts/check.sh
 ```
 
-A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.md).
+A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.md). The proofs were written by an AI model
+(Claude Opus 5.6). All contributions, by AI models and by the maintainer, are listed there and in `formalization.yaml`.
 
 ## Rules for the files
 
