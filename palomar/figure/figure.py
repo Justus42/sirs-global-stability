@@ -50,7 +50,7 @@ def lyapunov(s, eq, c):
     x = 1 - y - z
     xe, ye, ze = eq
     return (c * (x - xe - xe * np.log(x / xe) + y - ye - ye * np.log(y / ye)
-                 + ye * (z * np.log(z / ze) - z + ze))).sum(axis=1)
+                 + ye * (z - ze - ze * np.log(z / ze)))).sum(axis=1)
 
 
 STARTS = [  # y and z of the three cities

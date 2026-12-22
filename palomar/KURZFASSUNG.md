@@ -14,15 +14,19 @@ oder kann sie für immer schwanken?
 
 Das gilt für beliebig viele Städte und beliebige Raten. Die Infektion muss nur von jeder Stadt in jede andere gelangen können, auch über Umwege.
 
+**Zwei Erweiterungen.** Dasselbe gilt mit **Geburten und Todesfällen** und mit **Latenzzeit**, also einer Phase, in der man angesteckt, aber noch nicht ansteckend ist. Auch hier
+ohne Zusatzbedingung an die Raten. Der Satz mit Geburten enthält das Grundmodell als Sonderfall, der mit Latenzzeit ist ein eigener Satz.
+
 **Beweisidee.** Man findet eine Größe V, die sich wie die Höhe in einem Tal verhält: null im Gleichgewicht, sonst positiv, und sie sinkt bei jedem Verlauf.
-Dann kann der Verlauf nur unten ankommen. Die Schwierigkeit waren die Immunen. Die bisher gefundenen Arbeiten bauen sie als Quadrat ein und brauchen
-Zusatzbedingungen. Hier stehen sie in einem Ausdruck mit Logarithmus, und die Bedingungen fallen weg.
+Dann kann der Verlauf nur unten ankommen. V ist eine Summe über alle Städte und Gruppen. Jede Gruppe geht mit demselben einfachen Ausdruck ein, nur unterschiedlich gewichtet.
+Die Kunst liegt in den Gewichten. Die Arbeiten, die wir lesen konnten, behandeln die Immunen anders und brauchen Zusatzbedingungen.
 
 ![Links und Mitte: fünf Starts in drei Städten enden auf demselben Niveau, V sinkt dabei. Rechts: bei 20 Immunstufen kommt die Infektion in Wellen wieder.](figure/figure.svg)
 
 **Medizinisch heißt das:** Unterschiede zwischen Städten und ihre Verbindungen reichen in diesem Modell nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
 Ausbruch kann es weitere Wellen geben, am Ende laufen sie aber aus. Kommt eine echte Infektion in gleich starken Wellen wieder, steckt etwas dahinter, das im Modell
-fehlt: Jahreszeit, Geburten, Verhalten, neue Varianten, Zufall oder eine regelmäßigere Immunitätsdauer.
+fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder eine regelmäßigere Immunitätsdauer. Gleichmäßige Geburten oder eine Latenzzeit, wie sie hier
+im Modell stehen, reichen auch nicht.
 
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme.
 
@@ -30,5 +34,18 @@ fehlt: Jahreszeit, Geburten, Verhalten, neue Varianten, Zufall oder eine regelm�
 Stufen, ist die Dauer von Mensch zu Mensch ähnlicher. Dann sind dauerhafte Wellen schon in einer einzigen Stadt möglich. Ab drei Stufen geht das auf Hethcote, Stech
 und van den Driessche (1981) zurück, hier nach [Vassena u. a. 2024](https://arxiv.org/abs/2405.14576v2) zitiert, das Original lag nicht vor.
 
-**Stand.** In Lean bewiesen: das Einpendeln bei R0 > 1, das eine feste Niveau und die Funktion V. Für das Aussterben bei R0 ≤ 1 und die Stabilität liegt der
-Lean-Beweis vor (PR 34), die unabhängige Prüfung fehlt noch. Beides haben Gatti und Como schon von Hand bewiesen. Offen war bei ihnen das Einpendeln aus jedem Start. Ob das vor uns jemand gezeigt hat, ist **unbekannt**, die Suche hat Lücken.
+**Stand.**
+
+| Satz | In Lean bewiesen | Unabhängig geprüft |
+|---|---|---|
+| Grundmodell, ganzer Satz | ja | ja, von getrennten Sitzungen desselben KI-Modells |
+| Mit Geburten | ja (PR 37) | läuft noch |
+| Mit Latenzzeit | ja (PR 37) | läuft noch |
+| Die einfachere Funktion V | ja (PR 37) | läuft noch |
+| Ansteckung schon vor den Symptomen, nur unter einer Bedingung | nein, nur von Hand | gehört nicht zum Eintrag |
+
+**Was bekannt war.** Für das Grundmodell haben Gatti und Como fast alles schon von Hand bewiesen: das Aussterben, das eine feste Niveau und seine Stabilität. Offen war bei ihnen, ob
+wirklich jeder Start mit Infizierten dort endet. Lin und So nannten das schon 1993 ein herausragendes ungelöstes Problem.
+
+**Neu? Unbekannt.** Wir haben keinen früheren Beweis gefunden, aber die Suche hat Lücken. Zwei Arbeiten konnten wir nicht lesen, sie könnten Teile enthalten: Fan, Hao, Sun, Wei 2018
+(Latenzzeit, mehrere Gruppen) und Muroya, Kuniya, Enatsu 2015.

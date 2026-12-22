@@ -1,13 +1,16 @@
 # Checkliste für Palomar
 
-Stand 22.12.2026, Claude Opus 5.6. Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
+Stand 22.12.2026, Claude Opus 5.6, zweite Fassung mit drei Modellen. Der Schwellensatz (PR 34) ist gemergt und geprüft. Die Sätze mit Geburten und Latenzzeit (PR 37) sind
+**behauptet**, die Prüfung läuft.
+
+Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
 [How to submit](https://palomar-registry.org/how-to-submit), [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate), die Versionslisten in PalomarSubmission.
 **Nichts wurde eingereicht, auch kein Testlauf.** Nicht gelesen: das Protokoll für Agenten auf `submit.palomar-registry.org`, die Seite ist von hier gesperrt.
 
 ## Die drei Fragen
 
 1. **Modulsystem: ja, für jede `.lean`-Datei im ganzen Repo**, auch unbenutzte und solche außerhalb von `lean/`. Es sind 45, keine ist umgestellt: 26 in `SIRS`, 12 Kontrollen,
-   `AxiomAudit.lean` und 6 in `pruefungen/code/`. Dazu kommen die 6 neuen aus PR 34. In einer Kopie getestet: Bei `SIRS` genügen je Datei drei mechanische Änderungen, danach baut alles.
+   `AxiomAudit.lean` und 6 in `pruefungen/code/`. Dazu kommen 6 neue aus PR 34, 13 aus PR 37 und eine in der Prüfung von PR 34. In einer Kopie getestet: Bei `SIRS` genügen je Datei drei mechanische Änderungen, danach baut alles.
 2. **Lean-Version:** mindestens v4.35.0-rc2. Wir haben v4.37.1, das passt und liegt im Fenster, für das Palomar die Darstellung zusagt (v4.37.0, v4.37.1, v4.38.0-rc2).
    Das Fenster wandert, also vor der Einreichung noch einmal nachsehen. Mathlib v4.37.1 passt dazu.
 3. **Unterordner `lean/`: erlaubt.** Er wird im Formular als Projektpfad angegeben. Mehrere registrierte Einträge von Justus liegen so.
@@ -22,7 +25,7 @@ Stand 22.12.2026, Claude Opus 5.6. Gelesen an der Quelle: [CONTRIBUTING.md](http
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | **fehlt**, siehe Umbau |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, 190 Zeilen, nur Mathlib |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 404 Zeilen. Erlaubt sind 1.000, **über den empfohlenen 300**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | Entwurf, offene Stellen mit `TEMPLATE` markiert |
@@ -31,28 +34,41 @@ Stand 22.12.2026, Claude Opus 5.6. Gelesen an der Quelle: [CONTRIBUTING.md](http
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, noch nicht unabhängig geprüft |
 | Ehrliche Angaben zu KI und Prüfung | Entwurf |
 | Autor und Verantwortlicher sind Menschen | **offen, nur Justus** |
-| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. MathSciNet, zbMATH, Google Scholar und die Arbeit von 2015 fehlen |
+| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. MathSciNet, zbMATH, Google Scholar fehlen, ebenso Fan u. a. 2018, Muroya u. a. 2015 und Tang u. a. 2017 |
+
+## Aufbau der Aussagedatei
+
+Sechs Sätze, je Modell zwei: das Schwellenverhalten und die Funktion V. Was „Schwellenverhalten“ heißt, steht nur einmal da (`ThresholdLaw`), ebenso, was V leisten muss (`StrictLyapunov`).
+
+- **Doppelt ist das Grundmodell:** Es ist der Fall μ = 0 des Modells mit Geburten. Es bleibt eigens stehen, weil die Vermutung dafür formuliert ist. Die Datei sagt das offen.
+- **Länge:** Über 300 Zeilen liegt sie, weil drei Modelle zu definieren sind. Weglassen würde ich nichts: Die drei Sätze über V kosten zusammen rund 45 Zeilen, und V ist der Kern der
+  Beweisidee. Müsste gekürzt werden, dann zuerst `lyapunov`, weil `lyapunov_births` ihn enthält.
+- **V ist die einfachere Funktion** aus `erweiterung/SATZ.md` mit demselben Term in jeder Gruppe. Die alte mit z ln z kommt im Eintrag nicht mehr vor.
+- Ansteckung schon im ersten Stadium (Modell C) steht nicht im Eintrag, weil der Satz nur von Hand und nur unter einer Bedingung bewiesen ist.
 
 ## Getestet
 
-In einer Kopie mit PR 34, umgestellt auf das Modulsystem, lief Palomars Vergleichsprogramm `lake comparator` mit diesen drei Dateien: **angenommen**, auch von den beiden unabhängigen
-Kernen `con-ron` und `nanoda`. Gegenprobe: Mit einer Lücke statt des Gesamtsatzes lehnt es ab. Das ist ein Test auf unserer Maschine, nicht der Lauf bei Palomar.
+In einer Kopie von PR 37 (Kopf `55075c6`), umgestellt auf das Modulsystem, lief Palomars Vergleichsprogramm `lake comparator` mit diesen drei Dateien: **alle sechs Sätze angenommen**, auch von den
+beiden unabhängigen Kernen `con-ron` und `nanoda`. Gegenprobe mit der ersten Fassung: Mit einer Lücke statt des Gesamtsatzes lehnte es ab. Das ist ein Test auf unserer Maschine, nicht der Lauf bei
+Palomar.
 
 Zwei Fallen dabei, bitte nicht wieder ändern:
 
 - `Challenge.lean` importiert ganz Mathlib. Mit einzelnen Importen wählt Lean intern andere Bausteine, und der Vergleich meldet ungleiche Aussagen.
-- Die Definitionen müssen in derselben Form dastehen wie in `SIRS`, auch die Zeilen mit `variable`.
+- Die Definitionen müssen in derselben Form dastehen wie in `SIRS`, auch die Zeilen mit `variable` und an derselben Stelle. Sonst
+  vergibt Lean andere interne Namen, und der Vergleich scheitert.
 
 Ein eigener Projektordner `palomar/`, der auf `lean/` verweist, scheiterte beim lokalen Vergleich. Deshalb gehören die Dateien nach `lean/`.
 
-## Umbau, sobald PR 34 gemergt ist
+## Umbau, sobald PR 37 geprüft und gemergt ist
 
 1. `Challenge.lean`, `Solution.lean`, `comparator.json` und `formalization.yaml` nach `lean/` verschieben, in `lakefile.toml` zwei Bibliotheken `Challenge` und `Solution` ergänzen.
 2. In jede Datei von `SIRS`: oben `module`, aus `import` wird `public import`, danach `@[expose] public section`. In `SIRS.lean` nur die ersten beiden.
 3. Kontrollen und `AxiomAudit.lean` ebenso kennzeichnen. In der Kopie erkannte die Prüfung die umgestellten Kontrollen weiter als falsch.
 4. Die 6 Dateien in `pruefungen/code/` sind Belege der Prüfer. Vorschlag: in `.lean.txt` umbenennen statt ändern.
-5. **`source_check.py` und `check.sh` müssen angepasst werden:** `public import` zulassen, `Challenge.lean` als einzige Datei mit `sorry` erlauben, `Solution.lean` mitprüfen, `lake comparator` in GitHub Actions
-   ergänzen. Das lockert eine Prüfung an einer Stelle. Ob das unter die Ausnahme in Abschnitt 5 fällt, entscheidet der Koordinator, im Zweifel merged Justus.
+5. **`source_check.py` und `check.sh` anpassen, als eigener kleiner Pull Request vor dem Rest. Den gibt Justus frei.** Nötig sind: `public import` zulassen, `Challenge.lean` als einzige Datei mit
+   `sorry` erlauben, `Solution.lean` mitprüfen. Damit die Prüfung insgesamt nicht schwächer wird: Kein Modul darf `Challenge` importieren, `Solution` und `SIRS` bleiben ohne `sorry` und nur mit
+   den drei Axiomen, und `lake comparator` läuft in GitHub Actions zusätzlich mit. Für jede Regel eine Kontrolle, die abgelehnt werden muss.
 6. Klartext in `lean/README.md` aufnehmen oder von dort verlinken, Haupt-README anpassen.
 
 ## Was Justus selbst tun muss
@@ -77,5 +93,6 @@ Angesehen über die öffentlichen Daten: [PALOMAR-2026-10-11-000011](https://pal
 
 ## Größtes Risiko bei der Begutachtung
 
-Die automatische Begutachtung verlangt, dass das Ergebnis für Fachleute interessant ist, sonst lehnt sie ab. Dafür spricht, dass die Frage aus einer aktuellen Arbeit stammt. Neuheit
+Die automatische Begutachtung verlangt, dass das Ergebnis für Fachleute interessant ist, sonst lehnt sie ab. Dafür spricht, dass die Frage aus einer aktuellen Arbeit stammt und
+Lin und So sie schon 1993 ein herausragendes ungelöstes Problem nannten. Neuheit
 verlangt sie nicht, eine falsche Behauptung dazu schadet aber. Diese Einschätzung ist meine.

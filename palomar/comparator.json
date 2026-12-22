@@ -1,7 +1,18 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["SIRS.threshold", "SIRS.lyapunov_function"],
+  "theorem_names": [
+    "SIRS.threshold",
+    "SIRS.lyapunov",
+    "SIRS.threshold_births",
+    "SIRS.lyapunov_births",
+    "SIRS.threshold_latency",
+    "SIRS.lyapunov_latency"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
