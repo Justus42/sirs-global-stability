@@ -1,0 +1,14 @@
+A identity (1) symbolic: True ; sign of w tampered, still zero: False
+B v^2 <= 3/2(a^2+G^2+zeta^2) at h=1/2, all theta: True
+B v^2 <= 9/10(a^2+G^2+zeta^2) at h=1/2, all theta: False
+B bound on the m terms with 3 G^2: True
+B bound on the m terms with 1 G^2: False
+B lower bound kappa G^2/2 + kappa zeta^2: True
+B separate concavity after subtracting c tau^2: True ; elimination of a: True
+C E1: gamma [3/2, 2] delta [3/2, 2] B True min minor 0.169 min of four 0.00977; det W -5; W_ii > gamma_i [False, False]; det Jacobian 21.8
+   control, mu = 0: B False
+C E2: gamma [1, 49/50] delta [1/89, 49/4450] B True min minor 2e-11 min of four 0.000528; det W -1; W_ii > gamma_i [True, True]; det Jacobian 0.0109
+   control, mu = 0: B False
+D entry of F_1 equals b_ii (eta A_i + mu_i): True
+D entry of F_2 equals b_ii (eta A_i + mu_i): True
+E E2, classical weights >= 0 excluded by 4 exact states: True

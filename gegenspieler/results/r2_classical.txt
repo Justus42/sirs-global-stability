@@ -1,0 +1,7 @@
+A formula equals V': True
+A tampered equals V': False
+B control, max(Q_1 + Q_2/4, ..) in [1.5, 4]: V' > 0 in 2000 of 2000 systems
+B condition holds: V' > 0 in 0 of 2000 systems
+B edge, value in [0.97, 1]: V' > 0 in 0 of 2000 systems
+C moderate, start in one city only (also with the other city fully immune): 60 runs, 0 failed, y_i <= 0 just after the start in 0, largest final distance 9.5e-12
+C wide, start in one city only (also with the other city fully immune): 60 runs, 0 failed, y_i <= 0 just after the start in 0, largest final distance 1.1e-11

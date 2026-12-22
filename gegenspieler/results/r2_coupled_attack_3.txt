@@ -1,0 +1,18 @@
+Controls, violations must be found:
+any weights, no condition                                  systems    9000  hits   8497  exact  200+ largest V'/size 1
+only (B1)                                                  systems    6000  hits   2423  exact  200+ largest V'/size 0.64
+only (B2)                                                  systems    9000  hits    244  exact  200+ largest V'/size 0.26
+mu = 0 outside rank one                                    systems    9000  hits   9000  exact  200+ largest V'/size 0.77
+B0 with 18, 24 replaced by 0.2, 0.2                        systems    9000  hits    452  exact  200+ largest V'/size 0.32
+Weaker conditions, violations possible but not required:
+B without the term c                                       systems    6000  hits    325  exact  200+ largest V'/size 0.19
+B without sigma in L                                       systems    6000  hits      0  exact    0  largest V'/size -5.6e-10
+B0 with factors 2, 2                                       systems    9000  hits      0  exact    0  largest V'/size -6e-10
+Attack, a hit would refute the theorem:
+Theorem 2, near rank one                                   systems   15000  hits      0  exact    0  largest V'/size -4.5e-10
+Theorem 2, near rank one, edge of B                        systems   24000  hits      0  exact    0  largest V'/size -1.5e-10
+Theorem 2, free W                                          systems   12227  hits      0  exact    0  largest V'/size -1.1e-08
+Theorem 2, free W, edge of B                               systems   14414  hits      0  exact    0  largest V'/size -4.8e-09
+W_11 = 0 or W_22 = 0: B holds in 0 of 400000 (see r2_coupled_exact.py, D)
+Theorem 1                                                  systems   24000  hits      0  exact    0  largest V'/size -4.4e-10
+Theorem 1, within 10 % of the edge of B0                   systems   20435  hits      0  exact    0  largest V'/size -3.4e-10
