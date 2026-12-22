@@ -2,39 +2,42 @@
 
 Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026.
 
-- **Hauptergebnis: Die Vermutung von Gatti und Como ist in Lean bewiesen und nach Abschnitt 4 geprüft** (`pruefungen/pr-026.md`).
-- **Stufen:** Die Kriterien aller Stufen bis 4 sind erfüllt. **Runden verbraucht:** 3 von 12.
+- **Hauptergebnis: Das ganze Schwellenverhalten ist in Lean bewiesen und nach Abschnitt 4 geprüft**, im Grundmodell, mit Geburten und mit Latenzzeit. Die Vermutung
+  von Gatti und Como ist darin enthalten.
+- **Stufen:** Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt. **Runden verbraucht:** 4 von 12, Runde 4 läuft noch (Palomar).
 
-## Hauptsatz
+## Geprüfte Hauptsätze
 
-`SIRS.globalStabilityConjecture` in `lean/SIRS/Global/Main.lean`, Klartext in `stufe4/vermutung/LEAN.md`.
+| Modell | Lean, Ordner `lean/SIRS/` | Klartext | Prüfung |
+|---|---|---|---|
+| Grundmodell (SIRS) | `Threshold/`, `SIRS.thresholdTheorem` | `stufe4/schwellensatz/LEAN.md` | `pr-034` |
+| Mit Geburten und Todesfällen | `Demography/`, `SIRS.Demography.thresholdTheorem` | `erweiterung/LEAN.md`, Teil A | `pr-037` |
+| Mit Latenzzeit (SEIRS), mit oder ohne Geburten | `Latency/`, `SIRS.Latency.thresholdTheorem` | `erweiterung/LEAN.md`, Teil B | `pr-037-latenzzeit` |
 
-**Voraussetzungen, mehr nicht:** beliebig viele Städte (endlich), W nichtnegativ und irreduzibel, alle γ_i, δ_i > 0, R0 > 1.
-**Aussage:** Es gibt genau ein endemisches Gleichgewicht, und jede Lösung mit zulässigem Start und mindestens einer infizierten Stadt läuft
-dorthin. Dass es zu jedem solchen Start genau eine Lösung gibt, ist mitbewiesen.
+**Voraussetzungen:** beliebig viele Städte (endlich), W nichtnegativ und irreduzibel, alle Raten positiv (Geburtenrate auch 0), je Stadt frei wählbar.
+**Aussage:** Zu jedem zulässigen Start gibt es genau eine Lösung. Bei R0 ≤ 1 stirbt die Infektion aus. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, und jede Lösung,
+die mit Infektion startet, läuft dorthin. Der jeweilige Endzustand ist stabil: Kleine Störungen bleiben klein.
+Zu jedem Modell gibt es außerdem einen geprüften Satz über eine Funktion V, die außerhalb des Gleichgewichts ständig fällt.
 
 **Was man dazu wissen muss:**
 
-- Beweis, Prüfung und Texte stammen von KI (Claude Opus 5.6). **Kein Mathematiker hat das gelesen.**
-- Verfasser und Prüfer sind dasselbe Modell und können dieselben blinden Flecken haben. Zwei fremde Prüfprogramme (`nanoda`, `con-ron`) haben
-  den Lean-Beweis angenommen. Ob die Aussage das Modell der Arbeit trifft, hat nur der Prüfer mit dem Original verglichen.
-- **Neuheit nicht belegt.** Ein früherer Beweis wurde nicht gefunden, das heißt nicht „neu“. Teile der Methode sind bekannt. Lücken der Suche: MathSciNet,
-  zbMATH und Google Scholar nicht durchsucht, mehrere einschlägige Arbeiten ungelesen (`literatur/2026-12-22_hauptergebnis.md`).
-- Bewiesen ist die Konvergenz. Dass kleine Störungen klein bleiben (lokale Stabilität), steht nicht im Lean-Satz. Laut Prüfer ist das Theorem 3(ii) der Arbeit
-  von Gatti und Como. „Global asymptotisch stabil“ braucht beides.
+- Beweis, Prüfung und Texte stammen von KI (Claude Opus 5.6). **Kein Mathematiker hat das gelesen.** Verfasser und Prüfer sind dasselbe Modell und können dieselben
+  blinden Flecken haben. Ein fremdes Prüfprogramm (`nanoda`) hat den Satz zum Grundmodell angenommen. Für die beiden Erweiterungen lief keines.
+- **Neuheit nicht belegt.** Im Grundmodell steht fast alles schon bei Gatti und Como, nur die Konvergenz für jeden Start war dort Vermutung. Zwei Arbeiten könnten Teile
+  enthalten und sind **ungelesen**: Fan u. a. 2018 (Latenzzeit) und Muroya u. a. 2015. MathSciNet, zbMATH und Google Scholar sind nicht durchsucht.
 
 ## Weitere geprüfte Sätze
 
-Alle sind Sonderfälle des Hauptsatzes oder Bausteine dafür: Konvergenz bei zwei Städten unter δ_i ≥ ¾ γ_i, Q-Bedingung, B0 oder B (`pr-009`, `pr-010`, `pr-013`, `pr-019`),
-bei beliebig vielen Städten unter δ_i ≥ γ_i oder Bedingung S (`pr-014`), Existenz von Lösungen und Gleichgewicht (`pr-013`), eine Stadt (`pr-002`).
+Die Vermutung allein (`pr-026`) sowie Sonderfälle und Bausteine: `pr-002`, `pr-009`, `pr-010`, `pr-013`, `pr-014`, `pr-019`.
 
 ## Behauptet
 
-- **Zwei Handbeweise der ganzen Vermutung**, ein Prüfer fand jeweils keinen Fehler, der den Satz berührt: Funktion V (`stufe2/bauform/SATZ.md`, `pr-024`), sie liegt dem Lean-Beweis
-  zugrunde, und Zeitmittel (`stufe4/zeitmittel/SATZ.md`, `pr-023`), ein anderer Weg, nicht in Lean.
-- **Numerik** (`numerik/NOTIZ.md`): Grenzen der klassischen Bauform. Kein Gegenbeispiel, passend zum Hauptsatz.
+- **Handbeweis für drei Erweiterungen** (`erweiterung/SATZ.md`, `pr-035`). A (Geburten) und B (Latenzzeit) sind inzwischen in Lean. **Modell C**, Ansteckung schon im ersten Stadium,
+  gibt es nur von Hand. Die Konvergenz gilt dort nur unter Bedingung (K), sonst ist sie offen.
+- **Zwei Handbeweise der Vermutung** (`pr-023`, `pr-024`) und die **Numerik** (`numerik/NOTIZ.md`).
 
 ## Offen
 
-- Gegenlesen durch einen Mathematiker, Neuheit, `AUSWERTUNG.md`. Vor einer Einreichung liest ein Modell einer anderen Familie gegen (Protokoll, Abschnitt 8).
-- **Offen bei Justus:** was mit dem Ergebnis nach außen geschieht.
+- **Palomar:** Entwurf in Pull Request 36, der technische Umbau läuft. Einreichen kann nur Justus.
+- Davor liest ein Modell einer anderen Familie Aussage und Beweis gegen (Protokoll, Abschnitt 8). Die Rückmeldung von Gemini betraf nur die Kurzfassung und ersetzt das nicht.
+- Gegenlesen durch einen Mathematiker, Neuheit.

@@ -43,3 +43,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Literatur:** kein früherer Beweis gefunden, Neuheit nicht belegt. Teile beider Methoden sind bekannt (`literatur/2026-12-22_hauptergebnis.md`).
 - **Eingriffe von Justus:** keine.
 - **Verweigert:** `www.aimsciences.org` gesperrt, `www.rs.tus.ac.jp` bricht ab, Semantic Scholar begrenzte die Stichwortsuche, Baudateien aus GitHub Actions nicht ladbar. Kein Merge. Sicherheitsfilter: in den Berichten keiner genannt.
+
+## 22.12.2026, Runde 4 (über das Ziel hinaus: ganzer Schwellensatz, Geburten, Latenzzeit, Vorbereitung Palomar)
+
+- **Aufträge:** 9 neue Threads, dazu weitergeführt Merge und Logbuch. Ab etwa 13:22 Uhr Berliner Zeit. Palomar-Fassung und Umbau der Prüfskripte laufen beim Schreiben noch. Modell Opus 5.6.
+- **Denkstufe:** mittel für Palomar-Fassung, Merge und Logbuch. High für die acht übrigen: Schwellensatz, Erweiterung von Hand, Geburten und Latenzzeit in Lean, vier Prüfer, Prüfskripte.
+- **Ergebnis:** Der ganze Schwellensatz ist in Lean bewiesen und geprüft, im Grundmodell (`pr-034`), mit Geburten (`pr-037`) und mit Latenzzeit (`pr-037-latenzzeit`).
+- **Behauptet bleibt** der Handbeweis `erweiterung/SATZ.md` (`pr-035`). Nur dort steht Modell C (Ansteckung im ersten Stadium), mit Konvergenz unter Bedingung (K).
+- **Geprüfte Bausteine:** 3. **Vom Prüfer gefundene Fehler:** keine schweren oder mittleren, 2 leichte (`pr-034`) und 5 kleine (`pr-035`). Zu `pr-037` nur Hinweise.
+- **Literatur:** kein eigener Auftrag. Fan u. a. 2018 und Muroya u. a. 2015 bleiben ungelesen und könnten Teile enthalten. Neuheit nicht belegt.
+- **Eingriffe von Justus, 3:** Plan Palomar und Weiterentwicklung, Literaturhinweis (Wiley-Link), Rückmeldung von Gemini zur Kurzfassung. Nicht gezählt: „go“ und einmalige Freigabe von `nanoda`, Frage nach dem Stand.
+- **Verweigert:** Die Plattform sperrte den Lauf von `nanoda` zweimal („Undermining Oversight“), nach der Freigabe lief er. Lean-Server gesperrt. Kein Merge.
+- **Geändert:** Zeitgrenze der zweiten GitHub-Prüfung von 45 auf 120 Minuten, weil sie mit den neuen Modulen 37 Minuten brauchte. Geprüft wird dasselbe.
