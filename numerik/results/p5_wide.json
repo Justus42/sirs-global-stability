@@ -1,0 +1,1 @@
+{"distribution": "wide", "rates": {"W": [0.01, 100.0], "gamma": [0.1, 10.0], "delta": [0.001, 10.0]}, "networks": 1500, "runs": 4500, "results": {"converged": 4500}, "unstable_equilibria": 0, "by_topology": {"full": 500, "cycle": 500, "sparse": 500}, "min_log10_y": -438.1077308481759, "max_chunks": 9, "weakest_damping_ratio": 0.029885648093560105, "not_converged": []}

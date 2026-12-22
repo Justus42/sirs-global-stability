@@ -1,0 +1,1 @@
+{"source": "all infeasible cases of point 4", "networks": 2139, "runs": 6417, "results": {"converged": 6417}, "unstable_equilibria": 0, "by_topology": {"-": 2139}, "min_log10_y": -1702.0238697613802, "max_chunks": 4, "weakest_damping_ratio": 0.006399841203164654, "not_converged": []}

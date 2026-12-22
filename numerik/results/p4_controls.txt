@@ -1,0 +1,7 @@
+control 1, one city, weights found: 200 (required 200)
+control 2, reversed flow, infeasible reported: 200 (required 200)
+control 3, certificate valid for the example / for other rates: (True, False) (required (True, False))
+control 4, reviewer cases, false weights refuted (3 cases, 20 seeds): 60 (required 60)
+control 4, reviewer cases, proven infeasible (3 cases, 5 seeds): 15 (required 15)
+control 5, n=2, weights broken by differential evolution, 40 tested: 0 (required 0)
+control 5, n=3, weights broken by differential evolution, 37 tested: 0 (required 0)
