@@ -1,0 +1,17 @@
+ok   population is constant
+ok   reduced x equation
+ok   equilibrium equation S
+ok   equilibrium equation A
+ok   equilibrium equation I
+ok   q is the share of the second stage
+ok   a* > 0 iff R0 > 1
+ok   step 1: V0'/B = sigma eps + q W
+ok   step 1: a' in scaled variables
+ok   step 1: y' in scaled variables
+ok   step 2: (1-w)^2 - f = (w c - 1)^2 / c
+ok   step 2: p - (1-w)^2 = 2 w (1-w)
+ok   step 3: (x+a)' 
+ok   step 3: transfer function to x is -H
+ok   step 3: transfer function to y/y*
+ok   corollary: numerator of Re H
+ok   corollary: A(r+delta) - delta alpha - A delta = A r - delta alpha >= 0

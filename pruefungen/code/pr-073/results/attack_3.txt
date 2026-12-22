@@ -1,0 +1,2 @@
+sets 150 controls 9 P not positive definite 0 sets with V' > 0: {'theorem': 0, 'corollary q0': 0, 'control': 8}
+bound on q, quantiles 5/50/95 % [0.254 0.702 0.707]
