@@ -1,7 +1,7 @@
 # Zeitmittel: Konvergenz für alle Raten und beliebig viele Städte
 
-Stand 22.12.2026, Claude Opus 5.6, Gegenspieler Runde 3. Status: **behauptet**. Beweis von Hand, **nicht in Lean**, von niemandem
-geprüft. Kein Mathematiker hat das gelesen. Die Frage gilt seit 1993 als offen (`literatur/`), der Beweis ist kurz. Das ist ein Grund,
+Stand 22.12.2026, Claude Opus 5.6, Gegenspieler Runde 3. Status: **behauptet**. Beweis von Hand, **nicht in Lean**. Ein
+Prüfer hat ihn gelesen und keinen Fehler gefunden (`pruefungen/pr-023.md`). Kein Mathematiker hat das gelesen. Die Frage gilt seit 1993 als offen (`literatur/`), der Beweis ist kurz. Das ist ein Grund,
 besonders misstrauisch zu prüfen.
 
 ## 1. Aussage
@@ -200,7 +200,7 @@ Programme in `gegenspieler/code/`, Ausgaben in `gegenspieler/results/`. Vom selb
 
 ## 11. Lücken und schwache Stellen
 
-1. **Kein Lean-Beweis, keine Prüfung.** Nach Abschnitt 4 des Protokolls ist nichts davon bewiesen.
+1. **Kein Lean-Beweis.** Gelesen von einem Prüfer (`pruefungen/pr-023.md`), nach Abschnitt 4 des Protokolls ist dieser Beweisweg aber nicht geprüft.
 2. **Geliehen:** aus `stufe1/konvergenz/` Existenz und Zulässigkeit der Lösungen und y_i(t) > 0; dazu Perron-Frobenius, stetige
    Abhängigkeit vom Start und der Satz „alle Eigenwerte links, also lokal asymptotisch stabil“. Ob Mathlib das fertig enthält, habe ich
    nicht geprüft.

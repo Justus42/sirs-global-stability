@@ -2,32 +2,39 @@
 
 Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026.
 
-- **Stufe:** 2 (langsamer Immunitätsverlust), begonnen. Stufen 0 und 1 sind abgeschlossen.
-- **Runden verbraucht:** 2 von 12, Runde 3 läuft
-- **Die Vermutung selbst ist offen.** Kein Mathematiker hat die Beweise gelesen.
+- **Hauptergebnis: Die Vermutung von Gatti und Como ist in Lean bewiesen und nach Abschnitt 4 geprüft** (`pruefungen/pr-026.md`).
+- **Stufen:** Die Kriterien aller Stufen bis 4 sind erfüllt. **Runden verbraucht:** 3 von 12.
 
-## Geprüft (Lean-Beweis, von anderer Sitzung nach Abschnitt 4 bestanden)
+## Hauptsatz
 
-Überall gilt: W nichtnegativ und irreduzibel, alle γ_i, δ_i > 0, zulässiger Start mit mindestens einer infizierten Stadt.
-„Konvergenz“ heißt: Es gibt genau ein endemisches Gleichgewicht, und jede solche Lösung läuft dorthin.
+`SIRS.globalStabilityConjecture` in `lean/SIRS/Global/Main.lean`, Klartext in `stufe4/vermutung/LEAN.md`.
 
-| Satz | Weitere Voraussetzungen | Prüfung |
-|---|---|---|
-| Konvergenz, zwei Städte | R0 > 1 und δ_i ≥ ¾ γ_i in beiden Städten | `pr-009`, `pr-013` |
-| Konvergenz, zwei Städte | Gleichgewicht gegeben, Q-Bedingung: Q_1 + Q_2/4 ≤ 1 und Q_2 + Q_1/4 ≤ 1 (`stufe1/klassisch/SATZ.md`) | `pr-009`, `pr-013` |
-| Konvergenz, zwei Städte | Gleichgewicht gegeben, Bedingung B0 oder B (`stufe1/gekoppelt/SATZ.md`); beide verlangen W_11, W_22 > 0 | `pr-010`, `pr-019` |
-| Konvergenz, beliebig viele Städte | R0 > 1 und δ_i ≥ γ_i in jeder Stadt | `pr-014` |
-| Konvergenz, beliebig viele Städte | R0 > 1 und Bedingung S in jeder Stadt: (γ_i² − δ_i²)(Σ_j W_ij + δ_i) < 2 γ_i δ_i² | `pr-014` |
-| Zu jedem zulässigen Start gibt es genau eine Lösung für alle t ≥ 0, sie bleibt zulässig | keine, Raten ≥ 0 genügen | `pr-013` |
-| Es gibt ein endemisches Gleichgewicht, beliebig viele Städte | R0 > 1 | `pr-013` |
+**Voraussetzungen, mehr nicht:** beliebig viele Städte (endlich), W nichtnegativ und irreduzibel, alle γ_i, δ_i > 0, R0 > 1.
+**Aussage:** Es gibt genau ein endemisches Gleichgewicht, und jede Lösung mit zulässigem Start und mindestens einer infizierten Stadt läuft
+dorthin. Dass es zu jedem solchen Start genau eine Lösung gibt, ist mitbewiesen.
 
-Dazu aus Stufe 0: V sinkt bei einer Stadt (bekannt, Positivkontrolle), Vermutung in Lean formuliert (`pr-002`).
+**Was man dazu wissen muss:**
 
-## Sonst
+- Beweis, Prüfung und Texte stammen von KI (Claude Opus 5.6). **Kein Mathematiker hat das gelesen.**
+- Verfasser und Prüfer sind dasselbe Modell und können dieselben blinden Flecken haben. Zwei fremde Prüfprogramme (`nanoda`, `con-ron`) haben
+  den Lean-Beweis angenommen. Ob die Aussage das Modell der Arbeit trifft, hat nur der Prüfer mit dem Original verglichen.
+- **Neuheit nicht belegt.** Ein früherer Beweis wurde nicht gefunden, das heißt nicht „neu“. Teile der Methode sind bekannt. Lücken der Suche: MathSciNet,
+  zbMATH und Google Scholar nicht durchsucht, mehrere einschlägige Arbeiten ungelesen (`literatur/2026-12-22_hauptergebnis.md`).
+- Bewiesen ist die Konvergenz. Dass kleine Störungen klein bleiben (lokale Stabilität), steht nicht im Lean-Satz. Laut Prüfer ist das Theorem 3(ii) der Arbeit
+  von Gatti und Como. „Global asymptotisch stabil“ braucht beides.
 
-- **Neuheit** (`literatur/`): Konvergenz bei δ_i > γ_i in jeder Stadt ist im Kern bekannt (Muroya und Kuniya 2014). Beim Rest offen: nichts gefunden,
-  aber nicht alle einschlägigen Arbeiten gelesen.
-- **Behauptet:** Numerik (`numerik/NOTIZ.md`): Für 2.139 Zufallsnetze mit zwei bis vier Städten passen exakt nachgewiesen keine Gewichte der
-  klassischen Bauform. Das trifft nur die Bauform. Simulationen fanden kein Gegenbeispiel (Hinweis).
-- **Offen:** langsamer Immunitätsverlust, also Raten außerhalb der Bedingungen oben, schon bei zwei Städten.
-- **Offen bei Justus:** nichts
+## Weitere geprüfte Sätze
+
+Alle sind Sonderfälle des Hauptsatzes oder Bausteine dafür: Konvergenz bei zwei Städten unter δ_i ≥ ¾ γ_i, Q-Bedingung, B0 oder B (`pr-009`, `pr-010`, `pr-013`, `pr-019`),
+bei beliebig vielen Städten unter δ_i ≥ γ_i oder Bedingung S (`pr-014`), Existenz von Lösungen und Gleichgewicht (`pr-013`), eine Stadt (`pr-002`).
+
+## Behauptet
+
+- **Zwei Handbeweise der ganzen Vermutung**, ein Prüfer fand jeweils keinen Fehler, der den Satz berührt: Funktion V (`stufe2/bauform/SATZ.md`, `pr-024`), sie liegt dem Lean-Beweis
+  zugrunde, und Zeitmittel (`stufe4/zeitmittel/SATZ.md`, `pr-023`), ein anderer Weg, nicht in Lean.
+- **Numerik** (`numerik/NOTIZ.md`): Grenzen der klassischen Bauform. Kein Gegenbeispiel, passend zum Hauptsatz.
+
+## Offen
+
+- Gegenlesen durch einen Mathematiker, Neuheit, `AUSWERTUNG.md`. Vor einer Einreichung liest ein Modell einer anderen Familie gegen (Protokoll, Abschnitt 8).
+- **Offen bei Justus:** was mit dem Ergebnis nach außen geschieht.
