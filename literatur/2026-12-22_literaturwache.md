@@ -4,7 +4,8 @@
 
 **Antwort:** Nach dieser Suche ist sie offen. Gefunden wurde weder ein Beweis noch ein Gegenbeispiel noch eine
 laufende Lean-Arbeit dazu. Das schließt eine übersehene Arbeit nicht aus (Lücken unten).
-Für zwei Städte sind nur zwei Teilfälle abgedeckt. Der allgemeine Zwei-Städte-Fall ist nach dieser Suche offen.
+Für zwei Städte decken die im Volltext gelesenen Arbeiten zwei Teilfälle ab. Ob es mehr sind, ist unklar: Yang u. a. 2017
+konnte nicht gelesen werden und könnte weitere Fälle enthalten. Der allgemeine Zwei-Städte-Fall ist nach dieser Suche offen.
 
 Leseart: **[V]** im Volltext gelesen, **[A]** nur Abstract oder Suchauszug, **[Z]** nur Zweitquelle.
 Dies ist eine Literaturübersicht, kein Prüfurteil. Die Beweise der Arbeiten wurden nicht geprüft.
@@ -52,13 +53,18 @@ Keine inhaltliche Abweichung. Vier Ergänzungen:
 ### Lin und So 1993 [V]
 
 J. Austral. Math. Soc. Ser. B 34, 282–295, doi 10.1017/S0334270000008900. Modell mit Gruppengrößen N_i und
-Geburts- und Sterberate b_i ≥ 0. Mit b_i = 0, N_i = 1, λ_ij = W_ij, κ_i = δ_i ist es genau unser Modell; die
-Annahmen (H1) bis (H3) sind dann erfüllt.
+Geburts- und Sterberate b_i ≥ 0. Mit b_i = 0, N_i = 1, λ_ij = W_ij, κ_i = δ_i sind die Gleichungen genau
+unsere. Alle Sätze der Arbeit setzen aber vier Annahmen voraus (S. 283). (H1) bis (H3) sind in unserem Modell erfüllt.
+**(H4) ist eine echte Zusatzbedingung:** W_ij = 0 genau dann, wenn W_ji = 0. Ansteckung zwischen zwei Städten ist also
+entweder in beide Richtungen möglich oder gar nicht. Bei zwei Städten folgt das aus der Irreduzibilität. Ab drei Städten
+schließt es einseitige Verbindungen aus, etwa einen gerichteten Ring.
 
-- **Theorem 3.4:** Bei irreduziblem W und R0 > 1 ist das System gleichmäßig persistent: Für y(0) ≠ 0 bleiben alle Anteile
-  auf Dauer über einer festen positiven Schranke. Gilt ohne Zusatzbedingung und ist als Baustein nutzbar.
-- **Theorem 4.1:** Global stabil, wenn jede Stadt schon allein endemisch ist (W_ii > γ_i), W_ij = 0 genau dann, wenn
-  W_ji = 0, und alle W_ij mit i ≠ j „hinreichend klein“ sind. **Eine Zahl für „klein“ steht nicht da.**
+- **Theorem 3.4:** Bei irreduziblem W, (H4) und R0 > 1 ist das System gleichmäßig persistent: Für y(0) ≠ 0 bleiben alle Anteile
+  auf Dauer über einer festen positiven Schranke. Als Baustein nutzbar für n = 2, ab n = 3 nur mit (H4).
+  Der Prüfer sieht im Beweis für irreduzibles W keine Stelle, die (H4) erkennbar benutzt. Das müsste vor einer Verwendung
+  ohne (H4) ausgeführt werden.
+- **Theorem 4.1:** Global stabil, wenn jede Stadt schon allein endemisch ist (W_ii > γ_i), (H4) gilt
+  und alle W_ij mit i ≠ j „hinreichend klein“ sind. **Eine Zahl für „klein“ steht nicht da.**
   Funktion, in unserer Schreibweise und bis auf den Faktor 2:
 
   ```
@@ -67,15 +73,24 @@ Annahmen (H1) bis (H3) sind dann erfüllt.
 
   Methode: Störung des entkoppelten Falls, die Schranke nahe y = 0 kommt aus der Persistenz.
 
-### Muroya, Enatsu und Kuniya 2013 [A, Z]
+### Muroya, Enatsu und Kuniya 2013 [A, Z, vom Prüfer im Volltext gelesen]
 
 Nonlinear Anal. RWA 14, 1693–1704. Mehrgruppen-SIRS **mit Geburten und Todesfällen**. Lyapunov-Funktion ohne
-Graphentheorie. Global stabil, wenn eine modifizierte Reproduktionszahl über 1 liegt **und** eine Zusatzbedingung (1.9)
-gilt. Ottaviano u. a. (Theorem 15, Remark 3) [V] geben die Bedingung für ihr Modell als μ_i S_i* ≥ γ R_i* an (dort
+Graphentheorie. **Theorem 1.1**, vom Prüfer in der Autorenfassung gelesen (`www.rs.tus.ac.jp/yenatsu/achievement/nonrwa_0613.pdf`,
+Fundstelle: `pruefungen/pr-003.md`, Punkt P5, Pull Request 6): Global stabil, wenn die Kontaktmatrix B irreduzibel ist,
+μ_k1 ≤ min(μ_k2, μ_k3), eine modifizierte Reproduktionszahl über 1 liegt **und**
+
+```
+(1.9)  μ_k1 S_k* − δ_k R_k* ≥ 0  für alle k
+```
+
+Dabei sind μ_k1, μ_k2, μ_k3 die Sterberaten der Empfänglichen, Infizierten und Immunen und δ_k der Immunitätsverlust.
+Ich selbst konnte die Datei nicht abrufen (Verbindung bricht ab, zuletzt am 22.12.2026 um 07:44 UTC).
+Ottaviano u. a. (Theorem 15, Remark 3) [V] geben die Bedingung für ihr Modell als μ_i S_i* ≥ γ R_i* an (dort
 μ Geburts- und Sterberate, γ Immunitätsverlust) und nennen sie dieselbe wie bei Muroya u. a.
 
-Folge: Ohne Geburten (μ = 0) ist diese Bedingung **nie** erfüllt, weil R_i* > 0. Das passt zu Gatti und Como,
-die das Ergebnis für ihr Modell als nicht anwendbar bezeichnen [V]. Den Wortlaut von (1.9) habe ich nicht gesehen.
+Folge: Ohne Geburten und Todesfälle (μ = 0) ist diese Bedingung **nie** erfüllt, weil R_i* > 0. Das passt zu Gatti und Como,
+die das Ergebnis für ihr Modell als nicht anwendbar bezeichnen [V].
 
 ### Yang, Draief und Yang 2017 [A, Z]
 
@@ -143,7 +158,8 @@ Vorbehalt: Yang u. a. 2017 (nicht die Arbeit von 2015) könnten für symmetrisch
    aus Prop. 2 auf etwa 10^(-11), und V' war an allen 10.000 Zufallszuständen negativ. Die Gewichte aus `ZIEL.md`,
    Punkt 2, gaben am kritischen Zustand aus Punkt 3 in 494 von 500 dieser Fälle V' > 0. Sie versagen also offenbar auch
    dort, wo die Vermutung schon bewiesen ist. Als Positivkontrolle taugt der Rang-eins-Fall deshalb nur mit der
-   Funktion von Gatti und Como. Eine gemeinsame Bauform sollte den gekoppelten Logarithmus enthalten.
+   Funktion von Gatti und Como. Der Code dieser Stichprobe ist nicht abgelegt. Der Prüfer hat unabhängig und exakt
+   nachgerechnet, mit demselben Schluss (`pruefungen/code/pr003_rank_one.py`, Pull Request 6). Eine gemeinsame Bauform sollte den gekoppelten Logarithmus enthalten.
 
 ## 4. Suchwege
 
@@ -162,5 +178,6 @@ Alle Suchen am 22.12.2026.
   und Suchauszüge gesehen. Für die Lean-Arbeit in Stufe 0 und 1 lohnt ein Blick.
 
 **Lücken:** Google Scholar, MathSciNet und zbMATH wurden nicht durchsucht. Nicht im Volltext verfügbar: Muroya u. a. 2013
-(Seite `www.rs.tus.ac.jp` freigegeben, Verbindung bricht trotzdem ab), Yang u. a. 2017 (TU Delft: nur auf dem Campus oder
-unter Sperrfrist), Muroya und Kuniya 2014, Li u. a. 2014, Chen und Sun 2014. Am wichtigsten ist Yang u. a. 2017. Auch Justus hat keinen Volltext. Die Lücke bleibt offen.
+(vom Prüfer gelesen), Yang u. a. 2017 (TU Delft: nur auf dem Campus oder
+unter Sperrfrist), Muroya und Kuniya 2014, Li u. a. 2014, Chen und Sun 2014 sowie die Übersicht „Stability of
+epidemic models with waning immunity“, SUT J. Math. 50 (2014), 205–245 (Hinweis des Prüfers). Am wichtigsten ist Yang u. a. 2017. Auch Justus hat keinen Volltext. Die Lücke bleibt offen.
