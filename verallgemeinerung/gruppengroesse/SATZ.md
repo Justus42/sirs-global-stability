@@ -1,7 +1,8 @@
 # Kontakte nach Gruppengröße: die offene Frage von Li, Wang, Jin, Yan und Zhao
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit: **unbekannt** (Abschnitt 8). Beweise von Hand, nicht in Lean, von niemandem gegengelesen. Kein Mathematiker hat das gelesen.
-Die Gegenbeispiele sind exakt gerechnet, von zwei Programmen mit getrennten Formeln, aber vom selben Verfasser. Gleitkomma-Rechnungen sind Hinweise, keine Belege.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit: **unbekannt** (Abschnitt 8). Beweise von Hand, nicht in Lean. Kein Mathematiker hat das gelesen.
+Ein Prüfer (Claude Opus 5.6 in anderer Sitzung) hat den Stand `b777a0c` gelesen und Satz 2 mit eigenem Programm nachgerechnet: alle vier Sätze bestanden (`pruefungen/pr-099.md`). Seine sechs Hinweise zum Text sind danach eingearbeitet.
+Die Gegenbeispiele sind exakt gerechnet, von zwei Programmen des Verfassers mit getrennten Formeln und einem dritten des Prüfers. Gleitkomma-Rechnungen sind Hinweise, keine Belege.
 
 Arbeit: S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao, J. Appl. Math. Comput. 72 (2026), Art. 212, doi 10.1007/s12190-026-02864-2, im Volltext gelesen. Seitenzahlen von dort.
 
@@ -13,9 +14,9 @@ Arbeit: S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao, J. Appl. Math. Comput. 72 (2026
 | Frage | Antwort | Wo |
 |---|---|---|
 | (a) ohne Todesfälle | **Ja, ohne jede Zusatzbedingung**, auch für das volle Modell, in dem die Gruppengrößen erst gegen ihren Grenzwert laufen | Satz 1 |
-| (b) mit Todesfällen, allgemein | **Nein.** Schon bei zwei Gruppen gibt es R0 > 1 mit genau einem endemischen Gleichgewicht, das instabil ist. Fast kein Verlauf pendelt sich ein | Satz 2 |
+| (b) mit Todesfällen, allgemein | **Nein.** Schon bei zwei Gruppen gibt es R0 > 1 mit genau einem endemischen Gleichgewicht, das instabil ist. Fast kein Verlauf läuft in ein Gleichgewicht | Satz 2 |
 | (b) eindeutig bei R0 > 1? | **Nein.** Drei Gruppen mit drei endemischen Gleichgewichten, zwei davon stabil. Bei zwei Gruppen ohne bevorzugte Kontakte ist es eindeutig | Satz 2 |
-| R0 < 1 mit Todesfällen | Die Infektion kann bleiben. **Theorem 2 der Arbeit ist in dieser Allgemeinheit falsch** | Satz 2 |
+| R0 < 1 mit Todesfällen | Die Infektion kann bleiben. **Theorem 2 der Arbeit ist in dieser Allgemeinheit falsch.** Die Arbeit berichtet solche Gleichgewichte an anderer Stelle selbst, ihre Zahlenbeispiele dafür tragen aber nicht (Abschnitt 4) | Satz 2 |
 | (b) mit genügend kleinen Todesraten | **Ja**, eindeutig und global stabil. Wie klein, ist nicht beziffert | Satz 3 |
 | (b) ohne bevorzugte Kontakte, wenn jede Gruppe für sich die Infektion fast halten kann | Eindeutig und stabil gegen kleine Störungen. Global offen | Satz 4 |
 
@@ -90,12 +91,13 @@ L beschränkt heißt: s, i (und ρ, wo ξ > 0) bleiben von 0 weg. Der Verlauf bl
 *Schluss nach LaSalle.* In der Grenzmenge ist L konstant, also ε = 0, D_i⁰ = 0 und alle q_ij = 1. Aus D⁰ = 0 folgt σ = 1, und wo ξ > 0 ist, auch κ = 1 (für σ = 1 ist die zweite Klammer (1 − s*)(κ − 1)²/κ). Aus q_ij = 1 folgt w_j = w für alle j.
 Die Grenzmenge ist invariant, also s' = 0. Mit s = s*, N = N⁰ und ξρ = ξρ* heißt das f = f*, also w = 1. Damit besteht sie nur aus dem Gleichgewicht. Das zeigt auch die Eindeutigkeit. L ist nahe dem Gleichgewicht positiv definit und fällt, also ist es stabil. ∎
 
-**Beweis für R0 ≤ 1.** Sei u > 0 mit Σ_j Ŵ_ij(N⁰)u_j = R0 r_i u_i und θ = max_i i_i/u_i. In einer Gruppe mit dem Maximum ist f_i ≤ (1 + C|ε|) r_i i_i und s_i ≤ 1 − i_i, also nach (1) i_i' ≤ −r_i i_i² + C|ε| i_i. Weil |ε| exponentiell fällt, ist θ' ≤ −aθ² + C e^{−ct}θ mit a, c > 0,
+**Beweis für R0 ≤ 1.** Sei u > 0 mit Σ_j Ŵ_ij(N⁰)u_j = R0 r_i u_i und θ = max_i i_i/u_i. Es ist f_i ≤ (R0 r_i u_i + C|ε|)θ, auch wenn einzelne Ŵ_ij(N⁰) null sind. In einer Gruppe mit dem Maximum ist deshalb, weil alle u_i > 0 sind, f_i ≤ (1 + C|ε|) r_i i_i, dazu s_i ≤ 1 − i_i, also nach (1) i_i' ≤ −r_i i_i² + C|ε| i_i. Weil |ε| exponentiell fällt, ist θ' ≤ −aθ² + C e^{−ct}θ mit a, c > 0,
 und θ → 0. Außerdem ist θ(t) ≤ θ(0)·e^{C'|ε(0)|}, das gibt die Stabilität. R und S folgen. ∎
 
 ## 4. Satz 2: mit Todesfällen ist die Aussage falsch
 
 Alle Beispiele haben Δ_i = 0, also Kontakte nur nach Gruppengröße („proportional mixing“). In jeder Gruppe ist τ ≤ 1. Genaue Werte auch in `examples.py`.
+In B und T ist α in einzelnen Gruppen 0. Darauf kommt es nicht an: B mit α = (1/100, 50) und Δ = (1/10, 1/10) hat R0 ≈ 0,943 und wieder zwei endemische Gleichgewichte (Gleitkomma, `paper_cases.py`).
 
 | Beispiel | A | d | γ | ξ | α | b | τ | R0 |
 |---|---|---|---|---|---|---|---|---|
@@ -146,8 +148,22 @@ die ersten vier und das konstante Glied sind dort positiv (`exact_sympy.py hopf`
 **Was die Numerik für W zeigt (Hinweis, kein Beleg):** Von zwei verschiedenen Starts aus entsteht dieselbe dauerhafte Welle. I_1 schwankt zwischen 0,0051 und 0,124, das Gleichgewicht liegt bei 0,033, der Abstand der Wellen ist 1,29. Zeiteinheit ist 1/d_1.
 Dass jeder oder fast jeder Verlauf auf diese Welle läuft, ist nicht bewiesen.
 
-**Wo der Beweis von Theorem 2 der Arbeit bricht (S. 12):** Dort steht I' = (F − V)I als Gleichung. Das ist nur die Linearisierung in E0. Gebraucht würde I' ≤ (F − V)I, also S_i/Σb_kN_k ≤ N_i⁰/Σb_kN_k⁰. Sterben andere Gruppen, wird der Nenner links kleiner und die Ungleichung falsch.
-Ohne Todesfälle ist die Aussage richtig (Satz 1). Theorem 4 bis 6 betreffen α = 0 und sind von den Gegenbeispielen nicht berührt.
+**Theorem 2 der Arbeit und ihre eigenen Beispiele.** Theorem 2 (S. 11) sagt für das Modell mit Todesfällen: Bei R0 < 1 ist der krankheitsfreie Zustand global stabil. Dem widerspricht die Arbeit selbst. Auf S. 25 und 26, wiederholt auf S. 36, berichtet sie bei R0 < 1
+„zero, one, or two endemic equilibria“, und auf S. 3 nennt sie nach Dushoff u. a. den Grund, dass Todesfälle die Krankheit bei R0 < 1 bestehen lassen können. Dass es solche Gleichgewichte gibt, behaupten also schon die Autoren.
+
+**Ihre Zahlenbeispiele belegen es aber nicht.** Löst man ihre Gleichungen (15) mit den Werten von S. 26, kommen genau ihre Zahlen für I₁* heraus. Zu allen drei positiven gehört ein **negatives S₁*** (`paper_cases.py`):
+
+| Fall der Arbeit | I₁* dort | größtes I₁ mit S₁ ≥ 0 | S₁* dazu |
+|---|---|---|---|
+| 3 | 1096,7389 | 411,1 | −1668 |
+| 4 | 0,9999 | 0,8186 | −1,95 |
+| 4 | 15,9632 | 0,8186 | −163 |
+
+In diesen Fällen gibt es kein zulässiges endemisches Gleichgewicht. Beispiel B ist zulässig, exakt und von Hand prüfbar. Damit ist Theorem 2 widerlegt.
+
+**Wo der Beweis von Theorem 2 bricht (S. 12):** Dort steht I' = (F − V)I als Gleichung und daraus V' = (R0 − 1)ωᵀI. Das ist nur die Linearisierung in E0. Im Gleichgewicht B ist V' = 0, nach der Formel müsste es dort negativ sein.
+Für Δ = 0 würde die Ungleichung S_i/Σb_kN_k ≤ N_i⁰/Σb_kN_k⁰ genügen (allgemein mit den Gewichten (1 − Δ_k)b_k). Sterben andere Gruppen, wird der Nenner links kleiner und sie kann falsch werden.
+Ohne Todesfälle ist die Aussage von Theorem 2 richtig (Satz 1). Theorem 4 bis 6 betreffen α = 0 und sind von den Gegenbeispielen nicht berührt.
 
 **Einordnung.** Die Todesraten durch die Krankheit sind hier groß: das 20- bis 2000-Fache der natürlichen Sterberate. Bei natürlicher Lebensdauer von 50 Jahren heißt α = 20d, dass Erkrankte im Mittel nach 2,5 Jahren daran sterben würden. Über eine bestimmte Krankheit sagt das nichts.
 
@@ -216,7 +232,7 @@ V' = − Σ β_ij h(q_ij) − Σ c_iD_i + Σ β_ij η_ij [ (w_j − 1) − (q_ij
 ξρ*[ h(1/σ) + (1 − s)(κ − 1)(1/σ − 1/κ) ] ≥ ξρ* (1 − s)(1/κ)(κ/√σ − 1)² .
 ```
 
-σ ≤ 1/s* und κ ≤ 1/ρ* sind beschränkt. Geht s gegen 1, dann ist σ von 1 entfernt und die erste Klammer nach unten positiv. Also D ≥ c₀[(σ − 1)² + (κ − 1)²], und wegen i*(w − 1) = −s*(σ − 1) − ρ*(κ − 1) auch D ≥ c₀(w − 1)² (mit kleinerem c₀). Dieselbe untere Schranke gilt für α_i = 0,
+σ ≤ 1/s* und κ ≤ 1/ρ* sind beschränkt. Geht s gegen 1, dann ist σ von 1 entfernt und die erste Klammer nach unten positiv. Geht σ gegen 0, dann geht h(1/√σ) gegen unendlich, während κ beschränkt bleibt. Also D ≥ c₀[(σ − 1)² + (κ − 1)²], und wegen i*(w − 1) = −s*(σ − 1) − ρ*(κ − 1) auch D ≥ c₀(w − 1)² (mit kleinerem c₀). Dieselbe untere Schranke gilt für α_i = 0,
 dort bis auf ein Glied C|N_i − N_i⁰|, wie in Abschnitt 3.
 
 *Vergleich.* Aus N' = A − dN − αiN folgt, dass schließlich |N_i − N_i*| ≤ Cα₀ ist. Dann ist |η_ij| ≤ CΣ_k|N_k − N_k*| ≤ 1/8, also
@@ -236,6 +252,7 @@ Schluss wie in `todesfaelle-anteil`, Schritt 5 und 6. Daraus folgt auch die Eind
 |---|---|---|---|
 | `exact_sympy.py` | Beispiele: Gleichgewichte, alle Nullstellen von H, Eigenwerte (Hurwitz), Hopf-Punkt, exakt | wie in Satz 2 | |
 | `exact_fractions.py` | dasselbe ohne Hopf, nur Bruchrechnung, Gleichung (2) der Arbeit direkt mit e_ij, Ableitung und Polynom auf anderem Weg | stimmt überein | stabile und instabile Gleichgewichte werden unterschieden |
+| `paper_cases.py` | die vier Fälle auf S. 25 und 26 der Arbeit, dazu B mit α > 0 und Δ > 0, Gleitkomma | I₁* wie dort, S₁* negativ | |
 | `check.py identity` | (3), exakt symbolisch | stimmt | falsches Gewicht wird erkannt |
 | `check.py derivative` | (4) gegen das Modell, 300 Netze, auch mit Δ > 0, 60.000 Zustände | relative Abweichung höchstens 2·10⁻⁸, bei N = N⁰ nie V' > 0 | keine eigene |
 | `check.py frequency` | Lemma in Abschnitt 5, 2 Mio. Zufallsfälle, die Hälfte auf dem Rand von (6) | Re G ≤ 1 | außerhalb von (6) in 37 % verletzt |
@@ -248,13 +265,13 @@ Nur von Hand: die Schlüsse in Abschnitt 3, 5 und 6. Für Satz 3 ist V' nicht ei
 Kurze Suche am 22.12.2026, keine Literaturwache. Kein MathSciNet, kein Google Scholar. „Nicht gefunden“ heißt nicht „neu“.
 
 - **Mehrere endemische Gleichgewichte durch Todesfälle bei Kontakten nach Gruppengröße sind im Grundsatz bekannt:** Huang, Cooke, Castillo-Chavez (Technischer Bericht Cornell BU-1071-M, 1990, Zeitschriftenfassung 1992), HIV-Modell mit mehreren Gruppen, nur Abstract gelesen. Li u. a. zitieren das selbst (S. 3).
-- **Rückwärtsverzweigung durch Todesfälle, auch der Mechanismus aus Abschnitt 1:** Dushoff, Huang, Castillo-Chavez, J. Math. Biol. 36 (1998), 227–248, doi 10.1007/s002850050099, nach der Zusammenfassung bei Li (S. 3), Volltext nicht gelesen. **Beispiel B ist also im Kern nicht neu**, es überträgt den Effekt auf genau dieses Modell.
+- **Rückwärtsverzweigung durch Todesfälle, auch der Mechanismus aus Abschnitt 1:** Dushoff, Huang, Castillo-Chavez, J. Math. Biol. 36 (1998), 227–248, doi 10.1007/s002850050099, nach der Zusammenfassung bei Li (S. 3), Volltext nicht gelesen. **Beispiel B ist also im Kern nicht neu.** Auch Li u. a. behaupten den Effekt für ihr Modell schon. Neu gegenüber ihrer Arbeit ist nur, dass das Beispiel zulässig ist.
 - **Instabiles einziges Gleichgewicht und Wellen (W) in einem solchen Modell:** in dieser Suche nicht gefunden. Beide genannten Arbeiten könnten es enthalten.
 - **Satz 1:** Für das vereinfachte Modell nennt Li u. a. die Frage im Juli 2026 ungelöst. Der Übergang vom Grenzsystem zum vollen Modell ist Standard (Thieme 1992), hier ist er direkt bewiesen.
 
 ## 9. Schwache Stellen
 
 1. Zuerst angreifen: (4) mit dem Glied in η, das Lemma in Abschnitt 5, in Satz 3 die Behauptung, dass c₀, K und C nicht von α abhängen.
-2. Beide exakten Programme sind vom selben Verfasser. Nach Protokoll, Abschnitt 4, sollte der Prüfer ein eigenes schreiben. W und B lassen sich von Hand einsetzen.
+2. Verfasser und Prüfer sind dasselbe Modell und können dieselben blinden Flecken haben. W und B lassen sich von Hand einsetzen.
 3. Benutzt, nicht bewiesen: Perron-Frobenius, Brouwer, LaSalle, stabile Mannigfaltigkeit, Satz von Hopf mit dem Kriterium von Liu.
 4. Satz 3 hängt an `todesfaelle-anteil/SATZ.md`.
