@@ -79,7 +79,8 @@ Geantwortet habe ich, der Verfasser der Datei. **Eine andere Sitzung muss `Chall
 - Quelltextprüfung (`source_check.py`) mit den Regeln aus Pull Request 45 und 68: bestanden.
 - Bau von `SIRS`, den Kontrollen, `Challenge` und `Solution`: bestanden.
 - `scripts/check.sh compare`: bestanden, einschließlich seiner Kontrollen. Lean, `con-ron` und `nanoda` nehmen alle acht Sätze an.
-- Nicht gelaufen: `check.sh verify` am zusammengeführten Stand und die GitHub-Prüfungen. **Der Lauf bei Palomar selbst ersetzt nichts davon und wird nur von Justus ausgelöst.**
+- `scripts/check.sh verify` (Axiome aller Module, Kernel-Nachprüfung, alle Kontrollen): bestanden, „ALL CHECKS PASSED“.
+- Nicht gelaufen: die GitHub-Prüfungen am zusammengeführten Stand. Ein Lauf bei Palomar wird nur von Justus ausgelöst.
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
