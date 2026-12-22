@@ -1,0 +1,8 @@
+L=  2 latent stages of mean 1, infectious mean 0.2: max growth one city growth -0.01068 at delta=0.02, R0=1.1, ring of 12 growth -0.01068 at delta=0.02, R0=1.1
+L= 10 latent stages of mean 1, infectious mean 0.2: max growth one city growth -0.00981 at delta=5, R0=1.1, ring of 12 growth -0.00239 at delta=0.02, R0=1.1
+L= 20 latent stages of mean 1, infectious mean 0.2: max growth one city growth -0.00495 at delta=5, R0=1.1, ring of 12 growth -0.00173 at delta=0.02, R0=1.1
+L= 40 latent stages of mean 1, infectious mean 0.2: max growth one city growth -0.00249 at delta=5, R0=1.1, ring of 12 growth 0.00012 at delta=0.631, R0=4.16
+L= 60 latent stages of mean 1, infectious mean 0.2: max growth one city growth -0.00166 at delta=5, R0=1.1, ring of 12 growth 0.00154 at delta=0.316, R0=4.16
+  40 digits, L=20, delta=0.631, R0=4.162: eigenvalue -0.010951-0.224047j, wave number 5 of 12, residual 5e-41
+  40 digits, L=40, delta=0.631, R0=4.162: eigenvalue 0.000119-0.121771j, wave number 4 of 12, residual 2e-40
+  40 digits, L=60, delta=0.316, R0=4.162: eigenvalue 0.001537-0.080796j, wave number 4 of 12, residual 3e-40

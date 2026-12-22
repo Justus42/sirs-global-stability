@@ -1,0 +1,6 @@
+(a) 600 states, 40 digits: relative error of (F1) 2.01e-39, violations of V' <= (F2) <= 0: 0
+(b) V' > 0, networks hit / states / largest scaled value: 0 4233860 -6.648472147998508e-13
+(c) controls, each should hit:
+    without the new term         26 4233860 0.011380372415928845
+    G(z) weight times 0.5        183 4233860 49.53375946509027
+    kappa > gamma, same formulas 1499 4230614 495912.3127587554
