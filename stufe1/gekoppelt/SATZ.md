@@ -130,9 +130,26 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 
 - **Minimum:** V ist im Gleichgewicht null und sonst in jedem Zustand mit h > 0 positiv, weil λ_i > 0 ist.
 - **Beide Städte nahe y = 0:** h → 0, also V → ∞.
-- **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0. Ein Verlauf bleibt
-  deshalb in {V ≤ V(Start)}, dort ist h ≥ const > 0, und V' verschwindet nur im Gleichgewicht. LaSalle und eine
-  Persistenzaussage je Stadt werden voraussichtlich nicht gebraucht. Dieser Schritt ist **nicht ausgeführt** und nicht Teil der Behauptung.
+- **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0.
+
+**Satz 3 (Folgerung, behauptet).** Voraussetzungen, vollständig:
+
+1. Zwei Städte, W nichtnegativ und irreduzibel (W_12 > 0, W_21 > 0), alle γ_i, δ_i > 0.
+2. e = (x*, y*, z*) ist ein endemisches Gleichgewicht: zulässig (alle Anteile ≥ 0), stationär, y* ≠ 0.
+3. Es gilt B0, oder es gilt B für irgendwelche μ_1, μ_2 < 1 und 0 < η < 1.
+
+Dann ist e das einzige endemische Gleichgewicht, und **jede Lösung mit zulässigem Start und y(0) ≠ 0 läuft gegen e**. Es genügt, wenn
+anfangs nur eine Stadt infiziert ist. Eine Lösung zu jedem zulässigen Start gibt es für alle t ≥ 0, sie ist eindeutig und bleibt
+zulässig; das ist in `stufe1/konvergenz/SATZ.md`, Satz 1, bewiesen und keine Annahme. R0 > 1 kommt nicht vor. e muss gegeben
+sein, weil B0 und B davon abhängen.
+
+**Zusatz (bekannter Fall, Kontrolle).** Ist W_ij = u_i v_j mit u, v > 0, γ_1 = γ_2 und R0 > 1, dann gilt dasselbe, ohne dass über
+das Gleichgewicht etwas vorausgesetzt wird. Das ist Proposition 2 von Gatti und Como für zwei Städte.
+
+*Beweis.* Satz 4 aus `stufe1/konvergenz/SATZ.md` mit G = {zulässig, y ≠ 0}, L = V, D = V'. Auf G ist h > 0, also sind V und V' dort stetig,
+V' ist die echte Ableitung, V hat in e ein strenges Minimum, und V' < 0 außer in e (Satz 1, Satz 2). Aus V ≤ c folgt
+h ≥ exp(−c − 1) (hier ist h* = 1). Die zulässigen Zustände mit dieser Schranke sind kompakt und liegen in G.
+In Lean ist `log 0 = 0`, V hat dort bei y = 0 also einen endlichen Scheinwert. Deshalb gehört y = 0 nicht zu G, und h > 0 wird überall mitgeführt.
 
 ## 7. Eigene Widerlegungsversuche (Hinweis, kein Beleg)
 
@@ -163,8 +180,8 @@ Python 3 mit numpy und scipy. `python check_exact.py` (1 s), `python compare_cla
 
 ## 9. Lean
 
-Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Ob das als geprüft gilt, entscheidet
-der Prüfer nach Abschnitt 4 des Protokolls.
+Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Satz 3 ist noch nicht
+von einer anderen Sitzung geprüft.
 
 | Klartext | Lean |
 |---|---|
@@ -177,6 +194,11 @@ der Prüfer nach Abschnitt 4 des Protokolls.
 | λ_i > 0, also alle Gewichte positiv | `weights_pos`, `weights_pos_of_κ` |
 | P_1 m_1 + P_2 m_2 = γ_1 − γ_2 | `m_eq_γ` |
 | Bekannter Rang-eins-Fall mit γ_1 = γ_2 (bekannt, Gatti und Como) | `condB0_of_rankOne`, `strictlyDecreasing_of_rankOne` |
+| Satz 3 | `CoupledConvergence.lean`: `tendsto_of_condB0`, `tendsto_of_condB`, `globallyStable_of_condB0`, `globallyStable_of_condB` |
+| Allgemein: „gekoppeltes V sinkt“ gibt Konvergenz, beliebig viele Städte | `tendsto_of_coupledStrictlyDecreasing` |
+| Schranke h ≥ h* exp(−c/h* − 1) aus V ≤ c | `exists_lower_bound_h` |
+| Zusatz zum bekannten Rang-eins-Fall mit R0 > 1 | `globallyStable_of_rankOne` |
+| Satz 3 für E1, E2, E3 | `ex1_globallyStable`, `ex2_globallyStable`, `ex3_globallyStable` |
 | E1, E2 (Bedingung B), E3 (Bedingung B0), je mit R0 > 1, det W ≠ 0, γ_1 ≠ γ_2 | `CoupledExamples.lean` |
 
 **Nicht in Lean:**
@@ -191,6 +213,6 @@ der Prüfer nach Abschnitt 4 des Protokolls.
 - B0 und B sind bei W_ii = 0 unerfüllbar.
 - Der Satz in `stufe1/klassisch/` deckt E1 ab, E2 nicht (exakte Rechnung).
 - Alle Angaben zur Reichweite (Abschnitt 7) und zur Neuheit.
-- Die Folgerung „jeder Verlauf läuft ins Gleichgewicht“.
 
-Das endemische Gleichgewicht ist eine Voraussetzung der Sätze.
+Das endemische Gleichgewicht ist eine Voraussetzung der Sätze 1 bis 3. Dass es bei R0 > 1 eines gibt, ist in
+`lean/SIRS/Dynamics/Equilibrium.lean` bewiesen. Es muss aber bekannt sein, um B0 oder B nachzurechnen.
