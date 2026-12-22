@@ -1,0 +1,36 @@
+A 1 True
+A 2 True
+A 3 True
+A 4 True
+B 1 True
+B 2 True
+B 3 True
+B 4 True
+C 1 True
+C 2 True
+C 3 True
+C 4 True
+control (perturbed, must be False): False
+mp: smallest R/sum|terms| at q=theta in 60000 cases: 1.5076e-12 ; all intermediate bounds hold
+chain m=1: largest Re/|lambda| = -0.032
+chain m=2: largest Re/|lambda| = -0.009
+chain m=3: largest Re/|lambda| = +0.002
+chain m=5: largest Re/|lambda| = +0.036
+chain m=10: largest Re/|lambda| = +0.091
+chain m=20: largest Re/|lambda| = +0.132
+chain m=2: largest V' (one G per stage) 2.28e-03, (G of the sum) 1.02e-02
+chain m=20: largest V' (one G per stage) 1.72e-03, (G of the sum) 1.13e-02
+min R/sum|terms|, q=1.00*theta: -2.187e-16
+min R/sum|terms|, q=0.90*theta: -2.633e-02
+min R/sum|terms|, q=0.33*theta: -2.679e-01
+local C, 4000 networks: max Re/|lambda| = -9.84e-03, min Re S/|S| = 3.97e-11
+A (K)=True with k=True: largest V'/sum|terms| = 5.34e-18; states > 1e-10: 0; networks: 0/500
+B (K)=True with k=True: largest V'/sum|terms| = -2.36e-09; states > 1e-10: 0; networks: 0/500
+C (K)=True with k=True: largest V'/sum|terms| = -7.39e-13; states > 1e-10: 0; networks: 0/500
+C (K)=False with k=True: largest V'/sum|terms| = 1.37e-02; states > 1e-10: 85; networks: 5/500
+B (K)=True with k=False: largest V'/sum|terms| = 3.03e-01; states > 1e-10: 100; networks: 29/500
+C (K)=True with k=False: largest V'/sum|terms| = 1.75e-01; states > 1e-10: 10; networks: 4/500
+sim A (K)=True: 60 networks, min R0=1.015; largest distance to the equilibrium 5.0e-13 (>1e-5: 0); R0=1, t=1e6: max(a,y)=8.3e-06; R0=0.8: 3.4e-27
+sim B (K)=True: 60 networks, min R0=1.031; largest distance to the equilibrium 4.6e-14 (>1e-5: 0); R0=1, t=1e6: max(a,y)=7.9e-05; R0=0.8: 6.8e-17
+sim C (K)=True: 60 networks, min R0=1.013; largest distance to the equilibrium 4.8e-12 (>1e-5: 0); R0=1, t=1e6: max(a,y)=5.5e-05; R0=0.8: 3.7e-19
+sim C (K)=False: 60 networks, min R0=1.029; largest distance to the equilibrium 6.4e-11 (>1e-5: 0); R0=1, t=1e6: max(a,y)=3.4e-05; R0=0.8: 2.6e-17

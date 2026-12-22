@@ -1,3 +1,0 @@
-A (K)=True with k=True: largest V'/sum|terms| = 5.34e-18; states > 1e-10: 0; networks: 0/500
-B (K)=True with k=True: largest V'/sum|terms| = -2.36e-09; states > 1e-10: 0; networks: 0/500
-C (K)=True with k=True: largest V'/sum|terms| = -7.39e-13; states > 1e-10: 0; networks: 0/500
