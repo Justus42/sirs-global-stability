@@ -15,6 +15,12 @@ for name, im in (("3 months", 91), ("1 year", 365), ("3 years", 1095), ("10 year
         row.append(f"{half:.0f} / {2 * math.pi / w:.0f} / {half * w / 2 / math.pi:.2f}" if w else f"{half:.0f} / no waves")
     print(f"{name:10s} (max {math.log(2) / 2 / math.pi * math.sqrt(im / inf):.2f} waves) " + "  ".join(f"{s:22s}" for s in row))
 
+for name, im in (("3 months", 91), ("1 year", 365), ("10 years", 3650)):
+    ga, de = 1 / inf, 1 / im
+    fc = de + 2 * ga + 2 * math.sqrt(ga * (ga + de))             # oscillation ends: (f - de)^2 = 4 f ga
+    a = [one_city(fc * k, ga, de)[0] for k in (.9, 1, 1.1)]
+    print(f"{name}: higher R0 settles faster only up to R0 = {1 + fc * (ga + de) / (ga * de):.1f} (a* at 0.9, 1, 1.1 times this force: " + " ".join(f"{v:.4f}" for v in a) + ")")
+
 rng = np.random.default_rng(4)
 bad = worst = 0
 for _ in range(200000):

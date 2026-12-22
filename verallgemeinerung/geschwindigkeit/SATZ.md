@@ -1,24 +1,26 @@
 # Wie schnell pendelt sich die Infektion ein?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Von Hand bewiesen oder gerechnet, nicht in Lean, von niemandem geprüft, auch von keinem Mathematiker.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise und Rechnungen von Hand, nicht in Lean. Ein Prüfer hat den Stand `07743e5` gelesen
+(`pruefungen/pr-055.md`) und die Hauptaussagen bestätigt. Seine Befunde sind danach eingearbeitet. Neu und von ihm **nicht** gelesen ist vor allem die obere Schranke in 5c. Kein Mathematiker hat das gelesen.
 Neuheit ist **nicht** belegt. Ein Hauptteil ist bekannt (Abschnitt 7).
 
 ## 1. Antwort
 
 Grundmodell aus `ZIEL.md`, beliebig viele Städte, R0 > 1.
 
-1. **Ja, immer exponentiell.** Das Gleichgewicht hat für alle Raten und jedes Netz nur Eigenwerte mit negativem Realteil, es gibt keine Randfälle. Jeder Verlauf mit
-   Infizierten nähert sich also am Ende exponentiell.
+1. **Ja, immer exponentiell.** Das Gleichgewicht hat für alle Raten und jedes Netz nur Eigenwerte mit negativem Realteil, es gibt keine Randfälle. In seiner Nähe
+   ist die Annäherung also exponentiell. Weil nach dem Hauptsatz (`pruefungen/pr-034.md`) jeder Verlauf mit Infizierten dorthin läuft, gilt das am Ende für jeden.
 2. **Ausdrückliche Schranke:** Die Rate ist mindestens min_i min(f_i, δ_i), mit f_i = Ansteckungsdruck im Gleichgewicht. **Das steht schon bei Gatti und Como.**
    Hier kommen dazu: Die Schranke wird angenommen, und f_i lässt sich aus R0, γ, δ und W nach unten abschätzen.
 3. **Die Wartezeit davor:** Bei Anfangsanteil Y0 dauert es (1/r) ln(1/Y0) plus höchstens eine Konstante. r ist die Wachstumsrate eines kleinen Ausbruchs. Das ist im führenden Glied genau.
    Eine Schranke für alle Starts zugleich gibt es deshalb nicht, wohl aber eine für alle Starts mit Y0 ≥ η.
 4. **Grenzfälle:** Nahe R0 = 1 ist die Rate etwa r, das Einpendeln wird also beliebig langsam. Bei langsamem Immunitätsverlust ist sie proportional zu δ. Schwache Verbindungen
-   bremsen die Rate nur, wenn eine Stadt für sich genau an der Schwelle liegt. Sonst verlängern sie nur die Wartezeit, und zwar logarithmisch.
+   bremsen die Rate nur, wenn ein Teilnetz für sich genau an der Schwelle liegt. Sonst verlängern sie nur die Wartezeit, und zwar logarithmisch in der Stärke der Verbindung.
 
 | Aussage | Art |
 |---|---|
 | Satz 1 bis 4, Wellenschranke für eine Stadt, Grenzfälle R0 → 1 und δ → 0 | Beweis von Hand |
+| Schwache Verbindungen, kein Teilnetz an der Schwelle (5c): Rate und Wartezeit | Beweis von Hand, obere Schranke der Wartezeit nach der Prüfung ergänzt |
 | Stadt genau an der Schwelle (5c, letzter Punkt) | Rechnung in führender Ordnung und Numerik |
 | Große Wellen klingen langsamer ab (5d) | **vermutet**: Näherungsrechnung und Numerik |
 
@@ -43,7 +45,7 @@ f_i = Φ(f)_i ,   Φ(f)_i = Σ_j W_ij f_j / (γ_j (1 + τ_j f_j)) .             
 
 ## 3. Sätze zur Rate
 
-**Satz 1 (bekannt, Gatti und Como, Lemma 5 und Theorem 3).** a* ≥ min_i min(f_i, δ_i) > 0.
+**Satz 1 (bekannt, Gatti und Como, Lemma 5 und Beweis von Theorem 3).** a* ≥ min_i min(f_i, δ_i) > 0.
 
 *Beweis.* Sei Re λ = −a mit a < min_i min(f_i, δ_i). In der Stadt mit dem größten |ν_i| hat die rechte Seite von (2) höchstens den Betrag |ν_i|. Der Faktor links hat aber
 den Realteil 1 + (f_i − a)/γ_i + f_i(δ_i − a)/|λ + δ_i|² > 1. Also ν = 0, dann auch ẑ = 0. ∎
@@ -64,7 +66,7 @@ a* ≥ min_i min( δ_i , (R0 − 1) w_i / max_j(τ_j w_j) ) .
 ```
 
 *Beweis.* Φ ist monoton und hat genau einen positiven Fixpunkt. Für s = (R0 − 1)/max(τw) ist 1 + τ_j s w_j ≤ R0, also Φ(sw) ≥ sw. Die Folge Φ(Φ(…sw)) steigt und ist
-beschränkt, ihr Grenzwert ist f. Die obere Grenze geht genauso. ∎ Bei lauter positiven W_ij ist w_i/w_j ≥ min_k W_ik/W_jk, dann ist alles direkt aus W ablesbar.
+beschränkt, ihr Grenzwert ist f. Die obere Grenze geht genauso. ∎ Bei lauter positiven W_ij ist w_i/w_j ≥ min_k W_ik/W_jk, dann braucht man außer R0 keinen Eigenvektor.
 Bei einer Stadt (und bei gleichen τ_j w_j) stehen links und rechts dieselben Zahlen: f = (R0 − 1)/τ.
 
 **Wie gut ist Satz 1?**
@@ -84,7 +86,7 @@ für **jeden** zulässigen Start mit Y0 > 0
 (1/r) ln(1/Y0) − C'  ≤  T  ≤  (1/r) ln(1/Y0) + C .
 ```
 
-**Satz 4.** Zu jedem α < a* gibt es ein C, sodass für jeden zulässigen Start mit Y0 > 0 und alle t ≥ 0
+**Satz 4.** Zu jedem α mit 0 ≤ α < a* gibt es ein C, sodass für jeden zulässigen Start mit Y0 > 0 und alle t ≥ 0
 
 ```
 Abstand(t) ≤ C · Y0^(−α/r) · e^(−αt) .
@@ -110,7 +112,7 @@ Umgebung von e sind und bleiben. Das gibt Satz 3. (c) In einer kleinen Umgebung 
 r Σ ℓ_i y_i* = Σ ℓ_i (1 − x_i*) f_i, und das ist in führender Ordnung ebenfalls Σ ℓ_i τ_i f_i². ∎ Numerik: a*/r = 1,0005 oder näher an 1 bei R0 − 1 = 0,0001.
 
 **b) Langsamer Immunitätsverlust.** Sei δ_i = εd_i, ε → 0. Dann ist f_i ≈ εφ_i mit φ_i = Σ_j W_ij φ_j/(γ_j(1 + φ_j/d_j)). Die 2n Eigenwerte zerfallen in n − 1 mit Realteil der Ordnung 1, n − 1 der
-Ordnung ε mit Rate mindestens ε min_i d_i, und **ein schwingendes Paar** −ερ ± i√ε Ω mit
+Ordnung ε mit Rate in führender Ordnung mindestens ε min_i d_i (für festes ε sichert Satz 1 nur min(f_i, δ_i)), und **ein schwingendes Paar** −ερ ± i√ε Ω mit
 
 ```
 Ω² = Σ B_i φ_i / N ,   N = Σ B_i/γ_i ,   h_i = Ω/γ_i − φ_i/Ω ,   (I − P)u = h ,
@@ -120,14 +122,24 @@ Ordnung ε mit Rate mindestens ε min_i d_i, und **ein schwingendes Paar** −ε
 Die Rate ist also **proportional zu ε**, die Kreisfrequenz des Paars zu √ε. Bis sich das Paar halbiert, vergehen also etwa ln 2 · Ω/(2πρ√ε) Wellen. Der dritte Term ist nie negativ: Er ist
 ½ Σ B_iP_ij(u_i − u_j)²/N. Ungleiche Städte dämpfen das Paar gegenüber den gewichteten Mittelwerten zusätzlich. Bei einer Stadt ist ρ = dR0/2.
 *Beweis.* Setze λ = i√εΩ − ερ in (2) und multipliziere mit B. Ordnung √ε gibt Ω, Ordnung ε gibt ρ, wobei ν = 1 − i√ε u bis auf höhere Glieder ist. Für λ = εl wird (2) zu
-(I − P + diag(φ/(l + d)))ν = 0, das hat n − 1 Lösungen l, und für Re l > −min d ist die Matrix regulär. ∎ Numerik für n = 1 bis 5: Gesetz und Eigenwerte stimmen auf fünf Stellen.
+(I − P + diag(φ/(l + d)))ν = 0, und für Re l > −min d ist die Matrix regulär. Es gibt n − 1 Lösungen l: In det((I − P)·diag(l + d) + diag(φ))
+hat l^n den Faktor det(I − P) = 0 und l^(n−1) den Faktor Σ φ_i·adj(I − P)_ii > 0. ∎ Numerik für n = 1 bis 5: Gesetz und Eigenwerte stimmen auf fünf Stellen.
 
-**c) Schwach verbundene Städte.** W = W_0 + εC, W_0 zerfällt in irreduzible Blöcke, das ganze Netz ist für ε > 0 irreduzibel.
+**c) Schwach verbundene Städte.** W = W_0 + εC mit C ≥ 0. W_0 besteht aus irreduziblen Blöcken ohne jede Verbindung untereinander, auch keine einseitige. Für ε > 0 ist W irreduzibel. Mindestens ein Block liegt über
+der Schwelle. r_b ist r für den Block b.
 
-- **Kein Block genau an der Schwelle:** Die Rate geht gegen die kleinste Rate der einzelnen Blöcke. Unter der Schwelle ist das min(−r_Block, δ). Sie bricht **nicht** ein.
+- **Kein Block genau an der Schwelle:** Die Rate geht gegen die kleinste Rate der einzelnen Blöcke. Unter der Schwelle ist das min(−r_b, δ). Sie bricht **nicht** ein.
   *Beweis.* Jeder Grenzwert von f ist Fixpunkt von (1) mit W_0. In Blöcken über der Schwelle ist er wegen Φ ≥ Φ_0 mindestens der positive, also dieser. In den anderen ist er 0. Eigenwerte sind stetig. ∎
-- **Die Wartezeit wächst logarithmisch.** Startet die Infektion nur in Stadt 1, ist in einer einzelnen Stadt k über der Schwelle y_k' ≤ r_k y_k + Kε, also mindestens (1/r_k) ln(1/ε) − C Zeit nötig.
-  Numerik mit zwei Städten: Steigung 1,0000 in Einheiten von 1/r_k.
+- **Die Wartezeit wächst logarithmisch**, wenn kein Block genau an der Schwelle liegt. Für einen festen Start mit Infizierten und kleine ε gibt es eine Konstante K (abhängig vom Start, nicht von ε) mit T ≤ K ln(1/ε) + K. Ist
+  anfangs ein Block b über der Schwelle ganz ohne Infizierte, dann ist außerdem T ≥ (1/r_b) ln(1/ε) − K.
+  *Beweis, untere Schranke.* ℓ_b·y wächst dort höchstens nach L' ≤ r_b L + Kε, also L ≤ Kε e^(r_b t)/r_b. *Obere Schranke.* K steht für verschiedene Konstanten, die nicht von ε abhängen.
+  (i) Nach kurzer Zeit ist x in jeder Stadt nach unten beschränkt. Innerhalb eines Blocks erreicht die Infektion in fester Zeit alle Städte, über eine Verbindung aus C kommt mindestens ein Anteil der Größe ε weiter.
+  Nach fester Zeit ist also y_i ≥ ε^n/K in jeder Stadt.
+  (ii) In einem Block über der Schwelle ist L_b' ≥ (r_b − K m_b)L_b, denn der Zufluss von außen ist ≥ 0. Wie in Satz 3(a) wächst L_b nach fester Zeit mindestens mit Rate r_b/2, solange L_b ≤ ε' ist. Es erreicht ε' also nach höchstens K ln(1/ε) + K.
+  (iii) Ab dann folgt der Block seiner eigenen Gleichung bis auf eine Störung ≤ Kε. Ohne Störung käme er nach dem Hauptsatz in fester Zeit in eine kleine Umgebung seines Gleichgewichts (Kompaktheit wie in Satz 3(b)).
+  Weil dieses exponentiell stabil ist, kommt er für kleine ε auch mit Störung hinein und bleibt dort.
+  (iv) In Blöcken unter der Schwelle ist y' ≤ (W_0 − diag(γ))y + Kε je Stadt, also y und danach z höchstens K(e^(−t/K) + ε). Nach dem vorigen Punkt liegt e nahe bei diesen Blockgleichgewichten. ∎
+  **Die Steigung ist nicht allgemein 1/r_b.** Numerik: 1,0000/r_b bei direkter Verbindung (`settle.py`), das Doppelte auf dem Weg über eine Stadt unter der Schwelle (`pruefungen/pr-055.md`).
 - **Eine Stadt für sich genau an der Schwelle** (W_kk = γ_k) mit Zufluss εg von außen: Dann ist die Rate etwa **2γ_k √(τ_k ε g)**, also klein wie √ε. Führende Ordnung, Numerik 1,0003 bei ε = 10^(−8).
 
 **d) Große Wellen, eine Stadt, δ → 0 (vermutet).** Satz 1 beschreibt kleine Schwankungen. Nach einem Ausbruch sind die Wellen groß: kurze Spitzen, dazwischen wächst x gleichmäßig nach. Im Mittel
@@ -145,9 +157,10 @@ aus arXiv 2002.00354 zusammen mit der SIR-Endgröße. Numerik für R0 = 1,5, 3 u
 | 1 Jahr | 339 / 454 / 0,75 | 255 / 321 / 0,80 | 171 / 227 / 0,75 | 103 / 161 / 0,64 |
 | 10 Jahre | 3375 / 1422 / 2,37 | 2532 / 1005 / 2,52 | 1689 / 711 / 2,38 | 1014 / 503 / 2,02 |
 
-- **Faustformel** bei langer Immunität: Halbierung nach etwa 1,4 · (Dauer der Immunität)/R0. Höheres R0 pendelt schneller ein.
-- **Schranke für eine Stadt:** Bis zur Halbierung vergehen nie mehr als **0,11 · √(Dauer der Immunität / Dauer der Ansteckung)** Wellen. Gleichheit gilt genau bei R0 = 2 + δ/γ.
-  *Beweis.* ω²/a*² = 4f(γ + δ)/(f + δ)² − 1 ≤ γ/δ, weil (f + δ)² ≥ 4fδ ist. Der Faktor ist ln 2/(2π). ∎ **Im Netz gilt sie nicht:** Der Ring mit 80 Städten aus Abschnitt 3 liegt beim Doppelten.
+- **Faustformel** bei langer Immunität: Halbierung nach etwa 1,4 · (Dauer der Immunität)/R0. Solange es schwingt, pendelt höheres R0 schneller ein, das gilt für die ganze Tabelle.
+  Ohne Schwingung kehrt es sich um: Bei 1 Jahr Immunität wird es ab etwa R0 = 216 wieder langsamer, bei 3 Monaten ab etwa R0 = 59.
+- **Schranke für eine Stadt:** Bis zur Halbierung vergehen nie mehr als **ln 2/(2π) · √(Dauer der Immunität / Dauer der Ansteckung)** Wellen, der Faktor ist etwa 0,1103. Gleichheit gilt genau bei R0 = 2 + δ/γ.
+  *Beweis.* ω²/a*² = 4f(γ + δ)/(f + δ)² − 1 ≤ γ/δ, weil (f + δ)² ≥ 4fδ ist. ∎ **Im Netz gilt sie nicht:** Der Ring mit 80 Städten aus Abschnitt 3 liegt beim Doppelten.
 - Große Wellen brauchen nach 5d vermutlich etwa das Anderthalbfache.
 - Das Modell kennt keine Jahreszeiten, keinen Zufall und keine Verhaltensänderung, die Immunität endet darin exponentiell verteilt. Echte Wellen folgen daraus nicht.
 
@@ -155,14 +168,16 @@ aus arXiv 2002.00354 zusammen mit der SIR-Endgröße. Numerik für R0 = 1,5, 3 u
 
 [T] in Teilen gelesen, [A] nur Suchauszug. Kurze Suche mit alphaXiv und Websuche, kein MathSciNet, zbMATH oder Google Scholar.
 
-- **Gatti und Como**, arXiv 2604.21065v2 [T]: Satz 1 mit derselben Schranke η (Lemma 5, Theorem 3), Beweis über Schur-Komplement und Gershgorin. Auch die Fixpunktform (1) steht dort.
-- **G. Gatti**, Masterarbeit, Politecnico di Torino, März 2026, webthesis.biblio.polito.it/39318 [T]: dieselbe Schranke, Abschnitt 4.5 leitet daraus lokale exponentielle Annäherung ab. Die Abschätzung
+- **Gatti und Como**, arXiv 2604.21065v2 [T]: Satz 1 mit derselben Schranke η (Lemma 5, Gleichung (15), und Beweis von Theorem 3(ii). Die Aussage von Theorem 3 nennt die Rate nicht),
+  über Schur-Komplement und Gershgorin. Die Bereiche in Abschnitt 3 folgen schon aus ihren Gershgorin-Kreisen. Auch die Fixpunktform (1) steht dort (Lemma 3), und der Beweis von Satz 2 ist die ausgerechnete Fassung eines
+  Schritts aus Theorem 1(ii).
+- **G. Gatti**, Masterarbeit, Politecnico di Torino, März 2026, webthesis.biblio.polito.it/39318 [T, für den Prüfer nicht erreichbar]: dieselbe Schranke, Abschnitt 4.5 leitet daraus lokale exponentielle Annäherung ab. Die Abschätzung
   (4.69) hat als Vorfaktor die Anfangsabweichung selbst. Mit Vorfaktor 1 gilt das nach unserer Rechnung nicht: Bei einer Stadt mit γ = 1, R0 = 3, δ = 0,03 braucht man 3,9 (`examples.py`).
 - **Eine Stadt:** Eigenwerte, Halbwertszeit und Wellenlänge bei F. Nill, arXiv 2211.09005 [T], Gleichungen (4.4) und (4.5), zurückgeführt auf Hethcote (1973 bis 1989, ungelesen).
   Frequenz ~ √δ bei Marenduzzo u. a., arXiv 2504.00670 [T]. Die Schranke für die Zahl der Wellen fand ich dort nicht, sie folgt aber in einer Zeile.
 - **Große Wellen bei δ → 0:** Jardón-Kojakhmetov, Kuehn, Pugliese, Sensi, arXiv 2002.00354 [T], beschreiben den Verlauf Welle für Welle. Den Faktor 3/2 fand ich in den gelesenen Teilen nicht.
 - **Standardtechnik:** Annäherung über Linearisierung, ln(1/Y0)/r beim Verlassen eines Sattels, a* ≈ r an der Schwelle (Austausch der Stabilität), Störungsrechnung für einfache Eigenwerte.
-- **Nicht gefunden**, was nicht „neu“ heißt: Satz 2, das Gesetz in 5b für Netze, die √ε-Regel in 5c.
+- **Nicht gefunden**, was nicht „neu“ heißt: Satz 2 als ausdrückliche Schranke, das Gesetz in 5b für Netze, die √ε-Regel in 5c.
 
 ## 8. Nachrechnung
 
@@ -179,7 +194,7 @@ Beim Vergleich „Netz gegen Städte allein mit demselben f“ waren 1.497 von 2
 
 ## 9. Schwache Stellen
 
-1. Niemand hat das gegengelesen. Am ehesten Fehler vermute ich in 5b (Zählung der Eigenwerte, zweite Ordnung) und in Schritt (a) von Satz 3.
+1. Am wenigsten gesichert ist die obere Schranke der Wartezeit in 5c. Sie kam nach der Prüfung dazu.
 2. Die Konstanten in Satz 3 und 4 sind nicht ausdrücklich. Bei kleinem δ können sie groß sein, 5d zeigt die Größenordnung für eine Stadt.
 3. 5a bis 5c sind Grenzaussagen ohne Fehlerschranke.
 4. Nur das Grundmodell. Mit Geburten geht Satz 1 wohl genauso (δ + μ statt δ), nicht ausgearbeitet. Latenzzeit ist offen.
