@@ -103,6 +103,7 @@ for name, control in (("A, 2 % above the limit", False), ("B, control, d = 0.05 
     print(f"{name}: {used} networks ({below} with d < g in some city), {tested} states, "
           f"{bad} where a largest term does not decrease")
 
-print("limit of d/g for total infection rate w = sum_j W_ij:")
+print("limit of d/g, rounded up, for total infection rate w = sum_j W_ij:")
 for r in (1.1, 1.5, 2, 3, 5, 10, 50):
-    print(f"  w/g = {r:>4}: d/g > {limit(np.array([1.0]), np.array([float(r)]))[0]:.3f}")
+    ratio = limit(np.array([1.0]), np.array([float(r)]))[0]
+    print(f"  w/g = {r:>4}: d/g > {np.ceil(ratio * 1000) / 1000:.3f}")
