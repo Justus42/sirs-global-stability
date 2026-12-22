@@ -14,7 +14,7 @@ open Set Filter Topology
 
 namespace SIRS.TwoStage
 
-open Latency
+open Latency (admissible)
 
 /-- A nonnegative matrix that is positive wherever an irreducible one is, is irreducible. -/
 theorem isIrreducible_of_pos {ι : Type*} {A B : Matrix ι ι ℝ} (hA : A.IsIrreducible)

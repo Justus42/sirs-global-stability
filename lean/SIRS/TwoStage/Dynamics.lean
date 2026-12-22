@@ -17,7 +17,7 @@ open Set Filter Topology
 
 namespace SIRS.TwoStage
 
-open Latency (admissible diseaseFree fractions adm_eq mem_inner)
+open Latency (admissible fractions adm_eq mem_inner)
 
 variable {ι : Type*} [Fintype ι] {P : Params ι} {u : ℝ → State ι}
 

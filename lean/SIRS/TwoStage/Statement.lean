@@ -29,7 +29,7 @@ open Set Filter Topology
 
 namespace SIRS.TwoStage
 
-open Latency
+open Latency (admissible)
 
 /-- The rates of the model with city set `ι`. -/
 structure Params (ι : Type*) where
@@ -122,6 +122,6 @@ end Params
 from city to city, irreducible next-generation matrix, `κ i ≤ γ i`, no further condition. -/
 def ThresholdTheorem : Prop :=
   ∀ (n : ℕ) (P : Params (Fin n)), P.Valid →
-    ThresholdLaw P.field (admissible (Fin n)) P.infected (diseaseFree (Fin n)) P.R0
+    ThresholdLaw P.field (admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0
 
 end SIRS.TwoStage

@@ -14,8 +14,8 @@ With `G r = r - r* - r* * log (r / r*)`, `D i = δ i * z* i` and `M i = a* i + y
 * `θ i` depends only on the rates; `0 ≤ θ i < 1`, and `θ i = 0` exactly if `κ i = γ i`.
 * `mixLog i ≥ 0`, since the logarithm is concave.
 * `w i = (∑ j, c j * x* j * WI j i * y* i + c i * D i * (θ i * M i + extra i)) / (α i * a* i)`.
-* `extra i` is `0`, except if `κ i = γ i` and the second stage of city `i` infects nobody; then it is
-  `a* i * M i / 64`. Without it `y i` would not occur in `V` in this case.
+* `extra i` is `0`, except if `κ i = γ i` and the second stage of city `i` infects nobody; then it
+  is `a* i * M i / 64`. Without it `y i` would not occur in `V` in this case.
 
 The numbers `c i > 0` are chosen such that the matrix
 `c i * x* i * (WA i j * a* j + WI i j * y* j)` has equal row and column sums. `Vdot_eq` is a formula
@@ -26,7 +26,7 @@ open Set Filter Topology
 
 namespace SIRS.TwoStage
 
-open Latency (admissible diseaseFree fractions adm_eq mem_inner)
+open Latency (admissible fractions adm_eq mem_inner)
 
 /-! ### The number `θ` -/
 
@@ -178,7 +178,8 @@ noncomputable def mixLogDot (P : Params ι) (e s : State ι) (i : ι) : ℝ :=
     - P.θ i * (P.da s i / e.a i / (s.a i / e.a i))
 
 open Classical in
-/-- A small additional weight, only for cities with `κ i = γ i` whose second stage infects nobody. -/
+/-- A small additional weight. It is only used for cities with `κ i = γ i` whose second stage
+infects nobody. -/
 noncomputable def extra (P : Params ι) (e : State ι) (i : ι) : ℝ :=
   if P.κ i = P.γ i ∧ ∀ k, P.WI k i = 0 then e.a i * (e.a i + e.y i) / 64 else 0
 

@@ -4,8 +4,8 @@ import SIRS.Latency.LyapunovV
 # Two infectious stages: the inequalities for one city
 
 Only real numbers, no model. `X, A, Y, Z` are the fractions at the equilibrium, `s, ε, v, u` are the
-ratios of `x, a, y, z` to them, and `M = A + Y`. The number `θ` is between `0` and `1`; it is defined
-from the rates in `SIRS/TwoStage/LyapunovV.lean`. With `h r = r - 1 - log r`:
+ratios of `x, a, y, z` to them, and `M = A + Y`. The number `θ` is between `0` and `1`; it is
+defined from the rates in `SIRS/TwoStage/LyapunovV.lean`. With `h r = r - 1 - log r`:
 
 * `kernel_ge`: what the infection term gives in addition to its old value `h R`;
 * `coupling_lt`, `cityLoss_pos`: the inequality for one city if `0 < θ`;
@@ -45,7 +45,8 @@ theorem immuneLoss_pos {x s u : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hs : 0 < s) (h
   have t3 := mul_nonneg hx0.le (hfun_nonneg (one_div_pos.2 hs))
   unfold immuneLoss
   by_cases hs1 : s = 1
-  · have := mul_pos (sub_pos.2 hx1) (hfun_pos (one_div_pos.2 hu) fun h => hne ⟨hs1, by simpa using h⟩)
+  · have := mul_pos (sub_pos.2 hx1) (hfun_pos (one_div_pos.2 hu) fun h =>
+      hne ⟨hs1, by simpa using h⟩)
     linarith
   · have := mul_pos hx0 (hfun_pos (one_div_pos.2 hs) fun h => hs1 (by simpa using h))
     linarith
