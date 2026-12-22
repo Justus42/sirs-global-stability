@@ -1,0 +1,28 @@
+sirs: 24 starts, seed 1, floor 0.3; largest J(y)/J(f) = 0.81391
+  ratio 0.81391  J(y) 0.621  J(f) 0.763  sigma 0.6222 delta 54.64 period 151.9 f in [0.000726, 0.768]
+  ratio 0.81391  J(y) 0.626  J(f) 0.769  sigma 2.335 delta 54.64 period 151.9 f in [0.000701, 0.773]
+  ratio 0.81391  J(y) 0.626  J(f) 0.769  sigma 0.8021 delta 54.64 period 151.9 f in [0.000701, 0.773]
+  ratio 0.81385  J(y) 0.596  J(f) 0.733  sigma 17.26 delta 54.64 period 151.8 f in [0.000852, 0.744]
+  ratio 0.81380  J(y) 0.587  J(f) 0.721  sigma 2.397 delta 54.64 period 151.8 f in [0.000919, 0.735]
+  ratio 0.64941  J(y) 0.93  J(f) 1.43  sigma 0.2733 delta 0.01829 period 148.8 f in [2.18e-06, 2]
+seirs: 24 starts, seed 1, floor 0.03; largest J(y)/J(f) = 0.95272
+  ratio 0.95272  J(y) 0.383  J(f) 0.402  sigma 54.62 delta 54.61 period 149.3 f in [0.00219, 0.0628]
+  ratio 0.95272  J(y) 0.383  J(f) 0.402  sigma 54.62 delta 54.61 period 149.3 f in [0.00218, 0.0629]
+  ratio 0.95269  J(y) 0.383  J(f) 0.402  sigma 51.91 delta 54.61 period 149.3 f in [0.00219, 0.0629]
+  ratio 0.95250  J(y) 0.378  J(f) 0.397  sigma 40.3 delta 54.61 period 149.3 f in [0.00223, 0.0624]
+  ratio 0.91558  J(y) 0.00326  J(f) 0.00356  sigma 54.36 delta 0.01813 period 29.83 f in [0.0259, 0.0329]
+  ratio 0.91558  J(y) 0.00346  J(f) 0.00378  sigma 54.6 delta 0.01813 period 29.83 f in [0.0258, 0.033]
+seirs: 24 starts, seed 1, floor 0.3; largest J(y)/J(f) = 0.81204
+  ratio 0.81204  J(y) 0.629  J(f) 0.774  sigma 54.65 delta 54.64 period 151.9 f in [0.000679, 0.777]
+  ratio 0.81204  J(y) 0.629  J(f) 0.774  sigma 54.65 delta 54.64 period 151.9 f in [0.00068, 0.777]
+  ratio 0.81197  J(y) 0.598  J(f) 0.737  sigma 54.65 delta 54.64 period 151.8 f in [0.000829, 0.747]
+  ratio 0.81189  J(y) 0.587  J(f) 0.723  sigma 54.65 delta 54.64 period 151.8 f in [0.000903, 0.736]
+  ratio 0.64925  J(y) 0.928  J(f) 1.43  sigma 18.42 delta 0.01829 period 149 f in [2.19e-06, 1.99]
+  ratio 0.64785  J(y) 0.804  J(f) 1.24  sigma 9.703 delta 0.01828 period 138.5 f in [8.27e-06, 1.71]
+seirs: 24 starts, seed 1, floor 3.0; largest J(y)/J(f) = 0.62328
+  ratio 0.62328  J(y) 1.61  J(f) 2.58  sigma 54.64 delta 54.63 period 154.1 f in [1.65e-06, 48.5]
+  ratio 0.62050  J(y) 0.979  J(f) 1.58  sigma 54.64 delta 54.63 period 156.1 f in [1.56e-05, 16.7]
+  ratio 0.60386  J(y) 0.683  J(f) 1.13  sigma 53.35 delta 54.63 period 158.9 f in [3.76e-05, 10.3]
+  ratio 0.59178  J(y) 2.84  J(f) 4.81  sigma 54.63 delta 54.62 period 152.5 f in [5.6e-08, 501]
+  ratio 0.58622  J(y) 0.535  J(f) 0.913  sigma 54.65 delta 54.63 period 160.3 f in [7.49e-05, 8.17]
+  ratio 0.52164  J(y) 1.66  J(f) 3.18  sigma 34.71 delta 0.01831 period 151.7 f in [2.35e-08, 88.6]
