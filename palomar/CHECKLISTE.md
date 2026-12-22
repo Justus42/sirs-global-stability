@@ -85,17 +85,23 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat alle acht
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
-## Offen vor der Einreichung
+## Vor der Einreichung
 
-1. Gegenlesen der letzten Textänderungen durch die Prüfsitzung.
-2. GitHub-Prüfungen am Stand, der eingereicht wird.
-3. Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): **Es liegt für die Aussagen vor, für die Beweise fehlt es.** GPT 6.2 Sol hat die Beweise nicht gelesen und Lean nicht ausgeführt (`pruefungen/gegenlesen-gpt.md`). Ob das so genügt, entscheidet Justus.
+Erledigt:
+
+- [x] Letzte Textänderungen von der Prüfsitzung gelesen, bestanden (`pruefungen/pr-087.md`, Kopf `b882962`).
+- [x] Alle Klartexte zu den Lean-Sätzen nennen den Status geprüft und das Urteil dazu.
+- [x] Sätze zur eigenen Rolle von Justus gelesen und bestätigt.
+
+Offen:
+
+- [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
+- [ ] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): **Es liegt für die Aussagen vor, für die Beweise fehlt es.** GPT 6.2 Sol hat die Beweise nicht gelesen und Lean nicht ausgeführt (`pruefungen/gegenlesen-gpt.md`). Ob das so genügt, entscheidet Justus.
 
 ## Was Justus selbst tun muss
 
-1. Die Sätze zur eigenen Rolle und zu den KI-Beiträgen lesen (`automation` in `formalization.yaml`, „Who did what“ in `EXPLAINER.md`). Name und ORCID sind mit Freigabe von Justus eingetragen.
-2. Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
-   erst nach der Registrierung.
+Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
+erst nach der Registrierung.
 
 ## Was gute Einträge machen
 

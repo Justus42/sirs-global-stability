@@ -1,9 +1,10 @@
 # Der gemeinsame Hauptsatz in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an. Neuheit ist nicht geprüft, kein Mathematiker hat das gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** (`pruefungen/pr-071.md`). Lean nimmt den Beweis ohne Lücke an. Neuheit ist nicht geprüft, kein Mathematiker hat das gelesen.
 
-**Was gegengelesen ist.** Eine zweite Sitzung hat den Stand `6f201be` geprüft, Definitionen und Klartext (Pull Request 72, `pruefungen/pr-071.md`). Die Lean-Dateien sind seitdem unverändert.
-**Danach geändert und von ihr so nicht gelesen**, jeweils nach ihren Befunden: die Erklärung von „zulässig“, die Bemerkung zu einer einzelnen Stadt, die Einschränkung zu `Example.lean` und zwei Einträge unter „Was Lean nicht enthält“.
+**Was gegengelesen ist.** Eine zweite Sitzung hat den Stand `6f201be` geprüft, Definitionen und Klartext, danach die Änderungen bis `237a4b3`. Urteil: bestanden.
+Das Urteil stand noch unter dem Vorbehalt der GitHub-Prüfungen. Sie sind an `237a4b3` [grün](https://github.com/Justus42/sirs-global-stability/actions/runs/51111721300). Danach kamen in den Lean-Dateien nur Kopfzeilen des Modulsystems dazu, keine Aussage und kein Beweis ist geändert.
+Die Änderungen bis `237a4b3`, jeweils nach ihren Befunden: die Erklärung von „zulässig“, die Bemerkung zu einer einzelnen Stadt, die Einschränkung zu `Example.lean` und zwei Einträge unter „Was Lean nicht enthält“.
 
 **Ergebnis.** Der vollständige Schwellensatz gilt in einem einzigen Modell mit beliebig vielen Städten, Geburten, drei verschiedenen Sterberaten, Impfung und Sättigung. Der Satz für das Modell von Gatti und Como und der Satz mit Geburten folgen in
 Lean daraus, in ihrem alten, unveränderten Wortlaut.
