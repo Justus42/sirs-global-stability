@@ -8,21 +8,25 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: lean
+
 jobs:
-  check:
-    name: Build, axiom audit, controls
+  # Runs code from the proof files. Its verdict alone is worth nothing.
+  build:
+    name: Build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: lean
     steps:
       # Fresh checkout, no build cache of this repository. Only Mathlib's own files are downloaded.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install elan
+      - &elan
+        name: Install elan
         run: |
           curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" \
             https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
@@ -31,10 +35,42 @@ jobs:
           "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Download Mathlib
+      - &source
+        name: Source check
+        run: python3 -I scripts/source_check.py .
+
+      - &mathlib
+        name: Download Mathlib
         run: |
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
 
-      - name: Check
-        run: scripts/check.sh
+      - name: Build
+        run: scripts/check.sh build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compiled
+          path: lean/.lake/build/lib/lean
+          if-no-files-found: error
+          retention-days: 1
+
+  # Fresh machine: takes the compiled files as data and never runs code from the proof files.
+  verify:
+    name: Build, axiom audit, controls
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *elan
+      - *source
+      - *mathlib
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: compiled
+          path: lean/.lake/build/lib/lean
+
+      - name: Verify
+        run: scripts/check.sh verify

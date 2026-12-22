@@ -40,7 +40,10 @@ noncomputable def Vdot (P : Params ι) (w : Weights ι) (e s : State ι) : ℝ :
     + w.b i * (s.z i - e.z i) * P.dz s i
     + w.c i * (1 - e.y i / s.y i) * P.dy s i)
 
-/-- "`V` decreases": `V' ≤ 0` at every admissible state with infection in every city. -/
+/-- "`V` decreases": `V' ≤ 0` at every admissible state with infection in every city.
+
+This does not say that the weights are positive or that `e` is an equilibrium (with all weights
+zero it always holds). A theorem that uses it has to state both separately. -/
 def VNonincreasing (P : Params ι) (w : Weights ι) (e : State ι) : Prop :=
   ∀ s : State ι, s.Admissible → (∀ i, 0 < s.y i) → Vdot P w e s ≤ 0
 
@@ -49,7 +52,11 @@ def VStrictlyDecreasing (P : Params ι) (w : Weights ι) (e : State ι) : Prop :
   ∀ s : State ι, s.Admissible → (∀ i, 0 < s.y i) → s ≠ e → Vdot P w e s < 0
 
 /-- At every endemic equilibrium of `P`, some positive weights make `V` nonincreasing. The
-numerics in `ZIEL.md` suggest that this *fails* for some rates, so it is only a definition. -/
+numerics in `ZIEL.md` suggest that this *fails* for some rates, so it is only a definition.
+
+Weaker than the name may suggest: it asks for `V' ≤ 0` only, not for `V' < 0` away from the
+equilibrium (`VStrictlyDecreasing`), and it holds trivially if `P` has no endemic equilibrium. So it
+gives neither convergence nor the existence of an equilibrium. -/
 def HasLyapunovWeights (P : Params ι) : Prop :=
   ∀ e, P.IsEndemic e → ∃ w : Weights ι, w.Pos ∧ VNonincreasing P w e
 
