@@ -1,0 +1,41 @@
+-- Eigene Proben an den Definitionen von Challenge.lean (nur diese Datei importiert)
+import Challenge
+open SIRS Set Filter Topology
+-- 1. slope und lipschitz schließen √y aus, die übrigen drei Bedingungen nicht
+example : (Real.sqrt 0 = 0) ∧ MonotoneOn Real.sqrt (Ici 0) ∧
+    AntitoneOn (fun y => Real.sqrt y / y) (Ioi 0) := by
+  refine ⟨Real.sqrt_zero, fun a _ b _ h => Real.sqrt_le_sqrt h, fun a ha b hb h => ?_⟩
+  have e : ∀ y : ℝ, 0 < y → Real.sqrt y / y = 1 / Real.sqrt y := fun y hy => by
+    rw [div_eq_div_iff hy.ne' (Real.sqrt_pos.2 hy).ne', Real.mul_self_sqrt hy.le, one_mul]
+  simp only [e a ha, e b hb]
+  exact one_div_le_one_div_of_le (Real.sqrt_pos.2 ha) (Real.sqrt_le_sqrt h)
+example : ¬ Unified.IsSaturating Real.sqrt := fun h => by
+  have h1 := h.slope
+  have h2 : Tendsto (fun y : ℝ => Real.sqrt (Real.sqrt y / y * (Real.sqrt y / y) * y)) (𝓝[>] 0) (𝓝 0) := by
+    have := ((h1.mul h1).mul (tendsto_nhdsWithin_of_tendsto_nhds (tendsto_id (α := ℝ) (x := 𝓝 0)))).sqrt
+    simpa using this
+  have h3 : Tendsto (fun y : ℝ => Real.sqrt (Real.sqrt y / y * (Real.sqrt y / y) * y)) (𝓝[>] 0) (𝓝 1) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have hy : (0:ℝ) < y := hy
+    have : Real.sqrt y / y * (Real.sqrt y / y) * y = 1 := by
+      field_simp
+      rw [Real.sq_sqrt hy.le]
+    rw [this, Real.sqrt_one]
+  exact zero_ne_one (tendsto_nhds_unique h2 h3)
+-- 2. eine Stadt: irreduzibel heißt W > 0
+example (W : Matrix (Fin 1) (Fin 1) ℝ) (h : W.IsIrreducible) : 0 < W 0 0 := by
+  obtain ⟨k, hk, hp⟩ := (Matrix.isIrreducible_iff_exists_pow_pos h.nonneg).1 h 0 0
+  rcases (h.nonneg 0 0).lt_or_eq with h0 | h0
+  · exact h0
+  · exfalso
+    have : W = 0 := by ext i j; fin_cases i; fin_cases j; exact h0.symm
+    rw [this, zero_pow hk.ne'] at hp
+    simp at hp
+-- 3. leere Stadtmenge: Valid ist erfüllbar, R0 = 0
+example (P : Unified.Params (Fin 0)) : P.R0 = 0 := by
+  unfold Unified.Params.R0 spectralRadius
+  simp [Subsingleton.elim (P.nextGen.map _) 0]
+-- 4. das Gegenbeispiel: R0 = 8/7
+example : ImmuneStages.ThreeStages.example₃.R0 = ENNReal.ofReal (8/7) := by
+  unfold ImmuneStages.ThreeStages.Params.R0 ImmuneStages.ThreeStages.example₃; norm_num
