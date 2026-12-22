@@ -1,0 +1,20 @@
+mean infectious time 7 days; halving time in days / period in days / waves until halving
+immunity      R0=1.2                   R0=1.5                   R0=2                     R0=3                     R0=5                     R0=10                    
+3 months   (max 0.40 waves) 106 / 381 / 0.28        86 / 234 / 0.37         65 / 165 / 0.40         44 / 117 / 0.38         27 / 84 / 0.32          13 / 59 / 0.23        
+1 year     (max 0.80 waves) 423 / 723 / 0.59        339 / 454 / 0.75        255 / 321 / 0.80        171 / 227 / 0.75        103 / 161 / 0.64        51 / 109 / 0.47       
+3 years    (max 1.38 waves) 1266 / 1237 / 1.02      1014 / 781 / 1.30       761 / 552 / 1.38        508 / 390 / 1.30        305 / 276 / 1.10        153 / 185 / 0.83      
+10 years   (max 2.52 waves) 4218 / 2250 / 1.87      3375 / 1422 / 2.37      2532 / 1005 / 2.52      1689 / 711 / 2.38       1014 / 503 / 2.02       507 / 336 / 1.51      
+3 months: higher R0 settles faster only up to R0 = 59.1 (a* at 0.9, 1, 1.1 times this force: 0.2724 0.3021 0.2334)
+1 year: higher R0 settles faster only up to R0 = 215.6 (a* at 0.9, 1, 1.1 times this force: 0.2610 0.2898 0.2230)
+10 years: higher R0 settles faster only up to R0 = 2092.7 (a* at 0.9, 1, 1.1 times this force: 0.2575 0.2861 0.2199)
+one city, 200000 random rates: omega/a > sqrt(ga/de) in 0 cases, largest ratio 1.000000
+
+The wave bound is for one city only. One-way ring of n equal cities, ga = 1, de = 0.01, R0 = 1.05, slowest mode:
+  n=1: |Im|/|Re| = 4.14, sqrt(ga/de) = 10
+  n=80: |Im|/|Re| = 21.11, sqrt(ga/de) = 10
+  n=320: |Im|/|Re| = 18.02, sqrt(ga/de) = 10
+
+Bound constant with initial deviation: one city, ga=1, R0=3; largest distance(t) e^(eta t)/distance(0) for tiny deviations, eta = min(f, de)
+  de=0.3: 1.596
+  de=0.03: 3.902
+  de=0.003: 12.585

@@ -1,0 +1,19 @@
+1. T(Y0) = time until all shares stay within 0.01, start x = 1 - y, z = 0; and start with z = 0.9
+  n=1 z0=0 r=0.418 a*=0.356: T = 27.50 49.53 71.57 93.61   r dT/d ln(1/Y0) = 1.0000 1.0000 1.0000
+  n=1 z0=0.9 r=0.418 a*=0.356: T = 30.81 52.84 74.88 96.91   r dT/d ln(1/Y0) = 1.0000 1.0000 1.0000
+  n=2 z0=0 r=1.172 a*=0.635: T = 12.81 20.67 28.53 36.39   r dT/d ln(1/Y0) = 1.0000 1.0000 1.0000
+  n=2 z0=0.9 r=1.172 a*=0.635: T = 14.73 22.61 30.47 38.33   r dT/d ln(1/Y0) = 1.0031 1.0001 1.0000
+  n=4 z0=0 r=1.115 a*=0.423: T = 15.65 23.91 32.18 40.44   r dT/d ln(1/Y0) = 1.0000 1.0000 1.0000
+  n=4 z0=0.9 r=1.115 a*=0.423: T = 19.36 27.67 35.94 44.20   r dT/d ln(1/Y0) = 1.0056 1.0005 1.0000
+2. Decay exponent of the distance along a trajectory against a*
+  n=1: a* = 0.4371, observed 0.4392   (f, de) bound 0.2611
+  n=2: a* = 0.3765, observed 0.3863   (f, de) bound 0.0972
+  n=4: a* = 0.2528, observed 0.2354   (f, de) bound 0.1251
+3. Two cities, W = [[3, e], [e, 2]], infection starts in city 1 only (city 2: y = 0): r2 dT/d ln(1/e)
+  T = 23.61 30.54 37.45 44.36   1.0032 1.0000 1.0000  (r2 = 1)
+4. R0=1.5: de=0.01: T de R0 = 8.422, waves 6  de=0.001: T de R0 = 11.803, waves 21  de=0.0001: T de R0 = 15.339, waves 67  de=1e-05: T de R0 = 18.819, waves 214
+     d(T de R0)/d ln(1/de): 1.468 1.536 1.511   (heuristic value 3/2; a pure linear decay would give 1)
+4. R0=3.0: de=0.01: T de R0 = 8.759, waves 6  de=0.001: T de R0 = 12.605, waves 21  de=0.0001: T de R0 = 16.011, waves 67  de=1e-05: T de R0 = 19.559, waves 215
+     d(T de R0)/d ln(1/de): 1.671 1.479 1.541   (heuristic value 3/2; a pure linear decay would give 1)
+4. R0=6.0: de=0.01: T de R0 = 8.675, waves 5  de=0.001: T de R0 = 11.937, waves 17  de=0.0001: T de R0 = 15.374, waves 53  de=1e-05: T de R0 = 18.909, waves 170
+     d(T de R0)/d ln(1/de): 1.417 1.493 1.535   (heuristic value 3/2; a pure linear decay would give 1)

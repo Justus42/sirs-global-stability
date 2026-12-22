@@ -1,0 +1,17 @@
+20000 networks with R0 > 1, 1 to 6 cities
+a* < min(f, de): 0     a* < rate of the regions: 0     f outside the explicit bounds: 0
+a*/min(f, de): min 1.000004, 1% 1.0067, median 2.557, 99% 249
+controls (wrong claims): a* >= min_i max(f, de) fails 14726 times, a* >= min_i (f+de)/2 fails 9566 times
+network slower than every city alone with the same f: 1497, faster than every one: 482
+
+One city with f = de, i.e. R0 = 2 + de/ga: bound attained
+ga=1 de=0.5: a* = 0.500000000000
+ga=1 de=0.01: a* = 0.010000000000
+ga=0.2 de=3: a* = 3.000000000000
+
+One-way ring of n equal cities (ga = 1): a*/(one-city rate); the regions give the limit n -> infinity
+R0=1.05 de=0.01: 1.0000 1.0000 1.0000 1.0000 0.7611 0.5195  | regions 0.5171, min(f,de) 0.0943
+R0=1.3 de=0.01: 1.0000 1.0000 1.0000 1.0000 1.0000 0.8957  | regions 0.8953, min(f,de) 0.4580
+R0=2 de=0.01: 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000  | regions 1.0000, min(f,de) 0.9950
+R0=5 de=0.01: 1.0000 1.0000 1.0000 1.0000 0.9343 0.9304  | regions 0.9301, min(f,de) 0.4032
+R0=5 de=0.0001: 1.0000 1.0000 1.0000 1.0000 1.0000 0.9513  | regions 0.9298, min(f,de) 0.4000
