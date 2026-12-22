@@ -138,6 +138,11 @@ def sweep():
                  min(x[3][:, 1].min() for x in g), min(ratio), sum((x[3][:, 1] <= 0).any() for x in g)), flush=True)
         i = int(np.argmin(ratio))
         print("   weakest:", g[i][1], g[i][2], [a.round(4).tolist() for a in g[i][4]], "\n   A, q, T:", g[i][3].round(5).tolist())
+        i = int(np.argmin([x[3][:, 1].min() for x in g]))
+        W, gamma, delta = g[i][4]
+        print("   smallest q %.3g = %.3g * min(delta/gamma):" % (g[i][3][:, 1].min(), g[i][3][:, 1].min() / (delta / gamma).min()),
+              [["%.4g" % v for v in np.ravel(a)] for a in g[i][4]])
+        print("   smallest q / min(delta/gamma) over all families: %.3g" % min(x[3][:, 1].min() / (x[4][2] / x[4][1]).min() for x in g))
 
 
 if __name__ == "__main__":
