@@ -1,7 +1,8 @@
 # Vermutung 15 mit Impfung, eine Stadt
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, von keiner zweiten Sitzung und von keinem Mathematiker gelesen. Neuheit ist
-**nicht** gesichert (Abschnitt 7). Rechnungen in Gleitkomma sind Hinweise, keine Belege.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Ein Prüfer aus einer anderen Sitzung hat Abschnitte 1 bis 4 gelesen
+und keinen Fehler gefunden (Pull Request 74, `pruefungen/pr-073.md`, Stand `d674317`). Danach sind seine Textpunkte eingearbeitet, diese Änderungen hat er nicht gelesen. Kein Mathematiker hat das gelesen.
+Neuheit ist **nicht** gesichert (Abschnitt 7). Rechnungen in Gleitkomma sind Hinweise, keine Belege.
 
 ## 1. Antwort
 
@@ -11,7 +12,7 @@ Gefragt war Vermutung 15 aus Ottaviano, Sensi, Sottile, arXiv 2109.05122: Läuft
 
 | Bereich (eine Stadt) | Ergebnis |
 |---|---|
-| **Jede** Impfrate und **alle** übrigen Raten, q unter einer Schranke, die nur von den Raten abhängt und immer positiv ist | **Ja** (Satz, Abschnitt 3) |
+| **Jede** Impfrate und **alle** übrigen Raten mit α, δ, γ + μ, β_A > 0, q unter einer Schranke, die nur von den Raten abhängt und immer positiv ist | **Ja** (Satz, Abschnitt 3) |
 | Lücke 1 (ν > κ ≠ γ) und Lücke 2 (κ > γ mit δ(κ − ν) ≥ (γ − ν)(α + κ − ν)), q über der Schranke | **Offen.** Numerisch passt eine Funktion in allen 1.943 Fällen, eine Formel für ihre Gewichte fehlt (Abschnitt 5) |
 | Gegenbeispiel | Keines gefunden (Abschnitt 6) |
 
@@ -33,6 +34,7 @@ R' = κ A + γ I + ν S − (δ + μ) R            S + A + I + R = 1
 
 Übersetzung: ihr γ ist unser δ (Immunitätsverlust), ihr δ_A unser κ, ihr δ_I unser γ. Wortlaut: „The endemic equilibrium x* is globally asymptotically stable in Γ̄° for system (1) if R0 > 1.“
 Weitere Voraussetzungen nennt die Vermutung nicht.
+Dort, Formel (5): R0 = (β_A + αβ_I/(γ + μ)) · (μ + δ)/((α + κ + μ)(μ + ν + δ)).
 
 Kurz: x, a, y für S, A, I. **A = μ + ν + δ**, r = α + κ + μ, g = γ + μ (A bezeichnet ab hier diese Rate). Mit R = 1 − x − a − y:
 
@@ -62,7 +64,8 @@ Dann läuft jeder Verlauf mit a(0) > 0 in das Gleichgewicht, und dieses ist stab
 q0 = min(1, (A(r + δ) − δα)/A²) / ( √2 · [ max(1, (r + δ)/A) + δα/(gA) ] )  >  0.
 ```
 
-Zu beliebigen Raten α, κ, γ, δ, μ, ν und beliebigem β_A gilt die Vermutung also für alle genügend kleinen β_I, bei β_I = 0 ohne jede Bedingung.
+Zu beliebigen Raten α, κ, γ, δ, μ, ν und beliebigem β_A gilt die Vermutung also für alle genügend kleinen β_I, soweit dabei R0 > 1 ist, und bei β_I = 0 ohne weitere Bedingung.
+Reicht β_A allein nicht für R0 > 1, kann die Aussage leer sein.
 
 ### Beweis der Folgerung
 
@@ -103,7 +106,7 @@ Setzt man â = 1 bei Frequenz ω ein, wird Φ mit T = t x*/a* zu
 
 und das ist nach (F) negativ, auch für ω → ∞.
 
-**Schritt 4, Frequenzsatz.** (2) ist stabil (Eigenwerte −A, −g). Nach dem Lemma von Kalman, Yakubovich und Popov in der strikten Fassung (Rantzer 1996, gilt bei stabiler Matrix ohne Steuerbarkeit)
+**Schritt 4, Frequenzsatz.** (2) ist stabil (Eigenwerte −A, −g). Nach dem Lemma von Kalman, Yakubovich und Popov in der strikten Fassung (Rantzer 1996, hier nach Lidström und Rantzer, arXiv 1510.00070, Lemma 1; gilt bei stabiler Matrix ohne Steuerbarkeit)
 gibt es eine symmetrische Matrix P und c > 0 mit
 
 d/dt (ζᵀPζ) + BΦ ≤ −c(û² + ŷ² + â²)  längs (2),  ζ = (û, ŷ).
@@ -130,7 +133,7 @@ dann dasselbe mit vertauschten Komponenten. Beide Zeilensummen haben Mittel −0
 der anderen. Man braucht das Mittel des **Maximums** der Zeilen.
 
 In der Arbeit unterscheiden sich die Schranken h̄_1 bis h̄_4 durch verschiedene Summanden der Form S'/S, R'/R, A'/A, I'/I. Jeder hat Mittel null, das Maximum aber im Allgemeinen nicht.
-Der Beweis hat damit vermutlich eine Lücke. **Nicht gezeigt** ist, dass Theorem 14 falsch ist, und auch nicht, dass sich die Lücke nicht anders schließen lässt. Lu und Lu 2017 lag nur im Zitat vor.
+Der Beweis hat damit eine Lücke (bestätigt in `pruefungen/pr-073.md`). **Nicht gezeigt** ist, dass Theorem 14 falsch ist, und auch nicht, dass sich die Lücke nicht anders schließen lässt. Lu und Lu 2017 lag nur im Zitat vor.
 Betroffen wären auch Aussagen in PR 56, die sich für β_A < γ auf Theorem 14 berufen. Das muss eine andere Sitzung lesen.
 
 ## 5. Wo es hängt
@@ -153,6 +156,6 @@ Das Gleichgewicht ist bei R0 > 1 immer stabil gegen kleine Störungen (Theorem 1
 ## 7. Schwachstellen
 
 - Neuheit: Die Literatursuche (PR 70) fand keine Lösung der Vermutung, schließt aber keine aus.
-- Schritt 2 (Lemma, drei Fälle) und Schritt 4 (Zitat des Frequenzsatzes) sind die Stellen, die ein Prüfer zuerst lesen sollte. Rantzer 1996 ist aus dem Gedächtnis zitiert, nicht nachgeschlagen.
+- Schritt 2 (Lemma, drei Fälle) und Schritt 4 (Zitat des Frequenzsatzes) sind die Stellen, die ein Prüfer zuerst lesen sollte. Die Fundstelle zum Frequenzsatz hat der Prüfer nachgelesen, das Original von 1996 nicht.
 - Nur eine Stadt. Der Frequenzsatz liefert keine offensichtliche Übertragung auf Netze.
 - Für ν ≤ κ ≤ γ und andere schon in PR 46 und PR 56 behandelte Raten ist der Satz schwächer als dort, weil er q beschränkt.
