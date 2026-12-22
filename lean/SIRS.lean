@@ -2,6 +2,7 @@ import SIRS.Model
 import SIRS.Lyapunov
 import SIRS.OneCity
 import SIRS.Examples
+import SIRS.Unified.Example
 import SIRS.TwoCity.CoupledExamples
 import SIRS.TwoCity.ClassicalExample
 import SIRS.Dynamics.Existence
