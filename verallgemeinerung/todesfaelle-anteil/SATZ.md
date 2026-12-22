@@ -1,11 +1,12 @@
 # Todesfälle durch die Krankheit, Ansteckung nach Anteil: Jeder Verlauf läuft ins Gleichgewicht
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **von niemandem gegengelesen**. Neuheit ist nicht geprüft (Abschnitt 7).
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Ein Prüfer (Claude Opus 5.6 in anderer Sitzung) hat ihn am Stand `b986dcb` gelesen: Hauptsatz bestanden, in Abschnitt 6 fehlten Voraussetzungen (`pruefungen/pr-090.md`).
+Seine Hinweise sind danach eingearbeitet. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft (Abschnitt 7).
 Exakt nachgerechnet sind nur die Ableitungsformeln (6), (8) und (9). Rechnungen in Gleitkomma sind Hinweise, keine Belege.
 
 ## 1. Antwort
 
-Das ist Modell C aus `verallgemeinerung/todesfaelle/SATZ.md`, dort „global offen“. Städte mit konstantem Zustrom Λ_i, Todesfälle durch die Krankheit mit Rate d_i, Ansteckung nach dem Anteil der Infizierten:
+Das ist Modell C aus `verallgemeinerung/todesfaelle/SATZ.md`, dort bis dahin global offen. Städte mit konstantem Zustrom Λ_i, Todesfälle durch die Krankheit mit Rate d_i, Ansteckung nach dem Anteil der Infizierten:
 
 ```
 x_i' = Λ_i − μ_i x_i + δ_i z_i − x_i f_i          N_i = x_i + y_i + z_i  (schwankt)
@@ -22,7 +23,7 @@ z_i' = γ_i y_i − e_i z_i                          r = γ + d + μ ,   e = δ 
 Es gibt keine Zusatzbedingung an d, an die Raten oder an das Netz. Eine einzelne Stadt ist enthalten.
 Nicht abgedeckt: δ = 0, eigene Sterberate der Immunen, Wanderung, Latenzzeit.
 
-**Nebenergebnis (Abschnitt 6):** Im Modell mit Geburten b_i N_i (Modell B) wird die Bedingung d_i ≤ b_i ersetzt durch die schwächere d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)).
+**Nebenergebnis (Abschnitt 6):** Im Modell mit Geburten b_i N_i (Modell B, mit eigener Definition von R0) wird die Bedingung d_i ≤ b_i ersetzt durch die schwächere d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)).
 
 ## 2. Bezeichnungen
 
@@ -126,7 +127,8 @@ Wegen |N − N*|' = −μ|N − N*| ist mit genügend großem C_1
 V + C_1 Σ_{d_i = 0} |N_i − N_i*|
 ```
 
-dort streng fallend außerhalb des Gleichgewichts (D ohne das letzte Glied ist null nur bei σ = κ = 1). Der Rest geht wie in Schritt 5. ∎
+dort streng fallend außerhalb des Gleichgewichts (D ohne das letzte Glied ist null nur bei σ = κ = 1). Für Städte mit d = 0 enthält U kein Glied in N. Die kompakte Menge entsteht trotzdem, weil N dort ab t_1 im festen Band |ν − ν*| ≤ μ/4 um N* bleibt.
+In diesem Band, das eine Umgebung des Gleichgewichts enthält, gilt auch das Argument zur Stabilität. Der Rest geht wie in Schritt 5. ∎
 
 ## 5. Beweis für R0 ≤ 1
 
@@ -140,7 +142,10 @@ Aus N' ≤ Λ − μN folgt N ≤ Λ/μ + N(0)e^{−μt}, also ν − μ ≥ −
 
 ## 6. Nebenergebnis: Geburten statt Zustrom (Modell B)
 
-Hier ist in (1) ν durch die feste Geburtenrate b ersetzt, N kommt nicht vor. Eindeutigkeit und lokale Stabilität stehen in `todesfaelle/SATZ.md`, Abschnitt 4. Sei m = b − d i* und e = δ + m > 0 (dort gezeigt). Mit
+**Modell und Voraussetzungen.** Wie in Abschnitt 1, aber mit b_i N_i statt Λ_i. Es ist b, γ, δ > 0 und d ≥ 0, je Stadt verschieden, und W ≥ 0 irreduzibel. Die natürliche Sterberate μ_i ist innerhalb einer Stadt für alle drei Gruppen gleich, dann
+hebt sie sich in den Anteilen heraus. **R0 ist hier der Spektralradius von W_ij/(γ_j + d_j + b_j)**, mit b statt μ, also nicht das R0 aus Abschnitt 1. Betrachtet werden nur die Anteile s, i, ρ. Die Stadtgrößen selbst wachsen oder schrumpfen.
+
+In (1) ist also ν durch die feste Geburtenrate b ersetzt, N kommt nicht vor. Existenz, Eindeutigkeit und lokale Stabilität stehen in `todesfaelle/SATZ.md`, Abschnitt 4. Sei m = b − d i* und e = δ + m > 0 (dort gezeigt). Mit
 
 ```
 U = G(s, s*) + G(i, i*) + ∫_{ρ*}^{ρ} [ d(t − ρ*) + δρ*(1 − ρ*/t) ]/(γ + dt) dt
@@ -152,7 +157,7 @@ gilt (6) mit (exakt nachgerechnet in `identity.py`)
 D = b h(1/σ) + δρ*[ h(1/σ) + (1 − s)(κ − 1)(1/σ − 1/κ) ] + m s* h(σ) + (d/g)(e − δ i*)(ρ − ρ*)² .                (9)
 ```
 
-**Aussage.** Ist R0 > 1 und in jeder Stadt **d i* ≤ b + min(b, δ(1 − i*))**, dann läuft jeder Verlauf der Anteile mit mindestens einem Infizierten ins Gleichgewicht. Das gilt insbesondere für d i* ≤ b, also auch für d ≤ b (Satz 2 dort).
+**Aussage.** Ist dieses R0 > 1 und in jeder Stadt **d i* ≤ b + min(b, δ(1 − i*))**, dann läuft jeder Verlauf der Anteile mit mindestens einem Infizierten ins Gleichgewicht. Das gilt insbesondere für d i* ≤ b, also auch für d ≤ b (Satz 2 dort).
 
 *Beweis.* e ≥ δi* ist die Bedingung mit δ(1 − i*). Für m ≥ 0 ist damit D ≥ 0. Für −b ≤ m < 0 genügt s* h(σ) ≤ h(1/σ) für 0 < σ ≤ 1/s*. Für σ ≤ 1 gilt h(σ) ≤ h(1/σ). Für σ ≥ 1 ist s* ≤ 1/σ, und
 φ(σ) = h(1/σ) − h(σ)/σ hat φ(1) = 0 und φ' = h(σ)/σ² ≥ 0. D = 0 verlangt, dass die zweite Klammer null ist, also σ = κ = 1. Schluss wie in Schritt 5. ∎
@@ -179,16 +184,19 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, unter einer Minu
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `identity.py symbolic` | (6) mit (5) und (6) mit (9), exakt als rationale Funktionen, ausgehend von den Differentialgleichungen | stimmen | falsches Gewicht: Abweichung an 40 von 40 Punkten |
-| `check_theorem.py` | V' in 400 Netzen mit 1 bis 5 Städten, 1,2 Mio. Zustände, ein Drittel mit y nahe 0 in allen Städten (bis 10⁻⁹) | nie > 0, (7) stimmt auf 10⁻¹⁰ | je ein Glied von U weggelassen: 2, 52, 184 und 84 Netze mit V' > 0 |
+| `check_theorem.py` | V' in 400 Netzen mit 1 bis 5 Städten, 1,2 Mio. Zustände, ein Drittel mit y nahe 0 in allen Städten (bis 10⁻⁹) | nie > 0 (Schwelle: 10⁻¹⁰ der Summe der Beträge), (7) stimmt auf 10⁻¹⁰ | je ein Glied von U weggelassen: 2 (ρ_0), 52 (S), 184 (N) und 84 (ρ) Netze mit V' > 0 |
 | `check_theorem.py sim` | 60 Verläufe mit R0 > 1 und wenigen Infizierten, 40 mit R0 < 1 | V fällt, Ende im Gleichgewicht. Bei R0 < 1 verschwindet die Infektion | keine eigene. Die Rechenart erkennt in `todesfaelle/hints.py` das instabile Modell D |
 | `attack.py` | sucht mit 750 lokalen Minimierungen bei extremen Raten nach D < 0, Formel aus Schritt 2, Punkt 3, 60 Stellen | nie < 0 | ohne das Glied mit ρ_0: 16 von 250 negativ |
 
-Formel (8) ist an 40 zufälligen rationalen Punkten exakt bestätigt, nicht symbolisch. Nur von Hand: Schritt 1, Schritt 3 bis 6 (ohne die Formeln) und Abschnitt 5.
+**Grenzen der Numerik.** `check_theorem.py` zieht immer d > 0. Städte mit d = 0 hat der Verfasser nur an Formel (8) geprüft, der Prüfer auch mit Verläufen. Für das Glied mit ρ_0 ist die Suche mit Zufallszuständen schwach,
+die Kontrolle schlägt nur in 2 von 400 Netzen an. Besser erfasst es `attack.py`. Der Beleg ist hier der Beweis, nicht die Numerik.
+
+Formel (8) ist an 40 zufälligen rationalen Punkten exakt bestätigt, vom Prüfer auch symbolisch. Nur von Hand: Schritt 1, Schritt 3 bis 6 (ohne die Formeln) und Abschnitt 5.
 
 ## 9. Schwache Stellen und nächster Schritt
 
-1. **Niemand hat gegengelesen.** Zuerst angreifen: (3) mit der Behauptung L(ρ_0(S) − ρ) ≥ 0 an den Rändern, Schritt 4, dann Schritt 6.
+1. Gelesen hat den Beweis nur ein Prüfer desselben Modells, das kann dieselben blinden Flecken haben. Beim nächsten Lesen zuerst angreifen: (3) mit der Behauptung L(ρ_0(S) − ρ) ≥ 0 an den Rändern, Schritt 4, dann Schritt 6.
 2. Benutzt, nicht bewiesen: Existenz und Eindeutigkeit der Lösungen, Perron-Frobenius, der Fixpunktsatz in Schritt 1, der Satz von Lyapunov.
 3. Dass für eine Stadt lange nur ein Teilergebnis bekannt war, ist ein Grund, besonders misstrauisch zu prüfen.
-4. Lean nach bestandener Prüfung: gut geeignet. Der Kern ist eine rationale Identität und eine Ungleichung mit zwei Quadraten. Aufwendiger sind das Integral über ρ_0 und Städte mit d = 0.
+4. Lean: gut geeignet, aber erst nach dem Literaturbericht. Der Kern ist eine rationale Identität und eine Ungleichung mit zwei Quadraten. Aufwendiger sind das Integral über ρ_0 und Städte mit d = 0.
 5. Offen: δ = 0, eigene Sterberate der Immunen, Modell B im Restbereich.
