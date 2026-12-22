@@ -14,7 +14,7 @@ from scipy.optimize import differential_evolution
 
 from certificates import verify
 from model import DISTRIBUTIONS, sample_parameters
-from weights import System, adversary, decode, find_weights, unit
+from weights import H_MAX, System, adversary, decode, find_weights, unit
 
 EXAMPLE = (np.array([[11.308, 10.113], [33.151, 3.262]]),
            np.array([2.965, 1.509]), np.array([0.094, 0.176]))
@@ -26,11 +26,20 @@ def case(args):
     p = sample_parameters(rng, n, dist)
     S = System(*p)
     r = find_weights(S, rng)
+    proof = lambda r: verify(*p, S.y, r["cert_y"], r["cert_z"], r["multipliers"])[0]
+    # Rounding of x near 1e-13 can spoil a certificate: retry with other seeds.
+    # "infeasible" is only reported with an exactly valid certificate.
+    for retry in range(6):
+        if r["status"] != "infeasible" or proof(r):
+            break
+        r = find_weights(S, np.random.default_rng([46, n, k, retry]))
+    if r["status"] == "infeasible" and not proof(r):
+        r["status"] = "undecided"
     rec = dict(k=k, status=r["status"], t=r["t"], iterations=r["iterations"])
     if r["status"] != "feasible":
         rec.update(W=p[0].tolist(), gamma=p[1].tolist(), delta=p[2].tolist())
     if r["status"] == "infeasible":
-        rec["certified"] = verify(*p, S.y, r["cert_y"], r["cert_z"], r["multipliers"])[0]
+        rec["certified"] = True
         # where do the witnesses sit?
         size = np.max(np.array(r["cert_y"]) / S.y, axis=1)
         rec["witness_near_y0"] = int(np.sum(size < 1e-2))
@@ -74,39 +83,68 @@ def example():
 
 
 def controls():
+    """Must pass before any search; exits with an error otherwise."""
     rng = np.random.default_rng(40)
+    passed = []
+
+    def result(text, got, want):
+        passed.append(got == want)
+        print(f"{text}: {got} (required {want})", flush=True)
+
     # 1. one city: explicit weights are proven to work, so weights must be found
     ok = sum(find_weights(System(*sample_parameters(rng, 1, d)), rng)["status"] == "feasible"
              for d in DISTRIBUTIONS for _ in range(50))
-    print(f"control 1, one city, weights found: {ok} of 200")
+    result("control 1, one city, weights found", ok, 200)
     # 2. time-reversed flow: V must increase, so every search must fail, with t < 0
     ok = sum(find_weights(System(*sample_parameters(rng, 2, d), reverse=True), rng)["status"]
              == "infeasible" for d in DISTRIBUTIONS for _ in range(50))
-    print(f"control 2, reversed flow, infeasible reported: {ok} of 200")
-    # 3. the exact checker must reject the certificate after swapping the two cities' rates
+    result("control 2, reversed flow, infeasible reported", ok, 200)
+    # 3. the exact checker accepts the example and rejects its certificate for other rates
     S = System(*EXAMPLE)
     r = find_weights(S, rng)
     good = verify(*EXAMPLE, S.y, r["cert_y"], r["cert_z"], r["multipliers"])
     P = (EXAMPLE[0], EXAMPLE[1] * 0 + 1.0, EXAMPLE[2] * 0 + 1.0)
     T = System(*P)
     bad = verify(*P, T.y, r["cert_y"], r["cert_z"], r["multipliers"])
-    print("control 3, certificate valid for the example / for other rates:", good[0], bad[0])
-    # 4. second optimiser: differential evolution tries to break weights called feasible
-    broken = tested = 0
-    for d in DISTRIBUTIONS:
-        for _ in range(15):
-            S = System(*sample_parameters(rng, 2, d))
-            r = find_weights(S, rng)
-            if r["status"] != "feasible":
-                continue
-            w = np.array(r["w"]) / S.scale
-            f = lambda q: -(unit(S.phi(*decode(q.T.reshape(-1, 4), 2))) @ w)
-            de = differential_evolution(f, [(-40, -1e-9)] * 2 + [(-25, 25)] * 2, seed=1,
-                                        maxiter=300, popsize=25, tol=0, polish=False,
-                                        vectorized=True, updating="deferred")
-            tested += 1
-            broken += de.fun < 0
-    print(f"control 4, weights broken by differential evolution: {broken} of {tested}")
+    result("control 3, certificate valid for the example / for other rates",
+           (good[0], bad[0]), (True, False))
+    # 4. cases from the review of pull request 4: an earlier version accepted false
+    #    weights, because only one city is near y = 0 in the violating state
+    with open("reviewer_cases.json") as f:
+        cases = json.load(f)
+    hits = proven = 0
+    for c in cases:
+        p = [np.array(c[a]) for a in ("W", "gamma", "delta")]
+        S = System(*p)
+        w = np.array(c["false_weights"]) / S.scale
+        hits += sum(adversary(S, w / w.sum(), np.random.default_rng([44, s]), m=60000, top=300,
+                              rounds=60)[1].max() > 0 for s in range(20))
+        for s in range(5):
+            r = find_weights(S, np.random.default_rng([45, s]))
+            proven += (r["status"] == "infeasible" and
+                       verify(*p, S.y, r["cert_y"], r["cert_z"], r["multipliers"])[0])
+    result("control 4, reviewer cases, false weights refuted (3 cases, 20 seeds)", hits, 60)
+    result("control 4, reviewer cases, proven infeasible (3 cases, 5 seeds)", proven, 15)
+    # 5. second optimiser: differential evolution tries to break weights called feasible
+    for n in (2, 3):
+        broken = tested = 0
+        for d in DISTRIBUTIONS:
+            for _ in range(12):
+                S = System(*sample_parameters(rng, n, d))
+                r = find_weights(S, rng)
+                if r["status"] != "feasible":
+                    continue
+                w = np.array(r["w"]) / S.scale
+                f = lambda q: -(unit(S.phi(*decode(q.T.reshape(-1, 2 * n), n))) @ w)
+                de = differential_evolution(f, [(-40, -1e-9)] * n + [(-H_MAX, H_MAX)] * n, seed=1,
+                                            maxiter=200 * n - 100, popsize=20, tol=0, polish=False,
+                                            vectorized=True, updating="deferred")
+                tested += 1
+                broken += de.fun < 0
+        result(f"control 5, n={n}, weights broken by differential evolution, {tested} tested",
+               broken, 0)
+    if not all(passed):
+        sys.exit("CONTROL FAILED")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ from scipy.optimize import linprog
 from model import equilibrium
 
 
+H_MAX = 30  # bound for logit(z/(1-y)); x is then at least about 1e-13
 CUT_EPS = 1e-5  # distance from s* of the state standing for an equilibrium cut
 
 
@@ -100,7 +101,7 @@ def sample_states(sys_, rng, m):
     mid = np.hstack([np.log(sys_.y) + rng.normal(size=(k, n)) * 2, logit((k, n))])
     q = np.vstack([broad, small, local, mid])
     q[:, :n] = np.clip(q[:, :n], -40, -1e-9)
-    q[:, n:] = np.clip(q[:, n:], -25, 25)
+    q[:, n:] = np.clip(q[:, n:], -H_MAX, H_MAX)
     return q
 
 
@@ -115,7 +116,7 @@ def balanced_small_states(sys_, w, rng, m):
     star = encode(sys_.y[None], sys_.z[None])[0]
     h = np.vstack([star[n:] + rng.normal(size=(m // 2, n)) * 10 ** rng.uniform(-2, 0.7, (m // 2, 1)),
                    rng.logistic(size=(m - m // 2, n)) * 3])
-    h = np.clip(h, -25, 25)
+    h = np.clip(h, -H_MAX, H_MAX)
     x = 1 / (1 + np.exp(h))
     c = np.maximum(w[2 * n:], 1e-14)
     A = (c * sys_.y * x)[:, :, None] * (sys_.W * (1 - np.eye(n)))
@@ -131,14 +132,43 @@ def balanced_small_states(sys_, w, rng, m):
     return np.hstack([np.clip(log_y + rho, -40, -1e-9), h])
 
 
-def adversary(sys_, w, rng, m=8000, top=48, rounds=40, tries=12):
-    """States maximising phi_hat.w: sampling plus adaptive local search."""
+def mixed_states(sys_, rng, m):
+    """Some cities near a corner of their simplex, the others ordinary.
+
+    Corner cities: y = y* 10^-U(0.5,12) and x either proportional to y (almost all
+    immune), or free. Without this family violations with only ONE city near
+    y = 0 were missed (review of pull request 4).
+    """
+    n = sys_.n
+    star = encode(sys_.y[None], sys_.z[None])[0]
+    width = 10 ** rng.uniform(-2, 0.5, (m, 1))
+    q = star + rng.normal(size=(m, 2 * n)) * np.hstack([width] * (2 * n))
+    y = sys_.y * 10 ** -rng.uniform(0.5, 12, (m, n))
+    x = np.minimum(y * 10 ** rng.uniform(-3, 3, (m, n)), 0.99)
+    h = np.where(rng.random((m, n)) < 0.7, np.log((1 - y - x).clip(1e-3)) - np.log(x),
+                 rng.logistic(size=(m, n)) * 3)
+    corner = rng.random((m, n)) < 0.5
+    q[:, :n] = np.clip(np.where(corner, np.log(y), q[:, :n]), -40, -1e-9)
+    q[:, n:] = np.clip(np.where(corner, h, q[:, n:]), -H_MAX, H_MAX)
+    return q
+
+
+def adversary(sys_, w, rng, m=8000, top=48, rounds=40, tries=12, known=None):
+    """States maximising phi_hat.w: sampling plus adaptive local search.
+
+    known: states of earlier cuts, used as additional starting points.
+    """
     n = sys_.n
     f = lambda q: unit(sys_.phi(*decode(q, n))) @ w
-    q = np.vstack([sample_states(sys_, rng, m), balanced_small_states(sys_, w, rng, m // 4)])
+    families = np.array_split(sample_states(sys_, rng, m), 4)
+    families += [balanced_small_states(sys_, w, rng, m // 4), mixed_states(sys_, rng, m // 2)]
+    if known is not None and len(known):
+        families.append(known)
+    q = np.vstack(families)
     val = f(q)
     # best of each family, so no region is dropped early
-    fam = np.array_split(np.arange(len(q)), 5)
+    ends = np.cumsum([len(p) for p in families])
+    fam = [np.arange(e - len(p), e) for e, p in zip(ends, families)]
     pick = np.concatenate([idx[np.argsort(-val[idx])[: top // 4]] for idx in fam])
     q, val = q[pick], val[pick]
     star = encode(sys_.y[None], sys_.z[None])[0]
@@ -148,7 +178,7 @@ def adversary(sys_, w, rng, m=8000, top=48, rounds=40, tries=12):
         spread = 10 ** -rng.uniform(0, 3, (len(q), tries, 2 * n)) * step[:, None, None]
         prop = q[:, None] + rng.normal(size=spread.shape) * spread
         prop[..., :n] = np.clip(prop[..., :n], -40, -1e-9)
-        prop[..., n:] = np.clip(prop[..., n:], -25, 25)
+        prop[..., n:] = np.clip(prop[..., n:], -H_MAX, H_MAX)
         v = f(prop.reshape(-1, 2 * n)).reshape(len(q), tries)
         b = v.argmax(1)
         best = v[np.arange(len(q)), b]
@@ -205,9 +235,14 @@ def find_weights(sys_, rng, max_iter=80, tol=1e-7, strengthen=4):
                 return out
         d, row = local_cut(sys_, w)
         worst = float(unit(row[None])[0] @ w)
-        q, val = adversary(sys_, w, rng)
+        # nearly active states of the LP are good starting points
+        act = R @ w > -t - 0.05 * abs(t)
+        known = np.vstack(states)[act]
+        off = np.max(abs(known / star - 1), axis=1) > 1e-3
+        known = encode(known[off, :n], known[off, n:])
+        q, val = adversary(sys_, w, rng, known=known)
         if max(worst, val.max()) < 0 and t > tol:
-            q, val = adversary(sys_, w, rng, m=80000, top=200, rounds=60)
+            q, val = adversary(sys_, w, rng, m=60000, top=300, rounds=60, known=known)
             if max(worst, val.max()) < 0:
                 out.update(status="feasible", worst=max(worst, float(val.max())))
                 return out

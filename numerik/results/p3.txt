@@ -31,21 +31,21 @@
  },
  "identical cities, moderate": {
   "pairs": 200,
-  "positive": 12,
-  "sufficient_condition": 1,
-  "of_these_positive": 1,
+  "positive": 13,
+  "sufficient_condition": 4,
+  "of_these_positive": 4,
   "other_weights_found": 200
  },
  "different cities, wide": {
   "pairs": 200,
-  "positive": 199
+  "positive": 200
  },
  "identical cities, wide": {
   "pairs": 200,
-  "positive": 78,
-  "sufficient_condition": 58,
-  "of_these_positive": 58,
-  "other_weights_found": 149
+  "positive": 76,
+  "sufficient_condition": 61,
+  "of_these_positive": 61,
+  "other_weights_found": 147
  },
  "different cities, slow": {
   "pairs": 200,
@@ -53,20 +53,20 @@
  },
  "identical cities, slow": {
   "pairs": 200,
-  "positive": 132,
-  "sufficient_condition": 114,
-  "of_these_positive": 114,
-  "other_weights_found": 106
+  "positive": 134,
+  "sufficient_condition": 104,
+  "of_these_positive": 104,
+  "other_weights_found": 110
  },
  "different cities, extreme": {
   "pairs": 200,
-  "positive": 194
+  "positive": 190
  },
  "identical cities, extreme": {
   "pairs": 200,
-  "positive": 112,
-  "sufficient_condition": 93,
-  "of_these_positive": 93,
-  "other_weights_found": 115
+  "positive": 103,
+  "sufficient_condition": 83,
+  "of_these_positive": 83,
+  "other_weights_found": 135
  }
 }

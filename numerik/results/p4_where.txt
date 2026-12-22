@@ -1,7 +1,7 @@
 max delta/gamma in [0, 0.003): 177 of 521 infeasible
-max delta/gamma in [0.003, 0.01): 307 of 742 infeasible
+max delta/gamma in [0.003, 0.01): 308 of 742 infeasible
 max delta/gamma in [0.01, 0.03): 350 of 979 infeasible
 max delta/gamma in [0.03, 0.1): 329 of 1222 infeasible
 max delta/gamma in [0.1, 0.3): 169 of 930 infeasible
 max delta/gamma in [0.3, 1): 91 of 870 infeasible
-max delta/gamma in [1, inf): 81 of 2736 infeasible
+max delta/gamma in [1, inf): 82 of 2736 infeasible

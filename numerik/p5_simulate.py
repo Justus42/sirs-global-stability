@@ -140,11 +140,15 @@ def controls():
             p = sample_parameters(rng, 1, dist)
             c.update(simulate(*p, y0, z0)["result"] for _, y0, z0 in starts(rng, 1))
     print("control 1, one city:", dict(c))
+    passed = c["converged"] == c.total() == 120
     # one city with 20 immune stages and unstable equilibrium: must be flagged
     p = np.array([[3.0]]), np.array([1.0]), np.array([0.1])
     for k in (1, 20):
         r = simulate(*p, np.array([0.01]), np.array([0.01]), k=k)
         print(f"control 2, {k} immune stage(s):", r)
+        passed = passed and r["result"] == ("converged" if k == 1 else "not converged")
+    if not passed:
+        sys.exit("CONTROL FAILED")
 
 
 if __name__ == "__main__":
