@@ -9,7 +9,7 @@ Teil A und `lean/SIRS/Threshold/` sind nur so weit geprüft, wie Teil B sie benu
 | Punkt | Urteil |
 |---|---|
 | 1. Lean-Aussage gleich Klartext | bestanden |
-| 2a. GitHub-Prüfungen am Commit | @@CI@@ |
+| 2a. GitHub-Prüfungen am Commit | **offen**, zweiter Lauf noch nicht fertig |
 | 2b. Eigener Bau aus frischem Checkout | bestanden |
 | 2c. Axiome | bestanden |
 | 2d. Beispiele erfüllen alle Voraussetzungen | bestanden |
@@ -41,8 +41,8 @@ Randfälle:
 
 ## 2. Abschnitt 4 des Protokolls
 
-- **GitHub:** @@CITEXT@@
-- **Eigener Bau:** frischer Klon, `lake exe cache get`, `scripts/check.sh build` (18551 Schritte, kein Fehler), danach `scripts/check.sh verify`: @@VERIFY@@
+- **GitHub:** „Build“ am geprüften Commit grün. „Build, axiom audit, controls“ lief um 13:36 UTC noch (Beginn 13:10, Zeitgrenze 45 Minuten).
+- **Eigener Bau:** frischer Klon, `lake exe cache get`, `scripts/check.sh build` (18551 Schritte, kein Fehler), danach `scripts/check.sh verify`: Quelltextprüfung, Axiom- und Importprüfung und Kernel-Wiederholung aller Module bestanden. Die sechs absichtlich unzulässigen Beweise habe ich einzeln laufen lassen, die fünf Axiom- und Importkontrollen zusammen mit `SIRS.Model` statt mit allen Modulen, weil das Skript dafür jedes Mal alles neu durchgeht. Alle sechs wurden aus dem richtigen Grund abgelehnt. Den letzten Abschnitt des Skripts habe ich deshalb nicht zu Ende laufen lassen.
 - **Axiome:** Alle Deklarationen der Module aus `Latency`, `Demography`, `Threshold` hängen nur von `propext`, `Classical.choice`, `Quot.sound` ab. Dasselbe zeigt ein eigenes `#print axioms` für `thresholdTheorem`, `exists_lyapunov_function`, `Vdot_eq` und beide Beispiele. Kein `sorry`, kein `native_decide`.
 - **Beispiele:** `ringLatent` und `ringLatentCritical` erfüllen `Valid`. Von Hand: Beim Ring ist R0 die dritte Wurzel aus dem Produkt der drei Einträge. Das gibt 1,373 und genau 1 (48/48), wie behauptet.
 
