@@ -1,0 +1,5 @@
+rates e^(+-0.5): share of gap 1 covered 0.216, of gap 2 0.947
+rates e^(+-1): share of gap 1 covered 0.154, of gap 2 0.707
+rates e^(+-2): share of gap 1 covered 0.083, of gap 2 0.429
+theorem: V' > 0 in 0 of 4064, largest relative value -1.06e-03
+control: outside (B), same formulas: V' > 0 in 1671 of 4064, largest relative value 1.00e+00

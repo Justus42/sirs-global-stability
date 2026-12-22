@@ -1,0 +1,3 @@
+(4) -S' = B (sigma eps + R): True
+(5) x*/a* = T/(R0-1): True
+(3) A g (G-T) = delta(kappa-nu) - (gamma-nu)(alpha+kappa-nu): True
