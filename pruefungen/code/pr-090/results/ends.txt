@@ -1,0 +1,2 @@
+ends, R0 > 1: runs not at the equilibrium 0 of 60, largest relative distance 1.7e-14
+ends, R0 < 1: largest distance from (La/mu, 0, 0) 3.6e-15
