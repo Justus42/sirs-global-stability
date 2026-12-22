@@ -10,11 +10,13 @@ Eine dritte hat die Änderungen seit `abf0438` am Stand `6f201be` geprüft (Pull
 
 Eine vierte Gegenlese, von außerhalb des Projekts, hat den Beweis am Stand `ae923bb` nachgerechnet, auch das Schlussargument in Abschnitt 4 (`pruefungen/gegenlesen-hauptsatz.md`). Sie fand keinen Fehler, aber Lücken in der Darstellung.
 
-**Danach geändert und noch nicht gegengelesen**, nach diesen Befunden. Der Satz ist inhaltlich gleich, neu ist die Ausführung:
-- Abschnitt 2: Definition von „zulässig“ und „stabil“, Starts ohne Infektion im Satz, „hinreichende“ statt „schwächste“ Bedingung (K).
+**Danach geändert** nach diesen Befunden und von einer fünften Sitzung am Stand `27a0d91` geprüft (`pruefungen/pr-093-handbeweis.md`, bestanden). Der Satz ist inhaltlich gleich, neu ist die Ausführung:
+- Abschnitt 2: Voraussetzungen 1 und 4 genauer, dazu g(y) ≤ y und g(y) > 0; Definition von „zulässig“, „mit Infektion“ und „stabil“; Starts ohne Infektion im Satz; „hinreichende“ statt „schwächste“ Bedingung (K).
 - Abschnitt 2, „Vorbereitungen“ (a) bis (d): neu ausgeschrieben.
-- Abschnitt 3: geschlossene Städte als eigener Fall vor Fall I und II, Schritt 4 ausgeschrieben, Schritt 5 ergänzt.
+- Abschnitt 3: geschlossene Städte als eigener Fall vor Fall I und II; in den Fällen IIa, IIb und IIc die Gewichte w und die Gründe für ρ > 0; der Gleichheitsfall; Schritt 3 nur für offene Städte; Schritt 4 ausgeschrieben; Schritt 5 ergänzt.
 - Abschnitt 4: Schranken für die Stabilität und die beiden Folgerungen am Ende.
+
+**Nach diesem Stand noch geändert**, nach den Befunden der fünften Sitzung: der Grund für ρ > 0 in Fall I, der Buchstabe N für die Summe in Vorbereitung (a), der Beweis für Starts ohne Infektion am Ende von Abschnitt 4 und der Hinweis dazu bei (K).
 
 ## 1. Antwort
 
@@ -77,15 +79,15 @@ Nicht enthalten: der Randfall γ = 0 (keine Genesung), den Pull Request 56 bei p
 (K)    (γ − ν) τ  ≤  γ − ν + μI − μS .
 ```
 
-Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. **Ohne (K)** ist das Gleichgewicht weiter eindeutig, und wenn alle Raten außer ν positiv und die g_ij in y_j* differenzierbar sind, auch stabil gegen kleine Störungen (Abschnitt 5). Die Frage nach allen Verläufen ist offen.
+Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. Starts ohne Infektion brauchen weder 2. noch (K), siehe Ende von Abschnitt 4. **Ohne (K)** ist das Gleichgewicht weiter eindeutig, und wenn alle Raten außer ν positiv und die g_ij in y_j* differenzierbar sind, auch stabil gegen kleine Störungen (Abschnitt 5). Die Frage nach allen Verläufen ist offen.
 
 ### Vorbereitungen für beide Fälle
 
 Kurz: a = μS + ν, r = γ + μI, e = δ + μR, F_i = Σ_j W_ij g_ij(y_j).
 
 **(a) Lösungen.** Setze g_ij(y) = 0 für y < 0. Dann ist die rechte Seite lokal Lipschitz-stetig, es gibt also lokal genau eine Lösung. Bei x = 0 ist x' = μS + δz ≥ 0, bei y = 0 ist y' = xF ≥ 0, bei z = 0 ist z' = γy + νx ≥ 0, also bleiben x, y, z ≥ 0
-(üblicher Satz über Vektorfelder, die am Rand nicht hinauszeigen). Für S = x + y + z ist S' = μS − μS x − μI y − μR z. In geschlossenen Städten ist S' = 0, also bleibt S = 1. In offenen ist S' ≤ μS − μ S mit μ = min(μS, μI, μR) > 0,
-also bleibt S beschränkt. Damit existiert die Lösung für alle t ≥ 0 und bleibt zulässig.
+(üblicher Satz über Vektorfelder, die am Rand nicht hinauszeigen). Für die Summe N = x + y + z ist N' = μS − μS x − μI y − μR z. In geschlossenen Städten ist N' = 0, also bleibt N = 1. In offenen ist N' ≤ μS − m·N mit m = min(μS, μI, μR) > 0,
+also bleibt N beschränkt. Damit existiert die Lösung für alle t ≥ 0 und bleibt zulässig.
 
 **(b) Positivität.** *Für t > 0 ist x_i > 0. Startet die Lösung mit Infektion, sind für t > 0 auch alle y_i und z_i > 0.* Immer derselbe Schluss: Ist eine Größe ≥ 0 und zu einer Zeit t₁ > 0 gleich 0, dann ist dort auch ihre Ableitung 0.
 - *x:* Wäre x_i(t₁) = 0, dann 0 = x_i' = μS + δz. Offen ist das falsch wegen μS > 0. Geschlossen folgt z_i(t₁) = 0, also auch 0 = z_i' = γy_i, also y_i(t₁) = 0, im Widerspruch zur Summe 1.
@@ -162,7 +164,7 @@ E/D = (1 − s)[ 2h(1/b) + (u − b)²/(ub²) ] + s(u − p)²/(up) + (A − s) 
 
 In beiden Fällen ist E ≥ 0, und E = 0 nur bei b = 1 und u = 1. **Ab hier sind alle Städte offen, alle Sterberaten also > 0.**
 
-**Fall I, ν ≥ γ.** t = τ, also f(t) = 0 und ρ = e − δ/t > 0. κ = δ/(e + tγ), w = δγ/(er − δγ). Mit s = (ν − γ)x*/((e + tγ)z*) ist k = R = 1/(1 − ξ') = 1 − s, 0 ≤ s < 1, χ = 0. Nach (K) ist
+**Fall I, ν ≥ γ.** t = τ, also f(t) = 0. Es ist ρ > 0: f(r/γ) = (er − δγ)/γ > 0, also τ < r/γ und ρ = r − τγ > 0. κ = δ/(e + tγ), w = δγ/(er − δγ). Mit s = (ν − γ)x*/((e + tγ)z*) ist k = R = 1/(1 − ξ') = 1 − s, 0 ≤ s < 1, χ = 0. Nach (K) ist
 λ' = −ℓ mit ℓ ≥ 0. Wegen (1 − 1/π)(p − 1) = h(p) − h(b²) + h(1/π) wird (1) zu
 
 ```
@@ -252,7 +254,9 @@ Also ist m∞ = 0, Ω besteht nur aus (x0, 0, z0), und der Verlauf läuft dorthi
 
 *Kein Gleichgewicht mit Infektion.* Es wäre eine konstante Lösung, die nicht nach (x0, 0, z0) läuft, im Widerspruch zum eben Gezeigten.
 
-*Starts ohne Infektion, für jedes R0.* Mit y = 0 am Start bleibt y = 0, weil die Lösung eindeutig ist. Dann ist F = 0, das erste Glied ist 0, und die übrigen Abschätzungen brauchen die Ungleichung für v nicht. Dasselbe Argument zeigt: Die Lösung läuft nach (x0, 0, z0), auch bei R0 > 1. ∎
+*Starts ohne Infektion, für jedes R0.* Mit y = 0 am Start bleibt y = 0, weil die Lösung eindeutig ist. Dann ist F = 0, und jede Stadt läuft für sich, nach linearen Gleichungen:
+x̃' = −a x̃ + δ z̃, z̃' = ν x̃ − e z̃. In offenen Städten hat die Matrix die Spur −(a + e) < 0 und die Determinante ae − δν = μS e + νμR > 0, also haben beide Eigenwerte negativen Realteil, und (x, z) läuft nach (x0, z0).
+In geschlossenen Städten ist z = 1 − x, also x̃' = −(δ + ν) x̃, mit demselben Ergebnis. Das gilt auch bei R0 > 1 und benutzt weder Voraussetzung 2 noch (K), nur dass in offenen Städten alle Sterberaten > 0 sind. ∎
 
 ## 5. Ohne (K): Stabilität gegen kleine Störungen
 
@@ -285,4 +289,4 @@ Fixpunkte mit Infektion und ist θ = min ŷ_i/y_i < 1, dann ist ŷ = Φ(ŷ) ≥ 
 
 1. Zuerst angreifen: Formel (1), die Behauptung A ≥ s + ℓ, die Ungleichung C ≥ 0, Fall IIc.
 2. Dass eine so einfache Funktion genügt, ist ein Grund, besonders misstrauisch zu prüfen. Sie könnte bekannt sein. Danach wurde nicht gesucht.
-3. Neu ausgeschrieben und noch nicht gegengelesen sind die Vorbereitungen (a) bis (d), der Fall der geschlossenen Städte und Schritt 4. Benutzt werden bekannte Sätze: lokale Existenz und Eindeutigkeit, Stetigkeit im Startwert, Perron und Frobenius, Knaster und Tarski. In Lean ist der ganze Satz bewiesen.
+3. Benutzt werden bekannte Sätze: lokale Existenz und Eindeutigkeit, Stetigkeit im Startwert, Perron und Frobenius, Knaster und Tarski. In Lean ist der ganze Satz bewiesen.
