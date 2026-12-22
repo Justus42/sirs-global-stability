@@ -57,16 +57,27 @@ endemic equilibrium exists, is unique (Corollary 1) and is locally stable (Theor
 with an infection converges to it is what they conjecture from simulations, and prove for `W` of rank one
 with equal recovery rates (Proposition 2).
 
-Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several groups,
-diffusion, nonlinear incidence and temporary immunity. According to the abstract, the endemic steady state
-is globally asymptotically stable when `1 < R0`; the abstract states no further condition. We could not
-obtain the full text and do not know the exact hypotheses. The paper may therefore anticipate `threshold`,
-in whole or in part. The papers on several cities that we could read need further conditions on the rates
-for this convergence. For one city and a special case of two stages (`κ = 0`), global stability is stated by
-Nyamoradi, Allali and Ahmad (2026, doi 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover
-infection proportional to `x * y`, and convergence is taken over from a paper on a different model. That
-several stages of immunity can cause oscillations is known (Hethcote, Stech and van den Driessche 1981).
-Whether anything stated here is new is unknown.
+For one population, corresponding theorems are known. With births and deaths from the disease, and also with
+two stages of immunity, global stability is proved by Thieme and van den Driessche (1999, doi
+10.1090/fic/021/38), who describe the cases of one and two stages without births as known (Hethcote 1976;
+Stech and Williams 1981, doi 10.1007/BF00275827).
+
+**`three_stages_unstable` is not a new discovery.** That the equilibrium can be unstable and oscillations
+can arise from three stages of immunity on has been known since Hethcote, Stech and van den Driessche (1981,
+doi 10.1137/0140001). The theorem here is a formal proof for one concrete choice of the rates.
+
+For several groups we know proofs only under additional conditions. Luo, Zhang, Teng and Zheng (2021, doi
+10.1016/j.matcom.2020.11.002) study a model with several groups, diffusion, nonlinear incidence and
+temporary immunity. According to the abstract, the endemic steady state is globally asymptotically stable
+when `1 < R0`; the abstract states no further condition. We could not obtain the full text and do not know
+the exact hypotheses. The paper may therefore anticipate `threshold`, in whole or in part. For one city and
+a special case of two stages of infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and
+Ahmad (2026, doi 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection
+proportional to `x * y`, and convergence is taken over from a paper on a different model.
+
+For networks, a search found neither `threshold` without additional conditions nor
+`threshold_immune_stages`. The search had gaps, and not finding a result does not make it new. Whether
+anything stated here is new is unknown.
 -/
 
 @[expose] public section
@@ -790,7 +801,8 @@ def example₃ : Params := { β := 152, γ := 133, δ₁ := 1, δ₂ := 1, δ₃
 
 end ImmuneStages.ThreeStages
 
-/-- **With three stages the threshold behaviour can fail.** For the rates `example₃`, `R0 = 152 / 133 > 1` and
+/-- **With three stages the threshold behaviour can fail.** This phenomenon has been known since Hethcote, Stech
+and van den Driessche (1981); here is a formal proof for one choice of the rates. For the rates `example₃`, `R0 = 152 / 133 > 1` and
 there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
 solutions which start arbitrarily close to the equilibrium reach that distance. Hence `ThresholdLaw` is false.
 Nothing is claimed about the size of that distance or about what these solutions do later. -/

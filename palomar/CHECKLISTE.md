@@ -1,7 +1,7 @@
 # Checkliste für Palomar
 
 Stand 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz (Vorschlag des Koordinators, Justus kann die Auswahl ändern).
-**Erst hochladen, wenn die Pull Requests 48, 54, 62 und 71 auf `main` sind.** Bis dahin sind die Sätze daraus **behauptet**.
+48, 62 und 71 sind auf `main`. **Erst hochladen, wenn auch Pull Request 54 dort ist.** Bis dahin ist `threshold_stages` **behauptet**.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
 [How to submit](https://palomar-registry.org/how-to-submit), [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate), die Versionslisten in PalomarSubmission.
@@ -24,7 +24,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | in `lean/` erfüllt, **offen** in `pruefungen/code/` |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 806 Zeilen, 36 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **weit über den empfohlenen 300 Zeilen**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 818 Zeilen, 36 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **weit über den empfohlenen 300 Zeilen**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | Entwurf, offene Stellen mit `TEMPLATE` markiert |
@@ -39,14 +39,14 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 
 | Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
 |---|---|---|---|
-| `threshold` | 252 | **Hauptsatz** | `Unified/` |
-| `lyapunov` | 260 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, **neu formuliert** |
-| `threshold_basic` | 355 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
-| `lyapunov_basic` | 362 | V mit ausdrücklichen Gewichten | `Demography/`, Fall μ = 0 |
-| `threshold_stages` | 507 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
-| `threshold_two_stages` | 639 | zwei Infektionsstadien | `TwoStage/` |
-| `threshold_immune_stages` | 736 | zwei Immunstufen | `ImmuneStages/` |
-| `three_stages_unstable` | 797 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
+| `threshold` | 263 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 271 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, **neu formuliert** |
+| `threshold_basic` | 366 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 373 | V mit ausdrücklichen Gewichten | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 518 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 650 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 747 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 809 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
 Entscheidungen, die Justus oder der Koordinator noch ändern können:
 
@@ -61,17 +61,18 @@ Geantwortet habe ich, der Verfasser der Datei. **Eine andere Sitzung muss `Chall
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 243, 331, 458, 630, 727, 786 |
-| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 178, 291, 471, 589, 664 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 254, 342, 469, 641, 738, 797 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 189, 302, 482, 600, 675 |
 | Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten.** Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
-| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz.** Sonst sind es Anteile mit Summe 1 | 213 |
-| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 464, 605 |
-| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 133 |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz.** Sonst sind es Anteile mit Summe 1 | 224 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 475, 616 |
+| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 144 |
 
 ## Hinweise für die Texte aus den Prüfberichten und der Literatur
 
 - Bei beliebig vielen Stadien immer „gleiche Genesungsrate in allen Stadien einer Stadt“ mitnennen (Bericht zu 54). Erledigt.
 - Beim Gegenbeispiel keine Aussage über Größe oder Dauer der Ausschläge (Berichte zu 48 und 62). Erledigt.
+- **Neuheitsbericht (Pull Request 79) eingearbeitet:** Das Gegenbeispiel mit drei Stufen steht überall als formaler Beweis eines seit 1981 bekannten Ergebnisses. Für eine Stadt sind auch zwei Immunstufen bekannt. Für Netze steht „nicht gefunden“, nie „neu“.
 - **Meine Folgerung, nicht im Literaturbericht:** Der Hauptsatz deckt den Fall f(S) = S bei Tang, Teng, Jiang 2015 ab, sofern δ > 0 ist. Bitte beim Gegenlesen prüfen.
 
 ## Getestet am 22.12.2026, lokal
@@ -86,7 +87,7 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 
 ## Offen vor dem Hochladen
 
-1. Pull Requests 48, 54, 62, 71 auf `main`, dann `main` einholen und alles noch einmal laufen lassen.
+1. Pull Request 54 auf `main`, dann `main` einholen und alles noch einmal laufen lassen.
 2. Belege in `pruefungen/code/*.lean` in `.lean.txt` umbenennen, Inhalt gleich, Verweise mitziehen.
 3. Haupt-README und die Statuszeilen in `erweiterung/LEAN.md`.
 4. Prüfung von `Challenge.lean`, `lyapunov` und den Texten durch eine andere Sitzung.

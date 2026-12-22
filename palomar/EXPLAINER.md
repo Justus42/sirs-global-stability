@@ -75,9 +75,10 @@ give the same conclusion, but without vaccination, saturation and deaths from th
 - **Two stages of infection, one after the other**, both possibly infectious. Direct recovery from the first stage
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
   infectious, is a special case.
-- **Two stages of immunity, one after the other**, without births and deaths.
+- **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
 
-**With three stages this can fail.** The last theorem gives an example with a single city: *R₀ = 152/133*, there is
+**With three stages this can fail.** This has been known since Hethcote, Stech and van den Driessche (1981). The last
+theorem is a formal proof for one concrete example with a single city: *R₀ = 152/133*, there is
 exactly one endemic equilibrium, and it is not stable. Some solutions that start as close to it as one likes move
 away to a fixed distance. The same equations can be read as three stages of immunity, or as three stages of
 infection of which only the first is infectious. The theorem does not say how far these solutions go or
@@ -169,15 +170,18 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With vaccination and a general infection function too: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
+| Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018 | `threshold_two_stages` |
-| Two immune stages | not searched thoroughly | `threshold_immune_stages` |
-| Three stages can be unstable | that several stages can cause oscillations is known (Hethcote and others 1981) | `three_stages_unstable` |
+| Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
+| Two immune stages, several cities | no proof found | `threshold_immune_stages` |
+| Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
 
-**Is any of this new? Unknown.** The question is old: Lin and So called it an outstanding open problem in
+**Is any of this new? Unknown.** For one population, corresponding theorems are known. For several groups we know proofs only
+under additional conditions. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
 1993, for a model with births that contains the basic one. A search on 22 December 2026 found no earlier proof that we
-could read. But it did not cover MathSciNet or Google Scholar, zbMATH was searched only briefly, and these papers matter:
+could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:
 
 - **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
   According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
@@ -210,9 +214,11 @@ course of infection or immunity that is more regular.
 
 That last point is where the stages come in. In the models, a person's immunity can end at any moment with the same
 probability, no matter how long it has lasted. If it passes through several stages in a row, its length varies less
-from person to person. In the model of the theorem, two such stages still cannot prevent the settling. Three can. That
-lasting waves are possible with three or more stages goes back to Hethcote, Stech and van den Driessche (1981), as
-reported by Vassena, Avram and Adenane (2024, section 5; the original was not available to us). Gonçalves, Abramson
+from person to person. In the model of the theorem, two such stages still cannot prevent the settling. Three can. For a
+single city, both have been known since 1981: with one or two immune stages the equilibrium is globally stable, from three
+stages on oscillations are possible (Hethcote, Stech and van den Driessche 1981; Stech and Williams 1981, both as reported by
+Thieme and van den Driessche 1999; see also Vassena, Avram and Adenane 2024, section 5). What we prove here is that two stages also suffice on every
+strongly connected network, with any rates. Gonçalves, Abramson
 and Gomes (2010) study it numerically. The right panel of the figure shows an example with twenty stages.
 
 The theorems do **not** say how long the settling takes, how large the first wave is, or what happens for a
@@ -235,6 +241,10 @@ particular disease. They give no advice on any measure, and in particular none o
 - Y. Muroya, Y. Enatsu, T. Kuniya. *Global stability for a multi-group SIRS epidemic model with varying population sizes.* [Nonlinear Analysis: Real World Applications 14 (2013), 1693–1704](https://doi.org/10.1016/j.nonrwa.2012.11.005).
 - Y. Muroya, T. Kuniya. *Further stability analysis for a multi-group SIRS epidemic model with varying total population size.* [Applied Mathematics Letters 38 (2014), 73–78](https://doi.org/10.1016/j.aml.2014.07.005).
 - H. W. Hethcote, H. W. Stech, P. van den Driessche. *Nonlinear oscillations in epidemic models.* [SIAM J. Appl. Math. 40 (1981), 1–9](https://doi.org/10.1137/0140001).
+- Stech, Williams. [J. Math. Biol. 11 (1981), 95–103](https://doi.org/10.1007/BF00275827). Known to us through other papers.
+- Thieme, van den Driessche. *Global stability in cyclic epidemic models with disease fatalities.* [Fields Inst. Commun. 21 (1999), 459–472](https://doi.org/10.1090/fic/021/38).
+- Lahrouz, Omari, Kiouach, Belmaati (2012). [doi:10.1016/j.amc.2011.12.024](https://doi.org/10.1016/j.amc.2011.12.024). Abstract only.
+- Röst, Tekeli (2020), several stages of infection in one population. [doi:10.1016/j.amc.2020.125259](https://doi.org/10.1016/j.amc.2020.125259). Abstract only.
 - S. Gonçalves, G. Abramson, M. F. C. Gomes. *Oscillations in SIRS model with distributed delays.* [arXiv:0912.1250v3](https://arxiv.org/abs/0912.1250v3), 2010.
 - N. Vassena, F. Avram, R. Adenane. *Finding bifurcations in mathematical epidemiology via reaction network methods.* [arXiv:2405.14576v2](https://arxiv.org/abs/2405.14576v2), 2024.
 - Y. Muroya, T. Kuniya, Y. Enatsu. *Global stability of a delayed multi-group SIRS epidemic model with nonlinear incidence rates and relapse of infection.* [Discrete Contin. Dyn. Syst. Ser. B 20 (2015), 3057–3091](https://doi.org/10.3934/dcdsb.2015.20.3057). Abstract only.

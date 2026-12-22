@@ -37,7 +37,7 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 | Zwei Infektionsstadien nacheinander, Latenzzeit ist ein Sonderfall | Aus dem ersten genest man direkt höchstens so schnell wie aus dem zweiten |
 | Zwei Immunstufen nacheinander | Keine Geburten und Todesfälle |
 
-**Ab drei Stufen kann es scheitern.** Ein Beispiel mit einer einzigen Stadt und R0 = 152/133 ist in Lean bewiesen: Das feste Niveau ist dort nicht stabil. Manche Verläufe, die beliebig nah daran
+**Ab drei Stufen kann es scheitern. Das ist seit 1981 bekannt** (Hethcote, Stech, van den Driessche). Wir haben dafür nur ein Beispiel mit einer einzigen Stadt und R0 = 152/133 formal in Lean bewiesen: Das feste Niveau ist dort nicht stabil. Manche Verläufe, die beliebig nah daran
 starten, entfernen sich wieder. Bewiesen ist nicht, wie weit, und auch nicht, dass sie für immer schwingen. Dieselben Gleichungen lassen sich als drei Immunstufen oder als drei Infektionsstadien lesen.
 
 **Beweisidee.** Man findet eine Größe V, die sich wie die Höhe in einem Tal verhält: null im Gleichgewicht, sonst positiv.
@@ -56,20 +56,21 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
-| Satz | Bericht | Was am 22.12. um 16:36 Uhr UTC noch fehlte |
+| Satz | Bericht | Stand am 22.12. um 17:30 Uhr UTC |
 |---|---|---|
-| Hauptsatz | `pr-071` | GitHub-Lauf |
-| Beliebig viele Stadien | `pr-054` | GitHub-Lauf |
-| Zwei Infektionsstadien | `pr-048` | nur das Zusammenführen |
-| Zwei Immunstufen, Beispiel mit drei | `pr-062` | GitHub-Lauf |
-
-Bis dahin gelten die noch offenen Sätze als **behauptet**, nicht als geprüft.
+| Hauptsatz | `pr-071` | auf `main` |
+| Zwei Infektionsstadien | `pr-048` | auf `main` |
+| Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
+| Beliebig viele Stadien | `pr-054` | noch nicht auf `main`, gilt bis dahin als **behauptet** |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
-Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
+**Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
+(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
+
+Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist.
 
-**Neu? Unbekannt.** Wir haben keinen früheren Beweis gefunden, aber die Suche hat Lücken.
+**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne Zusatzbedingung noch den Satz mit zwei Immunstufen gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 
 - **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen.
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.

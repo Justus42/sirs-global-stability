@@ -21,11 +21,13 @@ project:
     weighted sum of terms q - q* - q* log(q/q*), is given for both. Three separate theorems prove the same
     behaviour with any number of stages of infection, if the recovery rate is the same in all stages of a city;
     with two successive stages of infection and different recovery rates, which includes a latent period; and with
-    two successive stages of immunity. These have no vaccination, saturation or deaths from the disease. An
-    explicit example with one city and three stages shows that the behaviour can fail there: the unique endemic
-    equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
+    two successive stages of immunity. These have no vaccination, saturation or deaths from the disease. That
+    the behaviour can fail from three stages on has been known since Hethcote, Stech and van den Driessche (1981);
+    a formal proof is given for one example with one city, whose unique endemic equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
     uniqueness and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
-    conjectured the convergence from every infected start. Novelty is unknown: a paper by Luo, Zhang, Teng and
+    conjectured the convergence from every infected start. For one population, corresponding theorems are known,
+    also with two stages of immunity (Thieme and van den Driessche 1999). For several groups we know proofs only under
+    additional conditions. Novelty is unknown: a paper by Luo, Zhang, Teng and
     Zheng (2021), of which only the abstract was available, may anticipate the main theorem in whole or in part,
     and the literature search had gaps. The proofs were written by an AI model and have not been read by a
     mathematician.
@@ -159,6 +161,25 @@ sources:
     relationship: background
     note: "One population. Uses the term r - r* - r* log r for the immune group."
 
+  - title: "Nonlinear oscillations in epidemic models"
+    authors: ["H. W. Hethcote", "H. W. Stech", "P. van den Driessche"]
+    id: "doi:10.1137/0140001"
+    type: paper
+    location: "SIAM J. Appl. Math. 40 (1981), 1-9"
+    relationship: background
+    note: >-
+      Known to us through later papers. One population with a chain of immune stages: oscillations can arise from three
+      stages on. SIRS.three_stages_unstable is a formal proof of an instance of this known phenomenon.
+  - title: "Global stability in cyclic epidemic models with disease fatalities"
+    authors: ["Thieme", "P. van den Driessche"]
+    id: "doi:10.1090/fic/021/38"
+    type: paper
+    location: "Fields Inst. Commun. 21 (1999), 459-472"
+    relationship: background
+    note: >-
+      One population. Theorem 5.1 covers births and deaths from the disease, Theorem 6.1 two stages of immunity. The
+      introduction describes one and two stages without births as known (Hethcote 1976; Stech and Williams 1981).
+
 related_formalizations: []
 
 status:
@@ -211,7 +232,7 @@ review:
 alignment:
   namespace: SIRS
   statements:
-    - source: "No source known to us; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
+    - source: "One population: partly known, Thieme and van den Driessche 1999. Several cities: no source found without additional conditions; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
       lean: SIRS.threshold
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
@@ -243,12 +264,12 @@ alignment:
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
       note: "Contains the model with a latent period."
-    - source: "No source known"
+    - source: "One population: known, Thieme and van den Driessche 1999 and references there. Several cities: no source found"
       lean: SIRS.threshold_immune_stages
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
       note: "No births and deaths."
-    - source: "Instability with several stages is known (Hethcote, Stech and van den Driessche 1981); this example is ours"
+    - source: "Known phenomenon, Hethcote, Stech and van den Driessche 1981; formal proof for one choice of the rates"
       lean: SIRS.three_stages_unstable
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
