@@ -9,7 +9,7 @@ Teil A und `lean/SIRS/Threshold/` sind nur so weit geprüft, wie Teil B sie benu
 | Punkt | Urteil |
 |---|---|
 | 1. Lean-Aussage gleich Klartext | bestanden |
-| 2a. GitHub-Prüfungen am Commit | **offen**, zweiter Lauf noch nicht fertig |
+| 2a. GitHub-Prüfungen am Commit | bestanden |
 | 2b. Eigener Bau aus frischem Checkout | bestanden |
 | 2c. Axiome | bestanden |
 | 2d. Beispiele erfüllen alle Voraussetzungen | bestanden |
@@ -18,7 +18,7 @@ Teil A und `lean/SIRS/Threshold/` sind nur so weit geprüft, wie Teil B sie benu
 | 5. Beweis auf Papier, Numerik, Immunstufen | bestanden |
 | 6. `erweiterung/LEAN.md`, Teil B, sagt nicht mehr als Lean | bestanden, bis auf die Verweise auf `SATZ.md` (offen, nicht gelesen) |
 
-**Kein Fehler gefunden.** Hinweise ohne Einfluss auf den Satz stehen am Ende.
+**Endgültiges Urteil: bestanden.** Teil B erfüllt am geprüften Commit alle vier Punkte aus Abschnitt 4 des Protokolls. Kein Fehler gefunden. Das Urteil gilt nicht für Teil A und `lean/SIRS/Threshold/` als eigene Ergebnisse. Hinweise ohne Einfluss auf den Satz stehen am Ende.
 
 ## 1. Aussage gegen Klartext
 
@@ -41,7 +41,7 @@ Randfälle:
 
 ## 2. Abschnitt 4 des Protokolls
 
-- **GitHub:** „Build“ am geprüften Commit grün. „Build, axiom audit, controls“ lief um 13:36 UTC noch (Beginn 13:10, Zeitgrenze 45 Minuten).
+- **GitHub:** Beide Prüfungen am geprüften Commit grün, „Build“ und „Build, axiom audit, controls“ (Lauf 51065222230, fertig um 13:47 UTC, Protokoll endet mit `ALL CHECKS PASSED`). Gebaut wurde aus frischem Checkout der Zusammenführung mit `main` bei 046f4c7. Das ist der Abzweigpunkt, der Inhalt ist also der des Commits.
 - **Eigener Bau:** frischer Klon, `lake exe cache get`, `scripts/check.sh build` (18551 Schritte, kein Fehler), danach `scripts/check.sh verify`: Quelltextprüfung, Axiom- und Importprüfung und Kernel-Wiederholung aller Module bestanden. Die sechs absichtlich unzulässigen Beweise habe ich einzeln laufen lassen, die fünf Axiom- und Importkontrollen zusammen mit `SIRS.Model` statt mit allen Modulen, weil das Skript dafür jedes Mal alles neu durchgeht. Alle sechs wurden aus dem richtigen Grund abgelehnt. Den letzten Abschnitt des Skripts habe ich deshalb nicht zu Ende laufen lassen.
 - **Axiome:** Alle Deklarationen der Module aus `Latency`, `Demography`, `Threshold` hängen nur von `propext`, `Classical.choice`, `Quot.sound` ab. Dasselbe zeigt ein eigenes `#print axioms` für `thresholdTheorem`, `exists_lyapunov_function`, `Vdot_eq` und beide Beispiele. Kein `sorry`, kein `native_decide`.
 - **Beispiele:** `ringLatent` und `ringLatentCritical` erfüllen `Valid`. Von Hand: Beim Ring ist R0 die dritte Wurzel aus dem Produkt der drei Einträge. Das gibt 1,373 und genau 1 (48/48), wie behauptet.
@@ -133,6 +133,7 @@ Modell, Voraussetzungen, R0, Folgerungen, Formel für V, Tabelle der Beweisschri
 1. `exists_lyapunov_function` nennt V' nur als „es gibt“. Wer den Satz zitiert, sollte `Vdot_eq` dazunehmen oder die eigene Fassung aus Punkt 4.
 2. Die Tabelle in `lean/README.md` führt `Threshold/`, `Demography/` und `Latency/` nicht auf.
 3. Im Kopf von `Latency/LyapunovV.lean` ist die Formel für G mitten im Bruch umgebrochen.
+4. Der zweite GitHub-Lauf brauchte 37 von erlaubten 45 Minuten. Fünf der sechs Kontrollen gehen dafür jedes Mal alle Module neu durch, je etwa 5 Minuten. Mit weiteren Modulen kann er an der Zeitgrenze scheitern.
 
 ## Nicht geprüft
 
