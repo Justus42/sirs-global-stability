@@ -1,6 +1,7 @@
 # Kontakte nach Gruppengröße: Wie klein müssen die Todesraten sein?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit: **unbekannt** (Abschnitt 8). Beweise von Hand, nicht in Lean. **Niemand außer dem Verfasser hat das gelesen**, auch kein Prüfer.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit: **unbekannt** (Abschnitt 8). Beweise von Hand, nicht in Lean. Kein Mathematiker hat das gelesen.
+Ein Prüfer (Claude Opus 5.6 in anderer Sitzung) hat den Stand `f879657` gelesen: Satz 5 bis 8 bestanden. Danach geändert sind nur die Numerik in Abschnitt 6 (sie war für Wellen falsch), kleine Textstellen und die Programme dazu, kein Satz und kein Beweis.
 Fortsetzung von `verallgemeinerung/gruppengroesse/SATZ.md`. Satz 3 dort sagt, dass die Schwelle bei genügend kleinen Todesraten gilt, aber nicht, wie klein. Rechnungen in Gleitkomma sind Hinweise, keine Belege.
 
 ## 1. Antwort
@@ -19,8 +20,9 @@ X = (α/γ) · (1 + ξ/d)          α/γ: Tote je Genesenem ,   1 + ξ/d: grob d
 | Wann läuft bei R0 > 1 jeder Verlauf in ein Gleichgewicht? | Wenn α_j ≤ d_j/(10 B̂) ist, mit einer ausrechenbaren Zahl B̂. **Für menschliche Lebensdauern ist das viel zu streng, um nützlich zu sein** | Satz 8 |
 | Ab welchem Anteil tödlicher Verläufe gibt es mehrere Gleichgewichte oder Wellen? | Nur Numerik, Abschnitt 6 | Hinweis |
 
-**Was das heißt:** Ob die einfache Regel „R0 > 1, dann genau ein Dauerzustand“ gilt, hängt nicht am Anteil tödlicher Verläufe allein, sondern an ihm **mal der Zahl der Ansteckungen, die in ein Leben passen**.
-Beispiel mit gewählten Zahlen, keine bestimmte Krankheit: Lebensdauer 70 Jahre, 30 Tage ansteckend, in allen Gruppen gleich. Mehrere Gleichgewichte sind dann sicher ausgeschlossen, solange der Anteil tödlicher Verläufe in jeder Gruppe höchstens so groß ist:
+**Was das heißt:** Die Regel „R0 > 1, dann genau ein Dauerzustand“ gilt sicher, solange der Anteil tödlicher Verläufe **mal der Zahl der Ansteckungen, die in ein Leben passen**, klein genug ist.
+Das ist nur eine hinreichende Bedingung. Dass es wirklich auf dieses Produkt ankommt, legt die Numerik nahe, bewiesen ist es nicht.
+Beispiel mit gewählten Zahlen, keine bestimmte Krankheit: Lebensdauer 70 Jahre, Genesung im Mittel nach 30 Tagen (1/γ), in allen Gruppen gleich. Mehrere Gleichgewichte sind dann sicher ausgeschlossen, solange der Anteil tödlicher Verläufe in jeder Gruppe höchstens so groß ist:
 
 | Immunität hält im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
 |---|---|---|---|---|
@@ -203,36 +205,50 @@ Die ersten zwei Glieder sind also zusammen höchstens (3B̂/0,81)Σ p_j(n_j − 
 *Gruppen mit α_j = 0.* Dort ist L_j frei wählbar, etwa L_j = 10B̂/d_j. In D steht zusätzlich ein Glied, das höchstens C|n_j − 1|(1 + h(1/σ_j)) ist. Weil |n_j − 1| exponentiell fällt, verbraucht es schließlich nur einen beliebig kleinen Teil von D, und den Rest C|n_j − 1| fängt
 C₁|N_j − N_j⁰| auf, wie in `todesfaelle-anteil`, Schritt 6. Schritt 3 gilt dort mit ν* = d genauso. ∎
 
-**Wie grob das ist.** Lebensdauer 70 Jahre, 30 Tage ansteckend, Immunität 2 Jahre, R = 2 in allen Gruppen: B̂ ≈ 980, erlaubt sind α ≈ 1,5·10⁻⁶ je Jahr, das ist etwa ein Todesfall auf 8 Millionen Ansteckungen. **Praktisch sagt Satz 8 also nichts.**
+**Wie grob das ist.** Lebensdauer 70 Jahre, 1/γ = 30 Tage, Immunität 2 Jahre, R = 2 in allen Gruppen: B̂ ≈ 980, erlaubt sind α ≈ 1,5·10⁻⁶ je Jahr, das ist etwa ein Todesfall auf 8 Millionen Ansteckungen. **Praktisch sagt Satz 8 also nichts.**
 Der Grund: Die Gruppengröße kehrt nur mit der natürlichen Sterberate d zurück, die Infektion läuft mit r, und r/d ist hier etwa 850. In der Stichprobe (Abschnitt 7) stieg V erst, wenn α mehr als das 100-Fache der Schranke war. Bewiesen ist das nicht.
 
 ## 6. Numerik: Wie groß muss der Anteil tödlicher Verläufe sein?
 
-**Hinweis, kein Beleg.** `fatality_threshold.py`, zwei Gruppen, Suche mit Zufallsstart. Die Zahlen sind **das Kleinste, was die Suche gefunden hat**, die wahre Grenze kann niedriger liegen. Angegeben ist der Anteil tödlicher Verläufe α/r in der schwerer betroffenen Gruppe.
-Gewählt sind die Raten, nicht einer Krankheit entnommen. R_1 liegt in [1, 20], R_2 in [0,05, 1], die Gruppengrößen sind frei.
+**Hinweis, kein Beleg.** `fatality_threshold.py`, zwei Gruppen, Suche mit je vier Zufallsstarts. Die Zahlen sind **das Kleinste, was die Suche gefunden hat**, die wahre Grenze kann niedriger liegen. Angegeben ist der Anteil tödlicher Verläufe α/r in der schwerer betroffenen Gruppe.
+Gewählt sind die Raten, nicht einer Krankheit entnommen. R_1 liegt in [1, 20], R_2 in [0,05, 1], die Gruppengrößen sind frei. „30 Tage“ heißt hier und in Abschnitt 1 und 5 immer **1/γ = 30 Tage**, also die mittlere Zeit bis zur Genesung ohne Todesfälle.
+Bei hoher Sterblichkeit ist die mittlere ansteckende Zeit 1/r kürzer. Hielte man stattdessen 1/r fest, kämen andere Zahlen heraus.
 
-*30 Tage ansteckend:*
+*Annahme A:* beide Gruppen mit Lebensdauer 70 Jahre und gleichen γ und ξ, nur Sterblichkeit, Kontakte und Größe verschieden. *Annahme B:* Lebensdauern 20 bis 80 Jahre, 1/γ und Immunität je Gruppe bis Faktor 3 um den angegebenen Wert.
+
+*1/γ = 30 Tage:*
 
 | Immunität im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
 |---|---|---|---|---|
-| **Mehrere Gleichgewichte,** beide Gruppen mit Lebensdauer 70 Jahre und gleichem Verlauf, nur Sterblichkeit und Kontakte verschieden | 7 % | 19 % | 53 % | 79 % |
+| **Mehrere Gleichgewichte,** Annahme A | 6,2 % | 19 % | 50 % | 77 % |
 | – ausgeschlossen nach Satz 5 unterhalb von | 0,8 % | 2,8 % | 11 % | 29 % |
-| **Mehrere Gleichgewichte,** Lebensdauer 20 bis 80 Jahre, Ansteckungszeit und Immunität bis Faktor 3 um den Wert | 0,7 % | 1,9 % | 7 % | 19–21 % |
-| – bei gleicher Sterblichkeit in beiden Gruppen | 0,8 % | 2,1 % | 7,5 % | 23 % |
-| **Wellen** (instabiles Gleichgewicht bei R0 > 1), zweite Annahme, zwei Läufe | 25 und 39 % | 77 und 73 % | 91 und 96 % | 85 und 90 % |
+| **Mehrere Gleichgewichte,** Annahme B | 0,7 % | 1,8 % | 6,6 % | 20 % |
+| **Wellen** (instabiles Gleichgewicht bei R0 > 1), Annahme A | 98 % | 97 % | 96 % | 94 % |
+| **Wellen,** Annahme B | 3,4 % | 8,4 % | 26 % | 58 % |
+| – nur mit R0 > 1,05 | 5,6 % | 13 % | 38 % | 58 % |
 
-- **Gleiche Raten in beiden Gruppen, auch gleiche Sterblichkeit:** weder das eine noch das andere, bei jeder Todesrate (Satz 6, behauptet).
-- **Gleicher Verlauf, nur Sterblichkeit und Kontakte verschieden:** keine Wellen bis 99,9 %, mit einer Ausnahme bei 96 % (7 Tage ansteckend, 50 Jahre immun).
-- **365 Tage ansteckend, zweite Annahme:** mehrere Gleichgewichte ab 4, 5, 10 und 23 %, Wellen erst ab etwa 80 %.
-- **Die Werte für Wellen sind unsicher.** Zwei Läufe weichen um bis zu 14 Punkte voneinander ab, sie nehmen mit der Dauer der Immunität auch nicht gleichmäßig zu.
-- Wellen bei viel kleinerem Anteil sind möglich, wenn die Raten weit auseinanderliegen, etwa Lebensdauern um mehrere Größenordnungen (Beispiel in Abschnitt 3).
+*Annahme B bei anderer Genesungszeit:*
 
-**In Worten:** In dieser Suche brauchen mehrere Gleichgewichte entweder einen hohen Anteil tödlicher Verläufe oder kurze Immunität zusammen mit deutlich verschiedenen Gruppen. Wellen brauchen bei menschlichen Lebensdauern einen sehr hohen Anteil.
+| Immunität im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
+|---|---|---|---|---|
+| Mehrere Gleichgewichte, 1/γ = 7 Tage | 0,5 % | 1,5 % | 6,3 % | 19 % |
+| Wellen, 1/γ = 7 Tage | 2,0 % | 6,5 % | 24 % | 55 % |
+| Mehrere Gleichgewichte, 1/γ = 365 Tage | 3,8 % | 4,9 % | 9,8 % | 22 % |
+| Wellen, 1/γ = 365 Tage | 21 % | 28 % | 45 % | 69 % |
+
+- **Gleiche Raten in beiden Gruppen, auch gleiche Sterblichkeit:** weder das eine noch das andere, bei jeder Todesrate (Satz 6, behauptet). Unter Annahme B ändert gleiche Sterblichkeit in beiden Gruppen dagegen wenig (Ausgaben in `results/`).
+- **Beispiel mit Wellen bei 6 %** (gefunden vom Prüfer und nach seiner Angabe exakt bestätigt, hier in Gleitkomma nachgerechnet, `check.py waves`): Lebensdauer 80 und 27 Jahre, 1/γ 90 und 10 Tage, Immunität zwei Monate, tödliche Verläufe 3,5 % und 6 %,
+  R = (2,5, 0,46), Φ = 0,012. R0 ≈ 1,047, ein endemisches Gleichgewicht, zwei Eigenwerte mit positivem Realteil. Der Abstand der Wellen ist laut Prüfer rund 280 Jahre, viel länger als ein Menschenleben. Als wiederkehrende Ausbrüche wäre das kaum zu erkennen.
+- **Berichtigt:** Die erste Fassung (`f879657`) nannte für Wellen unter Annahme B 25 bis 96 %, und erst ab etwa 80 % bei 365 Tagen. Das war falsch, das Suchverfahren blieb hängen. Die Zahlen oben stimmen mit der getrennt programmierten Suche des Prüfers überein.
+  Das zeigt auch, wie wenig ein „nicht gefunden“ hier bedeutet.
+
+**In Worten:** Unterscheiden sich die Gruppen deutlich in Lebensdauer, Krankheitsverlauf und Immunität und ist die Immunität kurz, dann reichen in dieser Suche **rund 1 % tödliche Verläufe für mehrere Gleichgewichte und einige Prozent für Wellen**. Je länger die Immunität hält, desto höher liegen beide Werte.
+Unterscheiden sich nur Sterblichkeit und Kontakte, braucht es viel mehr.
 Ob das für eine bestimmte Krankheit zutrifft, ist hier nicht untersucht. Altersaufbau, bevorzugte Kontakte (Δ > 0), Latenzzeit und Todesfälle nach der ansteckenden Zeit fehlen im Modell.
 
 ## 7. Nachgerechnet
 
-`sh run_all.sh`, etwa eine Minute auf 4 Kernen, Ausgaben in `results/`. Programme vom selben Verfasser wie die Beweise.
+`sh run_all.sh`, etwa zehn Minuten auf 4 Kernen, davon neun für `fatality_threshold.py`, Ausgaben in `results/`. Programme vom selben Verfasser wie die Beweise.
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
@@ -250,7 +266,7 @@ Nicht eigens gesucht, Grundlage ist `literatur/2026-12-22_gruppengroesse.md`. �
 
 - **Bedingungen für Eindeutigkeit gibt es seit 1991:** Lin, „On the uniqueness of endemic equilibria of an HIV/AIDS transmission model for a heterogeneous population“, J. Math. Biol., doi 10.1007/BF00160192. Nur das Referat ist gelesen: n Gruppen, Mischung nur nach Gruppengröße, zwei Sätze mit
   Bedingungen für ein eindeutiges Gleichgewicht und ein Gegenbeispiel zu einer früheren Vermutung. **Satz 5 und Satz 6 können dort im Kern schon stehen.** Bis der Volltext vorliegt, ist das offen.
-- Dass Todesfälle mehrere Gleichgewichte und eine bleibende Infektion bei R0 < 1 erzeugen können, ist seit 1989 bekannt (Quellen in `gruppengroesse/SATZ.md`, Abschnitt 8).
+- Dass Todesfälle mehrere Gleichgewichte erzeugen können, ist im Grundsatz seit 1989 bekannt (Castillo-Chavez u. a.), die bleibende Infektion bei R0 < 1 seit Dushoff u. a. 1998 (Quellen und Lesestand in `gruppengroesse/SATZ.md`, Abschnitt 8).
 - Für Satz 7 und 8 ist nichts Vergleichbares in unseren Notizen. Der Weg in Satz 7 (gewichtete Summe der Infizierten, untere Schranke für N) ist Standard.
 
 ## 9. Schwache Stellen und was offen bleibt
@@ -258,4 +274,4 @@ Nicht eigens gesucht, Grundlage ist `literatur/2026-12-22_gruppengroesse.md`. �
 1. Zuerst angreifen: in Satz 6 die Herleitung von (4) aus Formel (7) und die Aussage β', t' > 0; in Satz 8 Schritt 3 und die Zahlen in Schritt 4; in Satz 7 das Lemma.
 2. **Offen:** ob unter (2) oder im Fall von Satz 6 jeder Verlauf ins Gleichgewicht läuft; eine brauchbare statt der sehr groben Schranke in Satz 8; der Bereich min ℓ ≤ R0 < 1; alles für Δ > 0.
 3. Warum Satz 8 so nicht wesentlich besser wird: siehe `versuche/gruppengroesse.md`, Punkt 5.
-4. Der Prüfer fehlt noch. Verfasser und künftiger Prüfer sind dasselbe Modell.
+4. Verfasser und Prüfer sind dasselbe Modell und können dieselben blinden Flecken haben.

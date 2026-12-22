@@ -1,4 +1,4 @@
-"""Checks of the theorems in SATZ.md.  Usage: check.py symbolic | count | stability | example | extinction | lyapunov
+"""Checks of the theorems in SATZ.md.  Usage: check.py symbolic | count | stability | example | waves | extinction | lyapunov
 `symbolic` is exact, the others are floating point hints."""
 import sys
 import numpy as np
@@ -122,6 +122,19 @@ def example():
     ev = np.linalg.eigvals(jac(d, al, g, xi, m, R, phi[0]))
     print(f"max a = {a.max():.0f} <= min(1+q) = {(1 + q).min():.0f}, R0 = {(m * R).sum() / m.sum():.3f}, endemic equilibria {len(phi)}, "
           f"phi = {phi[0]:.4g}, eigenvalues with positive real part: {ev[ev.real > 0]}")
+
+
+def waves():
+    """Example of the reviewer of pull request 108: instability at 6 % case fatality with human life spans."""
+    f, d, g, xi = np.array([0.035, 0.06]), 1 / np.array([80, 27]), 365 / np.array([90, 10]), np.array([6.0, 6.0])
+    R, phi = np.array([2.5, 0.46]), 0.012
+    al = f / (1 - f) * (g + d)
+    a, c = al / d, 1 + al / d + g / (d + xi)
+    T = R * (1 + a * phi) / (1 + c * R * phi) - 1
+    m = np.array([1, -T[0] / T[1]])
+    ev = np.linalg.eigvals(jac(d, al, g, xi, m, R, phi))
+    print(f"case fatality 3.5 % and 6 %, m = (1, {m[1]:.4f}), R0 = {(m * R).sum() / m.sum():.4f}, two groups, so exactly one endemic equilibrium;")
+    print(f"eigenvalues with positive real part (per year): {ev[ev.real > 0]}")
 
 
 def run(p, T, w0):

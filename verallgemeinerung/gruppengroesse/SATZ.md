@@ -266,7 +266,7 @@ Nur von Hand: die Schlüsse in Abschnitt 3, 5 und 6. Für Satz 3 ist V' nicht ei
 Ergänzt am 22.12.2026 aus `literatur/2026-12-22_gruppengroesse.md`, dort stehen Suchweg und Lücken. Kein MathSciNet, kein Google Scholar. „Nicht gefunden“ heißt nicht „neu“.
 Lesestand: [V] Volltext, [A] nur Abstract, Referat oder Suchauszug, [Z] aus zweiter Hand. **Die zwei wichtigsten Arbeiten (Huang u. a. 1992, Dushoff u. a. 1998) sind nicht im Volltext gelesen.**
 
-**B und T sind kein neuer Effekt.** Sie sind zulässige, exakt nachrechenbare Beispiele in diesem Modell für etwas, das im Grundsatz seit 1989 bekannt ist:
+**B und T sind kein neuer Effekt.** Sie sind zulässige, exakt nachrechenbare Beispiele in diesem Modell für etwas, das im Grundsatz bekannt ist, mehrere Gleichgewichte seit 1989, die bleibende Infektion bei R0 < 1 seit 1998:
 
 - **Mehrere endemische Gleichgewichte durch Todesfälle bei mehreren Gruppen:** Castillo-Chavez, Cooke, Huang, Levin 1989 (Lect. Notes Biomath. 83, 200–217, doi 10.1007/978-3-642-93454-4_9) [A], HIV-Modelle, ein Beispiel mit zwei Gruppen und bevorzugten Kontakten und eines mit N Gruppen und Kontakten nur nach Gruppengröße.
   Huang, Cooke, Castillo-Chavez 1992 (SIAM J. Appl. Math. 52, 835–854, doi 10.1137/0152047, zuvor Cornell-Bericht BU-1071-M) [A], globale Verzweigungsanalyse, mehrere Gleichgewichte auch bei Kontakten nur nach Gruppengröße. Li u. a. zitieren diese Arbeit (S. 3).

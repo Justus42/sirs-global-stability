@@ -1,6 +1,0 @@
-[same] infectious period 30 days
-  immunity: several equilibria, free / equal fatality; instability at R0 > 1, free / equal fatality
-  0.5 years: 6.8% / excluded (Theorem 6);  none up to 99.9% / excluded (Theorem 6) [several equilibria excluded below 0.82%, Theorem 5]
-  2 years: 19% / excluded (Theorem 6);  none up to 99.9% / excluded (Theorem 6) [several equilibria excluded below 2.8%, Theorem 5]
-  10 years: 53% / excluded (Theorem 6);  none up to 99.9% / excluded (Theorem 6) [several equilibria excluded below 11%, Theorem 5]
-  50 years: 79% / excluded (Theorem 6);  none up to 99.9% / excluded (Theorem 6) [several equilibria excluded below 29%, Theorem 5]
