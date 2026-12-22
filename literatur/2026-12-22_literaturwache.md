@@ -84,7 +84,8 @@ Fundstelle: `pruefungen/pr-003.md`, Punkt P5, Pull Request 6): Global stabil, we
 (1.9)  μ_k1 S_k* − δ_k R_k* ≥ 0  für alle k
 ```
 
-Dabei sind μ_k1, μ_k2, μ_k3 die Sterberaten der Empfänglichen, Infizierten und Immunen und δ_k der Immunitätsverlust.
+Dabei ist δ_k laut Prüfer der Immunitätsverlust. Die μ_k1, μ_k2, μ_k3 lese ich als Sterberaten der Empfänglichen,
+Infizierten und Immunen und B als Kontaktmatrix (nicht am Original bestätigt).
 Ich selbst konnte die Datei nicht abrufen (Verbindung bricht ab, zuletzt am 22.12.2026 um 07:44 UTC).
 Ottaviano u. a. (Theorem 15, Remark 3) [V] geben die Bedingung für ihr Modell als μ_i S_i* ≥ γ R_i* an (dort
 μ Geburts- und Sterberate, γ Immunitätsverlust) und nennen sie dieselbe wie bei Muroya u. a.
