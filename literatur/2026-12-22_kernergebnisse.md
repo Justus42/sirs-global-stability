@@ -4,6 +4,8 @@ Stand 22.12.2026, Claude Opus 5.6. Kein Prüfurteil. „Nicht gefunden“ heißt
 
 **Gegenstand:** der gemeinsame Hauptsatz (`verallgemeinerung/HAUPTSATZ_LEAN.md`) und die Grenze zwischen zwei und drei Immunstufen (`verallgemeinerung/IMMUNSTUFEN_LEAN.md`).
 
+**Nachtrag vom selben Tag:** Liu, Li, Sun 2017 und Fan 2014 sind jetzt im Volltext gelesen (von Justus geliefert), siehe Abschnitt 3.5. An den Urteilen in Abschnitt 1 ändert sich nichts.
+
 Leseart: **[V]** Volltext, **[T]** Volltext in Teilen, **[A]** nur Abstract oder Suchauszug, **[Z]** nur über andere Arbeiten, **[E]** eigene Folgerung, ungeprüft.
 
 ## 1. Antwort
@@ -52,7 +54,8 @@ Gesucht wurde nach mehreren Gruppen, Netzen und Metapopulationen mit Immunstufen
 | Arbeit | Warum sie unseren Satz nicht enthält |
 |---|---|
 | Gatti, Como, arXiv 2604.21065 [V] | Netz, aber nur eine Immunstufe, dort ist die globale Aussage eine Vermutung |
-| Liu, Li, Sun 2017, verteilte Verzögerung, doi 10.1155/2017/6376502, und Liu, Sun, Li 2017, feste Verzögerung, doi 10.1186/s13662-017-1367-z [A] | Netz nach Zahl der Kontakte. Global nur unter hinreichenden Bedingungen. Ob Immunität oder Ansteckung verzögert ist, sagt der Abstract nicht |
+| Liu, Li, Sun 2017, verteilte Verzögerung, doi 10.1155/2017/6376502 [V] | Verzögert ist die **Ansteckung** (Inkubationszeit im Überträger). Die Immunität hat nur eine Stufe. Einzelheiten in Abschnitt 3.5 |
+| Liu, Sun, Li 2017, feste Verzögerung, doi 10.1186/s13662-017-1367-z [A] | Netz nach Zahl der Kontakte. Global nur unter hinreichenden Bedingungen. Ob Immunität oder Ansteckung verzögert ist, sagt der Abstract nicht |
 | Huo, Yang, Xiang 2019, doi 10.1016/j.jfranklin.2019.03.034 [A] | Netz nach Zahl der Kontakte, Infektionsalter statt Immunstufen |
 | Wanduku 2017, doi 10.1016/j.amc.2016.09.001 [nur Titel] | Netz mit verteilter Verzögerung und Zufallsstörungen, Inhalt unbekannt |
 | Brauer, van den Driessche, Wang 2008, doi 10.1016/j.mbs.2008.05.001 [nur Titel] | Schwingungen bei verbundenen Orten, Inhalt unbekannt |
@@ -89,7 +92,8 @@ Die Arbeit verallgemeinert auch Stabilitätssätze für SIRS und gehört in unse
 | doi 10.1007/s12190-026-02864-2 (2026) [A] | mehrere Gruppen | Global nur unter Zusatzbedingung. Der Fall ohne sie heißt dort offen |
 | Barman, Mishra 2025, arXiv 2503.17529 [T] | Impfung, Netz | Der Beweis setzt den Verlust der Immunität auf null |
 | Hu u. a. 2019, doi 10.3934/mbe.2019286 [A] | Geburten, Netz nach Zahl der Kontakte | Global nur unter Bedingungen |
-| Fan 2014, doi 10.1155/2014/154725 [A] | mehrere Gruppen, Zufallsstörungen | Baut auf dem Gleichgewicht ohne Störung auf. Bedingungen ungelesen |
+| Liu, Li, Sun 2017, doi 10.1155/2017/6376502 [V] | **Impfung** und Verlust der Immunität, Netz nach Zahl der Kontakte, verzögerte Ansteckung | Geburten, Todesfälle, Sättigung in der Zahl der Infizierten. Für R0 > 1 nur unter zwei Zusatzbedingungen (Abschnitt 3.5) |
+| Fan 2014, doi 10.1155/2014/154725 [V] | Geburten, drei Sterberaten, Zufallsstörungen | Ohne Störung kein eigener Satz, nur der von Muroya u. a. 2013 mit dessen Zusatzbedingung (Abschnitt 3.5) |
 | **Luo, Zhang, Teng, Zheng 2021**, doi 10.1016/j.matcom.2020.11.002 [A] | mehrere Gruppen, nichtlineare Ansteckung, Verlust der Immunität | **Offen.** Der Abstract nennt für R0 > 1 keine Zusatzbedingung (`2026-12-22_luo-2021.md`). Impfung erwähnt er nicht |
 
 **Stütze dafür, dass die Frage noch offen war:** Ducasse, Laborde, arXiv 2402.00405 (2024) [T], behandeln SIRS mit Diffusion in ungleichmäßiger Umgebung. Sie beweisen das Einpendeln nur bei schnellem Immunitätsverlust und vermuten, dass die
@@ -105,19 +109,50 @@ dort ausgeschlossen) und der Beweis in Lean [E].
 > Für eine Population sind entsprechende Sätze bekannt. Für mehrere Gruppen kennen wir Beweise nur unter Zusatzbedingungen. Luo u. a. (2021) kündigen für ein verwandtes Modell mit Diffusion ein ähnliches Ergebnis an. Den Volltext konnten wir
 > nicht einsehen.
 
+### 3.5 Liu, Li, Sun 2017 und Fan 2014 im Volltext [V]
+
+Die Prüfung der Beweise ist meine eigene Rechnung [E], von niemandem gegengelesen. Raten sind in unsere Bezeichnungen übersetzt.
+
+**Liu, Li, Sun 2017** (Math. Probl. Eng. 2017, 6376502)
+
+- **Modell:** Gruppe k sind alle Personen mit k Kontakten. x' = −λ(k) x Θ_f − νx + δz, y' = λ(k) x Θ_f − γy, z' = γy + νx − δz mit x + y + z = 1. Θ_f ist der Mittelwert der Infizierten aus der Vergangenheit, gewichtet mit f. Alle Gruppen
+  haben **dieselben** Raten γ, δ, ν und spüren **denselben** Ansteckungsdruck Θ. Es ist also ein sehr spezielles Netz (Matrix vom Rang eins).
+- **Sätze:** R0 < 1: alles läuft zum krankheitsfreien Zustand (Theorem 2, R0 = 1 fehlt). R0 > 1: die Infektion bleibt (Theorem 4). R0 > 1 **und ν < γ und y_k* < δν/((δ + ν)γ) in jeder Gruppe**: alles läuft ins endemische Gleichgewicht
+  (Theorem 5). Die letzte Bedingung ist ohne Impfung (ν = 0) nie erfüllt. Der Satz sagt also **nichts** über das Modell ohne Impfung.
+- **Verhältnis zum Hauptsatz:** Ohne Verzögerung ist das Modell ein Sonderfall unseres Hauptsatzes, und dieser braucht keine der beiden Bedingungen. Mit Verzögerung ist es bei uns nicht enthalten. Die Autoren zeigen eine Rechnung mit ν > γ, in der
+  sich das Modell trotzdem einpendelt, und schreiben, ihr Theorem 5 lasse sich verbessern. Für die Immunen verwenden sie ein Quadrat, nicht G(z).
+- **Verhältnis zu zwei Immunstufen:** keines. Die Verzögerung betrifft die Ansteckung.
+- **Decken die Beweise die Aussagen?**
+  - Theorem 5: Die Rechnung mit V stimmt im Kern. Ich komme auf dieselbe Ungleichung (35), und die Bedingungen werden genau für den letzten Schritt gebraucht. Es gibt Druckfehler: ein Vorzeichen in (31), λ(l) statt λ(k), falsche Verweise.
+    Eine Lücke bleibt: V enthält ln y über die ganze Vergangenheit und kann unendlich sein, wenn y dort null war. Zugelassen sind solche Starts.
+  - Theorem 2: Die gedruckte Rechnung (19) vermengt zwei Integrationsvariablen (Θ(t − 2u)) und stimmt so nur für eine feste Verzögerung. Die Aussage selbst lässt sich reparieren, mit Θ + R0 γ ∫ f(u) ∫_{t−u}^{t} Θ(s) ds du statt V.
+  - Theorem 4: Der Beweis nennt die Lösungsabbildung für t > 0 kompakt. Bei unbegrenztem Gedächtnis stimmt das im Allgemeinen nicht, dieser Schritt ist also nicht belegt.
+
+**Fan 2014** (Abstr. Appl. Anal. 2014, 154725)
+
+- **Modell:** das von Muroya, Enatsu, Kuniya 2013: mehrere Gruppen, Geburten, drei Sterberaten mit μS ≤ min(μI, μR), einfache Ansteckung, keine Impfung, keine Sättigung, eine Immunstufe. Dazu kommt ein Zufallsrauschen, das im Gleichgewicht verschwindet.
+- **Sätze:** Theorem 2 ist **zitiert**, nicht neu bewiesen: globale Stabilität für R0 > 1 unter der Bedingung **μS S* ≥ δR*** in jeder Gruppe. Theorem 5 behauptet Stabilität „in the large“ mit Rauschen, unter derselben Bedingung und zusätzlich (21): schwaches
+  Rauschen und eine weitere Ungleichung zwischen den Raten.
+- **Verhältnis zu unseren Ergebnissen:** nimmt nichts vorweg. Die Arbeit bestätigt nur, dass 2014 für das Modell ohne Rauschen die Zusatzbedingung üblich war.
+- **Deckt der Beweis die Aussage?** Bei Theorem 5 **nicht**. In (40) bleibt ein Term dritter Ordnung, Σ a_k β_kj u_k v_k v_j. Er wird als „klein“ gegen die quadratischen Terme behandelt. Das gilt nur nahe am Gleichgewicht, nicht für beliebige Starts. Gezeigt
+  ist damit höchstens lokale Stabilität. Ob die globale Aussage falsch ist, habe ich nicht untersucht. Für uns ist das ohne Folge.
+
 ## 4. Fehlende Volltexte, nach Wichtigkeit
 
 Nur zur Übersicht für Justus. Bibliothek und Fernleihe entfallen vorerst.
 
 1. **Luo, Zhang, Teng, Zheng 2021**, doi 10.1016/j.matcom.2020.11.002. Davon hängt ab, ob der Hauptsatz für Netze mit Geburten schon veröffentlicht ist.
 2. **Lahrouz, Omari, Kiouach, Belmaati 2012**, doi 10.1016/j.amc.2011.12.024. Davon hängt ab, ob der Hauptsatz für eine Stadt samt Impfung und Sättigung ganz bekannt ist.
-3. **Enatsu, Kuniya, Muroya 2015**, doi 10.3934/dcdsb.2015.20.3057. Davon hängt ab, wie nah der beste ältere Mehrgruppensatz mit nichtlinearer Ansteckung an unserem liegt.
+3. **Enatsu, Kuniya, Muroya 2015**, doi 10.3934/dcdsb.2015.20.3057. Davon hängt ab, wie nah der beste ältere Mehrgruppensatz mit nichtlinearer Ansteckung an unserem liegt. Der bisherige Link gab bei Justus einen Fehler 404.
 4. **Stech, Williams 1981**, doi 10.1007/BF00275827. Davon hängt nur die genaue Fundstelle ab. Dass der Fall einer Stadt bekannt ist, belegt schon Thieme, van den Driessche.
 5. **Hethcote, Stech, van den Driessche 1981**, doi 10.1137/0140001. Davon hängt ab, welche Zahlenbeispiele für drei Stufen es dort schon gibt.
 6. **Wanduku 2017**, doi 10.1016/j.amc.2016.09.001. Davon hängt ab, ob es doch einen Netzsatz mit verteilter Immunitätsdauer gibt. Bisher spricht nur der Titel dafür.
-7. **Liu, Li, Sun 2017**, doi 10.1155/2017/6376502, und **Fan 2014**, doi 10.1155/2014/154725. Beide sind frei, von hier aber nicht abrufbar. Davon hängt ab, unter welchen Bedingungen die Netzsätze dort gelten.
-8. **Röst, Tekeli 2020**, doi 10.1016/j.amc.2020.125259. Davon hängt ab, was über mehrere Ansteckungsstufen mit Immunität in einer Stadt bekannt ist.
-9. **Brauer, van den Driessche, Wang 2008**, doi 10.1016/j.mbs.2008.05.001. Davon hängt ab, ob Schwingungen durch die Verbindung zweier Orte schon beschrieben sind, wie in unserem Beispiel mit zwei Städten und drei Stufen.
+7. **Röst, Tekeli 2020**, doi 10.1016/j.amc.2020.125259. Davon hängt ab, was über mehrere Ansteckungsstufen mit Immunität in einer Stadt bekannt ist.
+8. **Brauer, van den Driessche, Wang 2008**, doi 10.1016/j.mbs.2008.05.001. Davon hängt ab, ob Schwingungen durch die Verbindung zweier Orte schon beschrieben sind, wie in unserem Beispiel mit zwei Städten und drei Stufen.
+
+9. **Liu, Sun, Li 2017** (feste Verzögerung), doi 10.1186/s13662-017-1367-z. Davon hängt wenig ab: Es ist die Schwesterarbeit zu Liu, Li, Sun 2017, vermutlich mit ähnlichen Bedingungen.
+
+**Erledigt:** Liu, Li, Sun 2017 und Fan 2014, von Justus geliefert.
 
 ## 5. Suchweg und Lücken
 
