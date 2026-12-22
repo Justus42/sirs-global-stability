@@ -1,0 +1,5 @@
+n = 2, log-uniform rates, only R0 > 1, 2000 cases each
+moderate: delta >= 3/4 gamma 694, B 1616, these weights work (grid) 1616, found by numerik 1998, none 2; B and none 0, rates without B 0, B without sharp 0
+wide: delta >= 3/4 gamma 171, B 831, these weights work (grid) 831, found by numerik 1684, none 315; B and none 0, rates without B 0, B without sharp 0
+slow: delta >= 3/4 gamma 0, B 259, these weights work (grid) 260, found by numerik 1238, none 762; B and none 0, rates without B 0, B without sharp 0
+extreme: delta >= 3/4 gamma 7, B 616, these weights work (grid) 617, found by numerik 1548, none 427; B and none 0, rates without B 0, B without sharp 0
