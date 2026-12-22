@@ -1,6 +1,6 @@
 # Vermutung 15, eine Stadt: jedes R0 > 1, wenn die Immunität lange genug hält
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist **nicht** gesichert.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Ein Prüfer aus einer anderen Sitzung hat den Stand `d0f7ef5` gelesen, der Beweis bestand (Pull Request 86, `pruefungen/pr-084.md`). Danach sind nur seine vier kleinen Textbefunde eingearbeitet. Kein Mathematiker hat das gelesen. Neuheit ist **nicht** gesichert.
 Rechnungen in Gleitkomma sind Hinweise, keine Belege. Die Vermutung (arXiv 2109.05122) ist damit **nicht** entschieden, siehe Abschnitt 4. Modell: `verallgemeinerung/vermutung-15/SATZ.md` („Vorarbeit“), Abschnitt 2.
 
 ## 1. Antwort
@@ -14,10 +14,10 @@ r = α + κ + μ, g = γ + μ, **Γ = g r/(α + g)**. 1/Γ = (1 + α/g)/r ist di
 Dann läuft für **jedes R0 > 1** und jede Aufteilung der Ansteckung auf β_A und β_I jeder Verlauf mit Infizierten in das endemische Gleichgewicht, und dieses ist stabil.
 „Mit Infizierten“ heißt a(0) + y(0) > 0, bei β_I = 0 a(0) > 0.
 
-In Worten: Die Immunität hält im Mittel mindestens sechsmal so lange wie die Ansteckungsfähigkeit, und Impfung plus Geburten laufen nicht schneller als die Genesung.
+In Worten: Die Immunität hält im Mittel mindestens sechsmal so lange wie die Ansteckungsfähigkeit, und Impfung plus Geburten laufen nicht schneller als die Genesung. Für κ > γ dürfen außerdem Immunverlust, Impfung und Geburten zusammen höchstens viermal so schnell sein wie das Ende des zweiten Stadiums (dritte Bedingung).
 
 - **κ < γ, κ = γ und κ > γ** sind erlaubt. Für κ ≤ γ folgt die dritte Bedingung aus den ersten beiden (dann ist Γ ≤ g).
-- (L) erzwingt ν ≤ r < α + κ + γ + 2μ, liegt also im Bereich G > 0 von `vermutung-15-schwelle/`.
+- Wegen Γ < r erzwingt (L) ν ≤ Γ − μ < α + κ, liegt also im Bereich G > 0 (ν < α + κ + γ + μ) von `vermutung-15-schwelle/`.
 - **Beispiel:** erstes Stadium im Mittel 3 Tage, danach immer das zweite mit 7 Tagen (α = 1/3, κ = 0, γ = 1/7 je Tag), Immunität 1 Jahr, Impfrate ν = 1/200 je Tag, Lebensdauer 80 Jahre. Dann ist 1/Γ = 10 Tage, verlangt sind also mindestens 60 Tage Immunität. Für jedes q reichte hier bisher nur `vermutung-15-schwelle/`, bis R0 = 1,93.
 
 **Gestützt auf:** Für R0 ≤ 1 + T/(T + G) gilt der Satz aus `vermutung-15-schwelle/` (Status behauptet). Neu ist alles **oberhalb** dieser Grenze. Dort braucht der Beweis keinen früheren Satz des Projekts, nur den Frequenzsatz (KYP), und den nur für κ ≤ γ.
@@ -152,13 +152,13 @@ mit a + y = a* + y* also das Gleichgewicht. Bei q = 0 ist β_I = 0, und x' = 0 v
 
 `run_all.sh`, knapp eine Minute.
 
-- `symbolic.py`: 30 exakte Prüfungen, alle bestanden. (1), (2), (5), (6), (8) bis (10), die Umrechnung der Geburten, (A), (B1), (B2), (D1), (D2).
+- `symbolic.py`: 30 Prüfungen, alle bestanden, 29 davon exakt. (A) bei s₀ = 1/5 ist mit 30 Dezimalstellen gerechnet (0,0358 gegen 0,0349). (1), (2), (5), (6), (8) bis (10), die Umrechnung der Geburten, (A), (B1), (B2), (D1), (D2).
 - `lemma.py`: das Lemma direkt mit zufälligen Parametern und bestem Z, dazu die Schranken aus Schritt 2 an zufälligen Raten auf der Grenze. 0 Verstöße bei 238.000 Parametersätzen und 0 bei 21 Millionen Ratensätzen. Kontrolle: Mit δ = 0,3 statt höchstens 1/6 scheitert das Lemma in 261 von 20.000 Sätzen, mit δ = 0,5 in 1.726.
 - `theorem.py`: V' aus dem ursprünglichen Modell mit Geburten. κ ≤ γ: 0 Verstöße bei 2.657 Ratensätzen. κ > γ: 0 bei 1.535. Kontrollen: Bei viel zu schnellem Immunverlust (δ zwischen 1,6 Γ und 7,4 Γ) scheitert die Funktion in 545 von 4.192 Fällen, mit halbiertem ε in 1.233.
 
 ## 4. Was offen bleibt
 
-Alles nur bei R0 über der Grenze aus `vermutung-15-schwelle/` und soweit die anderen Sätze (Übersicht dort in `STAND.md`) nicht greifen:
+Jeweils soweit die anderen Sätze (Übersicht in `vermutung-15-schwelle/STAND.md`) nicht greifen. Für ν < α + κ + γ + μ nur bei R0 über der Grenze von dort, für ν ≥ α + κ + γ + μ bei jedem R0 > 1:
 
 - **δ > Γ/6**, also kurze Immunität. Die 6 ist nicht scharf. Die Schranke 1/6 stammt aus den Abschätzungen, das Lemma selbst hielt numerisch noch bei δ = Γ/4 (20.000 Sätze ohne Verstoß), nicht mehr bei 0,3 Γ. Beliebig kurze Immunität schafft diese Funktion nicht (Kontrollen in Abschnitt 3).
 - **ν + μ > Γ**, schnelle Impfung. Schritt 2 braucht ν ≤ 1.
