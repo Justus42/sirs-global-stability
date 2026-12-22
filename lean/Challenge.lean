@@ -26,16 +26,19 @@ numbers of susceptible, infected and immune people, measured in units of the nor
 **The assumptions** (`Params.Valid`). The infection can travel from every city to every other one, possibly
 through other cities (`W` is irreducible). `γ i, δ i > 0`, `ν i, μS i ≥ 0`. The infected and the immune die
 at least as fast as the susceptible. Where vaccination is faster than recovery, the immune die at most as
-fast as the infected. A city without births has no deaths either. All rates may differ between the cities.
+fast as the infected. A city without births has no deaths either. Each `g i j` starts at `0` with
+slope `1` and never falls, and `g i j y / y` never rises. All rates may differ between the cities.
 
 **The results.**
 
 * `threshold`: the main model has the behaviour `ThresholdLaw`. If `R0 ≤ 1`, the disease dies out from every
   start. If `1 < R0`, there is exactly one state in which the disease persists, and every start with an
   infection converges to it. The limit is stable.
-* `lyapunov`: for `1 < R0` a function `V`, a sum of simple terms, falls along every solution.
+* `lyapunov`: for `1 < R0` a function `V`, a sum of simple terms, falls along every solution that
+  starts with an infection, at every time `t > 0` until the equilibrium is reached.
 * `threshold_basic`, `lyapunov_basic`: the same for the basic model without births, deaths, vaccination and
-  saturation, in the form of the literature and with explicit weights in `V`.
+  saturation, in the form of the literature and with an explicit weight for the immune
+  term in `V`.
 * `threshold_stages`: the same behaviour if an infection runs through any number of stages, with any
   infectiousness in each stage, **as long as the recovery rate is the same in all stages of a city**.
 * `threshold_two_stages`: two stages, one after the other, with different recovery rates `κ i ≤ γ i`. With
@@ -51,14 +54,15 @@ births.
 **What no model contains.** Nobody moves between cities, rates do not change with time, and there is no
 chance. Nothing is said about how long the convergence takes.
 
-**What was known.** The basic model in this form is due to Gatti and Como (arXiv:2604.21065v2). They prove
+**What was known.** The basic model is stated in the form of Gatti and Como
+(arXiv:2604.21065v2). They prove
 existence and uniqueness of solutions (Lemma 1), the case `R0 ≤ 1` (Theorem 2) and, for `1 < R0`, that the
 endemic equilibrium exists, is unique (Corollary 1) and is locally stable (Theorem 3). That *every* start
 with an infection converges to it is what they conjecture from simulations, and prove for `W` of rank one
 with equal recovery rates (Proposition 2).
 
-For one population, corresponding theorems are known. With births and deaths from the disease, and also with
-two stages of immunity, global stability is proved by Thieme and van den Driessche (1999, doi
+For one population, corresponding theorems are known. With births and deaths from the disease, and with births also
+for two stages of immunity, global stability is proved by Thieme and van den Driessche (1999, doi
 10.1090/fic/021/38), who describe the cases of one and two stages without births as known (Hethcote 1976;
 Stech and Williams 1981, doi 10.1007/BF00275827).
 

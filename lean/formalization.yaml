@@ -16,12 +16,13 @@ project:
     solution with an infection at the start converges to it. Existence and uniqueness of solutions are proved as
     well. The assumptions are that recovery and loss of immunity have positive rates, that infected and immune
     people die at least as fast as susceptible people, that the immune die at most as fast as the infected
-    where vaccination is faster than recovery, and that cities without births have no deaths. The basic model of
+    where vaccination is faster than recovery, that cities without births have no deaths, and that each saturation
+    curve g starts at 0 with slope 1 and never falls, while g(y)/y never rises. The basic model of
     Gatti and Como is a special case and is also stated in its original form. A strict Lyapunov function, a
     weighted sum of terms q - q* - q* log(q/q*), is given for both. Three separate theorems prove the same
     behaviour with any number of stages of infection, if the recovery rate is the same in all stages of a city;
-    with two successive stages of infection and different recovery rates, which includes a latent period; and with
-    two successive stages of immunity. These have no vaccination, saturation or deaths from the disease. That
+    with two successive stages of infection, if direct recovery from the first stage is at most as fast as from the
+    second, which includes a latent period; and with two successive stages of immunity, without births and deaths. These have no vaccination, saturation or deaths from the disease. That
     the behaviour can fail from three stages on has been known since Hethcote, Stech and van den Driessche (1981);
     a formal proof is given for one example with one city, whose unique endemic equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
     uniqueness and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
@@ -51,8 +52,9 @@ sources:
     relationship: adapts
     note: >-
       Source of the model, of R0 and of the statement. Its Lemma 1 (solutions exist, are unique and stay
-      admissible), Corollary 1 (equilibria), Theorem 2 (R0 <= 1) and Theorem 3 (stability for R0 > 1) are
-      contained in SIRS.threshold_basic; the Lean proofs need not follow the paper. The convergence from every
+      admissible), Corollary 1 (i) and (ii) (equilibria), Theorem 2 (R0 <= 1) and Theorem 3 (stability for R0 > 1) are
+      contained in SIRS.threshold_basic, for one city with a positive infection rate; Corollary 1 (iii), how the
+      equilibrium depends on the rates, is not; the Lean proofs need not follow the paper. The convergence from every
       infected start for R0 > 1 is not proved there. After Theorem 3 the paper conjectures it from simulations, and Proposition 2 proves it for W of rank one with
       equal recovery rates. The other models of this entry are not treated there.
     author_endorsement: not-contacted
@@ -179,6 +181,35 @@ sources:
     note: >-
       One population. Theorem 5.1 covers births and deaths from the disease, Theorem 6.1 two stages of immunity. The
       introduction describes one and two stages without births as known (Hethcote 1976; Stech and Williams 1981).
+  - title: "Stability in a class of cyclic epidemic models with delay"
+    authors: ["Harlan Stech", "Michael Williams"]
+    id: "doi:10.1007/BF00275827"
+    type: paper
+    location: "J. Math. Biol. 11 (1981), 95-103"
+    relationship: background
+    note: "Known to us through later papers. One population: criterion for global stability with stages of immunity."
+  - title: "Complete global stability for an SIRS epidemic model with generalized non-linear incidence and vaccination"
+    authors: ["Aadil Lahrouz", "Lahcen Omari", "Driss Kiouach", "Aziza Belmaâti"]
+    id: "doi:10.1016/j.amc.2011.12.024"
+    type: paper
+    location: "Appl. Math. Comput. 218 (2012), 6519-6525"
+    relationship: background
+    note: "Only the abstract was available. One population; probably contains SIRS.threshold for one city."
+  - title: "Heterogeneous virus propagation in networks: a theoretical study"
+    authors: ["Luxing Yang", "Moez Draief", "Xiaofan Yang"]
+    id: "doi:10.1002/mma.4061"
+    type: paper
+    location: "Math. Methods Appl. Sci. 40 (2017), 1396-1413"
+    relationship: background
+    note: "Only the abstract was available. SIRS on network nodes, sufficient conditions for global stability."
+  - title: "Stability and oscillations of multistage SIS models depend on the number of stages"
+    authors: ["Gergely Röst", "Tamás Tekeli"]
+    id: "doi:10.1016/j.amc.2020.125259"
+    type: paper
+    location: "Appl. Math. Comput. 380 (2020), 125259"
+    relationship: background
+    note: "Only the abstract was available. One population, several stages of infection, no immunity."
+
 
 related_formalizations: []
 
@@ -226,8 +257,8 @@ review:
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
-    pr-071.md, in German). TEMPLATE: confirm that all of them are complete, and add the review of Challenge.lean and
-    of the theorem SIRS.lyapunov, which is stated only there.
+    pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
+    stated only there, and these texts (pruefungen/pr-036.md). TEMPLATE: confirm that all of these reports are on the main branch.
 
 alignment:
   namespace: SIRS
@@ -242,7 +273,7 @@ alignment:
       module: Challenge
       status: "TEMPLATE: proved, once the review is done"
       note: "The building block G and the choice of the weights c are known technique (Goh; Guo, Li and Shuai)."
-    - source: "Gatti and Como, Lemma 1, Corollary 1, Theorems 2 and 3, and the conjecture after Theorem 3"
+    - source: "Gatti and Como, Lemma 1, Corollary 1 (i) and (ii), Theorems 2 and 3, and the conjecture after Theorem 3"
       lean: SIRS.threshold_basic
       module: Challenge
       status: proved
@@ -254,7 +285,7 @@ alignment:
       note: >-
         As for SIRS.lyapunov. The term for the immune group is known for one population (d'Onofrio, Manfredi and
         Salinelli 2019).
-    - source: "No source known"
+    - source: "No source found, not searched thoroughly"
       lean: SIRS.threshold_stages
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
@@ -263,7 +294,7 @@ alignment:
       lean: SIRS.threshold_two_stages
       module: Challenge
       status: "TEMPLATE: proved, once the review is complete"
-      note: "Contains the model with a latent period."
+      note: "Direct recovery from the first stage is at most as fast as from the second. Contains the model with a latent period."
     - source: "One population: known, Thieme and van den Driessche 1999 and references there. Several cities: no source found"
       lean: SIRS.threshold_immune_stages
       module: Challenge

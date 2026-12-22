@@ -16,7 +16,7 @@ oder kann sie für immer schwanken?
 
 - **Geburten und Todesfälle.** Empfängliche, Infizierte und Immune dürfen verschieden schnell sterben. Die Krankheit darf also töten, und die Stadt darf ihre Größe ändern.
 - **Impfung** der Empfänglichen. Der Impfschutz lässt nach wie die natürliche Immunität.
-- **Sättigung:** Doppelt so viele Infizierte dürfen weniger als doppelt so viele Ansteckungen auslösen. Für jedes Städtepaar darf das anders sein.
+- **Sättigung:** Doppelt so viele Infizierte dürfen weniger als doppelt so viele Ansteckungen auslösen. Mehr Infizierte bedeuten aber nie weniger Ansteckungen. Für jedes Städtepaar darf das anders sein.
 - Das einfache Modell von Gatti und Como ist der Sonderfall ohne all das.
 
 **Bedingungen.**
@@ -56,19 +56,19 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
-| Satz | Bericht | Stand am 22.12. um 17:35 Uhr UTC |
+| Satz | Bericht | Stand am 22.12. |
 |---|---|---|
 | Hauptsatz | `pr-071` | auf `main` |
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
-| Beliebig viele Stadien | `pr-054` | auf `main`, der Bericht liegt noch in Pull Request 60 |
+| Beliebig viele Stadien | `pr-054` | auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
 (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
-Ansteckung, die proportional zur Zahl der Empfänglichen ist.
+Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
 
 **Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne Zusatzbedingung noch den Satz mit zwei Immunstufen gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 

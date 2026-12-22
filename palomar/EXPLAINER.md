@@ -28,7 +28,8 @@ The theorem covers a larger model. It adds, all at once:
 - **births and deaths**, with separate death rates *μS*, *μI*, *μR* for susceptible, infected and immune people.
   The disease may kill, and the size of a city may change. People are born susceptible, at a constant rate;
 - **vaccination** of susceptible people at rate *ν*, with a protection that fades like natural immunity;
-- **saturation**: doubling the number of infected people may less than double the infections. Every pair of cities
+- **saturation**: doubling the number of infected people may less than double the infections, but more infected people
+  never cause fewer infections. Every pair of cities
   may have its own curve *g*.
 
 ```
@@ -51,7 +52,8 @@ at the start. For several cities it is the spectral radius (largest eigenvalue) 
 3. Infected and immune people die at least as fast as susceptible people. Where people are vaccinated faster than
    they recover (*ν > γ*), the immune also die at most as fast as the infected.
 4. A city without births has no deaths either.
-5. Each curve *g* starts at 0 and never falls, and *g(y)/y* never rises. Examples: *y*, *y/(1 + y)*, *min(y, 1)*.
+5. Each curve *g* starts at 0 and never falls, *g(y)/y* never rises, and *g(y)/y* tends to 1 as *y* tends to 0. The last
+   condition only fixes the unit of *W*. Examples: *y*, *y/(1 + y)*, *min(y, 1)*.
 
 All rates may differ from city to city, and city A may infect city B more strongly than the other way round. There may be any number of cities.
 
@@ -219,7 +221,7 @@ single city, both have been known since 1981: with one or two immune stages the 
 stages on oscillations are possible (Hethcote, Stech and van den Driessche 1981; Stech and Williams 1981, both as reported by
 Thieme and van den Driessche 1999; see also Vassena, Avram and Adenane 2024, section 5). What we prove here is that two stages also suffice on every
 strongly connected network, with any rates. Gonçalves, Abramson
-and Gomes (2010) study it numerically. The right panel of the figure shows an example with twenty stages.
+and Gomes (2010) study such oscillations with delay equations, numerically and by linearisation. The right panel of the figure shows an example with twenty stages.
 
 The theorems do **not** say how long the settling takes, how large the first wave is, or what happens for a
 particular disease. They give no advice on any measure, and in particular none on vaccination.
@@ -241,10 +243,10 @@ particular disease. They give no advice on any measure, and in particular none o
 - Y. Muroya, Y. Enatsu, T. Kuniya. *Global stability for a multi-group SIRS epidemic model with varying population sizes.* [Nonlinear Analysis: Real World Applications 14 (2013), 1693–1704](https://doi.org/10.1016/j.nonrwa.2012.11.005).
 - Y. Muroya, T. Kuniya. *Further stability analysis for a multi-group SIRS epidemic model with varying total population size.* [Applied Mathematics Letters 38 (2014), 73–78](https://doi.org/10.1016/j.aml.2014.07.005).
 - H. W. Hethcote, H. W. Stech, P. van den Driessche. *Nonlinear oscillations in epidemic models.* [SIAM J. Appl. Math. 40 (1981), 1–9](https://doi.org/10.1137/0140001).
-- Stech, Williams. [J. Math. Biol. 11 (1981), 95–103](https://doi.org/10.1007/BF00275827). Known to us through other papers.
+- H. Stech, M. Williams. *Stability in a class of cyclic epidemic models with delay.* [J. Math. Biol. 11 (1981), 95–103](https://doi.org/10.1007/BF00275827). Known to us through other papers.
 - Thieme, van den Driessche. *Global stability in cyclic epidemic models with disease fatalities.* [Fields Inst. Commun. 21 (1999), 459–472](https://doi.org/10.1090/fic/021/38).
-- Lahrouz, Omari, Kiouach, Belmaati (2012). [doi:10.1016/j.amc.2011.12.024](https://doi.org/10.1016/j.amc.2011.12.024). Abstract only.
-- Röst, Tekeli (2020), several stages of infection in one population. [doi:10.1016/j.amc.2020.125259](https://doi.org/10.1016/j.amc.2020.125259). Abstract only.
+- A. Lahrouz, L. Omari, D. Kiouach, A. Belmaâti. *Complete global stability for an SIRS epidemic model with generalized non-linear incidence and vaccination.* [Appl. Math. Comput. 218 (2012), 6519–6525](https://doi.org/10.1016/j.amc.2011.12.024). Abstract only.
+- G. Röst, T. Tekeli. *Stability and oscillations of multistage SIS models depend on the number of stages.* [Appl. Math. Comput. 380 (2020), 125259](https://doi.org/10.1016/j.amc.2020.125259). Abstract only. One population, no immunity.
 - S. Gonçalves, G. Abramson, M. F. C. Gomes. *Oscillations in SIRS model with distributed delays.* [arXiv:0912.1250v3](https://arxiv.org/abs/0912.1250v3), 2010.
 - N. Vassena, F. Avram, R. Adenane. *Finding bifurcations in mathematical epidemiology via reaction network methods.* [arXiv:2405.14576v2](https://arxiv.org/abs/2405.14576v2), 2024.
 - Y. Muroya, T. Kuniya, Y. Enatsu. *Global stability of a delayed multi-group SIRS epidemic model with nonlinear incidence rates and relapse of infection.* [Discrete Contin. Dyn. Syst. Ser. B 20 (2015), 3057–3091](https://doi.org/10.3934/dcdsb.2015.20.3057). Abstract only.
@@ -254,4 +256,4 @@ particular disease. They give no advice on any measure, and in particular none o
 - Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
 - Nyamoradi, Allali, Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - A. d'Onofrio, P. Manfredi, E. Salinelli. [Far East J. Math. Sci. 117 (2019), 147–160](https://doi.org/10.17654/MS117020147).
-- Yang, Draief, Yang (2017). [doi:10.1002/mma.4061](https://doi.org/10.1002/mma.4061). Abstract only.
+- L. Yang, M. Draief, X. Yang. *Heterogeneous virus propagation in networks: a theoretical study.* [Math. Methods Appl. Sci. 40 (2017), 1396–1413](https://doi.org/10.1002/mma.4061). Abstract only.
