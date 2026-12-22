@@ -1,0 +1,7 @@
+m' = -rho m + (rho - a) xi        : True
+bracket = -b xi                   : True
+case rho = a, m = 0               : True
+b (1 - x*) = r y*                 : True
+K(1-x*)/y* = rho(d-rho)/(a d)     : True
+control, K halved                 : False
+formula (3), largest relative error: 2.39e-47   control: 0.722

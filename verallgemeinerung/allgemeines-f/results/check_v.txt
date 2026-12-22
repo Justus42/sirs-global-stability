@@ -1,0 +1,7 @@
+D       seed 1: 1507 networks, V' > 0 found in 0, largest V'/scale -1.28e-06
+closed  seed 1: 2023 networks, V' > 0 found in 0, largest V'/scale -7.05e-09
+equal   seed 1: 1919 networks, V' > 0 found in 0, largest V'/scale -1.02e-07
+wrongK  seed 1: 1963 networks, V' > 0 found in 626, largest V'/scale 9.99e-01
+D       seed 2: 1500 networks, V' > 0 found in 0, largest V'/scale -9.29e-07
+equal   seed 2: 2167 networks, V' > 0 found in 0, largest V'/scale -2.59e-08
+notD    seed 1: 1446 networks, V' > 0 found in 807, largest V'/scale 9.85e-01
