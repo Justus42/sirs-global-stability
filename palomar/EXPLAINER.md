@@ -56,7 +56,7 @@ takes vaccination into account; in epidemiology such an *R₀* is often called t
    they recover (*ν > γ*), the immune also die at most as fast as the infected.
 4. A city without births has no deaths either.
 5. Each curve *g* starts at 0 and never falls, *g(y)/y* never rises, and *g(y)/y* tends to 1 as *y* tends to 0. The last
-   condition only fixes the unit of *W*. Lean also asks for *g* to be locally Lipschitz continuous. For *y ≥ 0* this follows
+   condition only fixes the unit of *W*. Lean also requires *g* to be locally Lipschitz continuous. For *y ≥ 0* this follows
    from the other conditions, so it matters only for negative *y*, which never occur. Examples for *y ≥ 0*:
    *y*, *y/(1 + y)*, *min(y, 1)*.
 
@@ -67,9 +67,9 @@ All rates may differ from city to city, and city A may infect city B more strong
 - **If *R₀ ≤ 1*, the disease dies out**, whatever the start.
 - **If *R₀ > 1*, the disease stays, at one fixed level.** There is exactly one state in which the disease
   persists (the *endemic equilibrium*). Every start with at least one infected city converges to it.
-  Without any infection at the start, the state without the disease is approached.
+  Every start without any infection converges to the *disease-free state*, the equilibrium in which nobody is infected.
 - In both cases the final state is *stable*: solutions that start close enough to it stay as close to it as one likes.
-  For *R₀ > 1* the state without the disease is not stable.
+  For *R₀ > 1* the disease-free state is not stable.
 
 The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves, so
 nothing is asked of the rates except that they are positive.
@@ -115,9 +115,9 @@ Numerical illustration, not part of the proof; made by [`figure/figure.py`](figu
 ## Why it is true for *R₀ > 1*
 
 The proof uses one function *V* of the state that behaves like height in a valley. It is zero at the
-equilibrium and positive at every other state in which all groups in all cities are present. (Where a group is empty, the
-logarithm in *V* is not defined, and nothing is claimed.) Take any solution that starts with an infection. Right after the start all
-groups are present in every city, and from then on *V* strictly decreases as long as the equilibrium is not
+equilibrium and positive at every other state in which every city has susceptible, infected and immune people. (Where one
+of the three is missing, *ln 0* would appear in *V*, and nothing is claimed.) Take any solution that starts with an infection. Right after the
+start all three are present in every city, and from then on *V* strictly decreases as long as the equilibrium is not
 reached. A solution can then only end at the bottom.
 
 **The building block.** For a quantity *q > 0* with equilibrium value *q\* > 0* let
@@ -149,9 +149,9 @@ V = Σᵢ cᵢ [ G(xᵢ) + G(yᵢ) + yᵢ* G(zᵢ) ]
 
    Every term pushes *V* down. The sum is zero only at the equilibrium.
 4. **No escape at the edge.** *V* grows without bound when any fraction approaches zero. As it never increases,
-   the solution stays away from the edge, and *V* keeps falling until the equilibrium is reached.
+   the solution stays away from the edge, and *V* keeps falling towards zero, its value at the equilibrium.
 
-**The main model.** If the size of a city can change, *V* needs one more term per city, for a combination of the three groups:
+**The main model.** If the size of a city can change, *V* needs one more term per city, for a weighted sum of *x*, *y* and *z*:
 
 ```
 V = Σᵢ cᵢ [ G(xᵢ) + G(yᵢ) + wᵢ G(xᵢ + yᵢ + tᵢ zᵢ) + κᵢ G(zᵢ) ]
@@ -187,12 +187,12 @@ statement with its plain-language form.
 | Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound). With any vaccination rate: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
-| Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
+| Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
 
-**Is any of this new? Unknown.** For one population, corresponding theorems are known. For several groups we know proofs only
+**Is any of this new? Unknown.** For one population, corresponding theorems are known. For several cities (in the literature: *groups*) we know proofs only
 under additional conditions. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
 1993, for a model with births that contains the basic one. A search on 22 December 2026 found no earlier proof that we
 could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:

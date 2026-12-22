@@ -5,36 +5,40 @@ version: "v0.4"
 project:
   name: "The threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
-    The SIRS model describes an infection with fading immunity: people are susceptible, infected, immune,
-    and then susceptible again. We consider finitely many cities that infect each other through a
-    nonnegative irreducible matrix W. The main model contains births, separate death rates of susceptible,
-    infected and immune people, vaccination of the susceptible, and a saturating infection rate for every pair of
-    cities; all rates may differ between the cities. We prove in Lean 4 with Mathlib that the basic
-    reproduction number R0 decides the long-term behaviour. If R0 <= 1, the disease-free state is stable and
-    every solution converges to it. If R0 > 1, there is exactly one endemic equilibrium, it is stable, and every
-    solution with an infection at the start converges to it. Existence and uniqueness of solutions are proved as
-    well. The assumptions are that recovery and loss of immunity have positive rates, that infected and immune
-    people die at least as fast as susceptible people, that the immune die at most as fast as the infected
-    where vaccination is faster than recovery, that cities without births have no deaths, and that each saturation
-    curve g starts at 0 with slope 1 and never falls, while g(y)/y never rises (and g is locally Lipschitz continuous, which for y >= 0
-    follows from the rest). The basic model of
-    Gatti and Como is a special case and is also stated in its original form. A strict Lyapunov function, a
-    weighted sum of terms q - q* - q* log(q/q*), is given for both; it is positive at every state other than the
-    equilibrium in which all groups of all cities are present. Three separate theorems prove the same
-    behaviour with any number of stages of infection, if the recovery rate is the same in all stages of a city;
-    with two successive stages of infection, if direct recovery from the first stage is at most as fast as from the
-    second, which includes a latent period; and with two successive stages of immunity, without births and deaths. These have no vaccination, saturation
-    or deaths from the disease. With several stages of infection, an infection at the start means that somebody is in a stage from
-    which further infections are still possible, now or in a later stage. That
-    the behaviour can fail from three stages on has been known since Hethcote, Stech and van den Driessche (1981);
-    a formal proof is given for one example with one city, whose unique endemic equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
-    uniqueness and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
-    conjectured the convergence from every infected start. For one population, corresponding theorems are known,
-    also with two stages of immunity (Thieme and van den Driessche 1999). For several groups we know proofs only under
-    additional conditions. Novelty is unknown: a paper by Luo, Zhang, Teng and
-    Zheng (2021), of which only the abstract was available, may anticipate the main theorem in whole or in part,
-    and the literature search had gaps. The proofs were written by an AI model and have not been read by a
-    mathematician.
+    When immunity fades, recovered people become susceptible again, and an infection can return. If several cities
+    infect each other, does the epidemic settle at a fixed level, or can it oscillate forever? We prove in Lean 4 with
+    Mathlib that it settles in an SIRS model (susceptible, infected, immune, susceptible) with finitely many cities,
+    constant births, separate death rates for the three groups, vaccination of the susceptible, and a saturating
+    infection rate for every pair of cities. All rates may differ between the cities.
+
+    The basic reproduction number R0 decides the outcome. If R0 <= 1, the disease-free state is stable and every
+    solution converges to it. If R0 > 1, there is exactly one endemic equilibrium; it is stable, every solution with an
+    infection at the start converges to it, and we give a strict Lyapunov function. Existence and uniqueness of
+    solutions are proved as well. Solutions start from nonnegative values, and a city without births has a constant
+    population.
+
+    We assume that the matrix of infection rates is nonnegative and irreducible, and that recovery and loss of immunity
+    have positive rates. Infected and immune people die at least as fast as susceptible people and, where vaccination is
+    faster than recovery, the immune die at most as fast as the infected. As the number of infected people grows, new
+    infections per susceptible person start with a finite slope, never fall, and grow at most in proportion.
+
+    Without births, deaths, vaccination and saturation this is the network SIRS model of Gatti and Como (2026), which
+    is also treated in its original form. They proved the case R0 <= 1 and, for R0 > 1, existence, uniqueness and local
+    stability of the endemic equilibrium. They conjectured convergence from every infected start, and proved it for
+    matrices of rank one with equal recovery rates.
+
+    Three separate theorems allow several stages, but no vaccination, saturation or deaths from the disease. The same
+    behaviour holds for any number of stages of infection, if the recovery rate is the same in all stages of a city; for
+    two successive stages of infection, if recovery from the first is at most as fast as from the second, which
+    includes a latent period; and for two successive stages of immunity, without births and deaths. In the first two
+    theorems, an infection at the start must still be able to cause further infections. With three stages of immunity the endemic
+    equilibrium can be unstable. This has been known since Hethcote, Stech and van den Driessche (1981); we give a formal
+    proof for one example with a single city.
+
+    Novelty is unknown. For one population, corresponding theorems are known. For several, we know proofs only under
+    additional conditions, but the literature search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of
+    which only the abstract was available, may anticipate the main theorem in whole or in part. The proofs were written
+    by an AI model and checked by Lean. No mathematician has read them.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -293,7 +297,7 @@ automation:
 
 fidelity:
   divergences: >-
-    In the main model a state stores all three groups of a city, in units of its normal size. In the other models the
+    In the main model a state stores the susceptible, infected and immune people of a city, in units of its normal size. In the other models the
     susceptible fraction is defined as 1 minus the others.
     R0 is the spectral radius over the complex numbers, with values in [0, infinity]. Solutions are
     functions on the real line whose equation is required for t >= 0, with a one-sided derivative at 0.
