@@ -1,0 +1,4 @@
+rate sets 3399 of which nu > kappa 1696
+above the limit: V' > 0 in 0 of 6798, largest relative value -2.32e-07
+control k/3: V' > 0 in 2066 of 3399, largest relative value 4.44e-01
+control R0 near 1: V' > 0 in 255 of 3399, largest relative value 3.89e-01
