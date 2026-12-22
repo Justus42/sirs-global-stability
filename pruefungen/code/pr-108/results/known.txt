@@ -1,0 +1,4 @@
+W: R0=385/309, zeros 1; (2) strong False (50 vs 1.357), weak False (factor 33.3); thm 6 part 1 False; (E) False, R0(1+max x)=63.5; thm 8 alpha/bound max 47595
+W': R0=594730536/565729381, zeros 1; (2) strong False (2000 vs 1.333), weak False (factor 189.6); thm 6 part 1 False; (E) False, R0(1+max x)=211.3; thm 8 alpha/bound max 391262500
+B: R0=12/13, zeros 2; (2) strong False (50 vs 1.250), weak False (factor 40.0); thm 6 part 1 False; (E) False, R0(1+max x)=47.1; thm 8 alpha/bound max 21083
+T: R0=1801/1775, zeros 3; (2) strong False (50 vs 2.000), weak False (factor 21.4); thm 6 part 1 False; (E) False, R0(1+max x)=51.7; thm 8 alpha/bound max 1641250

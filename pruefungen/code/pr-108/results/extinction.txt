@@ -1,0 +1,2 @@
+thm 7: 150 networks on (E) with 3% room: infection gone in 150, endemic equilibria 0
+  lemma: smallest late N(1+x)/N0 over 80 runs with large R: 1.00039 (must be >= 1)

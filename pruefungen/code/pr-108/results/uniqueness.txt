@@ -1,0 +1,5 @@
+thm 5, strong form of (2), a scaled to 1 times the bound: largest Phi H'/sum bI at a zero of H found: -0.9571
+thm 5, strong form of (2), a scaled to 3 times the bound: largest Phi H'/sum bI at a zero of H found: -0.75
+thm 5, weak form of (2), a scaled to 1 times the bound: largest Phi H'/sum bI at a zero of H found: -0.9571
+thm 5, weak form of (2), a scaled to 30 times the bound: largest Phi H'/sum bI at a zero of H found: 7.857e+04
+thm 6 part 1: 10726 networks R0>1, 9274 with R0<1, wrong number of equilibria: 0
