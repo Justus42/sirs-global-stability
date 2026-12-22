@@ -1,0 +1,2 @@
+al = 0: formula (4) against the model, largest relative difference 2.1e-08
+al = 0, N at its limit: V' > 0 in 0 of 30000 states
