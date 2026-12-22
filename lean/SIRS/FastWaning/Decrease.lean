@@ -1,6 +1,10 @@
-import SIRS.Dynamics.Positivity
-import SIRS.Dynamics.Equilibrium
-import SIRS.FastWaning.Barrier
+module
+
+public import SIRS.Dynamics.Positivity
+public import SIRS.Dynamics.Equilibrium
+public import SIRS.FastWaning.Barrier
+
+@[expose] public section
 
 /-!
 # The largest relative deviation from the equilibrium decreases

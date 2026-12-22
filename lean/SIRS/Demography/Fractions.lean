@@ -1,7 +1,11 @@
-import SIRS.Demography.Statement
-import SIRS.Dynamics.Existence
-import SIRS.Global.Main
-import SIRS.Threshold.Stability
+module
+
+public import SIRS.Demography.Statement
+public import SIRS.Dynamics.Existence
+public import SIRS.Global.Main
+public import SIRS.Threshold.Stability
+
+@[expose] public section
 
 /-!
 # Tools for models whose states are described by finitely many fractions

@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-!
 # Solutions exist for all times, are unique and stay admissible

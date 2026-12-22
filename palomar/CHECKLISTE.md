@@ -74,7 +74,28 @@ Zwei Fallen dabei, bitte nicht wieder ändern:
 
 Ein eigener Projektordner `palomar/`, der auf `lean/` verweist, scheiterte beim lokalen Vergleich. Deshalb gehören die Dateien nach `lean/`.
 
-## Umbau, sobald PR 37 geprüft und gemergt ist
+## Zwischenstand des Umbaus, 22.12.2026 (**angehalten**, weil vor der Einreichung größere Ziele geprüft werden)
+
+**Getan**
+
+- Punkt 1: Palomar-Dateien liegen in `lean/`, `lakefile.toml` hat die Bibliotheken `Challenge` und `Solution`.
+- Punkt 2 und 3: Alle Lean-Dateien in `lean/` haben den Modulkopf. Alles baut lokal, auch die Kontrollen.
+- Das Vergleichsprogramm nimmt mit diesem Stand alle sechs Sätze an (Lean, con-ron, nanoda, lokaler Lauf).
+- **Nachweis, dass nichts anderes geändert ist, gegen `main` bei `6508bde`:** Lässt man in den 58 vorhandenen Lean-Dateien die Zeilen `module`, `@[expose] public section`, Leerzeilen und das Wort `public` vor `import` weg,
+  sind 56 Zeile für Zeile gleich. Die zwei übrigen sind `scripts/AxiomAudit.lean` (`public` vor `main`) und die Kontrolle `controls/scan/Attribute.lean` (`meta` vor `def`), beide brauchen das im Modulsystem.
+- Zweiter Nachweis an den fertigen Dateien (`umstellung/ExportConstants.lean`): Alle 698 Sätze und Definitionen außer automatisch erzeugten Hilfsnamen gibt es vorher und nachher, Aussage und Art haben dieselbe Prüfsumme.
+  Nur bei `Demography.fractions` und `Latency.fractions` unterscheidet sich die Prüfsumme des Inhalts, vermutlich wegen anders nummerierter Hilfsbeweise. Das ist noch nicht nachgesehen.
+
+**Offen**
+
+- Punkt 4: Belege in `pruefungen/code/` umbenennen, samt den neuen aus den Pull Requests 40 und 42, und Verweise mitziehen.
+- Punkt 5: Prüfskripte, macht ein eigener Thread. Bis das auf `main` ist, sind die GitHub-Prüfungen hier rot.
+- Punkt 6: `lean/README.md` und Haupt-README.
+- Axiomprüfung aller Module und Kernel-Nachprüfung am umgestellten Stand, dazu die Kontrollen im vollen `check.sh`.
+- Texte, `erweiterung/LEAN.md` und `stufe4/schwellensatz/LEAN.md` auf „geprüft“ bringen (Berichte in 39, 40 und 42). Wo hier noch „behauptet“ oder „review pending“ steht, ist das überholt.
+- Hinweise der Prüfer aufnehmen: Eine einzelne Stadt ganz ohne eigene Ansteckung ist nicht erfasst. V' steht im Satz nur als „es gibt“, die Formel in `Vdot_eq`.
+
+## Umbauplan
 
 1. `Challenge.lean`, `Solution.lean`, `comparator.json` und `formalization.yaml` nach `lean/` verschieben, in `lakefile.toml` zwei Bibliotheken `Challenge` und `Solution` ergänzen.
 2. In jede Datei von `SIRS`: oben `module`, aus `import` wird `public import`, danach `@[expose] public section`. In `SIRS.lean` nur die ersten beiden.

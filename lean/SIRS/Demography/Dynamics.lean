@@ -1,5 +1,9 @@
-import SIRS.Demography.Fractions
-import SIRS.Demography.Reduction
+module
+
+public import SIRS.Demography.Fractions
+public import SIRS.Demography.Reduction
+
+@[expose] public section
 
 /-!
 # Births and deaths: solutions, positivity

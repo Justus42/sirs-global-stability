@@ -1,5 +1,5 @@
-import SIRS.Model
-
+module
+public import SIRS.Model
 open Lean in
 run_cmd do
   let f := "scripts/AxiomAudit.lean"

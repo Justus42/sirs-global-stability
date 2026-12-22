@@ -1,5 +1,9 @@
-import SIRS.TwoCity.CoupledExamples
-import SIRS.Dynamics.ClassicalV
+module
+
+public import SIRS.TwoCity.CoupledExamples
+public import SIRS.Dynamics.ClassicalV
+
+@[expose] public section
 
 /-!
 # Coupled function: every solution converges to the endemic equilibrium

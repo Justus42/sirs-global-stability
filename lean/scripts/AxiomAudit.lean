@@ -1,4 +1,6 @@
-import Lean
+module
+
+public import Lean
 
 /-!
 Axiom audit. Usage: `lake env lean --run scripts/AxiomAudit.lean Module₁ Module₂ …`
@@ -19,7 +21,7 @@ def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 def trustedRoots : List Name := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
   `Plausible, `ProofWidgets, `ImportGraph, `LeanSearchClient, `Cli]
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   if args.isEmpty then
     IO.eprintln "AxiomAudit: no modules given"
     return 2

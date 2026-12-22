@@ -1,5 +1,9 @@
-import SIRS.Global.Main
-import SIRS.FastWaning.Example
+module
+
+public import SIRS.Global.Main
+public import SIRS.FastWaning.Example
+
+@[expose] public section
 
 /-!
 # The hypotheses can be satisfied where the earlier theorems do not apply

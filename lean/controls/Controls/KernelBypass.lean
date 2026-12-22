@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-! Negative control: an ill-typed "proof" of `False` stored without the kernel looking at it. It
 uses no axiom, so the axiom audit cannot see it. The kernel replay must reject it. -/

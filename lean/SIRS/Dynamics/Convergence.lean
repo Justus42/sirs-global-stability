@@ -1,4 +1,8 @@
-import SIRS.Dynamics.Positivity
+module
+
+public import SIRS.Dynamics.Positivity
+
+@[expose] public section
 
 /-!
 # A strictly decreasing function forces convergence

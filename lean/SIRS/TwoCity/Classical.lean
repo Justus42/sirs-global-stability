@@ -1,4 +1,8 @@
-import SIRS.Lyapunov
+module
+
+public import SIRS.Lyapunov
+
+@[expose] public section
 
 /-!
 # Two cities: explicit weights and an explicit condition under which `V` decreases

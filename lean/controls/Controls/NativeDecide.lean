@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-! Negative control: a true statement, but proved by trusting the compiler. Must be rejected. -/
 

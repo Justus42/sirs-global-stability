@@ -1,5 +1,9 @@
-import SIRS.TwoCity.ClassicalExample
-import SIRS.Dynamics.ClassicalV
+module
+
+public import SIRS.TwoCity.ClassicalExample
+public import SIRS.Dynamics.ClassicalV
+
+@[expose] public section
 
 /-!
 # Two cities: every solution converges to the endemic equilibrium

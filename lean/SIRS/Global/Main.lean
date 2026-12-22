@@ -1,7 +1,11 @@
-import SIRS.Global.EntropyV
-import SIRS.Global.Weights
-import SIRS.Dynamics.ClassicalV
-import SIRS.FastWaning.Barrier
+module
+
+public import SIRS.Global.EntropyV
+public import SIRS.Global.Weights
+public import SIRS.Dynamics.ClassicalV
+public import SIRS.FastWaning.Barrier
+
+@[expose] public section
 
 /-!
 # Global stability for all rates and any number of cities

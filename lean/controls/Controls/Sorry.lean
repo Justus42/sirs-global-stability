@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-! Negative control: the conjecture "proved" with a gap. Must be rejected. -/
 

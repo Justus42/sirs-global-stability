@@ -1,5 +1,9 @@
-import SIRS.TwoCity.Coupled
-import SIRS.TwoCity.CoupledCore
+module
+
+public import SIRS.TwoCity.Coupled
+public import SIRS.TwoCity.CoupledCore
+
+@[expose] public section
 
 /-!
 # Two cities: the coupled function decreases beyond rank one

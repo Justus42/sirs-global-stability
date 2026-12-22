@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-!
 # If `1 < R0`, an endemic equilibrium exists

@@ -1,5 +1,9 @@
-import SIRS.FastWaning.Main
-import SIRS.Examples
+module
+
+public import SIRS.FastWaning.Main
+public import SIRS.Examples
+
+@[expose] public section
 
 /-!
 # Three cities in a one-way ring

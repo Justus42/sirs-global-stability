@@ -1,4 +1,8 @@
-import SIRS.Lyapunov
+module
+
+public import SIRS.Lyapunov
+
+@[expose] public section
 
 /-!
 # One city: `V` decreases (positive control)

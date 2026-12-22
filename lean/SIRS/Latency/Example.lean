@@ -1,5 +1,9 @@
-import SIRS.Latency.Main
-import SIRS.Demography.Example
+module
+
+public import SIRS.Latency.Main
+public import SIRS.Demography.Example
+
+@[expose] public section
 
 /-!
 # Latent period: the hypotheses can be satisfied on both sides of the threshold

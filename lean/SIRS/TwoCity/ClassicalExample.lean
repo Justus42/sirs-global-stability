@@ -1,5 +1,9 @@
-import SIRS.TwoCity.Classical
-import SIRS.Examples
+module
+
+public import SIRS.TwoCity.Classical
+public import SIRS.Examples
+
+@[expose] public section
 
 /-!
 # Two different cities that satisfy all hypotheses of the two-city theorem

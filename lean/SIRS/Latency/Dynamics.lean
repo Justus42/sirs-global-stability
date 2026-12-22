@@ -1,5 +1,9 @@
-import SIRS.Demography.Fractions
-import SIRS.Latency.Reduction
+module
+
+public import SIRS.Demography.Fractions
+public import SIRS.Latency.Reduction
+
+@[expose] public section
 
 /-!
 # Latent period: solutions, positivity

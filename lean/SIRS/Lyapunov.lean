@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-!
 # The candidate Lyapunov function `V` and the statement "`V` decreases"

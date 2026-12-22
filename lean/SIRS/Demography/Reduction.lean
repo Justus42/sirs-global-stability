@@ -1,8 +1,12 @@
-import SIRS.Demography.Statement
-import SIRS.Threshold.Statement
-import SIRS.Threshold.Subinvariant
-import SIRS.Threshold.Extinction
-import SIRS.Dynamics.Equilibrium
+module
+
+public import SIRS.Demography.Statement
+public import SIRS.Threshold.Statement
+public import SIRS.Threshold.Subinvariant
+public import SIRS.Threshold.Extinction
+public import SIRS.Dynamics.Equilibrium
+
+@[expose] public section
 
 /-!
 # Equilibria and `R0`: reduction to the model without births and deaths
