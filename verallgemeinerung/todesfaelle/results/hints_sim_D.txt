@@ -1,0 +1,1 @@
+D: 60 networks, largest final |ln(state/equilibrium)| = 3.8e+01, not at the equilibrium: 60

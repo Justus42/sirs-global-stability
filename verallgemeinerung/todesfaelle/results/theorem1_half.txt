@@ -1,0 +1,1 @@
+half: 600 networks (523 violate mu x* >= de z* somewhere), 1800000 states, networks with V'>0: 390, largest V'/size 4.86e-01

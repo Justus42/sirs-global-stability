@@ -1,0 +1,1 @@
+no_square: 1500 networks, 4500000 states, networks with V'>0: 245, largest V'/size 9.97e-01
