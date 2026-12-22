@@ -1,0 +1,4 @@
+min R/sum|terms|, q=1.00*theta: -1.775e-16
+min R/sum|terms|, q=0.90*theta: -1.000e+00
+min R/sum|terms|, q=0.33*theta: -2.679e-01
+local C, 4000 networks: max Re/|lambda| = -9.84e-03, min Re S/|S| = 3.97e-11

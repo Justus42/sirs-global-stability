@@ -1,0 +1,22 @@
+A 1 True
+A 2 True
+A 3 True
+A 4 True
+B 1 True
+B 2 True
+B 3 True
+B 4 True
+C 1 True
+C 2 True
+C 3 True
+C 4 True
+control (perturbed, must be False): False
+mp: smallest R/sum|terms| at q=theta in 60000 cases: 1.5076e-12 ; all intermediate bounds hold
+chain m=1: largest Re/|lambda| = -0.032
+chain m=2: largest Re/|lambda| = -0.009
+chain m=3: largest Re/|lambda| = +0.002
+chain m=5: largest Re/|lambda| = +0.036
+chain m=10: largest Re/|lambda| = +0.091
+chain m=20: largest Re/|lambda| = +0.132
+chain m=2: largest V' (one G per stage) 2.28e-03, (G of the sum) 1.02e-02
+chain m=20: largest V' (one G per stage) 1.72e-03, (G of the sum) 1.13e-02

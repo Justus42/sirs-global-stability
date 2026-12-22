@@ -1,0 +1,7 @@
+C (K)=False with k=True: largest V'/sum|terms| = 1.37e-02; states > 1e-10: 85; networks: 5/500
+B (K)=True with k=False: largest V'/sum|terms| = 3.03e-01; states > 1e-10: 100; networks: 29/500
+C (K)=True with k=False: largest V'/sum|terms| = 1.75e-01; states > 1e-10: 10; networks: 4/500
+sim A (K)=True: 60 networks, min R0=1.015; largest distance to the equilibrium 5.0e-13 (>1e-5: 0); R0=1, t=1e6: max(a,y)=8.3e-06; R0=0.8: 3.4e-27
+sim B (K)=True: 60 networks, min R0=1.031; largest distance to the equilibrium 4.6e-14 (>1e-5: 0); R0=1, t=1e6: max(a,y)=7.9e-05; R0=0.8: 6.8e-17
+sim C (K)=True: 60 networks, min R0=1.013; largest distance to the equilibrium 4.8e-12 (>1e-5: 0); R0=1, t=1e6: max(a,y)=5.5e-05; R0=0.8: 3.7e-19
+sim C (K)=False: 60 networks, min R0=1.029; largest distance to the equilibrium 6.4e-11 (>1e-5: 0); R0=1, t=1e6: max(a,y)=3.4e-05; R0=0.8: 2.6e-17
