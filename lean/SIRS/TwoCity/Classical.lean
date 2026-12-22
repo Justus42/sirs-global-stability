@@ -431,7 +431,8 @@ theorem twoCity_strictlyDecreasing_of_rates (hP : P.Valid) (h : ∀ i, 3 / 4 * P
   ⟨twoCityWeights_pos hP he,
     twoCity_strictlyDecreasing hP he (classicalCondition_of_rates hP he h)⟩
 
-/-- **Two cities:** the same as a statement about the parameters alone. -/
+/-- **Two cities:** a weaker consequence, as a statement about the parameters alone. It only gives
+`V' ≤ 0`, not `V' < 0` away from the equilibrium. -/
 theorem twoCity_hasLyapunovWeights (hP : P.Valid) (h : ∀ i, 3 / 4 * P.γ i ≤ P.δ i) :
     HasLyapunovWeights P := fun _ he =>
   ⟨_, twoCityWeights_pos hP he,
