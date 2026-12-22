@@ -1,24 +1,51 @@
 # Literaturwache vom 22.12.2026, Runde 2: Schwelle für schnellen Immunitätsverlust
 
-**Frage:** Sind diese zwei Aussagen schon bekannt? Modell wie in `ZIEL.md`, ohne Geburten und Todesfälle, W nichtnegativ und
+**Frage:** Sind die Sätze des Projekts für schnellen Immunitätsverlust schon bekannt? Modell wie in `ZIEL.md`, ohne Geburten und Todesfälle, W nichtnegativ und
 irreduzibel, R0 > 1, Start mit y(0) ≠ 0.
 
-| Aussage | Urteil |
-|---|---|
-| **A:** beliebig viele Städte, δ_i ≥ γ_i, jeder Verlauf läuft ins endemische Gleichgewicht | **teilweise bekannt.** Methode und Art der Schwelle sind seit 2011 bis 2014 veröffentlicht. Ob der Satz selbst schon dasteht, ist **unklar** |
-| **A':** dasselbe unter Bedingung S, die etwas unter δ_i = γ_i reicht (Pull Request 14) | nicht gefunden |
-| **B:** zwei Städte, δ_i ≥ ¾ γ_i | nicht gefunden |
+**Nachtrag vom selben Tag:** Muroya und Kuniya 2014 liegt jetzt im Volltext vor (von Justus bereitgestellt, nicht im Repo). Die Urteile sind danach neu gefasst.
 
-**Empfehlung:** A nicht als neu bezeichnen, bevor jemand Muroya und Kuniya 2014 gelesen hat. „Nicht gefunden“ heißt nicht „neu“.
+| Aussage des Projekts | Urteil |
+|---|---|
+| **δ_i > γ_i** in jeder Stadt, beliebig viele Städte | **im Kern bekannt.** Der Satz steht 2014 für das Modell mit Geburten und Todesfällen. Ohne sie steht er dort nicht, sein Beweis lässt sich aber übertragen [E]. **Nicht als neu bezeichnen** |
+| **δ_i = γ_i** (Gleichheitsfall) | von der Arbeit nicht abgedeckt, ihr Beweis versagt dort |
+| **Bedingung S** (Pull Request 14), soweit eine Stadt δ_i ≤ γ_i hat | von der Arbeit nicht abgedeckt |
+| **¾-Regel**, zwei Städte, soweit eine Stadt δ_i ≤ γ_i hat | von der Arbeit nicht abgedeckt |
+| **Q-Bedingung** (Bedingung B in `stufe1/klassisch/SATZ.md`), zwei Städte, soweit eine Stadt δ_i ≤ γ_i hat | von der Arbeit nicht abgedeckt |
+
+„Nicht abgedeckt“ heißt: nicht in dieser Arbeit und in der übrigen Suche nicht gefunden. Das heißt nicht „neu“. Bedingung S, die ¾-Regel
+und die Q-Bedingung schließen auch Netze mit δ_i > γ_i in jeder Stadt ein. Für diese Netze ist das Ergebnis im Kern bekannt.
 
 Leseart: **[V]** im Volltext gelesen, **[A]** nur Abstract oder Suchauszug, **[E]** eigene Überlegung, ungeprüft. Kein Prüfurteil.
 
-## 1. Was zu A schon veröffentlicht ist
+## 1. Beliebig viele Städte: Was schon veröffentlicht ist
 
-**Muroya, Kuniya 2014 [A].** Appl. Math. Lett. 38, 73–78, doi 10.1016/j.aml.2014.07.005. Mehrgruppen-SIRS mit Ansteckung
-zwischen den Gruppen. Laut Abstract liefert ein monotones Iterationsverfahren eine neue hinreichende Bedingung für globale
-Stabilität bei **großen δ_k**. δ_k ist in der Vorgängerarbeit der Immunitätsverlust (`pruefungen/pr-003.md`, P5). Der genaue Satz war
-in keiner frei erreichbaren Quelle zu finden.
+**Muroya, Kuniya 2014 [V].** Appl. Math. Lett. 38, 73–78, doi 10.1016/j.aml.2014.07.005. Modell (1.1), in der Schreibweise der Arbeit:
+
+```
+S_k' = b_k − μ_k1 S_k − S_k Σ_j β_kj I_j + δ_k R_k
+I_k' = S_k Σ_j β_kj I_j − (μ_k2 + γ_k) I_k
+R_k' = γ_k I_k − (μ_k3 + δ_k) R_k
+```
+
+b_k Geburten, γ_k Genesung, δ_k Immunitätsverlust, μ_k1, μ_k2, μ_k3 Sterberaten von S, I, R. Das bestätigt die bisher unbestätigte Lesart
+dieser Raten im ersten Bericht.
+
+**Voraussetzungen (Assumption 1):** b_k, γ_k und alle drei Sterberaten **positiv**, δ_k ≥ 0, μ_k1 ≤ min(μ_k2, μ_k3), β_kj ≥ 0, Matrix (β_kj) irreduzibel.
+Startwerte S, I, R > 0. Schwellenwert R̃0 = ρ(β_kj S_k0/(μ_k2 + γ_k)) mit S_k0 = b_k/μ_k1.
+
+**Theorem 3.1 (S. 78).** Ist R̃0 > 1, dann ist das endemische Gleichgewicht global asymptotisch stabil, wenn
+
+- (i) μ_k2 + γ_k < 2μ_k1 für alle k, bei beliebigem δ_k ≥ 0, oder
+- (ii) μ_k2 < 2μ_k1 ≤ μ_k2 + γ_k und **δ_k > (γ_k/(2μ_k1 − μ_k2) − 1)·μ_k3** für alle k.
+
+Sind in jeder Gruppe die drei Sterberaten gleich μ_k, dann heißt (ii) einfach **δ_k + μ_k > γ_k** [E, Umformung]. Das passt zu Theorem 4.6 der Übersicht unten.
+
+- **Abweichung im Druck:** Theorem 1.1 (S. 74) fasst das Ergebnis zusammen und nennt als Schwelle μ_k3/(2μ_k1 − μ_k2) − 1. Der Beweis stützt nur die Fassung
+  aus Theorem 3.1. Vermutlich ist es ein Druckfehler [E]. Zitiert werden sollte Theorem 3.1.
+- **Kleine δ_k (Theorem A, übernommen aus der Arbeit von 2013):** global stabil, wenn μ_k1 S_k* ≥ δ_k R_k* für alle k.
+- **Beweis:** Vergleich der oberen und unteren Grenzwerte (Lemmas 3.1 bis 3.4), dann Auswahl der Gruppe mit dem größten Verhältnis. Das zeigt, dass alle
+  Verläufe ins Gleichgewicht laufen. Die lokale Stabilität wird nicht eigens begründet [E].
 
 **Übersicht SUT J. Math. 50 (2014), 205–245 [A].** Nakata, Enatsu, Inaba, Kuniya, Muroya, Takeuchi, doi 10.55937/sut/1424972727.
 Nur Suchauszüge gesehen, sie zeigen:
@@ -26,37 +53,49 @@ Nur Suchauszüge gesehen, sie zeigen:
 - **Theorem 4.6:** Ist R0 > 1, η = 0 (keine Übersterblichkeit durch die Krankheit) und **δ > max{0, γ − 1}**, dann ist das endemische
   Gleichgewicht global asymptotisch stabil. Der Satz stammt laut Text aus [63, Corollary 1.1]. Vermutlich ist das Muroya, Enatsu,
   Nakata 2011, Nonlinear Anal. RWA 12, 1897–1910. Er steht im Abschnitt über Modelle mit **einer** Population.
-- **Mehrere Gruppen:** „In [65], the monotone iterative method of [63] is extended to a multi-group SIRS model.“ [65] ist nach allem,
-  was die Auszüge zeigen, Muroya und Kuniya 2014.
+- **Mehrere Gruppen:** „In [65], the monotone iterative method of [63] is extended to a multi-group SIRS model.“ [65] ist vermutlich
+  Muroya und Kuniya 2014, die ihr Verfahren selbst als Ausbau der Arbeit von 2011 auf mehrere Gruppen beschreiben.
 
-**Lesart [E]:** Die Zahl 1 ist wohl die auf 1 gesetzte Sterberate μ. Ohne diese Normierung hieße die Schwelle δ + μ > γ. Für μ = 0
-wäre das genau **δ > γ**, also Aussage A ohne den Gleichheitsfall. Es liegt nahe, dass die Bedingung bei Muroya und Kuniya ähnlich
-aussieht (etwa δ_k + μ_k > γ_k). **Das ist eine Vermutung, der Wortlaut fehlt.**
+**Lesart [E]:** Die Zahl 1 ist wohl die auf 1 gesetzte Sterberate μ. Ohne diese Normierung hieße die Schwelle δ + μ > γ, wie bei Muroya und Kuniya mit
+gleichen Sterberaten.
 
 **Muroya, Kuniya, Enatsu 2015 [A].** DCDS-B 20, 3057–3091, doi 10.3934/dcdsb.2015.20.3057. Mehrgruppen-SIRS mit Verzögerung und
 Rückfall. Laut Abstract ebenfalls eine Bedingung für kleine δ_k und, über monotone Iteration, eine für große δ_k.
 
 ### Gilt das ohne Geburten und Todesfälle?
 
-In den Auszügen steht dazu nichts. Die Modelle dort enthalten beides. Der Kern des Verfahrens braucht es aber nicht [E]: Sei Y_i der obere
-und u_i > 0 der untere Grenzwert von y_i auf Dauer, c_i = γ_i/δ_i < 1. Dann ist
+**Der Satz von 2014, wie er dasteht: nein.** Geburten und Sterberaten müssen positiv sein, und S_k0 = b_k/μ_k1 sowie die Zwischenschritte teilen durch μ_k1.
+
+**Sein Beweis: ja, für δ_i > γ_i, mit einer Ergänzung [E].** Bei gleichen Sterberaten steht vor der entscheidenden Differenz der Faktor γ_k/(μ_k + δ_k) − 1. Er bleibt
+für μ_k = 0 sinnvoll und ist genau dann negativ, wenn δ_k > γ_k ist. Die Schranken für die Gesamtzahl (Lemma 3.1) entfallen, weil bei uns x_i + y_i + z_i = 1 ist.
+Ausgeführt für unser Modell: Sei Y_i der obere und u_i > 0 der untere Grenzwert von y_i auf Dauer, c_i = γ_i/δ_i < 1. Dann ist
 
 ```
 γ_i Y_i ≤ (1 − Y_i − c_i u_i)(W Y)_i,      γ_i u_i ≥ (1 − u_i − c_i Y_i)(W u)_i
 ```
 
 Nimmt man die Stadt mit dem größten Verhältnis r = Y_i/u_i, dann ist (W Y)_i ≤ r (W u)_i. Daraus folgt (1 − c_i)(Y_i − u_i) ≤ 0, also Y = u.
-Das gilt für jede Zahl von Städten und jedes irreduzible W. Dass u_i > 0 ist (Persistenz), muss dazukommen. Mit Sterberate μ_i gilt dasselbe
-mit c_i = γ_i/(μ_i + δ_i), was zur Schwelle der Übersicht passt. Für δ_i = γ_i liefert die Rechnung nur 0 ≤ 0.
+Das gilt für jede Zahl von Städten und jedes irreduzible W.
 
-**Folge:** Der Fall δ_i > γ_i ist mindestens eine naheliegende Anwendung einer bekannten Methode. Eigenständig sein könnten der
-Gleichheitsfall, Bedingung S und der andere Beweisweg (größter Wert statt Iteration) samt Lean-Beweis.
+**Die Ergänzung ist die Persistenz**, also u_i > 0. Die Arbeit hat sie nur für ihr Modell. Für unseres liefert sie Lin und So, Theorem 3.4, unter (H4). Ein Argument ohne (H4)
+steht in Pull Request 14, von Hand und ungeprüft.
 
-## 2. Was zu B zu finden war
+**Wo die Arbeit ohne Geburten und Todesfälle nichts liefert [E]:**
+
+- **δ_i = γ_i:** Der Faktor ist 0, die Rechnung ergibt nur 0 ≤ 0. Auch der Satz selbst verlangt „größer“, nicht „größer oder gleich“.
+- **δ_i < γ_i:** Der Faktor ist positiv, der Schluss fällt weg. Teil (i) verlangt γ_k < 2μ_k1 − μ_k2 und Theorem A verlangt μ_k1 S_k* ≥ δ_k R_k*. Beides ist ohne
+  Sterberaten unerfüllbar.
+- **Gemischte Fälle:** Die Bedingung muss in jeder Gruppe gelten. Bedingung S, die ¾-Regel und die Q-Bedingung lassen auch einzelne langsamere Städte zu.
+
+**Folge:** Der Fall δ_i > γ_i ist eine Übertragung eines veröffentlichten Satzes. Eigenständig sein könnten der Gleichheitsfall, Bedingung S, die beiden
+Zwei-Städte-Bedingungen unterhalb von γ_i und der andere Beweisweg ohne Persistenz samt Lean-Beweis. In jedem Text über diese Ergebnisse gehört Muroya und Kuniya 2014 zitiert.
+
+## 2. Zwei Städte mit einer Schwelle unter γ_i: Was zu finden war
 
 Kein Satz mit einer Schwelle unter γ, weder ¾ noch ein anderer Faktor, für zwei oder mehr Gruppen ohne Rang eins. Für **eine** Population
-und für Rang eins mit gleichem γ ist globale Stabilität ohne Schwelle bekannt (`2026-12-22_literaturwache.md`). Die Bedingungen für
-**kleine** δ_k bei Muroya u. a. sind ohne Sterberate nicht erfüllbar, soweit es (1.9) von 2013 betrifft. Für 2014 und 2015 ist das nicht geprüft.
+und für Rang eins mit gleichem γ ist globale Stabilität ohne Schwelle bekannt (`2026-12-22_literaturwache.md`). Muroya und Kuniya 2014 [V] enthält
+ebenfalls keinen. Die Bedingungen für **kleine** δ_k bei Muroya u. a. sind ohne Sterberate nicht erfüllbar, das betrifft (1.9)
+von 2013 und Theorem A von 2014. Für 2015 ist das nicht geprüft.
 
 ## 3. Nebenbefund: Die Bedingung von Yang, Draief und Yang 2017 ist teilweise geklärt
 
@@ -85,14 +124,16 @@ arXiv 2604.21065: weiter v2 vom 18.9.2026, keine neue Fassung. Semantic Scholar 
 
 22.12.2026. Websuche und alphaXiv zu: große δ, schneller Immunitätsverlust, δ > γ, Mehrgruppen- und Patch-SIRS, monotone Iteration,
 fluktuierende Grenzwerte, Kontraktion, Schwelle ¾. arXiv nach Autoren und Stichworten: keine Vorabfassung von Muroya oder Kuniya. Semantic Scholar: die 20 zitierenden Arbeiten
-von Muroya und Kuniya 2014 und die ersten 60 von Yang u. a. 2017, dazu die dort hinterlegten Zitatstellen. Keine gibt den Satz von 2014 wörtlich wieder.
+von Muroya und Kuniya 2014 und die ersten 60 von Yang u. a. 2017, dazu die dort hinterlegten Zitatstellen. Keine gibt den Satz von 2014
+wörtlich wieder, er stammt aus dem nachgereichten Volltext.
 
-**Nicht gelesen, weil die Netzfreigabe fehlt.** Laut Semantic Scholar sind alle drei Volltexte frei zugänglich:
+**Nicht gelesen, weil die Netzfreigabe fehlt.** Laut Semantic Scholar sind beide Volltexte frei zugänglich:
 
 | Arbeit | Seite |
 |---|---|
-| Muroya, Kuniya 2014, **entscheidend für A** | `www.sciencedirect.com` |
 | Übersicht 2014 (SUT) | `projecteuclid.org` |
 | Muroya, Kuniya, Enatsu 2015 | `www.aimsciences.org` |
+
+Für die Urteile oben ist die Arbeit von 2015 die wichtigere Lücke: Sie nennt ebenfalls eine Bedingung für große δ_k, deren Wortlaut fehlt.
 
 Google Scholar, MathSciNet und zbMATH wurden nicht durchsucht.
