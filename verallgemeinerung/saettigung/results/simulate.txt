@@ -1,0 +1,4 @@
+  slow run: distance 1.9e-02 at t = 3000, 4.1e-14 at t = 33000, largest real part at equilibrium -1.8e-03
+sharp   seed 1: 4009 of 4009 runs end at the prescribed equilibrium, largest remaining distance 1.1e-04
+flat    seed 2: 3489 of 3489 runs end at the prescribed equilibrium, largest remaining distance 1.6e-04
+convex  seed 3: 138 of 397 runs end at the prescribed equilibrium, largest remaining distance 9.1e-01
