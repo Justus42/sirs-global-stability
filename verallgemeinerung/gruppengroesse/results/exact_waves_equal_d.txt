@@ -1,0 +1,4 @@
+[waves_equal_d] R0 = 594730536/565729381, group numbers [300/101, 1500/2051]
+  endemic equilibria: Phi = [1/40] (all positive roots of a polynomial of degree 2)
+  Phi = 1/40: (S, I, R) = [11009/9, 6153/2, 545/6, 225/4, 545/18, 5625/4]
+    eigenvalues with positive real part: 2, none on the imaginary axis; numerically [0.76978 - 31.645*I, 0.76978 + 31.645*I, -1.9327] ...

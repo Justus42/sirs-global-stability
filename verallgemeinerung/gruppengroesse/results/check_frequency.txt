@@ -1,0 +1,2 @@
+R_j >= a/c: largest Re G - 1 = -1.70e-14, share of positive values above rounding 0.0000
+control, R_j < a/c: largest Re G - 1 = 9.69e+01, share of positive values above rounding 0.3709

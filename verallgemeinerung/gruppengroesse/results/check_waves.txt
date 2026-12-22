@@ -1,0 +1,4 @@
+waves, near the equilibrium: I_1 in the last 10 time units between 0.0051 and 0.1236 (equilibrium 0.03333), mean time between peaks 1.2918
+waves, far away: I_1 in the last 10 time units between 0.0051 and 0.1236 (equilibrium 0.03333), mean time between peaks 1.2918
+waves_equal_d, near the equilibrium: I_1 in the last 10 time units between 3.056 and 811.5 (equilibrium 90.83), mean time between peaks 0.4133
+waves_equal_d, far away: I_1 in the last 10 time units between 3.056 and 811.5 (equilibrium 90.83), mean time between peaks 0.4133
