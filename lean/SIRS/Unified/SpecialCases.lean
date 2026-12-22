@@ -1,4 +1,8 @@
-import SIRS.Unified.Main
+module
+
+public import SIRS.Unified.Main
+
+@[expose] public section
 
 /-!
 # The earlier theorems as special cases

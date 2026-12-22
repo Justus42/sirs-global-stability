@@ -1,5 +1,9 @@
-import SIRS.TwoStage.Dynamics
-import SIRS.TwoStage.OneCity
+module
+
+public import SIRS.TwoStage.Dynamics
+public import SIRS.TwoStage.OneCity
+
+@[expose] public section
 
 /-!
 # Two infectious stages: the function `V`

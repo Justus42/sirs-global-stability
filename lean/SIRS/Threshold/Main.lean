@@ -1,5 +1,9 @@
-import SIRS.Threshold.Extinction
-import SIRS.Threshold.Stability
+module
+
+public import SIRS.Threshold.Extinction
+public import SIRS.Threshold.Stability
+
+@[expose] public section
 
 /-!
 # The full threshold theorem

@@ -1,0 +1,77 @@
+# Kurzfassung für Justus
+
+Entwurf vom 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz. Kein Mathematiker hat das gelesen. Langfassung auf Englisch: [`EXPLAINER.md`](EXPLAINER.md).
+
+**Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
+Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
+oder kann sie für immer schwanken?
+
+**Hauptsatz.** In diesem Modell entscheidet allein R0:
+
+- **R0 ≤ 1:** Die Krankheit stirbt aus, egal wie es anfängt.
+- **R0 > 1:** Sie bleibt, und zwar auf genau einem festen Niveau. Jeder Verlauf mit mindestens einer infizierten Stadt endet dort.
+- Der Endzustand ist jeweils stabil: Kleine Störungen bleiben klein.
+
+**Was das Modell alles zugleich enthält:**
+
+- **Geburten und Todesfälle.** Empfängliche, Infizierte und Immune dürfen verschieden schnell sterben. Die Krankheit darf also töten, und die Stadt darf ihre Größe ändern.
+- **Impfung** der Empfänglichen. Der Impfschutz lässt nach wie die natürliche Immunität.
+- **Sättigung:** Doppelt so viele Infizierte dürfen weniger als doppelt so viele Ansteckungen auslösen. Mehr Infizierte bedeuten aber nie weniger Ansteckungen. Für jedes Städtepaar darf das anders sein.
+- Das einfache Modell von Gatti und Como ist der Sonderfall ohne all das.
+
+**Bedingungen.**
+
+- Die Infektion kann von jeder Stadt in jede andere gelangen, in beide Richtungen, auch über Umwege. Eine einzelne Stadt muss sich selbst anstecken können.
+- Es gibt überall Genesung und Immunitätsverlust.
+- Infizierte und Immune sterben mindestens so schnell wie Empfängliche.
+- Wo schneller geimpft als genesen wird, sterben Immune höchstens so schnell wie Infizierte.
+- Eine Stadt ohne Geburten hat auch keine Todesfälle.
+
+Im einfachen Modell bleiben davon nur die ersten beiden übrig.
+
+**Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
+
+| Modell | Einschränkung |
+|---|---|
+| Beliebig viele Infektionsstadien | **Gleiche Genesungsrate in allen Stadien einer Stadt** |
+| Zwei Infektionsstadien nacheinander, Latenzzeit ist ein Sonderfall | Aus dem ersten genest man direkt höchstens so schnell wie aus dem zweiten |
+| Zwei Immunstufen nacheinander | Keine Geburten und Todesfälle |
+
+**Ab drei Stufen kann es scheitern. Das ist seit 1981 bekannt** (Hethcote, Stech, van den Driessche). Wir haben dafür nur ein Beispiel mit einer einzigen Stadt und R0 = 152/133 formal in Lean bewiesen: Das feste Niveau ist dort nicht stabil. Manche Verläufe, die beliebig nah daran
+starten, entfernen sich wieder. Bewiesen ist nicht, wie weit, und auch nicht, dass sie für immer schwingen. Dieselben Gleichungen lassen sich als drei Immunstufen oder als drei Infektionsstadien lesen.
+
+**Beweisidee.** Man findet eine Größe V, die sich wie die Höhe in einem Tal verhält: null im Gleichgewicht, sonst positiv.
+Sobald die Infektion in jeder Stadt angekommen ist, im Modell also sofort nach dem Start, sinkt V ständig, solange das Gleichgewicht nicht erreicht ist.
+Dann kann der Verlauf nur unten ankommen. V ist eine Summe, in die jede Gruppe jeder Stadt mit demselben einfachen Ausdruck eingeht, nur verschieden gewichtet. Im großen Modell kommt je Stadt
+ein weiteres Glied für die drei Gruppen zusammen dazu. Die Kunst liegt in den Gewichten.
+
+![Links und Mitte: fünf Starts in drei Städten enden auf demselben Niveau, V sinkt dabei. Rechts: bei 20 Immunstufen kommt die Infektion in Wellen wieder.](figure/figure.svg)
+
+**Medizinisch heißt das:** Unterschiede zwischen Städten, Geburten, Impfung mit fester Rate, Todesfälle und Sättigung reichen in diesem Modell nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
+Ausbruch kann es weitere Wellen geben, am Ende laufen sie aus. Kommt eine echte Infektion in gleich starken Wellen wieder, steckt etwas dahinter, das im Modell
+fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer Verlauf von Infektion oder Immunität.
+
+**Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
+Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
+
+**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
+
+| Satz | Bericht | Stand am 22.12. |
+|---|---|---|
+| Hauptsatz | `pr-071` | auf `main` |
+| Zwei Infektionsstadien | `pr-048` | auf `main` |
+| Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
+| Beliebig viele Stadien | `pr-054` | auf `main` |
+
+**Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
+**Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
+(Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
+
+Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
+Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
+
+**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne Zusatzbedingung noch den Satz mit zwei Immunstufen gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
+
+- **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen.
+- Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
+- Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.

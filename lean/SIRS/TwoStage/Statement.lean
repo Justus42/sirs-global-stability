@@ -1,4 +1,8 @@
-import SIRS.Latency.Statement
+module
+
+public import SIRS.Latency.Statement
+
+@[expose] public section
 
 /-!
 # The threshold statement with two infectious stages

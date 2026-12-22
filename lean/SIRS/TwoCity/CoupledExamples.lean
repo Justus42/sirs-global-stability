@@ -1,5 +1,9 @@
-import SIRS.Examples
-import SIRS.TwoCity.CoupledTheorem
+module
+
+public import SIRS.Examples
+public import SIRS.TwoCity.CoupledTheorem
+
+@[expose] public section
 
 /-!
 # Two cities, coupled function: the hypotheses can be satisfied

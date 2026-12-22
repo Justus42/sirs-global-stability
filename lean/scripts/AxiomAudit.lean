@@ -1,4 +1,6 @@
-import Lean
+module
+
+public import Lean
 
 /-!
 Axiom audit. Usage:
@@ -119,7 +121,7 @@ unsafe def audit (mods gaps : List Name) : IO UInt32 := do
     IO.println s!"{mod}: {infos.size} declarations, axioms used: {used.toList}"
   return if bad == 0 then 0 else 1
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   match args with
   | "--challenge" :: mod :: gap :: gaps => audit [mod.toName] ((gap :: gaps).map String.toName)
   | "--challenge" :: _ | [] =>

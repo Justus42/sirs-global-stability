@@ -1,4 +1,8 @@
-import SIRS.Stages.Endemic
+module
+
+public import SIRS.Stages.Endemic
+
+@[expose] public section
 
 /-!
 # The threshold theorem for any number of stages

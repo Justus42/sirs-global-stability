@@ -1,4 +1,8 @@
-import SIRS.Unified.Inequality
+module
+
+public import SIRS.Unified.Inequality
+
+@[expose] public section
 
 /-!
 # One city: the function `V` can be chosen

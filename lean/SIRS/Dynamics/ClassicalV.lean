@@ -1,6 +1,10 @@
-import SIRS.Lyapunov
-import SIRS.Dynamics.Convergence
-import SIRS.Dynamics.Equilibrium
+module
+
+public import SIRS.Lyapunov
+public import SIRS.Dynamics.Convergence
+public import SIRS.Dynamics.Equilibrium
+
+@[expose] public section
 
 /-!
 # Convergence from the classical function `V`, for any number of cities

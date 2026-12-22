@@ -1,5 +1,9 @@
-import SIRS.Unified.Extinction
-import SIRS.Unified.LyapunovV
+module
+
+public import SIRS.Unified.Extinction
+public import SIRS.Unified.LyapunovV
+
+@[expose] public section
 
 /-!
 # The unified threshold theorem

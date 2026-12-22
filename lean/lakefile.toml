@@ -17,3 +17,11 @@ globs = ["SIRS.*"]
 name = "Controls"
 srcDir = "controls"
 globs = ["Controls.+"]
+
+# The statements for the Palomar registry and the file that derives them from `SIRS`. Not default
+# targets. `Challenge.lean` contains `sorry` on purpose; nothing may import it.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

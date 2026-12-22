@@ -1,4 +1,8 @@
-import SIRS.Lyapunov
+module
+
+public import SIRS.Lyapunov
+
+@[expose] public section
 
 /-!
 # A function `V` that decreases for all rates and any number of cities

@@ -1,5 +1,9 @@
-import SIRS.Latency.LyapunovV
-import SIRS.Global.Weights
+module
+
+public import SIRS.Latency.LyapunovV
+public import SIRS.Global.Weights
+
+@[expose] public section
 
 /-!
 # The threshold theorem with a latent period, births and deaths

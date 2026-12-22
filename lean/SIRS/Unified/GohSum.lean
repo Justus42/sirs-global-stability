@@ -1,4 +1,8 @@
-import SIRS.Demography.Fractions
+module
+
+public import SIRS.Demography.Fractions
+
+@[expose] public section
 
 /-!
 # Convergence from a strictly decreasing sum of functions `G r = r - r* - r* * log (r / r*)`

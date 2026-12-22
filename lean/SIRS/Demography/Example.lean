@@ -1,5 +1,9 @@
-import SIRS.Demography.Main
-import SIRS.Threshold.Example
+module
+
+public import SIRS.Demography.Main
+public import SIRS.Threshold.Example
+
+@[expose] public section
 
 /-!
 # Births and deaths: the hypotheses can be satisfied on both sides of the threshold

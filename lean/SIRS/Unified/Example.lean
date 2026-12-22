@@ -1,5 +1,9 @@
-import SIRS.Threshold.Example
-import SIRS.Unified.SpecialCases
+module
+
+public import SIRS.Threshold.Example
+public import SIRS.Unified.SpecialCases
+
+@[expose] public section
 
 /-!
 # The hypotheses can be satisfied on both sides of the threshold

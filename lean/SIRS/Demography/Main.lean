@@ -1,5 +1,9 @@
-import SIRS.Demography.LyapunovV
-import SIRS.Global.Weights
+module
+
+public import SIRS.Demography.LyapunovV
+public import SIRS.Global.Weights
+
+@[expose] public section
 
 /-!
 # The threshold theorem with births and deaths

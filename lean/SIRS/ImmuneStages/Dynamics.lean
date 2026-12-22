@@ -1,5 +1,9 @@
-import SIRS.Latency.Dynamics
-import SIRS.ImmuneStages.Reduction
+module
+
+public import SIRS.Latency.Dynamics
+public import SIRS.ImmuneStages.Reduction
+
+@[expose] public section
 
 /-!
 # Two stages of immunity: solutions, positivity

@@ -1,4 +1,8 @@
-import SIRS.Demography.Fractions
+module
+
+public import SIRS.Demography.Fractions
+
+@[expose] public section
 
 /-!
 # Three tools about functions of time

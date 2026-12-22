@@ -1,4 +1,8 @@
-import SIRS.Demography.Statement
+module
+
+public import SIRS.Demography.Statement
+
+@[expose] public section
 
 /-!
 # The threshold statement with two stages of immunity

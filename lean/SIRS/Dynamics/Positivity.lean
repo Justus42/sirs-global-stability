@@ -1,4 +1,8 @@
-import SIRS.Dynamics.Existence
+module
+
+public import SIRS.Dynamics.Existence
+
+@[expose] public section
 
 /-!
 # The infection reaches every city at once and never disappears

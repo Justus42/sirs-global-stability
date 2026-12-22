@@ -1,5 +1,9 @@
-import SIRS.Demography.Reduction
-import SIRS.Stages.Dynamics
+module
+
+public import SIRS.Demography.Reduction
+public import SIRS.Stages.Dynamics
+
+@[expose] public section
 
 /-!
 # Any number of stages: equilibria and `R0` come from the model with one stage

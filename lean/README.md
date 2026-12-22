@@ -16,6 +16,16 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/Dynamics/Equilibrium.lean` | any number of cities: an endemic equilibrium exists if `1 < R0` |
 | `SIRS/FastWaning/` | any number of cities: convergence if immunity is lost fast enough |
 | `SIRS/Global/` | any number of cities, all rates: `globalStabilityConjecture`, the proof of the conjecture as stated in `Model.lean` |
+| `SIRS/Threshold/` | the whole threshold behaviour of the basic model, `thresholdTheorem` |
+| `SIRS/Demography/` | the same with births and deaths; also the general definitions `Solves`, `StableIn`, `ThresholdLaw` |
+| `SIRS/Latency/` | the same with a latent period |
+| `SIRS/TwoStage/` | the same with two infectious stages; `ThreeStages.lean`: a counterexample with three |
+| `SIRS/Stages/` | the same with any number of infection stages and one recovery rate per city |
+| `SIRS/ImmuneStages/` | the same with two stages of immunity; `ThreeStages.lean`: a counterexample with three |
+| `SIRS/Unified/` | **the main theorem** `Unified.thresholdTheorem`: births, three death rates, vaccination and saturation at once |
+| `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
+| `Solution.lean` | the same statements, proved from `SIRS/` |
+| `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
@@ -27,6 +37,18 @@ cd lean
 lake exe cache get
 scripts/check.sh
 ```
+
+A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.md).
+
+## Rules for the files
+
+- Every Lean file has a module header: `module`, then only `public import …` lines, then `@[expose] public section`,
+  with at most one comment `/-! … -/` in between. `SIRS.lean` has no section.
+- The words `public`, `expose`, `meta` and `import` may not occur elsewhere, not even in comments.
+- `Challenge.lean` may only import Mathlib. It is the only file with gaps, each as the whole proof of a theorem that
+  is listed in `comparator.json`. Nothing may import it.
+- `scripts/check.sh compare` checks that `Solution.lean` proves exactly these statements, with the Lean kernel and two
+  independent ones. It needs `bwrap` and a checkout in which nothing was built.
 
 ## What a green check means
 

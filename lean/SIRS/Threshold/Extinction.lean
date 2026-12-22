@@ -1,7 +1,11 @@
-import SIRS.Threshold.Statement
-import SIRS.Threshold.Subinvariant
-import SIRS.Dynamics.Convergence
-import SIRS.FastWaning.Barrier
+module
+
+public import SIRS.Threshold.Statement
+public import SIRS.Threshold.Subinvariant
+public import SIRS.Dynamics.Convergence
+public import SIRS.FastWaning.Barrier
+
+@[expose] public section
 
 /-!
 # `R0 ≤ 1`: the disease dies out

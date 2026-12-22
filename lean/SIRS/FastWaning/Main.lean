@@ -1,5 +1,9 @@
-import SIRS.FastWaning.Decrease
-import SIRS.Dynamics.ClassicalV
+module
+
+public import SIRS.FastWaning.Decrease
+public import SIRS.Dynamics.ClassicalV
+
+@[expose] public section
 
 /-!
 # Fast loss of immunity: every solution converges, for any number of cities

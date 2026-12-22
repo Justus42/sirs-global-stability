@@ -1,5 +1,9 @@
-import SIRS.Threshold.Statement
-import SIRS.Global.Main
+module
+
+public import SIRS.Threshold.Statement
+public import SIRS.Global.Main
+
+@[expose] public section
 
 /-!
 # `1 < R0`: the function `V`, and stability of the endemic equilibrium

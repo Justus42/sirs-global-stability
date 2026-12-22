@@ -208,7 +208,7 @@ Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein 
 - „m_1 = m_2 = 0 genau dann, wenn W Rang eins hat und γ_1 = γ_2 ist“. In Lean steckt nur: Aus Rang eins und γ_1 = γ_2 folgt m = 0,
   innerhalb des Beweises von `condB0_of_rankOne`.
 - „Form positiv definit“ ist gleichwertig zu „vier führende Hauptminoren > 0“. Der Prüfer hat das in
-  `pruefungen/code/pr010_plain.lean` (`condB_iff`) bewiesen, außerhalb von `lean/`.
+  `pruefungen/code/pr010_plain.lean.txt` (`condB_iff`) bewiesen, außerhalb von `lean/`.
 - Für μ = 0, Rang eins und γ_1 = γ_2 ist V bis auf einen Faktor die Funktion von Gatti und Como.
 - B0 und B sind bei W_ii = 0 unerfüllbar.
 - Der Satz in `stufe1/klassisch/` deckt E1 ab, E2 nicht (exakte Rechnung).

@@ -1,5 +1,9 @@
-import SIRS.Demography.Reduction
-import SIRS.Unified.Dynamics
+module
+
+public import SIRS.Demography.Reduction
+public import SIRS.Unified.Dynamics
+
+@[expose] public section
 
 /-!
 # The disease-free state, `R0`, and the endemic equilibrium for `1 < R0`

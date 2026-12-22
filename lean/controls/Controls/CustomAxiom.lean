@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-! Negative control: the conjecture assumed as an axiom. Must be rejected. -/
 

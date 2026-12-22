@@ -1,4 +1,8 @@
-import SIRS.Model
+module
+
+public import SIRS.Model
+
+@[expose] public section
 
 /-!
 # If `R0 ≤ 1`, some positive vector is not enlarged by the infection

@@ -1,5 +1,9 @@
-import SIRS.Demography.Fractions
-import SIRS.Stages.Duration
+module
+
+public import SIRS.Demography.Fractions
+public import SIRS.Stages.Duration
+
+@[expose] public section
 
 /-!
 # Any number of stages: solutions, positivity

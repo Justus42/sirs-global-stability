@@ -1,5 +1,9 @@
-import SIRS.Threshold.Main
-import SIRS.Global.Example
+module
+
+public import SIRS.Threshold.Main
+public import SIRS.Global.Example
+
+@[expose] public section
 
 /-!
 # The hypotheses can be satisfied on both sides of the threshold and exactly on it

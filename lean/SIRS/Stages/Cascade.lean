@@ -1,5 +1,9 @@
-import SIRS.Stages.Decay
-import SIRS.Stages.Dynamics
+module
+
+public import SIRS.Stages.Decay
+public import SIRS.Stages.Dynamics
+
+@[expose] public section
 
 /-!
 # Everything follows the new infections

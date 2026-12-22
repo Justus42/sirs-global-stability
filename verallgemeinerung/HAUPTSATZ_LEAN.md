@@ -52,7 +52,7 @@ Gleichgewicht“ und „stabil“. Ohne diese Einschränkung wäre er falsch: Ei
 
 `Example.lean` zeigt mit drei Städten, dass die Voraussetzungen erfüllbar sind: alle Erweiterungen zugleich, einmal mit R0 > 1 und einmal mit R0 ≤ 1. Eine der Kurven, min(y, 1), hat einen Knick.
 Zwei Dinge zeigt das Beispiel nicht: Die Kurven hängen dort nur von der ansteckenden Stadt ab, nicht vom Paar. Und schneller geimpft als genesen wird (ν > γ) nur im Fall R0 > 1 (c = 1/2). Bei c = 10 ist ν < γ, der Satz „the second has fast
-vaccination“ im Kopf der Datei stimmt dort also nicht. Ein Beispiel des Prüfers mit R0 ≤ 1 und R0 > 1 deckt beides ab (Pull Request 72, `pruefungen/code/pr071_beispiele.lean`).
+vaccination“ im Kopf der Datei stimmt dort also nicht. Ein Beispiel des Prüfers mit R0 ≤ 1 und R0 > 1 deckt beides ab (Pull Request 72, `pruefungen/code/pr071_beispiele.lean.txt`).
 
 ## Was Lean nicht enthält
 

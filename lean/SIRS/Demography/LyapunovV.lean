@@ -1,4 +1,8 @@
-import SIRS.Demography.Dynamics
+module
+
+public import SIRS.Demography.Dynamics
+
+@[expose] public section
 
 /-!
 # Births and deaths: the function `V`

@@ -1,5 +1,9 @@
-import SIRS.TwoStage.LyapunovV
-import SIRS.Global.Weights
+module
+
+public import SIRS.TwoStage.LyapunovV
+public import SIRS.Global.Weights
+
+@[expose] public section
 
 /-!
 # The threshold theorem with two infectious stages

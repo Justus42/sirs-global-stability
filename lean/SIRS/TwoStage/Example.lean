@@ -1,5 +1,9 @@
-import SIRS.TwoStage.Main
-import SIRS.Latency.Example
+module
+
+public import SIRS.TwoStage.Main
+public import SIRS.Latency.Example
+
+@[expose] public section
 
 /-!
 # Two infectious stages: the model with a latent period as a special case, and examples

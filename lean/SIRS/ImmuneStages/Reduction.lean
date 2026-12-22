@@ -1,5 +1,9 @@
-import SIRS.ImmuneStages.Statement
-import SIRS.Demography.Reduction
+module
+
+public import SIRS.ImmuneStages.Statement
+public import SIRS.Demography.Reduction
+
+@[expose] public section
 
 /-!
 # Two stages of immunity: equilibria and `R0` come from the model with one stage

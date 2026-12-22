@@ -1,4 +1,8 @@
-import SIRS.OneCity
+module
+
+public import SIRS.OneCity
+
+@[expose] public section
 
 /-!
 # Examples: the hypotheses can be satisfied

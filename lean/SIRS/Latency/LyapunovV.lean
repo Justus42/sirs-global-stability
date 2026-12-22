@@ -1,5 +1,9 @@
-import SIRS.Demography.LyapunovV
-import SIRS.Latency.Dynamics
+module
+
+public import SIRS.Demography.LyapunovV
+public import SIRS.Latency.Dynamics
+
+@[expose] public section
 
 /-!
 # Latent period: the function `V`

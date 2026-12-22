@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SIRS.threshold",
+    "SIRS.lyapunov",
+    "SIRS.threshold_basic",
+    "SIRS.lyapunov_basic",
+    "SIRS.threshold_stages",
+    "SIRS.threshold_two_stages",
+    "SIRS.threshold_immune_stages",
+    "SIRS.three_stages_unstable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

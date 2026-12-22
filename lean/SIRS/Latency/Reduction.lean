@@ -1,5 +1,9 @@
-import SIRS.Latency.Statement
-import SIRS.Demography.Reduction
+module
+
+public import SIRS.Latency.Statement
+public import SIRS.Demography.Reduction
+
+@[expose] public section
 
 /-!
 # Latent period: equilibria and `R0` come from the model without it
