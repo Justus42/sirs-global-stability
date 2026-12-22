@@ -206,7 +206,7 @@ expect_rejection "'$tmp/lib/Controls/Statements.olean.private': No such file" \
 cycle=(Controls.CycleAxiom Controls.CycleUse Controls.CycleBack)
 expect_rejection 'throughAxiom depends on Controls.cycle' audit "${cycle[@]}"
 expect_rejection 'already been declared' replay Controls.CycleBack
-expect_rejection 'hidden' replay Controls.HiddenBypass
+expect_rejection "declaration '_private.Controls.HiddenBypass.0.hidden'" replay Controls.HiddenBypass
 
 echo "== inadmissible statements"
 both=(Controls.compared Controls.notCompared)
