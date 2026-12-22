@@ -19,8 +19,9 @@ stable, and every outbreak converges to it. The two main results are:
   explicit example with a single population whose endemic equilibrium is not stable. According to
   the literature this boundary has long been known for a single population; only the network version might be new.
 
-There are also Lean proofs for the basic model, for SIRS with births and deaths, for a latent period (SEIRS), and for
-two infectious stages under a condition on the recovery rates. The proofs were written by AI and reviewed by separate
+There are also Lean proofs for the basic model, for SIRS with births and deaths, for a latent period (SEIRS), for two
+infectious stages under a condition on the recovery rates, and for any number of infectious stages that share one
+recovery rate within each population. The proofs were written by AI and reviewed by separate
 sessions of the same AI model. No mathematician has read them. For networks, no earlier proof of either result was
 found, but important papers could not be read in full, so novelty is not established. See [`STATUS.md`](STATUS.md) (German).
 

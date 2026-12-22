@@ -17,6 +17,7 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 l
 | **Gemeinsamer Hauptsatz** | `Unified/` | `verallgemeinerung/HAUPTSATZ_LEAN.md` | `pr-071` |
 | **Zwei Immunstufen**, dazu Gegenbeispiel mit drei Stufen | `ImmuneStages/` | `verallgemeinerung/IMMUNSTUFEN_LEAN.md` | `pr-062` |
 | Zwei ansteckende Stadien (κ ≤ γ), dazu Gegenbeispiel mit drei Stadien | `TwoStage/` | `verallgemeinerung/LEAN.md` | `pr-048` |
+| Beliebig viele Infektionsstadien, gleiche Genesungsrate in allen Stadien einer Stadt | `Stages/` | `verallgemeinerung/STADIEN_LEAN.md` | `pr-054` |
 | Grundmodell; mit Geburten; mit Latenzzeit | `Threshold/`, `Demography/`, `Latency/` | `stufe4/schwellensatz/LEAN.md`, `erweiterung/LEAN.md` | `pr-034`, `pr-037`, `pr-037-latenzzeit` |
 
 - Die genauen Voraussetzungen stehen im Klartext. Beim Hauptsatz sterben Empfängliche höchstens so schnell wie Infizierte und Immune. Wo schneller geimpft als genesen wird, sterben Immune zudem höchstens so schnell wie Infizierte.
@@ -30,7 +31,6 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
 - **Infektionsverläufe** (`infektionsverlauf`, `pr-046`), **Immunstufen** mit der genauen Grenze für eine Stadt (`immunstufen`, `pr-047`), **Sättigung** mit schwächeren Bedingungen (`saettigung`, `pr-052`).
 - **Geschwindigkeit** des Einpendelns (`geschwindigkeit`, `pr-055`), **Impfung** (`impfung`, `pr-056`), **Todesfälle** durch die Krankheit (`todesfaelle`, `pr-057`), Hauptsatz unter schwächerer Bedingung (`hauptsatz`, `hauptsatz-handbeweis`).
 - Ansteckung schon im ersten Stadium (`erweiterung/SATZ.md`, Modell C, `pr-035`) und zwei Handbeweise der Vermutung (`pr-023`, `pr-024`).
-- **In Lean fertig, Prüfung nicht abgeschlossen:** beliebig viele Infektionsstadien mit gleicher Genesungsrate (Pull Request 54, Urteil in 60).
 
 ## Offen
 
