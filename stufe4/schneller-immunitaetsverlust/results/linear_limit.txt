@@ -1,0 +1,12 @@
+d/g = 1     largest integral 0.9980 at k = 0.001
+d/g = 0.75  largest integral 0.9977 at k = 0.001
+d/g = 0.5   largest integral 0.9970 at k = 0.001
+d/g = 0.3   largest integral 0.9963 at k = 0.001
+d/g = 0.2   largest integral 0.9965 at k = 0.001
+d/g = 0.18  largest integral 0.9967 at k = 0.001
+d/g = 0.17  largest integral 0.9968 at k = 0.001
+d/g = 0.16  largest integral 0.9970 at k = 0.001
+d/g = 0.15  largest integral 1.0061 at k = 0.0649
+d/g = 0.14  largest integral 1.0187 at k = 0.075
+d/g = 0.1   largest integral 1.0869 at k = 0.0866
+d/g = 0.05  largest integral 1.2394 at k = 0.075

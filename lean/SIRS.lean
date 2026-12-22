@@ -10,3 +10,4 @@ import SIRS.Dynamics.Convergence
 import SIRS.Dynamics.Equilibrium
 import SIRS.Dynamics.ClassicalV
 import SIRS.TwoCity.ClassicalConvergence
+import SIRS.FastWaning.Example
