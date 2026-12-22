@@ -1,0 +1,11 @@
+control 1, old weights, different cities, refuted (of 50): {'moderate': 50, 'wide': 50, 'slow': 50, 'extreme': 49}
+control 2, new weights where the sharp test fails, refuted (of 50): {'moderate': 50, 'wide': 50, 'slow': 50, 'extreme': 50}
+control 3, one city near y = 0: True
+random rates with B, moderate: 0 of 250 refuted, largest normalised V' -1.1e-15
+random rates with B, wide: 0 of 250 refuted, largest normalised V' -2.5e-17
+random rates with B, slow: 0 of 250 refuted, largest normalised V' -3.6e-17
+random rates with B, extreme: 0 of 250 refuted, largest normalised V' -4.8e-19
+rates at the boundary of B, moderate: 0 of 250 refuted, largest normalised V' -8.5e-16
+rates at the boundary of B, wide: 0 of 250 refuted, largest normalised V' -9.3e-17
+rates at the boundary of B, slow: 0 of 250 refuted, largest normalised V' -1.3e-16
+rates at the boundary of B, extreme: 0 of 250 refuted, largest normalised V' -4.1e-17
