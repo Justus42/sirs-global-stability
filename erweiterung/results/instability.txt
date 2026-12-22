@@ -1,0 +1,4 @@
+stages20, 1 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = 0.1393
+seirs, 1 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.01017
+seirs, 2 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.01021
+sairs, 1 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.007662
