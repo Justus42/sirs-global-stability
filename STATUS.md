@@ -1,46 +1,45 @@
 # Status
 
-Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026.
+Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 läuft. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
 
-- **Hauptergebnis: Das ganze Schwellenverhalten ist in Lean bewiesen und nach Abschnitt 4 geprüft**, im Grundmodell, mit Geburten und mit Latenzzeit. Die Vermutung
-  von Gatti und Como ist darin enthalten.
-- **Stufen:** Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt. **Runden verbraucht:** 4 von 12, Runde 5 läuft.
+**Vorgeschlagene Kernergebnisse** (von Justus noch nicht bestätigt), beide in Lean bewiesen und geprüft:
 
-## Geprüfte Hauptsätze
+1. **Der gemeinsame Hauptsatz:** Das ganze Schwellenverhalten gilt in einem Netzmodell mit Geburten, drei Sterberaten, Impfung und Sättigung zugleich. Die Vermutung von Gatti und Como ist darin enthalten.
+2. **Die Grenze bei den Immunstufen:** Mit zwei Stufen gilt der Satz in jedem Netz (ohne Geburten). Mit drei Stufen ist er im Allgemeinen falsch, schon in einer Stadt.
+   **Für eine Stadt ist diese Grenze laut Literatur seit Langem bekannt** (Beleg: eine Arbeit von 1999, von nur einer KI-Sitzung als ausgelesener Text gelesen). Neu sein könnte nur die Aussage für Netze: Zwei Stufen reichen auch bei beliebig vielen verbundenen Städten.
 
-| Modell | Lean, Ordner `lean/SIRS/` | Klartext | Prüfung |
+„Schwellenverhalten“ heißt: Bei R0 ≤ 1 stirbt die Infektion aus. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin.
+
+## In Lean bewiesen und geprüft
+
+| Modell, beliebig viele Städte | Lean, Ordner `lean/SIRS/` | Klartext | Prüfung |
 |---|---|---|---|
-| Grundmodell (SIRS) | `Threshold/`, `SIRS.thresholdTheorem` | `stufe4/schwellensatz/LEAN.md` | `pr-034` |
-| Mit Geburten und Todesfällen | `Demography/`, `SIRS.Demography.thresholdTheorem` | `erweiterung/LEAN.md`, Teil A | `pr-037` |
-| Mit Latenzzeit (SEIRS), mit oder ohne Geburten | `Latency/`, `SIRS.Latency.thresholdTheorem` | `erweiterung/LEAN.md`, Teil B | `pr-037-latenzzeit` |
+| **Gemeinsamer Hauptsatz** | `Unified/` | `verallgemeinerung/HAUPTSATZ_LEAN.md` | `pr-071` |
+| **Zwei Immunstufen**, dazu Gegenbeispiel mit drei Stufen | `ImmuneStages/` | `verallgemeinerung/IMMUNSTUFEN_LEAN.md` | `pr-062` |
+| Zwei ansteckende Stadien (κ ≤ γ), dazu Gegenbeispiel mit drei Stadien | `TwoStage/` | `verallgemeinerung/LEAN.md` | `pr-048` |
+| Beliebig viele Infektionsstadien, gleiche Genesungsrate in allen Stadien einer Stadt | `Stages/` | `verallgemeinerung/STADIEN_LEAN.md` | `pr-054` |
+| Grundmodell; mit Geburten; mit Latenzzeit | `Threshold/`, `Demography/`, `Latency/` | `stufe4/schwellensatz/LEAN.md`, `erweiterung/LEAN.md` | `pr-034`, `pr-037`, `pr-037-latenzzeit` |
 
-**Voraussetzungen:** beliebig viele Städte (endlich), W nichtnegativ und irreduzibel, alle Raten positiv (Geburtenrate auch 0), je Stadt frei wählbar.
-**Aussage:** Zu jedem zulässigen Start gibt es genau eine Lösung. Bei R0 ≤ 1 stirbt die Infektion aus. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, und jede Lösung,
-die mit Infektion startet, läuft dorthin. Der jeweilige Endzustand ist stabil: Kleine Störungen bleiben klein.
-Zu jedem Modell gibt es außerdem einen geprüften Satz über eine Funktion V, die außerhalb des Gleichgewichts ständig fällt.
+- Die genauen Voraussetzungen stehen im Klartext. Beim Hauptsatz sterben Empfängliche höchstens so schnell wie Infizierte und Immune. Wo schneller geimpft als genesen wird, sterben Immune zudem höchstens so schnell wie Infizierte.
+- Die Gegenbeispiele zeigen in Lean nur, dass das Gleichgewicht nicht stabil ist. Dauerhafte Wellen sind dort nicht bewiesen.
+- Ältere Sonderfälle und Bausteine: `pr-002`, `pr-009`, `pr-010`, `pr-013`, `pr-014`, `pr-019`, `pr-026`.
 
-**Was man dazu wissen muss:**
+## Von Hand bewiesen und gegengelesen, Status „behauptet“
 
-- Beweis, Prüfung und Texte stammen von KI (Claude Opus 5.6). **Kein Mathematiker hat das gelesen.** Verfasser und Prüfer sind dasselbe Modell und können dieselben
-  blinden Flecken haben. Ein fremdes Prüfprogramm (`nanoda`) hat den Satz zum Grundmodell beim Prüfer angenommen. Bei den
-  beiden Erweiterungen ließ kein Prüfer ein fremdes Programm laufen. Laut Verfasser des Palomar-Entwurfs nahmen `con-ron` und `nanoda` in einer umgebauten Kopie alle
-  Sätze an. Das zählt nicht als Prüfung.
-- **Neuheit nicht belegt.** Im Grundmodell steht fast alles schon bei Gatti und Como, nur die Konvergenz für jeden Start war dort Vermutung. Zwei Arbeiten könnten Teile
-  enthalten und sind **ungelesen**: Fan u. a. 2018 (Latenzzeit) und Muroya u. a. 2015. MathSciNet, zbMATH und Google Scholar sind nicht durchsucht.
+Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das nach Protokoll nicht als geprüft. Ordner in `verallgemeinerung/`, wo nicht anders genannt.
 
-## Weitere geprüfte Sätze
-
-Die Vermutung allein (`pr-026`) sowie Sonderfälle und Bausteine: `pr-002`, `pr-009`, `pr-010`, `pr-013`, `pr-014`, `pr-019`.
-
-## Behauptet
-
-- **Handbeweis für drei Erweiterungen** (`erweiterung/SATZ.md`, `pr-035`). A (Geburten) und B (Latenzzeit) sind inzwischen in Lean. **Modell C**, Ansteckung schon im ersten Stadium,
-  gibt es nur von Hand. Die Konvergenz gilt dort nur unter Bedingung (K), sonst ist sie offen.
-- **Zwei Handbeweise der Vermutung** (`pr-023`, `pr-024`) und die **Numerik** (`numerik/NOTIZ.md`).
+- **Infektionsverläufe** (`infektionsverlauf`, `pr-046`), **Immunstufen** mit der genauen Grenze für eine Stadt (`immunstufen`, `pr-047`), **Sättigung** mit schwächeren Bedingungen (`saettigung`, `pr-052`).
+- **Geschwindigkeit** des Einpendelns (`geschwindigkeit`, `pr-055`), **Impfung** (`impfung`, `pr-056`), **Todesfälle** durch die Krankheit (`todesfaelle`, `pr-057`), Hauptsatz unter schwächerer Bedingung (`hauptsatz`, `hauptsatz-handbeweis`).
+- Ansteckung schon im ersten Stadium (`erweiterung/SATZ.md`, Modell C, `pr-035`) und zwei Handbeweise der Vermutung (`pr-023`, `pr-024`).
 
 ## Offen
 
-- **Runde 5, beides offen:** beliebige Infektionsverläufe und mehrere Immunstufen. Justus will größere Ziele prüfen, bevor eingereicht wird.
-- **Palomar:** Entwurf in Pull Request 36, der technische Umbau pausiert. Einreichen kann nur Justus.
-- Davor liest ein Modell einer anderen Familie Aussage und Beweis gegen (Protokoll, Abschnitt 8). Die Rückmeldung von Gemini betraf nur die Kurzfassung und ersetzt das nicht.
-- Gegenlesen durch einen Mathematiker, Neuheit.
+- **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): **nicht entschieden**, der Angriff ist beendet. Drei Teilsätze, alle gegengelesen und „behauptet“:
+  `vermutung-15` (`pr-073`), `vermutung-15-rest` und `vermutung-15-schwelle` (R0 bis zu einer Grenze zwischen 1 und 2). Was offen bleibt, steht in `vermutung-15-schwelle/STAND.md`.
+- **Mathematik:** Impfung mit Latenzzeit, zwei Immunstufen mit Geburten, zwei Stadien mit κ > γ im Restfall.
+- **Neuheit ist für kein Ergebnis belegt** (`literatur/2026-12-22_kernergebnisse.md`). Der Hauptsatz ist für eine Stadt teilweise bekannt. Für Netze fanden wir nur Sätze unter Zusatzbedingungen.
+  Im Volltext ungelesen und möglicherweise vorwegnehmend: Luo u. a. 2021 (wichtigste Lücke), Lahrouz u. a. 2012, Fan u. a. 2018, Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15: Essak und Boukanjime 2023.
+  Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
+- **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
+- **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Der Palomar-Entwurf (Pull Request 36) wird auf den neuen Hauptsatz umgestellt,
+  die neue Fassung ist noch nicht hochgeladen. Einreichen kann nur Justus.
