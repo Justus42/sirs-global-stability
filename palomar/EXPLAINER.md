@@ -184,7 +184,7 @@ statement with its plain-language form.
 | Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With vaccination and a general infection function too: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
-| Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018 | `threshold_two_stages` |
+| Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |

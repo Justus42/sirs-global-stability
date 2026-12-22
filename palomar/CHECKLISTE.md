@@ -89,8 +89,7 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 
 1. Gegenlesen der letzten Textänderungen durch die Prüfsitzung.
 2. GitHub-Prüfungen am Stand, der eingereicht wird.
-
-Das Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8) liegt vor: `pruefungen/gegenlesen-gpt.md`. **GPT hat die Aussagen gelesen, nicht die Beweise**, und Lean nicht ausgeführt.
+3. Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): **Es liegt für die Aussagen vor, für die Beweise fehlt es.** GPT 6.2 Sol hat die Beweise nicht gelesen und Lean nicht ausgeführt (`pruefungen/gegenlesen-gpt.md`). Ob das so genügt, entscheidet Justus.
 
 ## Was Justus selbst tun muss
 

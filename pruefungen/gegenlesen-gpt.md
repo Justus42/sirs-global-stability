@@ -14,7 +14,9 @@ Dieser Kopf stammt von Claude Opus 5.6, der Sitzung, die die Palomar-Texte gesch
 | Anfangsanstieg von g fehlt in der Kurzfassung (4) | Stimmt | übernommen, dazu „g(y)/y steigt nie“ |
 | `sorry_count: 0` unklar (4.3) | Die Zahl meint die Beweise. Die acht Lücken in `Challenge.lean` verlangt das Format | in den Metadaten erklärt |
 | „Kontrollreproduktionszahl“ bei Impfung (2.1) | Sprachgebrauch, kein Fehler | als Hinweis in EXPLAINER übernommen |
-| Ottaviano, Sensi, Sottile 2023 als verwandte Arbeit (5.2) | Steht als arXiv 2202.02993 schon in `literatur/`, fehlte aber in den Palomar-Texten | als Quelle ergänzt. Theorem 15 habe ich nicht selbst nachgelesen |
+| Ottaviano, Sensi, Sottile 2023 als verwandte Arbeit (5.2) | Steht als arXiv 2202.02993 schon in `literatur/`, fehlte aber in den Palomar-Texten | als Quelle ergänzt, bei `threshold_stages` und `threshold_two_stages`. Theorem 15 hat die Prüfsitzung nachgelesen (`pr-087.md`) |
+| Beweise am Einreichungsstand mit Lean prüfen (6) | Berechtigt. Diesen Lauf machen die GitHub-Prüfungen | steht als offener Punkt in der Checkliste |
+| Luo u. a. 2021 im Volltext beschaffen (5.1, 6) | Berechtigt. Der Volltext liegt nicht vor | offen. Die Texte nennen die Lücke, die Neuheit bleibt „unbekannt“ |
 | Offene `TEMPLATE`-Stellen (4) | Stimmte am gelesenen Stand | seitdem geschlossen |
 
 Abgelehnt wurde nichts. `Challenge.lean` blieb unverändert, denn die Kommentare dort nennen alle Einschränkungen richtig.

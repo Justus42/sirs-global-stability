@@ -336,7 +336,7 @@ alignment:
       module: Challenge
       status: proved
       note: "The recovery rate is the same in all stages of a city."
-    - source: "No source known for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026"
+    - source: "No source known for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023"
       lean: SIRS.threshold_two_stages
       module: Challenge
       status: proved
