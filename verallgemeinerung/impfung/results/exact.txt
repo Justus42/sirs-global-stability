@@ -1,0 +1,6 @@
+identity (2): True
+us * [ (u-s)^2/(us) + (1-1/s)(u-1) ] = s u^2 + (1-3s) u + s^2: True
+discriminant = -(s-1)^2 (4s-1): True
+reduction to the model without vaccination, x', I1', I2', z': [True, True, True, True]
+case nu >= rho: True True
+Re H(i omega) |A + i omega|^2: True

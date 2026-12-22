@@ -1,0 +1,10 @@
+inside 0, outside 3/5: equilibrium residual [0, 0, 0, 0, 0, 0], factors ['5*lambda**3 + 17*lambda**2 + 62*lambda + 60', '5*lambda**3 + 77*lambda**2 + 122*lambda - 60'], positive real roots 1, largest real part 0.3922
+inside 3/20, outside 9/20: equilibrium residual [0, 0, 0, 0, 0, 0], factors ['5*lambda**3 + 17*lambda**2 + 62*lambda + 60', '5*lambda**3 + 62*lambda**2 + 107*lambda - 30'], positive real roots 1, largest real part 0.2449
+inside 9/20, outside 3/20: equilibrium residual [0, 0, 0, 0, 0, 0], factors ['5*lambda**3 + 17*lambda**2 + 62*lambda + 60', '5*lambda**3 + 32*lambda**2 + 77*lambda + 30'], positive real roots 0, largest real part -0.4772
+antisymmetric mode: det = -12*kappa  with kappa = (inside-outside)/(inside+outside)
+t=   0  city 1 (x,y,z) = [10.     4.004  2.   ]  city 2 = [10.  4.  2.]
+t=   5  city 1 (x,y,z) = [10.009  4.002  2.001]  city 2 = [9.991 3.998 1.999]
+t=  10  city 1 (x,y,z) = [10.061  4.012  2.005]  city 2 = [9.94  3.988 1.995]
+t=  15  city 1 (x,y,z) = [10.44   4.084  2.035]  city 2 = [9.579 3.917 1.965]
+t=  20  city 1 (x,y,z) = [13.56   4.617  2.257]  city 2 = [7.366 3.436 1.763]
+t=  30  city 1 (x,y,z) = [5795.811   25.012   11.501]  city 2 = [0.015 0.044 0.037]

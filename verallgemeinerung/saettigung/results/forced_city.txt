@@ -1,0 +1,2 @@
+seed 1, power 1: largest ratio 0.99974, 274 cases counted, best at delta 1.89, F* 0.0122, period 68.7
+seed 2, power 2: largest ratio 49.56156, 238 cases counted, best at delta 53.1, F* 0.232, period 3.67

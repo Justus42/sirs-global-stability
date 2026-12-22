@@ -1,0 +1,5 @@
+row averages ['-1/2', '-1/2']
+for w >= 0 the solution grows per period at least by the factor 332561462.9555893  > 3*10^8: True
+orbit rho = 1: averages of the three row sums [ -22.53  -22.53 -197.47]  average of their maximum 2.76
+  min det P0 1.0  growth exponent of the uv component (exact): trace J2 = 2.0
+orbit rho = 2, P = 1: [  -4.   -200.56 -200.56]   origin, P = 1: [  -4. -201. -201.]

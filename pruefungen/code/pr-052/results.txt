@@ -1,0 +1,61 @@
+$ python3 satz1_exact.py
+dome example: delta = 1063/930  V' = 14569539977757271944739117/285239608132472990100000000 = 0.05107824987261511
+ok     : V' > 0 (exact) in 0 of 1500 networks, 37500 states
+square : V' > 0 (exact) in 133 of 200 networks, 5000 states
+dome   : V' > 0 (exact) in 0 of 300 networks, 7500 states
+kappa  : V' > 0 (exact) in 52 of 200 networks, 5000 states
+$ python3 beispiele_exact.py
+A
+  W 2456/23229  R0 = W g'(0)/gamma = 24560/23229 1.0572990658228938  endemic equilibria: 3  g' > 0 on [0,1]: True
+  y* = 1/10  residual 0  trace < 0: True  det sign: 1  e = 2384/2175  1/(1-y*) = 10/9
+  y* = 1/4  residual 0  trace < 0: True  det sign: -1  e = 1519/1068  1/(1-y*) = 4/3
+  y* = 1/2  residual 0  trace < 0: True  det sign: 1  e = 5144/2581  1/(1-y*) = 2
+B
+  R0 = 169/42 4.023809523809524  endemic equilibria: 1  residual 0  trace 17/105  det 199/420
+C
+  R0 = 200/9  residual 0  e = -13/5  one city: trace -331/225 det 217/450  antisymmetric block: det -17/450
+  (C) holds on (0,1]: True   endemic equilibria of one city: 1
+$ python3 satz5_check.py E
+case T   without the a part: 195514 cities x 250 steps, smallest value/scale -6.43e-18, float < -1e-9: 0, of the 300 lowest negative with 50 digits: 0
+case T   with the a part: 195462 cities x 250 steps, smallest value/scale -3.21e-11, float < -1e-9: 0, of the 300 lowest negative with 50 digits: 0
+case any without the a part: 89652 cities x 250 steps, smallest value/scale -1.00e+00, float < -1e-9: 1640, of the 300 lowest negative with 50 digits: 299
+case any with the a part: 90133 cities x 250 steps, smallest value/scale -9.99e-01, float < -1e-9: 1235, of the 300 lowest negative with 50 digits: 300
+$ python3 satz5_check.py V
+(T) in every city, function of case (T): V' > 0 in 0 of 3000 networks, largest V'/scale -3.44e-05
+violated, function of case (T): V' > 0 in 397 of 3000 networks, largest V'/scale 1.00e+00
+violated, function of case (T'): V' > 0 in 6 of 3000 networks, largest V'/scale 5.10e-01
+(T') in every city, (T) in none, function of case (T'): V' > 0 in 0 of 3000 networks, largest V'/scale -2.35e-06
+$ python3 satz5_check.py X
+function of case (T): V'/J* = 110.505769786 (50 digits), a, p, q, gamma, delta = 1/50 2 0 9 900  c = 0  J* = 2454759549/22727755000
+   x*, y*, z* = 1/100 4455099/454555100 891/9091102   (x, y, z)/(x*, y*, z*) = 217/1000 195/2 2367/500   n = 0.958335531527421
+function of case (T'): V'/J* = 2.34259324225 (exact fraction), a, p, q, gamma, delta = 1/1000 1/10 0 2 20  c = 1000  J* = 4160187999/202210100000
+   x*, y*, z* = 1/100 1980099/202210100 1980/2022101   (x, y, z)/(x*, y*, z*) = 147/10 27/10 1/10   n = 0.1735419843024656
+$ python3 satz5_check.py S
+both violated in every city: 399 of 400 runs end at the equilibrium (relative distance < 1e-6), largest distance 1.5e-06
+$ python3 weitere.py typII
+type II, 2-3 severities, (P) holds: V' > 0 in 0 of 1500 networks, largest V'/scale -9.9e-04
+type II, 2-3 severities, (P) violated (control): V' > 0 in 1310 of 1500 networks, largest V'/scale 1.0e+00
+$ python3 weitere.py eigen
+local stability, theorem 3: positive real part in 0 of 40 climbs, largest real part/smallest diagonal -8.3e-07
+   float gave 4.8e-04, with 60 digits the largest real part is -9.12e-04
+local stability, theorem 4b/5a: positive real part in 0 of 40 climbs, largest real part/smallest diagonal -8.3e-07
+local stability, theorem control: positive real part in 39 of 40 climbs, largest real part/smallest diagonal 2.0e+15
+$ python3 weitere.py paths
+trajectories: two random starts end in the same positive equilibrium (power, plateau with R0 > 1), or infection dies out (R0 < 1): {'power': (300, 300), 'plateau': (300, 300), 'low': (300, 300)}
+$ python3 weitere.py city
+one city under (C): 700 of 700 runs reach the equilibrium; g not monotone in 464 of them
+$ python3 weitere.py X
+f                       0.02             0.1             0.3             0.5             0.7             0.9            0.98           0.998
+x^0.1                   none            none            none            none            none            none            none            none
+x^0.3          [0.705,1.198]   [0.554,0.768]   [0.433,0.516]   [0.375,0.416]   [0.338,0.357]   [0.311,0.316]   [0.302,0.303]   [0.300,0.300]
+x^0.5          [0.876,1.996]   [0.760,1.279]   [0.646,0.860]   [0.586,0.693]   [0.544,0.594]   [0.513,0.527]   [0.503,0.505]   [0.500,0.501]
+x^1            [1.000,3.992]   [1.000,2.558]   [1.000,1.720]   [1.000,1.386]   [1.000,1.189]   [1.000,1.054]   [1.000,1.010]   [1.000,1.001]
+x^2            [1.020,7.984]   [1.100,5.117]   [1.300,3.440]   [1.500,2.773]   [1.700,2.378]   [1.900,2.107]   [1.980,2.020]   [1.998,2.002]
+x^5           [1.020,19.959]  [1.111,12.792]   [1.425,8.600]   [1.937,6.931]   [2.773,5.945]   [4.095,5.268]   [4.804,5.051]   [4.980,5.005]
+x/(1+1x)       [0.980,3.305]   [0.909,1.894]   [0.769,1.105]   [0.667,0.811]   [0.588,0.647]   [0.526,0.541]   [0.505,0.508]   [0.501,0.501]
+x/(1+3x)       [0.943,2.637]   [0.769,1.310]   [0.526,0.656]   [0.400,0.446]   [0.323,0.339]   [0.270,0.274]   [0.254,0.254]   [0.250,0.250]
+x/(1+5x)       [0.909,2.261]   [0.667,1.018]   [0.400,0.469]   [0.307,0.308]            none            none            none            none
+x/(1+10x)      [0.833,1.731]   [0.500,0.664]            none            none            none            none            none            none
+1-exp(-1x)     [0.988,3.534]   [0.944,2.104]   [0.843,1.274]   [0.755,0.948]   [0.679,0.759]   [0.612,0.632]   [0.588,0.591]   [0.583,0.583]
+1-exp(-2x)     [0.974,3.157]   [0.878,1.736]   [0.683,0.929]   [0.538,0.627]   [0.429,0.459]   [0.347,0.353]   [0.319,0.320]   [0.314,0.314]
+1-exp(-3x)     [0.958,2.849]   [0.808,1.444]   [0.536,0.673]   [0.365,0.403]            none            none            none            none

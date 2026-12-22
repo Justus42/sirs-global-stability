@@ -1,0 +1,15 @@
+n = S/S*: ok
+n': ok
+u': ok
+(tau - psi) s' = (ga+d)(de+eta)/(d de + eta (ga+d)): ok
+tau - psi = (de+eta)/T: ok
+E for u>1: ok
+E at D=x: ok
+B, logarithmic part: ok
+B, linear part: ok
+E for u<1, n<1: ok
+E for u<1, n<1 at n=x: ok
+E for u<1, n>1: ok
+E for eps=0: ok
+Theorem 2 formula: ok
+control, wrong weight detected: True
