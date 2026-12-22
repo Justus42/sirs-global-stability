@@ -1,0 +1,2 @@
+(2) -S' = B (sigma v_hat + Q): True
+(1) case q = 1: True
