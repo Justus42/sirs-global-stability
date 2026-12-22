@@ -1,0 +1,3 @@
+sim R0 <= 1: 273 networks, largest relative distance at the end 1.8e-11
+sim R0 > 1: 641 networks, largest relative distance at the end 5.8e-09
+networks violating muS <= muI, muR in some city: 794

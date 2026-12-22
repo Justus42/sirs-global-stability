@@ -1,0 +1,5 @@
+equilibrium x* = 0.2, y* = 400.0020, F* = 2000.030
+input phi = 1.0 for 50.0 time units, then 0.001 for 10.0, repeated
+exponentials: mean h(phi) = 0.984793, mean h(v) = 2.359635, difference -1.374843
+Runge-Kutta: mean h(v) = 2.359635, return error 1.1e-10
+control, phi around the equilibrium (2, 0.5): difference must be positive: 0.248830

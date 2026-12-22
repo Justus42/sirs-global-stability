@@ -1,0 +1,1 @@
+zero: 10296 networks, 20592000 states, networks with V' > 0: 0, largest relative V': -2.6e-02
