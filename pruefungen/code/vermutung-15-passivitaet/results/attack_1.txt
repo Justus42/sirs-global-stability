@@ -1,0 +1,10 @@
+(a): 501 parameter sets, violated in 0
+(b): 131 parameter sets, violated in 0
+control: (a) with sqrt(R0) ten times the bound: 472 parameter sets, violated in 470
+control: (b) with sqrt(R0) ten times the bound: 124 parameter sets, violated in 74
+control: rest, function of theorem 1 with form (*), q = 1: 274 parameter sets, violated in 274
+control: rest, one weight divided by four: 274 parameter sets, violated in 48
+kappa >= 1, large R0: 544 parameter sets, violated in 0
+kappa >= 1, small R0: 502 parameter sets, violated in 0
+nu >= 1, c1 <= 0: 887 parameter sets, violated in 0
+rest, function of pull request 56: 274 parameter sets, violated in 0
