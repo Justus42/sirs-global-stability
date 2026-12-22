@@ -1,0 +1,5 @@
+rate sets 2124, exactly on the limit 1080, S0 verified exactly in all of them; no rounded S0 found: 0
+theorem, q = 0: V' >= 0 (exact) in 0 of 2124, largest relative value -1.2e-06
+theorem, q = 1: V' >= 0 (exact) in 0 of 2124, largest relative value -1.8e-05
+theorem, q = random: V' >= 0 (exact) in 0 of 2124, largest relative value -2.7e-04
+control, q = 1, R0-1 twenty times the limit: V' >= 0 (exact) in 1183 of 2124, largest relative value 9.0e-01
