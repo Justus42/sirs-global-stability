@@ -92,11 +92,11 @@ Erledigt:
 - [x] Letzte Textänderungen von der Prüfsitzung gelesen, bestanden (`pruefungen/pr-087.md`, Kopf `b882962`).
 - [x] Alle Klartexte zu den Lean-Sätzen nennen den Status geprüft und das Urteil dazu.
 - [x] Sätze zur eigenen Rolle von Justus gelesen und bestätigt.
+- [x] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): GPT 6.2 Sol hat alle acht Aussagen gelesen (`pruefungen/gegenlesen-gpt.md`) und den Handbeweis des Hauptsatzes nachgerechnet (`pruefungen/gegenlesen-hauptsatz.md`). Nicht gelesen hat es die Lean-Beweise und die Handbeweise der übrigen Sätze, und Lean lief dort nicht. Justus hat dem Umfang am 22. Dezember 2026 zugestimmt.
 
 Offen:
 
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
-- [x] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): GPT 6.2 Sol hat alle acht Aussagen gelesen (`pruefungen/gegenlesen-gpt.md`) und den Handbeweis des Hauptsatzes nachgerechnet (`pruefungen/gegenlesen-hauptsatz.md`). Nicht gelesen hat es die Lean-Beweise und die Handbeweise der übrigen Sätze, und Lean lief dort nicht. Justus hat dem Umfang am 22. Dezember 2026 zugestimmt.
 
 ## Was Justus selbst tun muss
 

@@ -26,7 +26,7 @@ infects city *i*. Gatti and Como (2026) conjectured that this model always settl
 called *groups*. For models with several groups it keeps coming up. Lin and So (1993) called it an outstanding open problem.
 Tang, Teng and Jiang (2015) and Li and others (2026) prove convergence under additional conditions and leave open whether it
 holds without them. If a model always settles, its long-term level follows from the equations of the equilibrium
-alone, whatever the start.
+alone, and not from how the infection started.
 
 ## The main theorem
 
