@@ -16,7 +16,8 @@ stable, and every outbreak converges to it. The two main results are:
   death rates. It contains the conjecture.
 - **Two stages of immunity, but not three** (`SIRS.ImmuneStages.thresholdTheorem`): without births and deaths, the
   result still holds if immunity is lost in two successive stages. With three stages it fails in general: there is an
-  explicit example with a single population whose endemic equilibrium is not stable.
+  explicit example with a single population whose endemic equilibrium is not stable. For a single population this
+  boundary has long been known; only the network version might be new.
 
 There are also Lean proofs for the basic model, for SIRS with births and deaths, for a latent period (SEIRS), and for
 two infectious stages under a condition on the recovery rates. The proofs were written by AI and reviewed by separate

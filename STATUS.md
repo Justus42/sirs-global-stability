@@ -6,6 +6,7 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 5 von 12 l
 
 1. **Der gemeinsame Hauptsatz:** Das ganze Schwellenverhalten gilt in einem Netzmodell mit Geburten, drei Sterberaten, Impfung und Sättigung zugleich. Die Vermutung von Gatti und Como ist darin enthalten.
 2. **Die Grenze bei den Immunstufen:** Mit zwei Stufen gilt der Satz in jedem Netz (ohne Geburten). Mit drei Stufen ist er im Allgemeinen falsch, schon in einer Stadt.
+   **Für eine Stadt ist diese Grenze seit Langem bekannt.** Neu sein könnte nur die Aussage für Netze: Zwei Stufen reichen auch bei beliebig vielen verbundenen Städten.
 
 „Schwellenverhalten“ heißt: Bei R0 ≤ 1 stirbt die Infektion aus. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin.
 
@@ -36,7 +37,8 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
 - **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): **nicht entschieden**, der Angriff ist beendet. Drei Teilsätze, alle „behauptet“:
   der erste (`vermutung-15`, `pr-073`) und der zweite (`vermutung-15-rest`) sind gegengelesen, der dritte (R0 bis zu einer Grenze zwischen 1 und 2) ist in Prüfung. Die Dateien zum zweiten und dritten folgen.
 - **Mathematik:** Impfung mit Latenzzeit, zwei Immunstufen mit Geburten, zwei Stadien mit κ > γ im Restfall.
-- **Neuheit ist für kein Ergebnis belegt.** Im Volltext ungelesen und möglicherweise vorwegnehmend: Luo u. a. 2021, Fan u. a. 2018, Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15: Essak und Boukanjime 2023.
+- **Neuheit ist für kein Ergebnis belegt** (`literatur/2026-12-22_kernergebnisse.md`). Der Hauptsatz ist für eine Stadt teilweise bekannt. Für Netze fanden wir nur Sätze unter Zusatzbedingungen.
+  Im Volltext ungelesen und möglicherweise vorwegnehmend: Luo u. a. 2021 (wichtigste Lücke), Lahrouz u. a. 2012, Fan u. a. 2018, Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15: Essak und Boukanjime 2023.
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
 - **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Der Palomar-Entwurf (Pull Request 36) wird auf den neuen Hauptsatz umgestellt,
