@@ -1,7 +1,20 @@
 # Zwei Immunstufen in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Kein Mathematiker hat das gelesen.
+Eine zweite Sitzung hat den Stand `5be9da3` geprüft, Urteil „bestanden“ (`pruefungen/pr-062.md`). Die Lean-Dateien sind seitdem unverändert. Was danach zur Literatur geändert wurde, hat sie nicht gelesen.
 Der Handbeweis für R0 > 1 steht in `verallgemeinerung/immunstufen/SATZ.md`, Satz 1 (Pull Request 47, geprüft in `pruefungen/pr-047.md`, Pull Request 51, Status dort ebenfalls behauptet).
+
+## Was bekannt ist
+
+> Für eine Stadt ist bekannt, dass das endemische Gleichgewicht bei einer oder zwei Immunstufen global stabil ist und dass ab drei Stufen Schwingungen möglich sind (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981;
+> Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem stark zusammenhängenden Netz mit beliebigen Raten genügen, und geben eine Lyapunov-Funktion an.
+
+- **Die Grenze zwischen zwei und drei Stufen ist also keine neue Entdeckung.** Das Gegenbeispiel unten bestätigt ein bekanntes Phänomen, mit ganzen Zahlen und in Lean.
+- **Bei einer Stadt ist sogar mehr bekannt als hier:** Theorem 6.1 bei Thieme und van den Driessche gilt für zwei Stufen auch mit Geburten und Todesfällen. Unser Satz hat keine.
+- **Neu sein könnte nur, dass zwei Stufen auf jedem Netz genügen**, dazu die Funktion V und der Beweis in Lean. Dazu wurde nichts gefunden. Das ist kein Nachweis von Neuheit.
+- **Quellenlage:** Die beiden Arbeiten von 1981 sind **nur aus zweiter Hand** bekannt, über andere Arbeiten. Die Arbeit von 1999 hat der Literatur-Thread in der Autorenfassung gelesen.
+
+Fundstellen, Suchweg und Lücken: `literatur/2026-12-22_kernergebnisse.md`, Abschnitt 2.
 
 ## Satz
 
@@ -112,11 +125,11 @@ y' = β x y − γ y,   z₁' = γ y − δ₁ z₁,   z₂' = δ₁ z₁ − δ
 Beweis: Eine quadratische Form mit ganzen Zahlen wächst nahe am Gleichgewicht mindestens wie e^(t/1000) (`growing_le`). Eigenwerte kommen nicht vor.
 
 **Nicht gezeigt:** dass es genau zwei Eigenwerte mit positivem Realteil gibt (Satz 2 (i)), dass fast kein Verlauf ins Gleichgewicht läuft (Satz 2 (ii)), dass überhaupt einer nicht dorthin läuft,
-und dass es dauerhaft schwingt. Dass mehrere Immunstufen Schwingungen erzeugen können, dürfte lange bekannt sein (`SATZ.md`, Abschnitt 7).
+und dass es dauerhaft schwingt. Dass ab drei Immunstufen Schwingungen möglich sind, ist seit 1981 bekannt (siehe oben, „Was bekannt ist“).
 
 ## Offen und Lücken
 
-- **Geburten und Todesfälle (μ_i > 0) sind offen.** Gleichgewichte und R0 ≤ 1 gingen vermutlich ohne Mühe mit (nicht ausgeführt). Bei R0 > 1 trägt die Funktion V nicht einfach herüber: Von Hand bleibt ein gemischtes Glied mit
+- **Geburten und Todesfälle (μ_i > 0) sind hier für Netze offen.** Für eine Stadt ist der Fall bekannt (Thieme, van den Driessche 1999, Theorem 6.1). Gleichgewichte und R0 ≤ 1 gingen vermutlich ohne Mühe mit (nicht ausgeführt). Bei R0 > 1 trägt die Funktion V nicht einfach herüber: Von Hand bleibt ein gemischtes Glied mit
   (x/x* − 1)(z₂/z₂* − 1) übrig. Eine kurze Rechnung (Gleitkomma, eine Stadt, je 1.500 zufällige Ratensätze, nur Hinweis, Skript nicht abgelegt) fand für drei naheliegende Gewichte von G(x) jeweils viele Zustände mit V' > 0.
   Als Kontrolle ergab das Gewicht aus dem Satz bei μ = 0 keinen einzigen. Das spricht gegen diese Gewichte, nicht gegen den Satz mit Geburten.
 - Satz 3 und 4 aus `SATZ.md` und das Zwei-Städte-Beispiel sind nicht formalisiert.
