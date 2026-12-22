@@ -1,0 +1,5 @@
+own share 0: equilibrium exact, 6x6 characteristic polynomial = [5, 17, 62, 60] * [5, 77, 122, -60] / 25, positive root in [0.392231144, 0.392231145]
+own share 1/4: equilibrium exact, 6x6 characteristic polynomial = [5, 17, 62, 60] * [5, 62, 107, -30] / 25, positive root in [0.244927097, 0.244927098]
+own share 3/4: equilibrium exact, 6x6 characteristic polynomial = [5, 17, 62, 60] * [5, 32, 77, 30] / 25, all roots have negative real part: True
+antisymmetric determinant = -12 kappa at 5 values (it is affine in kappa)
+force of infection at an infected equilibrium is forced to be 12/5 -> y of the other city 4

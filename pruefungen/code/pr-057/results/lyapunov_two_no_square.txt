@@ -1,0 +1,1 @@
+two no_square: 9000000 evaluations, NEGATIVE, relative size -4.50e-02 at [1.7536, 0.0, -2.3098, -0.7117, 6.5727, 4.9311, 1.8697]

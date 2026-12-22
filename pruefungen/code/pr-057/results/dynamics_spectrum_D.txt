@@ -1,0 +1,1 @@
+spectrum D: 25000 networks, eigenvalue with positive real part in 24107, largest real part / norm 1.34e-01

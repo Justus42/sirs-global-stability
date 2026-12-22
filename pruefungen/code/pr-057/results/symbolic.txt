@@ -1,0 +1,45 @@
+ok    equilibrium: delta z* = q J*
+ok    (1) n
+ok    (1) n'
+ok    (1) u'
+ok    1 - theta - phi - m = (delta+eta)/T
+ok    (1-theta-phi-m) sigma
+ok    step 1, city
+ok    step 1, edge (telescopes when row sums = column sums)
+ok    step 1, split of -ln p
+ok    step 2, E
+ok    step 2, end 1/D = 1/X
+ok    step 2, B for u <= e^sigma
+ok    step 2, B for u >= e^sigma
+ok    step 2, last inequality
+ok    step 3, E
+ok    step 3, end 1/n = 1/X
+ok    step 4, E
+ok    step 4, derivative in n
+ok    step 4, n = X
+ok    step 4, n = X, derivative in p
+ok    step 4, n = X, p = 1/theta
+ok    step 4, n = 1, linear in theta
+ok    step 4, theta = 0
+ok    step 4, theta = 1/p
+ok    step 4, theta = 1, derivative in u
+ok    step 4, theta = 1, u = p
+ok    step 5, u = 1 (branch u < 1, n > 1)
+ok    step 5, u = 1 (branch n < 1)
+ok    step 6, E
+ok    B, N'
+ok    B, x'
+ok    B, y'
+ok    B, z'
+ok    Theorem 2, V' = coupling - Y (coupling includes +J ln p)
+ok    Theorem 2, stationary point in p
+ok    Theorem 2, minimum
+ok    Theorem 2, 1 - kappa(1-u)
+ok    B linearised
+ok    C, gain H
+ok    I, gain (a = 0)
+ok    C, F(1-q)
+ok    C, real part squared
+ok    one city, model I, quadratic function
+control, sign error in step 3 detected: True
+43 of 43 identities hold
