@@ -227,7 +227,7 @@ V = Σ c[G(x) + G(y) + Ψ] fällt. Einmal war die Reserve sehr klein. Eine Forme
 Wie Modell I, aber mit b(x + y + z) statt Λ und mit **b > μ**, also mehr Geburten als natürlichen Todesfällen. Für b ≤ μ gibt es bei d > 0 kein Gleichgewicht mit Infizierten, weil N' = (b − μ)N − d y < 0 wäre.
 
 **Was „Nein“ hier heißt:** Bei b > μ gibt es keinen krankheitsfreien Gleichgewichtszustand mit Einwohnern, die übliche Definition von R0 greift also nicht. Die Frage „bei R0 > 1“ lässt sich für Modell D so nicht stellen.
-Gezeigt ist genau: Es gibt genau ein Gleichgewicht mit Infizierten, und es ist instabil.
+Gezeigt ist genau: Im folgenden Beispiel gibt es genau ein Gleichgewicht mit Infizierten, und es ist instabil.
 
 Zwei gleiche Städte, b = 2, μ = 1, d = 4, γ = 1, δ = 1, Ansteckung nur durch die andere Stadt: f_1 = (3/5) y_2, f_2 = (3/5) y_1.
 
