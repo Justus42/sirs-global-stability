@@ -6,6 +6,7 @@ export OPENBLAS_NUM_THREADS=1
 P=${PYTHON:-python3}
 $P cases.py > results/cases.txt &
 $P identities.py > results/identities.txt &
+$P open_list.py > results/open_list.txt &
 wait
 for s in 1 2 3 4; do $P attack.py $s 28 > results/attack_$s.txt & done
 wait
