@@ -53,6 +53,32 @@ theorem mixed_globallyStable : GloballyStable mixed ∧ GlobalExistence mixed :=
   ⟨twoCity_globallyStable mixed_valid mixedEq_isEndemic mixed_condition,
     Params.globalExistence mixed_valid.nonneg⟩
 
+/-- Two different cities with fast loss of immunity: `W = [[1, 2], [3, 1]]`, `γ = δ = (3/2, 2)`. -/
+noncomputable def fast : Params (Fin 2) := ⟨!![1, 2; 3, 1], ![3 / 2, 2], ![3 / 2, 2]⟩
+
+theorem fast_valid : fast.Valid where
+  irreducible := isIrreducible_of_pos fun i j => by fin_cases i <;> fin_cases j <;> norm_num [fast]
+  γ_pos i := by fin_cases i <;> norm_num [fast]
+  δ_pos i := by fin_cases i <;> norm_num [fast]
+
+theorem fast_one_lt_R0 : 1 < fast.R0 := by
+  have hmem : (2 : ℂ) ∈
+      spectrum ℂ ((Matrix.diagonal (fun i => (fast.γ i)⁻¹) * fast.W).map (algebraMap ℝ ℂ)) := by
+    rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not,
+      Matrix.det_fin_two]
+    norm_num [fast, Matrix.algebraMap_matrix_apply]
+  have hle : ‖(2 : ℂ)‖ₑ ≤ fast.R0 := by
+    rw [Params.R0, spectralRadius_eq_of_unital]
+    exact le_iSup₂ (f := fun (k : ℂ) _ => ‖k‖ₑ) (2 : ℂ) hmem
+  refine lt_of_lt_of_le ?_ hle
+  rw [← ofReal_norm]
+  norm_num
+
+/-- These rates satisfy all hypotheses of `twoCity_globallyStable_of_rates`. -/
+theorem fast_globallyStable : GloballyStable fast ∧ GlobalExistence fast :=
+  twoCity_globallyStable_of_rates fast_valid fast_one_lt_R0 fun i => by
+    fin_cases i <;> norm_num [fast]
+
 end Examples
 
 end SIRS
