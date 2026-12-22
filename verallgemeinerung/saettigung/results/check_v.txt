@@ -1,0 +1,4 @@
+convex      seed 4: 6861 networks, 10291500 states, V' > 0 in 6276 networks, largest V'/size 1.00e+00, formula error 1.4e-10
+linear      seed 3: 7520 networks, 11280000 states, V' > 0 in 0 networks, largest V'/size -6.62e-14, formula error 1.7e-10
+power       seed 2: 6965 networks, 10447500 states, V' > 0 in 0 networks, largest V'/size -4.27e-13, formula error 1.2e-11
+saturating  seed 1: 6863 networks, 10294500 states, V' > 0 in 0 networks, largest V'/size -6.47e-14, formula error 6.1e-12

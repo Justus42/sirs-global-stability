@@ -1,0 +1,8 @@
+b*chat >= 1: E < 0 for 0 of 1500 parameter draws (16525735 states, 10 decided with 60 digits)
+control: b*chat = 0.05: E < 0 for 626 of 1500 parameter draws (17265034 states, 1865 decided with 60 digits)
+g saturating, any increasing f, any death rates > 0: unstable in 0 of 40000, largest real part/size -6.28e-11
+control: elasticities up to 3: unstable in 6740 of 10000, largest real part/size 7.87e-01
+(T) or (T') in each city: V' > 0 in 0 of 4000 networks, largest V'/size -3.61e-07, networks with a city outside (T) and one outside (T'): 50
+neither holds in some city: V' > 0 in 0 of 4000 networks, largest V'/size -2.20e-06, networks with a city outside (T) and one outside (T'): 4000
+control: (T) or (T'), but without the n part of W: V' > 0 in 505 of 4000 networks, largest V'/size 1.00e+00, networks with a city outside (T) and one outside (T'): 53
+neither (T) nor (T') in any city: 250 of 250 end at the equilibrium; others []
