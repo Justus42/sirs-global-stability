@@ -1,7 +1,7 @@
 # Zwei Städte mit gekoppeltem Logarithmus
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Kein Mathematiker hat das geprüft.
-Lean: siehe Abschnitt 9.
+Stand 22.12.2026, Claude Opus 5.6. Satz 1 und Satz 2: geprüft nach Abschnitt 4 des Protokolls
+(`pruefungen/pr-010.md`). Alles andere: **behauptet**. Kein Mathematiker hat das gelesen. Lean: siehe Abschnitt 9.
 
 **Antwort auf die Auftragsfrage:** Ja. Die Funktion von Gatti und Como lässt sich mit einer kleinen Änderung
 der Gewichte auf W nicht vom Rang eins **und** γ_1 ≠ γ_2 erweitern. Ein Strafterm für y_1/y_2 ist nicht nötig.
@@ -21,7 +21,13 @@ P_i = p_i x_i*,    k_i = δ_i (γ_i + δ_i)/γ_i
 ```
 
 p ist der linke Eigenvektor zu diag(x*) W − diag(γ), also Σ_i P_i W_ij = γ_j p_j. Daraus folgt
-P_1 m_1 + P_2 m_2 = γ_1 − γ_2. Sind alle W_ij > 0, gilt m_1 = m_2 = 0 genau dann, wenn W Rang eins hat und γ_1 = γ_2 ist.
+P_1 m_1 + P_2 m_2 = γ_1 − γ_2.
+
+**Achtung, W_11 > 0 und W_22 > 0:** Das Modell erlaubt W_ii = 0, die Bedingungen B0 und B aber nicht. B0 verlangt b_ij > 0 für alle
+i, j. In B hat a_i² in der Form F_i den Faktor b_ii (η A_i + μ_i), der bei W_ii = 0 null ist, dann ist (B1) unerfüllbar.
+Die Sätze bleiben dort richtig, sagen aber nichts. Das liegt am Beweisweg, nicht nachweislich an V.
+
+Sind alle W_ij > 0, gilt m_1 = m_2 = 0 genau dann, wenn W Rang eins hat und γ_1 = γ_2 ist.
 
 **Die Funktion.** Für Zahlen μ_1, μ_2 < 1 sei λ_i = 1 − μ_i und h(y) = p_1 y_1 + p_2 y_2, also h* = 1:
 
@@ -54,7 +60,7 @@ Gesucht sind drei Zahlen μ_1 < 1, μ_2 < 1 und 0 < η < 1. Sie sind frei wählb
 A_i = λ_i/P_i, K_i = A_i k_i, σ = η/(1 − η), c = max(0, λ_2 m_2 − λ_1 m_1).
 
 **(B1)** Für j = 1 und j = 2 ist diese quadratische Form in (a_1, a_2, ζ_1, ζ_2) positiv definit
-(je vier Unterdeterminanten > 0), mit G = a_1 + a_2 + ζ_1 + ζ_2 und v = θ G − a_1 − ζ_1:
+(gleichwertig: die vier führenden Hauptminoren ihrer symmetrischen Matrix sind > 0), mit G = a_1 + a_2 + ζ_1 + ζ_2 und v = θ G − a_1 − ζ_1:
 
 ```
 F_j = Σ_i [ η A_i b_ij a_i² + K_i ζ_i² + G (b_ij − λ_i I_i) a_i + v λ_i m_i a_i ]
@@ -67,7 +73,10 @@ r_1 = θ − σ w_l, r_2 = 1 − θ + σ w_l:
 Σ_i [ L_i r_i − L_i²/(4 K_i) ] > c σ² w_l²
 ```
 
-Das sind zwölf Zahlen, die positiv sein müssen (acht Unterdeterminanten, vier Ungleichungen).
+Das sind zwölf Zahlen, die positiv sein müssen (acht Hauptminoren, vier Ungleichungen). Nachrechenbar ist B also zu **gegebenen**
+μ_1, μ_2, η und gegebenem Gleichgewicht. Wie man die drei Zahlen aus den Raten bekommt, sagt der Satz nicht; hier werden sie
+gesucht. Eine erfolglose Suche beweist nicht, dass es sie nicht gibt.
+
 **Gilt B, dann ist V' < 0 in jedem Zustand mit y_1, y_2 ≥ 0 und y ≠ 0 außer im Gleichgewicht.**
 
 ## 4. Beispiele
@@ -106,12 +115,13 @@ Aus x + y + z = 1 folgen G = a_1 + a_2 + ζ_1 + ζ_2 und v = θ G − a_1 − ζ
 Der Anteil p_1 y_1/h = θ + w liegt in [0, 1], also w in [−θ, 1 − θ].
 
 **Schritt 2, Satz 1.** Mit μ_i I_i = κ und M = max |m_l|: Aus κ ≤ k_i/(4 P_i) und λ_i ≥ 1/2 folgt K_i ≥ 2κ, also ist
-Σ K_i ζ_i² + κ G (a_1 + a_2) ≥ κ G²/2 + κ (ζ_1² + ζ_2²). Die m-Terme sind höchstens
+Σ K_i ζ_i² + κ G (a_1 + a_2) ≥ κ G²/2 + κ (ζ_1² + ζ_2²). Die m-Terme sind (wegen λ_i ≤ 1) höchstens
 M (|G| + |v|)(|a_1| + |a_2|) ≤ M (3 G² + 4 v² + 2 (ζ_1² + ζ_2²)), und stets gilt
-v² ≤ 3 h (a_1² + a_2²) + (3/2)(G² + ζ_1² + ζ_2²): für h ≥ 1/2 aus der Formel für v, für h < 1/2 wegen |v| ≤ h ≤ G.
+v² ≤ 3 h (a_1² + a_2²) + (3/2)(G² + ζ_1² + ζ_2²): für h ≥ 1/2 als Mittel der beiden
+Abschätzungen aus v = θ G − a_1 − ζ_1 und v = −(1 − θ) G + a_2 + ζ_2, mit θ² + (1 − θ)² ≤ 1; für h < 1/2 wegen |v| ≤ h ≤ G.
 Zusammen höchstens M (9 G² + 8 (ζ_1² + ζ_2²) + 12 h (a_1² + a_2²)). Dafür reichen 18 M < κ und 24 M P_i < b_ij.
 
-**Schritt 3, Satz 2.** *Fall h ≥ η:* Ersetze h im ersten Term von (1) durch η. Bei festem (a, ζ) ist der Rest affin in w und an den
+**Schritt 3, Satz 2.** *Fall h ≥ η:* Ersetze h im ersten Term von (1) durch η. Das verkleinert ihn, weil (W y)_i = h (I_i + w m_i) ≥ 0 ist. Bei festem (a, ζ) ist der Rest affin in w und an den
 Enden w = 1 − θ und w = −θ gleich F_1 und F_2. *Fall h < η:* Lass den ersten Term weg und setze v = τ G mit G = 1 − h > 0. Dann
 liegt τ = h w/(1 − h) zwischen σ w_2 und σ w_1. Das Minimum über ζ ist eine Funktion von (w, τ), die nach Abzug von c τ² in jeder der beiden Variablen einzeln
 konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das ist (B2).
@@ -120,9 +130,26 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 
 - **Minimum:** V ist im Gleichgewicht null und sonst in jedem Zustand mit h > 0 positiv, weil λ_i > 0 ist.
 - **Beide Städte nahe y = 0:** h → 0, also V → ∞.
-- **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0. Ein Verlauf bleibt
-  deshalb in {V ≤ V(Start)}, dort ist h ≥ const > 0, und V' verschwindet nur im Gleichgewicht. LaSalle und eine
-  Persistenzaussage je Stadt werden voraussichtlich nicht gebraucht. Dieser Schritt ist **nicht ausgeführt** und nicht Teil der Behauptung.
+- **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0.
+
+**Satz 3 (Folgerung, behauptet).** Voraussetzungen, vollständig:
+
+1. Zwei Städte, W nichtnegativ und irreduzibel (W_12 > 0, W_21 > 0), alle γ_i, δ_i > 0.
+2. e = (x*, y*, z*) ist ein endemisches Gleichgewicht: zulässig (alle Anteile ≥ 0), stationär, y* ≠ 0.
+3. Es gilt B0, oder es gilt B für irgendwelche μ_1, μ_2 < 1 und 0 < η < 1.
+
+Dann ist e das einzige endemische Gleichgewicht, und **jede Lösung mit zulässigem Start und y(0) ≠ 0 läuft gegen e**. Es genügt, wenn
+anfangs nur eine Stadt infiziert ist. Eine Lösung zu jedem zulässigen Start gibt es für alle t ≥ 0, sie ist eindeutig und bleibt
+zulässig; das ist in `stufe1/konvergenz/SATZ.md`, Satz 1, bewiesen und keine Annahme. R0 > 1 kommt nicht vor. e muss gegeben
+sein, weil B0 und B davon abhängen.
+
+**Zusatz (bekannter Fall, Kontrolle).** Ist W_ij = u_i v_j mit u, v > 0, γ_1 = γ_2 und R0 > 1, dann gilt dasselbe, ohne dass über
+das Gleichgewicht etwas vorausgesetzt wird. Das ist Proposition 2 von Gatti und Como für zwei Städte.
+
+*Beweis.* Satz 4 aus `stufe1/konvergenz/SATZ.md` mit G = {zulässig, y ≠ 0}, L = V, D = V'. Auf G ist h > 0, also sind V und V' dort stetig,
+V' ist die echte Ableitung, V hat in e ein strenges Minimum, und V' < 0 außer in e (Satz 1, Satz 2). Aus V ≤ c folgt
+h ≥ exp(−c − 1) (hier ist h* = 1). Die zulässigen Zustände mit dieser Schranke sind kompakt und liegen in G.
+In Lean ist `log 0 = 0`, V hat dort bei y = 0 also einen endlichen Scheinwert. Deshalb gehört y = 0 nicht zu G, und h > 0 wird überall mitgeführt.
 
 ## 7. Eigene Widerlegungsversuche (Hinweis, kein Beleg)
 
@@ -133,7 +160,9 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 - 60 Zufallssysteme mit B, jeweils mit den Gewichten, die B am knappsten erfüllen: kein Zustand mit V' ≥ 0. Abgedeckt sind y nahe 0 gemeinsam und einzeln
   (bis 10⁻¹⁰), eine Stadt genau bei 0, z nahe z*, Umgebung des Gleichgewichts, danach lokale Optimierung.
 - Reichweite bei allgemeinen Zufallsraten (je 120, R0 > 1,05): B in 41 („moderate“), 14 („wide“), 1 („slow“). Die Bauform selbst,
-  ohne B, in 51, 19 und 1. B verliert also wenig. Bei langsamem Immunitätsverlust fern vom Rang eins trägt die Bauform kaum.
+  ohne B, auf dem Suchgitter in 51, 19 und 1. Der Gegenspieler hat mehr Fälle gerechnet
+  (`gegenspieler/runde-02-gekoppelt.md`): B0 in 0 von 6.000 Zufallsfällen, B in 39 %, 13 % und 0,6 % von je 2.000, und durch B
+  gehen bis zu 25 %, 40 % und 77 % der Fälle verloren, in denen die Bauform trägt. Bei langsamem Immunitätsverlust fern vom Rang eins trägt die Bauform kaum.
 - Vergleich mit dem klassischen Satz aus `stufe1/klassisch/` (`overlap.py`, je 120 Systeme, Untergrenzen für „gekoppelt“):
 
   | Raten | beide | nur klassisch | nur gekoppelt | keiner |
@@ -151,8 +180,8 @@ Python 3 mit numpy und scipy. `python check_exact.py` (1 s), `python compare_cla
 
 ## 9. Lean
 
-Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Ob das als geprüft gilt, entscheidet
-der Prüfer nach Abschnitt 4 des Protokolls.
+Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Satz 3 ist noch nicht
+von einer anderen Sitzung geprüft.
 
 | Klartext | Lean |
 |---|---|
@@ -161,11 +190,29 @@ der Prüfer nach Abschnitt 4 des Protokolls.
 | „V' < 0 in jedem Zustand mit y ≥ 0, y ≠ 0 außer im Gleichgewicht“ | `CoupledStrictlyDecreasing` |
 | Gleichung (1) | `CoupledTheorem.lean`: `coupledVdot_eq` |
 | Bedingung B0, Satz 1 | `CondB0`, `strictlyDecreasing_of_condB0` |
-| Bedingung B, Satz 2 (B1 als „Form positiv definit“, nicht über Unterdeterminanten) | `CondB`, `strictlyDecreasing_of_condB` |
+| Bedingung B, Satz 2 (B1 als „Form positiv definit“, nicht über Hauptminoren) | `CondB`, `strictlyDecreasing_of_condB` |
 | λ_i > 0, also alle Gewichte positiv | `weights_pos`, `weights_pos_of_κ` |
 | P_1 m_1 + P_2 m_2 = γ_1 − γ_2 | `m_eq_γ` |
 | Bekannter Rang-eins-Fall mit γ_1 = γ_2 (bekannt, Gatti und Como) | `condB0_of_rankOne`, `strictlyDecreasing_of_rankOne` |
+| Satz 3 | `CoupledConvergence.lean`: `tendsto_of_condB0`, `tendsto_of_condB`, `globallyStable_of_condB0`, `globallyStable_of_condB` |
+| Allgemein: „gekoppeltes V sinkt“ gibt Konvergenz, beliebig viele Städte | `tendsto_of_coupledStrictlyDecreasing` |
+| Schranke h ≥ h* exp(−c/h* − 1) aus V ≤ c | `exists_lower_bound_h` |
+| Zusatz zum bekannten Rang-eins-Fall mit R0 > 1 | `globallyStable_of_rankOne` |
+| Satz 3 für E1, E2, E3 | `ex1_globallyStable`, `ex2_globallyStable`, `ex3_globallyStable` |
 | E1, E2 (Bedingung B), E3 (Bedingung B0), je mit R0 > 1, det W ≠ 0, γ_1 ≠ γ_2 | `CoupledExamples.lean` |
 
-**Nicht in Lean:** dass die klassische Bauform bei E2 versagt (nur exakte Rechnung), dass die Bedingungen auf offenen Mengen
-gelten, und die Folgerung „jeder Verlauf läuft ins Gleichgewicht“. Das endemische Gleichgewicht ist eine Voraussetzung der Sätze.
+**Nicht in Lean:**
+
+- Die klassische Bauform versagt bei E2 (nur exakte Rechnung, vom Prüfer und vom Gegenspieler unabhängig bestätigt).
+- Die Bedingungen gelten auf offenen Mengen.
+- „m_1 = m_2 = 0 genau dann, wenn W Rang eins hat und γ_1 = γ_2 ist“. In Lean steckt nur: Aus Rang eins und γ_1 = γ_2 folgt m = 0,
+  innerhalb des Beweises von `condB0_of_rankOne`.
+- „Form positiv definit“ ist gleichwertig zu „vier führende Hauptminoren > 0“. Der Prüfer hat das in
+  `pruefungen/code/pr010_plain.lean` (`condB_iff`) bewiesen, außerhalb von `lean/`.
+- Für μ = 0, Rang eins und γ_1 = γ_2 ist V bis auf einen Faktor die Funktion von Gatti und Como.
+- B0 und B sind bei W_ii = 0 unerfüllbar.
+- Der Satz in `stufe1/klassisch/` deckt E1 ab, E2 nicht (exakte Rechnung).
+- Alle Angaben zur Reichweite (Abschnitt 7) und zur Neuheit.
+
+Das endemische Gleichgewicht ist eine Voraussetzung der Sätze 1 bis 3. Dass es bei R0 > 1 eines gibt, ist in
+`lean/SIRS/Dynamics/Equilibrium.lean` bewiesen. Es muss aber bekannt sein, um B0 oder B nachzurechnen.
