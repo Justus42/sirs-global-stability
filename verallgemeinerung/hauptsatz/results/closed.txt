@@ -1,0 +1,1 @@
+closed: 46883 networks, 70324500 states, networks with V' > 0: 0, largest relative value 0.0e+00

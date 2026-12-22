@@ -1,0 +1,1 @@
+outside: 46691 networks, 70036500 states, networks with V' > 0: 2170, largest relative value 1.0e+00
