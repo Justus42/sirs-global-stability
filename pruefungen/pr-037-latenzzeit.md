@@ -55,7 +55,7 @@ Randfälle:
 
 ## 4. Fassung ohne Definitionen des Repos
 
-`pruefungen/code/pr037_latenz_eigene_fassung.lean`, Satz `latenz_schwellensatz`. Baut am geprüften Commit, gleiche drei Axiome. Die Aussage benutzt nur Mathlib:
+`pruefungen/code/pr037_latenz_eigene_fassung.lean.txt`, Satz `latenz_schwellensatz`. Baut am geprüften Commit, gleiche drei Axiome. Die Aussage benutzt nur Mathlib:
 
 - vier getrennte Gleichungen mit x als eigener Funktion, Zulässigkeit einschließlich Summe 1,
 - Irreduzibilität als „zu i, j gibt es k > 0 mit (W^k)_ij > 0“,

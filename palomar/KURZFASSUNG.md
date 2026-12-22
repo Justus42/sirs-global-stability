@@ -56,12 +56,12 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
-| Satz | Bericht | Stand am 22.12. um 17:30 Uhr UTC |
+| Satz | Bericht | Stand am 22.12. um 17:35 Uhr UTC |
 |---|---|---|
 | Hauptsatz | `pr-071` | auf `main` |
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
-| Beliebig viele Stadien | `pr-054` | noch nicht auf `main`, gilt bis dahin als **behauptet** |
+| Beliebig viele Stadien | `pr-054` | auf `main`, der Bericht liegt noch in Pull Request 60 |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich

@@ -1,7 +1,7 @@
 # Checkliste für Palomar
 
 Stand 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz (Vorschlag des Koordinators, Justus kann die Auswahl ändern).
-48, 62 und 71 sind auf `main`. **Erst hochladen, wenn auch Pull Request 54 dort ist.** Bis dahin ist `threshold_stages` **behauptet**.
+48, 54, 62 und 71 sind auf `main`. Der Prüfbericht zu 54 liegt noch in Pull Request 60.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
 [How to submit](https://palomar-registry.org/how-to-submit), [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate), die Versionslisten in PalomarSubmission.
@@ -9,7 +9,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 
 ## Die drei Fragen
 
-1. **Modulsystem: ja, für jede `.lean`-Datei im ganzen Repo**, auch solche außerhalb von `lean/`. In `lean/` ist alles umgestellt. Offen sind die Belege in `pruefungen/code/`.
+1. **Modulsystem: ja, für jede `.lean`-Datei im ganzen Repo**, auch solche außerhalb von `lean/`. In `lean/` ist alles umgestellt. Die Belege in `pruefungen/code/` heißen jetzt `.lean.txt`, ihr Inhalt ist unverändert. `lake env lean` liest sie auch so.
 2. **Lean-Version:** mindestens v4.35.0-rc2. Wir haben v4.37.1, das passt und liegt im Fenster, für das Palomar die Darstellung zusagt (v4.37.0, v4.37.1, v4.38.0-rc2).
    Das Fenster wandert, also vor der Einreichung noch einmal nachsehen. Mathlib v4.37.1 passt dazu.
 3. **Unterordner `lean/`: erlaubt.** Er wird im Formular als Projektpfad angegeben. Mehrere registrierte Einträge von Justus liegen so.
@@ -23,7 +23,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | vorhanden |
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
-| Kopfzeile `module` in jeder Lean-Datei | in `lean/` erfüllt, **offen** in `pruefungen/code/` |
+| Kopfzeile `module` in jeder Lean-Datei | erfüllt, **offen** ist die eine Belegdatei aus Pull Request 60 |
 | Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 818 Zeilen, 36 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **weit über den empfohlenen 300 Zeilen**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
@@ -85,11 +85,11 @@ Geantwortet habe ich, der Verfasser der Datei. **Eine andere Sitzung muss `Chall
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
-## Offen vor dem Hochladen
+## Offen vor der Einreichung
 
-1. Pull Request 54 auf `main`, dann `main` einholen und alles noch einmal laufen lassen.
-2. Belege in `pruefungen/code/*.lean` in `.lean.txt` umbenennen, Inhalt gleich, Verweise mitziehen.
-3. Haupt-README und die Statuszeilen in `erweiterung/LEAN.md`.
+1. Pull Request 60 auf `main`, dann `pr054_eigene_fassung.lean` ebenso umbenennen.
+2. Haupt-README (Pull Request 77) und die Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
+3. GitHub-Prüfungen an diesem Stand.
 4. Prüfung von `Challenge.lean`, `lyapunov` und den Texten durch eine andere Sitzung.
 
 ## Was Justus selbst tun muss
