@@ -8,4 +8,4 @@ python3 pointwise.py three 15 noB > results/control_noB.txt & python3 attack.py 
 python3 attack.py low 40 2 > results/low.txt & python3 attack.py high 45 3 > results/high_3.txt &
 python3 attack.py high 45 4 > results/high_4.txt & python3 b_condition.py > results/b_condition.txt & wait
 python3 attack.py eig 5 1 c > results/control_eig.txt & python3 attack.py low 10 2 c > results/control_low.txt &
-python3 attack.py high 20 3 c > results/control_high.txt & wait
+python3 attack.py high 20 3 c > results/control_high.txt & python3 large_r0.py > results/large_r0.txt & wait
