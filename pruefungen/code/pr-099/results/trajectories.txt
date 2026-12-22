@@ -1,0 +1,7 @@
+theorem1 80 of 80 end where claimed
+below 80 of 80 end where claimed
+theorem3 80 of 80 end where claimed
+W: I1 in [0.0051, 0.1236], period 1.292 (control: does not settle: True)
+W: I1 in [0.0051, 0.1236], period 1.292 (control: does not settle: True)
+B from [[0.6, 0.8], [0.3, 0.1], [0.1, 0]] -> I = [0.26666667 0.12121212]
+B from [[1, 7], [0.001, 0.001], [0, 0]] -> I = [3.26656795e-42 6.90524683e-42]
