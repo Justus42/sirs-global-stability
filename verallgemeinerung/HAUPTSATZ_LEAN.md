@@ -1,6 +1,9 @@
 # Der gemeinsame Hauptsatz in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an. Ob die Definitionen das Gemeinte sagen, hat noch keine zweite Sitzung geprüft. Neuheit ist nicht geprüft.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an. Neuheit ist nicht geprüft, kein Mathematiker hat das gelesen.
+
+**Was gegengelesen ist.** Eine zweite Sitzung hat den Stand `6f201be` geprüft, Definitionen und Klartext (Pull Request 72, `pruefungen/pr-071.md`). Die Lean-Dateien sind seitdem unverändert.
+**Danach geändert und von ihr so nicht gelesen**, jeweils nach ihren Befunden: die Erklärung von „zulässig“, die Bemerkung zu einer einzelnen Stadt, die Einschränkung zu `Example.lean` und zwei Einträge unter „Was Lean nicht enthält“.
 
 **Ergebnis.** Der vollständige Schwellensatz gilt in einem einzigen Modell mit beliebig vielen Städten, Geburten, drei verschiedenen Sterberaten, Impfung und Sättigung. Der Satz für das Modell von Gatti und Como und der Satz mit Geburten folgen in
 Lean daraus, in ihrem alten, unveränderten Wortlaut.
@@ -19,7 +22,7 @@ x, y, z sind Empfängliche, Infizierte und Immune, gemessen an der normalen Grö
 
 | Voraussetzung (`Params.Valid`) | In Worten |
 |---|---|
-| W irreduzibel (enthält W ≥ 0) | Von jeder Stadt führt ein Weg der Ansteckung zu jeder |
+| W irreduzibel (enthält W ≥ 0) | Von jeder Stadt führt ein Weg der Ansteckung zu jeder. Bei einer einzigen Stadt heißt das W > 0, der Fall W = 0 ist ausgeschlossen |
 | γ, δ > 0, ν ≥ 0, μS ≥ 0 | Es gibt Genesung und Verlust der Immunität. Impfung und Geburten dürfen fehlen |
 | μS ≤ μI, μS ≤ μR | Infizierte und Immune sterben mindestens so schnell wie Empfängliche |
 | wo ν > γ: μR ≤ μI | Wo schneller geimpft als genesen wird, sterben Immune höchstens so schnell wie Infizierte |
@@ -29,6 +32,9 @@ x, y, z sind Empfängliche, Infizierte und Immune, gemessen an der normalen Grö
 `IsSaturating` verlangt zusätzlich, dass g lokal Lipschitz-stetig ist. Für y ≥ 0 folgt das aus den anderen Bedingungen. Es betrifft nur y < 0, was im Modell nicht vorkommt, und hält dort die Eindeutigkeit der Lösungen einfach.
 
 **R0** (`Params.R0`) ist der Spektralradius der Matrix x0_i W_ij / (γ_j + μI_j) (`Params.nextGen`), x0_i (`Params.x₀`) die ausdrücklich angegebene Zahl der Empfänglichen ohne Infektion.
+
+**Zulässig** (`Params.admissible`) ist ein Zustand, wenn in jeder Stadt x, y, z ≥ 0 sind und in jeder Stadt ohne Geburten (μS = 0) x + y + z = 1 ist. Alles im folgenden Satz gilt nur unter zulässigen Zuständen, auch „kein Gleichgewicht“, „genau ein
+Gleichgewicht“ und „stabil“. Ohne diese Einschränkung wäre er falsch: Eine Stadt mit W = 1/2, γ = δ = 1, sonst alles 0, g(y) = y hat R0 = 1/2 und trotzdem das unsinnige Gleichgewicht x = 2, y = z = −1/2.
 
 **Satz.** Jeder zulässige Start hat genau eine Lösung für alle t ≥ 0, und sie bleibt zulässig.
 - **R0 ≤ 1:** kein Gleichgewicht mit Infektion. Der Zustand ohne Infektion ist stabil, alle Lösungen laufen dorthin.
@@ -45,12 +51,15 @@ x, y, z sind Empfängliche, Infizierte und Immune, gemessen an der normalen Grö
 | `thresholdLaw_saturation` | eigene Sättigung je Städtepaar, ohne Geburten |
 
 `Example.lean` zeigt mit drei Städten, dass die Voraussetzungen erfüllbar sind: alle Erweiterungen zugleich, einmal mit R0 > 1 und einmal mit R0 ≤ 1. Eine der Kurven, min(y, 1), hat einen Knick.
+Zwei Dinge zeigt das Beispiel nicht: Die Kurven hängen dort nur von der ansteckenden Stadt ab, nicht vom Paar. Und schneller geimpft als genesen wird (ν > γ) nur im Fall R0 > 1 (c = 1/2). Bei c = 10 ist ν < γ, der Satz „the second has fast
+vaccination“ im Kopf der Datei stimmt dort also nicht. Ein Beispiel des Prüfers mit R0 ≤ 1 und R0 > 1 deckt beides ab (Pull Request 72, `pruefungen/code/pr071_beispiele.lean`).
 
 ## Was Lean nicht enthält
 
 - Die schwächere Bedingung (K) aus `hauptsatz/SATZ.md`. Der Satz zu Todesfällen aus Pull Request 57 ist deshalb nur unter der einfacheren Bedingung enthalten.
 - Den Randfall ohne Genesung (γ = 0) aus Pull Request 56 und die Teile der Pull Requests 52, 56 und 57 mit Latenzzeit, mehreren Stadien, unendlicher Steigung von g oder Empfänglichkeit f(S).
-- Die Stabilität gegen kleine Störungen ohne (K).
+- Die Stabilität gegen kleine Störungen ohne (K) und die Eindeutigkeit des Gleichgewichts ohne (K) (`hauptsatz/SATZ.md`, Abschnitt 5).
+- Das zusätzliche äußere G_i aus Pull Request 52. Es fehlt auch in `hauptsatz/SATZ.md`.
 
 ## Weg des Beweises
 

@@ -2,10 +2,13 @@
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit ist **nicht** geprüft, kein Mathematiker hat den Beweis gelesen. Der Lean-Beweis steht in `lean/SIRS/Unified/`, Klartext dazu in `verallgemeinerung/HAUPTSATZ_LEAN.md`.
 
-**Was gegengelesen ist.** Eine zweite Sitzung hat die Fassung vom Commit `abf0438` geprüft (Pull Request 69, `pruefungen/hauptsatz-handbeweis.md`). **Danach geändert und von ihr so nicht gelesen:**
-1. Sättigung je Städtepaar, g_ij statt g_j, in Aussage und Beweis. Der Prüfer hat diesen Schritt vorgeschlagen und kurz begründet, aber nicht am fertigen Text geprüft.
+**Was gegengelesen ist.** Eine zweite Sitzung hat die Fassung vom Commit `abf0438` geprüft (Pull Request 69, `pruefungen/hauptsatz-handbeweis.md`).
+Eine dritte hat die Änderungen seit `abf0438` am Stand `6f201be` geprüft (Pull Request 72, `pruefungen/pr-071.md`):
+1. Sättigung je Städtepaar, g_ij statt g_j, in Aussage und Beweis. Der erste Prüfer hatte den Schritt vorgeschlagen.
 2. Ergänzte Begründungen nach seinen Befunden: ρ > 0 und ℓ < 1 in Fall IIa, w in geschlossenen Städten, die Tabelle zum größten Glied in Abschnitt 4, die Eindeutigkeit ohne (K) in Abschnitt 5.
 3. Einschränkungen im Text (Abschnitte 1, 2 und 6).
+
+**Danach ergänzt und von niemandem gegengelesen:** das Schlussargument am Ende von Abschnitt 4 (ab „Schluss“), nach Befund 2 aus Pull Request 72. In Lean ist dieser Schritt bewiesen (`extinction`).
 
 ## 1. Antwort
 
@@ -172,7 +175,14 @@ y_i/v_i ,     K1 (x̃_i + ηy_i) ,     K2 Q_i ,     −k1 Q_i ,     −k2 x̃_i 
 | −k2 x̃ | x < x0, also xF ≤ r v_i M, dazu −Q ≤ M/k1 und y ≤ v_i M | k2 (δ/(s k1) + (δ/s)v_i + r v_i) < a + δ/s |
 
 Man wählt η, K1 (mit K1 η v_i > 1), K2, k1, k2 in dieser Reihenfolge. In geschlossenen Städten ist Q = 0, das zweite und dritte Glied der Tabelle sind dort nie das Größte und positiv.
-Das Größte fällt also ständig, bis alle ≤ 0 sind, und das ist nur (x0, 0, z0). Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist.
+
+*Schluss.* Sei m(t) das Maximum aus 0 und allen fünf Gliedern über alle Städte. Ist m(t) > 0, so hat nach dem eben Gezeigten jedes Glied, das dort den Wert m(t) hat, eine Ableitung < 0. Die übrigen Glieder bleiben kurz danach unter m(t), weil sie stetig sind.
+Also ist m kurz nach t **echt** kleiner als m(t), und m steigt nie. m = 0 gilt nur in (x0, 0, z0): Aus den Gliedern folgt y = 0, Q = 0, x̃ ≤ 0 und x̃ ≥ 0, also auch z̃ = 0. Damit ist (x0, 0, z0) stabil.
+
+Dass m fällt, genügt noch nicht, denn m könnte über 0 stehen bleiben. Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist. Die Menge Ω der Häufungspunkte eines Verlaufs für t → ∞ ist deshalb nicht leer und kompakt, und
+eine Lösung, die in Ω startet, bleibt in Ω. m fällt längs des Verlaufs gegen einen Wert m∞ ≥ 0 und ist stetig im Zustand, also ist m = m∞ auf ganz Ω. Wäre m∞ > 0, so wäre m längs einer Lösung in Ω konstant und positiv, müsste aber sofort echt fallen.
+Also ist m∞ = 0, Ω besteht nur aus (x0, 0, z0), und der Verlauf läuft dorthin.
+
 Dasselbe ohne das erste Glied zeigt: Ohne Infektion läuft jede Lösung nach (x0, 0, z0), auch bei R0 > 1. ∎
 
 ## 5. Ohne (K): Stabilität gegen kleine Störungen
