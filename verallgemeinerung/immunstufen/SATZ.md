@@ -2,7 +2,7 @@
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer hat den Stand `b35d0ca` gelesen und Satz 1 bis 4
 bestätigt (`pruefungen/pr-047.md`). Seine Befunde sind danach eingearbeitet, die Sätze sind unverändert. Diese Änderungen hat er nicht gelesen.
-Ob etwas davon neu ist, ist **nicht** geklärt (Abschnitt 7).
+Für eine Stadt ist die Grenze zwischen zwei und drei Stufen seit 1981 **bekannt**. Ob der Satz für Netze neu ist, ist **nicht** geklärt (Abschnitt 7).
 
 ## 1. Antwort
 
@@ -279,6 +279,27 @@ Alles mit `sh run_all.sh` in etwa einer Minute. Die Numerik stammt von derselben
 
 ## 7. Was bekannt ist
 
+Stand der Literaturprüfung vom 22.12.2026, Einzelheiten in `literatur/2026-12-22_kernergebnisse.md`, Abschnitt 2:
+
+> Für eine Stadt ist bekannt, dass das endemische Gleichgewicht bei einer oder zwei Immunstufen global stabil ist und dass ab drei Stufen Schwingungen möglich sind (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981;
+> Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem stark zusammenhängenden Netz mit beliebigen Raten genügen, und geben eine Lyapunov-Funktion an.
+
+**Die beiden Arbeiten von 1981 sind nur aus zweiter Hand bekannt**, über andere Arbeiten. Im Original hat sie hier niemand gelesen.
+
+| Aussage hier | Stand |
+|---|---|
+| Satz 1, eine Stadt | **bekannt** nach der Einleitung von Thieme und van den Driessche (S. 3) und nach dem Kriterium, das sie Stech und Williams 1981 zuschreiben. Ihr Theorem 6.1 behandelt den Fall **mit** Geburten (μ > 0), unser Fall folgt daraus nicht |
+| Satz 1, Netze (ohne Geburten und Todesfälle) | nichts gefunden. An der Grenze zwischen zwei und drei Stufen **könnte nur das neu sein**, dazu die Funktion V. Kein Nachweis von Neuheit |
+| Satz 2, drei Stufen | Phänomen **bekannt seit 1981**. Unser Beispiel mit ganzen Zahlen bestätigt es |
+| Satz 3 | **im Kern bekannt:** Teil 1 ist Theorem 2.1 bei Stech und Williams, Teil 2 im Wesentlichen ihr Theorem 3.1. Der Wert Θ_3 = 324 stand in keiner gesehenen Quelle, folgt aber direkt aus ihrer Bedingung |
+| Satz 4 | in einer kurzen früheren Suche nichts gefunden, in der neuen Notiz nicht eigens behandelt |
+| Zwei-Städte-Beispiel (Abschnitt 5) | nicht geklärt. Brauer, van den Driessche, Wang 2008 ([doi](https://doi.org/10.1016/j.mbs.2008.05.001)) behandeln Schwingungen bei verbundenen Orten, davon ist nur der Titel bekannt |
+
+**Nur von einer Sitzung gelesen, als ausgelesener Text der Autorenfassung (mit Zeichenfehlern, nicht das PDF, nicht die Druckfassung):**
+- Thieme, van den Driessche 1999, „Global stability in cyclic epidemic models with disease fatalities“, Fields Inst. Commun. 21, 459–472 ([doi](https://doi.org/10.1090/fic/021/38),
+  [Autorenfassung](https://math.la.asu.edu/~thieme/rev17f.pdf)): eine Stadt. Die Einleitung nennt die globale Stabilität für eine und zwei Stufen als bekannt (S. 3). Theorem 6.1 (S. 15) beweist sie für zwei Stufen mit Geburten und Tod
+  in jeder Stufe, ohne weitere Bedingung an die Raten. Geburten sind dabei vorausgesetzt (μ > 0).
+
 **Im Original gelesen (arXiv):**
 - Gonçalves, Abramson, Gomes, [arXiv 0912.1250](https://arxiv.org/abs/0912.1250): eine Stadt, Gamma-verteilte Dauern, gleiche Art von charakteristischer Gleichung, Schwingungen. Dort steht, jeder Formparameter der Immunität
   über 1 könne Schwingungen erlauben. Das passt nur zu Satz 3, wenn auch die Ansteckungsdauer nicht exponentiell ist (Formparameter 2 ist unser m = 2). Der Prüfer hat den Volltext nachgesehen und stützt diese Lesart.
@@ -287,12 +308,10 @@ Alles mit `sh run_all.sh` in etwa einer Minute. Die Numerik stammt von derselben
 - Gatti, Como, [arXiv 2604.21065](https://arxiv.org/abs/2604.21065): Netz mit einer Stufe, Quelle der Vermutung.
 
 **Nicht im Original zugänglich, nur aus Zusammenfassungen und Zitaten (Lücke):**
-- Hethcote, Stech, van den Driessche 1981, SIAM J. Appl. Math. 40, 1–9 ([doi](https://doi.org/10.1137/0140001)): eine Stadt, feste Immunitätsdauer kann periodische Lösungen erzeugen.
-- Stech, Williams 1981, J. Math. Biol. 11, 95–103 ([doi](https://doi.org/10.1007/BF00275827)): eine Stadt, hinreichende Bedingungen für globale Stabilität über die Verteilung der Immunitätsdauer, mit einem Satz von Londen.
-  **Satz 3, Teil 1 ist damit wahrscheinlich ganz oder teilweise bekannt.** Das Beweisverfahren ist dasselbe.
-- Hethcote, Tudor (Name aus dem Gedächtnis, ungeprüft) und Übersichten zu „Periodicity in epidemiological models“: Dass drei Immunstufen in einer Stadt schwingen können, dürfte lange bekannt sein.
-
-**Was die Netze hinzufügen:** Satz 1 (global, alle Netze, alle Raten, zwei Stufen) und Satz 4. In einer kurzen Suche habe ich dazu nichts gefunden. Das ist kein Nachweis von Neuheit.
+- Hethcote, Stech, van den Driessche 1981, SIAM J. Appl. Math. 40, 1–9 ([doi](https://doi.org/10.1137/0140001)): unser Modell mit einer Stadt. Ab drei Stufen können Schwingungen entstehen, bei einer und zwei Stufen ist das Gleichgewicht lokal stabil. Auch eine feste Immunitätsdauer kann periodische Lösungen erzeugen.
+- Stech, Williams 1981, J. Math. Biol. 11, 95–103 ([doi](https://doi.org/10.1007/BF00275827)): eine Stadt, Bedingung an die Verteilung der Immunitätsdauer, unter der das Gleichgewicht global stabil ist (Theorem 2.1).
+  Wird sie echt verletzt, gibt es eine Ansteckungsrate mit instabilem Gleichgewicht (Theorem 3.1). Wortlaut nach Thieme und van den Driessche. Der Beweis benutzt einen Satz von Londen, das Verfahren ist
+  dasselbe wie in Satz 3. Dass die Bedingung bei zwei Stufen immer gilt und bei drei gleichen Stufen genau für γT > 324 verletzt ist, haben wir selbst ausgerechnet (Abschnitt 5, unabhängig davon auch der Literatur-Thread).
 
 ## 8. Schwache Stellen
 
