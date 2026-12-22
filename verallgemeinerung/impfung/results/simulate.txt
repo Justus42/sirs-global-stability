@@ -1,0 +1,2 @@
+simulate seed 1: 200 networks outside the theorem, largest distance to the equilibrium at the end 9.0e-11
+simulate seed 2: 200 networks outside the theorem, largest distance to the equilibrium at the end 4.3e-11

@@ -1,0 +1,4 @@
+control, 1 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = 0.1108
+local, 1 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.005695
+local, 2 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.007586
+local, 3 cities, seed 1: largest Re/|.| of an oscillating eigenvalue = -0.01491

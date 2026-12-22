@@ -1,0 +1,8 @@
+proven seed 1: 600 networks, V' > 0 in 0 states (0 networks), largest V'/scale -0.0086
+proven CONTROL (weight of G(shifted z) divided by 3) seed 1: 600 networks, V' > 0 in 340 states (42 networks), largest V'/scale 0.42
+open seed 1: 600 networks, V' > 0 in 0 states (0 networks), largest V'/scale -0.0077
+open CONTROL (weight of G(shifted z) divided by 3) seed 1: 600 networks, V' > 0 in 431 states (33 networks), largest V'/scale 0.43
+first attempt, M = 0.3, n = 1: city term negative (V' > 0 possible) in 0 of 400000 states, min 0.00056
+first attempt, M = 0.01, n = 100: city term negative (V' > 0 possible) in 0 of 400000 states, min 0.000315
+first attempt, M = 1e-05, n = 10000: city term negative (V' > 0 possible) in 1595 of 400000 states, min -2.39e+03
+first attempt, M = 1e-07, n = 1e+06: city term negative (V' > 0 possible) in 4046 of 400000 states, min -4.02e+05
