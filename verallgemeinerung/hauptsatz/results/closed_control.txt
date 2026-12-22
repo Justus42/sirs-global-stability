@@ -1,0 +1,1 @@
+closed control: 22242 networks, 33363000 states, networks with V' > 0: 5882, largest relative value 5.2e-01
