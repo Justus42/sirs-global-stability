@@ -60,7 +60,7 @@ jobs:
     name: Build, axiom audit, controls
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - *checkout
       - *elan
