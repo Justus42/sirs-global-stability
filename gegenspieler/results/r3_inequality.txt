@@ -1,0 +1,8 @@
+H = (1-G) Q: True
+case A bound = (1-s)(1-x)(1/s - G/x): True
+case B bound - its value at x = G s: True
+value at x = G s with log s -> 1 - 1/s is 0: True
+w' = (gamma+delta)(x-w): True
+control, no multiplier (must be < 0):        (-1000.9989994996662, 'G=0.999 w=-1000 x=1')
+control, multiplier twice as large (must be < 0): (-0.30674268083458667, 'G=0.5075 w=1 x=1')
+H itself (must not be below rounding error): (0.0, 'G=1e-08 w=1e-08 x=1e-08')

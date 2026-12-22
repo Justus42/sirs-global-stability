@@ -1,0 +1,4 @@
+SIRS networks: 60 cases; lowest (1) 1.72e-09, lowest (2) 4.62e-11, lowest H -5.36e-17, identity error in (2) 2.0e-10
+1 city, 20 stages | swing of ln y 3.65 | (1) [0.1492] | (2) [-0.1491]
+1 city,  1 stage  | swing of ln y 0.00 | (1) [0.] | (2) [-0.]
+2 cities, 20 stages | swing of ln y 3.67 | (1) [0.1514 0.1487] | (2) [-0.1466 -0.1558]
