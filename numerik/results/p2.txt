@@ -1,0 +1,7 @@
+(a) city-wise identity, all n: True
+(b) full symbolic n=1: True
+(b) full symbolic n=2: True
+(b) full symbolic n=3: True
+(c) exact equality in 300 of 300 random rational cases (n=1..6); (e) c unique and positive in all of them
+(d) tampered formula rejected in 300 of 300
+(e) reducible example, kernel: [[1, 0]]

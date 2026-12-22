@@ -1,0 +1,3 @@
+control 1, one city: {'converged': 120}
+control 2, 1 immune stage(s): {'result': 'converged', 'error': 3.3251628117625387e-09, 'chunks': 2, 'min_log10_y': -1.9999999999999996, 'lead': (-0.14090909090909093, 0.42443448033727604)}
+control 2, 20 immune stage(s): {'result': 'not converged', 'error': 1.5022274055815736, 'chunks': 15, 'min_log10_y': -2.8603121088354087, 'lead': (0.01235300423466549, 0.45649447134752735)}
