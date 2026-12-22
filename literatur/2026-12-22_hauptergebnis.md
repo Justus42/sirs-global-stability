@@ -9,13 +9,16 @@ Zeitmittel), schon irgendwo veröffentlicht?
 |---|---|
 | 1. Die Vermutung selbst (Beweis oder Gegenbeispiel) | **nicht gefunden** |
 | 2a. V: Goh-Volterra-Terme in x und y, Gewichte c mit gleichen Zeilen- und Spaltensummen | **bekannt** (Mehrgruppenmodelle, Verfahren von Guo, Li, Shuai) |
-| 2b. V: Entropieterm z ln(z/z*) − z + z* für die Immunen mit Gewicht y* | **nicht gefunden**, weder für eine noch für mehrere Populationen noch für verwandte Modelle |
+| 2b. V: Entropieterm z ln(z/z*) − z + z* für die Immunen mit Gewicht y* | **nicht gefunden**, weder für eine noch für mehrere Populationen noch für verwandte Modelle. **Nachtrag:** Der andere Term G(z) = z − z* − z* ln(z/z*) der späteren, einfacheren V ist für eine Population **bekannt** |
 | 3a. Zeitmittel: Mittel der logarithmischen Ableitung, Stadt mit dem größten Verhältnis | **bekannt** als einzelne Bausteine |
 | 3b. Zeitmittel: Ein-Stadt-Ungleichung und die Verbindung zu einem Konvergenzbeweis | **nicht gefunden** |
 | 4. Wortlaut Muroya, Kuniya, Enatsu 2015 | **unklar**, Volltext von hier nicht erreichbar |
 
 Leseart: **[V]** im Volltext gelesen, **[T]** Volltext nur gezielt durchsucht oder in Teilen gelesen, **[A]** nur Abstract oder Suchauszug, **[E]** eigene Überlegung, ungeprüft.
 Die Beweise in Pull Request 23 und 24 wurden hier **nicht geprüft**. Dies ist kein Prüfurteil.
+
+> **Korrektur vom 22.12.2026 (Runde 4, `2026-12-22_fremdberichte.md`).** Abschnitt 2 sagte, alle gefundenen Arbeiten nutzten für die Immunen ein Quadrat. Das ist falsch:
+> Die Druckfassung von d'Onofrio u. a. 2019 nutzt G(R), Liu u. a. 2024 ebenfalls, beide für eine Population. Gelesen war damals nur die Vorabfassung von 2018.
 
 ## 1. Die Vermutung
 
@@ -42,12 +45,14 @@ finden. Laut Beschreibung ruht die Forschung seit dem 31.10.2026, der letzte Pus
 Termen x − x* − x* ln(x/x*) für Empfängliche und Infizierte, mit Gewichten aus einem gewichteten Graphen und mit der Funktion g(a) = a − 1 − ln a. Das Verfahren stammt
 von Guo, Li und Shuai [A]. Die Summe Σ β_ij h(s_i v_j/v_i) in V' gehört zu dieser bekannten Technik [E].
 
-**Für die Immunen nutzen alle gefundenen Arbeiten ein Quadrat (z − z*)²:**
+**Für die Immunen nutzen die meisten gefundenen Arbeiten ein Quadrat (z − z*)², zwei zu einer Population auch G(z):**
 
 | Arbeit | Modell | Term für die Immunen |
 |---|---|---|
 | Vargas-De-León, nach der Übersicht arXiv 2301.11947 [T] | SIRS, eine Population | Quadrat |
-| d'Onofrio u. a., arXiv 1812.10676 [T] | SIRS, eine Population | Quadrat |
+| d'Onofrio u. a., Vorabfassung arXiv 1812.10676v1 (2018) [V] | SIRS, eine Population | Quadrat, unter Zusatzbedingung |
+| d'Onofrio u. a., Druckfassung, doi 10.17654/MS117020147 (2019) [V] | SIRS, eine Population | **G(R)**, nur R0 > 1 nötig |
+| Liu u. a., doi 10.11948/20230376 (2024) [V, Abschnitte 1 bis 3] | SIRS mit Rückfall, eine Population | Quadrat **und G(R)**, G(R) entfällt ohne Rückfall |
 | arXiv 1707.06601 [T] | SIRS, allgemeine Infektionsrate | Quadrat |
 | Park u. a., arXiv 2401.15475 [T] | SIRS mit Verhaltensmodell | Quadrat |
 | Ottaviano u. a., Theorem 15 [T] | SAIRS, mehrere Gruppen, nur unter Zusatzbedingung | Quadrat |
@@ -65,7 +70,7 @@ X_i + Y_j → Y_i + Y_j, Y_i → Z_i → X_i ist nicht schwach reversibel, weil 
 
 Auch in Modellen für geschlossene Nährstoffkreisläufe, die ähnlich gebaut sind, fand sich diese Funktion nicht [A].
 
-**Folge:** Eigenständig sein könnten der Entropieterm mit Gewicht y* und die Zerlegung von V' je Stadt. Zitiert werden müssen Guo, Li, Shuai und die Goh-Volterra-Tradition.
+**Folge:** Eigenständig sein könnten der Entropieterm z ln(z/z*) − z + z* mit Gewicht y* und die Zerlegung von V' je Stadt, nicht aber G(z) für sich genommen. Zitiert werden müssen Guo, Li, Shuai, die Goh-Volterra-Tradition und d'Onofrio u. a. 2019.
 
 ## 3. Das Zeitmittel-Argument
 
