@@ -1,0 +1,42 @@
+ok     equilibrium: x equation
+ok     equilibrium: y equation
+ok     births: x
+ok     births: a
+ok     births: y
+ok     births: J keeps its form with beta/lam
+ok     births: R0 unchanged
+ok     births: T unchanged
+ok     births: G unchanged
+ok     a* = gamma/m
+ok     r a* = 1
+ok     r gamma = m
+ok     delta z* = nu l + 1
+ok     R0 - 1 = (1 + delta)/(n + t)
+ok     (1 + delta)(1 + G/T) is the right side of (0)
+ok     gap in G: g G = alpha + kappa + gamma + mu - nu
+ok     Gamma <= g iff kappa <= gamma
+ok     r - Gamma = alpha r/(alpha + g)
+ok     1/Gamma = mean infectious time
+ok     (1)
+ok     (2) q = 0 bracket
+ok     (2) q = 1 bracket
+ok     (3) z
+ok     (3) y
+ok     1 - kappa
+ok     (m - kappa)^2 - 4 m (1 - kappa) is a square
+ok     (5)
+ok     (6)
+ok     (7) from (2) and (4), l = t/delta
+ok     psi = (s-1)^2 Phi/s
+ok     vertex
+ok     (8)
+ok     L convex: L = t/(4 eps s) - t/2 + eps s (t/4 + h)
+ok     (9)
+ok     equation for s0
+ok     (10)
+ok     vertex above the upper end
+ok     d/dK N/(1+K)
+ok     dL/dp at K = 1
+ok     Phi minus tangent
+ok     dPhi/ds
+all 41 identities confirmed

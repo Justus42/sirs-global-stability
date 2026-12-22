@@ -1,0 +1,5 @@
+theorem: 1956 rate sets (784 with kappa > gamma), q = 0, 1 and random: V' >= 0 (exact sign) in 0, largest relative V' -1.8e-08
+   p0 not below the allowed p: 0, no rational P found with exact (4): 0
+   older theorem at R0 = limit, same rates: N >= Q in 0
+control, delta = 4 Gamma: V' >= 0 (exact sign) in 15 of 1028
+control, weight eps/2:    V' >= 0 (exact sign) in 651 of 1956
