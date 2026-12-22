@@ -1,0 +1,6 @@
+sirs seed 1: 1500 networks, 6000000 states, V' > 0 in 0 states (0 networks), largest V'/scale -7.65e-10
+seirs seed 1: 1500 networks, 6000000 states, V' > 0 in 0 states (0 networks), largest V'/scale -2.09e-07
+sairs seed 1: 1500 networks, 6000000 states, V' > 0 in 0 states (0 networks), largest V'/scale -1.25e-08; 29435 networks not of this kind skipped
+sirs CONTROL seed 2: 1500 networks, 6000000 states, V' > 0 in 268962 states (1198 networks), largest V'/scale 1
+seirs CONTROL seed 2: 1500 networks, 6000000 states, V' > 0 in 313 states (18 networks), largest V'/scale 0.264
+outside seed 1: 1500 networks, 6000000 states, V' > 0 in 140 states (8 networks), largest V'/scale 0.0382; 229 networks not of this kind skipped

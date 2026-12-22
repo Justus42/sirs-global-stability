@@ -1,0 +1,12 @@
+q = 1.00 theta, box 4, seed 0: min 0.009618
+q = 1.00 theta, box 14, seed 0: min 0.5113
+q = 1.00 theta, box 4, seed 1: min 0.5237
+q = 1.00 theta, box 14, seed 1: min 9.563e-07
+q = 1.00 theta, box 4, seed 2: min 0.009991
+q = 1.00 theta, box 14, seed 2: min 9.784e-07
+q = 0.33 theta, box 4, seed 0: min -9.308
+q = 0.33 theta, box 14, seed 0: min -3.159e+05
+q = 0.33 theta, box 4, seed 1: min -0.9977
+q = 0.33 theta, box 14, seed 1: min -3.159e+05
+q = 0.33 theta, box 4, seed 2: min -9.308
+q = 0.33 theta, box 14, seed 2: min -3.159e+05

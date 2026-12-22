@@ -1,0 +1,7 @@
+stages20: 6 starts, seed 1, floor 0.2; largest J(y)/J(f) = 1.26382
+  ratio 1.26382  J(y) 0.00608  J(f) 0.00481  sigma 2.335 delta 1.119 period 22.68 f in [0.159, 0.21]
+  ratio 1.21342  J(y) 0.00295  J(f) 0.00243  sigma 2.397 delta 1.168 period 65.4 f in [0.167, 0.203]
+  ratio 0.71637  J(y) 0.00181  J(f) 0.00252  sigma 0.58 delta 0.159 period 14.79 f in [0.162, 0.198]
+  ratio 0.71627  J(y) 0.00249  J(f) 0.00347  sigma 16.77 delta 0.2045 period 14.8 f in [0.159, 0.201]
+  ratio 0.71585  J(y) 0.00292  J(f) 0.00408  sigma 0.1688 delta 0.2048 period 14.79 f in [0.157, 0.204]
+  ratio 0.70329  J(y) 0.29  J(f) 0.412  sigma 5.599 delta 0.03793 period 68.58 f in [0.00336, 0.55]
