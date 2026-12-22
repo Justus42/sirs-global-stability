@@ -1,0 +1,16 @@
+beta=152 gamma=133 stages=3 rate=1, start x=0.99 y=0.01
+    t in [100, 200]: y/y* between 0.03153 and 5.001
+    t in [500, 600]: y/y* between 0.1307 and 3.338
+    t in [900, 1000]: y/y* between 0.1441 and 3.222
+beta=152 gamma=133 stages=2 rate=0.6667, start x=0.99 y=0.01
+    t in [100, 200]: y/y* between 0.9801 and 1.022
+    t in [500, 600]: y/y* between 1 and 1
+    t in [900, 1000]: y/y* between 1 and 1
+beta=1050 gamma=1000 stages=3 rate=1, start x=0.99 y=0.01
+    t in [100, 200]: y/y* between 4.479e-11 and 24.98
+    t in [500, 600]: y/y* between 7.491e-11 and 24.5
+    t in [900, 1000]: y/y* between 7.491e-11 and 24.51
+beta=1050 gamma=1000 stages=2 rate=0.6667, start x=0.99 y=0.01
+    t in [100, 200]: y/y* between 0.4065 and 2.019
+    t in [500, 600]: y/y* between 0.9999 and 1
+    t in [900, 1000]: y/y* between 1 and 1

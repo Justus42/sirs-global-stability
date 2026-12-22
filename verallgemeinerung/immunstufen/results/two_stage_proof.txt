@@ -1,0 +1,9 @@
+step 1, dU/dt: difference 0
+step 2, E: difference 0
+step 4, Cauchy: difference 0
+step 5, cubic: difference 0
+step 3: minimum over 2095114 samples 2.625e-09
+step 4: minimum over 2097152 samples 3.133e-04
+step 5: minimum over 2097152 samples 1.126e-07
+whole inequality F >= 0: failures 0 of 1000 equilibria, smallest F/size 5.408e-07
+control, stage weights divided by 4: failures 195 of 200 equilibria, smallest F/size -3.146e+02

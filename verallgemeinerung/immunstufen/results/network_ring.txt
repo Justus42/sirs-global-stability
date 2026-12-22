@@ -1,0 +1,1 @@
+ring of 200 cities, gamma=1000, stages of rate 1: isolated city stable, ring unstable with growth rate 5.477e-03 at R0=1.0080, share=2.02e-02
