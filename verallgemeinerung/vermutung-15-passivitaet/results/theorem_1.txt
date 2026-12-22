@@ -1,5 +1,8 @@
-control S/2, q = 1: 1763 cases, V increases somewhere in 102
-control: region of PR 56, q = 1: 780 cases, V increases somewhere in 780
-nu < Gamma, large R0: 999 cases, V increases somewhere in 0
-nu < Gamma, small R0: 1752 cases, V increases somewhere in 0
-nu >= Gamma: 2538 cases, V increases somewhere in 0
+control: region of PR 56, q = 1: 717 cases, V increases somewhere in 717
+control: theorem 2, R0 thirty times the bound, q = 1: 492 cases, V increases somewhere in 241
+theorem 1, nu + mu < Gamma, large R0: 495 cases, V increases somewhere in 0
+theorem 1, nu + mu < Gamma, small R0: 882 cases, V increases somewhere in 0
+theorem 1, nu + mu >= Gamma: 1116 cases, V increases somewhere in 0
+theorem 2 (a): 1227 cases, V increases somewhere in 0
+theorem 2 (b): 375 cases, V increases somewhere in 0
+theorem 2 (c): 1074 cases, V increases somewhere in 0

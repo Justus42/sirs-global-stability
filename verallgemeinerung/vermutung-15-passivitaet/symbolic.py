@@ -59,6 +59,23 @@ S = P * x1**2 / 2 + q0 * x0 * x1 + (E * q0 + D_ * P) * x0**2 / 2
 check('-xh zh = S\' + ((kappa-nu) e - m(1-nu)) xi\'^2 + D0 m(1-nu) xi^2',
       (x2 + E * x1 + D_ * x0) * (P * x1 + q0 * x0) - ddt(S) - (E * P - q0) * x1**2 - D_ * q0 * x0**2)
 
+e2 = x2**2 + D_**2 * x0**2 + 2 * D_ * x0 * x2 + E**2 * x1**2
+xh2 = (x2 + E * x1 + D_ * x0)**2
+check('xh^2 = (xi\'\' + D0 xi)^2 + e^2 xi\'^2 + (e xi\'^2 + e D0 xi^2)\'', xh2 - e2 - ddt(E * x1**2 + E * D_ * x0**2))
+Sg = -(b + a * E) * x1**2 / 2 - a * D_ * x0 * x1 - b * D_ * x0**2 / 2
+cc = b * E - a * D_
+check('pair (mu, 0) with mu h/delta = c/e^2',
+      ddt(Sg + cc / E**2 * (E * x1**2 + E * D_ * x0**2)) - (-(x2 + E * x1 + D_ * x0) * (a * x2 + b * x1) + cc / E**2 * xh2
+      + a * x2**2 - cc / E**2 * (x2 + D_ * x0)**2))
+rn = sp.sqrt(nu)
+sub = {a: -Z0, b: b1, E: e_, D_: D0}
+S0 = Sg + (E * x1**2 + E * D_ * x0**2) / (1 + de) + 2 * m * (1 - rn) * x0 * x1
+Cst = (E**2 - 2 * D_ * (1 - rn)) / (1 + de) - cc
+Q0 = (rn * x2 + D_ * x0)**2 / (1 + de) + Cst * x1**2
+check('pair (delta/A, 0)', (ddt(S0) - (-(x2 + E * x1 + D_ * x0) * (a * x2 + b * x1) + xh2 / (1 + de) - Q0)).subs(sub))
+check('its condition is (N)', Cst.subs(sub) - (nu * (f_**2 / (1 + de) - (1 - ka)) + ka * e_ - m * (1 - 2 * rn)))
+check('mu h/delta = 1/(1+delta) means mu = delta/A', de / A * h / de - 1 / (1 + de))
+
 # V'/B from the model equations: a = (1-th) M, y = th M
 aa, yy = (1 - th) * M, th * M
 ea, v = aa / as_, yy / ys
@@ -92,6 +109,7 @@ om = sp.symbols('omega')
 check('E1 at M = 0, any omega: 2(g-1) sigma + 2 - s rho - 1/rho',
       (E1r - de * u * th1(om)).subs(M, 0) - 2 - 2 * sig * (g - 1))
 check('E0 at M = 0 with p: -(g-1)^2 - 2(g-1)u/R', (E0 - de * u * P0).subs(M, 0) + (g - 1)**2 + 2 * (g - 1) * u / R)
+check('-delta u p + mu u^2/R with mu = -delta Z0/h is -delta u zh', -de * u * P0 - de * Z0 / h * u**2 / R + de * u * zh)
 check('p-version minus z-version = delta Z0 x* u^2 * (-1)', (-de * u * P0) - (-de * u * zh) - de * Z0 * l * u**2)
 check('delta Z0 x* = n - 1/R', de * Z0 * l - n + 1 / R)
 check('-delta Z0 x* R = (1-nu) delta/A', -de * Z0 * l * R - (1 - nu) * de / A)
@@ -105,8 +123,14 @@ check('E1 at M = T, any omega', (E1r - de * u * th1(om) + (v * N + beta - 1) * (
 XX = 1 - (1 - tt) * u / R + tt / R
 check('T = (1+delta) X/delta', T - (1 + de) * XX / de)
 check('N T = X((g+1)^2 + (2g+1)/delta)', N * T - XX * ((g + 1)**2 + (2 * g + 1) / de))
-check('square: rho^2 (g^2-1)^2/4 - rho (g-1)^2 + (1-g rho)^2',
-      rho**2 * u**2 / 4 - rho * (g - 1)**2 + (1 - g * rho)**2 - (rho * (g**2 + 1) / 2 - 1)**2)
+Xs = sp.symbols('X')
+quad = sp.Poly(sp.expand(Xs * (rho**2 * u**2 - rho * (g - 1)**2) + (1 - g * rho)**2), rho)
+check('lemma: discriminant in rho = -X (g-1)^2 (4(g+1)^2 - 4g - X(g-1)^2)',
+      quad.discriminant() + Xs * (g - 1)**2 * (4 * (g + 1)**2 - 4 * g - Xs * (g - 1)**2))
+mu_ = sp.symbols('mu')
+lamb = u / R
+check('X - c = (1-mu)(g+1)^2/R - lambda', XX - (1 - ((g + 1)**2 * (1 - mu_) - tt * g**2) / R)
+      - ((1 - mu_) * (g + 1)**2 / R - lamb))
 check('L/(g-1)^2 - 1 with rho = 1 + eps', (g * (1 + eps) - 1)**2 / ((1 + eps) * (g - 1)**2) - 1
       - eps * ((g + 1) / (g - 1) + g**2 * eps / (g - 1)**2) / (1 + eps))
 bad = sp.simplify(N - (2 * g + 1)) == 0

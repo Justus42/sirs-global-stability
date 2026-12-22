@@ -1,9 +1,9 @@
 """Floating point check, a hint and not a proof: V' <= 0 with V' taken from the original model with births.
 
-Draws rates with kappa >= gamma, any R0 > 1, any share q of stage 2, builds V of SATZ.md, section 3, and searches for a
-state with x <= X0 and V' > 0 (random states, also very close to the faces, then hill climbing).
+Draws rates as in theorem 1 (kappa >= gamma, any R0 > 1) or theorem 2 (kappa < gamma), any share q of stage 2, builds V of
+SATZ.md, section 4, and searches for a state with x <= X0 and V' > 0 (random states, also very close to the faces, then hill climbing).
 Rates with nu + mu < Gamma and (gamma-nu)(alpha+kappa-nu) > delta (kappa-nu) (pull request 56) are skipped, as in the proof.
-Controls: S multiplied by 1/2; the same V for rates inside the skipped region.
+Controls: the same V for rates inside the skipped region, and for theorem 2 far above its bound on R0.
 Usage: python3 theorem.py SEED SECONDS
 """
 import sys
@@ -13,6 +13,21 @@ from collections import Counter
 import numpy as np
 
 rng = np.random.default_rng(int(sys.argv[1]))
+
+
+def draw2():
+    """kappa < gamma, theorem 2: part (c) with any R0, or (N) and R0 up to the bound, often exactly on it"""
+    while True:
+        L = rng.choice([1, 2, 4])
+        al, ka, ga, de, nu, mu = np.exp(rng.uniform(-L, L, 6))
+        ka, ga = min(ka, ga) * (rng.random() < .7), max(ka, ga)
+        nu *= rng.random() < .9
+        mu *= rng.random() < .5
+        M = Model((al, ka, ga, de, nu, mu, 2.), 0.)
+        top = M.bound()
+        if top > 1:
+            R0 = min(top, 1e5) if rng.random() < .5 else 1 + np.exp(rng.uniform(np.log(1e-3), np.log(min(top, 1e5) - 1)))
+            return al, ka, ga, de, nu, mu, R0
 
 
 def draw(skipped=False):
@@ -52,6 +67,17 @@ class Model:
         J = x * (self.bA * a + self.bI * y)
         return np.array([mu - J - (mu + nu) * x + de * (1 - x - a - y), J - self.r * a, al * a - self.g * y]).T
 
+    def bound(self):
+        """largest R0 allowed by theorem 2, 0 if it says nothing"""
+        al, ka, ga, de, nu = self.al, self.ka, self.ga, self.de, self.nu
+        m, A, e = al + ga, nu + de, al + ga + ka + de
+        f = m + ka - 1
+        if nu >= 1 and (1 - ka) * (nu - 1 + e) <= (nu - 1) * f**2 / (1 + de):
+            return np.inf
+        if nu * (f**2 / (1 + de) - (1 - ka)) + ka * e < m * (1 - 2 * np.sqrt(nu)):
+            return 0
+        return (1 + 2 * (max(m + ka, nu) if nu >= 1 else nu) / de)**2
+
     def forms(self):
         """symmetric matrices of S for q = 0 and q = 1 in (xi, xi')"""
         al, ka, ga, de, nu = self.al, self.ka, self.ga, self.de, self.nu
@@ -60,13 +86,21 @@ class Model:
         P, q0 = ka - nu, m * (1 - nu)
         gen = lambda a, b: np.array([[-b * D0, -a * D0], [-a * D0, -(b + a * e)]]) / 2
         SZ = np.array([[e * q0 + D0 * P, q0], [q0, P]]) / 2
+        if ka < 1 and self.bound() < np.inf:
+            Z = np.array([[e * D0, 0], [0, e]])
+            b = nu - ka - Z0 * e
+            S = gen(-Z0, b)
+            S0 = S + Z / (1 + de) + m * (1 - np.sqrt(nu)) * np.array([[0, 1], [1, 0]])
+            if nu >= 1 and nu < m + ka:
+                return S0, S + (b * e + Z0 * D0) / e**2 * Z, 'theorem 2 (b)'
+            return S0, S0, 'theorem 2 (a)'
         if nu >= 1:
             S = gen(-Z0, nu - ka - Z0 * e)
-            return S, S, 'nu >= Gamma'
+            return S, S, 'theorem 1, nu + mu >= Gamma' if ka >= 1 else 'theorem 2 (c)'
         mh = de * (1 - nu) / A
         if np.sqrt(1 + self.R) <= 2 / mh - 1:
-            return SZ, SZ, 'nu < Gamma, small R0'
-        return SZ, gen(0, (q0 - P * A) / (1 + de)), 'nu < Gamma, large R0'
+            return SZ, SZ, 'theorem 1, nu + mu < Gamma, small R0'
+        return SZ, gen(0, (q0 - P * A) / (1 + de)), 'theorem 1, nu + mu < Gamma, large R0'
 
     def Vdot(self, Y, factor=1.):
         """V'/B in time units 1/Gamma, and the sum of the sizes of its parts"""
@@ -129,7 +163,7 @@ def violated(M, factor=1.):
 if __name__ == '__main__':
     end, C = time.time() + float(sys.argv[2]), Counter()
     while time.time() < end:
-        p = draw()
+        p = draw() if rng.random() < .5 else draw2()
         for q in (0., 1., rng.random()):
             M = Model(p, q)
             c = M.forms()[2]
@@ -137,8 +171,10 @@ if __name__ == '__main__':
             if violated(M):
                 C[c, 'V increases'] += 1
                 print('VIOLATION', p, q)
-        C['control S/2, q = 1', 'cases'] += 1
-        C['control S/2, q = 1', 'V increases'] += violated(Model(p, 1.), .5)
+        if 0 < M.bound() < 1e3 and M.ka < 1:
+            top = Model(p[:-1] + (1 + 30 * M.bound(),), 1.)
+            C['control: theorem 2, R0 thirty times the bound, q = 1', 'cases'] += 1
+            C['control: theorem 2, R0 thirty times the bound, q = 1', 'V increases'] += violated(top)
         M = Model(draw(True), 1.)
         if 'large' in M.forms()[2]:
             C['control: region of PR 56, q = 1', 'cases'] += 1

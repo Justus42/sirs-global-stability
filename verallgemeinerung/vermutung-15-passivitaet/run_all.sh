@@ -5,5 +5,6 @@ P=${PYTHON:-python3}
 cd "$(dirname "$0")" && mkdir -p results
 $P symbolic.py > results/symbolic.txt &
 $P frequency.py > results/frequency.txt &
-for i in 1 2 3; do $P theorem.py $i 45 > results/theorem_$i.txt & done
+$P coverage.py > results/coverage.txt &
+for i in 1 2 3; do $P theorem.py $i 50 > results/theorem_$i.txt & done
 wait
