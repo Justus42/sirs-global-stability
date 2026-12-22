@@ -1,6 +1,6 @@
 # Prüfung: Änderungen am Handbeweis des Hauptsatzes (Pull Request 93)
 
-Geprüft: `verallgemeinerung/hauptsatz/SATZ.md` am Commit `27a0d91208580b4327ec4000b83adae63cca270b`, alle Änderungen gegenüber dem Vorgänger `7e26d98`. Am Kopf `3d375d3` des Pull Requests ist die Datei unverändert.
+Geprüft: `verallgemeinerung/hauptsatz/SATZ.md` am Commit `27a0d91208580b4327ec4000b83adae63cca270b`, alle Änderungen gegenüber dem Vorgänger `7e26d98`. Danach der Unterschied bis `ff419f6b9386ade22e19977782b00e7913590242` (Nachprüfung unten).
 Datum: 22.12.2026. Prüfer: Claude Opus 5.6, frische Sitzung, am Beweis nicht beteiligt.
 Gelesen: `CLAUDE.md`, Protokoll Abschnitt 4 (später auch 5 bis 7), `SATZ.md` ganz. Erst nach dem eigenen Urteil: `pruefungen/hauptsatz-handbeweis.md` (Anfang), `pr-071.md`, `gegenlesen-hauptsatz.md` (Kopf und Urteil).
 
@@ -21,6 +21,21 @@ Gelesen: `CLAUDE.md`, Protokoll Abschnitt 4 (später auch 5 bis 7), `SATZ.md` ga
 | Schritt 5: Existenz mit v aus (c) | bestanden |
 | Abschnitt 4: Schranken, kein Gleichgewicht mit Infektion, Starts ohne Infektion | bestanden |
 | Kopf und Abschnitt 7: Angaben zum Prüfstand | stimmen, die Liste ist unvollständig (Befund 2) |
+
+## Nachprüfung der Änderungen bis `ff419f6`
+
+Gelesen: der ganze Unterschied an `SATZ.md` zwischen `27a0d91` und `ff419f6b9386ade22e19977782b00e7913590242`. **Bestanden. Alle vier Befunde sind erledigt, neue gibt es nicht.**
+
+1. **Starts ohne Infektion: neuer Beweistext, richtig.** Er ist einfacher als mein Vorschlag und ersetzt den Weg über die fünf Glieder. Bei y = 0 ist F = 0, und jede Stadt folgt x̃' = −a x̃ + δ z̃, z̃' = ν x̃ − e z̃. Die Konstanten fallen weg, weil (x0, 0, z0) ein Gleichgewicht ist.
+   Die Spur ist −(a + e) < 0, die Determinante ae − δν = μS e + νμR > 0. Eine reelle 2×2-Matrix mit diesen Vorzeichen hat nur Eigenwerte mit negativem Realteil, also läuft jede Lösung nach (x0, z0).
+   In geschlossenen Städten ist z̃ = −x̃ und a = ν, also x̃' = −(δ + ν)x̃. Weder Voraussetzung 2 noch (K) kommt vor, der neue Hinweis bei (K) in Abschnitt 2 stimmt also. Der Satzteil ist damit vollständig bewiesen, auch unter (K) allein.
+   Der Rest von Abschnitt 4 benutzt diesen Absatz nicht, es entsteht kein Zirkel.
+2. **Liste im Kopf:** vollständig. Was nach `27a0d91` am Beweis geändert wurde, steht dort getrennt und richtig.
+3. **Vorbereitung (a):** Die Summe heißt N, die Schranke N' ≤ μS − m·N mit m = min(μS, μI, μR) stimmt.
+4. **Fall I:** Der Grund für ρ > 0 stimmt. f ist eine nach oben offene Parabel mit f(0) = −δ < 0, also folgt aus f(r/γ) > 0 wirklich τ < r/γ.
+
+Auch der gekürzte Punkt 3 in Abschnitt 7 stimmt. Die Rechnung habe ich nicht wiederholt, weil sich keine Formel geändert hat, die sie prüft.
+Die Befunde und Abschnitte unten beziehen sich auf den Stand `27a0d91`.
 
 ## Befunde
 
@@ -79,7 +94,7 @@ widerspricht dem Satz nicht: y = 0 bleibt exakt erhalten, ist bei R0 > 1 aber in
 
 - Lean, die Übereinstimmung von `SATZ.md` mit `lean/SIRS/Unified/` und die GitHub-Prüfungen.
 - Neuheit und Literatur.
-- Die übrigen Commits und Dateien in Pull Request 93, auch die Tabelle im Kopf von `gegenlesen-hauptsatz.md`.
+- Die übrigen Dateien in Pull Request 93, auch die Tabelle im Kopf von `gegenlesen-hauptsatz.md`.
 - Unverändert und hier nicht neu geprüft: die Tabelle der Sonderfälle in Abschnitt 2, Abschnitt 5 und die Zahlen in Abschnitt 6.
 - Bekannte Sätze (Existenz und Eindeutigkeit, Invarianz am Rand, Perron und Frobenius, Knaster und Tarski) sind benutzt, nicht bewiesen.
 
