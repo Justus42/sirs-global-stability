@@ -1,6 +1,7 @@
 # Mehrere Immunstufen: Wo liegt die Grenze?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean, von niemand anderem gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer hat den Stand `b35d0ca` gelesen und Satz 1 bis 4
+bestätigt (`pruefungen/pr-047.md`). Seine Befunde sind danach eingearbeitet, die Sätze sind unverändert. Diese Änderungen hat er nicht gelesen.
 Ob etwas davon neu ist, ist **nicht** geklärt (Abschnitt 7).
 
 ## 1. Antwort
@@ -12,9 +13,9 @@ Immunität, 1/γ die mittlere Dauer der Ansteckung.
 |---|---|
 | m = 2, beliebig viele Städte, alle Raten verschieden | **Jeder infizierte Start läuft ins Gleichgewicht**, sobald R0 > 1. Explizite Funktion V (Satz 1) |
 | m = 3, eine Stadt | **Kann instabil sein.** Exaktes Beispiel β = 152, γ = 133, δ = 1, 1, 1 mit R0 = 8/7 (Satz 2). Fast kein infizierter Start läuft dort in ein Gleichgewicht |
-| m ≥ 3, genaue Grenze für eine Stadt | Es gibt eine Zahl Θ_m. Für γT < Θ_m ist jede Stadt stabil, sogar global. Für jedes γT > Θ_m gibt es instabile Beispiele. **Θ_3 = 324**, Θ_4 ≈ 75,9, Θ_10 ≈ 12,6, feste Dauer ≈ 4,60 (Satz 3) |
+| m ≥ 3, genaue Grenze für eine Stadt | Es gibt eine Zahl Θ_m. Für γT < Θ_m ist jede Stadt stabil, sogar global. Für jedes γT > Θ_m gibt es instabile Beispiele. **Θ_3 = 324**, Θ_4 = 2048/27 ≈ 75,9, Θ_10 ≈ 12,6 (Satz 3 und Zusatz). Für feste Dauer der Immunität liegt die Grenze bei ≈ 4,60 (zweiter Zusatz) |
 | m ≥ 3, Netze | Gilt γ_i T_i < Θ_m in jeder Stadt, ist das Gleichgewicht in **jedem** Netz lokal stabil (Satz 4). Global: offen |
-| Kann das Netz allein Instabilität erzeugen? | Für m = 2 nein. Für m = 3 numerisch ja, aber in einem engen Bereich: Ring aus 200 Städten, jede für sich stabil (Abschnitt 5) |
+| Kann das Netz allein Instabilität erzeugen? | Für m = 2 nein (Satz 4). **Für m = 3 ja, schon bei zwei Städten:** exaktes Beispiel, in dem jede Stadt für sich stabil ist (Abschnitt 5) |
 
 **Zwei Stufen sind also die Grenze:** Mit zwei Stufen gilt der Hauptsatz ohne Zusatzbedingung, mit drei Stufen ist er falsch.
 
@@ -35,7 +36,9 @@ T_i = Σ_k 1/δ_ik. „Infizierter Start“ heißt: alle Anteile ≥ 0, Summe 1,
 f ↦ W y(f) ist monoton, beschränkt und streng konkav im Sinn von y(rf) > r y(f) für 0 < r < 1. Ihre Ableitung in 0 ist W diag(γ)^(-1), mit Spektralradius R0. Für
 R0 > 1 gibt es deshalb genau einen positiven Fixpunkt. Alle Anteile sind dort positiv.
 
-**Positivität.** Nach einem infizierten Start sind für t > 0 alle Anteile positiv: y_i, weil W irreduzibel ist, dann z_i1, …, z_im, dann x_i.
+**Positivität.** Nach einem infizierten Start sind für t > 0 alle Anteile positiv. Zuerst x: In jeder Stadt ist zu Beginn irgendein Anteil positiv. Jeder Anteil q erfüllt q' ≥ −Cq mit einer Konstante C, bleibt also
+positiv, wenn er es einmal ist. Und er speist den nächsten in der Kette y → z_1 → … → z_m → x. Also ist x_i(t) > 0 für alle t > 0 in **jeder** Stadt, auch bei x_i(0) = 0. Dann y: Ist y_j > 0 und W_ij > 0, so ist
+y_i' ≥ −γ_i y_i + x_i W_ij y_j, also y_i > 0 für alle späteren Zeiten. Weil W irreduzibel ist, erreicht das von der infizierten Stadt aus jede andere, sofort für alle t > 0. Zuletzt sind z_i1, …, z_im positiv, weil y_i sie speist.
 
 ## 3. Satz 1: zwei Stufen, beliebige Netze
 
@@ -230,13 +233,36 @@ Also gibt es e > 0 mit χ(e) = 0. Mit F = ω/(γ|Im P̂(e + iω)|) ist dann λ =
 
 *Zu 3.* Für δ = (1,1,1) ist Re P̂(iω) = (3 − ω²)/(1 + ω²)³, am kleinsten bei ω² = 5 mit Wert −1/108. T = 3, also Θ_3 = 3·108. ∎
 
+**Zusatz (vier Stufen).** Θ_4 = 2048/27: Für vier gleiche Stufen mit Rate 1 ist Re P̂(iω) = 4(1 − ω²)/(1 + ω²)⁴, am kleinsten bei ω² = 5/3 mit Wert −27/512, und T = 4.
+
+**Zusatz (feste Dauer, eine Stadt).** Alle verlieren die Immunität genau nach der Zeit T, also P = 1 bis T und P = 0 danach. Dann ist Re P̂(iω) = sin(ωT)/ω, und die Grenze ist 1/max(−sin(a)/a) ≈ 4,6033 (Zahl numerisch).
+Die Beweise von Teil 1 und 2 benutzen von P nur, dass es integrierbar ist und fällt, und gelten mit diesem P genauso: Für γT unter der Grenze läuft jeder infizierte Start ins Gleichgewicht, für γT darüber gibt es ein β, bei dem (E) eine Lösung mit positivem Realteil hat.
+Das setzt voraus, dass auch die anfangs Immunen ihre Immunität nach spätestens T verlieren.
+
 **Satz 4 (Netze, lokal).** Ist in jeder Stadt 1 + γ_i Re P̂_i(iω) > 0 für alle ω, dann ist das endemische Gleichgewicht für **jedes** Netz W lokal stabil. Das gilt für m ≤ 2 immer, für m ≥ 3 wenn γ_i T_i < Θ_m in jeder Stadt. Die Stufenzahl darf je Stadt verschieden sein.
 
 *Beweis.* Sei λ ein Eigenwert mit Re λ ≥ 0. Elimination der z und x gibt [λ + γ_i + f_i*(1 + γ_i P̂_i(λ))] ŷ_i = x_i* Σ_j W_ij ŷ_j, und ŷ ≠ 0. Re P̂_i ist harmonisch in der rechten Halbebene und geht im Unendlichen gegen 0. Also gilt
 1 + γ_i Re P̂_i(λ) > 0 auch dort, und die Klammer hat Betrag > γ_i. Für die Stadt mit größtem |ŷ_i|/y_i* =: r ist die rechte Seite höchstens r x_i* Σ_j W_ij y_j* = γ_i |ŷ_i|. Widerspruch. ∎
 
-**Netz als Auslöser.** Außerhalb der Bedingung von Satz 4 kann das Netz schaden. Beispiel (`network.py ring`, **nur numerisch**): 200 gleiche Städte im gerichteten Ring, 2 % der Kontakte mit der nächsten Stadt, 98 % in der eigenen,
-γ = 1000, δ = (1,1,1), R0 = 1,008. Jede Stadt für sich ist lokal stabil, der Ring hat eine Störung mit Wachstumsrate 0,0055. In der abgesuchten Auswahl (γ = 300, 1000, 3000) trat das bei 20, 40 und 60 Städten nicht auf, bei 100 schon. Diese Nebensuche ist nicht abgelegt.
+**Netz als Auslöser.** Außerhalb der Bedingung von Satz 4 kann das Netz allein Instabilität erzeugen, und zwar schon bei zwei Städten.
+
+*Exaktes Beispiel, Quelle: Prüfer, `pruefungen/pr-047.md`, Befund 1.* γ = 200 und δ = (1,1,1) in beiden Städten, W = (w1 w1; w2 w2) mit w1 = 104 und w2 = 134909316480/1143300031 ≈ 118. Jede Stadt verteilt ihre Kontakte also je zur Hälfte
+auf beide Städte.
+
+| | R0 | Eigenwerte mit positivem Realteil |
+|---|---|---|
+| Stadt 1 allein, mit allen ihren Kontakten (β = 2 w1) | 1,04 | 0 |
+| Stadt 2 allein, mit allen ihren Kontakten (β = 2 w2) | ≈ 1,18 | 0 |
+| beide gekoppelt | ≈ 1,11 | **2** |
+| beide gekoppelt, aber zwei Stufen mit gleichem T | ≈ 1,11 | 0 |
+
+`two_cities.py` bestätigt alle vier Zeilen in exakten Brüchen. Das Programm ist ohne Blick in den Code des Prüfers geschrieben und zählt anders (Routh-Schema statt Sturm-Kette). Das gekoppelte Gleichgewicht ist also instabil. „Allein“ heißt hier: Die Stadt behält alle
+ihre Kontakte bei sich. Schneidet man die Verbindung nur durch, halbieren sich die Kontakte, R0 fällt unter 1, und die Infektion stirbt aus. Der Grund für die Instabilität: Bei γ = 200 ist eine einzelne Stadt nur in einem Fenster von R0 instabil (numerisch), und die Mischung schiebt das gemeinsame R0 zwischen die beiden Einzelwerte, in dieses Fenster hinein. Zu Satz 4 passt das, denn hier ist γT = 600 > 324. Selten scheint es nicht zu sein: Auf dem Raster des Prüfers waren 188 von
+1.128 Paaren je für sich stabiler Städte zusammen instabil (Gleitkomma, nur Hinweis, von mir nicht nachgerechnet).
+
+*Auch gleiche Städte können sich aufschaukeln* (`network.py ring`, **nur numerisch**): 200 gleiche Städte im gerichteten Ring, 2 % der Kontakte mit der nächsten Stadt, 98 % in der eigenen, γ = 1000, δ = (1,1,1). Das endemische Gleichgewicht hat eine Störung mit Wachstumsrate
+0,0055. Eine einzelne Stadt, die **alle** Kontakte bei sich behält (R0 = 1,008), ist lokal stabil. Schneidet man die Verbindungen dagegen nur durch, bleiben 98 % der Kontakte, R0 sinkt auf 0,988, und die Infektion stirbt aus. Es geht auch mit weniger Städten: Der Prüfer
+fand einen Ring aus 60 (γ = 1000, R0 = 1,0082, 0,073 % Austausch, Rate 0,00011, von mir nachgerechnet) und bei seiner Suche die kürzesten bei etwa 50.
 
 ## 6. Nachgerechnet
 
@@ -246,15 +272,16 @@ Also gibt es e > 0 mit χ(e) = 0. Mit F = ω/(γ|Im P̂(e + iω)|) ist dann λ =
 | `network.py v` | V' direkt aus den Differentialgleichungen, 400 Netze mit 1 bis 6 Städten, je 200 Zustände | keine Verletzung |
 | `network.py search` | gezielte Suche nach instabilen Gleichgewichten, m = 2 und Kontrolle m = 3, 4 | m = 2: nichts. m = 3 und 4: gefunden |
 | `three_stages.py` | Satz 2 (i) in exakten Brüchen, dazu zwei weitere instabile und zwei stabile Beispiele | wie behauptet |
+| `two_cities.py` | zwei Städte, allein stabil und gekoppelt instabil, exakte Brüche | wie vom Prüfer angegeben |
 | `threshold.py` | Θ_m, Vergleich mit ungleichen Stufen, Fenster für R0 | wie behauptet |
 
-Alles mit `sh run_all.sh` in etwa einer Minute. Die Numerik stammt von derselben Sitzung wie die Beweise.
+Alles mit `sh run_all.sh` in etwa einer Minute. Die Numerik stammt von derselben Sitzung wie die Beweise. Eigene Rechnungen des Prüfers: `pruefungen/code/pr-047/`.
 
 ## 7. Was bekannt ist
 
 **Im Original gelesen (arXiv):**
 - Gonçalves, Abramson, Gomes, [arXiv 0912.1250](https://arxiv.org/abs/0912.1250): eine Stadt, Gamma-verteilte Dauern, gleiche Art von charakteristischer Gleichung, Schwingungen. Dort steht, jeder Formparameter der Immunität
-  über 1 könne Schwingungen erlauben. Das passt nur zu Satz 3, wenn auch die Ansteckungsdauer nicht exponentiell ist (Formparameter 2 ist unser m = 2). So lese ich es, bestätigt ist es nicht.
+  über 1 könne Schwingungen erlauben. Das passt nur zu Satz 3, wenn auch die Ansteckungsdauer nicht exponentiell ist (Formparameter 2 ist unser m = 2). Der Prüfer hat den Volltext nachgesehen und stützt diese Lesart.
 - Nevermann, Gros, [arXiv 2411.02146](https://arxiv.org/abs/2411.02146): eine Stadt, Einfluss der Verteilung der Immunitätsdauer auf Schwingungen, auch Erlang.
 - Scarabel, Coldwell, Cassidy, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196): eine Stadt, mehrere Dauerzustände nebeneinander sind möglich.
 - Gatti, Como, [arXiv 2604.21065](https://arxiv.org/abs/2604.21065): Netz mit einer Stufe, Quelle der Vermutung.
@@ -271,10 +298,10 @@ Alles mit `sh run_all.sh` in etwa einer Minute. Die Numerik stammt von derselben
 
 1. **Abschnitt 3.4, Fall (b)** ist die fehleranfälligste Stelle: viele Vorzeichenfälle. Ein Prüfer sollte dort beginnen, danach Hilfssatz 1.
 2. Satz 2 (ii) stützt sich auf den Satz von der stabilen Mannigfaltigkeit, Satz 3 (1) auf Parseval und die Volterra-Form. Beide sind Standard, hier aber knapp geführt.
-3. Θ_4 und größere Werte sowie die Fenster für R0 sind numerisch, nicht streng eingeschlossen.
+3. Θ_5 und größere Werte sowie die Fenster für R0 sind numerisch, nicht streng eingeschlossen.
 4. Das Ring-Beispiel ist rein numerisch.
 5. Offen: globale Konvergenz in Netzen mit m ≥ 3 und γ_iT_i < Θ_m. Für das Netz fehlt eine Funktion V, Satz 4 ist nur lokal.
-6. Das Gegenbeispiel braucht nach Abschnitt 4 des Protokolls noch ein zweites, unabhängig geschriebenes Programm.
+6. Für Satz 2 (i) und das Zwei-Städte-Beispiel gibt es je zwei unabhängig geschriebene exakte Programme (hier und beim Prüfer). Satz 2 (ii) bleibt ein Handbeweis. Alles stammt vom selben Modell.
 7. Das Modell hat keine Geburten, keine Latenz und exponentielle Ansteckungsdauer.
 
 ## 9. Einschätzung zu Lean

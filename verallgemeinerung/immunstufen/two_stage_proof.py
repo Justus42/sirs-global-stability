@@ -1,4 +1,4 @@
-"""Two immunity stages: exact identities and numerical checks of every step of SATZ.md, section 2.
+"""Two immunity stages: exact identities and numerical checks of every step of SATZ.md, section 3 (Satz 1).
 
 Usage: python3 two_stage_proof.py [log2 of the sample size, default 21]
 """

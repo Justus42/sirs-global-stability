@@ -1,9 +1,10 @@
 #!/bin/sh
-# Reproduces results/ in about two minutes on 4 cores.  Needs numpy, scipy, sympy.
+# Reproduces results/ in about one minute on 4 cores.  Needs numpy, scipy, sympy.
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 PY=${PY:-python3}
 cd "$(dirname "$0")" && mkdir -p results
 $PY three_stages.py > results/three_stages.txt
+$PY two_cities.py > results/two_cities.txt
 $PY two_stage_proof.py > results/two_stage_proof.txt &
 $PY threshold.py > results/threshold.txt &
 $PY simulate.py > results/simulate.txt &

@@ -51,7 +51,7 @@ def weights(W, g, eq):
 
 
 def v_dot(W, g, d, eq, c, state):
-    """dV/dt for the function V of SATZ.md, Theorem 2; also returns the sum of absolute terms."""
+    """dV/dt for the function V of SATZ.md, Satz 1; also returns the sum of absolute terms."""
     X, Y, Z = eq
     x, y, z = state
     M = Z.sum(1)
