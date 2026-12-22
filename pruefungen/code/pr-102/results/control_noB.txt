@@ -1,0 +1,3 @@
+three noB: 3563 networks, 10689000 states, networks with V' - sum c theta > 0 (rel. 1e-9): 4, largest relative value 2.6e-01
+  networks by city types: {'B': 3563}
+  (B) cities: 10638, with P < 1: 2799, with muS > min(muI, muR): 8071

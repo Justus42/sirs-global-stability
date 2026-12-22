@@ -1,0 +1,1 @@
+eig control, seed 1: 9249 networks, flagged 470, solver gave up 0, worst value 9.0e-03, some muS > min(muI, muR): 8087

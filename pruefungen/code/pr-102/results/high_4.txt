@@ -1,0 +1,1 @@
+high, seed 4: 13479 networks, flagged 0, solver gave up 2, worst value 3.7e-06, some muS > min(muI, muR): 11809, a city outside (K), (B): 6271, kink at y*: 5297

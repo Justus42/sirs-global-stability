@@ -1,0 +1,2 @@
+zero claim: 13433 networks, 40299000 states, networks with V' - sum c theta > 0 (rel. 1e-9): 0, largest relative value -1.5e-07
+  networks by city types: {'closed+open': 8163, 'closed': 2626, 'open': 2644}
