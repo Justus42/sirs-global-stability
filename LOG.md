@@ -32,3 +32,14 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Gegenspieler:** nichts widerlegt, aber Einschränkungen bei Reichweite und Neuheit gefunden. Literatur danach: Der Fall δ_i > γ_i ist im Kern bekannt (Muroya und Kuniya 2014).
 - **Eingriffe von Justus:** Branch-Schutz eingerichtet (Freigabe), Arbeit von Muroya und Kuniya als PDF hochgeladen (auf Bitte).
 - **Verweigert:** Lean-Server, ScienceDirect, Project Euclid, Review-Anfragen an Justus. Kein Merge. Sicherheitsfilter: keiner bemerkt.
+
+## 22.12.2026, Runde 3 (Stufe 2, dabei Kriterien der Stufen 2 bis 4 erfüllt)
+
+- **Aufträge:** 6 neue Threads, dazu weitergeführt Literatur sowie Merge und Logbuch. Etwa 11:07 bis 12:24 Uhr Berliner Zeit, der Anfang überschneidet sich mit dem Ende von Runde 2. Modell Opus 5.6.
+- **Denkstufe:** high für zwei Beweiser (Bauform, Lean), Gegenspieler und drei Prüfer. Mittel für Literatur, Merge und Logbuch.
+- **Ergebnis:** Die ganze Vermutung ist in Lean bewiesen und geprüft (`pr-026`). Zwei Handbeweise dazu, vom Prüfer ohne wesentlichen Fehler gelesen, bleiben „behauptet“: Zeitmittel (`pr-023`) vom Gegenspieler, der ein Gegenbeispiel suchte, und Funktion V (`pr-024`), Grundlage des Lean-Beweises.
+- **Geprüfte Bausteine:** 1 (die Urteile zu den Handbeweisen zählen nicht, sie erfüllen Abschnitt 4 nicht).
+- **Vom Prüfer gefundene Fehler:** keine schweren oder mittleren, 12 geringe zu Text und Darstellung (4 in `pr-023`, 5 in `pr-024`, 3 in `pr-026`).
+- **Literatur:** kein früherer Beweis gefunden, Neuheit nicht belegt. Teile beider Methoden sind bekannt (`literatur/2026-12-22_hauptergebnis.md`).
+- **Eingriffe von Justus:** keine.
+- **Verweigert:** `www.aimsciences.org` gesperrt, `www.rs.tus.ac.jp` bricht ab, Semantic Scholar begrenzte die Stichwortsuche, Baudateien aus GitHub Actions nicht ladbar. Kein Merge. Sicherheitsfilter: in den Berichten keiner genannt.

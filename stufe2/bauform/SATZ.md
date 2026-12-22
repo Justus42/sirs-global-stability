@@ -1,8 +1,8 @@
 # Eine Funktion V für alle Raten und beliebig viele Städte
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **kein Lean**, kein Prüfer, kein Mathematiker.
-Zwischenstand: Die Arbeit ist auf Bitte des Koordinators unterbrochen (Pull Request 23 enthält ein anderes Argument für dieselbe
-Aussage). Ich habe Pull Request 23 nicht gelesen, dieser Weg ist davon unabhängig.
+Stand 22.12.2026, Claude Opus 5.6. Status dieses Handbeweises: **behauptet**. Ein Prüfer hat ihn gelesen und keinen Fehler gefunden,
+der Satz oder Folgerung berührt (`pruefungen/pr-024.md`). In Lean umgesetzt und dort geprüft: `stufe4/vermutung/LEAN.md`, `pruefungen/pr-026.md`. Kein Mathematiker
+hat das gelesen. Der Verfasser kannte das andere Argument für dieselbe Aussage (`stufe4/zeitmittel/SATZ.md`) nicht, dieser Weg ist davon unabhängig.
 
 ## Antwort auf die Auftragsfrage
 
@@ -102,9 +102,9 @@ Die Tabelle der Bauformen ist deshalb nur ein Hinweis. Satz und Beweis hängen n
 
 ## Weitermachen
 
-1. Prüfer auf diesen Text ansetzen. Kritisch sind die Balance c, Schritt 3 und Punkt 3 der Folgerung.
-2. Lean in `lean/SIRS/SlowWaning/`: Existenz von c für irreduzibles W, Formel für V', Schranke für z, Konvergenz. Noch nichts begonnen.
-3. Literatur: Ist diese Funktion oder der Satz bekannt?
+1. Prüfer: erledigt (`pruefungen/pr-024.md`).
+2. Lean: erledigt, in `lean/SIRS/Global/`.
+3. Literatur: siehe `literatur/2026-12-22_hauptergebnis.md`. Neuheit ist nicht belegt.
 
 Wiederholen: Python 3 mit numpy, scipy, sympy, mpmath, `OPENBLAS_NUM_THREADS=1`. `python identity.py`, `python entropy_check.py 1` (bis 4), `python formula.py 10`
 (30 s), `python exceptions.py logy+logx+cc 25`. Ausgaben in `results/`, die der Bauform-Tabelle wurden nicht abgelegt.
