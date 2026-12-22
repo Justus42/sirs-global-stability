@@ -269,9 +269,23 @@ Vor dem Beweis habe ich in Modell I nach Gegenbeispielen gesucht. Instabile Glei
 
   In Remark 3 und Abschnitt 5 nennen sie als offen, ob es ohne die Bedingung (H*) und ohne (6) geht. Satz 1 beantwortet, falls er stimmt, **nur den bilinearen Fall**: ohne (H*) ganz, ohne (6) nur
   unter (A). Für die nichtlineare Ansteckung sagt er nichts. Ob seit 2015 jemand anderes die Frage beantwortet hat, ist nicht geklärt.
-- **Wichtigste Lücken, nicht gelesen:** Muroya und Kuniya 2014, „Further stability analysis for a multi-group SIRS epidemic model with varying total population sizes“ (Appl. Math. Lett. 38, 73–78) [A]. „Analysis of a multigroup SIRS
+- **Muroya und Kuniya 2014** (Appl. Math. Lett. 38, 73–78, doi 10.1016/j.aml.2014.07.005) [V]. Dasselbe Modell I, durchgehend mit μ_1 ≤ min(μ_2, μ_3) (dort Assumption 1), δ ≥ 0 erlaubt. Bei R0 > 1
+  ist das Gleichgewicht global stabil, wenn **eine** der beiden Bedingungen in **allen** Städten gilt:
+
+  | Bedingung | Herkunft | passt zu |
+  |---|---|---|
+  | δ z* ≤ μ_1 x* | Muroya, Enatsu, Kuniya 2013 | langsamem Immunitätsverlust |
+  | μ_3 γ/(μ_3 + δ) < 2μ_1 − μ_2 | neu dort (Theorem 3.1, in einer Formel zusammengefasst) | μ_2 + γ < 2μ_1, oder μ_2 < 2μ_1 und schnellem Immunitätsverlust |
+
+  - *Was Satz 1 zusätzlich abdeckt, falls er stimmt:* alle übrigen Raten mit μ_1 ≤ min(μ_2, μ_3) und δ > 0, verschiedene Bedingungen in verschiedenen Städten, und die Fälle mit größerem μ_1 unter (A).
+    Vor allem: Sterben Infizierte mindestens doppelt so häufig wie Empfängliche (μ_2 ≥ 2μ_1), bleibt dort nur die Bedingung von 2013. Beispiel außerhalb beider Bedingungen, zwei gleiche Städte: Λ = 6,
+    μ = (1, 4, 1), γ = 5, δ = 4, W = ((4, 5), (5, 4)). Dann ist R0 = 6, x* = y* = z* = 1, also δz* = 4 > μ_1 x* = 1 und μ_2 > 2μ_1.
+  - *Was Satz 1 nicht abdeckt:* Städte mit δ = 0. Für R0 ≤ 1 zeigt auch diese Arbeit das Aussterben, Satz 1 nicht.
+  - Theorem 1.1(ii) nennt dort als Schranke δ > μ_3/(2μ_1 − μ_2) − 1, Theorem 3.1(ii) dagegen δ > (γ/(2μ_1 − μ_2) − 1)μ_3. Nur die zweite passt zum Beweis (Ungleichung (3.8)), die erste ist wohl ein
+    Druckfehler. Die Tabelle folgt Theorem 3.1. Den Beweis dort habe ich nicht geprüft.
+- **Wichtigste Lücken, nicht gelesen:** „Analysis of a multigroup SIRS
   model with structured mixing and disease-induced mortality factor“ (2026, doi 10.1007/s12190-026-02864-2) [A], laut Suchauszug unter einer hinreichenden Bedingung. Fan 2014 (doi 10.1155/2014/154725) [A].
-  Jede davon könnte Satz 1 ganz oder teilweise enthalten.
+  Beide könnten Satz 1 ganz oder teilweise enthalten.
 - **Ohne Rückkehr aus der Immunität** (δ = 0), viele Städte: Guo, Li, Shuai 2006, zitiert nach Muroya u. a.
 - **Eine Stadt, Modell I:** leicht. V = G(y)/W + (N − N*)²/(2d) + (z − z*)²/(2γ) hat V' = −(μ/d)(N − N*)² − (y − y*)² − (e/γ)(z − z*)² (für η = 0, d > 0). Das ist sicher bekannt.
 - **Eine Stadt, Modell C:** Vargas-De-León 2011 (Chaos Solitons Fractals 44, 1106–1110) [A], laut Suchauszug unter einer Bedingung an die Raten. Mena-Lorca und Hethcote 1992 (J. Math. Biol. 30, 693–716) [A]
