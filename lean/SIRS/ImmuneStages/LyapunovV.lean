@@ -1,6 +1,10 @@
-import SIRS.ImmuneStages.Dynamics
-import SIRS.ImmuneStages.OneCity
-import SIRS.Demography.LyapunovV
+module
+
+public import SIRS.ImmuneStages.Dynamics
+public import SIRS.ImmuneStages.OneCity
+public import SIRS.Demography.LyapunovV
+
+@[expose] public section
 
 /-!
 # Two stages of immunity: the function `V`

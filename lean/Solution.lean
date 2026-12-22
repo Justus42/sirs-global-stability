@@ -1,8 +1,11 @@
 module
 
 public import SIRS.Demography.Main
-public import SIRS.Latency.Main
-public import SIRS.Threshold.Main
+public import SIRS.ImmuneStages.Main
+public import SIRS.ImmuneStages.ThreeStages
+public import SIRS.Stages.Main
+public import SIRS.TwoStage.Main
+public import SIRS.Unified.SpecialCases
 
 /-!
 # The proofs for `Challenge.lean`
@@ -27,7 +30,7 @@ only for `q = q₀`, and it grows without bound as `q` approaches `0`. -/
 noncomputable def G (q₀ q : ℝ) : ℝ := q - q₀ - q₀ * Real.log (q / q₀)
 
 /-- **`V` is a strict Lyapunov function** for the equilibrium `e` of the model `s' = F s`, on the set `Pos`
-of states with positive fractions:
+of states in which every group of every city is present:
 
 * `V` is `0` at `e` and positive at every other state in `Pos`;
 * every admissible solution with infection at time `0` is in `Pos` at every time `t > 0`, and there the
@@ -62,64 +65,112 @@ theorem G_self (q : ℝ) : G q q = 0 := by
 
 end Aux
 
-theorem threshold_births (n : ℕ) (P : Demography.Params (Fin n)) (hP : P.Valid) :
-    ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
-      (Demography.diseaseFree (Fin n)) P.R0 := by
-  exact Demography.thresholdTheorem n P hP
+theorem threshold (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field P.admissible (Unified.infected (Fin n)) P.diseaseFree P.R0 := by
+  exact Unified.thresholdTheorem n P hP
 
-theorem lyapunov_births (n : ℕ) (P : Demography.Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
-    (he : e ∈ Demography.admissible (Fin n)) (hI : e ∈ Demography.infected (Fin n))
-    (hF : P.field e = 0) :
-    ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
-      StrictLyapunov P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
+theorem lyapunov (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) (e : Unified.State (Fin n))
+    (he : e ∈ P.admissible) (hI : e ∈ Unified.infected (Fin n)) (hF : P.field e = 0) :
+    ∃ c t w κ : Fin n → ℝ, (∀ i, 0 < c i ∧ 0 < t i ∧ 0 < w i ∧ 0 < κ i) ∧
+      StrictLyapunov P.field P.admissible (Unified.infected (Fin n))
         {s | ∀ i, 0 < s.x i ∧ 0 < s.y i ∧ 0 < s.z i} e
         fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i)
-          + P.δ i * e.y i / (P.δ i + P.μ i) * G (e.z i) (s.z i)) := by
-  obtain ⟨⟨c, hc, hbal⟩, h⟩ := Demography.exists_lyapunov_function hP he hI hF
-  obtain ⟨V, V', h1, h2, h3⟩ := h c hc hbal
-  refine ⟨c, hc, strictLyapunov_of (V := V) (V' := V') (fun s => ?_) (by simp [G_self]) h2 h3⟩
-  rw [h1]
-  exact Finset.sum_congr rfl fun i _ => by simp only [G]; ring
+          + w i * G (e.x i + e.y i + t i * e.z i) (s.x i + s.y i + t i * s.z i)
+          + κ i * G (e.z i) (s.z i)) := by
+  have hin := Unified.inner_of_equilibrium hP he hI hF
+  have : Nonempty (Fin n) := ⟨hI.choose⟩
+  obtain ⟨c, hc0, hc⟩ := exists_balancing_weights
+    (A := fun i j => e.x i * (P.W i j * P.g i j (e.y j))) hP.irreducible
+    (fun i j => mul_nonneg (hin i).1.le (mul_nonneg (hP.irreducible.nonneg i j)
+      ((hP.saturating i j).pos (hin j).2.1).le))
+    fun i j h => mul_pos (hin i).1 (mul_pos h ((hP.saturating i j).pos (hin j).2.1))
+  choose t w κ hw using fun i => (hP.city he hin hF i).exists_weights
+  have ht := fun i => (hw i).1
+  have hW : ∀ k, 0 < Unified.coordWeight c w κ k := by
+    rintro ⟨i, l⟩
+    refine mul_pos (hc0 i) ?_
+    fin_cases l
+    · exact one_pos
+    · exact one_pos
+    · exact (hw i).2.1
+    · exact (hw i).2.2.1
+  have he' := (Unified.coord_pos ht).2 hin
+  have hV : (fun s : Unified.State (Fin n) => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i)
+      + w i * G (e.x i + e.y i + t i * e.z i) (s.x i + s.y i + t i * s.z i)
+      + κ i * G (e.z i) (s.z i)))
+      = Unified.GohSum.V (Unified.coord t) (Unified.coordWeight c w κ) e := by
+    funext s
+    rw [Unified.GohSum.V, Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Fin.sum_univ_four]
+    change _ = c i * 1 * G (e.x i) (s.x i) + c i * 1 * G (e.y i) (s.y i)
+      + c i * w i * G (e.x i + e.y i + t i * e.z i) (s.x i + s.y i + t i * s.z i)
+      + c i * κ i * G (e.z i) (s.z i)
+    ring
+  refine ⟨c, t, w, κ, fun i => ⟨hc0 i, ht i, (hw i).2.1, (hw i).2.2.1⟩, ?_⟩
+  rw [hV]
+  refine ⟨Unified.GohSum.V_self he', fun s hs hne => Unified.GohSum.V_pos hW he'
+    (fun s h => Unified.State.ext fun i => ⟨h (i, 0), h (i, 1), h (i, 3)⟩)
+    ((Unified.coord_pos ht).2 hs) hne, fun u hu h0 h1 τ hτ => ?_⟩
+  have hpos := Unified.inner_of_infected hP hu h0 h1 hτ
+  refine ⟨hpos, fun hne => ⟨_, Unified.Vdot_neg hP hin hF hc0 hc hw ?_ hpos hne,
+    (Unified.GohSum.hasDerivWithinAt_V hu he' hτ.le
+      ((Unified.coord_pos ht).2 hpos)).hasDerivAt (Ici_mem_nhds hτ)⟩⟩
+  obtain ⟨v, hv0, hv, hadm, huniq⟩ := (Unified.thresholdTheorem n P hP).1 _ h0
+  rw [huniq u rfl hu τ hτ.le]
+  exact hadm τ hτ.le
 
-theorem threshold (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
+theorem threshold_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
       (Demography.diseaseFree (Fin n)) P.R0 := by
-  exact (thresholdBehaviour_iff P).1 (thresholdTheorem n P hP)
+  exact (thresholdBehaviour_iff P).1 (Unified.gattiComo_thresholdTheorem n P hP)
 
-theorem lyapunov (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
+theorem lyapunov_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
     (he : e ∈ Demography.admissible (Fin n)) (hI : e ∈ Demography.infected (Fin n))
     (hF : P.field e = 0) :
     ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
       StrictLyapunov P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
         {s | ∀ i, 0 < s.x i ∧ 0 < s.y i ∧ 0 < s.z i} e
         fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i) + e.y i * G (e.z i) (s.z i)) := by
-  have h := lyapunov_births n ⟨P, 0⟩ ⟨hP, fun _ => le_rfl⟩ e he hI
-    (by rw [Demography.Params.field_of_μ_eq_zero rfl]; exact hF)
-  rw [Demography.Params.field_of_μ_eq_zero rfl] at h
-  obtain ⟨c, hc, hV⟩ := h
-  refine ⟨c, hc, ?_⟩
-  have hw : ∀ i, P.δ i * e.y i / (P.δ i + 0) = e.y i := fun i => by
-    rw [add_zero, mul_div_cancel_left₀ _ (hP.δ_pos i).ne']
-  simpa only [Pi.zero_apply, hw] using hV
-
-theorem threshold_latency (n : ℕ) (P : Latency.Params (Fin n)) (hP : P.Valid) :
-    ThresholdLaw P.field (Latency.admissible (Fin n)) (Latency.infected (Fin n))
-      (Latency.diseaseFree (Fin n)) P.R0 := by
-  exact Latency.thresholdTheorem n P hP
-
-theorem lyapunov_latency (n : ℕ) (P : Latency.Params (Fin n)) (hP : P.Valid)
-    (e : Latency.State (Fin n)) (he : e ∈ Latency.admissible (Fin n))
-    (hI : e ∈ Latency.infected (Fin n)) (hF : P.field e = 0) :
-    ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
-      StrictLyapunov P.field (Latency.admissible (Fin n)) (Latency.infected (Fin n))
-        {s | ∀ i, 0 < s.x i ∧ 0 < s.a i ∧ 0 < s.y i ∧ 0 < s.z i} e
-        fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.a i) (s.a i)
-          + (P.α i + P.μ i + P.δ i * e.z i) / P.α i * G (e.y i) (s.y i)
-          + P.δ i * (e.a i + e.y i) / (P.δ i + P.μ i) * G (e.z i) (s.z i)) := by
-  obtain ⟨⟨c, hc, hbal⟩, h⟩ := Latency.exists_lyapunov_function hP he hI hF
+  let Q : Demography.Params (Fin n) := ⟨P, 0⟩
+  have hQF : Q.field = P.field := Demography.Params.field_of_μ_eq_zero rfl
+  obtain ⟨⟨c, hc, hbal⟩, h⟩ := Demography.exists_lyapunov_function (P := Q) ⟨hP, fun _ => le_rfl⟩ he hI
+    (by rw [hQF]; exact hF)
   obtain ⟨V, V', h1, h2, h3⟩ := h c hc hbal
+  rw [hQF] at h3
   refine ⟨c, hc, strictLyapunov_of (V := V) (V' := V') (fun s => ?_) (by simp [G_self]) h2 h3⟩
   rw [h1]
-  exact Finset.sum_congr rfl fun i _ => by simp only [G]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hw : c i * Q.δ i * e.y i / (Q.δ i + Q.μ i) = c i * e.y i := by
+    change c i * P.δ i * e.y i / (P.δ i + 0) = _
+    rw [add_zero, mul_right_comm, mul_div_cancel_right₀ _ (hP.δ_pos i).ne']
+  rw [hw]
+  simp only [G]
+  ring
+
+theorem threshold_stages (n : ℕ) (m : Fin n → ℕ) (P : Stages.Params fun i => Fin (m i)) (hP : P.Valid) :
+    ThresholdLaw P.field (Stages.admissible _) P.infected (Stages.diseaseFree _) P.R0 := by
+  exact Stages.thresholdTheorem n m P hP
+
+theorem threshold_two_stages (n : ℕ) (P : TwoStage.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field (Latency.admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0 := by
+  exact TwoStage.thresholdTheorem n P hP
+
+theorem threshold_immune_stages (n : ℕ) (P : ImmuneStages.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field (ImmuneStages.admissible (Fin n)) (ImmuneStages.infected (Fin n))
+      (ImmuneStages.diseaseFree (Fin n)) P.R0 := by
+  exact ImmuneStages.thresholdTheorem n P hP
+
+theorem three_stages_unstable :
+    1 < ImmuneStages.ThreeStages.example₃.R0 ∧
+      ∃ e ∈ ImmuneStages.ThreeStages.admissible, e ∈ ImmuneStages.ThreeStages.infected ∧
+        ImmuneStages.ThreeStages.example₃.field e = 0 ∧
+        (∀ e' ∈ ImmuneStages.ThreeStages.infected,
+          ImmuneStages.ThreeStages.example₃.field e' = 0 → e' = e) ∧
+        ¬ StableIn ImmuneStages.ThreeStages.example₃.field ImmuneStages.ThreeStages.admissible e := by
+  exact ⟨ImmuneStages.ThreeStages.one_lt_R0, ImmuneStages.ThreeStages.endemic,
+    ImmuneStages.ThreeStages.endemic_admissible, ImmuneStages.ThreeStages.endemic_infected,
+    ImmuneStages.ThreeStages.endemic_equilibrium,
+    fun _ hI hF => ImmuneStages.ThreeStages.eq_endemic hI hF, ImmuneStages.ThreeStages.not_stable⟩
 
 end SIRS

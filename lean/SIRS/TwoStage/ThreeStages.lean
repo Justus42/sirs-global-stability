@@ -1,4 +1,8 @@
-import SIRS.Demography.Fractions
+module
+
+public import SIRS.Demography.Fractions
+
+@[expose] public section
 
 /-!
 # With three stages the equilibrium can be unstable

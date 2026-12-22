@@ -1,5 +1,9 @@
-import SIRS.Demography.LyapunovV
-import SIRS.Stages.Equilibrium
+module
+
+public import SIRS.Demography.LyapunovV
+public import SIRS.Stages.Equilibrium
+
+@[expose] public section
 
 /-!
 # Any number of stages: the function `V`

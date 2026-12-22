@@ -1,4 +1,8 @@
-import SIRS.Latency.LyapunovV
+module
+
+public import SIRS.Latency.LyapunovV
+
+@[expose] public section
 
 /-!
 # Two infectious stages: the inequalities for one city

@@ -1,7 +1,11 @@
-import SIRS.Global.Weights
-import SIRS.Unified.City
-import SIRS.Unified.Dynamics
-import SIRS.Unified.GohSum
+module
+
+public import SIRS.Global.Weights
+public import SIRS.Unified.City
+public import SIRS.Unified.Dynamics
+public import SIRS.Unified.GohSum
+
+@[expose] public section
 
 /-!
 # The function `V` for the network

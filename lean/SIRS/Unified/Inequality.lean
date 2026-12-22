@@ -1,4 +1,8 @@
-import SIRS.Demography.LyapunovV
+module
+
+public import SIRS.Demography.LyapunovV
+
+@[expose] public section
 
 /-!
 # The inequalities behind the function `V`, for ratios

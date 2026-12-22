@@ -1,5 +1,9 @@
-import SIRS.ImmuneStages.LyapunovV
-import SIRS.Global.Weights
+module
+
+public import SIRS.ImmuneStages.LyapunovV
+public import SIRS.Global.Weights
+
+@[expose] public section
 
 /-!
 # The threshold theorem with two stages of immunity

@@ -1,4 +1,8 @@
-import SIRS.Stages.Statement
+module
+
+public import SIRS.Stages.Statement
+
+@[expose] public section
 
 /-!
 # The matrix of expected times

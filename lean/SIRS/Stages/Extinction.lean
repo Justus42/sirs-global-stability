@@ -1,5 +1,9 @@
-import SIRS.Stages.Cascade
-import SIRS.Stages.LyapunovV
+module
+
+public import SIRS.Stages.Cascade
+public import SIRS.Stages.LyapunovV
+
+@[expose] public section
 
 /-!
 # Any number of stages: `R0 ≤ 1`, and starts without infection

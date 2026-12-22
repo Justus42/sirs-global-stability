@@ -1,6 +1,10 @@
-import SIRS.ImmuneStages.Main
-import SIRS.ImmuneStages.ThreeStages
-import SIRS.Demography.Example
+module
+
+public import SIRS.ImmuneStages.Main
+public import SIRS.ImmuneStages.ThreeStages
+public import SIRS.Demography.Example
+
+@[expose] public section
 
 /-!
 # Two stages of immunity: the hypotheses can be satisfied on both sides of the threshold

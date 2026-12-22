@@ -1,5 +1,9 @@
-import SIRS.Latency.Dynamics
-import SIRS.TwoStage.Reduction
+module
+
+public import SIRS.Latency.Dynamics
+public import SIRS.TwoStage.Reduction
+
+@[expose] public section
 
 /-!
 # Two infectious stages: solutions, positivity

@@ -1,4 +1,8 @@
-import SIRS.Demography.Statement
+module
+
+public import SIRS.Demography.Statement
+
+@[expose] public section
 
 /-!
 # One threshold statement for the network SIRS model with births, deaths, vaccination, saturation

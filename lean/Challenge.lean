@@ -3,58 +3,70 @@ module
 public import Mathlib
 
 /-!
-# The threshold theorem for network SIRS epidemics, with births and with a latent period
+# When does an epidemic with fading immunity settle?
 
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
-the number of infected people settle, or can it swing forever? For the three models below it settles, and
-one number, the basic reproduction number `R0`, decides where.
+the number of infected people settle, or can it swing forever? For the models below it settles, and one
+number, the basic reproduction number `R0`, decides where. The last theorem shows where this ends.
 
-**The models.** There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the fractions of susceptible,
-infectious and immune people. The number `W i j ≥ 0` says how strongly city `j` infects city `i`. People
-recover at rate `γ i` and lose their immunity at rate `δ i`.
+**The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
+numbers of susceptible, infected and immune people, measured in units of the normal size of the city:
 
-1. *Basic model* (`SIRS.Params`), with `x i + y i + z i = 1`:
+  `x i' = μS i * (1 - x i) - ν i * x i + δ i * z i - x i * ∑ j, W i j * g i j (y j)`
+  `y i' = x i * ∑ j, W i j * g i j (y j) - (γ i + μI i) * y i`
+  `z i' = γ i * y i + ν i * x i - (δ i + μR i) * z i`
 
-     `x i' = δ i * z i - x i * ∑ j, W i j * y j`
-     `y i' = x i * ∑ j, W i j * y j - γ i * y i`
-     `z i' = γ i * y i - δ i * z i`
+* `W i j ≥ 0`: how strongly city `j` infects city `i`. It need not be symmetric.
+* `g i j`: how this infection saturates when many people are infected (`IsSaturating`), for example
+  `g y = y` or `g y = y / (1 + y)`.
+* `γ i`, `δ i`, `ν i`: rates of recovery, of the loss of immunity, and of vaccination.
+* `μS i`, `μI i`, `μR i`: death rates of susceptible, infected and immune people, so the disease may kill
+  and the size of a city may change. People are born susceptible at the constant rate `μS i`.
 
-2. *With births and deaths* (`SIRS.Demography.Params`): people are born and die at the same rate
-   `μ i ≥ 0`. Everybody is born susceptible, and the disease does not kill.
-3. *With a latent period, births and deaths* (`SIRS.Latency.Params`): infected people first belong to a
-   fourth state `a i`, which is not yet infectious, and leave it at rate `α i`.
+**The assumptions** (`Params.Valid`). The infection can travel from every city to every other one, possibly
+through other cities (`W` is irreducible). `γ i, δ i > 0`, `ν i, μS i ≥ 0`. The infected and the immune die
+at least as fast as the susceptible. Where vaccination is faster than recovery, the immune die at most as
+fast as the infected. A city without births has no deaths either. All rates may differ between the cities.
 
-**The assumptions.** `W` is irreducible: the infection can travel from every city to every other one,
-possibly through other cities. The rates `γ i`, `δ i`, `α i` are positive. Nothing else is assumed: the
-rates may differ from city to city, and `W` need not be symmetric.
+**The results.**
 
-**What is built into the models.** Infection is proportional to `x i * y j` (mass action, no saturation).
-Nobody moves between cities, the disease does not kill, and there is no chance. Birth and death rates agree
-in each city, so its size is constant and the fractions sum to `1`.
+* `threshold`: the main model has the behaviour `ThresholdLaw`. If `R0 ≤ 1`, the disease dies out from every
+  start. If `1 < R0`, there is exactly one state in which the disease persists, and every start with an
+  infection converges to it. The limit is stable.
+* `lyapunov`: for `1 < R0` a function `V`, a sum of simple terms, falls along every solution.
+* `threshold_basic`, `lyapunov_basic`: the same for the basic model without births, deaths, vaccination and
+  saturation, in the form of the literature and with explicit weights in `V`.
+* `threshold_stages`: the same behaviour if an infection runs through any number of stages, with any
+  infectiousness in each stage, **as long as the recovery rate is the same in all stages of a city**.
+* `threshold_two_stages`: two stages, one after the other, with different recovery rates `κ i ≤ γ i`. With
+  no infection from the first stage and `κ i = 0` this is the model with a latent period.
+* `threshold_immune_stages`: immunity is lost in two steps, one after the other.
+* `three_stages_unstable`: with three such steps the behaviour can fail, already in one city.
 
-**The results.** For each model there are two theorems.
+**How they are related.** `threshold_basic` is a special case of `threshold`. So is the model with births
+and equal death rates `μS i = μI i = μR i`. The three theorems on stages are separate: they allow stages,
+but no saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no
+births.
 
-* `threshold`, `threshold_births`, `threshold_latency`: the model has the behaviour `ThresholdLaw`. If
-  `R0 ≤ 1`, the disease dies out from every start. If `1 < R0`, there is exactly one state in which the
-  disease persists, and every start with an infection converges to it. The limit is stable.
-* `lyapunov`, `lyapunov_births`, `lyapunov_latency`: for `1 < R0` one explicit function `V` explains the
-  convergence. It is positive away from the equilibrium and strictly decreases along every solution.
-
-**How they are related.** The results are not independent. The basic model is the case `μ = 0` of the
-model with births, so `threshold` and `lyapunov` are special cases of `threshold_births` and
-`lyapunov_births`. They are stated separately because the basic model is the one of the literature and of
-the conjecture below. The model with a latent period contains neither of the other two: they
-correspond to its limit `α → ∞`, not to a value of `α`.
+**What no model contains.** Nobody moves between cities, rates do not change with time, and there is no
+chance. Nothing is said about how long the convergence takes.
 
 **What was known.** The basic model in this form is due to Gatti and Como (arXiv:2604.21065v2). They prove
 existence and uniqueness of solutions (Lemma 1), the case `R0 ≤ 1` (Theorem 2) and, for `1 < R0`, that the
 endemic equilibrium exists, is unique (Corollary 1) and is locally stable (Theorem 3). That *every* start
 with an infection converges to it is what they conjecture from simulations, and prove for `W` of rank one
-with equal recovery rates (Proposition 2). Whether the results on convergence stated here are new is
-unknown: the literature search had gaps, and some related papers could not be read.
+with equal recovery rates (Proposition 2).
 
-**How the state is stored.** The fraction `x` is defined as `1` minus the other fractions, so that the sum
-is `1` by definition, and the equation for `x` follows from the others.
+Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several groups,
+diffusion, nonlinear incidence and temporary immunity. According to the abstract, the endemic steady state
+is globally asymptotically stable when `1 < R0`; the abstract states no further condition. We could not
+obtain the full text and do not know the exact hypotheses. The paper may therefore anticipate `threshold`,
+in whole or in part. The papers on several cities that we could read need further conditions on the rates
+for this convergence. For one city and a special case of two stages (`κ = 0`), global stability is stated by
+Nyamoradi, Allali and Ahmad (2026, doi 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover
+infection proportional to `x * y`, and convergence is taken over from a paper on a different model. That
+several stages of immunity can cause oscillations is known (Hethcote, Stech and van den Driessche 1981).
+Whether anything stated here is new is unknown.
 -/
 
 @[expose] public section
@@ -75,7 +87,7 @@ def Solves (F : E → E) (u : ℝ → E) : Prop :=
 
 /-- **Stability** of the state `e` in the sense of Lyapunov, among the admissible states `Adm`: solutions
 that start close enough to `e` stay as close to `e` as desired for all times `t ≥ 0`. In the models below,
-the distance of two states is the largest difference of a stored fraction in a city. -/
+the distance of two states is the largest difference of a stored number. -/
 def StableIn (F : E → E) (Adm : Set E) (e : E) : Prop :=
   ∀ ε > 0, ∃ η > 0, ∀ u : ℝ → E, Solves F u → u 0 ∈ Adm → dist (u 0) e < η →
     ∀ t, 0 ≤ t → dist (u t) e < ε
@@ -113,7 +125,7 @@ only for `q = q₀`, and it grows without bound as `q` approaches `0`. -/
 noncomputable def G (q₀ q : ℝ) : ℝ := q - q₀ - q₀ * Real.log (q / q₀)
 
 /-- **`V` is a strict Lyapunov function** for the equilibrium `e` of the model `s' = F s`, on the set `Pos`
-of states with positive fractions:
+of states in which every group of every city is present:
 
 * `V` is `0` at `e` and positive at every other state in `Pos`;
 * every admissible solution with infection at time `0` is in `Pos` at every time `t > 0`, and there the
@@ -125,8 +137,144 @@ def StrictLyapunov (F : E → E) (Adm Inf Pos : Set E) (e : E) (V : E → ℝ) :
 
 end Lyapunov
 
-/-! ## 1. The basic model -/
+/-! ## 1. The main model: births, deaths, vaccination, saturation
 
+The equations are at the top of this file. -/
+namespace Unified
+
+/-- The rates of the model with city set `ι`. -/
+structure Params (ι : Type*) where
+  /-- `W i j` is the infection rate from city `j` to city `i` while few people are infected. -/
+  W : Matrix ι ι ℝ
+  /-- `g i j y` is the infectiousness of city `j` for city `i` when `y` people are infected in `j`. -/
+  g : ι → ι → ℝ → ℝ
+  /-- Recovery rates. -/
+  γ : ι → ℝ
+  /-- Rates at which immunity is lost. -/
+  δ : ι → ℝ
+  /-- Vaccination rates of the susceptible. -/
+  ν : ι → ℝ
+  /-- Death rates of the susceptible; also the birth rates. -/
+  μS : ι → ℝ
+  /-- Death rates of the infected. -/
+  μI : ι → ℝ
+  /-- Death rates of the immune. -/
+  μR : ι → ℝ
+
+/-- **Saturation.** The infectiousness `g y` grows with the number `y` of infected people, but at most
+in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` only fixes
+the unit. Examples are `g y = y` and `g y = y / (1 + |y|)`.
+
+`lipschitz` matters only for `y < 0`, which never occurs in the model; for `y ≥ 0` it follows from the
+other conditions. -/
+structure IsSaturating (g : ℝ → ℝ) : Prop where
+  zero : g 0 = 0
+  increasing : MonotoneOn g (Ici 0)
+  ratio_decreasing : AntitoneOn (fun y => g y / y) (Ioi 0)
+  slope : Tendsto (fun y => g y / y) (𝓝[>] 0) (𝓝 1)
+  lipschitz : LocallyLipschitz g
+
+/-- The standing assumptions. -/
+structure Params.Valid {ι : Type*} (P : Params ι) : Prop where
+  irreducible : P.W.IsIrreducible
+  saturating : ∀ i j, IsSaturating (P.g i j)
+  γ_pos : ∀ i, 0 < P.γ i
+  δ_pos : ∀ i, 0 < P.δ i
+  ν_nonneg : ∀ i, 0 ≤ P.ν i
+  μS_nonneg : ∀ i, 0 ≤ P.μS i
+  /-- The infected and the immune die at least as fast as the susceptible. -/
+  μS_le_μI : ∀ i, P.μS i ≤ P.μI i
+  μS_le_μR : ∀ i, P.μS i ≤ P.μR i
+  /-- Only where vaccination is faster than recovery: the immune die at most as fast as the infected. -/
+  μR_le_μI : ∀ i, P.γ i < P.ν i → P.μR i ≤ P.μI i
+  /-- A city without births is closed: nobody dies there either. -/
+  closed : ∀ i, P.μS i = 0 → P.μI i = 0 ∧ P.μR i = 0
+
+/-- A state `(x, y, z)`: susceptible, infected and immune people of every city. -/
+abbrev State (ι : Type*) := (ι → ℝ) × (ι → ℝ) × (ι → ℝ)
+
+variable {ι : Type*}
+
+/-- Susceptible people. -/
+def State.x (s : State ι) : ι → ℝ := s.1
+
+/-- Infected people. -/
+def State.y (s : State ι) : ι → ℝ := s.2.1
+
+/-- Immune people. -/
+def State.z (s : State ι) : ι → ℝ := s.2.2
+
+/-- States with infection in at least one city. -/
+def infected (ι : Type*) : Set (State ι) := {s | ∃ i, s.y i ≠ 0}
+
+namespace Params
+
+/-- Admissible states: no number is negative, and a closed city has its normal size `1`. -/
+def admissible (P : Params ι) : Set (State ι) :=
+  {s | ∀ i, 0 ≤ s.x i ∧ 0 ≤ s.y i ∧ 0 ≤ s.z i ∧ (P.μS i = 0 → s.x i + s.y i + s.z i = 1)}
+
+/-- The number of susceptible people in city `i` without infection (vaccination keeps it below `1`). -/
+noncomputable def x₀ (P : Params ι) (i : ι) : ℝ :=
+  if P.μS i = 0 then P.δ i / (P.δ i + P.ν i)
+  else P.μS i * (P.δ i + P.μR i) / (P.μS i * (P.δ i + P.μR i) + P.ν i * P.μR i)
+
+/-- The disease-free state: nobody is infected, and the immune are the vaccinated. -/
+noncomputable def diseaseFree (P : Params ι) : State ι :=
+  (P.x₀, 0, fun i => P.ν i * P.x₀ i / (P.δ i + P.μR i))
+
+/-- The next-generation matrix: the number of people in city `i` infected by one infected person of city
+`j` during the mean duration `1 / (γ j + μI j)` of an infection. -/
+noncomputable def nextGen (P : Params ι) : Matrix ι ι ℝ :=
+  Matrix.of fun i j => P.x₀ i * P.W i j / (P.γ j + P.μI j)
+
+variable [Fintype ι]
+
+/-- New infections in city `i` per unit of time. -/
+def newInfections (P : Params ι) (s : State ι) (i : ι) : ℝ :=
+  s.x i * ∑ j, P.W i j * P.g i j (s.y j)
+
+/-- The vector field of the model. -/
+def field (P : Params ι) (s : State ι) : State ι :=
+  (fun i => P.μS i * (1 - s.x i) - P.ν i * s.x i + P.δ i * s.z i - P.newInfections s i,
+    fun i => P.newInfections s i - (P.γ i + P.μI i) * s.y i,
+    fun i => P.γ i * s.y i + P.ν i * s.x i - (P.δ i + P.μR i) * s.z i)
+
+/-- The basic reproduction number: the spectral radius of the next-generation matrix, over `ℂ`. -/
+noncomputable def R0 [DecidableEq ι] (P : Params ι) : ENNReal :=
+  spectralRadius ℂ (P.nextGen.map (algebraMap ℝ ℂ))
+
+end Params
+
+end Unified
+
+/-- **The threshold theorem for the main model.** Any number `n` of cities, all rates may differ between
+the cities, no condition beyond `Params.Valid`. For `n = 0` the statement is trivial. -/
+theorem threshold (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field P.admissible (Unified.infected (Fin n)) P.diseaseFree P.R0 := by
+  sorry
+
+/-- **The function `V` for the main model.** Let `e = (x*, y*, z*)` be an admissible equilibrium with
+infection. There are positive weights `c i`, `t i`, `w i`, `κ i`, which depend on the rates and on `e` but
+not on the solution, such that `V = ∑ i, c i * (G (x* i) (x i) + G (y* i) (y i) + w i * G (p* i) (p i)
++ κ i * G (z* i) (z i))` with `p i = x i + y i + t i * z i` is a strict Lyapunov function. -/
+theorem lyapunov (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) (e : Unified.State (Fin n))
+    (he : e ∈ P.admissible) (hI : e ∈ Unified.infected (Fin n)) (hF : P.field e = 0) :
+    ∃ c t w κ : Fin n → ℝ, (∀ i, 0 < c i ∧ 0 < t i ∧ 0 < w i ∧ 0 < κ i) ∧
+      StrictLyapunov P.field P.admissible (Unified.infected (Fin n))
+        {s | ∀ i, 0 < s.x i ∧ 0 < s.y i ∧ 0 < s.z i} e
+        fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i)
+          + w i * G (e.x i + e.y i + t i * e.z i) (s.x i + s.y i + t i * s.z i)
+          + κ i * G (e.z i) (s.z i)) := by
+  sorry
+
+/-! ## 2. The basic model
+
+  `x i' = δ i * z i - x i * ∑ j, W i j * y j`
+  `y i' = x i * ∑ j, W i j * y j - γ i * y i`
+  `z i' = γ i * y i - δ i * z i`
+
+Every city keeps its size, so `x i + y i + z i = 1`. In this and all following models a state stores the
+other fractions, `x` is defined as `1` minus their sum, and the equation for `x` follows from the others. -/
 /-- The rates of a network SIRS model with city set `ι`. -/
 structure Params (ι : Type*) where
   /-- `W i j` is the infection rate from city `j` to city `i`. -/
@@ -187,7 +335,7 @@ end Params
 
 namespace Demography
 
-/-! The next three definitions serve the basic model and the model with births. -/
+/-! Admissible states, infection and the disease-free state of the basic model. -/
 
 variable {ι : Type*}
 
@@ -202,19 +350,16 @@ def diseaseFree (ι : Type*) : State ι := (0, 0)
 
 end Demography
 
-/-- **The threshold theorem for the basic model.** Any number `n` of cities, `W` nonnegative and
-irreducible, all recovery rates and all rates of immunity loss positive, no further condition. For
-`1 < R0` it contains the conjecture of Gatti and Como. For `n = 0` the statement is trivial. -/
-theorem threshold (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
+/-- **The threshold theorem for the basic model.** Any number of cities, `W` nonnegative and irreducible, all
+rates positive, no further condition. For `1 < R0` it contains the conjecture of Gatti and Como. -/
+theorem threshold_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
       (Demography.diseaseFree (Fin n)) P.R0 := by
   sorry
 
-/-- **The function `V` for the basic model.** Let `e = (x*, y*, z*)` be an admissible equilibrium with
-infection. There are weights `c i > 0`, which depend on the rates and on `e` but not on the solution, such
-that `V = ∑ i, c i * (G (x* i) (x i) + G (y* i) (y i) + y* i * G (z* i) (z i))` is a strict Lyapunov
-function. -/
-theorem lyapunov (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
+/-- **The function `V` for the basic model.** Here only the weights `c i > 0` between the cities have to be
+found, and the combination `x i + y i + t i * z i` is not needed. -/
+theorem lyapunov_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
     (he : e ∈ Demography.admissible (Fin n)) (hI : e ∈ Demography.infected (Fin n))
     (hF : P.field e = 0) :
     ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
@@ -223,116 +368,169 @@ theorem lyapunov (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State (Fin n
         fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i) + e.y i * G (e.z i) (s.z i)) := by
   sorry
 
-/-! ## 2. The model with births and deaths
+/-! ## 3. Any number of stages of infection, with the same recovery rate in all stages of a city
 
-  `x i' = μ i * (1 - x i) + δ i * z i - x i * ∑ j, W i j * y j`
-  `y i' = x i * ∑ j, W i j * y j - (γ i + μ i) * y i`
-  `z i' = γ i * y i - (δ i + μ i) * z i` -/
+City `i` has the set `κ i` of stages. With `J i = x i * ∑ j, ∑ q, W i j q * I j q`:
 
-namespace Demography
+  `x i'   = μ i * (1 - x i) + δ i * z i - J i`
+  `I i q' = b i q * J i + ∑ p, T i p q * I i p - (r i + μ i + ∑ p, T i q p) * I i q`
+  `z i'   = r i * ∑ q, I i q - (δ i + μ i) * z i`
 
-/-- The rates: those of the SIRS model (`W`, `γ`, `δ`) and the birth and death rates `μ`. -/
-structure Params (ι : Type*) extends SIRS.Params ι where
-  /-- Birth rate, equal to the death rate. -/
-  μ : ι → ℝ
+The stages may branch, and people may return to earlier ones. Birth and death rates agree. -/
+namespace Stages
 
-/-- The standing assumptions: `W` is nonnegative and irreducible, all `γ i`, `δ i` are positive, all
-`μ i` are nonnegative. -/
-structure Params.Valid {ι : Type*} (P : Params ι) : Prop where
-  rates : P.toParams.Valid
-  μ_nonneg : ∀ i, 0 ≤ P.μ i
-
-namespace Params
-
-variable {ι : Type*}
-
-/-- The next-generation matrix: `W i j` times the mean duration `1 / (γ j + μ j)` of an infection. For
-`μ = 0` it has the same spectral radius as `diag(γ)⁻¹ * W`. -/
-noncomputable def nextGen (P : Params ι) : Matrix ι ι ℝ :=
-  Matrix.of fun i j => P.W i j / (P.γ j + P.μ j)
-
-variable [Fintype ι]
-
-/-- Right-hand side of the equation for `y i`. -/
-def dy (P : Params ι) (s : State ι) (i : ι) : ℝ :=
-  s.x i * ∑ j, P.W i j * s.y j - (P.γ i + P.μ i) * s.y i
-
-/-- Right-hand side of the equation for `z i`. -/
-def dz (P : Params ι) (s : State ι) (i : ι) : ℝ :=
-  P.γ i * s.y i - (P.δ i + P.μ i) * s.z i
-
-/-- The vector field of the model. -/
-def field (P : Params ι) (s : State ι) : State ι := (P.dy s, P.dz s)
-
-/-- The basic reproduction number: the spectral radius of the next-generation matrix, over `ℂ`. -/
-noncomputable def R0 [DecidableEq ι] (P : Params ι) : ENNReal :=
-  spectralRadius ℂ (P.nextGen.map (algebraMap ℝ ℂ))
-
-end Params
-
-end Demography
-
-/-- **The threshold theorem with births and deaths**: any number of cities, `W` nonnegative and
-irreducible, `γ i, δ i > 0`, `μ i ≥ 0`, no further condition. -/
-theorem threshold_births (n : ℕ) (P : Demography.Params (Fin n)) (hP : P.Valid) :
-    ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
-      (Demography.diseaseFree (Fin n)) P.R0 := by
-  sorry
-
-/-- **The function `V` with births and deaths.** As `lyapunov`; the weight of the immune group is now
-`δ i * y* i / (δ i + μ i)`. -/
-theorem lyapunov_births (n : ℕ) (P : Demography.Params (Fin n)) (hP : P.Valid) (e : State (Fin n))
-    (he : e ∈ Demography.admissible (Fin n)) (hI : e ∈ Demography.infected (Fin n))
-    (hF : P.field e = 0) :
-    ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
-      StrictLyapunov P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
-        {s | ∀ i, 0 < s.x i ∧ 0 < s.y i ∧ 0 < s.z i} e
-        fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i)
-          + P.δ i * e.y i / (P.δ i + P.μ i) * G (e.z i) (s.z i)) := by
-  sorry
-
-/-! ## 3. The model with a latent period, births and deaths
-
-  `x i' = μ i * (1 - x i) + δ i * z i - x i * ∑ j, W i j * y j`
-  `a i' = x i * ∑ j, W i j * y j - (α i + μ i) * a i`
-  `y i' = α i * a i - (γ i + μ i) * y i`
-  `z i' = γ i * y i - (δ i + μ i) * z i` -/
-
-namespace Latency
-
-/-- The rates of the model with city set `ι`. -/
-structure Params (ι : Type*) where
-  /-- `W i j` is the infection rate from city `j` to city `i`. -/
-  W : Matrix ι ι ℝ
-  /-- Rates at which latent people become infectious. -/
-  α : ι → ℝ
-  /-- Recovery rates. -/
-  γ : ι → ℝ
+/-- The rates of the model. City `i` has the set `κ i` of stages. -/
+structure Params {ι : Type*} (κ : ι → Type*) where
+  /-- `W i j q` is the infection rate from stage `q` of city `j` to city `i`. -/
+  W : (i j : ι) → κ j → ℝ
+  /-- `b i q` is the fraction of the newly infected of city `i` that start in stage `q`. -/
+  b : (i : ι) → κ i → ℝ
+  /-- `T i p q` is the rate of moving from stage `p` to stage `q` in city `i`. -/
+  T : (i : ι) → Matrix (κ i) (κ i) ℝ
+  /-- Recovery rates, the same for all stages of a city. -/
+  r : ι → ℝ
   /-- Rates at which immunity is lost. -/
   δ : ι → ℝ
   /-- Birth rates, equal to the death rates. -/
   μ : ι → ℝ
 
-/-- The standing assumptions: `W` is nonnegative and irreducible, all `α i`, `γ i`, `δ i` are
-positive, all `μ i` are nonnegative. -/
-structure Params.Valid {ι : Type*} (P : Params ι) : Prop where
-  irreducible : P.W.IsIrreducible
-  α_pos : ∀ i, 0 < P.α i
-  γ_pos : ∀ i, 0 < P.γ i
+/-- A state `(I, z)`: the fractions of every stage of every city, and the immune fractions. -/
+abbrev State {ι : Type*} (κ : ι → Type*) := ((i : ι) → κ i → ℝ) × (ι → ℝ)
+
+variable {ι : Type*} {κ : ι → Type*}
+
+namespace State
+
+/-- Infected fractions, for every stage. -/
+def I (s : State κ) : (i : ι) → κ i → ℝ := s.1
+
+/-- Immune fractions. -/
+def z (s : State κ) : ι → ℝ := s.2
+
+variable [∀ i, Fintype (κ i)]
+
+/-- Infected fractions, all stages together. -/
+def N (s : State κ) (i : ι) : ℝ := ∑ q, s.I i q
+
+/-- Susceptible fractions. -/
+def x (s : State κ) (i : ι) : ℝ := 1 - s.N i - s.z i
+
+end State
+
+/-- The disease-free state: `x i = 1` in every city. -/
+def diseaseFree (κ : ι → Type*) : State κ := (0, 0)
+
+variable [∀ i, Fintype (κ i)]
+
+/-- Admissible states: all fractions are nonnegative (their sum is `1` in every city). -/
+def admissible (κ : ι → Type*) [∀ i, Fintype (κ i)] : Set (State κ) :=
+  {s | ∀ i, 0 ≤ s.x i ∧ (∀ q, 0 ≤ s.I i q) ∧ 0 ≤ s.z i}
+
+namespace Params
+
+/-- Total rate of leaving stage `q` of city `i`: recovery, death, moving to another stage. (A rate
+`T i q q` has no effect, because it is also counted as arriving in `q`.) -/
+def outRate (P : Params κ) (i : ι) (q : κ i) : ℝ := P.r i + P.μ i + ∑ p, P.T i q p
+
+/-! ### The basic reproduction number -/
+
+section R0
+
+variable [∀ i, DecidableEq (κ i)]
+
+/-- `time i p q`: the expected total time in stage `q` that a person in stage `p` of city `i` still
+has ahead. This is the matrix `(diag(outRate) - T)⁻¹`: it solves
+`outRate p * time p q = [p = q] + ∑ k, T p k * time k q`. -/
+noncomputable def time (P : Params κ) (i : ι) : Matrix (κ i) (κ i) ℝ :=
+  (Matrix.diagonal (P.outRate i) - P.T i)⁻¹
+
+/-- `offspring i j p`: the expected number of people of city `i` that a person in stage `p` of city
+`j` will still infect, if everybody in city `i` is susceptible. -/
+noncomputable def offspring (P : Params κ) (i j : ι) (p : κ j) : ℝ :=
+  ∑ q, P.time j p q * P.W i j q
+
+/-- The next-generation matrix: `nextGen i j` is the expected number of people of city `i` that a
+newly infected person of city `j` will infect, if everybody in city `i` is susceptible. -/
+noncomputable def nextGen (P : Params κ) : Matrix ι ι ℝ :=
+  Matrix.of fun i j => ∑ p, P.b j p * P.offspring i j p
+
+/-- The basic reproduction number: the spectral radius of the next-generation matrix, over `ℂ`. -/
+noncomputable def R0 [Fintype ι] [DecidableEq ι] (P : Params κ) : ENNReal :=
+  spectralRadius ℂ (P.nextGen.map (algebraMap ℝ ℂ))
+
+/-- States with infection: in some city there are people in a stage from which they can still infect
+somebody, now or after moving to other stages. People in stages without this possibility do not
+count, because they cannot start an epidemic. -/
+def infected (P : Params κ) : Set (State κ) :=
+  {s | ∃ (j : ι) (q : κ j), s.I j q ≠ 0 ∧ ∃ i, P.offspring i j q ≠ 0}
+
+/-- The standing assumptions. All rates are nonnegative, `r i` and `δ i` are positive, the fractions
+`b i q` sum to `1`, and the next-generation matrix is irreducible: the infection can get from every
+city to every other one, possibly through further cities (for a single city: a newly infected person
+can infect somebody). No condition on which stages can be reached or are infectious. -/
+structure Valid (P : Params κ) : Prop where
+  W_nonneg : ∀ i j q, 0 ≤ P.W i j q
+  b_nonneg : ∀ i q, 0 ≤ P.b i q
+  b_sum : ∀ i, ∑ q, P.b i q = 1
+  T_nonneg : ∀ i p q, 0 ≤ P.T i p q
+  r_pos : ∀ i, 0 < P.r i
   δ_pos : ∀ i, 0 < P.δ i
   μ_nonneg : ∀ i, 0 ≤ P.μ i
+  irreducible : P.nextGen.IsIrreducible
 
-/-- A state `(a, y, z)`: latent, infectious and immune fractions of every city. -/
+end R0
+
+/-! ### The equations -/
+
+variable [Fintype ι]
+
+/-- `J i`, the rate of new infections in city `i`. -/
+def newInf (P : Params κ) (s : State κ) (i : ι) : ℝ := s.x i * ∑ j, ∑ q, P.W i j q * s.I j q
+
+/-- Right-hand side of the equation for `I i q`. -/
+def dI (P : Params κ) (s : State κ) (i : ι) (q : κ i) : ℝ :=
+  P.b i q * P.newInf s i + ∑ p, P.T i p q * s.I i p - P.outRate i q * s.I i q
+
+/-- Right-hand side of the equation for `z i`. -/
+def dz (P : Params κ) (s : State κ) (i : ι) : ℝ := P.r i * s.N i - (P.δ i + P.μ i) * s.z i
+
+/-- The vector field of the model. -/
+def field (P : Params κ) (s : State κ) : State κ := (P.dI s, P.dz s)
+
+end Params
+
+end Stages
+
+/-- **The threshold theorem for any number of stages of infection**: any number of cities, any number `m i`
+of stages in city `i`, any rates that satisfy `Params.Valid`. The essential restriction is built into the
+model: the recovery rate `r i` is the same in all stages of a city. -/
+theorem threshold_stages (n : ℕ) (m : Fin n → ℕ) (P : Stages.Params fun i => Fin (m i)) (hP : P.Valid) :
+    ThresholdLaw P.field (Stages.admissible _) P.infected (Stages.diseaseFree _) P.R0 := by
+  sorry
+
+/-! ## 4. Two stages of infection, one after the other, with different recovery rates
+
+With `J i = x i * ∑ j, (WA i j * a j + WI i j * y j)`:
+
+  `x i' = μ i * (1 - x i) + δ i * z i - J i`
+  `a i' = J i - (α i + κ i + μ i) * a i`
+  `y i' = α i * a i - (γ i + μ i) * y i`
+  `z i' = κ i * a i + γ i * y i - (δ i + μ i) * z i`
+
+Every infection starts in the first stage, and nobody returns to it. Birth and death rates agree. -/
+namespace Latency
+
+/-- A state `(a, y, z)`: the fractions of people in the first stage, in the second stage and immune. -/
 abbrev State (ι : Type*) := (ι → ℝ) × (ι → ℝ) × (ι → ℝ)
 
 variable {ι : Type*}
 
 namespace State
 
-/-- Latent fractions: infected, but not yet infectious. -/
+/-- Fractions in the first stage. -/
 def a (s : State ι) : ι → ℝ := s.1
 
-/-- Infectious fractions. -/
+/-- Fractions in the second stage. -/
 def y (s : State ι) : ι → ℝ := s.2.1
 
 /-- Immune fractions. -/
@@ -347,24 +545,75 @@ end State
 def admissible (ι : Type*) : Set (State ι) :=
   {s | ∀ i, 0 ≤ s.x i ∧ 0 ≤ s.a i ∧ 0 ≤ s.y i ∧ 0 ≤ s.z i}
 
-/-- States with infection, latent or infectious, in at least one city. -/
-def infected (ι : Type*) : Set (State ι) := {s | ∃ i, s.a i ≠ 0 ∨ s.y i ≠ 0}
-
 /-- The disease-free state: `x i = 1` in every city. -/
 def diseaseFree (ι : Type*) : State ι := (0, 0, 0)
 
+end Latency
+
+namespace TwoStage
+
+/-- The rates of the model with city set `ι`. -/
+structure Params (ι : Type*) where
+  /-- `WA i j` is the infection rate from people in the first stage in city `j` to city `i`. -/
+  WA : Matrix ι ι ℝ
+  /-- `WI i j` is the infection rate from people in the second stage in city `j` to city `i`. -/
+  WI : Matrix ι ι ℝ
+  /-- Rates of the transition from the first to the second stage. -/
+  α : ι → ℝ
+  /-- Recovery rates from the first stage. -/
+  κ : ι → ℝ
+  /-- Recovery rates from the second stage. -/
+  γ : ι → ℝ
+  /-- Rates at which immunity is lost. -/
+  δ : ι → ℝ
+  /-- Birth rates, equal to the death rates. -/
+  μ : ι → ℝ
+
+/-- The states are those just defined. -/
+abbrev State (ι : Type*) := Latency.State ι
+
+variable {ι : Type*}
+
 namespace Params
 
-/-- The next-generation matrix: `W i j` times the probability `α j / (α j + μ j)` of surviving the
-latent period times the mean duration `1 / (γ j + μ j)` of the infectious period. -/
+/-- The next-generation matrix: the number of infections in city `i` caused by one newly infected
+person of city `j` while everybody is susceptible. The first stage lasts `1 / (α j + κ j + μ j)` on
+average, the second one is reached with probability `α j / (α j + κ j + μ j)` and then lasts
+`1 / (γ j + μ j)`. -/
 noncomputable def nextGen (P : Params ι) : Matrix ι ι ℝ :=
-  Matrix.of fun i j => P.W i j * P.α j / ((P.α j + P.μ j) * (P.γ j + P.μ j))
+  Matrix.of fun i j => P.WA i j / (P.α j + P.κ j + P.μ j)
+    + P.WI i j * P.α j / ((P.α j + P.κ j + P.μ j) * (P.γ j + P.μ j))
+
+/-- The standing assumptions: all infection rates are nonnegative, the next-generation matrix is
+irreducible, `α i`, `γ i`, `δ i` are positive, `μ i ≥ 0`, and `0 ≤ κ i ≤ γ i`. -/
+structure Valid (P : Params ι) : Prop where
+  WA_nonneg : ∀ i j, 0 ≤ P.WA i j
+  WI_nonneg : ∀ i j, 0 ≤ P.WI i j
+  irreducible : P.nextGen.IsIrreducible
+  α_pos : ∀ i, 0 < P.α i
+  κ_nonneg : ∀ i, 0 ≤ P.κ i
+  κ_le_γ : ∀ i, P.κ i ≤ P.γ i
+  γ_pos : ∀ i, 0 < P.γ i
+  δ_pos : ∀ i, 0 < P.δ i
+  μ_nonneg : ∀ i, 0 ≤ P.μ i
+
+/-- States with somebody who can still infect others: in some city there are people in the first
+stage, or people in the second stage whose infection rate to at least one city is not zero.
+
+The second condition matters only if the second stage of a city infects nobody anywhere. Infected
+people who are all in such a stage recover without a single new infection. -/
+def infected (P : Params ι) : Set (State ι) :=
+  {s | ∃ i, s.a i ≠ 0 ∨ (s.y i ≠ 0 ∧ ∃ k, 0 < P.WI k i)}
 
 variable [Fintype ι]
 
+/-- The infection rate per susceptible person in city `i`. -/
+def force (P : Params ι) (s : State ι) (i : ι) : ℝ :=
+  ∑ j, (P.WA i j * s.a j + P.WI i j * s.y j)
+
 /-- Right-hand side of the equation for `a i`. -/
 def da (P : Params ι) (s : State ι) (i : ι) : ℝ :=
-  s.x i * ∑ j, P.W i j * s.y j - (P.α i + P.μ i) * s.a i
+  s.x i * P.force s i - (P.α i + P.κ i + P.μ i) * s.a i
 
 /-- Right-hand side of the equation for `y i`. -/
 def dy (P : Params ι) (s : State ι) (i : ι) : ℝ :=
@@ -372,7 +621,7 @@ def dy (P : Params ι) (s : State ι) (i : ι) : ℝ :=
 
 /-- Right-hand side of the equation for `z i`. -/
 def dz (P : Params ι) (s : State ι) (i : ι) : ℝ :=
-  P.γ i * s.y i - (P.δ i + P.μ i) * s.z i
+  P.κ i * s.a i + P.γ i * s.y i - (P.δ i + P.μ i) * s.z i
 
 /-- The vector field of the model. -/
 def field (P : Params ι) (s : State ι) : State ι := (P.da s, P.dy s, P.dz s)
@@ -383,26 +632,175 @@ noncomputable def R0 [DecidableEq ι] (P : Params ι) : ENNReal :=
 
 end Params
 
-end Latency
+end TwoStage
 
-/-- **The threshold theorem with a latent period**: any number of cities, `W` nonnegative and
-irreducible, `α i, γ i, δ i > 0`, `μ i ≥ 0`, no further condition. -/
-theorem threshold_latency (n : ℕ) (P : Latency.Params (Fin n)) (hP : P.Valid) :
-    ThresholdLaw P.field (Latency.admissible (Fin n)) (Latency.infected (Fin n))
-      (Latency.diseaseFree (Fin n)) P.R0 := by
+/-- **The threshold theorem with two infectious stages**: any number of cities, all rates may differ between
+the cities, no condition beyond `Params.Valid`. -/
+theorem threshold_two_stages (n : ℕ) (P : TwoStage.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field (Latency.admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0 := by
   sorry
 
-/-- **The function `V` with a latent period.** As `lyapunov`, for four groups. For `μ = 0` the weights
-inside the bracket are `1`, `1`, `1 + a* i` and `a* i + y* i`. -/
-theorem lyapunov_latency (n : ℕ) (P : Latency.Params (Fin n)) (hP : P.Valid)
-    (e : Latency.State (Fin n)) (he : e ∈ Latency.admissible (Fin n))
-    (hI : e ∈ Latency.infected (Fin n)) (hF : P.field e = 0) :
-    ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧
-      StrictLyapunov P.field (Latency.admissible (Fin n)) (Latency.infected (Fin n))
-        {s | ∀ i, 0 < s.x i ∧ 0 < s.a i ∧ 0 < s.y i ∧ 0 < s.z i} e
-        fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.a i) (s.a i)
-          + (P.α i + P.μ i + P.δ i * e.z i) / P.α i * G (e.y i) (s.y i)
-          + P.δ i * (e.a i + e.y i) / (P.δ i + P.μ i) * G (e.z i) (s.z i)) := by
+/-! ## 5. Two stages of immunity, one after the other
+
+  `x i'  = δ₂ i * z₂ i - x i * ∑ j, W i j * y j`
+  `y i'  = x i * ∑ j, W i j * y j - γ i * y i`
+  `z₁ i' = γ i * y i - δ₁ i * z₁ i`
+  `z₂ i' = δ₁ i * z₁ i - δ₂ i * z₂ i` -/
+namespace ImmuneStages
+
+/-- The rates of the model with city set `ι`. -/
+structure Params (ι : Type*) where
+  /-- `W i j` is the infection rate from city `j` to city `i`. -/
+  W : Matrix ι ι ℝ
+  /-- Recovery rates. -/
+  γ : ι → ℝ
+  /-- Rates of the transition from the first to the second stage of immunity. -/
+  δ₁ : ι → ℝ
+  /-- Rates at which people in the second stage become susceptible again. -/
+  δ₂ : ι → ℝ
+
+/-- The standing assumptions: `W` is nonnegative and irreducible, all `γ i`, `δ₁ i`, `δ₂ i` are
+positive. -/
+structure Params.Valid {ι : Type*} (P : Params ι) : Prop where
+  irreducible : P.W.IsIrreducible
+  γ_pos : ∀ i, 0 < P.γ i
+  δ₁_pos : ∀ i, 0 < P.δ₁ i
+  δ₂_pos : ∀ i, 0 < P.δ₂ i
+
+/-- A state `(y, z₁, z₂)`: the infected fraction and the two immune fractions of every city. -/
+abbrev State (ι : Type*) := (ι → ℝ) × (ι → ℝ) × (ι → ℝ)
+
+variable {ι : Type*}
+
+namespace State
+
+/-- Infected fractions. -/
+def y (s : State ι) : ι → ℝ := s.1
+
+/-- Fractions in the first stage of immunity. -/
+def z₁ (s : State ι) : ι → ℝ := s.2.1
+
+/-- Fractions in the second stage of immunity. -/
+def z₂ (s : State ι) : ι → ℝ := s.2.2
+
+/-- Susceptible fractions. -/
+def x (s : State ι) (i : ι) : ℝ := 1 - s.y i - s.z₁ i - s.z₂ i
+
+end State
+
+/-- Admissible states: all fractions are nonnegative (their sum is `1`). -/
+def admissible (ι : Type*) : Set (State ι) :=
+  {s | ∀ i, 0 ≤ s.x i ∧ 0 ≤ s.y i ∧ 0 ≤ s.z₁ i ∧ 0 ≤ s.z₂ i}
+
+/-- States with infection in at least one city. -/
+def infected (ι : Type*) : Set (State ι) := {s | ∃ i, s.y i ≠ 0}
+
+/-- The disease-free state: nobody is infected or immune, so `x i = 1` in every city. -/
+def diseaseFree (ι : Type*) : State ι := (0, 0, 0)
+
+namespace Params
+
+/-- The next-generation matrix: the number of infections in city `i` caused by one infected person
+of city `j` while everybody is susceptible, that is `W i j` times the mean duration `1 / γ j` of an
+infection. -/
+noncomputable def nextGen (P : Params ι) : Matrix ι ι ℝ :=
+  Matrix.of fun i j => P.W i j / P.γ j
+
+variable [Fintype ι]
+
+/-- Right-hand side of the equation for `y i`. -/
+def dy (P : Params ι) (s : State ι) (i : ι) : ℝ :=
+  s.x i * ∑ j, P.W i j * s.y j - P.γ i * s.y i
+
+/-- Right-hand side of the equation for `z₁ i`. -/
+def dz₁ (P : Params ι) (s : State ι) (i : ι) : ℝ :=
+  P.γ i * s.y i - P.δ₁ i * s.z₁ i
+
+/-- Right-hand side of the equation for `z₂ i`. -/
+def dz₂ (P : Params ι) (s : State ι) (i : ι) : ℝ :=
+  P.δ₁ i * s.z₁ i - P.δ₂ i * s.z₂ i
+
+/-- The vector field of the model. -/
+def field (P : Params ι) (s : State ι) : State ι := (P.dy s, P.dz₁ s, P.dz₂ s)
+
+/-- The basic reproduction number: the spectral radius of the next-generation matrix, over `ℂ`. -/
+noncomputable def R0 [DecidableEq ι] (P : Params ι) : ENNReal :=
+  spectralRadius ℂ (P.nextGen.map (algebraMap ℝ ℂ))
+
+end Params
+
+end ImmuneStages
+
+/-- **The threshold theorem with two stages of immunity**: any number of cities, `W` nonnegative and
+irreducible, all rates positive, no further condition. -/
+theorem threshold_immune_stages (n : ℕ) (P : ImmuneStages.Params (Fin n)) (hP : P.Valid) :
+    ThresholdLaw P.field (ImmuneStages.admissible (Fin n)) (ImmuneStages.infected (Fin n))
+      (ImmuneStages.diseaseFree (Fin n)) P.R0 := by
+  sorry
+
+/-! ## 6. Where the behaviour ends: three stages, already in one city
+
+  `x'  = δ₃ * z₃ - β * x * y`,  `y' = β * x * y - γ * y`,
+  `z₁' = γ * y - δ₁ * z₁`,  `z₂' = δ₁ * z₁ - δ₂ * z₂`,  `z₃' = δ₂ * z₂ - δ₃ * z₃`
+
+These equations can be read in two ways. As written, `z₁`, `z₂`, `z₃` are three stages of immunity. But only
+people in `y` infect others, so one may also call `y`, `z₁`, `z₂` three stages of an infection of which only
+the first is infectious, and `z₃` immunity. In this reading nobody recovers in the first two stages, so the
+recovery rate is not the same in all stages. -/
+namespace ImmuneStages.ThreeStages
+
+/-- The rates. -/
+structure Params where
+  /-- Infection rate. -/
+  β : ℝ
+  /-- Recovery rate. -/
+  γ : ℝ
+  /-- Rate of the transition from the first to the second stage of immunity. -/
+  δ₁ : ℝ
+  /-- Rate of the transition from the second to the third stage of immunity. -/
+  δ₂ : ℝ
+  /-- Rate at which people in the third stage become susceptible again. -/
+  δ₃ : ℝ
+
+/-- A state `(y, z₁, z₂, z₃)`: the infected fraction and the three immune fractions. -/
+abbrev State := ℝ × ℝ × ℝ × ℝ
+
+/-- The susceptible fraction. -/
+def State.x (s : State) : ℝ := 1 - s.1 - s.2.1 - s.2.2.1 - s.2.2.2
+
+/-- All fractions are nonnegative (their sum is `1`). -/
+def admissible : Set State := {s | 0 ≤ s.x ∧ 0 ≤ s.1 ∧ 0 ≤ s.2.1 ∧ 0 ≤ s.2.2.1 ∧ 0 ≤ s.2.2.2}
+
+/-- States with infection. -/
+def infected : Set State := {s | s.1 ≠ 0}
+
+/-- Everybody is susceptible. -/
+def diseaseFree : State := (0, 0, 0, 0)
+
+/-- The vector field of the model. -/
+def Params.field (P : Params) (s : State) : State :=
+  (P.β * s.x * s.1 - P.γ * s.1, P.γ * s.1 - P.δ₁ * s.2.1, P.δ₁ * s.2.1 - P.δ₂ * s.2.2.1,
+    P.δ₂ * s.2.2.1 - P.δ₃ * s.2.2.2)
+
+/-- The basic reproduction number: infection rate times mean duration `1 / γ` of an infection. -/
+noncomputable def Params.R0 (P : Params) : ENNReal := ENNReal.ofReal (P.β / P.γ)
+
+/-- The rates of the example. -/
+def example₃ : Params := { β := 152, γ := 133, δ₁ := 1, δ₂ := 1, δ₃ := 1 }
+
+end ImmuneStages.ThreeStages
+
+/-- **With three stages the threshold behaviour can fail.** For the rates `example₃`, `R0 = 152 / 133 > 1` and
+there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
+solutions which start arbitrarily close to the equilibrium reach that distance. Hence `ThresholdLaw` is false.
+Nothing is claimed about the size of that distance or about what these solutions do later. -/
+theorem three_stages_unstable :
+    1 < ImmuneStages.ThreeStages.example₃.R0 ∧
+      ∃ e ∈ ImmuneStages.ThreeStages.admissible, e ∈ ImmuneStages.ThreeStages.infected ∧
+        ImmuneStages.ThreeStages.example₃.field e = 0 ∧
+        (∀ e' ∈ ImmuneStages.ThreeStages.infected,
+          ImmuneStages.ThreeStages.example₃.field e' = 0 → e' = e) ∧
+        ¬ StableIn ImmuneStages.ThreeStages.example₃.field ImmuneStages.ThreeStages.admissible e := by
   sorry
 
 end SIRS

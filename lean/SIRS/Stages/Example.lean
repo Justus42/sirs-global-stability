@@ -1,5 +1,9 @@
-import SIRS.Stages.OneStage
-import SIRS.Threshold.Example
+module
+
+public import SIRS.Stages.OneStage
+public import SIRS.Threshold.Example
+
+@[expose] public section
 
 /-!
 # Any number of stages: the hypotheses can be satisfied on both sides of the threshold

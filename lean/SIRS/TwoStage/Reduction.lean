@@ -1,5 +1,9 @@
-import SIRS.TwoStage.Statement
-import SIRS.Demography.Reduction
+module
+
+public import SIRS.TwoStage.Statement
+public import SIRS.Demography.Reduction
+
+@[expose] public section
 
 /-!
 # Two infectious stages: equilibria and `R0` come from the model with one stage

@@ -1,4 +1,8 @@
-import SIRS.Unified.Equilibrium
+module
+
+public import SIRS.Unified.Equilibrium
+
+@[expose] public section
 
 /-!
 # `R0 ≤ 1`: the disease dies out

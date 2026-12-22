@@ -1,5 +1,9 @@
-import SIRS.Demography.Fractions
-import SIRS.Unified.Statement
+module
+
+public import SIRS.Demography.Fractions
+public import SIRS.Unified.Statement
+
+@[expose] public section
 
 /-!
 # Solutions: existence, uniqueness, positivity

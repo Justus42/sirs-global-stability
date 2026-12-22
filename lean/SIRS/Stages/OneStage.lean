@@ -1,4 +1,8 @@
-import SIRS.Stages.Main
+module
+
+public import SIRS.Stages.Main
+
+@[expose] public section
 
 /-!
 # One stage: the SIRS model with births and deaths

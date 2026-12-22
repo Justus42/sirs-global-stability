@@ -1,5 +1,9 @@
-import SIRS.Global.Weights
-import SIRS.Stages.Extinction
+module
+
+public import SIRS.Global.Weights
+public import SIRS.Stages.Extinction
+
+@[expose] public section
 
 /-!
 # Any number of stages: `1 < R0`
