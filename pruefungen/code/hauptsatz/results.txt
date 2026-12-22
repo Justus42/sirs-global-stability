@@ -1,0 +1,39 @@
+ok    P' formula
+ok    formula (1)
+ok    formula (2)
+ok    (1-1/pi)(p-1) = h(p)-h(b^2)+h(1/pi)
+ok    case I, sum of squares
+ok    (e+t gamma) rho = er - d gamma - gamma f
+ok    case I, D(s+ell)
+ok    case I, A >= s+ell  <=>  ae >= d nu
+ok    case IIa, rho gamma P* = (er - d gamma) z*
+ok    case IIa, ell D = d x*(nu r - a g)/(er - d g)
+ok    C
+ok    C lower bound, difference
+ok    Q'
+ok    r - s gamma - lambda
+ok    s equation at s = 1
+ok    equilibrium line x = x0 - T y
+ok    x0
+ok    Re K numerator
+ALL OK
+ok: 6000 networks, 78000 states, networks with V' > 0 (or V' = 0 off equilibrium): 0; cities {'I': 2892, 'IIa': 4284, 'IIb': 969, 'IIc': 741, 'closed+': 2275, 'closed-': 3782}
+K: 6000 networks, 78000 states, networks with V' > 0 (or V' = 0 off equilibrium): 0; cities {'I': 5057, 'IIa': 8612, 'IIb': 1196}
+no_new: 1500 networks, 19500 states, networks with V' > 0 (or V' = 0 off equilibrium): 98; cities {'I': 740, 'IIa': 1024, 'IIb': 226, 'IIc': 170, 'closed+': 610, 'closed-': 957}
+half: 1500 networks, 19500 states, networks with V' > 0 (or V' = 0 off equilibrium): 31; cities {'I': 740, 'IIa': 1024, 'IIb': 226, 'IIc': 170, 'closed+': 610, 'closed-': 957}
+kappa: 1500 networks, 19500 states, networks with V' > 0 (or V' = 0 off equilibrium): 10; cities {'I': 740, 'IIa': 1024, 'IIb': 226, 'IIc': 170, 'closed+': 610, 'closed-': 957}
+nosat: 1500 networks, 19500 states, networks with V' > 0 (or V' = 0 off equilibrium): 989; cities {'I': 765, 'IIa': 1044, 'IIb': 242, 'IIc': 178, 'closed+': 546, 'closed-': 926}
+max ok: 3000 networks, 600000 states, networks where the largest term does not fall: 0
+max small_K1: 3000 networks, 600000 states, networks where the largest term does not fall: 555
+max swap: 3000 networks, 600000 states, networks where the largest term does not fall: 315
+K: 7595886 states, E < 0 in 0; lowest E/sum|terms| after descent, 60 digits: open 2.03e-09, closed 1.33e-09
+half: 7595886 states, E < 0 in 30846; lowest E/sum|terms| after descent, 60 digits: open -3.33e-01, closed 1.33e-09
+kappa: 7595886 states, E < 0 in 6162; lowest E/sum|terms| after descent, 60 digits: open -2.00e-01, closed -2.00e-01
+beyond: 2004114 states, E < 0 in 5045; lowest E/sum|terms| after descent, 60 digits: open -1.00e+00
+local: 30000 networks, unstable 0, largest relative real part -9.3e-03
+local control: 30000 networks, unstable 9394, largest relative real part 4.6e+04
+run R0 = 0.9: 80 trajectories, largest distance to the predicted limit at t = 3000: 4.7e-11
+run R0 = 1.05: 80 trajectories, largest distance to the predicted limit at t = 3000: 1.2e-11
+run R0 = 1.5: 80 trajectories, largest distance to the predicted limit at t = 3000: 9.7e-14
+run R0 = 4: 80 trajectories, largest distance to the predicted limit at t = 3000: 1.5e-13
+run R0 = 30: 80 trajectories, largest distance to the predicted limit at t = 3000: 1.6e-13
