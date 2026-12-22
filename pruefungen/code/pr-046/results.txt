@@ -1,0 +1,69 @@
+== counterexample.py
+counter self test passed;  axis roots detected: True
+table 1 R0 = 107/100 1.07 | unstable roots, axis roots: (2, 0) | highest first: ['1', '2724/901', '9066/901', '19864/901', '21']
+table 2 R0 = 26751/25000 1.07004 | unstable roots, axis roots: (2, 0) | highest first: ['1', '358531103/118150250', '1192635209/118150250', '2608221509/118150250', '5253/250']
+table 3 R0 = 11/10 1.1 | unstable roots, axis roots: (2, 0) | highest first: ['1', '1614/401', '3446/401', '5664/401', '6441/401', '10']
+table 4 R0 = 5503/5000 1.1006 | unstable roots, axis roots: (2, 0) | highest first: ['1', '450123609/110335150', '485969418/55167575', '796611127/55167575', '897121293/55167575', '503/50']
+K = 2 control R0 = 107/100 1.07 | unstable roots, axis roots: (0, 0) | highest first: ['1', '1223/601', '6943/601', '21']
+K = 5 R0 = 11/10 1.1 | unstable roots, axis roots: (2, 0) | highest first: ['1', '2515/501', '2020/167', '3370/167', '12605/501', '3517/167', '10']
+K = 6 R0 = 11/10 1.1 | unstable roots, axis roots: (2, 0) | highest first: ['1', '3616/601', '10075/601', '18170/601', '24215/601', '23756/601', '15661/601', '10']
+polynomial printed in section 5: equal
+table 1 eigenvalue (float) (0.014011121308432628+2.692888068389603j)
+table 2 eigenvalue (float) (0.008795948927039499+2.692478570825932j)
+table 3 eigenvalue (float) (0.03114180706377756+1.6168804890366637j)
+table 4 eigenvalue (float) (0.0071070588187475605+1.6142989142360114j)
+== vdot_exact.py 46 500
+type I     V' > 0 in 0 of 6000 states, 0 of 500 networks; not defined (some n_l <= 0): 0; formula error 1.4e-58
+type II(P) V' > 0 in 0 of 5526 states, 0 of 500 networks; not defined (some n_l <= 0): 474; formula error 2.7e-59
+mixed      V' > 0 in 0 of 5582 states, 0 of 500 networks; not defined (some n_l <= 0): 418; formula error 7.4e-59
+control, type I with kappa > gamma, same formulas: V' > 0 in 294 of 6000 states, 172 of 500 networks; not defined (some n_l <= 0): 0
+control, type II with (P) violated:                V' > 0 in 181 of 2834 states, 116 of 500 networks; not defined (some n_l <= 0): 3166
+control, half weight of return part, mixed:        V' > 0 in 7 of 5617 states, 6 of 500 networks; not defined (some n_l <= 0): 383
+control, type I without the logarithmic term:      V' > 0 in 25 of 36000 states, 23 of 3000 networks; not defined (some n_l <= 0): 0
+== vdot_exact.py 7 500
+type I     V' > 0 in 0 of 6000 states, 0 of 500 networks; not defined (some n_l <= 0): 0; formula error 4.5e-59
+type II(P) V' > 0 in 0 of 5520 states, 0 of 500 networks; not defined (some n_l <= 0): 480; formula error 8.8e-60
+mixed      V' > 0 in 0 of 5648 states, 0 of 500 networks; not defined (some n_l <= 0): 352; formula error 2.3e-59
+control, type I with kappa > gamma, same formulas: V' > 0 in 257 of 6000 states, 159 of 500 networks; not defined (some n_l <= 0): 0
+control, type II with (P) violated:                V' > 0 in 210 of 2854 states, 141 of 500 networks; not defined (some n_l <= 0): 3146
+control, half weight of return part, mixed:        V' > 0 in 1 of 5621 states, 1 of 500 networks; not defined (some n_l <= 0): 379
+control, type I without the logarithmic term:      V' > 0 in 27 of 36000 states, 20 of 3000 networks; not defined (some n_l <= 0): 0
+== attack.py
+control, chain of section 5: cos = 0.00520293874338603
+random: 40000 networks inside the hypotheses, unstable: 0, largest cos -1.188e-03
+local maximisation from the 40 worst: unstable 0, largest cos -2.040e-05
+control trajectory (section 5): distance from equilibrium at t = 3000: 0.009218937723922984
+trajectories: 400, not at the equilibrium: 0 (needed longer time: 0), largest distance 5.8e-12
+== long_immunity.py
+beta [1100, 0, 0] rates [1000, 2, 2] delta 1/10 R0 11/10 | mean infection 1.001 mean immunity 10 | (unstable, axis) (2, 0) | highest first ['1', '452041/110010', '248024/18335', '2074202/55005', '40']
+beta [11000, 0, 0] rates [10000, 2, 2] delta 1/100 R0 11/10 | mean infection 1.0001 mean immunity 100 | (unstable, axis) (2, 0) | highest first ['1', '405110401/101000100', '117370117/8416675', '1003611001/25250025', '40']
+2 late stages, mean total 1, immunity mean 3: first unstable (r1, R0, (unstable, axis), float eigenvalue): (1000, '11/10', (2, 0), np.complex128(0.0028440963775600014+5.016074374675422j))
+2 late stages, mean total 1, immunity mean 10: first unstable (r1, R0, (unstable, axis), float eigenvalue): (1000, '11/10', (2, 0), np.complex128(0.0008885292412078583+3.0290211733846157j))
+2 late stages, mean total 1, immunity mean 30: first unstable (r1, R0, (unstable, axis), float eigenvalue): (100000, '101/100', (2, 0), np.complex128(0.0012630174820675855+5.6807777987983545j))
+2 late stages, mean total 1, immunity mean 100: first unstable (r1, R0, (unstable, axis), float eigenvalue): (10000, '11/10', (2, 0), np.complex128(0.00011105433600810954+3.1478851522187252j))
+3 late stages, mean total 1, immunity mean 3: first unstable (r1, R0, (unstable, axis), float eigenvalue): (300, '11/10', (2, 0), np.complex128(0.019372908679397227+2.7910697608789947j))
+3 late stages, mean total 1, immunity mean 10: first unstable (r1, R0, (unstable, axis), float eigenvalue): (1000, '11/10', (2, 0), np.complex128(0.007317401503625032+3.027502997834485j))
+3 late stages, mean total 1, immunity mean 30: first unstable (r1, R0, (unstable, axis), float eigenvalue): (10000, '101/100', (2, 0), np.complex128(0.00021677898468230872+1.8064282798709277j))
+3 late stages, mean total 1, immunity mean 100: first unstable (r1, R0, (unstable, axis), float eigenvalue): (10000, '11/10', (2, 0), np.complex128(0.0007412194192412125+3.1476607545803885j))
+== overreach.py
+control, table 1: 0.014011121308432517
+chain: 1 short infectious stage + m late ones, whole infection = 1; longest immunity (mean) with instability
+  m= 2: 2.985
+  m= 3: 10.000
+  m= 4: 10.000
+  m= 6: 10.000
+  m=10: 10.000
+  m=20: 10.000
+  m=40: 10.000
+chain: L latent, 1 infectious, m late; whole infection = 1, longest immunity with instability
+  L= 1 m= 2: 0.000
+  L= 1 m= 4: 0.000
+  L= 3 m= 3: 0.000
+  L= 5 m= 5: 0.000
+  L=10 m=10: 0.891
+general two-stage city, 200000 random cases: unstable 0 largest real part -5.142929990544967e-08
+share of the infectious stage in the infection vs. longest immunity (infection = 1) with instability, m late stages
+  m= 2   0.01: 0.00  0.03: 0.00  0.1: 0.00  0.2: 0.00  0.3: 0.00
+  m= 3   0.01: 2.21  0.03: 0.00  0.1: 0.00  0.2: 0.00  0.3: 0.00
+  m=10   0.01: 7.54  0.03: 2.21  0.1: 0.00  0.2: 0.00  0.3: 0.00
+  m=20   0.01: 10.24  0.03: 2.57  0.1: 0.41  0.2: 0.00  0.3: 0.00
