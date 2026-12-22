@@ -14,9 +14,9 @@ The variables, for a city with equilibrium `(X, Y, Z₁, Z₂)`, `M = Z₁ + Z�
   `A ζ = t + ζ * p + (1 - ζ) * y`,   `D = 1 - (1 - q) * A ζ`,
   `B p = y - 1 - t - 2 * p + 2 * √(t + p ^ 2 / y)`
 
-the loss is at least `N * g ζ`, where `q * g ζ = q * ζ * B p + D * (log c - q * y)`. As a function of
-`ζ` this is affine. So it is enough to look at `ζ = 0` (`end_zero`), at `ζ = 1` (`end_one`) and at
-the `ζ` with `A ζ = 1` (`end_mid`).
+the loss is at least `N * g ζ`, where `q * g ζ = q * ζ * B p + D * (log c - q * y)`. As a function
+of `ζ` this is affine. So it is enough to look at `ζ = 0` (`end_zero`), at `ζ = 1` (`end_one`) and
+at the `ζ` with `A ζ = 1` (`end_mid`).
 -/
 
 namespace SIRS.ImmuneStages
@@ -78,8 +78,8 @@ theorem poly_ge {t k a w : ℝ} (ht : 0 < t) (hk : 0 < k) (htk : t + k = 1) (ha 
       exact add_pos_of_nonneg_of_pos (by positivity) (by positivity)
   linarith
 
-/-- **Second auxiliary inequality** (Hilfssatz 2): `B (1 - t) + log c ≥ q y`, and equality holds only
-for `q = 0`, `y = 1 - t`. -/
+/-- **Second auxiliary inequality** (Hilfssatz 2): `B (1 - t) + log c ≥ q y`, and equality holds
+only for `q = 0`, `y = 1 - t`. -/
 theorem rootB_add_log {q t y : ℝ} (hq : q < 1) (ht : 0 < t) (ht1 : t < 1) (hy : 0 < y)
     (h : q ≠ 0 ∨ y ≠ 1 - t) :
     0 < rootB t y (1 - t) + (Real.log ((1 - q * t) / (1 - q)) - q * y) := by

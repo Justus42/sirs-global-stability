@@ -1,4 +1,5 @@
 import SIRS.ImmuneStages.Main
+import SIRS.ImmuneStages.ThreeStages
 import SIRS.Demography.Example
 
 /-!
@@ -8,6 +9,8 @@ The one-way ring of three cities with infection rates `2, 4, 6` (`ringW`).
 
 * `ringTwo`: `γ = (1, 2, 3)`, `δ₁ = (1/100, 1/50, 1)`, `δ₂ = (1/200, 1, 1/10)`; here `1 < R0`.
 * `ringTwoCritical`: `γ = (2, 4, 6)` and the same `δ₁`, `δ₂`; here `R0` is exactly `1`.
+
+The counterexample with three stages of immunity is in `SIRS/ImmuneStages/ThreeStages.lean`.
 -/
 
 open Set Filter Topology
