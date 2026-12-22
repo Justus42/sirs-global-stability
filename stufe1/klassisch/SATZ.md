@@ -39,8 +39,8 @@ Neu gegenüber `ZIEL.md`, Punkt 2, ist nur c. Dort war c_i x_i* W_ij y_j* ausgeg
 - **Satz 2:** Aus δ_i ≥ ¾ γ_i in beiden Städten folgt B. Dann gilt Satz 1 für jedes W aus Voraussetzung 1.
 - **Zwischenstufe:** Q_i ≤ γ_i²/(δ_i (γ_i + δ_i)). Damit lässt sich B auch allein aus γ und δ prüfen.
 
-**Nicht behauptet:** dass jeder Verlauf ins Gleichgewicht läuft. Dieser Schritt fehlt noch in Lean (`lean/MATHLIB.md`). Weil V'
-strikt negativ ist, wird LaSalle dafür voraussichtlich nicht gebraucht. Zustände mit y_i = 0 sind ausgenommen, dort ist V unendlich.
+**Nicht Teil dieser Sätze:** dass jeder Verlauf ins Gleichgewicht läuft. Das folgt in einem eigenen Schritt, siehe
+`../konvergenz/SATZ.md`. Zustände mit y_i = 0 sind ausgenommen, dort ist V unendlich.
 
 ## Beweisidee
 
