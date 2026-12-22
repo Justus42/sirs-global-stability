@@ -1,7 +1,9 @@
 # Impfung der Empfänglichen: Läuft jeder Verlauf ins Gleichgewicht?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist
-**nicht** geprüft (Abschnitt 9). Teil B stützt sich zusätzlich auf den ebenfalls nur behaupteten Satz aus Pull Request 46 (`verallgemeinerung/infektionsverlauf/SATZ.md`, Stand `8cc6bb7`).
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer aus einer anderen Sitzung hat sie gelesen und keinen Fehler gefunden
+(`pruefungen/pr-056.md`, Stand `ddec5d9`). Danach sind seine Befunde zum Text eingearbeitet, diese Änderungen hat er nicht gelesen. Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 9).
+Teil B stützt sich zusätzlich auf den Satz aus Pull Request 46 (`verallgemeinerung/infektionsverlauf/SATZ.md`, Kopf `f3440a5`). Auch dessen Beweis hat ein Prüfer bestätigt (`pruefungen/pr-046.md`, Stand `8cc6bb7`, Beweis
+seither unverändert), sein Status bleibt behauptet.
 
 ## 1. Antwort
 
@@ -14,9 +16,11 @@ Alles gilt für beliebig viele Städte mit beliebigen, verschiedenen Raten.
 | Mehrere Infektionsstadien mit derselben direkten Genesungsrate, etwa SAIRS mit κ = γ | **Ja, für jede Impfrate** |
 | SAIRS mit ν ≤ κ ≤ γ und ν < γ | **Ja** (Teil B) |
 | SAIRS mit ν < γ < κ | **Ja**, falls δ(κ − ν) < (γ − ν)(α + κ − ν) (Teil B) |
-| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen** |
-| SEIRS (κ = 0) mit ν > 0 | **Offen.** Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung für eine Stadt (Abschnitt 7) |
-| Impfung nur bei der Geburt | **Ja** in jedem Fall, der ohne Impfung mitsamt Stabilität bewiesen ist |
+| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen ab zwei Städten.** Für eine Stadt nur offen, wenn β_A ≥ γ, sonst folgt es aus Theorem 14 in arXiv 2109.05122 |
+| SEIRS (κ = 0) mit ν > 0 | **Offen ab zwei Städten.** Für eine Stadt folgt es aus Theorem 14 in arXiv 2109.05122. Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung (Abschnitt 7) |
+| Impfung nur bei der Geburt, **eine** Immunstufe | **Ja** in jedem Fall, der ohne Impfung mitsamt Stabilität bewiesen ist (Schritt 4, Ende) |
+
+β_A ist die Ansteckungsrate des ersten Stadiums bei einer Stadt. Bei SEIRS ist sie 0, also immer kleiner als γ.
 
 Außerdem, für alle diese Modelle ohne Zusatzbedingung: Bei **R0 ≤ 1 stirbt die Infektion aus**. In SAIRS und SEIRS ist das Gleichgewicht **stabil gegen kleine Störungen**. Ein Gegenbeispiel durch
 ein instabiles Gleichgewicht gibt es dort also nicht. Gefunden wurde auch sonst keines.
@@ -39,16 +43,17 @@ Weitere Voraussetzungen nennt sie nicht.
 |---|---|---|
 | δ = 0, lebenslange Immunität | ja, Theorem 11 | nicht behandelt |
 | κ = γ | bei gleicher Ansteckungskraft, Theorem 12 | **ja, beliebige Ansteckungskraft, jedes ν** |
-| β_A < γ | ja, Theorem 14 (geometrische Methode) | nur soweit die nächsten Zeilen zutreffen |
-| ν ≤ κ < γ | nein | **ja** (Teil B) |
-| ν < γ < κ | nein | **ja unter der Bedingung in Abschnitt 1** (Teil B) |
+| β_A < γ | ja, Theorem 14 (geometrische Methode) | nur soweit die nächsten Zeilen zutreffen. SEIRS (β_A = κ = 0) gehört hierher, die Arbeit schließt beides nicht aus |
+| ν ≤ κ < γ | für β_A ≥ γ nein | **ja** (Teil B) |
+| ν < γ < κ | für β_A ≥ γ nein | **ja unter der Bedingung in Abschnitt 1** (Teil B) |
 | κ < ν, κ ≠ γ, β_A ≥ γ | nein | **offen** |
 | übriger Bereich mit κ > γ, β_A ≥ γ | nein | **offen** |
 | lokale Stabilität | ja, Theorem 10 | ja, auch für viele Städte |
 | R0 = 1 mit Impfung | nein, nur ν = 0 (Theorem 16) | **ja** |
 
-**Viele Gruppen:** arXiv 2202.02993, im Volltext nachgesehen. Dort haben alle Gruppen dieselben Raten α, δ, κ, γ. Global bewiesen ist κ = γ unter (μ_i + ν_i)S_i* ≥ δR_i* und γ > ν_i (Theorem 15). Beide
-Bedingungen entfallen hier. Der Fall κ ≠ γ heißt dort offen. Die lokale Stabilität steht dort unter technischen Bedingungen (Theorem 10), die Autoren vermuten, dass man sie lockern kann. Hier entfallen sie.
+**Viele Gruppen:** arXiv 2202.02993, im Volltext nachgesehen. Dort haben alle Gruppen dieselben Raten α, δ, κ, γ. Global bewiesen sind zwei Fälle, beide mit Impfung: δ = 0, lebenslange Immunität, für beliebige Netze und Raten
+(Theorem 14, hier nicht behandelt), und κ = γ unter (μ_i + ν_i)S_i* ≥ δR_i* und γ > ν_i (Theorem 15). Die beiden Bedingungen aus Theorem 15 entfallen hier. Der Fall κ ≠ γ mit δ > 0 heißt dort offen.
+Die lokale Stabilität steht dort unter technischen Bedingungen (Theorem 10), die Autoren vermuten, dass man sie lockern kann. Hier entfallen sie.
 
 ## 3. Modell
 
@@ -181,7 +186,7 @@ Der Verlauf geht also gegen das Gleichgewicht.
 Größen bleiben also nahe am Gleichgewicht, und damit auch J, denn W_iq > 0 gibt Q_q > 0. Die Stadien mit v_q = 0 stecken nicht mehr an. Sie folgen einer linearen stabilen Gleichung, deren Zufluss aus J und den Stadien mit
 v_q > 0 kommt und nahe an seinem Gleichgewichtswert bleibt. Also bleiben auch sie nahe.
 
-*Beliebige Starts.* **Die Infektion verschwindet nicht:** Sei ℓ > 0 der linke Perron-Vektor von K, und
+*Beliebige Starts.* **Die Infektion verschwindet nicht:** Sei ℓ > 0 der linke Perron-Vektor der Matrix K_ij X_j/X_i, also von K in den Größen aus (1). (Ist ℓ° der Vektor von K selbst, dann ist ℓ_i = ℓ°_i X_i.) Sei
 
 ```
 L = Σ_i ℓ_i · (erwartete Ansteckungen in i, die von allen jetzt Infizierten noch ausgehen, bei x_i = 1) .   Dann ist  L' = Σ_i ℓ_i f_i (R0 x_i − 1) .     (6)
@@ -190,14 +195,21 @@ L = Σ_i ℓ_i · (erwartete Ansteckungen in i, die von allen jetzt Infizierten 
 Gingen alle I gegen 0, dann ginge x gegen 1. Wegen R0 > 1 wüchse L ab einem Zeitpunkt, obwohl L > 0 ist und gegen 0 geht. Widerspruch. Die Limesmenge enthält also einen Punkt q aus Δ, der einem Start mit Infizierten entspricht,
 denn sonst wäre L = 0 auf ihr und alle I gingen gegen 0. Der Verlauf ab q geht ins Gleichgewicht, und die Limesmenge ist abgeschlossen und invariant, enthält es also. Weil es stabil ist, geht der ganze Verlauf dorthin. ∎ (Teil A)
 
+**Impfung nur bei der Geburt (letzte Zeile der Tabelle in Abschnitt 1).** Bei ν = 0 ist (1) das Modell ohne Impfung, nur mit W_iq X_j statt W_iq, und z' = Σ_q ρ_q I_q − Az. Neu sind allein Starts mit z < 0. Wegen z' ≥ −Az liegt die
+Limesmenge in Δ. Dort gilt der Satz ohne Impfung, und der Absatz „Beliebige Starts“ schließt den Beweis: Er braucht nur (6), die Konvergenz in Δ und die Stabilität des Gleichgewichts. Weil z = 1 − x − N eine einzige Größe
+sein muss, ist das nur für Modelle mit **einer** Immunstufe gezeigt. ∎
+
 **Teil B.** V ist eine Summe über Städte, und (3) gilt für jeden Verlauf. Für Städte vom Typ I oder II nimmt man nach (2) die Funktion aus Pull Request 46 mit Geburtenrate μ + ν und den Raten ρ_q − ν. Bei SAIRS sind das
-κ − ν und γ − ν, α bleibt. Ihr z* ist positiv. Schritt 4 gilt unverändert. ∎
+κ − ν und γ − ν, α bleibt. Ihr z* ist positiv. Schritt 4 gilt, mit einem Zusatz: In Städten vom Typ II ist V nicht sofort endlich, sondern erst ab einer endlichen Zeit, wenn alle ℓ_l aus Pull Request 46 (dort Schritt 4) positiv sind.
+Der Beweis dort überträgt sich, weil er nur z ≤ 1 − x braucht, und das gilt auf Δ. ∎
 
 ### Schritt 5. R0 ≤ 1 (Teil C)
 
 Aus (1) folgt x' ≤ A(1 − x). Auf der Limesmenge Ω ist also x ≤ 1, und nach (6) ist dort L' ≤ 0. Sei q ein Punkt, in dem L auf Ω am größten ist. Auf dem Verlauf durch q ist L für t ≤ 0 konstant. Dort ist für jede Stadt
 f_i = 0, oder es ist R0 = 1 und x_i = 1. Der zweite Fall mit f_i > 0 hält nicht an, denn dann wäre x_i' = −δN_i − f_i < 0. Also ist f = 0 für t ≤ 0. Wäre L(q) > 0, gäbe es zur Zeit −1 jemanden, der noch anstecken wird, und gleich danach wäre f > 0.
 Also ist L = 0 auf Ω. Damit ist J = 0 auf Ω, und als beschränkte Lösungen für alle Zeiten bleiben nur I = 0 und x = 1. ∎
+
+*Bemerkung, nicht Teil des Satzes:* Dasselbe Argument, angewandt auf die größte kompakte invariante Menge des ganzen Systems, zeigt, dass sie nur aus dem krankheitsfreien Zustand besteht. Er ist dann auch stabil.
 
 ### Schritt 6. Lokale Stabilität (Teil D)
 
@@ -210,7 +222,9 @@ Sei λ mit Re λ ≥ 0 ein Eigenwert, (x̂, â, ŷ) die Abweichung, r = α + κ 
 Auf der imaginären Achse ist Re H · |A + iω|² = A(r + δ) + ω² + δα(Ag − ω²)/(g² + ω²) ≥ A(r + δ) + ω² − δα > 0, denn A ≥ δ und r ≥ α. H ist rechts davon beschränkt und analytisch und geht im Unendlichen gegen 1, also ist dort überall Re H > 0.
 Der Faktor links hat deshalb einen Betrag > r. Wegen |ŷ_j|/y_j* ≤ |â_j|/a_j* steht rechts für die Stadt mit dem größten |â_i|/a_i* höchstens r|â_i|. Also ist â = 0, dann ŷ = 0 und x̂ = 0. ∎
 
-## 7. Was bei SEIRS und schneller Impfung fehlt
+## 7. Was ab zwei Städten bei SEIRS und schneller Impfung fehlt
+
+Für **eine** Stadt ist SEIRS mit Impfung durch Theorem 14 in arXiv 2109.05122 erledigt, SAIRS bei β_A < γ ebenso. Offen sind mehrere Städte, und bei einer Stadt SAIRS mit β_A ≥ γ.
 
 Bei zwei verschiedenen Genesungsraten und ν > κ wird z in (2) negativ, und Schritt 3 geht nicht, weil N keine geschlossene Gleichung mehr hat. Drei Anläufe, Einzelheiten in `versuche/impfung-latenzzeit.md`. Der dritte ist nicht widerlegt:
 
@@ -223,14 +237,14 @@ x' = m(1 − x) + d̂z + e a − J ,   a' = J − (α̂ + m + e)a ,   ŷ' = α̂
 
 m ≥ 0 ist (S), und ν ≤ γ heißt e ≤ ĝ.
 
-**Offene Ungleichung.** Sei M = a* + ŷ*, θ = a*/M, ρ = ε/v (hier ein Verhältnis, keine Rate), D = d̂z*, Q = D + ea*, B = (α̂ + m + e)a*, x + a + ŷ + z = 1, und s, ε, v, u die Verhältnisse von x, a, ŷ, z zum Gleichgewicht. Gilt immer
+**Offene Ungleichung.** Sie enthält nur Größen einer einzelnen Stadt, würde aber für beliebig viele Städte reichen. Sei M = a* + ŷ*, θ = a*/M, ρ = ε/v (hier ein Verhältnis, keine Rate), D = d̂z*, Q = D + ea*, B = (α̂ + m + e)a*, x + a + ŷ + z = 1, und s, ε, v, u die Verhältnisse von x, a, ŷ, z zum Gleichgewicht. Gilt immer
 
 ```
 m[ h(1/s) + x*h(s) ] + D[ ln s − u + u/s ] + ea*[ ln s − ε + ε/s ]
    + QM(1 − 1/u)(u − v) + Qa*(1 − 1/v)(v − ε) + B h(1 + θ(ρ − 1))  ≥ 0 ,   mit Gleichheit nur im Gleichgewicht?
 ```
 
-**Wenn ja, gilt der Satz auch für SEIRS und SAIRS mit κ < ν ≤ γ unter (S).** Bei der Latenzzeit in Tagen und Impfung und Immunität in Monaten ist (S) erfüllt. Die Funktion ist die aus Pull Request 46 für Typ I, mit QM/((d̂+m)z*) vor G(z) und Qa*/((ĝ+m)ŷ*) vor G(y).
+**Wenn ja, gilt der Satz auch für SEIRS und SAIRS mit κ < ν ≤ γ unter (S), bei beliebig vielen Städten.** Neu wäre das für SEIRS erst ab zwei Städten. Bei der Latenzzeit in Tagen und Impfung und Immunität in Monaten ist (S) erfüllt. Die Funktion ist die aus Pull Request 46 für Typ I, mit QM/((d̂+m)z*) vor G(z) und Qa*/((ĝ+m)ŷ*) vor G(y).
 
 **Hinweis, kein Beleg:** In 4.000 Parametersätzen mit gezielter Suche wurde sie nie verletzt. Für e > ĝ, also ν > γ, fällt sie in 714 von 2.000 Sätzen (Kontrolle).
 
@@ -254,10 +268,10 @@ Zustände mit z ≤ 0 lassen `check_v.py` und `sairs.py` aus, weil V dort nicht 
 
 Kurze Suche, kein MathSciNet, zbMATH oder Google Scholar. Die Zitatliste bei Semantic Scholar war gesperrt (zu viele Anfragen).
 
-- **2109.05122 und 2202.02993:** siehe Abschnitt 2, einschlägige Teile im Volltext gelesen.
+- **2109.05122 und 2202.02993:** siehe Abschnitt 2, einschlägige Teile im Volltext gelesen. SEIRS mit Impfung in einer Stadt folgt aus Theorem 14 der ersten Arbeit mit β_A = κ = 0. Die Arbeit selbst nennt diesen Fall dort nicht eigens.
 - **„Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment“**, Nonlinear Anal. Real World Appl. 73 (2023) 103887: nur Suchauszug. Eine Gruppe, das endemische Gleichgewicht ist laut Abstract „globally stable under certain
   conditions“. Welche Bedingungen, konnte ich nicht lesen. **Lücke.**
-- **Fan, Hao, Sun, Wei 2018**, „Global stability of multi-group SEIRS epidemic models with vaccination“ (Int. J. Biomath. 11, 1850006): nur Suchauszug, Bedingungen unbekannt. **Wichtigste Lücke**, denn die Arbeit könnte den hier offenen Fall SEIRS enthalten.
+- **Fan, Hao, Sun, Wei 2018**, „Global stability of multi-group SEIRS epidemic models with vaccination“ (Int. J. Biomath. 11, 1850006): nur Suchauszug, Bedingungen unbekannt. **Wichtigste Lücke**, denn die Arbeit könnte den hier offenen Fall enthalten, SEIRS ab zwei Städten.
 - Eine Arbeit nach 2023, die Vermutung 15 beweist oder widerlegt, wurde nicht gefunden. Das heißt nicht, dass es keine gibt.
 - Für eine Stadt mit SIRS ist das Modell nach (1) zweidimensional, dort ist die Aussage mit klassischen Mitteln erreichbar und vermutlich lange bekannt.
 
@@ -266,11 +280,11 @@ Kurze Suche, kein MathSciNet, zbMATH oder Google Scholar. Die Zitatliste bei Sem
 - **SIRS mit Impfung: ja, kleiner Aufwand.** Für ν < ρ genügt die Umrechnung auf den Fall mit Geburten. Für ν > ρ braucht es die Funktion aus Schritt 3, die Ungleichung ist ein quadratisches Polynom. Mehrarbeit machen Starts mit z < 0 und der Sonderfall ν = ρ.
 - **R0 ≤ 1 mit Impfung: ja**, wenn die Schwelle ohne Impfung schon in Lean steht.
 - **SAIRS mit ν ≤ κ ≤ γ: erst nach Typ I aus Pull Request 46**, dann fast geschenkt.
-- **SEIRS mit Impfung: nein**, der Beweis fehlt.
+- **SEIRS mit Impfung: nein.** Ab zwei Städten fehlt der Beweis, für eine Stadt gibt es nur den mit der geometrischen Methode.
 
 ## 11. Schwache Stellen
 
-1. Niemand außer dem Verfasser hat das gelesen. Am ehesten prüfen: Schritt 4 (Starts mit z < 0, Stabilität bei Stadien mit v_q = 0) und der Sonderfall ν = ρ.
-2. Teil B steht und fällt mit Pull Request 46, der ebenfalls ungeprüft ist. Teile A, C und D hängen davon nicht ab, bis auf die nachgerechnete Umformung in Schritt 2.
+1. Nur ein Prüfer, ebenfalls Claude Opus 5.6, hat die Beweise gelesen (Stand `ddec5d9`). Am heikelsten sind Schritt 4 (Starts mit z < 0, Stabilität bei Stadien mit v_q = 0) und der Sonderfall ν = ρ.
+2. Teil B steht und fällt mit Pull Request 46. Dessen Beweis hat ebenfalls nur ein Prüfer desselben Modells bestätigt. Teile A, C und D hängen davon nicht ab, bis auf die nachgerechnete Umformung in Schritt 2.
 3. Existenz und Eindeutigkeit der Lösungen, LaSalle und Perron-Frobenius sind benutzt, nicht bewiesen.
 4. Geimpfte und Genesene verlieren die Immunität gleich schnell, und die Impfung schützt bis dahin vollständig. Das ist auch bei Ottaviano u. a. so. Todesfälle durch die Krankheit, δ = 0 und Impfung mit fester Dosenzahl je Tag sind nicht enthalten.

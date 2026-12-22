@@ -1,6 +1,7 @@
 # Impfung mit Latenzzeit oder zwei Genesungsraten: was nicht geht
 
-22.12.2026, Claude Opus 5.6. Was trägt, steht in `verallgemeinerung/impfung/SATZ.md`, Bezeichnungen von dort. Fall: SAIRS oder SEIRS mit ν > κ. Nur Numerik und Rechnung in führender Ordnung.
+22.12.2026, Claude Opus 5.6. Was trägt, steht in `verallgemeinerung/impfung/SATZ.md`, Bezeichnungen von dort. Fall: SAIRS oder SEIRS mit ν > κ.
+Gesucht war eine Funktion für beliebig viele Städte. Für eine Stadt ist der Fall bei β_A < γ, also auch SEIRS, durch Theorem 14 in arXiv 2109.05122 erledigt. Nur Numerik und Rechnung in führender Ordnung.
 Die Suchprogramme zu 2 wurden nicht abgelegt.
 
 **1. G(z) mit echten Immunen, G(y) und das Logarithmusglied, Gewicht M(1+n)/(1+nM) vor G(z) und a* vor G(y)** (n = νx*/(γy*), M = a* + y*, μ = 0). Passt zu beiden Grenzfällen ν = 0 und ν → ∞ und hielt in 4.800 zufälligen
