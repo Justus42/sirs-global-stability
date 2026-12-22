@@ -46,7 +46,7 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 
 ## 22.12.2026, Runde 4 (über das Ziel hinaus: ganzer Schwellensatz, Geburten, Latenzzeit, Vorbereitung Palomar)
 
-- **Aufträge:** 9 neue Threads, dazu weitergeführt Merge und Logbuch. Ab etwa 13:22 Uhr Berliner Zeit. Palomar-Fassung und Umbau der Prüfskripte laufen beim Schreiben noch. Modell Opus 5.6.
+- **Aufträge:** 9 neue Threads, dazu weitergeführt Merge und Logbuch. Etwa 13:22 bis 14:52 Uhr Berliner Zeit. Der Palomar-Umbau pausiert, weil Justus vor der Einreichung größere Ziele prüfen will. Modell Opus 5.6.
 - **Denkstufe:** mittel für Palomar-Fassung, Merge und Logbuch. High für die acht übrigen: Schwellensatz, Erweiterung von Hand, Geburten und Latenzzeit in Lean, vier Prüfer, Prüfskripte.
 - **Ergebnis:** Der ganze Schwellensatz ist in Lean bewiesen und geprüft, im Grundmodell (`pr-034`), mit Geburten (`pr-037`) und mit Latenzzeit (`pr-037-latenzzeit`).
 - **Behauptet bleibt** der Handbeweis `erweiterung/SATZ.md` (`pr-035`). Nur dort steht Modell C (Ansteckung im ersten Stadium), mit Konvergenz unter Bedingung (K).

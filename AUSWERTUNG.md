@@ -86,13 +86,15 @@ hat Justus mit Claude Protokoll, Ziel und Vorarbeit in einem eigenen Chat erstel
 
 ## Nachtrag zu Runde 4
 
-Stand 22.12.2026, die Runde läuft noch. Der Text oben gilt für den Stand nach Runde 3 und ist unverändert. Seitdem steht auch die lokale Stabilität im Lean-Satz.
+Stand 22.12.2026, Runde 5 hat begonnen. Der Text oben gilt für den Stand nach Runde 3 und ist unverändert. Seitdem steht auch die lokale Stabilität im Lean-Satz.
 
 - **Neu geprüft, 3 Sätze:** das ganze Schwellenverhalten im Grundmodell, mit Geburten und mit Latenzzeit. Dazu 9 neue Threads, zusammen sind es 31.
-- **Eingriffe:** bis zum ursprünglichen Ziel (Ende Runde 3) **2**, in Runde 4 kamen **3** dazu, zusammen **5**. Das ist genau die Grenze aus Abschnitt 9.
+- **Eingriffe:** bis zum ursprünglichen Ziel (Ende Runde 3) **2**, in Runde 4 kamen **3** dazu, zusammen **5**. Das war genau die Grenze aus Abschnitt 9.
 - **So gezählt:** Als Eingriff zählt, was Richtung oder Inhalt beeinflusst: der Plan für Palomar samt Weiterentwicklung, ein Literaturhinweis (wie in Runde 1) und die Rückmeldung
   von Gemini. Freigaben zählen nicht, hier das „go“ und die einmalige Erlaubnis für `nanoda`.
-- **Grenzfälle:** Zählt man die Frage nach dem Stand oder die Rückfrage zum Branch-Schutz mit, sind es mehr als 5, und das Kriterium wäre verfehlt.
-- **Offen im Protokoll:** Die drei Eingriffe kamen, als das Ziel erreicht war und Justus die Weiterentwicklung wollte. Ob das Kriterium dafür noch gilt, ist nicht geregelt.
+- **Inzwischen überschritten:** Zu Beginn von Runde 5 bat Justus um ehrgeizigere Ziele vor der Einreichung. Mit diesem Eingriff sind es **6**. Über das ganze Projekt gezählt ist das
+  Kriterium „höchstens 5“ damit verfehlt, bis zum ursprünglichen Ziel war es erfüllt.
+- **Grenzfälle:** Die Frage nach dem Stand und die Rückfrage zum Branch-Schutz sind nicht mitgezählt. Mit ihnen wären es 8.
+- **Offen im Protokoll:** Alle Eingriffe seit Runde 4 kamen, als das Ziel erreicht war und Justus die Weiterentwicklung wollte. Ob das Kriterium dafür noch gilt, ist nicht geregelt.
 - **Erste Sperre durch die Plattform:** Der Lauf des fremden Prüfprogramms `nanoda` wurde zweimal gestoppt („Undermining Oversight“) und nach Freigabe durch Justus zugelassen.
 - **Abweichung:** Vor den neuen Hauptsätzen gab es keinen eigenen Auftrag für die Literaturwache, obwohl Abschnitt 8 sie vor jedem Hauptergebnis verlangt.
