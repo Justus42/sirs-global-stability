@@ -1,0 +1,5 @@
+m= 2 late stages: unstable parameters found for late share q in [0]
+m= 3 late stages: unstable parameters found for late share q in [0, 0.001]
+m= 5 late stages: unstable parameters found for late share q in [0, 0.001, 0.003]
+m=10 late stages: unstable parameters found for late share q in [0, 0.001, 0.003, 0.01, 0.03]
+m=20 late stages: unstable parameters found for late share q in [0, 0.001, 0.003, 0.01, 0.03]

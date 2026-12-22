@@ -3,7 +3,7 @@
 City i: classes k = 1..K, chosen with probability m_k at infection; class k is a chain of stages, every stage
 recovers directly at the same rate r_k; every stage has its own infectivity.  One immune stage, rate delta.
 Condition: smallest zero P_1 of 1 = delta * sum m_k/(P - r_k) exceeds delta (sufficient: delta < min r_k).
-Also: SAIRS with kappa > gamma in the variables (a, y).
+Also: networks that mix such cities with SAIRS cities (kappa <= gamma), and SAIRS with kappa > gamma as a two-class model.
 """
 import sys
 import numpy as np
@@ -43,8 +43,15 @@ def city(rng, ok=True):
                 x=1 / (1 + np.exp(rng.normal() * 2)))
 
 
-def build(rng, n, ok=True):
-    cs = [city(rng, ok) for _ in range(n)]
+def sairs_city(rng):
+    """Theorem 1 city: a -> y with rate al, direct recovery ka <= ga; stored as two one-stage classes plus T[0, 1]."""
+    al, ga, de = np.exp(rng.normal(size=3) * 1.5)
+    return dict(K=2, m=np.array([1., 0.]), r=np.array([ga * rng.random(), ga]), delta=de, P=None, st=[1, 1], al=al,
+                prog=[np.zeros(1), np.zeros(1)], mu=np.exp(rng.normal()) * rng.choice([0, 0, 1]), x=1 / (1 + np.exp(rng.normal() * 2)))
+
+
+def build(rng, n, ok=True, mixed=False):
+    cs = [sairs_city(rng) if mixed and i % 2 == 0 else city(rng, ok) for i in range(n)]
     off = 0
     for c in cs:
         q = sum(c["st"])
@@ -58,6 +65,9 @@ def build(rng, n, ok=True):
                 if s + 1 < c["st"][k]:
                     T[i, i + 1] = c["prog"][k][s]
                 i += 1
+        if "al" in c:
+            T[0, 1] = c["al"]
+            out[0] += c["al"]
         unit = np.linalg.solve(np.diag(out) - T.T, b)     # compartments per unit incidence
         zu = (c["r"][cls] * unit).sum() / (c["delta"] + c["mu"])
         J = (1 - c["x"]) / (unit.sum() + zu)
@@ -76,7 +86,7 @@ def build(rng, n, ok=True):
     return cs, W, c_, beta
 
 
-def lyap(cs, W, c_, beta, X, Z):
+def lyap(cs, W, c_, beta, X, Z, wrong=1.0):
     """X: compartments (q, states), Z: (n, states).  Returns V' (from the model), formula, validity mask."""
     x = np.array([1 - X[c["sl"]].sum(0) - z for c, z in zip(cs, Z)])
     f = W @ X
@@ -101,6 +111,15 @@ def lyap(cs, W, c_, beta, X, Z):
         v = np.linalg.solve(np.eye(len(flow)) - pi.T, Q[c["sl"]])
         Vd = Vd + c_[i] * (1 - xs / x[i]) * dx + ((v / flow)[:, None] * (1 - 1 / e) * dI).sum(0)
         s, j = x[i] / xs, J / c["J"]
+        if "al" in c:                                     # return part of Theorem 1, with the logarithmic term
+            aS, yS = c["I"]
+            M, p, g, r = aS + yS, c["r"][0] * aS / (c["r"] @ c["I"]), c["out"][1], c["out"][0]
+            k = aS - p * M
+            th, y, T = k / M, I[1], e[0] / e[1] - 1
+            Vd = Vd + D * k / (g * yS) * (1 - 1 / e[1]) * dI[1]
+            Vd = Vd + wrong * D * M / ((c["delta"] + c["mu"]) * c["z"]) * (1 - c["z"] / z) * dz
+            Vd = Vd + B / r * th * T / (1 + th * T) * (dI[0] / I[0] - dI[1] / y)
+            continue
         # return part: n_l = linear functional of class totals and z
         dl, P, r = c["delta"], c["P"], c["r"]
         tot = np.array([I[c["cls"] == k].sum(0) for k in range(c["K"])])
@@ -140,19 +159,19 @@ def states(rng, cs, m):
     return np.concatenate(out), np.array(Z)
 
 
-def search(seed, nets, ok=True):
+def search(seed, nets, ok=True, mixed=False, wrong=1.0):
     rng = np.random.default_rng(seed)
     hit = tot = 0
     err, worst = 0, -np.inf
     for _ in range(nets):
-        S = build(rng, rng.integers(1, 5), ok)
+        S = build(rng, rng.integers(2, 5) if mixed else rng.integers(1, 5), ok, mixed)
         X, Z = states(rng, S[0], 2000)
-        V, Fo, good, x = lyap(*S, X, Z)
+        V, Fo, good, x = lyap(*S, X, Z, wrong)
         good &= (x > 1e-7).all(0) & (X > 1e-7).all(0) & (Z > 1e-9).all(0)
         if not good.any():
             continue
         sc = S[2] @ np.array([c["J"] for c in S[0]]) * (1 + 1 / np.minimum(X.min(0), x.min(0)))
-        if ok:
+        if ok and not mixed:
             err = max(err, (abs(V - Fo) / (sc + abs(Fo)))[good].max())
         t = (V / sc)[good]
         tot += good.sum()
@@ -162,33 +181,33 @@ def search(seed, nets, ok=True):
 
 
 def sairs(seed, cases):
-    """n_l = (1 - w) v + w u,  w = P Z/(P - d),  A P^2 - (A d + g + Z(d p - g)) P + g d = 0."""
+    """SAIRS with kappa > gamma is a two-class model: class 1 (share al/(al+ka-ga)): a1 -> y with rate al+ka-ga, direct
+    recovery ga in both stages; class 2: a2 with recovery al+ka.  Checks the reduction and that P_1 > delta is the
+    same as delta*kappa < gamma*(alpha+kappa)."""
     rng = np.random.default_rng(seed)
-    worst, wrong = 0, 0
+    worst = wrong = holds = 0
     for _ in range(cases):
         al, ga, de = np.exp(rng.normal(size=3) * 1.5)
         mu = rng.choice([0, 1]) * np.exp(rng.normal())
         ka = ga * (1 + np.exp(rng.normal() * 1.5))
-        g, d = ga + mu, de + mu
-        a, y = 1, al / g
-        z = (ka * a + ga * y) / d
-        A, Y, Z = np.array([a, y, z]) / (a + y + z)
-        p = ka * a / (ka * a + ga * y)
-        P = np.sort(np.roots([A, -(A * d + g + Z * (d * p - g)), g * d]).real)
-        w = P * Z / (P - d)
-        lam = np.array([1 - w[1], w[0] - 1]) / (w[0] - w[1])
+        w = al + ka - ga
+        m = np.array([al, ka - ga]) / w
+        J, a, y, z = rng.random(4)
+        a1, a2 = m * a
+        d1, d2 = m[0] * J - (w + ga + mu) * a1, m[1] * J - (al + ka + mu) * a2
+        da, dy = J - (al + ka + mu) * a, al * a - (ga + mu) * y
+        res = [d1 - m[0] * da, d2 - m[1] * da, w * a1 - (ga + mu) * y - dy, ga * (a1 + y) + (al + ka) * a2 - (ka * a + ga * y)]
+        worst = max(worst, max(map(abs, res)) / (1 + al + ka + ga + mu))
         cond = de * ka < ga * (al + ka)
-        wrong += cond != (P[0] > d and (lam > 0).all())
-        eps, v, u = rng.random(3)
-        n = A * eps + Y * v + Z * u
-        dv, du = g * (eps - v), d * (p * eps + (1 - p) * v - u)
-        nl = (1 - w) * v + w * u
-        worst = max(worst, abs(((1 - w) * dv + w * du - P * (n - nl)) / (1 + abs(P) * (abs(w) + 1))).max(), abs(lam @ nl - u) / (1 + abs(w).max()))
-    return "identity error", worst, "condition <=> positive weights fails:", wrong
+        holds += cond
+        wrong += cond != (roots(m, np.array([ga, al + ka]), de)[0] > de)
+    return "reduction error", worst, "| condition holds in", int(holds), "| criteria disagree in", int(wrong)
 
 
 if __name__ == "__main__":
     s = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     print("Theorem 2: networks with V' > 0 / states /", *search(s, 700))
     print("control, condition violated:              ", *search(s, 700, ok=False))
+    print("mixed with Theorem 1 cities:              ", *search(s, 700, mixed=True)[:4])
+    print("control, mixed, G(z) weight times 0.5:    ", *search(s, 700, mixed=True, wrong=0.5)[:4])
     print("SAIRS, kappa > gamma, 20000 cases:", *sairs(s, 20000))

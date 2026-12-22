@@ -1,0 +1,58 @@
+
+K = 3, only stage 1 infectious
+  beta=['321', '0', '0'] rates=['300', '1', '1'] delta=1  R0=107/100 = 1.0700
+  equilibrium x=0.9346 stages=[7e-05, 0.02178, 0.02178] z=0.0218
+  char. polynomial (exact) ['1', '2724/901', '9066/901', '19864/901', '21']
+  Hurwitz determinants signs ['+', '+', '-', '-'], eigenvalues in the right half plane (Routh, exact): 2
+  float check: eigenvalues [ 0.01401+2.69289j  0.01401-2.69289j -1.52566+0.75377j -1.52566-0.75377j]
+  simulation, x in [0.90824, 0.96132] for t in 0..300
+  simulation, x in [0.90706, 0.96255] for t in 1350..1650
+  simulation, x in [0.90706, 0.96255] for t in 2400..2700
+  simulation, x in [0.90706, 0.96255] for t in 2700..3000
+
+K = 3, all stages infectious
+  beta=['321', '1/50000', '1/50000'] rates=['300', '1', '1'] delta=1  R0=26751/25000 = 1.0700
+  equilibrium x=0.9345 stages=[7e-05, 0.02179, 0.02179] z=0.0218
+  char. polynomial (exact) ['1', '358531103/118150250', '1192635209/118150250', '2608221509/118150250', '5253/250']
+  Hurwitz determinants signs ['+', '+', '-', '-'], eigenvalues in the right half plane (Routh, exact): 2
+  float check: eigenvalues [ 0.0088 +2.69248j  0.0088 -2.69248j -1.52606+0.75467j -1.52606-0.75467j]
+
+K = 4, only stage 1 infectious
+  beta=['110', '0', '0', '0'] rates=['100', '1', '1', '1'] delta=1  R0=11/10 = 1.1000
+  equilibrium x=0.9091 stages=[0.00023, 0.02267, 0.02267, 0.02267] z=0.0227
+  char. polynomial (exact) ['1', '1614/401', '3446/401', '5664/401', '6441/401', '10']
+  Hurwitz determinants signs ['+', '+', '+', '-', '-'], eigenvalues in the right half plane (Routh, exact): 2
+  float check: eigenvalues [ 0.03114+1.61688j  0.03114-1.61688j -1.13754+0.90335j -1.13754-0.90335j
+ -1.81214+0.j     ]
+  simulation, x in [0.85439, 0.96533] for t in 0..150
+  simulation, x in [0.85167, 0.96836] for t in 675..825
+  simulation, x in [0.85167, 0.96836] for t in 1200..1350
+  simulation, x in [0.85167, 0.96836] for t in 1350..1500
+
+K = 4, all stages infectious
+  beta=['110', '1/5000', '1/5000', '1/5000'] rates=['100', '1', '1', '1'] delta=1  R0=5503/5000 = 1.1006
+  equilibrium x=0.9086 stages=[0.00023, 0.02279, 0.02279, 0.02279] z=0.0228
+  char. polynomial (exact) ['1', '450123609/110335150', '485969418/55167575', '796611127/55167575', '897121293/55167575', '503/50']
+  Hurwitz determinants signs ['+', '+', '+', '-', '-'], eigenvalues in the right half plane (Routh, exact): 2
+  float check: eigenvalues [ 0.00711+1.6143j   0.00711-1.6143j  -1.13814+0.91025j -1.13814-0.91025j
+ -1.81753+0.j     ]
+
+Controls (must be stable: 0)
+
+K = 2, only stage 1 infectious
+  beta=['321', '0'] rates=['300', '1'] delta=1  R0=107/100 = 1.0700
+  equilibrium x=0.9346 stages=[0.00011, 0.03266] z=0.0327
+  char. polynomial (exact) ['1', '1223/601', '6943/601', '21']
+  Hurwitz determinants signs ['+', '+', '+'], eigenvalues in the right half plane (Routh, exact): 0
+  float check: eigenvalues [-0.08338+3.3517j -0.08338-3.3517j -1.86818+0.j    ]
+
+K = 4, constant infectivity
+  beta=['3/10', '3/10', '3/10', '3/10'] rates=['1', '1', '1', '1'] delta=1  R0=6/5 = 1.2000
+  equilibrium x=0.8333 stages=[0.03333, 0.03333, 0.03333, 0.03333] z=0.0333
+  char. polynomial (exact) ['1', '479/100', '179/20', '79/10', '29/10', '1/5']
+  Hurwitz determinants signs ['+', '+', '+', '+', '+'], eigenvalues in the right half plane (Routh, exact): 0
+  float check: eigenvalues [-0.08809+0.j      -0.83955+0.j      -1.1107 -0.64364j -1.1107 +0.64364j
+ -1.64096+0.j     ]
+K = 2 grid, 225 cases, not stable: 0
+
+ALL AS EXPECTED [True, True, True, True, True, True, True]

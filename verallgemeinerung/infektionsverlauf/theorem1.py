@@ -116,7 +116,8 @@ def search(seed, nets, order="le", per=3000, **kw):
         X = states(rng, P, per)
         with np.errstate(all="ignore"):
             V, x = vdot(P, C, X, **kw)
-        scale = C["B"].max() * (1 + (1 / np.minimum(X.min(0), x).min(0)))
+        X = np.maximum(X, 1e-300)
+        scale = C["B"].max() * (1 + (1 / np.maximum(np.minimum(X.min(0), x).min(0), 1e-300)))
         ok = (x > 1e-9).all(0) & (X > 1e-9).all((0, 1)) & np.isfinite(V)
         t = V[ok] / scale[ok]
         tot += ok.sum()
