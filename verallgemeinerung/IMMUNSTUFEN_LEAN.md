@@ -2,7 +2,7 @@
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** (`pruefungen/pr-062.md`). Kein Mathematiker hat das gelesen.
 Eine zweite Sitzung hat den Stand `5be9da3` geprüft, Urteil „bestanden“. Danach kamen in den Lean-Dateien nur Kopfzeilen des Modulsystems dazu, keine Aussage und kein Beweis ist geändert. Was danach zur Literatur geändert wurde, hat sie nicht gelesen.
-Der Handbeweis für R0 > 1 steht in `verallgemeinerung/immunstufen/SATZ.md`, Satz 1 (Pull Request 47, geprüft in `pruefungen/pr-047.md`, Pull Request 51, Status dort ebenfalls behauptet).
+Der Handbeweis für R0 > 1 steht in `verallgemeinerung/immunstufen/SATZ.md`, Satz 1 (Pull Request 47, geprüft in `pruefungen/pr-047.md`, Pull Request 51, Status dort behauptet).
 
 ## Was bekannt ist
 
