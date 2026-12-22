@@ -33,9 +33,11 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
 
 ## Offen
 
-- **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): nicht entschieden. Ein Teilsatz liegt vor (`vermutung-15`, `pr-073`, behauptet), ein zweiter ist gegengelesen (`vermutung-15-rest`) und folgt.
+- **Vermutung 15** (arXiv 2109.05122, eine Stadt mit Impfung und zwei Stadien): **nicht entschieden**, der Angriff ist beendet. Drei Teilsätze, alle „behauptet“:
+  der erste (`vermutung-15`, `pr-073`) und der zweite (`vermutung-15-rest`) sind gegengelesen, der dritte (R0 bis zu einer Grenze zwischen 1 und 2) ist in Prüfung. Die Dateien zum zweiten und dritten folgen.
 - **Mathematik:** Impfung mit Latenzzeit, zwei Immunstufen mit Geburten, zwei Stadien mit κ > γ im Restfall.
 - **Neuheit ist für kein Ergebnis belegt.** Im Volltext ungelesen und möglicherweise vorwegnehmend: Luo u. a. 2021, Fan u. a. 2018, Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15: Essak und Boukanjime 2023.
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
-- **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Der Palomar-Entwurf (Pull Request 36) pausiert. Einreichen kann nur Justus.
+- **Vor einer Einreichung:** Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Der Palomar-Entwurf (Pull Request 36) wird auf den neuen Hauptsatz umgestellt,
+  die neue Fassung ist noch nicht hochgeladen. Einreichen kann nur Justus.

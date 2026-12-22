@@ -8,13 +8,20 @@ epidemic threshold, every outbreak converges to the same endemic equilibrium. Th
 or refute that conjecture, with proofs in Lean 4.
 
 **Status:** the repository contains complete Lean 4 proofs of the full threshold behaviour, for any number of
-connected populations and all positive rates, in three models: the network SIRS model (`SIRS.thresholdTheorem`), SIRS with births and
-deaths (`SIRS.Demography.thresholdTheorem`), and SEIRS, that is with a latent period
-(`SIRS.Latency.thresholdTheorem`). If R0 ≤ 1 the infection dies out. If R0 > 1 there is exactly one endemic
-equilibrium, it is stable, and every outbreak converges to it. The first theorem contains the conjecture. The proofs
-were written by AI and reviewed by separate sessions of the same AI model. No mathematician has read them. No
-earlier proof was found, but the literature search has gaps, so novelty is not established. See
-[`STATUS.md`](STATUS.md) (German).
+connected populations. If R0 ≤ 1 the infection dies out. If R0 > 1 there is exactly one endemic equilibrium, it is
+stable, and every outbreak converges to it. The two main results are:
+
+- **One theorem for several extensions at once** (`SIRS.Unified.thresholdTheorem`): births, different death rates for
+  susceptible, infected and immune people, vaccination and saturating infection, under explicit conditions on the
+  death rates. It contains the conjecture.
+- **Two stages of immunity, but not three** (`SIRS.ImmuneStages.thresholdTheorem`): without births and deaths, the
+  result still holds if immunity is lost in two successive stages. With three stages it fails in general: there is an
+  explicit example with a single population whose endemic equilibrium is not stable.
+
+There are also Lean proofs for the basic model, for SIRS with births and deaths, for a latent period (SEIRS), and for
+two infectious stages under a condition on the recovery rates. The proofs were written by AI and reviewed by separate
+sessions of the same AI model. No mathematician has read them. No earlier proof was found, but important papers could
+not be read in full, so novelty is not established. See [`STATUS.md`](STATUS.md) (German).
 
 ## How this project works
 
