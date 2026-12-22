@@ -1,0 +1,51 @@
+ok     m >= 1 and m >= kappa for kappa <= gamma: negation unsat, hypotheses sat
+ok     sqrt m >= 1 + b0: negation unsat, hypotheses sat
+ok     m + kappa >= 2, (m+kappa+delta)^2 >= 4(m+delta): negation unsat, hypotheses sat
+ok     kappa <= nu: p0 <= 1/4 + nu/16: negation unsat, hypotheses sat
+ok     kappa <= nu: b m <= b0^2 (m+delta+nu): negation unsat, hypotheses sat
+ok     kappa <= nu: t < 4/3, p0 t < 1/3, p0 t^2 < 4/9: negation unsat, hypotheses sat
+ok     nu < kappa: (kappa-nu)/m <= w: negation unsat, hypotheses sat
+ok     nu < kappa: t and n + t: negation unsat, hypotheses sat
+ok     nu < kappa: p0 t, p0 t^2: negation unsat, hypotheses sat
+ok     kappa > gamma: kappa > 1, denominator of c2 > 0: negation unsat, hypotheses sat
+ok     kappa > gamma: n + t < 7: negation unsat, hypotheses sat
+ok     Phi >= 3/(4 sqrt s) >= 3/(2(1+s)), s >= 1: negation unsat, hypotheses sat
+ok     p = 0: N >= K(K + 2t/3), N >= K^2: negation unsat, hypotheses sat
+ok     p = 0: d/dK of N/(1+K) positive, d/dK (L - n) < 0: negation unsat, hypotheses sat
+ok     p > 0: N >= K(K + 2t/3), N >= K^2: negation unsat, hypotheses sat
+ok     p > 0: d/dK of N/(1+K) positive, d/dK (L - n) < 0: negation unsat, hypotheses sat
+ok     dL/dp > 0 for s >= 1: negation unsat, hypotheses sat
+ok     a: F(-K) <= -sqrt(s) min(2,c): negation unsat, hypotheses sat
+ok     a, p = 0: s0 >= 1/5: negation unsat, hypotheses sat
+ok     a, p = 0: c >= 2/(1+t): negation unsat, hypotheses sat
+ok     a, p > 0: s0 >= 1/5: negation unsat, hypotheses sat
+ok     a, p > 0: c >= 2/(1+t): negation unsat, hypotheses sat
+ok     a, t > 4: s0 >= 1/4: negation unsat, hypotheses sat
+ok     a: (A), t <= 4: negation unsat, hypotheses sat
+ok     a: (A), t > 4: negation unsat, hypotheses sat
+ok     (B1) p = 0: negation unsat, hypotheses sat
+ok     (B2) p = 0: negation unsat, hypotheses sat
+ok     (D1) p = 0: negation unsat, hypotheses sat
+ok     (D2) p = 0: negation unsat, hypotheses sat
+ok     (B1) p = 1/3: negation unsat, hypotheses sat
+ok     (B2) p = 1/3: negation unsat, hypotheses sat
+ok     (D1) p = 1/3: negation unsat, hypotheses sat
+ok     (D2) p = 1/3: negation unsat, hypotheses sat
+ok     (B1) pt = 1/3: negation unsat, hypotheses sat
+ok     (B2) pt = 1/3: negation unsat, hypotheses sat
+ok     (D1) pt = 1/3: negation unsat, hypotheses sat
+ok     (D2) pt = 1/3: negation unsat, hypotheses sat
+ok     (B1) pt^2 = 4/9: negation unsat, hypotheses sat
+ok     (B2) pt^2 = 4/9: negation unsat, hypotheses sat
+ok     (D1) pt^2 = 4/9: negation unsat, hypotheses sat
+ok     (D2) pt^2 = 4/9: negation unsat, hypotheses sat
+ok     b, t < 1/14: eps sbar <= 0.81: negation unsat, hypotheses sat
+ok     b, t < 1/14: L < Phi: negation unsat, hypotheses sat
+ok     c: lower end of v below t/4: negation unsat, hypotheses sat
+ok     c: first two terms increase in v: negation unsat, hypotheses sat
+ok     c: eps p <= 1/2: negation unsat, hypotheses sat
+ok     c: (sqrt s - 1)/(1 + sqrt s)^2 <= 1/8: negation unsat, hypotheses sat
+ok     CONTROL (A) with s0 = 1/6: negation sat, hypotheses sat
+ok     CONTROL p0 t < 1/3 with nu <= 1, delta = 1/2: negation sat, hypotheses sat
+ok     CONTROL (B1) with bound 1/2, p = 0: negation sat, hypotheses sat
+50 claims, 0 not settled
