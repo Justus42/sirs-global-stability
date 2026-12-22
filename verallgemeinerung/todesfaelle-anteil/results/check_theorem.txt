@@ -1,0 +1,5 @@
+ok: networks with V' > 0: 0 of 400, relative error of (7): 3.2e-11, smallest D: 1.6e-11
+no_rho0: networks with V' > 0: 2 of 400
+no_S: networks with V' > 0: 52 of 400
+no_N: networks with V' > 0: 184 of 400
+no_rho: networks with V' > 0: 84 of 400

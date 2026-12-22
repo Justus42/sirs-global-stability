@@ -1,0 +1,6 @@
+identity (6), 40 rational points, exact: True
+control, k0 doubled in U only, points with defect: 40 of 40
+identity (9), births, 40 rational points, exact: True
+control, wrong weight, points with defect: 40 of 40
+identity (8), d = 0, 40 rational points, exact: True
+control, wrong weight, points with defect: 40 of 40

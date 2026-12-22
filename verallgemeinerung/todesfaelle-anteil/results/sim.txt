@@ -1,0 +1,2 @@
+R0 > 1: largest final |ln(state/equilibrium)| 2.7e-12, largest relative increase of V 0.0e+00, smallest U -1.8e-13
+R0 < 1: largest final number of infected 1.3e-15
