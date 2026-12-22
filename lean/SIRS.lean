@@ -17,3 +17,4 @@ import SIRS.Threshold.Example
 import SIRS.Demography.Example
 import SIRS.Latency.Example
 import SIRS.TwoStage.Example
+import SIRS.TwoStage.ThreeStages

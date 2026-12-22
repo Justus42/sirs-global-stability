@@ -105,9 +105,28 @@ In `Example.lean`: drei Städte im gerichteten Ring, W_12 = 2, W_23 = 4, W_31 = 
 - `ringBoth`: WA = WI = W, α = (1/2, 1, 2), κ = (1/2, 1, 1), γ = (1, 1, 3), μ = (1/2, 1/50, 0). R0 > 1, es gibt ein stabiles Gleichgewicht mit Infektion.
 - `ringFirstOnly`: WA = W, WI = 0, α = (1, 1, 2), κ = γ = (1, 3, 4), μ = 0. R0 ist **genau 1**, jede zulässige Lösung läuft zum krankheitsfreien Zustand.
 
+## Gegenbeispiel: Mit drei Stadien gilt der Satz nicht mehr allgemein
+
+`lean/SIRS/TwoStage/ThreeStages.lean`, Zeile 1 der Tabelle in Abschnitt 5 von `infektionsverlauf/SATZ.md`. Eine Stadt, keine Geburten, drei Stadien nacheinander, nur das erste steckt an:
+
+```
+I₁' = β x I₁ − r₁ I₁,   I₂' = r₁ I₁ − r₂ I₂,   I₃' = r₂ I₂ − r₃ I₃,   z' = r₃ I₃ − δ z,   x = 1 − I₁ − I₂ − I₃ − z
+β = 321,  r₁ = 300,  r₂ = r₃ = δ = 1,   R0 = β/r₁ = 321/300 > 1
+```
+
+- `eq_endemic`, `endemic_equilibrium`: Es gibt genau ein Gleichgewicht mit Infektion, (I₁, I₂, I₃, z) = (7, 2100, 2100, 2100)/96407.
+- **`not_stable`: Es ist nicht stabil** (im Sinn von `StableIn`). Beliebig nah daran starten Lösungen, die sich bis auf einen festen Abstand entfernen.
+- `not_thresholdLaw`: `ThresholdLaw` ist für diese Raten also falsch.
+
+Beweis: Eine quadratische Form mit ganzen Zahlen wächst nahe am Gleichgewicht mindestens wie e^(t/100) (`growing_le`). Eigenwerte kommen nicht vor.
+
+**Nicht gezeigt:** dass fast kein Verlauf ins Gleichgewicht läuft, dass überhaupt einer nicht dorthin läuft, und dass es dauerhaft schwingt. Dass viele Stadien Schwingungen erzeugen, ist bekannt, das
+Gegenbeispiel ist nicht als neu anzusehen (`infektionsverlauf/SATZ.md`, Abschnitt 8).
+
 ## Lücken
 
 **Keine bekannt.** Kein `sorry`, keine Zusatzannahme. `#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`. Vorhandene Definitionen und Sätze sind unverändert.
-In Schritt 1 bis 3 und 5 des Handbeweises ist für Typ I beim Formalisieren kein Fehler aufgefallen. Typ II, die Folgerung für κ > γ und das Gegenbeispiel mit drei Stadien sind nicht formalisiert.
+In Schritt 1 bis 3 und 5 des Handbeweises ist für Typ I beim Formalisieren kein Fehler aufgefallen. Typ II und die Folgerung für κ > γ sind nicht formalisiert,
+vom Gegenbeispiel nur die Instabilität in einem Fall.
 
 Prüfen: `cd lean && lake exe cache get && scripts/check.sh`
