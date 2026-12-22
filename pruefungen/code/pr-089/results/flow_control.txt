@@ -1,0 +1,1 @@
+1 control {'nets': 450, 'up': np.int64(37), 'conv': np.int64(440), 'fail': 8, 'sub': 201} fixed point trouble 0 largest increase of V/Vmax 0.004157013183829883

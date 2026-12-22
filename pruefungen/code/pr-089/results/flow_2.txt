@@ -1,0 +1,1 @@
+2 mixed {'nets': 450, 'up': np.int64(0), 'conv': np.int64(445), 'fail': 4, 'sub': 211} fixed point trouble 0 largest increase of V/Vmax 1.7584237735470885e-13

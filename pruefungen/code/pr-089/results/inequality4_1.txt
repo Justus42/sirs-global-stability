@@ -1,0 +1,4 @@
+(A)+(D) 19864 rate sets, negative in 0 undefined in 0 min 0.0
+(A)+(D), not (6) 3167 rate sets, negative in 0 undefined in 0 min 0.00029238962465456234
+control: (A), not (D) 25689 rate sets, negative in 25562 undefined in 23010 min -0.9999974208027939
+d <= 4a but (D) violated: 0
