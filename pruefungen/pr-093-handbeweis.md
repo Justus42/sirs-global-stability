@@ -28,7 +28,7 @@ Gelesen: der ganze Unterschied an `SATZ.md` zwischen `27a0d91` und `ff419f6b9386
 
 1. **Starts ohne Infektion: neuer Beweistext, richtig.** Er ist einfacher als mein Vorschlag und ersetzt den Weg über die fünf Glieder. Bei y = 0 ist F = 0, und jede Stadt folgt x̃' = −a x̃ + δ z̃, z̃' = ν x̃ − e z̃. Die Konstanten fallen weg, weil (x0, 0, z0) ein Gleichgewicht ist.
    Die Spur ist −(a + e) < 0, die Determinante ae − δν = μS e + νμR > 0. Eine reelle 2×2-Matrix mit diesen Vorzeichen hat nur Eigenwerte mit negativem Realteil, also läuft jede Lösung nach (x0, z0).
-   In geschlossenen Städten ist z̃ = −x̃ und a = ν, also x̃' = −(δ + ν)x̃. Weder Voraussetzung 2 noch (K) kommt vor, der neue Hinweis bei (K) in Abschnitt 2 stimmt also. Der Satzteil ist damit vollständig bewiesen, auch unter (K) allein.
+   In geschlossenen Städten ist z̃ = −x̃ und a = ν, also x̃' = −(δ + ν)x̃. Weder Voraussetzung 2 noch (K) kommt vor, der neue Hinweis bei (K) in Abschnitt 2 stimmt also. Der Satzteil ist damit lückenlos begründet, auch unter (K) allein.
    Der Rest von Abschnitt 4 benutzt diesen Absatz nicht, es entsteht kein Zirkel.
 2. **Liste im Kopf:** vollständig. Was nach `27a0d91` am Beweis geändert wurde, steht dort getrennt und richtig.
 3. **Vorbereitung (a):** Die Summe heißt N, die Schranke N' ≤ μS − m·N mit m = min(μS, μI, μR) stimmt.
