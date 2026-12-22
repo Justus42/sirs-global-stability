@@ -1,18 +1,16 @@
 # When does an epidemic with fading immunity settle?
 
-> **Draft, 22 December 2026.** The text was written by an AI model (Claude Opus 5.6). No mathematician has
-> read it. The proofs for the basic model are in Lean and reviewed by separate sessions of the same AI model.
-> The proofs with births and with a latent period are in Lean too, but their review is not finished.
+> **Draft, 22 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
+> are checked by Lean and were reviewed by separate sessions of the same AI model. No mathematician has read them.
 
 ## The question
 
 Some infections leave immunity that fades. People go round in a circle: susceptible, infected, immune,
-susceptible again. Now take several cities that infect each other, each with its own recovery rate and its
-own speed of losing immunity, and with any infection rates between them. Does the number of infected people settle at a fixed level, or can it swing
-up and down forever?
+susceptible again. Now take several cities that infect each other, each with its own rates. Does the number of
+infected people settle at a fixed level, or can it swing up and down forever?
 
-A standard model of this circle is the *network SIRS model*. In city *i*, let *xᵢ*, *yᵢ*, *zᵢ* be the
-fractions of susceptible, infected and immune people, so *xᵢ + yᵢ + zᵢ = 1*:
+The simplest model of this circle is the *network SIRS model*. In city *i*, let *xᵢ*, *yᵢ*, *zᵢ* be the
+susceptible, infected and immune people, as fractions of the city:
 
 ```
 xᵢ' = δᵢ zᵢ − xᵢ Σⱼ Wᵢⱼ yⱼ        susceptible
@@ -21,49 +19,82 @@ zᵢ' = γᵢ yᵢ − δᵢ zᵢ               immune
 ```
 
 *γᵢ* is the recovery rate, *δᵢ* the rate at which immunity is lost, and *Wᵢⱼ* says how strongly city *j*
-infects city *i*. One number summarises the rates, the basic reproduction number *R₀*. It is the spectral
-radius (largest eigenvalue) of the matrix with entries *Wᵢⱼ/γᵢ*.
+infects city *i*. Gatti and Como (2026) conjectured that this model always settles.
 
-## The theorem
+## The main theorem
 
-Assume that all rates *γᵢ*, *δᵢ* are positive and that the infection can travel from every city to every
-other one, in both directions, possibly through other cities. No other condition is put on the rates. There may be
-any number of cities, city A may infect city B more strongly than the other way round, and direct connections may
-be one-way.
+The theorem covers a larger model. It adds, all at once:
+
+- **births and deaths**, with separate death rates *μS*, *μI*, *μR* for susceptible, infected and immune people.
+  The disease may kill, and the size of a city may change. People are born susceptible, at a constant rate;
+- **vaccination** of susceptible people at rate *ν*, with a protection that fades like natural immunity;
+- **saturation**: doubling the number of infected people may less than double the infections. Every pair of cities
+  may have its own curve *g*.
+
+```
+xᵢ' = μSᵢ (1 − xᵢ) − νᵢ xᵢ + δᵢ zᵢ − xᵢ Σⱼ Wᵢⱼ gᵢⱼ(yⱼ)
+yᵢ' = xᵢ Σⱼ Wᵢⱼ gᵢⱼ(yⱼ) − (γᵢ + μIᵢ) yᵢ
+zᵢ' = γᵢ yᵢ + νᵢ xᵢ − (δᵢ + μRᵢ) zᵢ
+```
+
+Here *x*, *y*, *z* are measured in units of the normal size of the city.
+
+One number summarises the rates, the basic reproduction number *R₀*: how many people one infected person infects
+at the start. For several cities it is the spectral radius (largest eigenvalue) of the matrix with entries
+*x⁰ᵢ Wᵢⱼ / (γⱼ + μIⱼ)*, where *x⁰ᵢ* is the number of susceptible people without the disease.
+
+**What is assumed.**
+
+1. The infection can travel from every city to every other one, in both directions, possibly through other cities.
+   (For a single city: it can infect itself.)
+2. *γ* and *δ* are positive; *ν* and *μS* may be zero.
+3. Infected and immune people die at least as fast as susceptible people. Where people are vaccinated faster than
+   they recover (*ν > γ*), the immune also die at most as fast as the infected.
+4. A city without births has no deaths either.
+5. Each curve *g* starts at 0 and never falls, and *g(y)/y* never rises. Examples: *y*, *y/(1 + y)*, *min(y, 1)*.
+
+All rates may differ from city to city, and city A may infect city B more strongly than the other way round. There may be any number of cities.
+
+**What follows.**
 
 - **If *R₀ ≤ 1*, the disease dies out**, whatever the start.
 - **If *R₀ > 1*, the disease stays, at one fixed level.** There is exactly one state in which the disease
   persists (the *endemic equilibrium*). Every start with at least one infected city converges to it.
 - In both cases the final state is *stable*: a small disturbance stays small.
 
-**The same holds for two richer models**, again without a condition on the rates:
+The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves, so
+nothing is asked of the rates except that they are positive.
 
-- **with births and deaths.** People in city *i* are born and die at the same rate *μᵢ ≥ 0*. Everybody is born
-  susceptible, and the disease does not kill. For *μ = 0* this is the basic model, so this theorem contains
-  the first one.
-- **with a latent period**, with or without births. Infected people first spend some time in a fourth state
-  *aᵢ* in which they do not yet infect others, and leave it at rate *αᵢ > 0*. This is a separate theorem: the
-  basic model is only its limit for ever shorter latent periods. For *R₀ > 1*, one city with latent people is enough
-  for convergence to the endemic equilibrium, even if nobody is infectious yet.
+## Several stages
 
-In these models *R₀* takes the additional rates into account. The basic model remains the main point, because
-the open question in the literature was asked for it.
+In the main model a person is infected in one way and immune in one way. Three separate theorems allow stages. They
+give the same conclusion, but without vaccination, saturation and deaths from the disease.
 
-**What the models assume.**
+- **Any number of stages of infection.** Each stage may infect differently, and the course may branch or return. The
+  restriction is that **the recovery rate is the same in all stages of a city**.
+- **Two stages of infection, one after the other**, both possibly infectious. Direct recovery from the first stage
+  is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
+  infectious, is a special case.
+- **Two stages of immunity, one after the other**, without births and deaths.
 
-- New infections are proportional to the susceptible fraction times the infectious fraction (mass action). There
-  is no saturation, and people do not change their behaviour.
+**With three stages this can fail.** The last theorem gives an example with a single city: *R₀ = 152/133*, there is
+exactly one endemic equilibrium, and it is not stable. Some solutions that start as close to it as one likes move
+away to a fixed distance. The same equations can be read as three stages of immunity, or as three stages of
+infection of which only the first is infectious. The theorem does not say how far these solutions go or
+whether they swing forever.
+
+## What the models assume
+
 - Nobody moves from one city to another. The cities only infect each other.
-- The disease does not kill.
-- Each city keeps its size, because its birth rate equals its death rate. The models work with fractions that sum
-  to 1 in each city. A population whose size changes over time is not covered.
+- Rates do not change with time. There are no seasons, and people do not change their behaviour, except as far as
+  the saturation curves describe it.
 - There is no chance. Real outbreaks with few cases can end by themselves; the models do not show this.
 
 ![Left: five very different starts in a network of three cities end at the same level. Middle: the function V falls along each of them. Right: with immunity lost in twenty stages instead of one, the infection returns in waves.](figure/figure.svg)
 
 *Figure. Basic model. Left: three cities in a one-way ring; infected fraction in city 1 for five starts. Middle: the
 function V of the next section along the same five solutions. Right: a different model, not covered by the
-theorem. One city, R₀ = 3, immunity lasts 20 times as long as the infection on average, but is lost in one
+theorems. One city, R₀ = 3, immunity lasts 20 times as long as the infection on average, but is lost in one
 stage or in twenty. Time is measured in average infectious periods (left and middle: of city 1).
 Numerical illustration, not part of the proof; made by [`figure/figure.py`](figure/figure.py).*
 
@@ -74,22 +105,19 @@ equilibrium and positive everywhere else. Take any solution that starts with an 
 infection is present in every city, and from then on *V* strictly decreases as long as the equilibrium is not
 reached. A solution can then only end at the bottom.
 
-**The function.** For a quantity *q* with equilibrium value *q\** let
+**The building block.** For a quantity *q* with equilibrium value *q\** let
 
 ```
 G(q) = q − q* − q* ln(q/q*)
 ```
 
-*G* is zero at *q = q\** and positive elsewhere, and it grows without bound when *q* approaches zero. In the
-basic model the function is
+*G* is zero at *q = q\** and positive elsewhere, and it grows without bound when *q* approaches zero.
+
+**The basic model.** Here
 
 ```
 V = Σᵢ cᵢ [ G(xᵢ) + G(yᵢ) + yᵢ* G(zᵢ) ]
 ```
-
-Each state (susceptible, infected, immune) enters through the same expression. Only the weights need care.
-
-**Why it falls.**
 
 1. **Weights between cities.** The numbers *cᵢ > 0* are chosen so that the matrix *βᵢⱼ = cᵢ xᵢ\* Wᵢⱼ yⱼ\** has
    equal row and column sums. Then what one city gains from its neighbours and what they gain from it cancel in
@@ -108,93 +136,94 @@ Each state (susceptible, infected, immune) enters through the same expression. O
 4. **No escape at the edge.** *V* grows without bound when any fraction approaches zero. As it never increases,
    the solution stays away from the edge, and *V* keeps falling until the equilibrium is reached.
 
-The same function gives stability: close to the equilibrium *V* is small, and since it never grows, the
-solution cannot leave.
+**The main model.** If the size of a city can change, *V* needs one more term per city, for a combination of the three groups:
 
-**With births** the immune term gets the weight *δᵢ yᵢ\*/(δᵢ + μᵢ)* instead of *yᵢ\**, and *V'* gets further
-terms, all of the same sign.
+```
+V = Σᵢ cᵢ [ G(xᵢ) + G(yᵢ) + wᵢ G(xᵢ + yᵢ + tᵢ zᵢ) + κᵢ G(zᵢ) ]
+```
 
-**With a latent period** a term *G(aᵢ)* is added and the weights change. Without births the bracket is
-*G(x) + G(a) + (1 + a\*) G(y) + (a\* + y\*) G(z)*. Now one term of *V'* can have the wrong sign. An additional
-inequality shows that the other terms always outweigh it. This is the hardest step of the proof.
+The weights *c* again cancel the exchange between the cities; saturation only helps in this step. What remains is one
+inequality for each city by itself. The weights *t*, *w*, *κ* are chosen there. The choice depends on whether
+vaccination is faster than recovery, and this is where assumption 3 is used. This inequality is the hardest step.
 
-**What is different here.** In the related papers that we could read, the immune fraction enters such a function as
-a square, *(z − z\*)²*, and the theorems for several cities need extra conditions.
+**Any number of stages.** Each stage gets as its weight the number of infections that a person in this stage will
+still cause on average. People in different stages then become comparable. Because everybody in a city recovers at the
+same rate, the immune part of the model does not notice the stages at all.
 
 ## Why it is true for *R₀ ≤ 1*
 
 In the basic model there is a positive number *vᵢ* for each city with *Σⱼ Wᵢⱼ vⱼ ≤ γᵢ vᵢ*. Look at the city
 where *yᵢ/vᵢ* is largest. New infections there cannot make up for recoveries, because some people are infected or
 immune and cannot be infected again. So this largest value falls, and it cannot stop above zero. Once the
-infection is gone, immunity fades as well. In the two richer models the same idea works; the largest value is then
-taken over all states except the susceptible one, each with a suitable factor.
+infection is gone, immunity fades as well. In the main model the same idea works with the largest of five suitable
+quantities per city. With any number of stages one follows instead the number of infections still to come,
+which can only fall.
 
 ## What is proved, and what was known
 
-"In Lean, reviewed" means: accepted by Lean, and a separate session of the same AI model compared the statement
-with its plain-language form and checked the proof. "In Lean, review pending" means that the second part is not
-finished.
-
-**Basic model**
+Everything in the right column is accepted by Lean and was reviewed by a separate session of the same AI model, which compared the
+statement with its plain-language form.
 
 | Statement | Known before | Here |
 |---|---|---|
-| Solutions exist, are unique and stay meaningful | yes, Gatti and Como, Lemma 1 | in Lean, reviewed |
-| *R₀ ≤ 1*: the disease dies out, stably | yes, Gatti and Como, Theorem 2 | in Lean, reviewed |
-| *R₀ > 1*: the endemic equilibrium exists and is unique | yes, Gatti and Como, Corollary 1 | in Lean, reviewed |
-| *R₀ > 1*: it is stable | yes, Gatti and Como, Theorem 3 | in Lean, reviewed |
-| *R₀ > 1*: every start with an infection converges to it | for one city; if *W* has rank one and all recovery rates are equal (Gatti and Como, Proposition 2); under other extra conditions. In general conjectured by Gatti and Como (2026) | in Lean, reviewed |
-| The function *V* above falls along every solution | the terms in *x* and *y* and the weights *cᵢ*: known technique | in Lean, review pending |
+| Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
+| Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
+| Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
+| Main model | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
+| Any number of infection stages, same recovery rate | not searched thoroughly; none found | `threshold_stages` |
+| Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018 | `threshold_two_stages` |
+| Two immune stages | not searched thoroughly | `threshold_immune_stages` |
+| Three stages can be unstable | that several stages can cause oscillations is known (Hethcote and others 1981) | `three_stages_unstable` |
 
-**Richer models**
+**Is any of this new? Unknown.** The question is old: Lin and So called it an outstanding open problem in
+1993, for a model with births that contains the basic one. A search on 22 December 2026 found no earlier proof that we
+could read. But it did not cover MathSciNet or Google Scholar, zbMATH was searched only briefly, and these papers matter:
 
-| Statement | Known before | Here |
-|---|---|---|
-| With births and deaths: the whole theorem and *V* | under extra conditions (Lin and So; Muroya, Enatsu and Kuniya; Muroya and Kuniya) | in Lean, review pending |
-| With a latent period: the whole theorem and *V* | for one city; for several cities **unclear**, see below | in Lean, review pending |
-
-One result exists only on paper and is not part of this entry: if people already infect others in the first
-stage, the same method works under an additional condition.
-
-**Is any of this new? Unknown.** The question itself is old: Lin and So called it an outstanding open problem in
-1993, for a model with births that contains the basic one. A search on 22 December 2026 found no earlier proof.
-But it did not cover MathSciNet, zbMATH or Google Scholar, and we could not read these papers:
-
-- **Fan, Hao, Sun and Wei (2018)** treat several populations with a latent period and vaccination. This is the most
-  important gap: without vaccination their model may be the one considered here. We do not know whether they need
-  conditions on the rates. The paper may contain all or part of the theorem with a latent period.
-- **Muroya, Kuniya and Enatsu (2015)** treat several populations with delays and relapse. The abstract announces
-  sufficient conditions for small and for large rates of immunity loss. The paper may contain part of the results.
-- **Tang, Teng and Abdurahman (2017)** give a new Lyapunov function for one population. It may already contain the term
-  *G(z)*.
+- **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
+  According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
+  further condition. We could not obtain the full text and do not know the exact hypotheses. The paper may therefore
+  anticipate our main theorem, in whole or in part, and we make no claim of novelty.
+- **Tang, Teng and Jiang (2015)** study a more general model with several groups, births, deaths and nonlinear incidence. They prove
+  global stability of the endemic equilibrium under an additional condition and pose as an open problem whether such a condition
+  is needed. Our main theorem shows that it is not needed for infection proportional to the number of susceptible
+  people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. It does not
+  cover infection that depends on the susceptible people in a nonlinear way.
+- **Nyamoradi, Allali and Ahmad (2026)** state global stability for one city with two infectious stages and no direct recovery from the
+  first one. Their printed hypotheses do not cover infection proportional to *x y*, and the convergence of
+  solutions is taken over from a paper on a different model.
+- **Fan, Hao, Sun and Wei (2018)** treat several populations with a latent period and vaccination, **Muroya, Kuniya and Enatsu
+  (2015)** several populations with delays and relapse, **Yang, Draief and Yang (2017)** SIRS on network nodes. We could not
+  read these three. They may contain parts of the results.
 
 **What the method takes from others.** Terms of the form *G* go back to Volterra and were used systematically by
-Goh. The choice of the weights *cᵢ* for models with several populations is due to Guo, Li and Shuai. For one city, global
-stability was known for the basic model, and for the model with a latent period it is due to Lu and Lu (2017,
-according to the abstract).
+Goh. The choice of the weights *cᵢ* for models with several populations is due to Guo, Li and Shuai. For one
+population, *G* was used for the immune people by d'Onofrio, Manfredi and Salinelli (2019). In the papers on several cities
+that we could read, the immune enter as a square, *(z − z\*)²*, and the theorems need extra conditions.
 
 ## What it means for real epidemics
 
-Within these models, neither differences between cities nor their connections can keep an epidemic swinging.
-After an outbreak there may be further waves, but in the end they die down and a fixed level remains. If a real
-infection keeps returning in waves of equal size, the reason must be something that these models leave out,
-such as seasons, changing behaviour, new variants, chance, or a more regular course of immunity. Constant
-births or a latent period of the kind considered here are not enough either.
+Within the main model, neither differences between cities nor their connections, nor births, vaccination at a constant
+rate, deaths or saturation can keep an epidemic swinging. After an outbreak there may be further waves, but in the
+end they die down and a fixed level remains. If a real infection keeps returning in waves of equal size, the reason
+must be something that this model leaves out, such as seasons, changing behaviour, new variants, chance, or a
+course of infection or immunity that is more regular.
 
-The theorem does **not** say how long the settling takes, how large the first wave is, or what happens for a
-particular disease. It gives no advice on any measure.
+That last point is where the stages come in. In the models, a person's immunity can end at any moment with the same
+probability, no matter how long it has lasted. If it passes through several stages in a row, its length varies less
+from person to person. In the model of the theorem, two such stages still cannot prevent the settling. Three can. That
+lasting waves are possible with three or more stages goes back to Hethcote, Stech and van den Driessche (1981), as
+reported by Vassena, Avram and Adenane (2024, section 5; the original was not available to us). Gonçalves, Abramson
+and Gomes (2010) study it numerically. The right panel of the figure shows an example with twenty stages.
 
-## Where the theorem stops
+The theorems do **not** say how long the settling takes, how large the first wave is, or what happens for a
+particular disease. They give no advice on any measure, and in particular none on vaccination.
 
-- **Immunity that ends after a more regular time.** In the models, a person's immunity can end at any moment
-  with the same probability, no matter how long it has lasted. If it passes through several stages in a row
-  instead, its length varies less from person to person. Then lasting waves are possible even in a single city.
-  For three or more stages this goes back to Hethcote, Stech and van den Driessche (1981), as reported by
-  Vassena, Avram and Adenane (2024, section 5; the original was not available to us). Gonçalves, Abramson and
-  Gomes (2010) study it numerically. The right panel of the figure shows an example.
-- **Infection before symptoms, deaths from the disease, vaccination, migration, seasons and chance** are not in the
-  models.
-- **Constant rates.** The transmission rates do not react to the size of the epidemic.
+## Where the theorems stop
+
+- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
+- **Death rates outside assumption 3**, for example if immune people die more slowly than susceptible people.
+- **Three or more stages in general.** There is no complete answer to which rates still settle.
+- **Migration, seasons, changing behaviour and chance** are not in the models.
 
 ## References
 
@@ -211,4 +240,8 @@ particular disease. It gives no advice on any measure.
 - Y. Muroya, T. Kuniya, Y. Enatsu. *Global stability of a delayed multi-group SIRS epidemic model with nonlinear incidence rates and relapse of infection.* [Discrete Contin. Dyn. Syst. Ser. B 20 (2015), 3057–3091](https://doi.org/10.3934/dcdsb.2015.20.3057). Abstract only.
 - D. Fan, P. Hao, D. Sun, J. Wei. *Global stability of multi-group SEIRS epidemic models with vaccination.* [Int. J. Biomath. 11 (2018), 1850006](https://doi.org/10.1142/S1793524518500067). Not read.
 - G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Analysis: Real World Applications 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only.
-- Q. Tang, Z. Teng, X. Abdurahman. *A new Lyapunov function for SIRS epidemic models.* [Bull. Malays. Math. Sci. Soc. 40 (2017), 237–258](https://doi.org/10.1007/s40840-016-0315-5). Not read.
+- Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205).
+- Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
+- Nyamoradi, Allali, Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
+- A. d'Onofrio, P. Manfredi, E. Salinelli. [Far East J. Math. Sci. 117 (2019), 147–160](https://doi.org/10.17654/MS117020147).
+- Yang, Draief, Yang (2017). [doi:10.1002/mma.4061](https://doi.org/10.1002/mma.4061). Abstract only.

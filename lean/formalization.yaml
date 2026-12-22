@@ -4,25 +4,31 @@
 version: "v0.4"
 
 project:
-  name: "The threshold theorem for network SIRS epidemics, with births and with a latent period"
+  name: "The threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
     The SIRS model describes an infection with fading immunity: people are susceptible, infected, immune,
-    and then susceptible again. We consider finitely many populations that infect each other through a
-    nonnegative irreducible matrix W, with arbitrary positive recovery rates and rates of immunity loss.
-    We prove in Lean 4 with Mathlib that the basic reproduction number R0 decides the long-term behaviour. If
-    R0 <= 1, the disease-free state is stable and every solution converges to it. If R0 > 1, there is exactly
-    one endemic equilibrium, it is stable, and every solution with an infection at the start converges to it.
-    Existence and uniqueness of solutions are proved as well. The same theorem is proved for two richer
-    models: with births and deaths, which contains the basic model as a special case, and with a latent period,
-    with or without births. No condition on the rates is needed. The models are deterministic, with
-    mass-action infection (possibly asymmetric between populations), no migration, no deaths from the disease and
-    constant population sizes. For each model a second theorem gives an
-    explicit strict Lyapunov function, a weighted sum of terms q - q* - q* log(q/q*) over all groups. For the
-    basic model, the case R0 <= 1 and, for R0 > 1, the existence, uniqueness and local stability of the endemic
-    equilibrium were proved on paper by Gatti and Como (2026), who conjectured the convergence from every
-    infected start. Whether the convergence results are new is unknown: a literature search with gaps found
-    no earlier proof, and two related papers that may contain parts of them could not be read. The proofs were
-    written by an AI model and have not been read by a mathematician.
+    and then susceptible again. We consider finitely many cities that infect each other through a
+    nonnegative irreducible matrix W. The main model contains births, separate death rates of susceptible,
+    infected and immune people, vaccination of the susceptible, and a saturating infection rate for every pair of
+    cities; all rates may differ between the cities. We prove in Lean 4 with Mathlib that the basic
+    reproduction number R0 decides the long-term behaviour. If R0 <= 1, the disease-free state is stable and
+    every solution converges to it. If R0 > 1, there is exactly one endemic equilibrium, it is stable, and every
+    solution with an infection at the start converges to it. Existence and uniqueness of solutions are proved as
+    well. The assumptions are that recovery and loss of immunity have positive rates, that infected and immune
+    people die at least as fast as susceptible people, that the immune die at most as fast as the infected
+    where vaccination is faster than recovery, and that cities without births have no deaths. The basic model of
+    Gatti and Como is a special case and is also stated in its original form. A strict Lyapunov function, a
+    weighted sum of terms q - q* - q* log(q/q*), is given for both. Three separate theorems prove the same
+    behaviour with any number of stages of infection, if the recovery rate is the same in all stages of a city;
+    with two successive stages of infection and different recovery rates, which includes a latent period; and with
+    two successive stages of immunity. These have no vaccination, saturation or deaths from the disease. An
+    explicit example with one city and three stages shows that the behaviour can fail there: the unique endemic
+    equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
+    uniqueness and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
+    conjectured the convergence from every infected start. Novelty is unknown: a paper by Luo, Zhang, Teng and
+    Zheng (2021), of which only the abstract was available, may anticipate the main theorem in whole or in part,
+    and the literature search had gaps. The proofs were written by an AI model and have not been read by a
+    mathematician.
   authors:
     - "TEMPLATE: name of the responsible human author"
   license: "Apache-2.0"
@@ -44,9 +50,9 @@ sources:
     note: >-
       Source of the model, of R0 and of the statement. Its Lemma 1 (solutions exist, are unique and stay
       admissible), Corollary 1 (equilibria), Theorem 2 (R0 <= 1) and Theorem 3 (stability for R0 > 1) are
-      contained in SIRS.threshold; the Lean proofs need not follow the paper. The convergence from every
-      infected start for R0 > 1 is not proved there. Births and a latent period are not treated there. After Theorem 3 the paper conjectures it from
-      simulations, and Proposition 2 proves it for W of rank one with equal recovery rates.
+      contained in SIRS.threshold_basic; the Lean proofs need not follow the paper. The convergence from every
+      infected start for R0 > 1 is not proved there. After Theorem 3 the paper conjectures it from simulations, and Proposition 2 proves it for W of rank one with
+      equal recovery rates. The other models of this entry are not treated there.
     author_endorsement: not-contacted
   - title: "Global stability of the endemic equilibrium of multigroup SIR epidemic models"
     authors: ["Hongbin Guo", "Michael Y. Li", "Zhisheng Shuai"]
@@ -107,7 +113,7 @@ sources:
     location: "Int. J. Biomath. 11 (2018), 1850006"
     relationship: background
     note: >-
-      Not available to us, conditions unknown. The paper may contain all or part of SIRS.threshold_latency.
+      Not available to us, conditions unknown. For a latent period, the paper may contain part of SIRS.threshold_two_stages.
   - title: "Geometric approach to global asymptotic stability for the SEIRS models in epidemiology"
     authors: ["Guichen Lu", "Zhengyi Lu"]
     id: "doi:10.1016/j.nonrwa.2016.12.005"
@@ -115,22 +121,51 @@ sources:
     location: "Nonlinear Analysis: Real World Applications 36 (2017), 20-43"
     relationship: background
     note: "Global stability with a latent period for one population, according to the abstract."
-  - title: "A new Lyapunov function for SIRS epidemic models"
-    authors: ["Qian Tang", "Zhidong Teng", "Xamxinur Abdurahman"]
-    id: "doi:10.1007/s40840-016-0315-5"
+  - title: "Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate"
+    authors: ["Q. Tang", "Z. Teng", "H. Jiang"]
+    id: "doi:10.11650/tjm.19.2015.4205"
     type: paper
-    location: "Bull. Malays. Math. Sci. Soc. 40 (2017), 237-258"
+    location: "Taiwanese J. Math. 19 (2015), 1509-1532"
     relationship: background
-    note: "One population. Not available to us; it may already contain the term used here for the immune group."
+    note: >-
+      Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
+      asks whether it is needed. SIRS.threshold shows that it is not, if infection is proportional to the number of
+      susceptible people and immunity is lost at a positive rate. Incidence nonlinear in the susceptible is not covered.
+  - title: "Analysis of a general multi-group reaction-diffusion epidemic model with nonlinear incidence and temporary acquired immunity"
+    authors: ["Y. Luo", "L. Zhang", "Z. Teng", "T. Zheng"]
+    id: "doi:10.1016/j.matcom.2020.11.002"
+    type: paper
+    location: "Math. Comput. Simul. 182 (2021), 428-455"
+    relationship: background
+    note: >-
+      Only the abstract was available. It states global asymptotic stability of the endemic steady state for R0 > 1 and
+      no further condition. The exact hypotheses are not known to us. The paper may anticipate SIRS.threshold in
+      whole or in part.
+  - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
+    authors: ["Nyamoradi", "Allali", "Ahmad"]
+    id: "doi:10.22034/cmde.2025.64267.2901"
+    type: paper
+    location: "Comput. Methods Differ. Equ. 14 (2026), 908-918"
+    relationship: background
+    note: >-
+      States global stability for one population with two infectious stages and no direct recovery from the first.
+      The printed hypotheses do not cover infection proportional to x*y, and the convergence of solutions is taken over
+      from a paper on a different model.
+  - title: "TEMPLATE: title of the paper in Far East J. Math. Sci. 117 (2019), 147-160"
+    authors: ["A. d'Onofrio", "P. Manfredi", "E. Salinelli"]
+    id: "doi:10.17654/MS117020147"
+    type: paper
+    location: "Far East J. Math. Sci. 117 (2019), 147-160"
+    relationship: background
+    note: "One population. Uses the term r - r* - r* log r for the immune group."
 
 related_formalizations: []
 
 status:
   scope: >-
-    All six theorems of Challenge.lean, for any finite number of populations, with no condition on the rates
-    beyond the sign conditions stated there. TEMPLATE: confirm once SIRS.Demography.thresholdTheorem and
-    SIRS.Latency.thresholdTheorem are reviewed. Not included: speed of convergence, infection during the first
-    stage, vaccination, deaths from the disease, several stages of immunity, stochastic versions.
+    All eight theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
+    included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
+    migration, rates that change with time, stochastic versions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -155,8 +190,8 @@ automation:
 
 fidelity:
   divergences: >-
-    A state stores the infected and immune fractions; the susceptible fraction is defined as 1 minus
-    the others, and the latent fraction, if there is one, is stored too.
+    In the main model a state stores all three groups of a city, in units of its normal size. In the other models the
+    susceptible fraction is defined as 1 minus the others.
     R0 is the spectral radius over the complex numbers, with values in [0, infinity]. Solutions are
     functions on the real line whose equation is required for t >= 0, with a one-sided derivative at 0.
     Stability is stated in epsilon-delta form for admissible starts, in the maximum norm of the stored fractions. None of
@@ -168,50 +203,55 @@ review:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
     - "TEMPLATE: model of another family that reads statement and proof before submission"
   notes: >-
-    No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean
-    statements for the basic model with arXiv:2604.21065v2 and checked the proofs (pruefungen/pr-026.md and
-    pruefungen/pr-034.md, in German). TEMPLATE: add the reviews of the theorems with births and with a latent
-    period, and of Challenge.lean.
+    No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
+    of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
+    pr-071.md, in German). TEMPLATE: confirm that all of them are complete, and add the review of Challenge.lean and
+    of the theorem SIRS.lyapunov, which is stated only there.
 
 alignment:
   namespace: SIRS
   statements:
-    - source: "Gatti and Como, Lemma 1, Corollary 1, Theorems 2 and 3, and the conjecture after Theorem 3"
+    - source: "No source known to us; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
       lean: SIRS.threshold
       module: Challenge
-      status: proved
-      note: >-
-        One statement with three parts: solutions, R0 <= 1, R0 > 1. Special case mu = 0 of SIRS.threshold_births.
+      status: "TEMPLATE: proved, once the review is complete"
+      note: "One statement with three parts: solutions, R0 <= 1, R0 > 1."
     - source: "No source known for the function as a whole"
       lean: SIRS.lyapunov
       module: Challenge
       status: "TEMPLATE: proved, once the review is done"
-      note: >-
-        The terms in x and y and the choice of the weights c are known technique (Goh; Guo, Li and Shuai). Special
-        case mu = 0 of SIRS.lyapunov_births.
-    - source: "No source known without conditions on the rates"
-      lean: SIRS.threshold_births
+      note: "The building block G and the choice of the weights c are known technique (Goh; Guo, Li and Shuai)."
+    - source: "Gatti and Como, Lemma 1, Corollary 1, Theorems 2 and 3, and the conjecture after Theorem 3"
+      lean: SIRS.threshold_basic
       module: Challenge
-      status: "TEMPLATE: proved, once the review is done"
-      note: >-
-        Extends SIRS.threshold by equal birth and death rates mu >= 0.
+      status: proved
+      note: "Special case of SIRS.threshold, stated in the form of the source."
     - source: "No source known for the function as a whole"
-      lean: SIRS.lyapunov_births
+      lean: SIRS.lyapunov_basic
       module: Challenge
-      status: "TEMPLATE: proved, once the review is done"
+      status: proved
       note: >-
-        As SIRS.lyapunov, with a weight of the immune group that depends on mu.
-    - source: "Unclear, see Fan, Hao, Sun and Wei 2018 above"
-      lean: SIRS.threshold_latency
+        As for SIRS.lyapunov. The term for the immune group is known for one population (d'Onofrio, Manfredi and
+        Salinelli 2019).
+    - source: "No source known"
+      lean: SIRS.threshold_stages
       module: Challenge
-      status: "TEMPLATE: proved, once the review is done"
-      note: >-
-        A separate model with a fourth group; it does not contain the other two as special cases.
-    - source: "No source known for the function as a whole"
-      lean: SIRS.lyapunov_latency
+      status: "TEMPLATE: proved, once the review is complete"
+      note: "The recovery rate is the same in all stages of a city."
+    - source: "No source known for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026"
+      lean: SIRS.threshold_two_stages
       module: Challenge
-      status: "TEMPLATE: proved, once the review is done"
-      note: >-
-        As SIRS.lyapunov, for four groups.
+      status: "TEMPLATE: proved, once the review is complete"
+      note: "Contains the model with a latent period."
+    - source: "No source known"
+      lean: SIRS.threshold_immune_stages
+      module: Challenge
+      status: "TEMPLATE: proved, once the review is complete"
+      note: "No births and deaths."
+    - source: "Instability with several stages is known (Hethcote, Stech and van den Driessche 1981); this example is ours"
+      lean: SIRS.three_stages_unstable
+      module: Challenge
+      status: "TEMPLATE: proved, once the review is complete"
+      note: "Only instability of the equilibrium, no statement on lasting oscillations."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

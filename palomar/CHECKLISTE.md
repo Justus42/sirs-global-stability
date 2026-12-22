@@ -1,7 +1,7 @@
 # Checkliste für Palomar
 
-Stand 22.12.2026, Claude Opus 5.6, zweite Fassung mit drei Modellen. Der Schwellensatz (PR 34) ist gemergt und geprüft. Die Sätze mit Geburten und Latenzzeit (PR 37) sind
-**behauptet**, die Prüfung läuft.
+Stand 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz (Vorschlag des Koordinators, Justus kann die Auswahl ändern).
+**Erst hochladen, wenn die Pull Requests 48, 54, 62 und 71 auf `main` sind.** Bis dahin sind die Sätze daraus **behauptet**.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
 [How to submit](https://palomar-registry.org/how-to-submit), [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate), die Versionslisten in PalomarSubmission.
@@ -9,8 +9,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 
 ## Die drei Fragen
 
-1. **Modulsystem: ja, für jede `.lean`-Datei im ganzen Repo**, auch unbenutzte und solche außerhalb von `lean/`. Es sind 45, keine ist umgestellt: 26 in `SIRS`, 12 Kontrollen,
-   `AxiomAudit.lean` und 6 in `pruefungen/code/`. Dazu kommen 6 neue aus PR 34, 13 aus PR 37 und eine in der Prüfung von PR 34. In einer Kopie getestet: Bei `SIRS` genügen je Datei drei mechanische Änderungen, danach baut alles.
+1. **Modulsystem: ja, für jede `.lean`-Datei im ganzen Repo**, auch solche außerhalb von `lean/`. In `lean/` ist alles umgestellt. Offen sind die Belege in `pruefungen/code/`.
 2. **Lean-Version:** mindestens v4.35.0-rc2. Wir haben v4.37.1, das passt und liegt im Fenster, für das Palomar die Darstellung zusagt (v4.37.0, v4.37.1, v4.38.0-rc2).
    Das Fenster wandert, also vor der Einreichung noch einmal nachsehen. Mathlib v4.37.1 passt dazu.
 3. **Unterordner `lean/`: erlaubt.** Er wird im Formular als Projektpfad angegeben. Mehrere registrierte Einträge von Justus liegen so.
@@ -24,8 +23,8 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | vorhanden |
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
-| Kopfzeile `module` in jeder Lean-Datei | **fehlt**, siehe Umbau |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 408 Zeilen. Erlaubt sind 1.000, **über den empfohlenen 300**, siehe unten |
+| Kopfzeile `module` in jeder Lean-Datei | in `lean/` erfüllt, **offen** in `pruefungen/code/` |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 806 Zeilen, 36 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **weit über den empfohlenen 300 Zeilen**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | Entwurf, offene Stellen mit `TEMPLATE` markiert |
@@ -34,77 +33,62 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, noch nicht unabhängig geprüft |
 | Ehrliche Angaben zu KI und Prüfung | Entwurf |
 | Autor und Verantwortlicher sind Menschen | **offen, nur Justus** |
-| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. MathSciNet, zbMATH, Google Scholar fehlen, ebenso Fan u. a. 2018, Muroya u. a. 2015 und Tang u. a. 2017 |
+| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. Luo u. a. 2021 steht als möglicherweise vorwegnehmend und ungelesen darin. MathSciNet und Google Scholar fehlen, ebenso die Volltexte von Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017 |
 
 ## Aufbau der Aussagedatei
 
-Sechs Sätze, je Modell zwei: das Schwellenverhalten und die Funktion V. Was „Schwellenverhalten“ heißt, steht nur einmal da (`ThresholdLaw`), ebenso, was V leisten muss (`StrictLyapunov`).
+| Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
+|---|---|---|---|
+| `threshold` | 252 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 260 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, **neu formuliert** |
+| `threshold_basic` | 355 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 362 | V mit ausdrücklichen Gewichten | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 507 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 639 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 736 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 797 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
-- **Doppelt ist das Grundmodell:** Es ist der Fall μ = 0 des Modells mit Geburten. Es bleibt eigens stehen, weil die Vermutung dafür formuliert ist. Die Datei sagt das offen.
-- **Länge:** Über 300 Zeilen liegt sie, weil drei Modelle zu definieren sind. Weglassen würde ich nichts: Die drei Sätze über V kosten zusammen rund 45 Zeilen, und V ist der Kern der
-  Beweisidee. Müsste gekürzt werden, dann zuerst `lyapunov`, weil `lyapunov_births` ihn enthält.
-- **V ist die einfachere Funktion** aus `erweiterung/SATZ.md` mit demselben Term in jeder Gruppe. Die alte mit z ln z kommt im Eintrag nicht mehr vor.
-- Ansteckung schon im ersten Stadium (Modell C) steht nicht im Eintrag, weil der Satz nur von Hand und nur unter einer Bedingung bewiesen ist.
+Entscheidungen, die Justus oder der Koordinator noch ändern können:
+
+- **Geburten und Latenzzeit haben keinen eigenen Satz mehr.** Beide sind Sonderfälle (von `threshold` und `threshold_two_stages`) und im Text genannt.
+- **Nur ein Gegenbeispiel statt zwei.** Die Modelle mit drei Immunstufen und mit drei Infektionsstadien, von denen nur das erste ansteckt, haben dieselben Gleichungen. Der Text erklärt beide Lesarten.
+  Das zweite Beispiel (321/300) steht weiter in der Bibliothek.
+- **Länge:** Müsste gekürzt werden, dann zuerst `threshold_stages` (rund 140 Zeilen) oder das einfache Modell (rund 110 Zeilen).
 
 ## Sagt der Lean-Text dasselbe wie der Klartext?
 
-Die Fragen kamen aus einem Gegenlesen der Kurzfassung durch Gemini, das den Lean-Text nicht kannte. Geantwortet habe ich, der Verfasser der Datei. Eine unabhängige Prüfung ersetzt das nicht.
-Zeilen beziehen sich auf `Challenge.lean`.
+Geantwortet habe ich, der Verfasser der Datei. **Eine andere Sitzung muss `Challenge.lean` und besonders den Satz `lyapunov` noch prüfen.** Zeilen beziehen sich auf `Challenge.lean`.
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix, keine Ersatzgröße? | **Ja**, über den komplexen Zahlen. Im Grundmodell steht W_ij/γ_i wie bei Gatti und Como statt W_ij/γ_j. Beide Matrizen haben denselben Spektralradius, in Lean bewiesen (`Demography.Params.R0_of_μ_eq_zero`, PR 37) | `R0`: 183, 268, 381; `nextGen`: 251, 360 |
-| Darf die Ansteckungsmatrix beliebig unsymmetrisch sein? | **Ja.** Verlangt wird nur: keine negativen Einträge und ein Weg von jeder Stadt zu jeder. Die ausgeglichenen Gewichte c im Satz über V sind Ergebnis, nicht Voraussetzung | `W`: 133, 306; `Valid`: 143, 318 |
-| Sind alle Raten je Stadt verschieden und unabhängig voneinander? | **Ja**, jede ist eine eigene Funktion der Stadt. Verlangt wird nur α, γ, δ > 0 und μ ≥ 0. **Aber:** Geburten- und Sterberate einer Stadt sind dieselbe Größe μ | 135, 137, 237, 308 bis 314 |
-| Ist die Gesamtzahl je Stadt frei? | **Nein.** Gerechnet wird mit Anteilen, x ist als 1 minus die übrigen definiert, die Summe ist also immer 1. Eine Stadt mit veränderlicher Größe ist nicht erfasst. Das steht jetzt in allen Texten | `x`: 162, 342 |
-| Welcher Start genügt bei Latenzzeit? | Eine Stadt mit latent Angesteckten **oder** Ansteckenden | `infected`: 351 |
-| Fällt V streng oder nur „nie größer“? | **Streng**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist. LaSalle wird nicht gebraucht | `StrictLyapunov`, benutzt in 217, 284, 397 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 243, 331, 458, 630, 727, 786 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 178, 291, 471, 589, 664 |
+| Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten.** Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz.** Sonst sind es Anteile mit Summe 1 | 213 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 464, 605 |
+| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 133 |
 
-## Getestet
+## Hinweise für die Texte aus den Prüfberichten und der Literatur
 
-In einer Kopie von PR 37 (Kopf `55075c6`), umgestellt auf das Modulsystem, lief Palomars Vergleichsprogramm `lake comparator` mit diesen drei Dateien: **alle sechs Sätze angenommen**, auch von den
-beiden unabhängigen Kernen `con-ron` und `nanoda`. Gegenprobe mit der ersten Fassung: Mit einer Lücke statt des Gesamtsatzes lehnte es ab. Das ist ein Test auf unserer Maschine, nicht der Lauf bei
-Palomar.
+- Bei beliebig vielen Stadien immer „gleiche Genesungsrate in allen Stadien einer Stadt“ mitnennen (Bericht zu 54). Erledigt.
+- Beim Gegenbeispiel keine Aussage über Größe oder Dauer der Ausschläge (Berichte zu 48 und 62). Erledigt.
+- **Meine Folgerung, nicht im Literaturbericht:** Der Hauptsatz deckt den Fall f(S) = S bei Tang, Teng, Jiang 2015 ab, sofern δ > 0 ist. Bitte beim Gegenlesen prüfen.
 
-Zwei Fallen dabei, bitte nicht wieder ändern:
+## Getestet am 22.12.2026, lokal
 
-- `Challenge.lean` importiert ganz Mathlib. Mit einzelnen Importen wählt Lean intern andere Bausteine, und der Vergleich meldet ungleiche Aussagen.
-- Die Definitionen müssen in derselben Form dastehen wie in `SIRS`, auch die Zeilen mit `variable` und an derselben Stelle. Sonst
-  vergibt Lean andere interne Namen, und der Vergleich scheitert.
+- Quelltextprüfung (`source_check.py`) mit den Regeln aus Pull Request 45 und 68: bestanden.
+- Bau von `SIRS`, den Kontrollen, `Challenge` und `Solution`: bestanden.
+- `scripts/check.sh compare`: bestanden, einschließlich seiner Kontrollen. Lean, `con-ron` und `nanoda` nehmen alle acht Sätze an.
+- Nicht gelaufen: `check.sh verify` am zusammengeführten Stand und die GitHub-Prüfungen. **Der Lauf bei Palomar selbst ersetzt nichts davon und wird nur von Justus ausgelöst.**
 
-Ein eigener Projektordner `palomar/`, der auf `lean/` verweist, scheiterte beim lokalen Vergleich. Deshalb gehören die Dateien nach `lean/`.
+Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
-## Zwischenstand des Umbaus, 22.12.2026 (**angehalten**, weil vor der Einreichung größere Ziele geprüft werden)
+## Offen vor dem Hochladen
 
-**Getan**
-
-- Punkt 1: Palomar-Dateien liegen in `lean/`, `lakefile.toml` hat die Bibliotheken `Challenge` und `Solution`.
-- Punkt 2 und 3: Alle Lean-Dateien in `lean/` haben den Modulkopf. Alles baut lokal, auch die Kontrollen.
-- Das Vergleichsprogramm nimmt mit diesem Stand alle sechs Sätze an (Lean, con-ron, nanoda, lokaler Lauf).
-- **Nachweis, dass nichts anderes geändert ist, gegen `main` bei `6508bde`:** Lässt man in den 58 vorhandenen Lean-Dateien die Zeilen `module`, `@[expose] public section`, Leerzeilen und das Wort `public` vor `import` weg,
-  sind 56 Zeile für Zeile gleich. Die zwei übrigen sind `scripts/AxiomAudit.lean` (`public` vor `main`) und die Kontrolle `controls/scan/Attribute.lean` (`meta` vor `def`), beide brauchen das im Modulsystem.
-- Zweiter Nachweis an den fertigen Dateien (`umstellung/ExportConstants.lean`): Alle 698 Sätze und Definitionen außer automatisch erzeugten Hilfsnamen gibt es vorher und nachher, Aussage und Art haben dieselbe Prüfsumme.
-  Nur bei `Demography.fractions` und `Latency.fractions` unterscheidet sich die Prüfsumme des Inhalts, vermutlich wegen anders nummerierter Hilfsbeweise. Das ist noch nicht nachgesehen.
-
-**Offen**
-
-- Punkt 4: Belege in `pruefungen/code/` umbenennen, samt den neuen aus den Pull Requests 40 und 42, und Verweise mitziehen.
-- Punkt 5: Prüfskripte, macht ein eigener Thread. Bis das auf `main` ist, sind die GitHub-Prüfungen hier rot.
-- Punkt 6: `lean/README.md` und Haupt-README.
-- Axiomprüfung aller Module und Kernel-Nachprüfung am umgestellten Stand, dazu die Kontrollen im vollen `check.sh`.
-- Texte, `erweiterung/LEAN.md` und `stufe4/schwellensatz/LEAN.md` auf „geprüft“ bringen (Berichte in 39, 40 und 42). Wo hier noch „behauptet“ oder „review pending“ steht, ist das überholt.
-- Hinweise der Prüfer aufnehmen: Eine einzelne Stadt ganz ohne eigene Ansteckung ist nicht erfasst. V' steht im Satz nur als „es gibt“, die Formel in `Vdot_eq`.
-
-## Umbauplan
-
-1. `Challenge.lean`, `Solution.lean`, `comparator.json` und `formalization.yaml` nach `lean/` verschieben, in `lakefile.toml` zwei Bibliotheken `Challenge` und `Solution` ergänzen.
-2. In jede Datei von `SIRS`: oben `module`, aus `import` wird `public import`, danach `@[expose] public section`. In `SIRS.lean` nur die ersten beiden.
-3. Kontrollen und `AxiomAudit.lean` ebenso kennzeichnen. In der Kopie erkannte die Prüfung die umgestellten Kontrollen weiter als falsch.
-4. Die 6 Dateien in `pruefungen/code/` sind Belege der Prüfer. Vorschlag: in `.lean.txt` umbenennen statt ändern.
-5. **`source_check.py` und `check.sh` anpassen, als eigener kleiner Pull Request vor dem Rest. Den gibt Justus frei.** Nötig sind: `public import` zulassen, `Challenge.lean` als einzige Datei mit
-   `sorry` erlauben, `Solution.lean` mitprüfen. Damit die Prüfung insgesamt nicht schwächer wird: Kein Modul darf `Challenge` importieren, `Solution` und `SIRS` bleiben ohne `sorry` und nur mit
-   den drei Axiomen, und `lake comparator` läuft in GitHub Actions zusätzlich mit. Für jede Regel eine Kontrolle, die abgelehnt werden muss.
-6. Klartext in `lean/README.md` aufnehmen oder von dort verlinken, Haupt-README anpassen.
+1. Pull Requests 48, 54, 62, 71 auf `main`, dann `main` einholen und alles noch einmal laufen lassen.
+2. Belege in `pruefungen/code/*.lean` in `.lean.txt` umbenennen, Inhalt gleich, Verweise mitziehen.
+3. Haupt-README und die Statuszeilen in `erweiterung/LEAN.md`.
+4. Prüfung von `Challenge.lean`, `lyapunov` und den Texten durch eine andere Sitzung.
 
 ## Was Justus selbst tun muss
 
