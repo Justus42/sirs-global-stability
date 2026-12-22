@@ -1,6 +1,7 @@
 # Beliebige Infektionsverläufe: Wann läuft jeder Verlauf ins Gleichgewicht?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer hat sie gelesen und keinen Fehler gefunden
+(`pruefungen/pr-046.md`, Stand `8cc6bb7`). Danach sind zwei seiner Befunde zum erklärenden Text eingearbeitet, diese Änderungen hat er nicht gelesen. Kein Mathematiker hat das gelesen. Neuheit ist
 **nicht** geprüft (Abschnitt 8). Rechnungen in Gleitkomma sind Hinweise, keine Belege. Das Gegenbeispiel ist exakt gerechnet.
 
 ## 1. Antwort
@@ -12,10 +13,12 @@ Läuft bei R0 > 1 jeder Verlauf mit Infizierten in das eine Gleichgewicht?
 |---|---|
 | Ganz beliebig, ab **drei** Stadien | **Nein.** Exaktes Gegenbeispiel, schon in einer Stadt |
 | Reine Kette mit **zwei** Stadien, Ansteckungskraft beliebig | **Ja**, ohne Zusatzbedingung |
-| Zwei Stadien, direkte Genesung aus dem ersten höchstens so schnell wie aus dem zweiten (κ ≤ γ) | **Ja**, die alte Bedingung (K) aus `erweiterung/SATZ.md` entfällt |
-| Zwei Stadien, κ > γ | **Ja**, falls δκ < γ(α + κ). **Sonst offen** |
+| Zwei Stadien¹, direkte Genesung aus dem ersten höchstens so schnell wie aus dem zweiten (κ ≤ γ) | **Ja**, die alte Bedingung (K) aus `erweiterung/SATZ.md` entfällt |
+| Zwei Stadien¹, κ > γ | **Ja**, falls δκ < γ(α + κ). **Sonst offen** |
 | Beliebig viele Stadien und Verzweigungen, Ansteckungskraft beliebig, in jedem Stadium **dieselbe** direkte Genesungsrate | **Ja**, ohne Zusatzbedingung |
 | Mehrere Schweregrade, jeder davon wie in der Zeile darüber | **Ja**, wenn die Immunität im Mittel mindestens so lange hält wie die Infektion beim langwierigsten Schweregrad. Schärfer: Bedingung (P) |
+
+¹ Jede Infektion beginnt im ersten Stadium, und es gibt keinen Weg vom zweiten zurück ins erste. Zwei Stadien ohne diese Einschränkung sind nur abgedeckt, soweit sie unter die letzten beiden Zeilen fallen.
 
 Verschiedene Städte dürfen verschiedene der Ja-Zeilen erfüllen.
 
@@ -67,7 +70,9 @@ m_2 = (κ − γ)/(α + κ − γ), r_2 = α + κ, ein Stadium a_2. a_1 und a_2 
 Rate r ab. y' und z' stimmen: (α + κ − γ) m_1 = α und γm_1 + (α + κ)m_2 = κ. Jeder SAIRS-Verlauf ist also ein Verlauf dieses Modells. Für γ < δ < α + κ ist (P) gleichbedeutend mit
 αγ(α + κ − δ) > (κ − γ)(α + κ)(δ − γ), ausmultipliziert δκ < γ(α + κ). Für δ ≤ γ gilt beides, für δ ≥ α + κ keines von beiden. ∎
 
-**Offen bleibt bei zwei Stadien nur κ > γ und δκ ≥ γ(α + κ):** Man genest aus dem ersten Stadium schneller, und die Immunität ist sehr kurz (insbesondere δ > γ).
+**Beginnt jede Infektion im ersten Stadium und gibt es keinen Weg zurück, dann bleibt bei zwei Stadien nur κ > γ und δκ ≥ γ(α + κ) offen:** Man genest aus dem ersten Stadium schneller, und die Immunität ist
+sehr kurz (insbesondere δ > γ). Beginnen manche Infektionen im zweiten Stadium oder führt ein Weg zurück, dann ist mehr offen. Beispiel des Prüfers: zwei Schweregrade mit je einem Stadium, m = (1/2, 1/2),
+Genesungsraten 1 und 2, δ = 10. Das ist nicht Typ I, und (P) ist verletzt.
 
 ## 4. Beweis
 
@@ -234,10 +239,16 @@ Für K = 3 lautet das Polynom in Zeile 1: λ⁴ + (2724 λ³ + 9066 λ² + 19864
 
 ## 6. Was das medizinisch heißt
 
-- **Gut abgedeckt:** ansteckend vor den Symptomen, Latenzzeit, asymptomatische und schwere Verläufe mit eigener Dauer, solange die Immunität länger hält als die Infektion. Das ist der
-  übliche Fall.
-- **Ausgenommen:** lange, scharf getaktete Phasen am Ende, in denen man kaum ansteckt, aber noch nicht wieder ansteckbar ist, bei ähnlich kurzer Immunität.
-- Die Gegenbeispiele brauchen fast völlig fehlende Ansteckungskraft in den späten Stadien. In einer Rastersuche (`results/hints_late.txt`) fand sich Instabilität bei 3 späten Stadien
+Abgedeckt sind genau die Verläufe von Typ I, von Typ II mit (P) und aus der Folgerung. Die Punkte der Liste darf man **nicht** beliebig kombinieren.
+
+- **Abgedeckt:** eine Latenzzeit mit einem latenten und einem ansteckenden Stadium. Oder ohne Latenzzeit zwei ansteckende Stadien, vor und mit Symptomen, auch wenn manche nie
+  Symptome bekommen (bei κ > γ nur mit der Bedingung der Folgerung). Schweregrade mit eigener Dauer, wenn innerhalb eines Schweregrads in jedem Stadium dieselbe direkte Genesungsrate gilt und (P) erfüllt ist.
+- **Nicht abgedeckt:** die Kette latent, vor Symptomen, mit Symptomen, bei der man erst am Ende genest. Das sind drei Stadien. Ebenso eine Latenzzeit ohne Genesung, an die sich verschieden lange Schweregrade
+  anschließen. Für beide Fälle ist hier weder Konvergenz noch ein Gegenbeispiel mit realistischen Werten gezeigt.
+- **Lange Immunität schützt nicht allgemein.** Dass die Immunität länger hält als die Infektion, hilft im Beweis nur bei Typ II und in der Folgerung. Der Prüfer hat exakte Fälle mit drei Stadien, in denen das Gleichgewicht instabil ist,
+  obwohl die Immunität 10- oder 100-mal so lange hält wie die Infektion: β = (1100, 0, 0), r = (1000, 2, 2), δ = 1/10 und β = (11000, 0, 0), r = (10000, 2, 2), δ = 1/100, beide mit R0 = 1,1
+  (`pruefungen/code/pr-046/long_immunity.py`). Die ansteckende Phase ist dort extrem kurz, 0,1 % und 0,01 % der Infektionsdauer.
+- In den Gegenbeispielen aus Abschnitt 5 fehlt den späten Stadien die Ansteckungskraft fast völlig. In einer Rastersuche (`results/hints_late.txt`) fand sich Instabilität bei 3 späten Stadien
   nur bis 0,1 % der Ansteckungen aus diesen Stadien, bei 10 und 20 späten Stadien bis 3 %. Das ist eine Gleitkommasuche, keine Grenze.
 
 ## 7. Nachgerechnet, mit Kontrollen
@@ -282,12 +293,10 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, unter einer Minu
 - **Gegenbeispiel: ja, falls nur Instabilität des Polynoms.** Das sind Brüche. Die Folgerung „fast kein Verlauf“ braucht den Satz über die stabile Mannigfaltigkeit und lohnt nicht.
 - **Typ II mit K > 1: vorerst nein.** Nullstellen P_l und Partialbrüche machen viel Arbeit.
 
-Vorher sollte eine andere Sitzung die Beweise prüfen.
-
 ## 10. Schwache Stellen
 
-1. Niemand außer dem Verfasser hat die Beweise gelesen. Am ehesten prüfen: Schritt 3 (Maximum und θ ≤ g/r), Schritt 4 (Positivität der n_l) und in Schritt 5 LaSalle, wenn manche Stadien in V fehlen.
-2. Schritt 3 stützt sich auf Teile von `erweiterung/SATZ.md`. Dass dort (K) an diesen Stellen nicht gebraucht wird, sollte der Prüfer eigens nachsehen.
+1. Nur ein Prüfer, ebenfalls Claude Opus 5.6, hat die Beweise gelesen. Am heikelsten sind Schritt 3 (Maximum und θ ≤ g/r), Schritt 4 (Positivität der n_l) und in Schritt 5 LaSalle, wenn manche Stadien in V fehlen.
+2. Schritt 3 stützt sich auf Teile von `erweiterung/SATZ.md`. Dass dort (K) an diesen Stellen nicht gebraucht wird, hat der Prüfer eigens bestätigt.
 3. Existenz und Eindeutigkeit der Lösungen, LaSalle, Perron-Frobenius und die stabile Mannigfaltigkeit sind benutzt, nicht bewiesen.
 4. Todesfälle durch die Krankheit, Impfung, Wanderung und δ = 0 sind nicht enthalten.
 5. Der Fall R0 ≤ 1 ist hier nicht behandelt.
