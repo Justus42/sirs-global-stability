@@ -53,7 +53,7 @@ sources:
     note: >-
       Source of the model, of R0 and of the statement. Its Lemma 1 (solutions exist, are unique and stay
       admissible), Corollary 1 (i) and (ii) (equilibria), Theorem 2 (R0 <= 1) and Theorem 3 (stability for R0 > 1) are
-      contained in SIRS.threshold_basic, for one city with a positive infection rate; Corollary 1 (iii), how the
+      contained in SIRS.threshold_basic (a network of a single city must have a positive infection rate); Corollary 1 (iii), how the
       equilibrium depends on the rates, is not; the Lean proofs need not follow the paper. The convergence from every
       infected start for R0 > 1 is not proved there. After Theorem 3 the paper conjectures it from simulations, and Proposition 2 proves it for W of rank one with
       equal recovery rates. The other models of this entry are not treated there.
@@ -208,7 +208,7 @@ sources:
     type: paper
     location: "Appl. Math. Comput. 380 (2020), 125259"
     relationship: background
-    note: "Only the abstract was available. One population, several stages of infection, no immunity."
+    note: "Only the abstract was available. One population, several stages of infection; generalises stability results for SIRS."
 
 
 related_formalizations: []

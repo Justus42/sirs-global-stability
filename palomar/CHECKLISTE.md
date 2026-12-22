@@ -88,7 +88,7 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 ## Offen vor der Einreichung
 
 1. Nachprüfung der sechs Textkorrekturen aus `pr-036` durch dieselbe Prüfsitzung, Bericht auf `main` (Pull Request 82).
-2. Haupt-README (Pull Request 77) und die Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
+2. Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
 3. GitHub-Prüfungen an diesem Stand.
 
 ## Was Justus selbst tun muss
