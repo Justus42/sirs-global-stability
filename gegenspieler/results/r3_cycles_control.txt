@@ -1,0 +1,13 @@
+n=1 no Hopf point for q <= 50
+n=2 A=2.00: cycle needs q=0.12016 (Hopf q=0.12090), period 18.71, return error after one period 3.2e-08
+n=3 A=0.50: cycle needs q=2.70671 (Hopf q=2.75513), period 9.504, return error after one period 1.8e-07
+n=4 A=1.00: cycle needs q=2.45035 (Hopf q=2.22530), period 14.2, return error after one period 1.1e-10
+n=1 no Hopf point for q <= 50
+n=2 A=0.20: cycle needs q=2.05047 (Hopf q=2.05319), period 28.84, return error after one period 3.8e-09
+n=3 A=0.20: cycle needs q=1.39729 (Hopf q=1.39326), period 4.956, return error after one period 2.8e-09
+n=4 A=1.50: cycle needs q=0.82590 (Hopf q=0.83388), period 12.06, return error after one period 2.9e-10
+n=1 A=0.20: cycle needs q=4.92129 (Hopf q=5.07835), period 33.07, return error after one period 7.4e-02
+n=2 A=1.00: cycle needs q=1.58117 (Hopf q=1.84820), period 23.38, return error after one period 3.7e-09
+n=3 A=0.20: cycle needs q=4.34767 (Hopf q=4.25759), period 1.912, return error after one period 1.5e-08
+n=4 A=2.00: cycle needs q=0.81252 (Hopf q=0.80604), period 15.06, return error after one period 9.5e-08
+cycles confirmed by a second integrator: 9
