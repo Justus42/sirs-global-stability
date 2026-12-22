@@ -1,0 +1,6 @@
+[differ] infectious period 365 days
+  immunity: several equilibria, free / equal fatality; instability at R0 > 1, free / equal fatality
+  0.5 years: 4% / 4.5%;  82% / 79%
+  2 years: 5% / 5.5%;  96% / 89%
+  10 years: 10% / 11%;  100% / 99%
+  50 years: 23% / 25%;  none up to 99.9% / 98%
