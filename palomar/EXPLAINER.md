@@ -241,13 +241,14 @@ The main work was done by AI models.
 - **Claude Opus 5.6** (Anthropic), in many parallel sessions of Claude Code: the functions *V*, the proofs on paper and in
   Lean, the literature search, the reviews of statements and proofs, and the texts.
 - **Claude Opus 5.6** in a separate chat: drafts of the project rules, the goal and the preparatory work, and proposals on
-  further goals.
-- **Claude Sonnet 5.6** (Anthropic): review of the scripts that check the Lean files.
-- **Gemini 4 Neon** (Google): one of two literature reports, and comments on the short German summary.
+  further goals and on narrowing the results down.
+- **Claude Sonnet 5.6** (Anthropic): review of one change to the scripts that check the Lean files.
+- **Gemini 4 Neon** (Google): one of two literature reports, and comments on an earlier version of the short German
+  summary.
 - **GPT 6.2 Sol** (OpenAI): the other literature report. Both reports served as pointers and were checked against the
   original papers where these could be read.
-- **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers and decided on
-  goals and publication. According to the project's records, no idea for a proof came from the maintainer.
+- **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers decided on goals
+  and decides on publication. According to the project's records, no idea for a proof came from the maintainer.
 
 ## References
 

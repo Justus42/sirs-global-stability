@@ -250,12 +250,13 @@ automation:
       models: ["Claude Sonnet 5.6 (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        One session that reviewed the check scripts of the repository (pruefungen/pr-045.md). It took no part in the
+        One session that reviewed a change to the check scripts of the repository (pruefungen/pr-045.md). It took no part in the
         scripts or the proofs.
     - method: other
       models: ["Gemini 4 Neon (Google), setting high"]
       tool_setup: >-
-        One of two literature reports, and comments on the short German summary (palomar/KURZFASSUNG.md).
+        One of two literature reports, and comments on an earlier version of the short German summary
+        (palomar/KURZFASSUNG.md).
     - method: other
       models: ["GPT 6.2 Sol (OpenAI)"]
       tool_setup: "The other literature report."
@@ -264,7 +265,8 @@ automation:
     reviews and the texts. The two literature reports by other models were used as pointers, not as evidence: Claude
     Opus 5.6 checked them against the originals where these could be read, and otherwise marked the gap
     (literatur/2026-12-22_fremdberichte.md, in German). The human maintainer, a physician and not a mathematician,
-    started the project, supplied several papers and decided on goals and publication. According to the
+    started the project, supplied several papers decided on goals and decides on
+    publication. According to the
     project's records, no idea for a proof came from the maintainer.
 
 fidelity:
@@ -280,13 +282,14 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs (statements, proofs and texts)"
-    - "Claude Sonnet 5.6 (check scripts only)"
+    - "Claude Sonnet 5.6 (one change to the check scripts only)"
     - "TEMPLATE: model of another family that reads statement and proof before submission"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
     pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
-    stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was written after that.
+    stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was
+    written after that and read by the same session (pruefungen/pr-087.md).
 
 alignment:
   namespace: SIRS

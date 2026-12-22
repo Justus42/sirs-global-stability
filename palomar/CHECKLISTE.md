@@ -87,9 +87,8 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 
 ## Offen vor der Einreichung
 
-1. Gegenlesen der Angaben zu Personen, KI-Beiträgen und Status durch die Prüfsitzung.
-2. Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
-3. GitHub-Prüfungen an diesem Stand.
+1. Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
+2. GitHub-Prüfungen an diesem Stand.
 
 ## Was Justus selbst tun muss
 
