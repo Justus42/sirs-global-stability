@@ -1,0 +1,16 @@
+seed 1
+24000 states in 400 systems with 1 to 6 cities, smallest weight c 3.22e-13
+largest V' = -1.3107e-22 (must be negative)
+control, wrong weights c: V' > 0 in 490 states (must be positive)
+seed 2
+24000 states in 400 systems with 1 to 6 cities, smallest weight c 2.34e-13
+largest V' = -2.243e-23 (must be negative)
+control, wrong weights c: V' > 0 in 483 states (must be positive)
+seed 3
+24000 states in 400 systems with 1 to 6 cities, smallest weight c 6.47e-12
+largest V' = -3.5355e-24 (must be negative)
+control, wrong weights c: V' > 0 in 526 states (must be positive)
+seed 4
+24000 states in 400 systems with 1 to 6 cities, smallest weight c 4.28e-15
+largest V' = -8.462e-22 (must be negative)
+control, wrong weights c: V' > 0 in 515 states (must be positive)

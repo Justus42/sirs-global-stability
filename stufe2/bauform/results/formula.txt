@@ -1,0 +1,4 @@
+$ python formula.py 10
+1533 systems, explicit weights: V' > 0 found in 0, largest normalised V' -2.45e-10
+second search on 154 of them: V' > 0 found in 0, largest -1.22e-07
+control, wrong weights: V' > 0 found in 756
