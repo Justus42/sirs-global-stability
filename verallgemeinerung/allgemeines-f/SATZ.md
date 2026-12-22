@@ -1,7 +1,9 @@
 # Beliebige Abhängigkeit von den Empfänglichen: die offene Frage von Tang, Teng, Jiang
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **von niemandem gegengelesen**. Neuheit ist **nicht** geprüft (Abschnitt 6).
-Baut auf `verallgemeinerung/saettigung/SATZ.md` auf, hier **[S]**. Benutzt daraus nur Satz 5(a) (genau ein endemisches Gleichgewicht) und Punkt (i) im Schluss von Abschnitt 6b.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine andere Sitzung hat ihn am Stand `a3e7d72` gelesen: bestanden, acht kleine Befunde (Pull Request 91, `pruefungen/pr-089.md`).
+Sie sind danach eingearbeitet, vor allem in Schritt 2 und Schritt 6 (iii). Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 6).
+Baut auf `verallgemeinerung/saettigung/SATZ.md` auf, hier **[S]**. Benutzt daraus Ungleichung (1), Satz 5(a) (nur: genau ein endemisches Gleichgewicht) und Punkt (i) im Schluss von Abschnitt 6b.
+Satz 5(a) steht dort für g_j und a > 0. Der Beweis (steigende Abbildung Φ mit Φ(tF) > tΦ(F)) gilt wörtlich für g_ij und, mit T = 1/γ + 1/δ, für a = 0.
 
 ## 1. Antwort
 
@@ -12,7 +14,7 @@ Tang, Teng und Jiang (Taiwanese J. Math. 19, 2015, S. 1530, Remark 3) fragen, ob
 | **Gleiche Sterberaten** in jeder Stadt, jedes steigende f, jedes g, beliebig viele Städte | **Ja, ohne (H\*)** (Satz, Teil 1) |
 | Geschlossene Städte ohne Geburten und Todesfälle (Grundmodell von Gatti und Como mit f(S) statt S) | **Ja** (Teil 1). Bei Tang, Teng, Jiang nicht enthalten |
 | **Verschiedene Sterberaten** mit (6), jedes steigende f | **Ja, wenn die Raten (D) erfüllen** (Teil 2). **Sonst offen** |
-| Verschiedene Sterberaten mit (6), f(S) = S | Ja, schon bekannt aus `hauptsatz/SATZ.md`, in Lean bewiesen (`HAUPTSATZ_LEAN.md`) |
+| Verschiedene Sterberaten mit (6), f(S) = S | Ja, wenn δ > 0 in jeder Stadt: schon in `hauptsatz/SATZ.md`, auch in Lean (`HAUPTSATZ_LEAN.md`, Status dort „behauptet“) |
 | Ohne (6) | Ja unter (A) und (D), **sonst offen** |
 | Gegenbeispiel unter (H) | Keines gefunden (Abschnitt 5) |
 
@@ -39,7 +41,7 @@ S_k' = b_k − Σ_j β_kj f_k(S_k) g_j(I_j) − μ_k1 S_k + δ_k R_k ,   I_k' = 
 - **(H\*)**, S. 1529: eine Bedingung an f_k und das Gleichgewicht, für f(S) = S/(1 + λS) lautet sie dort μ_k1 S_k\* ≥ δ_k R_k\*.
 - Offen, S. 1530: „whether we also can obtain the global asymptotical stability of the endemic equilibrium only under assumption (H)“. Offen, S. 1530–1531: Modell (4) ohne (6) und (H\*).
   Eine dritte offene Frage betrifft ein anderes Modell (SEIRS mit einer gemeinsamen Gruppe S). Dazu sagt dieser Text nichts.
-- f_k(0) = 0 fehlt in (H). Ohne das kann S negativ werden, ich setze es voraus.
+- f_k(0) = 0 steht nicht in (H). Die Arbeit benutzt es aber stillschweigend: Im Beweis von Lemma 1 (S. 1513) rechnet sie bei S = 0 mit S' = b + δR. Ohne das kann S negativ werden. Ich setze es voraus.
 
 **Maßstab** wie in [S], 6b: Einheit je Stadt ist b_k/μ_k1. Der Stadtindex fehlt, wo nur eine Stadt vorkommt. a = μ_1, r = μ_2 + γ, d = μ_3 + δ.
 
@@ -47,7 +49,7 @@ S_k' = b_k − Σ_j β_kj f_k(S_k) g_j(I_j) − μ_k1 S_k + δ_k R_k ,   I_k' = 
 x' = a(1 − x) + δz − J ,    y' = J − r y ,    z' = γy − d z ,        J_i = f_i(x_i) Σ_j W_ij g_ij(y_j)
 ```
 
-**Was der Beweis braucht:** f_i stetig (lokal Lipschitz für die Eindeutigkeit der Lösung), streng steigend, f_i(0) = 0. g_ij wie (S) in [S], also steigend und g(y)/y fallend, lokal Lipschitz, mit endlicher Steigung in 0. Beides folgt aus (H). f und g müssen nicht differenzierbar sein.
+**Was der Beweis braucht:** γ > 0 in jeder Stadt (wie im Original, S. 1512). f_i stetig (lokal Lipschitz für die Eindeutigkeit der Lösung), streng steigend, f_i(0) = 0. g_ij wie (S) in [S], also steigend und g(y)/y fallend, lokal Lipschitz, mit endlicher Steigung in 0. Beides folgt aus (H). f und g müssen nicht differenzierbar sein.
 
 **Die zwei Bedingungen an die Raten einer Stadt mit δ > 0.** Sei ρ die kleinere Lösung von (r − ρ)(d − ρ) = γδ. Es ist 0 ≤ ρ < min(r, d).
 
@@ -94,8 +96,8 @@ m' = a(1 − x) − ρ(m − x) .                                               
 V = Σ_i c_i [ (1 − K) P(x) + G(y) + κ P(η) ] ,        κ = K r (ρ − a)/ρ² ≥ 0        (κ = 0 bei ρ = a) .
 ```
 
-c > 0 ist so gewählt, dass c_i J_i* α_ij gleiche Zeilen- und Spaltensummen hat, α_ij = Anteil von Stadt j an F_i*. η kann ≤ 0 werden, dort ist f nicht erklärt. Darum ersetzt man θ unterhalb des kleinsten x, das der betrachtete Verlauf annimmt, durch eine Konstante.
-Monotonie und P ≥ 0 bleiben, und nur das wird für P(η) benutzt.
+c > 0 ist so gewählt, dass c_i J_i* α_ij gleiche Zeilen- und Spaltensummen hat, α_ij = Anteil von Stadt j an F_i*. η kann ≤ 0 werden, dort ist f nicht erklärt. Darum ersetzt man θ unterhalb von x_u durch die Konstante θ(x_u).
+Dabei ist x_u > 0 das kleinere von x* und dem kleinsten x, das der betrachtete Verlauf annimmt. Längs des Verlaufs ändert das θ(x) nicht. θ bleibt monoton steigend mit θ(x*) = 0, also bleibt P ≥ 0, und nur das wird für P(η) benutzt.
 
 **Schritt 3, die Schlüsselrechnung.** Aus δ(z − z*) = (d − ρ)[ (m − m*) − ξ − y*(v − 1) ] und (1 − K)(d − ρ) = K r folgt
 
@@ -141,15 +143,17 @@ Für δ = 0 ist K = 0, π = 1, und (4) ist klar. In allen Fällen ist π > 0.
 - *(ii)* Der Verlauf in Ω durch diesen Punkt hat nach kurzer Zeit x, y > 0 in jeder Stadt. Ab dann ist V endlich, V ≥ 0, V' ≤ 0, also bleibt y von 0 weg, und x bleibt es, weil x' > 0 für kleines x (f(0) = 0, und a + δz bleibt über einer positiven Schranke).
   Er läuft nach LaSalle gegen eine invariante Menge mit V' = 0. Nach (4) ist dort x = x* in jeder Stadt, also w = π = 1, und h(φ/v) = 0 gibt φ = v. Dann ist y' = J*(φ − v) = 0. Aus x' = 0 folgt δ(z − z*) = J*(v − 1). Für δ = 0 ist v = 1, und z geht gegen z*.
   Für δ > 0 ist z konstant, also γy*(v − 1) = d(z − z*) = (rd/δ) y*(v − 1). Wegen rd > γδ folgt v = 1, z = z* (für a = 0 siehe unten). Das Gleichgewicht liegt also in Ω.
-- *(iii)* Das Gleichgewicht ist stabil. Nahe bei ihm ist Kv < 1, (4) gilt dort ohne die Schranke y ≤ 1 − x. Haben alle Städte ρ > a, ist V eine Lyapunov-Funktion mit strengem Minimum (P wächst nach beiden Seiten, weil f streng steigt, und η legt z fest). In Städten mit
-  ρ = a > 0 gilt das auf {m = 1}, und m − 1 klingt für sich allein exponentiell ab, ebenso hängt z bei δ = 0 nur nach. Der Standardsatz über hintereinandergeschaltete Systeme gibt die Stabilität.
+- *(iii)* Das Gleichgewicht ist stabil. Nahe bei ihm ist Kv < 1, (4) gilt dort ohne die Schranke y ≤ 1 − x. Sei M die Menge der Zustände mit m = 1 in allen Städten mit ρ = a. Auf M hat V ein strenges Minimum im Gleichgewicht
+  (P wächst nach beiden Seiten, weil f streng steigt, und m legt z fest; z in Städten mit δ = 0 zunächst weggelassen), und nahe dabei ist V' ≤ 0. Also ist es auf M stabil. Es ist dort auch **anziehend**: Ein ganzer Verlauf in der Nähe mit V' = 0 ist nach der Rechnung
+  in (ii) das Gleichgewicht, der Rest ist LaSalle. Außerhalb von M klingt m − 1 in Städten mit ρ = a > 0 für sich allein exponentiell ab (m' = a(1 − m)), und z hängt bei δ = 0 nur nach (z' = γy − dz). Nach dem Standardsatz über hintereinandergeschaltete Systeme,
+  der genau „stabil und anziehend“ in jedem Teil verlangt, ist das Gleichgewicht im ganzen System stabil und anziehend.
 - Aus (ii) und (iii) folgt Ω = {Gleichgewicht}. ∎
 
 Geschlossene Städte (a = 0): x + y + z = 1, K = δ/(r + δ), b = rd/(r + d) mit r = γ, d = δ. Existenz und Eindeutigkeit des Gleichgewichts wie in [S], 6b (a), mit T = 1/γ + 1/δ. In (i) bleibt auf y = 0 nur z = 0, x = 1. In (ii) gibt x = x*, y, z konstant und z' = 0 wieder z = (γ/δ)y, mit x + y + z = 1 also y = y*.
 
 ## 4. Wo (D) gebraucht wird und wie es weitergehen könnte
 
-- (D) geht nur an einer Stelle ein: Es verhindert Kv > 1 bei x ≥ x*. Verlangt wird das nur für Zustände mit sehr vielen Infizierten und zugleich genug Empfänglichen. Nahe am Gleichgewicht ist (4) immer richtig.
+- (D) geht nur in Schritt 5 ein, dort zweimal: Bei x > x* verhindert es Kv > 1, bei x < x* begrenzt es den Schaden, wenn Kv > 1 ist. Beides betrifft nur Zustände mit sehr vielen Infizierten. Nahe am Gleichgewicht ist (4) immer richtig.
 - Ohne (D) reicht **diese** Funktion nicht: `check_v.py notD` findet in gut der Hälfte der Netze Zustände mit V' > 0. Über die Aussage selbst sagt das nichts.
 - Für f(S) = S leistet `hauptsatz/SATZ.md` den ganzen Fall (6), mit einem Glied G(z). Für flache f kann ein festes Glied in z nicht gehen (`versuche/allgemeines-f.md`). Gesucht ist also eine Funktion zwischen beiden.
 - Schon eine einzige Stadt mit (6), aber ohne (D), wäre ein Fortschritt für diese Methode.
@@ -163,13 +167,13 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 | `identity.py` | exakt symbolisch: (1), (2), die beiden Formeln für b und K in Schritt 5. Dazu Formel (3) je Stadt mit 50 Stellen, 2.000 Fälle, auch δ = 0 | stimmen | falsche Gewichte fallen auf |
 | `check_v.py closed`, `equal` | V' direkt aus dem Modell, 1 bis 4 Städte, f = x^p, x/(1 + cx), steile Stufen, je Netz gezielte Suche nach dem größten Wert | 0 von 6.109 Netzen > 0 | halbiertes K: 626 von 1.963 > 0 |
 | `check_v.py D` | dasselbe bei verschiedenen Sterberaten mit (6) und (D) | 0 von 3.007 > 0 | ohne (D): 807 von 1.446 > 0 |
-| `simulate.py notD` | Verläufe mit (6), ohne (D), auch Ringe mit umlaufender Welle | 202 von 207 im Gleichgewicht, 4 abgebrochen, 1 noch unterwegs | überproportionale Ansteckung: 19 von 87 im Gleichgewicht |
+| `simulate.py notD` | Verläufe mit (6), ohne (D), auch Ringe mit umlaufender Welle | 202 von 207 im Gleichgewicht, 4 abgebrochen, 1 noch unterwegs | überproportionale Ansteckung: 87 Läufe, 53 abgebrochen. Von den 34 beendeten waren 19 im Gleichgewicht, 15 nicht |
 | `simulate.py not6` | Verläufe, in denen (A) verletzt ist | 327 von 335 im Gleichgewicht, 7 abgebrochen, 1 noch unterwegs | dieselbe |
 
 „Unterwegs“: Der Abstand war bis zum Ende gefallen (0,25 auf 0,02), die Rechenzeit reichte nicht. „Abgebrochen“: Zeitgrenze oder Fehler des Lösers bei sehr steilem f. Über diese Läufe weiß ich nichts.
 Instabile Gleichgewichte sind schon durch [S], Satz 5(a), ausgeschlossen, darum gibt es hier keine Eigenwertsuche.
 
-**Nicht numerisch geprüft:** Städte mit (A), aber ohne (6), und bei δ = 0 das Vorzeichen in (4) (dort steht es sofort da).
+**Hier nicht numerisch geprüft:** Städte mit (A), aber ohne (6), und bei δ = 0 das Vorzeichen in (4). Der Prüfer hat beides mit eigenen Programmen nachgeholt, ohne Widerspruch (`pruefungen/pr-089.md`, Abschnitt 6).
 
 ## 6. Was bekannt ist
 
@@ -179,7 +183,7 @@ Instabile Gleichgewichte sind schon durch [S], Satz 5(a), ausgeschlossen, darum 
 
 ## 7. Schwache Stellen
 
-1. Niemand hat das gegengelesen. Zuerst prüfen: Schritt 4 (Umformung mit π), den Fall x < x*, Kv > 1 in Schritt 5, und die abgeänderte Funktion θ für η ≤ 0 in Schritt 2.
+1. Gelesen haben das nur der Verfasser und ein Prüfer, beide Claude Opus 5.6. Am ehesten nachsehen: Schritt 4 (Umformung mit π), den Fall x < x*, Kv > 1 in Schritt 5, die abgeänderte Funktion θ in Schritt 2 und Schritt 6 (iii).
 2. Schritt 6 (iii) benutzt den Satz über hintereinandergeschaltete Systeme, ohne ihn zu beweisen. Ebenso LaSalle und Perron-Frobenius.
 3. Teil 2 hängt an (A) und (D). (D) ist eine Bedingung der Methode. Dass sie nötig wäre, ist nicht gezeigt.
-4. **Lean:** Teil 1 dürfte billig sein. V hat weniger Glieder als im vorhandenen Beweis mit Geburten, Schritt 5 ist kurz. Neu wären das Integral P und das Gleichgewicht mit f. Vorher sollte ein Prüfer den Handbeweis lesen.
+4. **Lean:** Teil 1 dürfte billig sein. V hat weniger Glieder als im vorhandenen Beweis mit Geburten, Schritt 5 ist kurz. Neu wären das Integral P und das Gleichgewicht mit f.
