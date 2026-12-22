@@ -101,8 +101,13 @@ Eine strikte Reserve R0 < 1 wird nirgends gebraucht.
 
 ## 5. Sonderfall: ein Stadium
 
-`OneStage.lean`. `Demography.Params.oneStage` schreibt das Modell mit Geburten und Todesfällen als Modell mit einem Stadium je Stadt. Bewiesen ist, dass Gleichungen, zulässige Zustände, Start mit Infektion, Next-Generation-Matrix, R0 und Voraussetzungen
-übereinstimmen. `demography_of_stages` leitet daraus den vorhandenen Satz `Demography.ThresholdTheorem` ab. Für μ = 0 ist das das Modell von Gatti und Como.
+`OneStage.lean`. `Demography.Params.oneStage` schreibt das Modell mit Geburten und Todesfällen als Modell mit einem Stadium je Stadt.
+
+- Bewiesen ist, dass Gleichungen, zulässige Zustände, Next-Generation-Matrix und R0 übereinstimmen.
+- Für die Voraussetzungen ist nur eine Richtung bewiesen, und nur sie wird gebraucht: Erfüllt das Modell mit Geburten seine Voraussetzungen, dann erfüllt das zugehörige Modell mit einem Stadium die Voraussetzungen aus Abschnitt 1 (`oneStage_valid`).
+- „Start mit Infektion“ bedeutet in beiden Modellen dasselbe. Das ist unter den Voraussetzungen des Modells mit Geburten bewiesen (`toDemography_infected`).
+
+`demography_of_stages` leitet daraus den vorhandenen Satz `Demography.ThresholdTheorem` ab. Für μ = 0 ist das das Modell von Gatti und Como.
 
 ## 6. Beispiel
 
