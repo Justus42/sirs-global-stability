@@ -1,0 +1,257 @@
+import Solution
+import SIRS.Unified.Example
+import SIRS.Examples
+
+/-!
+Independent restatement of `lyapunov`, `lyapunov_basic`, `threshold_basic` (review of pull request 36).
+Everything below `Own` is written with Mathlib only: real functions `x y z : Fin n → ℝ → ℝ` with one
+equation each, no definition of the project in the claims.
+-/
+
+open Set Filter Topology
+
+namespace Own
+
+/-- `q - a - a log (q / a)`. -/
+noncomputable def goh (a q : ℝ) : ℝ := q - a - a * Real.log (q / a)
+
+theorem goh_eq : goh = SIRS.G := rfl
+
+/-- A path from every city to every city, through positive entries. -/
+def Connected {n : ℕ} (W : Fin n → Fin n → ℝ) : Prop :=
+  (∀ i j, 0 ≤ W i j) ∧ ∀ i j, Relation.TransGen (fun a b => 0 < W a b) i j
+
+section basic
+variable {n : ℕ} (W : Fin n → Fin n → ℝ) (γ δ : Fin n → ℝ)
+
+/-- The equations of Gatti and Como, with a separate equation for `x`. -/
+structure Sol (x y z : Fin n → ℝ → ℝ) : Prop where
+  dx : ∀ i t, 0 ≤ t → HasDerivWithinAt (x i) (δ i * z i t - x i t * ∑ j, W i j * y j t) (Ici 0) t
+  dy : ∀ i t, 0 ≤ t → HasDerivWithinAt (y i) (x i t * ∑ j, W i j * y j t - γ i * y i t) (Ici 0) t
+  dz : ∀ i t, 0 ≤ t → HasDerivWithinAt (z i) (γ i * y i t - δ i * z i t) (Ici 0) t
+  start : ∀ i, 0 ≤ x i 0 ∧ 0 ≤ y i 0 ∧ 0 ≤ z i 0 ∧ x i 0 + y i 0 + z i 0 = 1
+end basic
+
+variable {n : ℕ} {W : Fin n → Fin n → ℝ} {γ δ : Fin n → ℝ}
+
+theorem irr (h : Connected W) : (Matrix.of W).IsIrreducible := by
+  refine (Matrix.isIrreducible_iff_exists_pow_pos (fun i j => h.1 i j)).2 fun i j => ?_
+  have key : ∀ j, Relation.TransGen (fun a b => 0 < W a b) i j → ∃ k > 0, 0 < (Matrix.of W ^ k) i j := by
+    intro j hj
+    induction hj with
+    | single h1 => exact ⟨1, one_pos, by simpa using h1⟩
+    | @tail b c _ h2 ih =>
+      obtain ⟨k, _, hk⟩ := ih
+      refine ⟨k + 1, k.succ_pos, ?_⟩
+      rw [pow_succ, Matrix.mul_apply]
+      have hn : ∀ m, 0 ≤ (Matrix.of W ^ k) i m := fun m => by
+        have : ∀ k, ∀ a b, 0 ≤ (Matrix.of W ^ k) a b := by
+          intro k
+          induction k with
+          | zero => intro a b; rw [pow_zero, Matrix.one_apply]; split_ifs <;> norm_num
+          | succ k ih => intro a b; rw [pow_succ, Matrix.mul_apply]
+                         exact Finset.sum_nonneg fun m _ => mul_nonneg (ih a m) (h.1 m b)
+        exact this k i m
+      exact lt_of_lt_of_le (mul_pos hk h2)
+        (Finset.single_le_sum (f := fun m => (Matrix.of W ^ k) i m * Matrix.of W m c)
+          (fun m _ => mul_nonneg (hn m) (h.1 m c)) (Finset.mem_univ b))
+  exact key j (h.2 i j)
+
+theorem valid (h : Connected W) (hγ : ∀ i, 0 < γ i) (hδ : ∀ i, 0 < δ i) :
+    (⟨Matrix.of W, γ, δ⟩ : SIRS.Params (Fin n)).Valid := ⟨irr h, hγ, hδ⟩
+
+/-- The sum of the three groups stays `1`. -/
+theorem Sol.sum {x y z : Fin n → ℝ → ℝ} (h : Sol W γ δ x y z) (i : Fin n) (t : ℝ) (ht : 0 ≤ t) :
+    x i t + y i t + z i t = 1 := by
+  have hd : ∀ s, 0 ≤ s → HasDerivWithinAt (fun s => x i s + y i s + z i s) 0 (Ici 0) s := fun s hs =>
+    (((h.dx i s hs).add (h.dy i s hs)).add (h.dz i s hs)).congr_deriv (by ring)
+  have := (convex_Ici (0 : ℝ)).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ)
+    (f := fun s => x i s + y i s + z i s) (fun s hs => (hd s hs).differentiableWithinAt)
+    (fun s hs => by
+      have := (hd s hs).hasFDerivWithinAt.fderivWithin ((uniqueDiffOn_Ici 0) s hs)
+      rw [this]; ext; simp) (mem_Ici.2 ht) (mem_Ici.2 le_rfl)
+  rw [this]; exact (h.start i).2.2.2
+
+theorem Sol.solves {x y z : Fin n → ℝ → ℝ} (h : Sol W γ δ x y z) :
+    SIRS.Solves (⟨Matrix.of W, γ, δ⟩ : SIRS.Params (Fin n)).field
+      fun t => (fun i => y i t, fun i => z i t) := fun t ht => by
+  refine HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ?_) (hasDerivWithinAt_pi.2 fun i => ?_)
+  · refine (h.dy i t ht).congr_deriv ?_
+    have := h.sum i t ht
+    simp only [SIRS.Params.dy, SIRS.State.x, SIRS.State.y, SIRS.State.z, Matrix.of_apply]
+    rw [show 1 - y i t - z i t = x i t by linarith]
+  · exact h.dz i t ht
+
+/-- **`lyapunov_basic` in plain form.** For every equilibrium with infection there are weights `c`, chosen
+before the solution, such that the written-out sum has a negative derivative along every solution with
+infection at the start, at each `t > 0` at which the solution is not the equilibrium. -/
+theorem basic_V (hW : Connected W) (hγ : ∀ i, 0 < γ i) (hδ : ∀ i, 0 < δ i) {a b c' : Fin n → ℝ}
+    (hpos : ∀ i, 0 ≤ a i ∧ 0 ≤ b i ∧ 0 ≤ c' i ∧ a i + b i + c' i = 1) (hI : ∃ i, b i ≠ 0)
+    (e1 : ∀ i, a i * ∑ j, W i j * b j = γ i * b i) (e2 : ∀ i, γ i * b i = δ i * c' i) :
+    ∃ c : Fin n → ℝ, (∀ i, 0 < c i) ∧ ∀ x y z, Sol W γ δ x y z → (∃ i, y i 0 ≠ 0) → ∀ t, 0 < t →
+      (∀ i, 0 < x i t ∧ 0 < y i t ∧ 0 < z i t) ∧
+      ((∃ i, x i t ≠ a i ∨ y i t ≠ b i ∨ z i t ≠ c' i) →
+        0 < ∑ i, c i * (goh (a i) (x i t) + goh (b i) (y i t) + b i * goh (c' i) (z i t)) ∧
+        ∃ d < 0, HasDerivAt (fun τ => ∑ i, c i * (goh (a i) (x i τ) + goh (b i) (y i τ)
+          + b i * goh (c' i) (z i τ))) d t) := by
+  have hx : ∀ i, 1 - b i - c' i = a i := fun i => by linarith [(hpos i).2.2.2]
+  obtain ⟨c, hc, h0, h1, h2⟩ := SIRS.lyapunov_basic n ⟨Matrix.of W, γ, δ⟩ (valid hW hγ hδ) (b, c')
+    (fun i => ⟨by change 0 ≤ 1 - b i - c' i; rw [hx]; exact (hpos i).1, (hpos i).2.1, (hpos i).2.2.1⟩)
+    hI (by
+      refine Prod.ext (funext fun i => ?_) (funext fun i => ?_)
+      · change (1 - b i - c' i) * ∑ j, W i j * b j - γ i * b i = 0
+        rw [hx, e1, sub_self]
+      · change γ i * b i - δ i * c' i = 0
+        rw [e2, sub_self])
+  refine ⟨c, hc, fun x y z h hi t ht => ?_⟩
+  have hsum := fun i s hs => h.sum i s hs
+  obtain ⟨h3, h4⟩ := h2 _ h.solves (fun i => ⟨by
+    change 0 ≤ 1 - y i 0 - z i 0; linarith [(h.start i).1, (h.start i).2.2.2],
+    (h.start i).2.1, (h.start i).2.2.1⟩) hi t ht
+  have hxt : ∀ i s, 0 ≤ s → 1 - y i s - z i s = x i s := fun i s hs => by linarith [hsum i s hs]
+  have hP : ∀ i, 0 < x i t ∧ 0 < y i t ∧ 0 < z i t := fun i => by
+    have := h3 i
+    exact ⟨by rw [← hxt i t ht.le]; exact this.1, this.2.1, this.2.2⟩
+  refine ⟨hP, fun hne => ?_⟩
+  have hne' : ((fun i => y i t, fun i => z i t) : SIRS.State (Fin n)) ≠ (b, c') := fun he => by
+    obtain ⟨i, hi⟩ := hne
+    have e3 : y i t = b i := congrFun (congrArg Prod.fst he) i
+    have e4 : z i t = c' i := congrFun (congrArg Prod.snd he) i
+    rcases hi with hi | hi | hi
+    · exact hi (by rw [← hxt i t ht.le, e3, e4, hx])
+    · exact hi e3
+    · exact hi e4
+  have conv : ∀ s, 0 ≤ s → (∑ i, c i * (goh (a i) (x i s) + goh (b i) (y i s) + b i * goh (c' i) (z i s)))
+      = ∑ i, c i * (SIRS.G (1 - b i - c' i) (1 - y i s - z i s) + SIRS.G (b i) (y i s)
+        + b i * SIRS.G (c' i) (z i s)) := fun s hs =>
+    Finset.sum_congr rfl fun i _ => by rw [hx, hxt i s hs, goh_eq]
+  constructor
+  · have h5 := h1 _ h3 hne'
+    simp only [SIRS.State.x, SIRS.State.y, SIRS.State.z] at h5
+    rw [conv t ht.le]
+    exact h5
+  · obtain ⟨d, hd, hD⟩ := h4 hne'
+    simp only [SIRS.State.x, SIRS.State.y, SIRS.State.z] at hD
+    refine ⟨d, hd, hD.congr_of_eventuallyEq ?_⟩
+    filter_upwards [Ioi_mem_nhds ht] with s hs
+    exact conv s (le_of_lt hs)
+
+/-- **The conjecture of Gatti and Como in plain form**, from `threshold_basic`: above the threshold there
+is one state `(a, b, c)` to which every solution with infection at the start converges. -/
+theorem conjecture (hW : Connected W) (hγ : ∀ i, 0 < γ i) (hδ : ∀ i, 0 < δ i)
+    (hR : 1 < spectralRadius ℂ ((Matrix.diagonal (fun i => (γ i)⁻¹) * Matrix.of W).map (algebraMap ℝ ℂ))) :
+    ∃ a b c : Fin n → ℝ, (∃ i, b i ≠ 0) ∧ ∀ x y z, Sol W γ δ x y z → (∃ i, y i 0 ≠ 0) →
+      ∀ i, Tendsto (x i) atTop (𝓝 (a i)) ∧ Tendsto (y i) atTop (𝓝 (b i)) ∧
+        Tendsto (z i) atTop (𝓝 (c i)) := by
+  obtain ⟨-, -, e, -, hI, -, -, -, hc⟩ := (SIRS.threshold_basic n _ (valid hW hγ hδ)).2.2 hR
+  refine ⟨fun i => 1 - e.1 i - e.2 i, e.1, e.2, hI, fun x y z h hi i => ?_⟩
+  have hl := hc _ h.solves (fun i => ⟨by
+    change 0 ≤ 1 - y i 0 - z i 0; linarith [(h.start i).1, (h.start i).2.2.2],
+    (h.start i).2.1, (h.start i).2.2.1⟩) hi
+  have hy : Tendsto (y i) atTop (𝓝 (e.1 i)) :=
+    (tendsto_pi_nhds.1 ((continuous_fst.tendsto e).comp hl)) i
+  have hz : Tendsto (z i) atTop (𝓝 (e.2 i)) :=
+    (tendsto_pi_nhds.1 ((continuous_snd.tendsto e).comp hl)) i
+  refine ⟨(((tendsto_const_nhds (x := (1 : ℝ))).sub hy).sub hz).congr' ?_, hy, hz⟩
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+  linarith [h.sum i t ht]
+
+/-! ### `lyapunov`: the main model, written out -/
+
+/-- The equations and the start of the main model. -/
+structure SolU (W : Fin n → Fin n → ℝ) (g : Fin n → Fin n → ℝ → ℝ) (γ δ ν μS μI μR : Fin n → ℝ)
+    (x y z : Fin n → ℝ → ℝ) : Prop where
+  dx : ∀ i t, 0 ≤ t → HasDerivWithinAt (x i) (μS i * (1 - x i t) - ν i * x i t + δ i * z i t
+    - x i t * ∑ j, W i j * g i j (y j t)) (Ici 0) t
+  dy : ∀ i t, 0 ≤ t → HasDerivWithinAt (y i) (x i t * ∑ j, W i j * g i j (y j t)
+    - (γ i + μI i) * y i t) (Ici 0) t
+  dz : ∀ i t, 0 ≤ t → HasDerivWithinAt (z i) (γ i * y i t + ν i * x i t - (δ i + μR i) * z i t) (Ici 0) t
+  start : ∀ i, 0 ≤ x i 0 ∧ 0 ≤ y i 0 ∧ 0 ≤ z i 0
+  closed : ∀ i, μS i = 0 → x i 0 + y i 0 + z i 0 = 1
+
+/-- **`lyapunov` in plain form.** `(a, b, d)` is an equilibrium with infection. -/
+theorem main_V {g : Fin n → Fin n → ℝ → ℝ} {ν μS μI μR : Fin n → ℝ} (hW : Connected W)
+    (hg0 : ∀ i j, g i j 0 = 0) (hg1 : ∀ i j, MonotoneOn (g i j) (Ici 0))
+    (hg2 : ∀ i j, AntitoneOn (fun y => g i j y / y) (Ioi 0))
+    (hg3 : ∀ i j, Tendsto (fun y => g i j y / y) (𝓝[>] 0) (𝓝 1)) (hg4 : ∀ i j, LocallyLipschitz (g i j))
+    (hγ : ∀ i, 0 < γ i) (hδ : ∀ i, 0 < δ i) (hν : ∀ i, 0 ≤ ν i) (hS : ∀ i, 0 ≤ μS i)
+    (hSI : ∀ i, μS i ≤ μI i) (hSR : ∀ i, μS i ≤ μR i) (hRI : ∀ i, γ i < ν i → μR i ≤ μI i)
+    (hcl : ∀ i, μS i = 0 → μI i = 0 ∧ μR i = 0) {a b d : Fin n → ℝ}
+    (hpos : ∀ i, 0 ≤ a i ∧ 0 ≤ b i ∧ 0 ≤ d i) (hsum : ∀ i, μS i = 0 → a i + b i + d i = 1)
+    (hI : ∃ i, b i ≠ 0)
+    (e1 : ∀ i, μS i * (1 - a i) - ν i * a i + δ i * d i - a i * ∑ j, W i j * g i j (b j) = 0)
+    (e2 : ∀ i, a i * ∑ j, W i j * g i j (b j) - (γ i + μI i) * b i = 0)
+    (e3 : ∀ i, γ i * b i + ν i * a i - (δ i + μR i) * d i = 0) :
+    ∃ c t w κ : Fin n → ℝ, (∀ i, 0 < c i ∧ 0 < t i ∧ 0 < w i ∧ 0 < κ i) ∧
+      ∀ x y z, SolU W g γ δ ν μS μI μR x y z → (∃ i, y i 0 ≠ 0) → ∀ s, 0 < s →
+        (∀ i, 0 < x i s ∧ 0 < y i s ∧ 0 < z i s) ∧
+        ((∃ i, x i s ≠ a i ∨ y i s ≠ b i ∨ z i s ≠ d i) →
+          0 < ∑ i, c i * (goh (a i) (x i s) + goh (b i) (y i s)
+            + w i * goh (a i + b i + t i * d i) (x i s + y i s + t i * z i s) + κ i * goh (d i) (z i s)) ∧
+          ∃ D < 0, HasDerivAt (fun τ => ∑ i, c i * (goh (a i) (x i τ) + goh (b i) (y i τ)
+            + w i * goh (a i + b i + t i * d i) (x i τ + y i τ + t i * z i τ)
+            + κ i * goh (d i) (z i τ))) D s) := by
+  obtain ⟨c, t, w, κ, hp, -, h1, h2⟩ := SIRS.lyapunov n ⟨Matrix.of W, g, γ, δ, ν, μS, μI, μR⟩
+    ⟨irr hW, fun i j => ⟨hg0 i j, hg1 i j, hg2 i j, hg3 i j, hg4 i j⟩, hγ, hδ, hν, hS, hSI, hSR, hRI, hcl⟩
+    (a, b, d) (fun i => ⟨(hpos i).1, (hpos i).2.1, (hpos i).2.2, hsum i⟩) hI
+    (Prod.ext (funext e1) (Prod.ext (funext e2) (funext e3)))
+  refine ⟨c, t, w, κ, hp, fun x y z h hi s hs => ?_⟩
+  obtain ⟨h3, h4⟩ := h2 (fun t => (fun i => x i t, fun i => y i t, fun i => z i t))
+    (fun t ht => (hasDerivWithinAt_pi.2 fun i => h.dx i t ht).prodMk
+      ((hasDerivWithinAt_pi.2 fun i => h.dy i t ht).prodMk (hasDerivWithinAt_pi.2 fun i => h.dz i t ht)))
+    (fun i => ⟨(h.start i).1, (h.start i).2.1, (h.start i).2.2, h.closed i⟩) hi s hs
+  refine ⟨h3, fun ⟨i, hne⟩ => ?_⟩
+  have hne' : ((fun i => x i s, fun i => y i s, fun i => z i s) : SIRS.Unified.State (Fin n)) ≠ (a, b, d) :=
+    fun he => by
+      rcases hne with h | h | h
+      · exact h (congrFun (congrArg Prod.fst he) i)
+      · exact h (congrFun (congrArg (fun p => p.2.1) he) i)
+      · exact h (congrFun (congrArg (fun p => p.2.2) he) i)
+  have h5 := h1 _ h3 hne'
+  have h6 := h4 hne'
+  simp only [SIRS.Unified.State.x, SIRS.Unified.State.y, SIRS.Unified.State.z] at h5 h6
+  rw [goh_eq]
+  exact ⟨h5, h6⟩
+
+/-! ### The hypotheses of the two theorems on `V` can be satisfied -/
+
+/-- All extensions at once: the example of the library has an equilibrium, so `lyapunov` applies. -/
+example : ∃ e, ∃ V : SIRS.Unified.State (Fin 3) → ℝ,
+    SIRS.StrictLyapunov (SIRS.Unified.Examples.ringAll (1 / 2)).field
+      (SIRS.Unified.Examples.ringAll (1 / 2)).admissible (SIRS.Unified.infected (Fin 3))
+      {s | ∀ i, 0 < s.x i ∧ 0 < s.y i ∧ 0 < s.z i} e V := by
+  obtain ⟨e, he, hI, hF, -⟩ := SIRS.Unified.Examples.ringAll_stable
+  obtain ⟨c, t, w, κ, -, h⟩ :=
+    SIRS.lyapunov 3 _ (SIRS.Unified.Examples.ringAll_valid one_half_pos) e he hI hF
+  exact ⟨e, _, h⟩
+
+/-- One city, `W = 2`, `γ = δ = 1`, equilibrium `(1/2, 1/4, 1/4)`. -/
+example : ∃ c : Fin 1 → ℝ, ∀ i, 0 < c i :=
+  let ⟨c, hc, _⟩ := basic_V (W := fun _ _ => 2) (γ := fun _ => 1) (δ := fun _ => 1)
+    (a := fun _ => 1 / 2) (b := fun _ => 1 / 4) (c' := fun _ => 1 / 4)
+    ⟨fun _ _ => by norm_num, fun i j => .single (by norm_num)⟩ (fun _ => one_pos) (fun _ => one_pos)
+    (fun _ => by norm_num) ⟨0, by norm_num⟩ (fun _ => by norm_num) (fun _ => by norm_num)
+  ⟨c, hc⟩
+
+/-- `three_stages_unstable` refutes `ThresholdLaw`, as the text says. -/
+theorem three_not_law : ¬ SIRS.ThresholdLaw SIRS.ImmuneStages.ThreeStages.example₃.field
+    SIRS.ImmuneStages.ThreeStages.admissible SIRS.ImmuneStages.ThreeStages.infected
+    SIRS.ImmuneStages.ThreeStages.diseaseFree SIRS.ImmuneStages.ThreeStages.example₃.R0 := fun h => by
+  obtain ⟨hR, e, _, _, _, huniq, hns⟩ := SIRS.three_stages_unstable
+  obtain ⟨-, -, e', _, hI', hF', -, hs, -⟩ := h.2.2 hR
+  exact hns (huniq e' hI' hF' ▸ hs)
+
+end Own
+
+#print axioms Own.basic_V
+#print axioms Own.conjecture
+#print axioms Own.main_V
+#print axioms Own.three_not_law
+#print axioms SIRS.threshold
+#print axioms SIRS.lyapunov
+#print axioms SIRS.threshold_basic
+#print axioms SIRS.lyapunov_basic
+#print axioms SIRS.threshold_stages
+#print axioms SIRS.threshold_two_stages
+#print axioms SIRS.threshold_immune_stages
+#print axioms SIRS.three_stages_unstable
