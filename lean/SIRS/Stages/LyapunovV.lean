@@ -254,15 +254,16 @@ noncomputable def loss (P : Params κ) (e s : State κ) (i : ι) : ℝ :=
 variable {e s : State κ}
 
 omit [Fintype ι] in
-theorem loss_nonneg (hP : P.Valid) (he : e ∈ good e) (hs : s ∈ good e) (i : ι) :
+theorem loss_nonneg (hP : P.Valid) (he : e ∈ good e) (hsa : s ∈ admissible κ)
+    (hs : ∀ i, 0 < s.x i ∧ 0 < s.z i) (i : ι) :
     0 ≤ loss P e s i ∧ (loss P e s i = 0 → s.x i = e.x i ∧ s.z i = e.z i) := by
   obtain ⟨X0, Z0⟩ := he.2.1 i
-  obtain ⟨x0, z0⟩ := hs.2.1 i
+  obtain ⟨x0, z0⟩ := hs i
   have h1 := hfun_nonneg (div_pos X0 x0)
   have h2 := hfun_nonneg (div_pos x0 X0)
   have h3 := hfun_nonneg (div_pos (div_pos z0 Z0) (div_pos x0 X0))
   have h4 := hfun_nonneg (div_pos Z0 z0)
-  have hx1 : 0 < 1 - s.x i := by linarith [s.x_add_N_add_z i, N_nonneg hs.1 i]
+  have hx1 : 0 < 1 - s.x i := by linarith [s.x_add_N_add_z i, N_nonneg hsa i]
   have hD : 0 < P.δ i * e.z i := mul_pos (hP.δ_pos i) Z0
   have k1 : 0 ≤ P.μ i * (hfun (e.x i / s.x i) + e.x i * hfun (s.x i / e.x i)) :=
     mul_nonneg (hP.μ_nonneg i) (add_nonneg h1 (mul_nonneg X0.le h2))
