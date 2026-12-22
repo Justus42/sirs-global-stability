@@ -256,12 +256,11 @@ The main work was done by AI models.
 - **Claude Sonnet 5.6** (Anthropic): review of one change to the scripts that check the Lean files.
 - **Gemini 4 Neon** (Google): one of two literature reports, and comments on an earlier version of the short German
   summary.
-- **GPT 6.2 Sol** (OpenAI): the other literature report, and a reading of the eight statements and these texts before
-  submission, without running Lean and without reading the proofs. Both literature reports served as pointers and were checked against the
+- **GPT 6.2 Sol** (OpenAI): the other literature report, and two readings before submission. The first covered the eight
+  statements and these texts, but no proofs. The second checked the paper proof of the main theorem by its own calculation and
+  numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled. It did not read the
+  paper proofs of the other theorems and did not check novelty. Neither reading ran Lean or read the Lean proofs. Both literature reports served as pointers and were checked against the
   original papers where these could be read.
-- **TEMPLATE: model name**, asked by the maintainer: a check of the paper proof of the main theorem by its own calculation, and
-  its own numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled. It did not
-  read the Lean proofs or the paper proofs of the other theorems, did not run Lean, and did not check novelty.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 

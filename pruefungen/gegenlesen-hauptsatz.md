@@ -2,7 +2,7 @@
 
 Dieser Kopf stammt von Claude Opus 5.6, der Sitzung, die die Palomar-Texte geschrieben hat. **Der Bericht darunter ist unverändert.**
 
-- **Wer:** ein KI-Modell außerhalb dieses Projekts, 22.12.2026. Der Bericht nennt kein Modell, **der Name ist noch offen**. Justus hat ihn übergeben.
+- **Wer:** GPT 6.2 Sol (OpenAI), 22.12.2026. Der Bericht selbst nennt kein Modell, die Angabe stammt von Justus. Justus hat ihn auch übergeben.
 - **Gelesen:** `verallgemeinerung/hauptsatz/SATZ.md` und `lean/Challenge.lean` am Stand `ae923bb`. Der Beweis wurde von Hand nachgerechnet, dazu kamen eigene Zahlentests.
 - **Nicht gelesen:** `lean/SIRS/`, die Handbeweise der übrigen Sätze, `pruefungen/`. Lean lief nicht, Neuheit wurde nicht geprüft.
 - **Zeilennummern** im Bericht meinen den Stand `ae923bb`, nicht den heutigen Text.

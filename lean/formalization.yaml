@@ -281,7 +281,7 @@ automation:
     - method: other
       models: ["GPT 6.2 Sol (OpenAI)"]
       tool_setup: >-
-        The other literature report. Later, in an ordinary ChatGPT chat, the reading listed under review.
+        The other literature report. Later the two readings listed under review.
   notes: >-
     The main work was done by the AI models listed above: the mathematics, the Lean proofs, the literature search, the
     reviews and the texts. The two literature reports by other models were used as pointers, not as evidence: Claude
@@ -306,7 +306,7 @@ review:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs (statements, proofs and texts)"
     - "Claude Sonnet 5.6 (one change to the check scripts only)"
     - "GPT 6.2 Sol (OpenAI, in an ordinary ChatGPT chat): read the eight statements in Challenge.lean and the accompanying texts at commit 60af42b; did not run Lean and did not read the proofs"
-    - "TEMPLATE: model name: recalculated the paper proof of the main theorem (verallgemeinerung/hauptsatz/SATZ.md at commit ae923bb), compared its statement with SIRS.threshold and ran its own numerical tests; did not read the Lean proofs or the paper proofs of the other theorems, did not run Lean, did not check novelty"
+    - "GPT 6.2 Sol (OpenAI), in a second reading: recalculated the paper proof of the main theorem (verallgemeinerung/hauptsatz/SATZ.md at commit ae923bb), compared its statement with SIRS.threshold and ran its own numerical tests; did not read the Lean proofs or the paper proofs of the other theorems, did not run Lean, did not check novelty"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -315,8 +315,8 @@ review:
     written after that and read by the same session (pruefungen/pr-087.md).
     GPT 6.2 Sol found no error in the eight statements, compared SIRS.threshold_basic with the paper of Gatti and Como, and recomputed
     the derivative of V in the basic model and the instability of the example with three stages. It asked for corrections in
-    the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). It did not check the proofs.
-    The reading of the paper proof of the main theorem found no mathematical error, but gaps in the presentation
+    the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). That reading did not check the proofs.
+    Its second reading, of the paper proof of the main theorem, found no mathematical error, but gaps in the presentation
     (pruefungen/gegenlesen-hauptsatz.md, in German). The paper proof was completed afterwards; that reading does not cover the changes.
 
 alignment:

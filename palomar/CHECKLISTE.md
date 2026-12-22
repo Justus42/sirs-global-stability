@@ -27,7 +27,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 822 Zeilen, 37 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
-| `formalization.yaml` | ausgefüllt, offen ist ein Modellname (`TEMPLATE`) |
+| `formalization.yaml` | ausgefüllt, keine offene Stelle |
 | Nur die drei Standardaxiome | erfüllt |
 | Klartext zu jeder Aussage, Grenzen, Verhältnis zu den Quellen | Entwurf in `Challenge.lean` und `EXPLAINER.md` |
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, von einer anderen Sitzung gelesen (`pr-036`) |
@@ -96,7 +96,7 @@ Erledigt:
 Offen:
 
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
-- [ ] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): Es liegt für alle acht Aussagen vor (GPT 6.2 Sol, `pruefungen/gegenlesen-gpt.md`) und für den Handbeweis des Hauptsatzes (`pruefungen/gegenlesen-hauptsatz.md`). **Offen: welches Modell den Handbeweis gelesen hat** (zweimal `TEMPLATE`, in `formalization.yaml` und `EXPLAINER.md`). Nicht gelesen hat es die Lean-Beweise und die Handbeweise der übrigen Sätze, und Lean lief dort nicht. Dass das genügt, hat Justus noch nicht ausdrücklich gesagt.
+- [ ] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): GPT 6.2 Sol hat alle acht Aussagen gelesen (`pruefungen/gegenlesen-gpt.md`) und den Handbeweis des Hauptsatzes nachgerechnet (`pruefungen/gegenlesen-hauptsatz.md`). Nicht gelesen hat es die Lean-Beweise und die Handbeweise der übrigen Sätze, und Lean lief dort nicht. Dass das genügt, hat Justus noch nicht ausdrücklich gesagt.
 
 ## Was Justus selbst tun muss
 
