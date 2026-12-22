@@ -1,6 +1,7 @@
 # Das ganze Schwellenverhalten in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** nach Abschnitt 4 des Protokolls (`pruefungen/pr-034.md`), Verfasser und Prüfer sind Claude-Modelle.
+Kein Mathematiker hat das gelesen.
 
 ## Aussage
 
@@ -53,13 +54,16 @@ Am Original nachgesehen (Gatti und Como, arXiv 2604.21065v2):
 
 | Teil | dort |
 |---|---|
+| Zu jedem zulässigen Start genau eine Lösung, sie bleibt zulässig | **Lemma 1** |
+| R0 ≤ 1, kein endemisches Gleichgewicht | **Corollary 1(i)** |
 | R0 ≤ 1, krankheitsfreier Zustand global asymptotisch stabil, R0 = 1 eingeschlossen | **Theorem 2**, mit V = v^T diag(γ)^(-1) y und LaSalle |
 | R0 > 1, krankheitsfreier Zustand instabil, Einzugsgebiet {y = 0} | **Theorem 3(i)** |
-| R0 > 1, genau ein endemisches Gleichgewicht | **Corollary 1** |
+| R0 > 1, genau ein endemisches Gleichgewicht | **Corollary 1(ii)** |
 | R0 > 1, endemisches Gleichgewicht lokal asymptotisch stabil | **Theorem 3(ii)**, mit der Jacobi-Matrix |
-| R0 > 1, jede Lösung mit y(0) ≠ 0 läuft dorthin | dort nur vermutet, hier aus `globalStabilityConjecture` (`stufe4/vermutung/LEAN.md`) |
+| R0 > 1, jede Lösung mit y(0) ≠ 0 läuft dorthin, **Sonderfall** W = a bᵀ mit a, b > 0 und gleicher Genesungsrate, also auch eine Stadt | **Proposition 2** |
+| dasselbe für alle W und alle Raten des Modells | dort nur vermutet, hier aus `globalStabilityConjecture` (`stufe4/vermutung/LEAN.md`) |
 
-Dieser Satz fügt also bekannte Aussagen und die schon vorhandene Konvergenz zusammen. Ob frühere Arbeiten Teile davon enthalten, ist hier nicht neu gesucht worden.
+Dieser Satz fügt also bekannte Aussagen und die schon vorhandene allgemeine Konvergenz zusammen. Ob frühere Arbeiten Teile davon enthalten, ist hier nicht neu gesucht worden.
 
 ## Beweis
 
