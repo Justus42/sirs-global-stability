@@ -14,6 +14,7 @@ bei R0 ≤ 1 stirbt die Infektion aus. Beliebig viele Städte, beliebige Raten.
 | Schwächste Bedingung, **eine** SIRS-Stadt | Bedingung (C), etwas schwächer als (S). Sie reicht. Ist sie irgendwo verletzt, gibt es Raten mit einem instabilen Gleichgewicht |
 | Schwächste Bedingung, **viele** SIRS-Städte | Bedingung (C2) reicht für Stabilität gegen kleine Störungen und ist dafür scharf. **Ob sie für alle Verläufe reicht, ist offen** |
 | Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe nur unter (X), **sonst offen** |
+| Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen immer. **Rest offen, kein Gegenbeispiel** (Abschnitt 6b) |
 | Ansteckung stärker als proportional | **Nein im Allgemeinen.** Exakte Beispiele mit mehreren Gleichgewichten und mit Schwingungen |
 
 ## 2. Modell und Bedingungen
@@ -168,6 +169,126 @@ Für f(x) = x gilt (X) mit κ = 1 (das ist Satz 1). Bei x → 1 sieht man, dass 
 x/(1 + cx) mit c = 1 und 3. Es gilt nicht überall für x^0,1, für x/(1 + 10x) und 1 − e^(−3x), also bei starker Sättigung **in den Empfänglichen**. Dort versagt nur diese Funktion V. In 3.489 simulierten Netzen mit c = 20 bis 1000 liefen alle Verläufe ins
 Gleichgewicht. Das ist offen.
 
+## 6b. Satz 5: Verschiedene Sterberaten, die offene Frage von Tang, Teng, Jiang
+
+Tang, Teng, Jiang 2015 (Abschnitt 8, Volltext gelesen) untersuchen Netze mit
+
+```
+S_k' = b_k − Σ_j β_kj f_k(S_k) g_j(I_j) − μ_k1 S_k + δ_k R_k ,   I_k' = Σ_j β_kj f_k(S_k) g_j(I_j) − (μ_k2 + γ_k) I_k ,   R_k' = γ_k I_k − (μ_k3 + δ_k) R_k .
+```
+
+- **(H)** f_k und g_k sind lokal Lipschitz und streng steigend, g_k(0) = 0, 0 < g_k'(0) < ∞, und **I/g_k(I) steigt streng**. Im gedruckten Text (S. 1512) steht der Bruch so herum, nicht g(I)/I.
+  (H) ist also Bedingung (S), streng und mit endlicher Steigung. Ihr Beweis benutzt genau das: Für ḡ(y) = g(yI*)/g(I*) ist (1 − 1/ḡ(y))(ḡ(y) − y) ≤ 0.
+- (6) μ_k1 ≤ min(μ_k2, μ_k3). (7) β irreduzibel.
+- **(H\*)** ist eine Bedingung nur an f_k und das Gleichgewicht. Für f(S) = S/(1 + λS), auch λ = 0, wird sie dort zu μ_k1 S_k* ≥ δ_k R_k*.
+
+Bewiesen ist dort für R0 > 1: (H), (H\*), (6), (7) ⇒ jeder Verlauf läuft ins Gleichgewicht. **Als offen genannt** (Remark 3, Abschnitt 5): ob (H) ohne (H\*) reicht, und ob es ohne (6) geht.
+In (H) fehlt f_k(0) = 0. Ohne das kann S negativ werden, ich setze es voraus.
+
+**Maßstab:** S_k0 = b_k/μ_k1 wird 1, also x = S/S_0 usw. (g passend umskaliert). Je Stadt a = μ_1, p = μ_2 − μ_1, q = μ_3 − μ_1, r = a + p + γ, d = a + q + δ:
+x' = a(1 − x) − J + δz, y' = J − ry, z' = γy − dz, J = f(x)F. Die Summe x + y + z ist jetzt **nicht** konstant.
+
+**Satz 5.** Es gelte (H), f_k(0) = 0, (7) und R0 > 1.
+
+- **(a)** Es gibt genau ein endemisches Gleichgewicht. Sind f und g dort differenzierbar und ist f_k' > 0 in mindestens einer Stadt, ist es stabil gegen kleine Störungen.
+  **Ohne (H\*), ohne (6), für jedes f.**
+- **(b)** Ist f_k(S) = S und (6) erfüllt, und gilt in jeder Stadt (T) oder (T'), dann läuft jeder Verlauf mit Infizierten dorthin:
+
+```
+(T)    (μ_3 − μ_1) + δ (μ_2 − μ_1)/(γ + μ_2 − μ_1)  ≤  μ_1                    (T')   μ_1 S* ≥ δ R*   (die Bedingung aus der Arbeit)
+```
+
+(T) gilt immer bei gleichen Sterberaten. In Worten: Die zusätzliche Sterblichkeit ist klein gegen μ_1, gerechnet je Durchlauf (Anteil, der an der Infektion stirbt, mal Rate des Immunitätsverlusts). Für (b) genügen
+(S) mit endlicher Steigung und g_kj statt g_j.
+
+### Was das für die offene Frage heißt
+
+| Fall, immer mit (H), (7), R0 > 1 | Antwort |
+|---|---|
+| f(S) = S, gleiche Sterberaten, alle g | **Ja, (H) reicht.** (H\*) ist unnötig |
+| f(S) = S, verschiedene Sterberaten mit (6), alle g | **Ja, wenn (T) in jeder Stadt gilt** (oder (T')). Sonst offen. Dort lief in der Simulation alles ins Gleichgewicht |
+| Allgemeines f, gleiche Sterberaten, eine Stadt | Ja (Satz 4a, bekannt) |
+| Allgemeines f, gleiche Sterberaten, Netz | Ja, wenn f (X) erfüllt (Satz 4c), sonst offen |
+| Allgemeines f, verschiedene Sterberaten | Nur gegen kleine Störungen: **ja, auch ohne (6)** (Satz 5a). Für alle Verläufe offen |
+| Gegenbeispiel unter (H) | **Keines gefunden. Mit differenzierbaren f, g kann es kein instabiles und kein zweites Gleichgewicht geben,** höchstens Verläufe, die neben dem Gleichgewicht nie zur Ruhe kommen |
+| Läse man „g(I)/I steigt“ | Nein, Beispiele A und B aus Abschnitt 7. Das ist aber nicht (H) |
+
+Satz 4 ist für Summe 1 bewiesen. Bei gleichen Sterberaten strebt die Summe gegen 1, und der Schluss am Ende dieses Abschnitts überträgt das Ergebnis.
+
+### Beweis (a)
+
+Im Gleichgewicht ist x = 1 − TJ mit T = (1 − δγ/(dr))/a > 0. J = f(1 − TJ)F hat zu jedem F > 0 genau eine Lösung J = Φ(F), Φ steigt, und Φ(tF) > tΦ(F) für 0 < t < 1. Weiter wie Schritt 4 in Abschnitt 3.
+Sei λ ein Eigenwert mit Re λ ≥ 0. Elimination wie in Satz 3 gibt mit e_f = x*f'(x*)/f(x*) ≥ 0
+
+```
+v_i · [ 1 + λ/r + e_f (y*/x*) · ( λ + μ_2 + γ(λ + μ_3)/(λ + μ_3 + δ) ) / (λ + μ_1) ] = Σ_j a_ij e_ij v_j ,        0 ≤ e_ij ≤ 1 .
+```
+
+Sei Im λ ≥ 0, sonst konjugieren. λ + μ_2, (λ + μ_3)/(λ + μ_3 + δ) und λ + μ_1 haben alle ein Argument in [0°, 90°). Der Quotient hat also positiven Realteil, und die Klammer hat Betrag > 1 (für e_f = 0 und λ = 0 ist sie 1, siehe unten).
+Für das größte |v_i| ist das ein Widerspruch. Aus v = 0 folgt ẑ = x̂ = 0. *Sonderfall:* Bei λ = 0 und e_f = 0 in einer Stadt bleibt |v_i| ≤ Σ a_ij|v_j|. Das ist nur ausgeschlossen, wenn wegen der Irreduzibilität eine Stadt e_f > 0 oder
+Σ a_ij e_ij < 1 hat. Darum die Voraussetzung an f_k'. Einen Eigenwert mit positivem Realteil gibt es auch ohne sie nicht. ∎
+
+### Beweis (b)
+
+Bezeichnungen wie in Abschnitt 3, w = u − 1, σ = s − 1, D = δz*. Neu sind
+
+```
+c̃ = 1 + p/γ ,   n = x + y + c̃z ,   ε = c̃(q + δ) − δ = c̃q + δp/γ ≥ 0 ,        dann   n' = a(1 − n) − εz .
+N = n* = x* + y* + c̃z* = 1 − εz*/a ,   ν = n/N ,   x̂ = x*/N ,   ĉ = c̃z*/N ,   X = x/N = x̂s ,   b = N/(1 − N) .
+```
+
+(c̃ und die Größe n stehen auch in der Arbeit.) Zuerst ε > 0. Wegen y ≥ 0 ist **X + ĉu ≤ ν**. Und (T) heißt ε ≤ a c̃, also 1 − N ≤ c̃z*, also **bĉ ≥ 1**, insbesondere b ≥ 1.
+
+**V = Σ_i c_i [ G(x_i) + G(y_i) + W_i(z_i, n_i) ]** mit den Gewichten c aus Schritt 2. Schritt 2 gibt wegen a(1 − x*) + δz* = J* unverändert
+
+```
+V' ≤ − Σ c_i { B-Glieder ≥ 0  +  a[ h(1/s) + x* h(s) ]  +  D[ ln s − u + u/s ]  −  W_i' } .
+```
+
+Es genügt also je Stadt ein W mit W' ≤ D[ln s − u + u/s] + a[h(1/s) + x*h(s)].
+
+**Fall (T).** W = (D/(γN)) ∫φ(z/z*)dz + (δ/ε) ∫ln(n/N)dn mit φ(u) = 1 − 1/u für u ≤ 1 und φ(u) = u − 1 für u ≥ 1. W ist einmal stetig differenzierbar, minimal bei (z*, N).
+Aus z' = γy*(v − u), y*(v − u) = (n − N) − x*σ − (y* + c̃z*)w und n' = −a(n − N) − εz*w folgt D[ln s − u + u/s] − W' = D·E mit
+
+```
+E = ln s − u + u/s + φ(u)[ x̂σ + (1 − x̂)w − (ν − 1) ] + ln ν · [ b(ν − 1) + w ] .
+```
+
+**Behauptung: E ≥ 0, solange X + ĉu ≤ ν ≤ 2,7 ist.** (n ≤ 1 heißt ν ≤ 1/N = 1 + 1/b ≤ 2.)
+
+*u < 1.* Setzt man s = X/x̂ ein, hängt E von x̂ nur über x̂(1 + u(1/X − 1)) − ln x̂ ab. Das Minimum über alle x̂ > 0 gibt
+
+```
+E ≥ ln( u + X(1 − u) ) − ln ν + u ln ν + (ν − X)(1/u − 1) + b(ν − 1) ln ν .
+```
+
+Das ist konkav in X, also am kleinsten bei X = ν oder X → 0. Bei X = ν ist ln(u + (1 − u)ν) ≥ (1 − u) ln ν, weil ln konkav ist, also E ≥ 0. Bei X → 0 steht dort h(ν/u) + 1 − ν + u ln ν + b(ν − 1) ln ν. Für ν ≤ 1, ℓ = −ln ν,
+ist das wegen b ≥ 1 und u ≤ 1 mindestens (1 − ν)(1 + ℓ) − ℓ = 1 − ν(1 + ℓ) ≥ 0. Für ν ≥ 1 ist h(ν/u) + 1 − ν + u ln ν = ν(1/u − 1) + ln u − (1 − u) ln ν, und mit ν ≥ 1 + ln ν ist das mindestens
+[1/u − 1 − ln(1/u)] + (1/u − 2 + u) ln ν ≥ 0.
+
+*u ≥ 1.* Hier ist E = E1 + E2 mit
+
+```
+E1 = h(1/s) − wσ(1/s − x̂) + ½(1 − x̂)w² ,          E2 = ½(1 − x̂)w² − w h(ν) + b(ν − 1) ln ν .
+```
+
+E1: Ist s ≤ 1 oder 1/s ≤ x̂, ist jedes Glied ≥ 0. Sonst ist 0 ≤ σ(1/s − x̂) ≤ (1 − x̂)(1 − 1/s), und (1 − 1/s)² ≤ 2h(1/s), also ist die Diskriminante in w ≤ 0.
+E2: Für ν ≤ ½ ist w ≤ u ≤ ν/ĉ ≤ bν ≤ b(1 − ν) und h(ν) ≤ ℓ, also w h(ν) ≤ b(1 − ν)ℓ. Für ν ≥ ½ genügt h(ν)² ≤ 2(1 − x̂)b(ν − 1) ln ν, und (1 − x̂)b ≥ ĉb ≥ 1. Auf [½, 1] ist h(ν) ≤ 0,8(1 − ν)² ≤ 0,4(1 − ν) und
+ln(1/ν) ≥ 1 − ν. Auf [1; 2,7] ist h(ν) ≤ (ν − 1)²/2 und ln ν ≥ (ν − 1)/ν, und ν(ν − 1)² ≤ 8. ∎ (Behauptung)
+
+**Fall (T').** W = (δ/(γx*))(z − z*)²/2 + (δ/(εx*))(n − N)²/2. Die gemischten Glieder heben sich auf, und D[ln s − u + u/s] − W' ist mindestens D[h(1/s) + (u − 1)σ²/s]. Wegen u ≥ 0 und σ²/s = h(s) + h(1/s) ist das ≥ −D h(s),
+und a x* h(s) gleicht es aus. Das ist im Kern der Beweis der Arbeit.
+
+**ε = 0** heißt p = q = 0. Dann ist n' = a(1 − n), auf jeder Häufungsmenge ist n = 1 = N, W hat nur den z-Teil, und E ≥ 0 gilt wie oben mit ν = 1.
+
+**Schluss.** Sei Ω die Menge der Häufungspunkte eines Verlaufs mit Infizierten. Aus n' ≤ a(1 − n) folgt n ≤ 1 auf Ω. (i) Ω enthält Punkte mit y ≠ 0. Sonst liegt Ω ganz in y = 0, dort ist z' = −dz und x' = a(1 − x) + δz, und
+beschränkt für alle Zeiten bleibt nur z = 0, x = 1. In der Nähe dieses Zustands wächst aber bei R0 > 1 die Summe Σ ℓ_i y_i, ℓ der linke Perron-Vektor von K. (ii) Der Verlauf in Ω durch einen solchen Punkt ist nach kurzer Zeit in allen
+Komponenten positiv. Längs ihm ist V' ≤ 0, also bleibt er von 0 weg und läuft gegen eine Menge mit V' = 0. Dort ist s = 1 (Glied a) und v = φ = J/J*. Aus y' = J − ry = 0 sind y, J konstant, aus x' = 0 folgt z konstant, also J = J* (aus
+x = 1 − TJ). Das endemische Gleichgewicht liegt also in Ω. (iii) Es ist stabil: V hat dort ein striktes Minimum, und in der Nähe ist V' ≤ 0. Für Städte mit ε = 0 nimmt man K(n − 1)² mit großem K dazu, das gleicht das einzige zusätzliche Glied
+−Dφ(u)(ν − 1) aus, weil E bei ν = 1 in der Nähe mindestens ein Vielfaches von σ² + w² ist. Aus (ii) und (iii) folgt Ω = {Gleichgewicht}. ∎
+
+**Warum (T)?** Das ist die Bedingung, unter der **diese** Funktion nachweislich reicht, keine Grenze der Aussage. In 4.000 Netzen, in denen (T) und (T') verletzt waren, war V' trotzdem nie positiv. Bei extremen Raten (bĉ = 0,05) versagt E ≥ 0 aber.
+
 ## 7. Was ohne die Bedingung passiert, und Nachrechnung
 
 **Exakt, mit Brüchen gerechnet** (`sharp.py`):
@@ -180,7 +301,7 @@ Gleichgewicht. Das ist offen.
 
 Dass Ansteckung stärker als proportional mehrere Gleichgewichte und Schwingungen erlaubt, ist bekannt (Liu, Levin, Iwasa, Abschnitt 8).
 
-**Programme** vom selben Verfasser wie der Beweis, `sh run_all.sh`, etwa zwei Minuten. Hinweise, keine Belege, außer `sharp.py`.
+**Programme** vom selben Verfasser wie der Beweis, `sh run_all.sh`, etwa zweieinhalb Minuten. Hinweise, keine Belege, außer `sharp.py`.
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
@@ -189,6 +310,10 @@ Dass Ansteckung stärker als proportional mehrere Gleichgewichte und Schwingunge
 | `simulate.py` | Netze, die nur (C) erfüllen, dazu f(x) stark gesättigt | 4.009 und 3.489 Netze, alle ins Gleichgewicht | überproportional: 259 von 397 nicht |
 | `forced_city.py` | Wie weit verstärkt eine Stadt Schwankungen, gemessen in der für (C) passenden Größe? | größtes Verhältnis 0,9997, nie über 1 | andere Größe: 50 |
 | `susceptible.py` | (X) auf einem Gitter, V' in 300 Netzen mit f = x^a | nie > 0 | κ zu klein: 27 Netze > 0 |
+| `death_rates.py lyapunov` | Satz 5 (b): V' direkt aus dem Modell, 4.000 Netze mit (T) oder (T') in jeder Stadt | nie > 0 | V ohne den n-Teil: 505 von 4.000 Netzen > 0 |
+| `death_rates.py city` | die Behauptung E ≥ 0, 1.500 extreme Ratensätze, 16,5 Mio. Zustände, Grenzfälle mit 60 Stellen | nie < 0 | bĉ = 0,05: 626 Ratensätze < 0 |
+| `death_rates.py local` | Satz 5 (a), 40.000 Netze, beliebige Sterberaten | nie instabil | Elastizitäten bis 3: 6.740 von 10.000 instabil |
+| `death_rates.py simulate` | f(S) = S, (T) und (T') in jeder Stadt verletzt | 250 von 250 Netzen ins Gleichgewicht | keine |
 
 Nicht numerisch geprüft: Typ II mit mehreren Schweregraden, Städte vom Typ I in Formel (2).
 
@@ -201,8 +326,9 @@ Nicht numerisch geprüft: Typ II mit mehreren Schweregraden, Städte vom Typ I i
   (doi 10.1007/s11538-007-9196-y) [A]. Ob Bedingung (C) dort oder anderswo steht, weiß ich nicht.
 - **Bedingung „g steigt, g/y fällt“ und Ungleichung (1)** sind das übliche Verfahren. Enatsu, Nakata, Muroya 2012 (Nonlinear Anal. RWA 13, 2120–2133) [A] behandeln SIRS mit Verzögerung und G(I) unter Bedingungen an die Rate des Immunitätsverlusts.
 - **Viele Gruppen ohne Immunitätsverlust:** Guo, Li, Shuai 2006 und 2008 (Matrix-Baum-Satz). Li, Shuai, Wang 2010 (J. Math. Anal. Appl. 361, 38–47) [V] mit proportionaler Ansteckung. Für nichtlineare Ansteckung Yuan und Wang 2010, Sun 2010, Shu, Fan, Wei 2012 [A].
-- **Viele Gruppen mit Immunitätsverlust:** Muroya, Enatsu, Kuniya 2013 (Nonlinear Anal. RWA 14, 1693–1704) [V]: proportionale Ansteckung, Bedingung μS* ≥ δR* in jeder Gruppe. **Wichtigste Lücke:** Tang, Teng, Jiang 2015, „Global behaviors for a class of multi-group SIRS
-  epidemic models with nonlinear incidence rate“ (Taiwanese J. Math. 19(5)) [A] behandelt genau SIRS, viele Gruppen, nichtlineare Ansteckung. Laut Abstract gibt es für R0 > 1 hinreichende Bedingungen. Der Volltext war nicht abrufbar.
+- **Viele Gruppen mit Immunitätsverlust:** Muroya, Enatsu, Kuniya 2013 (Nonlinear Anal. RWA 14, 1693–1704) [V]: proportionale Ansteckung, Bedingung μS* ≥ δR* in jeder Gruppe. **Am nächsten:** Tang, Teng, Jiang 2015, „Global behaviors for a class of multi-group SIRS
+  epidemic models with nonlinear incidence rate“ (Taiwanese J. Math. 19(5), 1509–1532, doi 10.11650/tjm.19.2015.4205) [V]: SIRS, viele Gruppen, β_kj f_k(S_k) g_j(I_j), verschiedene Sterberaten, globale Stabilität bei R0 > 1 unter (H) und (H\*). Vergleich in Abschnitt 6b.
+  Ob jemand ihre offene Frage seit 2015 beantwortet hat, ist **nicht geklärt**: zwei Websuchen und eine Suche auf alphaXiv am 22.12.2026 ergaben nichts, die Arbeiten, die sie zitieren, habe ich nicht durchgesehen.
 - **Ohne (S):** Liu, Levin, Iwasa 1986 (J. Math. Biol. 23, 187–204, doi 10.1007/BF00276956) [A]: Hopf-, Sattel-Knoten- und homokline Verzweigungen bei SIRS mit nichtlinearer Ansteckung. 1987 (J. Math. Biol. 25, 359–380) [A]: λI^pS^q mit mehreren Einzugsgebieten und periodischen
   Lösungen. Beispiele A und B sind also nicht als neu anzusehen.
 
@@ -223,4 +349,5 @@ Latenzzeit: dieselbe Änderung an derselben Stelle. Am billigsten ist es, g **vo
 1. Niemand außer dem Verfasser hat die Beweise gelesen. Satz 1 für Typ I und II erbt jeden Fehler aus [IV]. Für Typ A und SEIRS genügt `erweiterung/SATZ.md` (B: dort Schritt 1 ebenso mit (1) ändern).
 2. Am ehesten prüfen: Schritt 3 (wird die Form der Ansteckung in [IV] wirklich nirgends benutzt?), Satz 2 (a) ab „Kein geschlossener Umlauf“, Satz 4 (c).
 3. Existenz von Lösungen, LaSalle bei nicht eindeutigen Lösungen (unendliche Steigung in 0), Perron-Frobenius und Poincaré-Bendixson sind benutzt, nicht bewiesen. Schritt 5 und 6 sind knapp.
-4. Sättigung, die von der Bevölkerungsgröße, von x und y zugleich oder von der Zeit abhängt, ist nicht enthalten, ebenso Impfung, Todesfälle durch die Krankheit und δ = 0.
+4. Sättigung, die von der Bevölkerungsgröße, von x und y zugleich oder von der Zeit abhängt, ist nicht enthalten, ebenso Impfung. Todesfälle durch die Krankheit nur in Satz 5, also nur für SIRS.
+5. Satz 5 (b) ist am 22.12.2026 zuletzt entstanden und am wenigsten abgelagert. Zuerst prüfen: die Behauptung E ≥ 0, die Umrechnung von W', und Punkt (iii) im Schluss.
