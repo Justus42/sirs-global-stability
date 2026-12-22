@@ -7,11 +7,14 @@ immunity. Gatti and Como ([arXiv:2604.21065](https://arxiv.org/abs/2604.21065)) 
 epidemic threshold, every outbreak converges to the same endemic equilibrium. This repository tries to prove
 or refute that conjecture, with proofs in Lean 4.
 
-**Status:** the repository contains a complete Lean 4 proof of the conjecture, for any number of populations and
-all rates (`SIRS.globalStabilityConjecture` in `lean/SIRS/Global/Main.lean`). It proves convergence; local stability
-is not part of the Lean statement. The proof was written by AI and reviewed by a separate session of the same AI
-model. No mathematician has read it. No earlier proof was found, but the literature search has gaps, so novelty is
-not established. See [`STATUS.md`](STATUS.md) (German).
+**Status:** the repository contains complete Lean 4 proofs of the full threshold behaviour, for any number of
+connected populations and all positive rates, in three models: the network SIRS model (`SIRS.thresholdTheorem`), SIRS with births and
+deaths (`SIRS.Demography.thresholdTheorem`), and SEIRS, that is with a latent period
+(`SIRS.Latency.thresholdTheorem`). If R0 ≤ 1 the infection dies out. If R0 > 1 there is exactly one endemic
+equilibrium, it is stable, and every outbreak converges to it. The first theorem contains the conjecture. The proofs
+were written by AI and reviewed by separate sessions of the same AI model. No mathematician has read them. No
+earlier proof was found, but the literature search has gaps, so novelty is not established. See
+[`STATUS.md`](STATUS.md) (German).
 
 ## How this project works
 
