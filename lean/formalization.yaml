@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT of 22 December 2026. Search for "TEMPLATE" to find every open point. Palomar's own check
-# (scripts/validate-formalization.rb of PalomarTemplate) reports only values that start with it.
+# Metadata of 22 December 2026 for the Palomar registry.
 version: "v0.4"
 
 project:
@@ -17,12 +16,16 @@ project:
     well. The assumptions are that recovery and loss of immunity have positive rates, that infected and immune
     people die at least as fast as susceptible people, that the immune die at most as fast as the infected
     where vaccination is faster than recovery, that cities without births have no deaths, and that each saturation
-    curve g starts at 0 with slope 1 and never falls, while g(y)/y never rises. The basic model of
+    curve g starts at 0 with slope 1 and never falls, while g(y)/y never rises (and g is locally Lipschitz continuous, which for y >= 0
+    follows from the rest). The basic model of
     Gatti and Como is a special case and is also stated in its original form. A strict Lyapunov function, a
-    weighted sum of terms q - q* - q* log(q/q*), is given for both. Three separate theorems prove the same
+    weighted sum of terms q - q* - q* log(q/q*), is given for both; it is positive at every state other than the
+    equilibrium in which all groups of all cities are present. Three separate theorems prove the same
     behaviour with any number of stages of infection, if the recovery rate is the same in all stages of a city;
     with two successive stages of infection, if direct recovery from the first stage is at most as fast as from the
-    second, which includes a latent period; and with two successive stages of immunity, without births and deaths. These have no vaccination, saturation or deaths from the disease. That
+    second, which includes a latent period; and with two successive stages of immunity, without births and deaths. These have no vaccination, saturation
+    or deaths from the disease. With several stages of infection, an infection at the start means that somebody is in a stage from
+    which further infections are still possible, now or in a later stage. That
     the behaviour can fail from three stages on has been known since Hethcote, Stech and van den Driessche (1981);
     a formal proof is given for one example with one city, whose unique endemic equilibrium is not stable. For the basic model, the case R0 <= 1 and, for R0 > 1, the existence,
     uniqueness and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
@@ -206,6 +209,13 @@ sources:
     location: "Math. Methods Appl. Sci. 40 (2017), 1396-1413"
     relationship: background
     note: "Only the abstract was available. SIRS on network nodes, sufficient conditions for global stability."
+  - title: "Global stability of multi-group SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "doi:10.1002/mma.9303"
+    type: paper
+    location: "Math. Methods Appl. Sci. (2023), arXiv:2202.02993"
+    relationship: background
+    note: "Several groups, two stages of infection, vaccination. Global stability under additional conditions, read in parts."
   - title: "Stability and oscillations of multistage SIS models depend on the number of stages"
     authors: ["Gergely Röst", "Tamás Tekeli"]
     id: "doi:10.1016/j.amc.2020.125259"
@@ -221,7 +231,8 @@ status:
   scope: >-
     All eight theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
-    migration, rates that change with time, stochastic versions.
+    migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
+    Solution.lean and the library SIRS. Challenge.lean contains eight deliberate gaps, one for each statement, as the format requires.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -259,14 +270,16 @@ automation:
         (palomar/KURZFASSUNG.md).
     - method: other
       models: ["GPT 6.2 Sol (OpenAI)"]
-      tool_setup: "The other literature report."
+      tool_setup: >-
+        The other literature report. Later, in an ordinary ChatGPT chat, the reading listed under review.
   notes: >-
     The main work was done by the AI models listed above: the mathematics, the Lean proofs, the literature search, the
     reviews and the texts. The two literature reports by other models were used as pointers, not as evidence: Claude
     Opus 5.6 checked them against the originals where these could be read, and otherwise marked the gap
     (literatur/2026-12-22_fremdberichte.md, in German). The human maintainer, a physician and not a mathematician,
     started the project, supplied several papers, decided on goals and decides on
-    publication. According to the project's records, no idea for a proof came from the maintainer.
+    publication. No idea for a proof
+    came from the maintainer.
 
 fidelity:
   divergences: >-
@@ -282,13 +295,16 @@ review:
   reviewers:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs (statements, proofs and texts)"
     - "Claude Sonnet 5.6 (one change to the check scripts only)"
-    - "TEMPLATE: model of another family that reads statement and proof before submission"
+    - "GPT 6.2 Sol (OpenAI, in an ordinary ChatGPT chat): read the eight statements in Challenge.lean and the accompanying texts at commit 60af42b; did not run Lean and did not read the proofs"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
     pr-071.md, in German). A further session read all eight statements of Challenge.lean, among them SIRS.lyapunov, which is
     stated only there, and these texts (pruefungen/pr-036.md). The part of this file on people, AI models and status was
     written after that and read by the same session (pruefungen/pr-087.md).
+    GPT 6.2 Sol found no error in the eight statements, compared SIRS.threshold_basic with the paper of Gatti and Como, and recomputed
+    the derivative of V in the basic model and the instability of the example with three stages. It asked for corrections in
+    the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). It did not check the proofs.
 
 alignment:
   namespace: SIRS
@@ -315,7 +331,7 @@ alignment:
       note: >-
         As for SIRS.lyapunov. The term for the immune group is known for one population (d'Onofrio, Manfredi and
         Salinelli 2019).
-    - source: "No source found, not searched thoroughly"
+    - source: "No source found in this generality, not searched thoroughly; for two stages under additional conditions see Ottaviano, Sensi and Sottile 2023"
       lean: SIRS.threshold_stages
       module: Challenge
       status: proved

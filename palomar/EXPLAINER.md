@@ -43,7 +43,8 @@ Here *x*, *y*, *z* are measured in units of the normal size of the city.
 
 One number summarises the rates, the basic reproduction number *R₀*: how many people one infected person infects
 at the start. For several cities it is the spectral radius (largest eigenvalue) of the matrix with entries
-*x⁰ᵢ Wᵢⱼ / (γⱼ + μIⱼ)*, where *x⁰ᵢ* is the number of susceptible people without the disease.
+*x⁰ᵢ Wᵢⱼ / (γⱼ + μIⱼ)*, where *x⁰ᵢ* is the number of susceptible people without the disease. This number already
+takes vaccination into account; in epidemiology such an *R₀* is often called the control reproduction number.
 
 **What is assumed.**
 
@@ -54,7 +55,9 @@ at the start. For several cities it is the spectral radius (largest eigenvalue) 
    they recover (*ν > γ*), the immune also die at most as fast as the infected.
 4. A city without births has no deaths either.
 5. Each curve *g* starts at 0 and never falls, *g(y)/y* never rises, and *g(y)/y* tends to 1 as *y* tends to 0. The last
-   condition only fixes the unit of *W*. Examples: *y*, *y/(1 + y)*, *min(y, 1)*.
+   condition only fixes the unit of *W*. Lean also asks for *g* to be locally Lipschitz continuous. For *y ≥ 0* this follows
+   from the other conditions, so it matters only for negative *y*, which never occur. Examples for *y ≥ 0*:
+   *y*, *y/(1 + y)*, *min(y, 1)*.
 
 All rates may differ from city to city, and city A may infect city B more strongly than the other way round. There may be any number of cities.
 
@@ -79,6 +82,10 @@ give the same conclusion, but without vaccination, saturation and deaths from th
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
   infectious, is a special case.
 - **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
+
+With several stages of infection, "a start with an infection" means that at least one person is in a stage from which
+further infections are still possible, now or in a later stage. If all infected people are past that point, the infection
+dies out even for *R₀ > 1*.
 
 **With three stages this can fail.** This has been known since Hethcote, Stech and van den Driessche (1981). The last
 theorem is a formal proof for one concrete example with a single city: *R₀ = 152/133*, there is
@@ -105,17 +112,18 @@ Numerical illustration, not part of the proof; made by [`figure/figure.py`](figu
 ## Why it is true for *R₀ > 1*
 
 The proof uses one function *V* of the state that behaves like height in a valley. It is zero at the
-equilibrium and positive everywhere else. Take any solution that starts with an infection. Right after the start the
-infection is present in every city, and from then on *V* strictly decreases as long as the equilibrium is not
+equilibrium and positive at every other state in which all groups in all cities are present. (Where a group is empty, the
+logarithm in *V* is not defined, and nothing is claimed.) Take any solution that starts with an infection. Right after the start all
+groups are present in every city, and from then on *V* strictly decreases as long as the equilibrium is not
 reached. A solution can then only end at the bottom.
 
-**The building block.** For a quantity *q* with equilibrium value *q\** let
+**The building block.** For a quantity *q > 0* with equilibrium value *q\* > 0* let
 
 ```
 G(q) = q − q* − q* ln(q/q*)
 ```
 
-*G* is zero at *q = q\** and positive elsewhere, and it grows without bound when *q* approaches zero.
+*G* is zero at *q = q\** and positive for every other *q > 0*, and it grows without bound when *q* approaches zero.
 
 **The basic model.** Here
 
@@ -175,7 +183,7 @@ statement with its plain-language form.
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
 | Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With vaccination and a general infection function too: probably (Lahrouz and others 2012, abstract only) | contained in `threshold` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
-| Any number of infection stages, same recovery rate | not searched thoroughly; none found | `threshold_stages` |
+| Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city with *κ = 0* stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
@@ -245,10 +253,11 @@ The main work was done by AI models.
 - **Claude Sonnet 5.6** (Anthropic): review of one change to the scripts that check the Lean files.
 - **Gemini 4 Neon** (Google): one of two literature reports, and comments on an earlier version of the short German
   summary.
-- **GPT 6.2 Sol** (OpenAI): the other literature report. Both reports served as pointers and were checked against the
+- **GPT 6.2 Sol** (OpenAI): the other literature report, and a reading of the eight statements and these texts before
+  submission, without running Lean and without reading the proofs. Both literature reports served as pointers and were checked against the
   original papers where these could be read.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
-  and decides on publication. According to the project's records, no idea for a proof came from the maintainer.
+  and decides on publication. No idea for a proof came from him.
 
 ## References
 
@@ -263,6 +272,7 @@ The main work was done by AI models.
 - H. Stech, M. Williams. *Stability in a class of cyclic epidemic models with delay.* [J. Math. Biol. 11 (1981), 95–103](https://doi.org/10.1007/BF00275827). Known to us through other papers.
 - Thieme, van den Driessche. *Global stability in cyclic epidemic models with disease fatalities.* [Fields Inst. Commun. 21 (1999), 459–472](https://doi.org/10.1090/fic/021/38).
 - A. Lahrouz, L. Omari, D. Kiouach, A. Belmaâti. *Complete global stability for an SIRS epidemic model with generalized non-linear incidence and vaccination.* [Appl. Math. Comput. 218 (2012), 6519–6525](https://doi.org/10.1016/j.amc.2011.12.024). Abstract only.
+- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303), [arXiv:2202.02993](https://arxiv.org/abs/2202.02993).
 - G. Röst, T. Tekeli. *Stability and oscillations of multistage SIS models depend on the number of stages.* [Appl. Math. Comput. 380 (2020), 125259](https://doi.org/10.1016/j.amc.2020.125259). Abstract only. One population, several stages of infection; generalises stability results for SIRS.
 - S. Gonçalves, G. Abramson, M. F. C. Gomes. *Oscillations in SIRS model with distributed delays.* [arXiv:0912.1250v3](https://arxiv.org/abs/0912.1250v3), 2010.
 - N. Vassena, F. Avram, R. Adenane. *Finding bifurcations in mathematical epidemiology via reaction network methods.* [arXiv:2405.14576v2](https://arxiv.org/abs/2405.14576v2), 2024.

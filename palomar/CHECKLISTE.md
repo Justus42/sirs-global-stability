@@ -27,7 +27,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 822 Zeilen, 37 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
-| `formalization.yaml` | ausgefüllt, offen ist nur das Gegenlesen durch ein Modell einer anderen Familie (`TEMPLATE`) |
+| `formalization.yaml` | ausgefüllt, keine offene Stelle |
 | Nur die drei Standardaxiome | erfüllt |
 | Klartext zu jeder Aussage, Grenzen, Verhältnis zu den Quellen | Entwurf in `Challenge.lean` und `EXPLAINER.md` |
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, von einer anderen Sitzung gelesen (`pr-036`) |
@@ -87,14 +87,15 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 
 ## Offen vor der Einreichung
 
-1. Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
-2. GitHub-Prüfungen an diesem Stand.
+1. Gegenlesen der letzten Textänderungen durch die Prüfsitzung.
+2. GitHub-Prüfungen am Stand, der eingereicht wird.
+
+Das Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8) liegt vor: `pruefungen/gegenlesen-gpt.md`. **GPT hat die Aussagen gelesen, nicht die Beweise**, und Lean nicht ausgeführt.
 
 ## Was Justus selbst tun muss
 
 1. Die Sätze zur eigenen Rolle und zu den KI-Beiträgen lesen (`automation` in `formalization.yaml`, „Who did what“ in `EXPLAINER.md`). Name und ORCID sind mit Freigabe von Justus eingetragen.
-2. Die fertige Fassung von ChatGPT gegenlesen lassen.
-3. Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
+2. Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
    erst nach der Registrierung.
 
 ## Was gute Einträge machen
