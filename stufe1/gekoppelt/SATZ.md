@@ -1,7 +1,7 @@
 # Zwei Städte mit gekoppeltem Logarithmus
 
 Stand 22.12.2026, Claude Opus 5.6. Satz 1 und Satz 2: geprüft nach Abschnitt 4 des Protokolls
-(`pruefungen/pr-010.md`). Alles andere: **behauptet**. Kein Mathematiker hat das gelesen. Lean: siehe Abschnitt 9.
+(`pruefungen/pr-010.md`), Satz 3 mit Zusatz ebenso (`pruefungen/pr-019.md`). Alles andere: **behauptet**. Kein Mathematiker hat das gelesen. Lean: siehe Abschnitt 9.
 
 **Antwort auf die Auftragsfrage:** Ja. Die Funktion von Gatti und Como lässt sich mit einer kleinen Änderung
 der Gewichte auf W nicht vom Rang eins **und** γ_1 ≠ γ_2 erweitern. Ein Strafterm für y_1/y_2 ist nicht nötig.
@@ -132,14 +132,15 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
 - **Beide Städte nahe y = 0:** h → 0, also V → ∞.
 - **Nur eine Stadt nahe y = 0:** V bleibt **endlich**. Das schadet hier nicht: V' < 0 gilt auch bei y_1 = 0, y_2 > 0.
 
-**Satz 3 (Folgerung, behauptet).** Voraussetzungen, vollständig:
+**Satz 3 (Folgerung).** Voraussetzungen, vollständig:
 
 1. Zwei Städte, W nichtnegativ und irreduzibel (W_12 > 0, W_21 > 0), alle γ_i, δ_i > 0.
 2. e = (x*, y*, z*) ist ein endemisches Gleichgewicht: zulässig (alle Anteile ≥ 0), stationär, y* ≠ 0.
 3. Es gilt B0, oder es gilt B für irgendwelche μ_1, μ_2 < 1 und 0 < η < 1.
 
 Dann ist e das einzige endemische Gleichgewicht, und **jede Lösung mit zulässigem Start und y(0) ≠ 0 läuft gegen e**. Es genügt, wenn
-anfangs nur eine Stadt infiziert ist. Eine Lösung zu jedem zulässigen Start gibt es für alle t ≥ 0, sie ist eindeutig und bleibt
+anfangs nur eine Stadt infiziert ist. „Lösung“ heißt: Die Modellgleichungen gelten für alle t ≥ 0, bei t = 0 mit einseitiger Ableitung.
+Eine Lösung zu jedem zulässigen Start gibt es für alle t ≥ 0, sie ist eindeutig und bleibt
 zulässig; das ist in `stufe1/konvergenz/SATZ.md`, Satz 1, bewiesen und keine Annahme. R0 > 1 kommt nicht vor. e muss gegeben
 sein, weil B0 und B davon abhängen.
 
@@ -149,7 +150,7 @@ das Gleichgewicht etwas vorausgesetzt wird. Das ist Proposition 2 von Gatti und 
 *Beweis.* Satz 4 aus `stufe1/konvergenz/SATZ.md` mit G = {zulässig, y ≠ 0}, L = V, D = V'. Auf G ist h > 0, also sind V und V' dort stetig,
 V' ist die echte Ableitung, V hat in e ein strenges Minimum, und V' < 0 außer in e (Satz 1, Satz 2). Aus V ≤ c folgt
 h ≥ exp(−c − 1) (hier ist h* = 1). Die zulässigen Zustände mit dieser Schranke sind kompakt und liegen in G.
-In Lean ist `log 0 = 0`, V hat dort bei y = 0 also einen endlichen Scheinwert. Deshalb gehört y = 0 nicht zu G, und h > 0 wird überall mitgeführt.
+In Lean ist `log 0 = 0`, V hat dort bei y = 0 also einen endlichen Scheinwert. Auch V' hat einen, weil Lean h*/0 = 0 setzt. Deshalb gehört y = 0 nicht zu G, und h > 0 wird überall mitgeführt.
 
 ## 7. Eigene Widerlegungsversuche (Hinweis, kein Beleg)
 
@@ -180,8 +181,7 @@ Python 3 mit numpy und scipy. `python check_exact.py` (1 s), `python compare_cla
 
 ## 9. Lean
 
-Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`. Satz 3 ist noch nicht
-von einer anderen Sitzung geprüft.
+Städte 1 und 2 heißen dort `0` und `1`. Dateien in `lean/SIRS/TwoCity/`, kein `sorry`.
 
 | Klartext | Lean |
 |---|---|

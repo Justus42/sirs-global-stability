@@ -12,8 +12,9 @@ For cities `i : ι` with fractions `x i` (susceptible), `y i` (infected), `z i` 
 A state stores `y` and `z` only; `x` is *defined* as `1 - y - z`, so the constraint
 `x + y + z = 1` is built in.
 
-The conjecture is due to Gatti and Como (arXiv:2604.21065). It is **not** proved here:
-`GlobalStabilityConjecture` is a definition of type `Prop`, not a theorem and not an axiom.
+The conjecture is due to Gatti and Como (arXiv:2604.21065). In this file it is only stated:
+`GlobalStabilityConjecture` is a definition of type `Prop`, not a theorem and not an axiom. The proof
+is `globalStabilityConjecture` in `SIRS/Global/Main.lean`; see `pruefungen/pr-026.md` for the review.
 -/
 
 open Set Filter Topology
@@ -105,8 +106,8 @@ def GloballyStable (P : Params ι) : Prop :=
     ∀ u : ℝ → State ι, P.IsSolution u → (u 0).Admissible → (u 0).y ≠ 0 →
       Tendsto u atTop (𝓝 e)
 
-/-- **The conjecture of Gatti and Como** for `n` cities. Open; nothing in this repository may use
-it as a hypothesis without saying so. -/
+/-- **The conjecture of Gatti and Como** for `n` cities. This is the statement; for the proof
+see `globalStabilityConjecture` in `SIRS/Global/Main.lean`. -/
 def GlobalStabilityConjectureFor (n : ℕ) : Prop :=
   ∀ P : Params (Fin n), P.Valid → 1 < P.R0 → GloballyStable P
 

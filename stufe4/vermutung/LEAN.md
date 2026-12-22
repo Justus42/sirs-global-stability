@@ -1,7 +1,7 @@
 # Die ganze Vermutung in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis an, die Prüfung nach Abschnitt 4 des Protokolls steht aus.
-Kein Mathematiker hat das gelesen. Der Handbeweis steht in Pull Request 24, `stufe2/bauform/SATZ.md`. Neuheit ist hier nicht geprüft.
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** nach Abschnitt 4 des Protokolls (`pruefungen/pr-026.md`), Verfasser und Prüfer sind Claude-Modelle.
+Kein Mathematiker hat das gelesen. Der Handbeweis steht in `stufe2/bauform/SATZ.md`. Neuheit ist hier nicht geprüft.
 
 ## Aussage
 
@@ -21,8 +21,12 @@ Sätze sind unverändert.
 Die Vermutung spricht über gegebene Lösungen. `exists_solution_tendsto` ergänzt: Zu jedem zulässigen Start mit y ≠ 0 gibt es für t ≥ 0 genau eine
 Lösung, und sie läuft gegen e.
 
+**Nicht enthalten: lokale Stabilität.** Der Satz sagt, dass jede Lösung am Ende gegen e läuft. Er sagt nicht, dass eine Lösung, die nahe bei e
+startet, die ganze Zeit nahe bei e bleibt. Das ist eine eigene Aussage (Gatti und Como, Theorem 3) und hier nicht in Lean bewiesen. Wer
+„global asymptotisch stabil“ schreibt, braucht beides.
+
 **Verbleibende Lücken im Beweis: keine bekannt.** Keine Zusatzannahme, kein `sorry`. `#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`.
-Ob die Definitionen in `Model.lean` das Modell der Arbeit von Gatti und Como treffen, prüft Lean nicht. Das muss ein Mensch oder Prüfer vergleichen.
+Ob die Definitionen in `Model.lean` das Modell der Arbeit von Gatti und Como treffen, prüft Lean nicht. Der Prüfer hat sie mit arXiv 2604.21065v2 verglichen und keine Abweichung gefunden, die etwas ändert.
 
 ## Zuordnung
 

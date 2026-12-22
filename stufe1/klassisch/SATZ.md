@@ -1,7 +1,7 @@
 # Zwei Städte: Bedingung B und ausdrückliche Gewichte (Stufe 1, Runde 2)
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Der Lean-Beweis ist fertig, die Prüfung nach Abschnitt 4 des
-Protokolls steht aus. Kein Mathematiker hat das gelesen.
+Stand 22.12.2026, Claude Opus 5.6. Satz 1, Satz 2 und die Zwischenstufe: **geprüft** nach Abschnitt 4 des
+Protokolls (`pruefungen/pr-009.md`). Abdeckung und Suche sind nur Hinweise. Kein Mathematiker hat das gelesen.
 
 ## Kurz
 
