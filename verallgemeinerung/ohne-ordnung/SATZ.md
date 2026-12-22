@@ -1,7 +1,8 @@
 # Schwellensatz ohne Ordnung der Sterberaten
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **noch von keiner anderen Sitzung gelesen**. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
-Baut auf `verallgemeinerung/hauptsatz/SATZ.md` auf, hier **[H]**, Stand `ff419f6` (Pull Request 93). Modell, Bezeichnungen und „zulässig“, „stabil“, „mit Infektion“ wie dort.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Eine andere Sitzung (gleiches Modell) hat den Stand `015cd53` geprüft: Bericht `pruefungen/pr-102.md` (Pull Request 103), hier **[P]**. Deren sechs Befunde sind danach eingearbeitet.
+Baut auf `verallgemeinerung/hauptsatz/SATZ.md` auf, hier **[H]**, Stand `ff419f6` (Pull Request 93, dort bis `6432012` unverändert). Modell, Bezeichnungen und „zulässig“, „stabil“, „mit Infektion“ wie dort.
 
 ## 1. Antwort
 
@@ -17,7 +18,8 @@ Baut auf `verallgemeinerung/hauptsatz/SATZ.md` auf, hier **[H]**, Stand `ff419f6
 **Ohne Impfung** und mit μS ≤ γ + μI + δ + μR lautet (B) einfach: **δ z\* < 2 μS x\***. Das heißt: Im Gleichgewicht kommen weniger als doppelt so viele Menschen aus der Immunität zurück, wie Empfängliche sterben.
 Muroya, Enatsu und Kuniya (2013) verlangen nach unserer Literaturnotiz (`todesfaelle/SATZ.md`, Abschnitt 8) δz\* ≤ μS x\* **und** μS ≤ min(μI, μR).
 
-**Was (B) nicht leistet:** Bei großem R0 und schnellem Verlust der Immunität ist δz\* viel größer als μS x\*, dann hilft (B) nicht.
+**Was (B) nicht leistet:** Bei großem R0 hilft (B) nie, bei schnellem Verlust der Immunität schon früher nicht mehr. Denn wächst W = R0·W₁ bei festen Raten über alle Grenzen, geht x\* → 0, z\* aber nicht.
+Mit x\* malgenommen hieße F\* < ε(1 + P) dann im Grenzfall μS + δz\* ≤ εμS/a, und das ist falsch, weil ε ≤ a ist.
 
 **Der Trick.** Die Zahl der Ansteckungen je Zeit, J = xF, ist nie negativ. Und die lineare Antwort von −x auf J ist bei allen Raten „passiv“: Im Zeitmittel ist −(Abweichung von J)·(Abweichung von x) ≥ 0. Das braucht keine Ordnung der Raten.
 
@@ -123,7 +125,7 @@ E = J* ln p + J(1/p − 1) + J̃(p − 1) + εx*(p − 1)² + (Quadrate aus (4))
 
 **Satz 2.** Bei R0 > 1 ist das Gleichgewicht mit Infektion stabil. Jede Stadt ist offen mit beliebigen positiven Sterberaten oder geschlossen. Die g_ij müssen in y_j\* nicht differenzierbar sein.
 
-*Beweis.* Für p → 1 ist h(p)/(p − 1)² → ½. Es gibt also einen Abstand ϱ, sodass J(p − 1)²/p ≥ J\*h(p) gilt, solange alle Städte im Abstand ≤ ϱ vom Gleichgewicht sind (J ist stetig). Dort ist E ≥ −θ. Startet man im Abstand σ < ϱ mit ξ = 0, dann ist
+*Beweis.* Für p → 1 ist h(p)/(p − 1)² → ½. Es gibt also einen Abstand ϱ > 0, sodass alle x, y, z positiv sind und J(p − 1)²/p ≥ J\*h(p) gilt, solange alle Städte im Abstand ≤ ϱ vom Gleichgewicht sind (J ist stetig). Dort ist E ≥ −θ. Startet man im Abstand σ < ϱ mit ξ = 0, dann ist
 Σ c_i G(y_i) ≤ Cσ, solange der Verlauf im Abstand ≤ ϱ bleibt. Also |ỹ_i| ≤ C'√σ, und nach (L) sind alle Abweichungen ≤ C''√σ. Für kleines σ ist das < ϱ/2, der Verlauf verlässt den Bereich also nie. ∎
 
 **Bedingung (B)** für eine offene Stadt, mit ε aus (5) und P = μS/(a x\*):
@@ -166,7 +168,7 @@ In Städten mit (B) gilt das auch für x (x' ≥ μS − (a + F)x, F beschränkt
 - Städte mit (K) und geschlossene Städte: E_i → 0, also laufen sie ins Gleichgewicht.
 - Städte mit (B): x → x\*. In der Menge Ω der Häufungspunkte liegen ganze Lösungen (t von −∞ bis ∞), dort ist x = x\* fest, also J̃ = δz̃ und ỹ' = −rỹ + δz̃, z̃' = γỹ − ez̃. Diese Matrix ist stabil (Determinante L > 0). Eine für alle t ∈ ℝ beschränkte Lösung ist dann 0. ∎
 
-**Folgerung (nahe der Schwelle).** Halte alle Raten, die g_ij und eine Matrix W₁ mit Spektralradius 1 fest und setze W = R0·W₁. Dann gibt es R_c > 1, sodass für 1 < R0 < R_c jede Lösung mit Infektion ins Gleichgewicht läuft, ohne jede Ordnung der Sterberaten.
+**Folgerung (nahe der Schwelle).** Halte alle Raten, die g_ij und eine Matrix W₁ fest, für die die Matrix x0_i (W₁)_ij/r_j den Spektralradius 1 hat, und setze W = R0·W₁. (W₁ gehört also zur Schwellenzahl 1, W zu R0.) Dann gibt es R_c > 1, sodass für 1 < R0 < R_c jede Lösung mit Infektion ins Gleichgewicht läuft, ohne jede Ordnung der Sterberaten.
 
 *Beweis.* Es ist x\* ≤ x0, also P ≥ μS/(a x0) = M/(ae). (B) gilt daher, sobald F\* < 2ε·min(1, M/(ae)) in jeder offenen Stadt ist, und das ist eine feste Zahl. (Für P ≥ 1 ist ε(1 + P) ≥ 2ε und 2(ε − a + aP) ≥ 2ε.) Zu zeigen ist F\* → 0.
 Im Gleichgewicht ist x\* = x0 − Ty\* mit T > 0. Mit c aus Satz 1 ist Σ c r y\* = Σ c x\*F\* ≤ R0 Σ c r y\* − Σ c T y\*F\*, und F\* = ry\*/x\* ≥ ry\*/x0. Mit ϑ = min T_i/x0_i > 0 folgt ϑ Σ c r y\*² ≤ (R0 − 1) Σ c r y\*,
@@ -186,16 +188,18 @@ Ungleichung F\* < 2μS/x\* folgt daraus. Mit x\*F\* = J\* = μS(1 − x\*) + δz
 | `check.py one`: V' aus Satz 3, alle Städte offen mit (B) | nie > 0 | S mal 0,1: meist > 0 |
 | `check.py sim`: Simulation mit beliebigen Raten, auch ohne (K) und (B) | alle laufen ins vorhergesagte Gleichgewicht | keine |
 
-Bei `check.py` ist ω = 0, weil V dort als Funktion des Zustands gerechnet wird. Das geht, wenn (2) umkehrbar ist, fast entartete Fälle lässt das Programm weg. Geschlossene und gemischte Netze sind nicht numerisch geprüft. Knicke in g auch nicht.
+Bei `check.py` ist ω = 0, weil V dort als Funktion des Zustands gerechnet wird. Das geht, wenn (2) umkehrbar ist, fast entartete Fälle lässt das Programm weg. `sim` lässt außerdem Netze mit |R0 − 1| < 0,03 weg und startet nicht gezielt nahe y = 0.
+Geschlossene und gemischte Netze und Knicke in g kommen in diesen Läufen nicht vor. [P], Abschnitt 4, prüft mit eigenen Programmen auch ω ≠ 0, R0 = 1, winzige y am Start, geschlossene und gemischte Netze und Knicke, dazu mit Kontrollen: kein Verstoß.
 
 ## 6. Warum die Methode bei R0 > 1 nicht für alle Raten reichen kann
 
-[H] und Satz 3 brauchen je Stadt eine Funktion V_i(x, y, z) mit V_i' ≤ J\*(h(φ) − h(v)) **für jeden** Ansteckungsdruck φ(t) von außen. Über eine Periode gemittelt hieße das: Mittel von h(φ) ≥ Mittel von h(v).
+[H] braucht je Stadt eine Funktion V_i(x, y, z), lokal Lipschitz, mit V_i' ≤ J\*(h(φ) − h(v)) **für jeden** Ansteckungsdruck φ(t) von außen. Bei periodischem φ und periodischem Verlauf heißt das, über eine Periode gemittelt: Mittel von h(φ) ≥ Mittel von h(v).
+Satz 3 benutzt etwas mehr: V_i hängt auch an der Hilfsgröße ξ, und rechts steht zusätzlich θ(t). Das hilft hier nicht. ξ bleibt beschränkt, also auch V_i, und θ ist integrierbar. Im Mittel über lange Zeit folgt dieselbe Ungleichung.
 
-**Beispiel** (`limit.py`, zwei Rechenwege, Gleitkomma): μS = 0,01, μI = μR = 0,00001, γ = δ = 1, ν = 0, x\* = 0,2. Empfängliche sterben hier tausendmal so schnell wie die anderen. Der Druck ist 50 Zeiteinheiten lang φ = 1, dann 10 lang φ = 0,001, und so weiter.
-Dann ist das Mittel von h(φ) etwa 0,98 und das von h(v) etwa 2,36. **Eine solche Funktion V_i gibt es für diese Stadt also nicht**, egal wie kompliziert. Das ist kein Gegenbeispiel zum Satz: Ein Netz, das diesen Druck selbst erzeugt, ist damit nicht gefunden.
+**Beispiel** (`limit.py`, zwei Rechenwege, Gleitkomma; in [P] mit Intervallrechnung streng nachgewiesen): μS = 0,01, μI = μR = 0,00001, γ = δ = 1, ν = 0, x\* = 0,2. Empfängliche sterben hier tausendmal so schnell wie die anderen. Der Druck ist 50 Zeiteinheiten lang φ = 1, dann 10 lang φ = 0,001, und so weiter.
+Dann ist das Mittel von h(φ) etwa 0,98 und das von h(v) etwa 2,36. **Eine solche Funktion V_i gibt es für diese Stadt also nicht**, egal wie kompliziert, auch nicht mit ξ und θ. Das ist kein Gegenbeispiel zum Satz: Ein Netz, das diesen Druck selbst erzeugt, ist damit nicht gefunden.
 
-Zwischen (K), (B) und solchen Beispielen liegt ein breiter Bereich. Dort fand eine lineare Optimierung meist passende Funktionen G(x) + G(y) + quadratische Form in x + y und z (`versuche/ohne-ordnung.md`).
+Was zwischen (K), (B) und solchen Beispielen gilt, ist offen.
 
 ## 7. Schwache Stellen
 
