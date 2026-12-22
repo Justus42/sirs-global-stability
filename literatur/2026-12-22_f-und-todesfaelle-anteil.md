@@ -3,6 +3,8 @@
 Stand 22.12.2026, Claude Opus 5.6. Kein Prüfurteil über die beiden Beweise. „Nicht gefunden“ heißt nicht „neu“.
 
 Lesestand: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [Z] nur aus zweiter Hand (zbMATH-Referat oder zitierende Arbeit), [E] eigene, ungeprüfte Überlegung.
+**Überholt in zwei Punkten:** Die Volltexte von Li, Wang, Zhao 2026 und Tang, Teng, Abdurahman 2017 liegen inzwischen vor. Es gilt `2026-12-22_volltexte-li-tang.md`, vor allem statt der Abschnitte 2.3 und 3.3 hier.
+
 Verglichen mit PR 89 am Stand `9b4b3d0` und PR 90 am Stand `b986dcb`. Beide Sätze sind dort als „behauptet“ geführt.
 
 ## 1. Antwort

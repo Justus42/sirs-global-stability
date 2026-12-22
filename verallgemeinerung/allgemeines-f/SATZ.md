@@ -1,7 +1,7 @@
 # Beliebige Abhängigkeit von den Empfänglichen: die offene Frage von Tang, Teng, Jiang
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine andere Sitzung hat ihn am Stand `a3e7d72` gelesen: bestanden, acht kleine Befunde (Pull Request 91, `pruefungen/pr-089.md`).
-Sie sind danach eingearbeitet, vor allem in Schritt 2 und Schritt 6 (iii). Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 6).
+Sie sind danach eingearbeitet, vor allem in Schritt 2 und Schritt 6 (iii). Kein Mathematiker hat das gelesen. Neuheit ist **nicht** geprüft (Abschnitt 6, nach der Prüfung um Literatur ergänzt).
 Baut auf `verallgemeinerung/saettigung/SATZ.md` auf, hier **[S]**. Benutzt daraus Ungleichung (1), Satz 5(a) (nur: genau ein endemisches Gleichgewicht) und Punkt (i) im Schluss von Abschnitt 6b.
 Satz 5(a) steht dort für g_j und a > 0. Der Beweis (steigende Abbildung Φ mit Φ(tF) > tΦ(F)) gilt wörtlich für g_ij und, mit T = 1/γ + 1/δ, für a = 0.
 
@@ -15,7 +15,7 @@ Tang, Teng und Jiang (Taiwanese J. Math. 19, 2015, S. 1530, Remark 3) fragen, ob
 | Geschlossene Städte ohne Geburten und Todesfälle (Grundmodell von Gatti und Como mit f(S) statt S) | **Ja** (Teil 1). Bei Tang, Teng, Jiang nicht enthalten |
 | **Verschiedene Sterberaten** mit (6), jedes steigende f | **Ja, wenn die Raten (D) erfüllen** (Teil 2). **Sonst offen** |
 | Verschiedene Sterberaten mit (6), f(S) = S | Ja, wenn δ > 0 in jeder Stadt: schon in `hauptsatz/SATZ.md`, auch in Lean (`HAUPTSATZ_LEAN.md`, Status dort „behauptet“) |
-| Ohne (6) | Ja unter (A) und (D), **sonst offen** |
+| Ohne (6) | Ja unter (A) und (D), **sonst offen**. Ausnahme: für eine Stadt mit f(S) = S schon bekannt (Abschnitt 6) |
 | Gegenbeispiel unter (H) | Keines gefunden (Abschnitt 5) |
 
 **Remark 3 ist damit für gleiche Sterberaten ganz bejaht, für verschiedene nur zum Teil.** (D) ist streng: Bei 80 Jahren Leben, einer Woche Krankheit und einem Jahr Immunität erlaubt (D) eine zusätzliche Sterblichkeit von etwa 0,016 % der Infizierten,
@@ -179,6 +179,10 @@ Instabile Gleichgewichte sind schon durch [S], Satz 5(a), ausgeschlossen, darum 
 
 - **Seit 2015:** Zwei weitere Websuchen und die vier bei Semantic Scholar gelisteten zitierenden Arbeiten (Titel und Abstracts, 22.12.2026) ergaben keine Antwort auf Remark 3. Das ist dünn. MathSciNet, zbMATH und Google Scholar sind nicht durchsucht.
 - **Ungelesen und möglicherweise vorwegnehmend:** Luo, Zhang, Teng, Zheng 2021 (`literatur/2026-12-22_luo-2021.md`). Teng ist Mitautor beider Arbeiten.
+- **Eine Stadt: Tang, Teng, Abdurahman 2017** (Bull. Malays. Math. Sci. Soc. 40, 237–258, doi 10.1007/s40840-016-0315-5) [Volltext]. Modell mit βf(S)g(I), drei Sterberaten und Impfung mit Rate η. Einzelheiten in `literatur/2026-12-22_volltexte-li-tang.md`.
+  - *f(S) = S, Corollary 3.1:* globale Stabilität für R0 ≤ 1 und R0 > 1, wenn (d₁ + d₃)γ > (d₂ + d₃)η ist. Ohne Impfung ist das immer erfüllt. Der Beweis braucht δ > 0. (6) wird **nicht** verlangt, (A) und (D) auch nicht. Für eine Stadt mit f(S) = S ist dieser Fall also bekannt.
+  - *Allgemeines f, Theorem 3.2:* nur unter einer Bedingung (H₃) an die Steigungen von f. Sie schließt aus, dass f irgendwo beliebig flach wird [eigene Überlegung]. Teil 1 hier kommt bei gleichen Sterberaten und ohne Impfung ohne (H₃) aus.
+  - *Dort als offen genannt* (Remark 3.9 und S. 20): ob (H₁), also nur Monotonie von f, g und I/g, für das ganze Modell reicht. Der Satz hier beantwortet das für eine Stadt **nur** bei R0 > 1, ohne Impfung und unter (A) und (D). Bei gleichen Sterberaten ist das für eine Stadt nichts Neues, siehe den nächsten Punkt.
 - **Eine Stadt, gleiche Sterberaten** ist bekannt (Korobeinikov und Maini 2005, siehe [S], Abschnitt 8). Ob die Funktion V ohne Glied für die Immunen irgendwo steht, habe ich nicht gesucht. Sie ist so einfach, dass man damit rechnen muss.
 
 ## 7. Schwache Stellen

@@ -1,7 +1,8 @@
 # Todesfälle durch die Krankheit, Ansteckung nach Anteil: Jeder Verlauf läuft ins Gleichgewicht
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Ein Prüfer (Claude Opus 5.6 in anderer Sitzung) hat ihn am Stand `b986dcb` gelesen: Hauptsatz bestanden, in Abschnitt 6 fehlten Voraussetzungen (`pruefungen/pr-090.md`).
-Seine Hinweise sind danach eingearbeitet. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft (Abschnitt 7).
+Seine Hinweise sind danach eingearbeitet. Kein Mathematiker hat das gelesen. Für eine einzelne Stadt ist der Satz sehr wahrscheinlich bekannt, für Netze ist kein Beweis gefunden (Abschnitt 7).
+Nach der Prüfung geändert: nur Angaben zur Literatur (Abschnitte 1, 6, 7 und 9), nicht der Beweis.
 Exakt nachgerechnet sind nur die Ableitungsformeln (6), (8) und (9). Rechnungen in Gleitkomma sind Hinweise, keine Belege.
 
 ## 1. Antwort
@@ -24,6 +25,7 @@ Es gibt keine Zusatzbedingung an d, an die Raten oder an das Netz. Eine einzelne
 Nicht abgedeckt: δ = 0, eigene Sterberate der Immunen, Wanderung, Latenzzeit.
 
 **Nebenergebnis (Abschnitt 6):** Im Modell mit Geburten b_i N_i (Modell B, mit eigener Definition von R0) wird die Bedingung d_i ≤ b_i ersetzt durch die schwächere d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)).
+Das zählt nur für Netze. Für eine einzelne Stadt gilt die Aussage nach der Literatur ohne jede solche Bedingung.
 
 ## 2. Bezeichnungen
 
@@ -162,20 +164,26 @@ D = b h(1/σ) + δρ*[ h(1/σ) + (1 − s)(κ − 1)(1/σ − 1/κ) ] + m s* h(�
 *Beweis.* e ≥ δi* ist die Bedingung mit δ(1 − i*). Für m ≥ 0 ist damit D ≥ 0. Für −b ≤ m < 0 genügt s* h(σ) ≤ h(1/σ) für 0 < σ ≤ 1/s*. Für σ ≤ 1 gilt h(σ) ≤ h(1/σ). Für σ ≥ 1 ist s* ≤ 1/σ, und
 φ(σ) = h(1/σ) − h(σ)/σ hat φ(1) = 0 und φ' = h(σ)/σ² ≥ 0. D = 0 verlangt, dass die zweite Klammer null ist, also σ = κ = 1. Schluss wie in Schritt 5. ∎
 
-Immer gilt d i* < b + δ. Offen bleibt also der Bereich zwischen der Bedingung und dieser Grenze.
+**Eine einzelne Stadt braucht die Bedingung nicht.** Das ist bekannt, nicht hier bewiesen: Razvan 2001, arXiv math/0009223, Theorem 3.6 [V, ausgelesener Text] zeigt für die Anteile, dass bei R0 ≤ 1 die Infektion verschwindet und bei R0 > 1 jeder Verlauf mit
+Infizierten in das eine Gleichgewicht läuft. Unser Modell B mit einer Stadt ist dort der Fall b_0 = b_1 = b_2 = b, β_1 = β_2 = 0, ε_1 = d, ε_2 = 0, mit demselben R0 = W/(γ + d + b). Dieser Fall geht auf Busenberg und van den Driessche 1990 zurück [Z].
+Der Beweis dort schließt Kreisläufe in der Ebene aus und überträgt sich nicht unmittelbar auf Netze.
+
+**Offen bleibt nur das Netz mit mindestens zwei Städten.** Immer gilt d i* < b + δ, offen ist dort also der Bereich zwischen der Bedingung und dieser Grenze.
 
 ## 7. Was bekannt ist
 
-Kurze Suche mit Websuche und alphaXiv, kein MathSciNet, zbMATH oder Google Scholar. [A] nur Abstract oder Suchauszug.
+Nachgetragen am 22.12.2026 aus `literatur/2026-12-22_volltexte-li-tang.md` und `literatur/2026-12-22_f-und-todesfaelle-anteil.md`. [V] Volltext, [A] nur Abstract oder Suchauszug, [Z] aus zweiter Hand. Kein MathSciNet, kein Google Scholar.
 
-- **Eine Stadt: Vargas-De-León 2011** (Chaos Solitons Fractals 44, 1106–1110) [A]. Dasselbe Modell für eine Stadt. Globale Stabilität für SIRS laut Auszug „under a condition of parameters“. Die Highlights sprechen laut Suchauszug
-  von einer teilweisen Antwort auf ein offenes Problem. Die Bedingung selbst konnte ich nicht lesen, ebenso wenig, ob das Problem seitdem gelöst wurde. Drei Suchen fanden keine Folgearbeit dazu.
+- **Eine Stadt, Hauptsatz: sehr wahrscheinlich seit 2004 bekannt.** Chen Junjie 2004 (Appl. Math. J. Chinese Univ. Ser. B 19, 101–108, doi 10.1007/s11766-004-0027-8) [A, **Volltext liegt nicht vor**]: feste Zuwanderung, oberhalb der Schwelle globale Stabilität
+  auch für Ansteckung nach Anteil. Dass Tod durch die Krankheit enthalten ist, steht in einer zitierenden Arbeit [Z]. Ob Chen Bedingungen an die Raten stellt, ist nicht geklärt. **Für eine Stadt wird hier keine Neuheit behauptet.**
+- **Eine Stadt, unter Bedingung:** Vargas-De-León 2011 (Chaos Solitons Fractals 44, 1106–1110). Nach Tang, Teng, Abdurahman 2017, S. 2 [Z], ist es dasselbe Modell, und die Bedingung lautet in unseren Bezeichnungen d ≤ μ + 2δ.
+- **Eine Stadt, Geburten b·N (Modell B): bekannt, ohne Zusatzbedingung.** Busenberg und van den Driessche 1990 (J. Math. Biol. 28, 257–270, doi 10.1007/BF00178776) [Z], verallgemeinert von Razvan 2001, arXiv math/0009223, Theorem 3.6 [V]. Siehe Abschnitt 6.
 - **Eine Stadt, Ansteckung nach Anzahl:** Thieme und van den Driessche 1999, Theorem 5.1 (Autorenfassung, ausgelesener Text) zeigen dort die globale Stabilität ohne Zusatzbedingung. Sie setzen das Massenwirkungsgesetz voraus,
   **unser Fall mit Anteilen ist dort nicht enthalten**. Ihr Weg (Reduktion auf eine Integralgleichung für I) braucht, dass y'/y linear in den Anzahlen ist.
-- **Mena-Lorca und Hethcote 1992** (J. Math. Biol. 30, 693–716) [A], vermutlich die Quelle des Problems. Nicht gelesen.
-- **Viele Städte, Anteil und Todesfälle zugleich:** keine Arbeit gefunden. „Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor“ (2026, doi 10.1007/s12190-026-02864-2) konnte ich nicht lesen. **Sie könnte
-  den Satz ganz oder teilweise enthalten.**
-- Eine einzelne Stadt könnte auch mit anderen Methoden erledigt sein, zum Beispiel über dreidimensionale kompetitive Systeme. Danach habe ich nicht gezielt gesucht.
+- **Mena-Lorca und Hethcote 1992** (J. Math. Biol. 30, 693–716), nicht gelesen. Nach Tang, Teng, Abdurahman 2017 [Z] geht es dort um lokale und globale Stabilität bei beiden Arten der Ansteckung.
+- **Viele Städte, Anteil und Todesfälle zugleich: kein Beweis gefunden.** Am nächsten kommen Li, Wang, Zhao 2026 (doi 10.1007/s12190-026-02864-2) [V]. Sie beweisen die globale Stabilität bei R0 > 1 **nur ohne Todesfälle** und auch dann nur unter Bedingungen (Theorem 4 bis 6).
+  Den Fall mit Todesfällen nennen sie als Grenze ihrer Arbeit (S. 37). **Unser Satz beantwortet das nicht:** Dort hängen die Kontakte zwischen den Gruppen selbst von allen N_k ab, hier ist W fest. Beide Modelle stimmen mit Todesfällen nur überein, wenn die Gruppen
+  gar keinen Kontakt zueinander haben, also eine Stadt für sich.
 
 ## 8. Nachgerechnet, mit Kontrollen
 
@@ -197,6 +205,6 @@ Formel (8) ist an 40 zufälligen rationalen Punkten exakt bestätigt, vom Prüfe
 
 1. Gelesen hat den Beweis nur ein Prüfer desselben Modells, das kann dieselben blinden Flecken haben. Beim nächsten Lesen zuerst angreifen: (3) mit der Behauptung L(ρ_0(S) − ρ) ≥ 0 an den Rändern, Schritt 4, dann Schritt 6.
 2. Benutzt, nicht bewiesen: Existenz und Eindeutigkeit der Lösungen, Perron-Frobenius, der Fixpunktsatz in Schritt 1, der Satz von Lyapunov.
-3. Dass für eine Stadt lange nur ein Teilergebnis bekannt war, ist ein Grund, besonders misstrauisch zu prüfen.
+3. Vargas-De-León nannte 2011 für eine Stadt nur ein Teilergebnis, Chen hatte 2004 laut Abstract schon mehr. Bis Chens Volltext vorliegt, ist nicht klar, was für eine Stadt genau bewiesen war.
 4. Lean: gut geeignet, aber erst nach dem Literaturbericht. Der Kern ist eine rationale Identität und eine Ungleichung mit zwei Quadraten. Aufwendiger sind das Integral über ρ_0 und Städte mit d = 0.
-5. Offen: δ = 0, eigene Sterberate der Immunen, Modell B im Restbereich.
+5. Offen: δ = 0, eigene Sterberate der Immunen, Modell B im Restbereich bei mindestens zwei Städten.
