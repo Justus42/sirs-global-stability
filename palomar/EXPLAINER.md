@@ -247,7 +247,7 @@ The main work was done by AI models.
   summary.
 - **GPT 6.2 Sol** (OpenAI): the other literature report. Both reports served as pointers and were checked against the
   original papers where these could be read.
-- **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers decided on goals
+- **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. According to the project's records, no idea for a proof came from the maintainer.
 
 ## References
