@@ -9,11 +9,13 @@ Ja, die Folgerung gelingt in Lean, ohne versteckte Annahme. **Zwei Städte, W ni
 Städten δ_i ≥ ¾ γ_i: Dann gibt es genau ein endemisches Gleichgewicht, und jeder zulässige Start mit y ≠ 0 läuft dorthin.** Es genügt, wenn
 anfangs nur eine Stadt infiziert ist. Dass es zu jedem zulässigen Start eine Lösung für alle Zeiten gibt, ist mitbewiesen.
 
-Das ist die Aussage der Vermutung für diese Raten, nicht für alle. Alle Schritte außer der Bedingung an die Raten gelten für beliebig viele Städte.
+Das ist die Aussage der Vermutung für diese Raten, nicht für alle. Die Sätze 1 bis 5 gelten für beliebig viele Städte. Nur für zwei Städte
+bewiesen ist, dass aus der Bedingung an die Raten V' < 0 folgt.
 
 ## Begriffe
 
-- **Gültige Raten:** W nichtnegativ und irreduzibel, alle γ_i > 0 und δ_i > 0.
+- **Gültige Raten:** W nichtnegativ und irreduzibel, alle γ_i > 0 und δ_i > 0. Bei einer einzigen Stadt heißt irreduzibel hier W_11 > 0.
+- **R0:** Spektralradius von diag(γ)^(-1) W, also der größte Betrag eines komplexen Eigenwerts.
 - **Zulässig:** x_i, y_i, z_i ≥ 0 in jeder Stadt; x_i ist als 1 − y_i − z_i definiert.
 - **Lösung:** erfüllt die Modellgleichungen zu jeder Zeit t ≥ 0 (bei t = 0 einseitig abgeleitet). Zulässig zu bleiben gehört **nicht** zum
   Begriff, sondern ist Satz 1.
@@ -80,7 +82,7 @@ unendlich wird, wie beim gekoppelten Logarithmus, passt „zulässig und y ≠ 0
 - **Raten außerhalb der Bedingungen:** nichts bewiesen. Die Vermutung für zwei Städte ist damit nicht entschieden.
 - **Eindeutigkeit des Gleichgewichts** folgt hier nur dort, wo Konvergenz bewiesen ist. Ein allgemeiner Satz fehlt auf diesem Zweig.
 - **Neuheit ungeprüft.** Für schnellen Immunitätsverlust gibt es möglicherweise Vorläufer, siehe Bericht des Gegenspielers zu Runde 2 (Pull Request 12).
-- R0 ≤ 1 (die Infektion stirbt aus) ist nicht behandelt und gehört nicht zur Vermutung.
+- Der Fall R0 ≤ 1 ist nicht behandelt, dazu wird hier nichts behauptet. Er gehört nicht zur Vermutung.
 
 ## Lean
 

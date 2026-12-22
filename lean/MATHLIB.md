@@ -8,8 +8,9 @@ Stand: Mathlib v4.37.1 (Commit `58f6e1a`), Quelltext durchsucht am 22.12.2026. P
 Modell und Vermutung lassen sich sauber formulieren (`SIRS/Model.lean`). Für den Schritt von „V sinkt“ zu
 „jeder Verlauf läuft ins Gleichgewicht“ fehlt in Mathlib kein tiefes Gebiet, aber mehrere Standardsätze:
 LaSalle, Fortsetzung für alle Zeiten auf einer kompakten Menge und Invarianz des Zustandsraums.
-Sinkt V **strikt** (V' < 0 außer im Gleichgewicht), wird LaSalle voraussichtlich nicht gebraucht. Deshalb gibt
-es in `SIRS/Lyapunov.lean` zwei Aussagen: `VNonincreasing` und `VStrictlyDecreasing`.
+Was dieses Projekt davon braucht, steht inzwischen in `SIRS/Dynamics/` (siehe unten; Klartext und Status in
+`stufe1/konvergenz/SATZ.md`). Sinkt V **strikt** (V' < 0 außer im Gleichgewicht), wird LaSalle dafür nicht gebraucht. Deshalb
+gibt es in `SIRS/Lyapunov.lean` zwei Aussagen: `VNonincreasing` und `VStrictlyDecreasing`.
 
 ## Bestand
 
@@ -28,25 +29,30 @@ es in `SIRS/Lyapunov.lean` zwei Aussagen: `VNonincreasing` und `VStrictlyDecreas
 | Spektralradius | `Analysis/Normed/Algebra/Spectrum.lean` (`spectralRadius`), Gelfand-Formel `Analysis/Normed/Algebra/GelfandFormula.lean:128` | – |
 | Perron-Frobenius | nur als Schlagwort in `Irreducible/Defs.lean:68` | Satz selbst: positiver Eigenvektor zum Spektralradius, einfacher Eigenwert. Auch Brouwers Fixpunktsatz wurde nicht gefunden |
 
-## Lücken auf dem Weg zur Konvergenz
+## Der Weg zur Konvergenz: was im Repo steht und was fehlt
 
-1. **Zustandsraum invariant:** Aus einem zulässigen Start folgt x, y, z ≥ 0 für alle t ≥ 0. Noch nicht bewiesen.
-2. **Existenz für alle Zeiten:** als `GlobalExistence` nur *formuliert*. `GloballyStable` spricht über
-   gegebene Lösungen und wäre ohne Punkt 2 schwächer, als die Vermutung klingt. Wer ein Hauptergebnis
-   meldet, muss `GlobalExistence` mitbeweisen oder offen nennen.
-3. **Infektion überall:** Ist y(0) ≠ 0, dann sind alle y_i(t) > 0 für t > 0 (nutzt Irreduzibilität). V ist
-   nur dort sinnvoll. Achtung: In Lean ist `log 0 = 0`, V sähe bei y_i = 0 also harmlos endlich aus.
+Alles für beliebig viele Städte, Dateien in `SIRS/Dynamics/`.
+
+1. **Zustandsraum invariant:** Aus einem zulässigen Start folgt x, y, z ≥ 0 für alle t ≥ 0.
+   In Lean: `Params.IsSolution.admissible` (`Existence.lean`).
+2. **Existenz für alle Zeiten:** `GlobalExistence` steht für alle nichtnegativen Raten in Lean
+   (`Params.globalExistence`), dazu die Eindeutigkeit (`Params.IsSolution.eq_of_eq`), beides in `Existence.lean`.
+   `GloballyStable` spricht weiter nur über gegebene Lösungen. Wer ein Hauptergebnis meldet, nennt deshalb beides.
+3. **Infektion überall:** Ist y(0) ≠ 0, dann sind alle y_i(t) > 0 für t > 0 (nutzt Irreduzibilität).
+   In Lean: `Params.IsSolution.y_pos` (`Positivity.lean`). Das klassische V ist nur dort sinnvoll. Achtung:
+   In Lean ist `log 0 = 0`, V sähe bei y_i = 0 also harmlos endlich aus.
 4. **Von V zur Konvergenz:**
    - *V' < 0 außer im Gleichgewicht:* V wächst nahe y_i = 0 über alle Grenzen, der Verlauf bleibt also in einer
-     kompakten Menge mit y > 0. Dort genügt ein Kompaktheitsargument, ohne Fluss und ohne LaSalle.
+     kompakten Menge mit y > 0. Dort genügt ein Kompaktheitsargument, ohne Fluss und ohne LaSalle. In Lean:
+     `Params.tendsto_of_strictLyapunov` (`Convergence.lean`), für das klassische V `tendsto_of_VStrictlyDecreasing`
+     (`ClassicalV.lean`).
    - *Nur V' ≤ 0:* braucht LaSalle, also zusätzlich den Fluss auf dem Zustandsraum und die Untersuchung der
-     Menge V' = 0.
-5. **Gleichgewicht:** Existenz und Eindeutigkeit bei R0 > 1 sind Teil von `GloballyStable` und nicht bewiesen.
-   Der übliche Weg nutzt Perron-Frobenius. Bewiesen ist nur: Ist die Infektion irgendwo vorhanden, dann
-   überall (`IsEndemic.y_pos`).
+     Menge V' = 0. **Fehlt.**
+5. **Gleichgewicht:** Die Existenz bei R0 > 1 steht in Lean (`exists_isEndemic` in `Equilibrium.lean`), ohne
+   Perron-Frobenius und ohne Brouwer. Die Eindeutigkeit folgt bisher nur dort, wo die Konvergenz aller Lösungen gezeigt ist
+   (`globallyStable_of_tendsto` in `ClassicalV.lean`). Ein allgemeiner Satz dazu **fehlt**.
 
-Keine dieser Lücken steckt als Annahme in einem Satz. Die Punkte 1 bis 3 und der strikte Fall von 4 hängen
-nicht von der offenen Vermutung ab und lassen sich vorab beweisen.
+Keine der verbleibenden Lücken steckt als Annahme in einem Satz.
 
 ## Festlegungen bei der Formulierung
 
