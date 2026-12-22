@@ -1,7 +1,7 @@
 # Geburten und Latenzzeit in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
-Der Handbeweis steht in `erweiterung/SATZ.md` (Pull Request 35, ebenfalls behauptet).
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft**, Teil A mit Geburten in `pruefungen/pr-037.md`, Teil B mit Latenzzeit in `pruefungen/pr-037-latenzzeit.md`. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
+Der Handbeweis steht in `erweiterung/SATZ.md` (Pull Request 35, Status „behauptet“).
 
 ## A. SIRS mit Geburten und Todesfällen
 

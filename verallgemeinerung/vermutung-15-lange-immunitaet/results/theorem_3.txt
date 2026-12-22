@@ -1,0 +1,4 @@
+theorem, kappa <= gamma: V' > 0 in 0 of 1341, largest relative value -5.4e-08
+theorem, kappa > gamma: V' > 0 in 0 of 798, largest relative value -3.1e-07
+control: loss of immunity 10 to 45 times too fast: V' > 0 in 287 of 2139, largest relative value 2.7e-01
+control: weight eps/2: V' > 0 in 643 of 2139, largest relative value 5.9e-02
