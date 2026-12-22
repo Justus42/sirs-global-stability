@@ -34,6 +34,7 @@ import SIRS.TwoCity.CoupledConvergence
 import SIRS.Stages.Example
 import SIRS.FastWaning.Example
 import SIRS.Global.Example
+import SIRS.ImmuneStages.Example
 import SIRS.Threshold.Example
 import SIRS.Demography.Example
 import SIRS.Latency.Example
