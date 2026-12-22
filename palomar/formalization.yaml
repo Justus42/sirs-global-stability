@@ -14,7 +14,9 @@ project:
     one endemic equilibrium, it is stable, and every solution with an infection at the start converges to it.
     Existence and uniqueness of solutions are proved as well. The same theorem is proved for two richer
     models: with births and deaths, which contains the basic model as a special case, and with a latent period,
-    with or without births. No condition on the rates is needed. For each model a second theorem gives an
+    with or without births. No condition on the rates is needed. The models are deterministic, with
+    mass-action infection (possibly asymmetric between populations), no migration, no deaths from the disease and
+    constant population sizes. For each model a second theorem gives an
     explicit strict Lyapunov function, a weighted sum of terms q - q* - q* log(q/q*) over all groups. For the
     basic model, the case R0 <= 1 and, for R0 > 1, the existence, uniqueness and local stability of the endemic
     equilibrium were proved on paper by Gatti and Como (2026), who conjectured the convergence from every

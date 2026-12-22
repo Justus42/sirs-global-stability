@@ -22,11 +22,15 @@ recover at rate `γ i` and lose their immunity at rate `δ i`.
 2. *With births and deaths* (`SIRS.Demography.Params`): people are born and die at the same rate
    `μ i ≥ 0`. Everybody is born susceptible, and the disease does not kill.
 3. *With a latent period, births and deaths* (`SIRS.Latency.Params`): infected people first belong to a
-   fourth group `a i`, which is not yet infectious, and leave it at rate `α i`.
+   fourth state `a i`, which is not yet infectious, and leave it at rate `α i`.
 
 **The assumptions.** `W` is irreducible: the infection can travel from every city to every other one,
 possibly through other cities. The rates `γ i`, `δ i`, `α i` are positive. Nothing else is assumed: the
 rates may differ from city to city, and `W` need not be symmetric.
+
+**What is built into the models.** Infection is proportional to `x i * y j` (mass action, no saturation).
+Nobody moves between cities, the disease does not kill, and there is no chance. Birth and death rates agree
+in each city, so its size is constant and the fractions sum to `1`.
 
 **The results.** For each model there are two theorems.
 

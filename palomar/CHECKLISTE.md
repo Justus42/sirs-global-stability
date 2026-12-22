@@ -25,7 +25,7 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | **fehlt**, siehe Umbau |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 404 Zeilen. Erlaubt sind 1.000, **über den empfohlenen 300**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 408 Zeilen. Erlaubt sind 1.000, **über den empfohlenen 300**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | Entwurf, offene Stellen mit `TEMPLATE` markiert |
@@ -45,6 +45,20 @@ Sechs Sätze, je Modell zwei: das Schwellenverhalten und die Funktion V. Was „
   Beweisidee. Müsste gekürzt werden, dann zuerst `lyapunov`, weil `lyapunov_births` ihn enthält.
 - **V ist die einfachere Funktion** aus `erweiterung/SATZ.md` mit demselben Term in jeder Gruppe. Die alte mit z ln z kommt im Eintrag nicht mehr vor.
 - Ansteckung schon im ersten Stadium (Modell C) steht nicht im Eintrag, weil der Satz nur von Hand und nur unter einer Bedingung bewiesen ist.
+
+## Sagt der Lean-Text dasselbe wie der Klartext?
+
+Die Fragen kamen aus einem Gegenlesen der Kurzfassung durch Gemini, das den Lean-Text nicht kannte. Geantwortet habe ich, der Verfasser der Datei. Eine unabhängige Prüfung ersetzt das nicht.
+Zeilen beziehen sich auf `Challenge.lean`.
+
+| Frage | Antwort | Stelle |
+|---|---|---|
+| Ist R0 der Spektralradius der Next-Generation-Matrix, keine Ersatzgröße? | **Ja**, über den komplexen Zahlen. Im Grundmodell steht W_ij/γ_i wie bei Gatti und Como statt W_ij/γ_j. Beide Matrizen haben denselben Spektralradius, in Lean bewiesen (`Demography.Params.R0_of_μ_eq_zero`, PR 37) | `R0`: 183, 268, 381; `nextGen`: 251, 360 |
+| Darf die Ansteckungsmatrix beliebig unsymmetrisch sein? | **Ja.** Verlangt wird nur: keine negativen Einträge und ein Weg von jeder Stadt zu jeder. Die ausgeglichenen Gewichte c im Satz über V sind Ergebnis, nicht Voraussetzung | `W`: 133, 306; `Valid`: 143, 318 |
+| Sind alle Raten je Stadt verschieden und unabhängig voneinander? | **Ja**, jede ist eine eigene Funktion der Stadt. Verlangt wird nur α, γ, δ > 0 und μ ≥ 0. **Aber:** Geburten- und Sterberate einer Stadt sind dieselbe Größe μ | 135, 137, 237, 308 bis 314 |
+| Ist die Gesamtzahl je Stadt frei? | **Nein.** Gerechnet wird mit Anteilen, x ist als 1 minus die übrigen definiert, die Summe ist also immer 1. Eine Stadt mit veränderlicher Größe ist nicht erfasst. Das steht jetzt in allen Texten | `x`: 162, 342 |
+| Welcher Start genügt bei Latenzzeit? | Eine Stadt mit latent Angesteckten **oder** Ansteckenden | `infected`: 351 |
+| Fällt V streng oder nur „nie größer“? | **Streng**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist. LaSalle wird nicht gebraucht | `StrictLyapunov`, benutzt in 217, 284, 397 |
 
 ## Getestet
 
