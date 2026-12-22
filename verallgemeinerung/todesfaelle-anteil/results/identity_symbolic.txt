@@ -1,0 +1,7 @@
+identity (9), births: True
+coefficient of F vanishes: True
+coefficient of R vanishes: True
+coefficient of lnsi vanishes: True
+coefficient of lnw vanishes: True
+coefficient of lnF vanishes: True
+rest vanishes: True
