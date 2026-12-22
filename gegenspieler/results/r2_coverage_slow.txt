@@ -1,0 +1,1 @@
+slow      n 2000 residual 4.4e-16 control 300/300 | PR10: B0 0 B 12 (first 500: B 3, form 13) | PR9: Q 242 3/4 0 delta>gamma 0 | B without Q 12 union 254 | B and not both cities endemic alone 9 | Q not both alone 161

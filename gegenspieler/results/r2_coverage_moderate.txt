@@ -1,0 +1,1 @@
+moderate  n 2000 residual 5.6e-16 control 300/300 | PR10: B0 0 B 775 (first 500: B 208, form 279) | PR9: Q 1593 3/4 679 delta>gamma 555 | B without Q 185 union 1778 | B and not both cities endemic alone 535 | Q not both alone 1102
