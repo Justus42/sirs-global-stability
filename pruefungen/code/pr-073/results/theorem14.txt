@@ -1,0 +1,9 @@
+off-diagonal entries of B:
+  row 1 [0, 0, R*gamma/S]
+  row 2 [I*c*delta_I/R, I*S*beta_I*c/A, I*beta_I*c]
+  row 3 [-A*delta_A/R, A*alpha/(I*c), -A*beta_A]
+  row 4 [S*nu/R, 0, S*(A*beta_A + I*beta_I)/A]
+row 1 slack beta_A*(1 - S) + mu + mu/S (difference to recomputed slack: 0 )
+row 2 slack (1 - c)*(I*beta_I + I*S*beta_I/A) + c*(A*delta_A + S*nu)/R (difference to recomputed slack: 0 )
+row 3 slack (I*delta_I + S*nu)/R (difference to recomputed slack: 0 )
+row 4 slack beta_A*(1 - S) + (A*delta_A + I*delta_I)/R (difference to recomputed slack: 0 )
