@@ -1,7 +1,7 @@
 # Zwei ansteckende Stadien in Lean
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
-Der Handbeweis für R0 > 1 steht in `verallgemeinerung/infektionsverlauf/SATZ.md`, Typ I (Pull Request 46, ebenfalls behauptet).
+Der Handbeweis für R0 > 1 steht in `verallgemeinerung/infektionsverlauf/SATZ.md`, Typ I (Pull Request 46, Status ebenfalls behauptet, Prüfbericht in `pruefungen/pr-046.md`, Pull Request 50).
 
 ## Satz
 
@@ -19,6 +19,9 @@ z_i' = κ_i a_i + γ_i y_i − (δ_i + μ_i) z_i
 ```
 
 μ_i ist Geburten- und Sterberate zugleich. Alle Neugeborenen sind empfänglich, die Krankheit tötet nicht.
+
+**Was „zwei Stadien“ hier heißt:** **Jede** Infektion beginnt im ersten Stadium, und vom zweiten führt kein Weg zurück ins erste. Verläufe, bei denen ein Teil der Angesteckten gleich im zweiten Stadium
+beginnt oder zwischen den Stadien hin und her wechselt, sind **nicht** erfasst.
 
 Voraussetzungen, mehr nicht:
 
@@ -92,6 +95,7 @@ Die Formel für V' steht in `TwoStage.Vdot_eq`.
 
 Abweichungen vom Handbeweis:
 
+- **Positivität** ist ein eigener, vollständiger Schritt (`inner_of_infected`). Im Handbeweis ist sie nur knapp begründet (Befund 3 des Prüfberichts).
 - **Kein LaSalle.** Im Handbeweis kommt y in V nicht vor, wenn κ = γ ist und das zweite Stadium niemanden ansteckt. V' kann dann auch außerhalb des Gleichgewichts null sein. Hier sorgt η dafür, dass V' < 0 ist.
 - Die Abschätzung des Logarithmusglieds geht Summand für Summand, nicht über das Mittel j/ε. Die Konkavität des Logarithmus wird dort nicht gebraucht.
 - Im Fall T > 0 läuft E > 0 über 2 ln(1 + t) < 1 + t − 1/(1 + t).

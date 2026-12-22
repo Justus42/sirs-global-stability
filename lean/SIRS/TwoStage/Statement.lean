@@ -13,6 +13,7 @@ rates. For cities `i` with fractions `x i` (susceptible), `a i`, `y i`, `z i` (i
   `y i' = α i * a i - (γ i + μ i) * y i`
   `z i' = κ i * a i + γ i * y i - (δ i + μ i) * z i`
 
+Every infection starts in the first stage, and nobody returns from the second stage to the first.
 Everybody is born susceptible, and the disease does not kill. The only condition on the rates apart
 from signs is `κ i ≤ γ i`: direct recovery from the first stage is at most as fast as recovery from
 the second one. For `WA = 0` and `κ = 0` this is the model with a latent period of
