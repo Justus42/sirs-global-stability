@@ -1,0 +1,1 @@
+one no_cap: 6433399 evaluations, NEGATIVE, relative size -inf at [1.3946, 1.6136, -3.5099, 3.6261, 4.5058, -3.0883, 4.9423, 2.5434, 2.2221]

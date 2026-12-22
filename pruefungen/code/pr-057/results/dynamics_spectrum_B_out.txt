@@ -1,0 +1,1 @@
+spectrum B_out: 25000 networks, eigenvalue with positive real part in 0, largest real part / norm -9.68e-08

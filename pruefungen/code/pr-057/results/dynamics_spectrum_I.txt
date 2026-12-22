@@ -1,0 +1,1 @@
+spectrum I: 25000 networks, eigenvalue with positive real part in 0, largest real part / norm -8.73e-08

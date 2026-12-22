@@ -1,0 +1,1 @@
+run I: 90 networks, not at the equilibrium: 0 (integrator failures 0), largest final distance 2.0e-09
