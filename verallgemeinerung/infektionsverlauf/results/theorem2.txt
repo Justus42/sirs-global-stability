@@ -1,0 +1,5 @@
+Theorem 2: networks with V' > 0 / states / 0 548080 largest scaled V' -1.2288983571161964e-13 formula error 3.4319531749902252e-12
+control, condition violated:               500 631054 largest scaled V' 742.8616965718724 formula error 0
+mixed with Theorem 1 cities:               0 811783 largest scaled V' -7.457831492779808e-12
+control, mixed, G(z) weight times 0.5:     27 811783 largest scaled V' 2.261050975679783
+SAIRS, kappa > gamma, 20000 cases: reduction error 1.5163981284910034e-15 | condition holds in 12923 | criteria disagree in 0

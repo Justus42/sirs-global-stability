@@ -1,0 +1,5 @@
+gamma=200, contacts split equally between the two cities: w1=104, w2=134909316480/1143300031 = 117.9999
+city 1 alone with all its contacts: R0=1.0400, roots with positive real part: 0
+city 2 alone with all its contacts: R0=1.1800, roots with positive real part: 0
+pair: R0=1.1100, y1+y2=5/15216, roots with positive real part: 2
+same pair, two stages with the same mean duration 3: roots with positive real part: 0

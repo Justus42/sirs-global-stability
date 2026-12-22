@@ -1,0 +1,1 @@
+net: 150 networks (147 cities with epsilon = 0), 6000 states, V' > 0 in 0, largest V'/size -1.13e-12

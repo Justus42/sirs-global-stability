@@ -1,0 +1,1 @@
+control: three stages, nu > 0, not one rate: R0 1.069, largest real part 0.0136, x keeps moving between 0.908 and 0.962 (x* = 0.935)

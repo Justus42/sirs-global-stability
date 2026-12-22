@@ -13,7 +13,8 @@ defaults:
     working-directory: lean
 
 jobs:
-  # Runs code from the proof files. Its verdict alone is worth nothing.
+  # First compares statements and proofs in a sandbox. Then runs code from the proof files; the verdict
+  # of that last step alone is worth nothing.
   build:
     name: Build
     runs-on: ubuntu-24.04
@@ -45,6 +46,28 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
 
+      # The sandbox of `lake comparator`: the version and checksum that Palomar uses. The meson options
+      # only leave out manuals and shell completion.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build pkg-config libcap-dev
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o bubblewrap.tar.xz \
+            https://github.com/containers/bubblewrap/releases/download/v0.12.0/bubblewrap-0.12.0.tar.xz
+          echo "9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314  bubblewrap.tar.xz" | sha256sum -c -
+          tar xJf bubblewrap.tar.xz
+          meson setup bwrap-build bubblewrap-0.12.0 -Dselinux=disabled -Dman=disabled -Dtests=false \
+            -Dbash_completion=disabled -Dzsh_completion=disabled
+          ninja -C bwrap-build
+          sudo install -m 0755 bwrap-build/bwrap /usr/local/bin/bwrap
+          # Ubuntu 24.04 forbids the user namespaces that the sandbox is made of.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # Before the next step: no code from a proof file has run on this machine outside the sandbox.
+      - name: Compare the statements with the proofs
+        run: scripts/check.sh compare
+
       - name: Build
         run: scripts/check.sh build
 
@@ -60,7 +83,7 @@ jobs:
     name: Build, axiom audit, controls
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - *checkout
       - *elan

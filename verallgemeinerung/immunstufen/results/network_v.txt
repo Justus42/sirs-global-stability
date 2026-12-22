@@ -1,0 +1,1 @@
+two stages, dV/dt: 0 violations in 400 networks x 200 states, largest dV/dt / size -7.24e-04

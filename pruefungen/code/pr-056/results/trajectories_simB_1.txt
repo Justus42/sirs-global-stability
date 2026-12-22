@@ -1,0 +1,7 @@
+/home/user/sirs-global-stability/pruefungen/code/pr-056/net.py:23: RuntimeWarning: overflow encountered in multiply
+  J = x * (I @ s.W.T)
+/home/user/sirs-global-stability/pruefungen/code/pr-056/net.py:25: RuntimeWarning: invalid value encountered in multiply
+  J[:, s.city] * s.b + I @ s.T - I * s.out)
+/home/user/sirs-global-stability/pruefungen/code/pr-056/net.py:25: RuntimeWarning: invalid value encountered in matmul
+  J[:, s.city] * s.b + I @ s.T - I * s.out)
+simB seed 1: 120 networks, starts with some z < 0: 110, nu/rho up to 1.0e+00, smallest R0 1.0101, not at the equilibrium at the end: 0, largest relative distance 8.3e-10

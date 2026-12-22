@@ -1,0 +1,4 @@
+K=  2 constant infectivity: max growth one city growth -0.00504 at delta=0.01, R0=1.01, ring of 12 growth -0.00504 at delta=0.01, R0=1.01
+K=  4 constant infectivity: max growth one city growth -0.00401 at delta=100, R0=1.01, ring of 12 growth -0.00401 at delta=100, R0=1.01
+K= 10 constant infectivity: max growth one city growth -0.00182 at delta=100, R0=1.01, ring of 12 growth -0.00182 at delta=100, R0=1.01
+K= 30 constant infectivity: max growth one city growth -0.00065 at delta=100, R0=1.01, ring of 12 growth -0.00065 at delta=100, R0=1.01

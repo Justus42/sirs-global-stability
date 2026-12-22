@@ -1,0 +1,1 @@
+sim seed 1: 120 networks, starts with some z < 0: 111, nu/rho up to 9.2e+03, smallest R0 1.0121, not at the equilibrium at the end: 0, largest relative distance 2.5e-10

@@ -1,0 +1,1 @@
+SAIRS open case: 300 of 300 networks at rest in an endemic state at t=400, largest remaining speed 9.0e-09
