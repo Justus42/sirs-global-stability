@@ -1,0 +1,108 @@
+== three_stages_exact.py
+root counter: self test passed (7 polynomials with known roots, 1 with imaginary roots)
+beta=152 gamma=133 delta=1,1,1: equilibrium x,y,z = 7/8, 1/3200, 133/3200, 133/3200, 133/3200
+  400 * characteristic polynomial, highest first: ['400', '1219', '3784', '8038', '7600']
+  H * 400^3 = -60230752
+  eigenvalues with positive real part: 2  of the reflected polynomial (negative): 2
+  an eigenvalue lies within 1e-7 of 0.002056830 + 2.566889874 i
+Theta_3: (1+u)^3 + 108(3-u) = (u-5)^2 (u+13), so min Re P = -1/108 and Theta_3 = 324 exactly
+Theta_4 = 4 * 512/27 = 2048/27 = 75.8519 exactly
+m=3 gamma*T=323: R0 = 1 + k/5000, k <= 4000: unstable at 0 values, imaginary roots 0
+m=3 gamma*T=325: R0 = 1 + k/5000, k <= 4000: unstable at 54 values, 1.1254 to 1.1360, imaginary roots 0
+m=4 gamma*T=75: R0 = 1 + k/5000, k <= 4000: unstable at 0 values, imaginary roots 0
+m=4 gamma*T=76: R0 = 1 + k/5000, k <= 4000: unstable at 27 values, 1.3064 to 1.3272, imaginary roots 0
+random unequal stages: unstable gamma, beta found for 40 of 40 triples
+random unequal stages with gamma*T between 291 and 324: 0 unstable of 4000
+
+== two_stage_symbolic.py
+U' formula: True
+E formula: True
+q = N D from the sum of shares: True
+D - q = (1-q)(1-A): True
+c = (1-qt)/(1-q): True
+Psi(k) = -sigma-2+2/w: True
+w^2 - 1/(1+sigma): True
+maximiser: k^2/y = k^3 z/n^2, y(1-q) = n: True True
+R'(q): True
+cubic: True
+(*): True
+step 4: True
+t >= 1, psi <= 2: True
+t >= 1, psi > 2: True
+quartic, H: True
+
+== two_stage_attack.py ineq
+random: 8.0 million (equilibrium, state) pairs, log widths up to 10/12; 114 small values re-evaluated with 60 digits, violations 0
+descent: 400 starts minimising F/scale, log shares down to -8552, smallest value 3.2e-306 (precision adapted), violations 0
+positive control, stage weights times 0.25: 31514 of 400000 violated
+positive control, stage weights times 0.5: 19577 of 400000 violated
+positive control, stage weights times 0.8: 6929 of 400000 violated
+
+== two_stage_attack.py cases
+  (a) zeta=0: D(L-y): 1499756 points, minimum 1.9e-04, below -1e-12: 0
+  lemma 1: 793401 points, minimum 5.5e-13, below -1e-12: 0
+  lemma 2: 2400841 points, minimum 1.6e-08, below -1e-12: 0
+  (b) t<1, q(eps-sigma)>=0: 927920 points, minimum 2.2e-07, below -1e-12: 0
+  (b) t<1, q(eps-sigma)<0, q>0: 136361 points, minimum 2.3e-05, below -1e-12: 0
+  (b) t<1, q(eps-sigma)<0, q<0: 137533 points, minimum 1.1e-06, below -1e-12: 0
+  (b) t>=1, psi<=2: 55977 points, minimum 2.5e-10, below -1e-12: 0
+  (b) t>=1, psi>2: 243527 points, minimum 3.6e-06, below -1e-12: 0
+  (b) t>=1, psi>2, last bound: 243527 points, minimum 0.0e+00, below -1e-12: 0
+
+== two_stage_attack.py network
+V' in 7200 states of 120 networks (1-4 cities), rates spread up to 6e+15: V' >= 0 in 0, smallest -V'/scale 2.0e-06
+
+== two_stage_attack.py spectrum
+1 cities, 2 stages: largest Re/|lambda| of an oscillating mode -9.67e-08
+2 cities, 2 stages: largest Re/|lambda| of an oscillating mode -9.60e-08
+3 cities, 2 stages: largest Re/|lambda| of an oscillating mode -9.63e-08
+1 cities, 3 stages: largest Re/|lambda| of an oscillating mode 9.41e-03
+2 cities, 3 stages: largest Re/|lambda| of an oscillating mode 9.41e-03
+
+== two_city_exact.py
+3 stages: gamma=200, delta=1, w1=104, w2=134909316480/1143300031 = 117.999924, y1+y2=5/15216
+  eigenvalues with positive real part, exact: pair 2 | closed cities 0 0 | R0 closed 1.0400 1.1800, R0 pair 1.1100, R0 with own contacts only 0.5200 0.5900
+2 stages: gamma=200, delta=2/3, w1=104, w2=134909316480/1143300031 = 117.999924, y1+y2=5/15216
+  eigenvalues with positive real part, exact: pair 0 | closed cities 0 0 | R0 closed 1.0400 1.1800, R0 pair 1.1100, R0 with own contacts only 0.5200 0.5900
+one closed city with R0 = 1.11 (the pair's R0): 2
+
+== two_city_scan.py
+gamma=110: 63 of 1596 pairs of stable closed cities are unstable together; largest growth 0.0003 at R0 = 1.106 and 1.157
+gamma=133: 192 of 1378 pairs of stable closed cities are unstable together; largest growth 0.0038 at R0 = 1.054 and 1.173
+gamma=200: 188 of 1128 pairs of stable closed cities are unstable together; largest growth 0.0100 at R0 = 1.010 and 1.157
+gamma=300: 155 of 946 pairs of stable closed cities are unstable together; largest growth 0.0137 at R0 = 1.003 and 1.142
+gamma=1000: 70 of 630 pairs of stable closed cities are unstable together; largest growth 0.0138 at R0 = 1.003 and 1.087
+
+== network_role.py example
+gamma=1000, R0=1.008, one city with all contacts at home: roots in the right half-plane, exact: 0
+  largest real part -0.001196
+  city of the ring without its neighbour: contacts at home give R0 = 0.98*1.008 = 3087/3125
+ring of 200, share 0.02: full 800x800 Jacobian, growth rate 0.005474
+gamma=1000, R0=1.0082: closed city, roots in the right half-plane, exact: 0; ring of 60, share 7.3e-4, growth rate 0.000109
+  mode 199: root within 1.15e-14 of 0.00547388 + -2.04215241 i (interval arithmetic)
+
+== network_role.py scan
+gamma=109     closed city unstable for R0 in (1.12092, 1.13974); shortest unstable ring 621 cities (R0=1.12092, share=2.5e-03): growth 1.7e-08 with 621, 1.2e-08 with 620 cities
+gamma=120     closed city unstable for R0 in (1.09511, 1.15510); shortest unstable ring 176 cities (R0=1.09511, share=1.1e-04): growth 6.5e-08 with 176, -1.3e-09 with 175 cities
+gamma=150     closed city unstable for R0 in (1.06730, 1.15979); shortest unstable ring 100 cities (R0=1.06730, share=7.9e-05): growth 5.9e-08 with 100, -4.4e-08 with 99 cities
+gamma=200     closed city unstable for R0 in (1.04666, 1.15301); shortest unstable ring 76 cities (R0=1.04666, share=1.1e-04): growth 1.0e-07 with 76, -1.2e-07 with 75 cities
+gamma=300     closed city unstable for R0 in (1.02928, 1.13640); shortest unstable ring 64 cities (R0=1.02928, share=3.7e-05): growth 9.9e-07 with 64, -2.6e-08 with 63 cities
+gamma=1000    closed city unstable for R0 in (1.00820, 1.08492); shortest unstable ring 53 cities (R0=1.00820, share=1.2e-05): growth 1.1e-06 with 53, -1.1e-07 with 52 cities
+gamma=3000    closed city unstable for R0 in (1.00269, 1.05160); shortest unstable ring 51 cities (R0=1.00269, share=3.7e-06): growth 1.7e-06 with 51, -6.5e-08 with 50 cities
+gamma=10000   closed city unstable for R0 in (1.00080, 1.02907); shortest unstable ring 50 cities (R0=1.00080, share=1.1e-06): growth 1.1e-06 with 50, -1.4e-07 with 49 cities
+gamma=1e+06   closed city unstable for R0 in (1.00001, 1.00299); shortest unstable ring 50 cities (R0=1.00001, share=1.1e-08): growth 1.8e-06 with 50, -6.4e-08 with 49 cities
+
+== trajectories.py
+three stages, 24 starts, step 0.01
+  t in [375, 525]: min y/y* over starts 0.115..0.946, max y/y* 1.056..3.491
+  t in [900, 1050]: min y/y* over starts 0.144..0.848, max y/y* 1.169..3.223
+  t in [1350, 1500]: min y/y* over starts 0.146..0.656, max y/y* 1.448..3.205
+three stages, 24 starts, step 0.005
+  t in [188, 262]: min y/y* over starts 0.065..0.968, max y/y* 1.032..4.147
+  t in [450, 525]: min y/y* over starts 0.124..0.946, max y/y* 1.056..3.394
+  t in [675, 750]: min y/y* over starts 0.139..0.916, max y/y* 1.090..3.265
+two stages with the same mean immune time, 24 starts
+  t in [150, 210]: min y/y* over starts 0.997..1.000, max y/y* 1.000..1.004
+  t in [360, 420]: min y/y* over starts 1.000..1.000, max y/y* 1.000..1.000
+  t in [540, 600]: min y/y* over starts 1.000..1.000, max y/y* 1.000..1.000
+
