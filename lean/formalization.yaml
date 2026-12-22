@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "The threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
+  name: "A global threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
     When immunity fades, recovered people become susceptible again, and an infection can return. If several cities
     infect each other, does the epidemic settle at a fixed level, or can it oscillate forever? We prove in Lean 4 with
@@ -27,12 +27,12 @@ project:
     stability of the endemic equilibrium. They conjectured convergence from every infected start, and proved it for
     matrices of rank one with equal recovery rates.
 
-    Three separate theorems, without vaccination, saturation or deaths from the disease, prove the same behaviour for
-    any number of stages of infection with the same recovery rate in all stages of a city; for two successive stages of
-    infection, if recovery from the first is at most as fast as from the second (this includes a latent period); and
-    for two successive stages of immunity, without births and deaths. In the first two, an infection at the start must
-    still be able to cause further infections. With three stages of immunity the endemic equilibrium can be unstable,
-    as has been known since Hethcote, Stech and van den Driessche (1981); we prove this formally for one example.
+    Three further theorems prove the same behaviour with several stages, but without vaccination, saturation or deaths
+    from the disease: any number of stages of infection, if the recovery rate is the same in all stages of a city; two
+    successive stages of infection, if recovery from the first is at most as fast as from the second; and two successive
+    stages of immunity, without births and deaths. In the first two, an infection at the start must still be able to
+    cause further infections. With three stages of immunity the endemic equilibrium can be unstable, as has been known
+    since Hethcote, Stech and van den Driessche (1981); we prove this formally for one example.
 
     Novelty is unknown. For one population, corresponding theorems are known. For several, we know proofs only under
     additional conditions, but the literature search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of
