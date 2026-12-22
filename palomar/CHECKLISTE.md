@@ -27,12 +27,12 @@ Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 | Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 822 Zeilen, 37 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
-| `formalization.yaml` | Entwurf, offene Stellen mit `TEMPLATE` markiert |
+| `formalization.yaml` | ausgefüllt, keine offene Stelle |
 | Nur die drei Standardaxiome | erfüllt |
 | Klartext zu jeder Aussage, Grenzen, Verhältnis zu den Quellen | Entwurf in `Challenge.lean` und `EXPLAINER.md` |
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, von einer anderen Sitzung gelesen (`pr-036`) |
 | Ehrliche Angaben zu KI und Prüfung | Entwurf |
-| Autor und Verantwortlicher sind Menschen | **offen, nur Justus** |
+| Autor und Verantwortlicher sind Menschen | erfüllt, Justus mit ORCID in einem eigenen Feld. KI-Beiträge stehen unter `automation` und `review` |
 | Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. Luo u. a. 2021 steht als möglicherweise vorwegnehmend und ungelesen darin. MathSciNet und Google Scholar fehlen, ebenso die Volltexte von Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017 |
 
 ## Aufbau der Aussagedatei
@@ -87,16 +87,14 @@ Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathli
 
 ## Offen vor der Einreichung
 
-1. Nachprüfung der sechs Textkorrekturen aus `pr-036` durch dieselbe Prüfsitzung, Bericht auf `main` (Pull Request 82).
-2. Statuszeile in `erweiterung/LEAN.md`, dort steht noch „behauptet“.
-3. GitHub-Prüfungen an diesem Stand.
+1. Gegenlesen der letzten Textänderungen durch die Prüfsitzung.
+2. GitHub-Prüfungen am Stand, der eingereicht wird.
+3. Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): **Es liegt für die Aussagen vor, für die Beweise fehlt es.** GPT 6.2 Sol hat die Beweise nicht gelesen und Lean nicht ausgeführt (`pruefungen/gegenlesen-gpt.md`). Ob das so genügt, entscheidet Justus.
 
 ## Was Justus selbst tun muss
 
-1. Name (auf Wunsch mit ORCID) in die Metadaten eintragen oder dafür freigeben. Der Eintrag ist öffentlich und auf Dauer angelegt.
-2. Die Sätze zur eigenen Rolle in `formalization.yaml` prüfen (`automation.notes`).
-3. Die fertige Fassung von ChatGPT gegenlesen lassen.
-4. Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
+1. Die Sätze zur eigenen Rolle und zu den KI-Beiträgen lesen (`automation` in `formalization.yaml`, „Who did what“ in `EXPLAINER.md`). Name und ORCID sind mit Freigabe von Justus eingetragen.
+2. Einreichen und nach der automatischen Begutachtung selbst über die Registrierung entscheiden. Schon mit dem Einreichen sind Repo, Commit und technischer Prüflauf öffentlich, das Gutachten
    erst nach der Registrierung.
 
 ## Was gute Einträge machen
