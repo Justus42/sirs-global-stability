@@ -1,0 +1,19 @@
+moderate  rank one, equal gamma      form  40  B  40  of 40
+moderate  rank one, different gamma  form  18  B  16  of 40
+moderate  equal gamma                form  29  B  25  of 40
+moderate  general                    form  17  B  13  of 40
+moderate  near 5                     form  40  B  40  of 40
+moderate  near 20                    form  36  B  35  of 40
+wide      rank one, equal gamma      form  40  B  40  of 40
+wide      rank one, different gamma  form  14  B  12  of 40
+wide      equal gamma                form  10  B   7  of 40
+wide      general                    form  10  B   8  of 40
+wide      near 5                     form  30  B  29  of 40
+wide      near 20                    form  27  B  24  of 40
+slow      rank one, equal gamma      form  40  B  40  of 40
+slow      rank one, different gamma  form   8  B   7  of 40
+slow      equal gamma                form   2  B   2  of 40
+slow      general                    form   1  B   1  of 40
+slow      near 5                     form  23  B  18  of 40
+slow      near 20                    form  12  B  11  of 40
+attack: 20 systems with B, V' >= 0 found in 0, largest V'/distance^2 -0.00023

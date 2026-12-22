@@ -1,0 +1,2 @@
+E2, classical form with weights >= 0: infeasible with 4 states; exactly verified: True ; smallest sum 0.00154
+E2, coupled form, condition B: True

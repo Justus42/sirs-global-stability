@@ -1,0 +1,14 @@
+identity (1): 500 of 500 exact; tampered formula noticed: 500 of 500
+
+E1: W=[['1', '2'], ['3', '1']] gamma=['3/2', '2'] delta=['3/2', '2'] x*=1/2 y*=1/4 z*=1/4 mu=1/4 eta=1/4
+  det W = -5  p = ['12/5', '8/5']
+  condition B: True ; smallest minors 0.169 0.171 0.312 1.03 1.13 0.343 0.549 2.04 ; four numbers 0.146 0.00977 0.18 0.471
+  largest V' in 2000 exact random states: -0.0965
+
+E2: W=[['5', '5'], ['5', '24/5']] gamma=['1', '49/50'] delta=['1/89', '49/4450'] x*=1/10 y*=1/100 z*=89/100 mu=1/50 eta=1/20
+  det W = -1  p = ['50', '50']
+  condition B: True ; smallest minors 0.00298 1.66e-05 3.1e-08 2.44e-11 0.00298 8.53e-06 1.31e-08 2e-11 ; four numbers 0.000743 0.000724 0.000528 0.000531
+  largest V' in 2000 exact random states: -0.00603
+
+rank one, equal gamma: B0 holds in 300 of 300
+B0 with det W != 0: 200 systems, 40 exact states each, V' >= 0 at 0 states
