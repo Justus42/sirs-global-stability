@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT of 22 December 2026. Search for "TEMPLATE" to find every open point. Palomar's own check
+# (scripts/validate-formalization.rb of PalomarTemplate) reports only values that start with it.
+version: "v0.4"
+
+project:
+  name: "The threshold theorem for the network SIRS epidemic model"
+  description: >-
+    The SIRS model describes an infection with fading immunity: people are susceptible, infected, immune,
+    and then susceptible again. We consider finitely many populations that infect each other through a
+    nonnegative irreducible matrix W, with arbitrary positive recovery rates and rates of immunity loss.
+    We prove in Lean 4 with Mathlib that the basic reproduction number R0, the spectral radius of
+    diag(gamma)^(-1) W, decides the long-term behaviour. If R0 <= 1, the disease-free state is stable and
+    every solution converges to it. If R0 > 1, there is exactly one endemic equilibrium, it is stable, and
+    every solution in which at least one population is infected at the start converges to it. Existence and
+    uniqueness of solutions are proved as well. The case R0 <= 1 and, for R0 > 1, the existence, uniqueness
+    and local stability of the endemic equilibrium were proved on paper by Gatti and Como (2026), who
+    conjectured the convergence from every infected start. We prove that convergence with an explicit
+    Lyapunov function that is logarithmic in all three groups, and state its strict decrease as a separate
+    theorem. Whether the convergence result is new is unknown: a literature search with gaps found no
+    earlier proof. The proofs were written by an AI model and have not been read by a mathematician.
+  authors:
+    - "TEMPLATE: name of the responsible human author"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TEMPLATE: name of the responsible human maintainer"
+
+classification:
+  arxiv: [math.DS, q-bio.PE]
+  msc2020: [34D23, 92D30, 37N25]
+
+# Source-based, not "original-proof": the theorem contains results of Gatti and Como.
+sources:
+  - title: "On the dynamic behavior of the network SIRS epidemic model"
+    authors: ["Giulia Gatti", "Giacomo Como"]
+    id: "arXiv:2604.21065v2"
+    type: paper
+    location: "https://arxiv.org/abs/2604.21065v2"
+    relationship: adapts
+    note: >-
+      Source of the model, of R0 and of the statement. Its Lemma 1 (solutions exist, are unique and stay
+      admissible), Corollary 1 (equilibria), Theorem 2 (R0 <= 1) and Theorem 3 (stability for R0 > 1) are
+      contained in SIRS.threshold; the Lean proofs need not follow the paper. The convergence from every
+      infected start for R0 > 1 is not proved there. After Theorem 3 the paper conjectures it from
+      simulations, and Proposition 2 proves it for W of rank one with equal recovery rates.
+    author_endorsement: not-contacted
+  - title: "Global stability of the endemic equilibrium of multigroup SIR epidemic models"
+    authors: ["Hongbin Guo", "Michael Y. Li", "Zhisheng Shuai"]
+    type: paper
+    location: "Canadian Applied Mathematics Quarterly 14 (2006), 259-284"
+    relationship: background
+    note: "Origin of the technique for choosing the weights c in models with several groups."
+  - title: "A graph-theoretic approach to the method of global Lyapunov functions"
+    authors: ["Hongbin Guo", "Michael Y. Li", "Zhisheng Shuai"]
+    type: paper
+    location: "Proc. Amer. Math. Soc. 136 (2008), 2793-2802, https://www.ams.org/proc/2008-136-08/S0002-9939-08-09341-6/"
+    relationship: background
+    note: "The same technique in general form."
+  - title: "Global stability in many-species systems"
+    authors: ["B. S. Goh"]
+    id: "doi:10.1086/283144"
+    type: paper
+    location: "American Naturalist 111 (1977), 135-143"
+    relationship: background
+    note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
+  - title: "Global stability for a multi-group SIRS epidemic model with varying population sizes"
+    authors: ["Yoshiaki Muroya", "Yoichi Enatsu", "Toshikazu Kuniya"]
+    id: "doi:10.1016/j.nonrwa.2012.11.005"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 14 (2013), 1693-1704"
+    relationship: background
+    note: "Global stability for a related model with births and deaths, under conditions on the rates."
+  - title: "Further stability analysis for a multi-group SIRS epidemic model with varying total population size"
+    authors: ["Yoshiaki Muroya", "Toshikazu Kuniya"]
+    id: "doi:10.1016/j.aml.2014.07.005"
+    type: paper
+    location: "Applied Mathematics Letters 38 (2014), 73-78"
+    relationship: background
+    note: "A further sufficient condition for a related model, with a proof by monotone iteration."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both theorems of Challenge.lean, for any finite number of populations, with no condition on the rates
+    beyond positivity. TEMPLATE: confirm once SIRS.thresholdTheorem is reviewed. Not included:
+    speed of convergence, births and deaths, latent period, several stages of immunity, stochastic versions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments
+        and web search. The function V, the paper proof, the Lean proofs, the literature search, the reviews
+        and all texts were produced by the model.
+      cost:
+        wall_time: "TEMPLATE: total from LOG.md"
+        spend_usd: "TEMPLATE: subscription-based or not tracked"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+  notes: >-
+    The human maintainer chose the problem, set the rules of the project, supplied one paper and decides what
+    is published. TEMPLATE: check this sentence before submission.
+
+fidelity:
+  divergences: >-
+    A state stores the infected and immune fractions; the susceptible fraction is defined as 1 - y - z.
+    R0 is the spectral radius over the complex numbers, with values in [0, infinity]. Solutions are
+    functions on the real line whose equation is required for t >= 0, with a one-sided derivative at 0.
+    Stability is stated in epsilon-delta form for admissible starts, in the maximum norm of (y, z). None of
+    these is known to change the meaning.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
+    - "TEMPLATE: model of another family that reads statement and proof before submission"
+  notes: >-
+    No human mathematician has reviewed the statement or the proof. A separate session compared the Lean
+    statement of the convergence theorem with arXiv:2604.21065v2 (pruefungen/pr-026.md, in German).
+    TEMPLATE: add the reviews of SIRS.thresholdTheorem and of Challenge.lean.
+
+alignment:
+  namespace: SIRS
+  statements:
+    - source: "Gatti and Como, Lemma 1, Corollary 1, Theorems 2 and 3, and the conjecture after Theorem 3"
+      lean: SIRS.threshold
+      module: Challenge
+      status: "TEMPLATE: proved, once the review of SIRS.thresholdTheorem is done"
+      note: "One statement with three parts: solutions, R0 <= 1, R0 > 1."
+    - source: "No source known for the function as a whole"
+      lean: SIRS.lyapunov_function
+      module: Challenge
+      status: proved
+      note: >-
+        The terms in x and y and the choice of weights are known technique (Goh; Guo, Li and Shuai). The
+        term in z was not found in the literature search.
+
+acknowledgements: "Lean 4, Mathlib and their contributors."
