@@ -18,3 +18,23 @@ public import SIRS.Global.Example
 public import SIRS.Threshold.Example
 public import SIRS.Demography.Example
 public import SIRS.Latency.Example
+import SIRS.Model
+import SIRS.Lyapunov
+import SIRS.OneCity
+import SIRS.Examples
+import SIRS.TwoCity.CoupledExamples
+import SIRS.TwoCity.ClassicalExample
+import SIRS.Dynamics.Existence
+import SIRS.Dynamics.Positivity
+import SIRS.Dynamics.Convergence
+import SIRS.Dynamics.Equilibrium
+import SIRS.Dynamics.ClassicalV
+import SIRS.TwoCity.ClassicalConvergence
+import SIRS.TwoCity.CoupledConvergence
+import SIRS.FastWaning.Example
+import SIRS.Global.Example
+import SIRS.Threshold.Example
+import SIRS.Demography.Example
+import SIRS.Latency.Example
+import SIRS.TwoStage.Example
+import SIRS.TwoStage.ThreeStages
