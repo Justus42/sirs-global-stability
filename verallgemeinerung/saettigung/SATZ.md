@@ -14,7 +14,7 @@ bei R0 ≤ 1 stirbt die Infektion aus. Beliebig viele Städte, beliebige Raten.
 | SIRS mit Geburten, SEIRS, zwei ansteckende Stadien mit κ ≤ γ, dazu Typ II aus [IV] | **Ja**, unter Bedingung (S), sonst ohne neue Voraussetzung |
 | Schwächste Bedingung, **eine** SIRS-Stadt | Bedingung (C), etwas schwächer als (S). Sie reicht. Ist sie irgendwo verletzt, gibt es Raten mit einem instabilen Gleichgewicht |
 | Schwächste Bedingung, **viele** SIRS-Städte | Bedingung (C2) reicht für Stabilität gegen kleine Störungen und ist dafür scharf. **Ob sie für alle Verläufe reicht, ist offen** |
-| Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe hier nur unter (X). **Inzwischen für jedes steigende f, ohne (X):** `verallgemeinerung/allgemeines-f/SATZ.md` |
+| Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe hier nur unter (X). **Inzwischen für jedes steigende f, ohne (X), aber ohne äußeres G_i und mit endlicher Steigung von g in 0 (behauptet):** `verallgemeinerung/allgemeines-f/SATZ.md` |
 | Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen auch sonst, wenn f und g im Gleichgewicht differenzierbar sind und f' dort nicht überall 0 ist. Spätere Texte zeigen mehr, **ein Rest bleibt offen, kein Gegenbeispiel gefunden** (Tabelle in Abschnitt 6b) |
 | Ansteckung stärker als proportional | **Nein im Allgemeinen.** Exakte Beispiele mit mehreren Gleichgewichten und mit Schwingungen |
 
@@ -168,7 +168,7 @@ Der Rest ist −D[ln σ − u + u/σ] + Dκ(1 − 1/u)y*(v − u), v = y/y*. Weg
 
 Für f(x) = x gilt (X) mit κ = 1 (das ist Satz 1). Bei x → 1 sieht man, dass κ(1 − x*) zwischen 1 − f(x*)/f(1) und ln(f(1)/f(x*)) liegen muss. **Auf einem Gitter, also nur als Hinweis,** gilt (X) an allen sieben geprüften x* für x^a mit a = 0,3 bis 5 und für
 x/(1 + cx) mit c = 1 und 3. Es gilt nicht überall für x^0,1, für x/(1 + 10x) und 1 − e^(−3x), also bei starker Sättigung **in den Empfänglichen**. Dort versagt nur diese Funktion V. In 3.489 simulierten Netzen mit c = 20 bis 1000 liefen alle Verläufe ins
-Gleichgewicht. Das ist offen.
+Gleichgewicht. Ohne äußeres G_i und bei endlicher Steigung von g in 0 zeigt das inzwischen `verallgemeinerung/allgemeines-f/SATZ.md` ohne (X) (behauptet). Sonst ist es offen.
 
 ## 6b. Satz 5: Verschiedene Sterberaten, die offene Frage von Tang, Teng, Jiang
 
@@ -219,7 +219,7 @@ geprüft in `pruefungen/pr-089.md`), **[HS]** ist `verallgemeinerung/hauptsatz/S
 | Gegenbeispiel unter (H) | **Keines gefunden.** Ein zweites endemisches Gleichgewicht gibt es nie. Sind f und g im Gleichgewicht differenzierbar, hat es keinen Eigenwert mit positivem Realteil. Stabil ist es nachweislich, wenn dazu f_k' > 0 in mindestens einer Stadt ist |
 | Läse man „g(I)/I steigt“ | Nein, Beispiele A und B aus Abschnitt 7. Das ist aber nicht (H) |
 
-„Glatt“ heißt wie in Satz 4: f stetig differenzierbar mit f' > 0. (H) allein verlangt das nicht. **Im Netz offen ist damit für alle Verläufe noch:** allgemeines f bei verschiedenen Sterberaten, wenn (A) oder (D) aus [AF] verletzt ist, und f(S) = S ohne (6), soweit weder [AF] noch die Bedingung (K) aus [HS] greift.
+„Glatt“ heißt wie in Satz 4: f stetig differenzierbar mit f' > 0. (H) allein verlangt das nicht. **Im Netz offen ist damit für alle Verläufe noch:** allgemeines f bei verschiedenen Sterberaten, wenn (A) oder (D) aus [AF] verletzt ist, f(S) = S ohne (6), soweit weder [AF] noch die Bedingung (K) aus [HS] noch (B) aus `verallgemeinerung/ohne-ordnung/SATZ.md` greift, und f(S) = S mit (6), wenn eine Stadt δ = 0 hat und eine andere mit δ > 0 die Bedingungen (D), (T) und (T') verletzt.
 
 Satz 4 ist für Summe 1 bewiesen. Bei gleichen Sterberaten strebt die Summe gegen 1, und der Schluss am Ende dieses Abschnitts überträgt das Ergebnis.
 

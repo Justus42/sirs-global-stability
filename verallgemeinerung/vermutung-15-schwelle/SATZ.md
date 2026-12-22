@@ -18,6 +18,8 @@ dann läuft jeder Verlauf mit Infizierten in das Gleichgewicht, und dieses ist s
 Die Grenze liegt immer zwischen 1 und 2. Bei ausgewürfelten Raten mit oft langer Immunität lag sie in der Hälfte der Fälle über 1,52, in 5 % unter 1,29. **Sind α, κ und γ > 0 fest und gehen δ, ν und μ gegen 0
 (lange Immunität, langsame Impfung, wenig Geburten), so geht T → ∞ bei beschränktem G, die Grenze also gegen 2.**
 
+**Nachtrag:** Für κ ≥ γ ist die Vermutung inzwischen ganz behauptet, für κ < γ in weiteren Teilbereichen. Was heute offen ist, steht in `STAND.md`. Der nächste Absatz und Abschnitt 4 geben den Stand vorher wieder.
+
 **Oberhalb der Grenze offen**, soweit die Sätze in PR 56 (`verallgemeinerung/impfung/`), in der Vorarbeit und in `vermutung-15-rest/` nicht greifen. Für κ < γ passt dort numerisch **eine einzige ausgeschriebene Funktion in allen 6.790 Ratensätzen** (Abschnitt 3).
 Würde das bewiesen, wäre die Vermutung für κ < γ und ν < α + κ + γ + μ vollständig bestätigt.
 
@@ -70,6 +72,8 @@ Kontrollen: k/3 scheitert in 59 %, dieselbe Funktion nahe R0 = 1 in 8 %. Die bei
 ein in ρ fast linearer Term, dem nur Terme mit dem Faktor B gegenüberstehen. Bei γ ≫ α und kleinem a* reicht eine einfache Abschätzung nicht, dort muss R0 über der Grenze wirklich eingehen. Eine solche Abschätzung habe ich nicht.
 
 ## 4. Was offen bleibt
+
+Überholt, aktueller Stand in `STAND.md`. Insbesondere ist der Punkt κ > γ inzwischen behauptet (`verallgemeinerung/vermutung-15-passivitaet/SATZ.md`).
 
 - **κ < γ:** R0 über der Grenze (siehe Abschnitt 3), und ν ≥ α + κ + γ + μ für jedes R0, soweit q nicht klein ist. Für ν ≤ κ < γ ist die Vermutung schon in PR 56 behauptet.
 - **κ > γ:** R0 über der Grenze außerhalb von (B) in `vermutung-15-rest/` und außerhalb der Bedingung in PR 56 (ν < γ und δ(κ − ν) < (γ − ν)(α + κ − ν)). Dazu ν ≥ α + κ + γ + μ für jedes R0, soweit q nicht klein ist. Die Funktion aus Abschnitt 3 passt dort nicht (bei q = 0 meist Verstöße).

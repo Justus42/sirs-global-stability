@@ -9,7 +9,7 @@ Infizierte sterben zusätzlich mit Rate d_i ≥ 0, die Stadtgröße N_i = x_i + 
 
 | Modell, beliebig viele Städte | Ansteckung nach Anzahl, x_i Σ W_ij y_j | Ansteckung nach Anteil, x_i Σ W_ij y_j/N_j |
 |---|---|---|
-| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** **Ja, ohne Zusatzbedingung.** Lokal hier (Abschnitt 5), global in `verallgemeinerung/todesfaelle-anteil/SATZ.md` |
+| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** **Ja, ohne Zusatzbedingung,** bei gleicher natürlicher Sterberate für alle drei Gruppen einer Stadt. Lokal hier (Abschnitt 5), global in `verallgemeinerung/todesfaelle-anteil/SATZ.md` |
 | **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), nach `todesfaelle-anteil/SATZ.md`, Abschnitt 6, schon falls d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)). Sonst offen |
 
 - Satz 1 erlaubt beliebig große d_i und **drei verschiedene Sterberaten** für Empfängliche, Infizierte und Immune, μ_1, μ_2, μ_3. Ist μ_1 ≤ min(μ_2, μ_3), gilt er ohne weitere Bedingung. Sonst
