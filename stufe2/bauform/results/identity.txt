@@ -1,0 +1,4 @@
+1 cities: left - right = 0 | control with a wrong weight is zero: False
+2 cities: left - right = 0 | control with a wrong weight is zero: False
+3 cities: left - right = 0 | control with a wrong weight is zero: False
+4 cities: left - right = 0 | control with a wrong weight is zero: False
