@@ -26,8 +26,11 @@ echo "== 3. axiom audit"
 audit "${modules[@]}"
 
 echo "== 4. kernel replay"
-replay "${modules[@]}"
-echo "kernel accepts all modules"
+# One module at a time: replaying all at once peaked at 9 GB and took a GitHub runner down.
+for m in "${modules[@]}"; do
+  replay "$m"
+  echo "kernel accepts $m"
+done
 
 echo "== 5. negative controls"
 lake build Controls
