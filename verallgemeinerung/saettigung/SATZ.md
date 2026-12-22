@@ -1,7 +1,8 @@
 # Ansteckung mit Sättigung: Läuft weiter jeder Verlauf ins Gleichgewicht?
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit ist **nicht**
-geprüft (Abschnitt 8). Baut auf `erweiterung/SATZ.md` und auf `verallgemeinerung/infektionsverlauf/SATZ.md` auf (Pull Request 46, Stand `8cc6bb7`, selbst noch nicht geprüft), hier kurz **[IV]**.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweise von Hand, nicht in Lean. Ein Prüfer hat sie gelesen und keinen Fehler gefunden (`pruefungen/pr-052.md`, Stand `ff797af`).
+Danach sind vier seiner Befunde zum erklärenden Text eingearbeitet (Abschnitte 1, 2, 6b, 8), **diese Änderungen hat er nicht gelesen**. Sätze und Beweise sind unverändert. Kein Mathematiker hat das gelesen. Neuheit ist **nicht**
+geprüft (Abschnitt 8). Baut auf `erweiterung/SATZ.md` und auf `verallgemeinerung/infektionsverlauf/SATZ.md` auf (Pull Request 46, Stand `8cc6bb7`, Prüfung in `pruefungen/pr-046.md`), hier kurz **[IV]**.
 
 ## 1. Antwort
 
@@ -14,7 +15,7 @@ bei R0 ≤ 1 stirbt die Infektion aus. Beliebig viele Städte, beliebige Raten.
 | Schwächste Bedingung, **eine** SIRS-Stadt | Bedingung (C), etwas schwächer als (S). Sie reicht. Ist sie irgendwo verletzt, gibt es Raten mit einem instabilen Gleichgewicht |
 | Schwächste Bedingung, **viele** SIRS-Städte | Bedingung (C2) reicht für Stabilität gegen kleine Störungen und ist dafür scharf. **Ob sie für alle Verläufe reicht, ist offen** |
 | Auch die Abhängigkeit von x allgemeiner, f(x) statt x | Eine Stadt: ja, für jedes steigende f. Viele Städte: gegen kleine Störungen ja, für alle Verläufe nur unter (X), **sonst offen** |
-| Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen immer. **Rest offen, kein Gegenbeispiel** (Abschnitt 6b) |
+| Dazu **verschiedene Sterberaten**, offene Frage von Tang, Teng, Jiang 2015 | Für f(S) = S **ja**, ohne ihre Zusatzannahme (H\*), bei gleichen oder nicht zu verschiedenen Sterberaten (Bedingung (T)). Gegen kleine Störungen auch sonst, wenn f und g im Gleichgewicht differenzierbar sind und f' dort nicht überall 0 ist. **Rest offen, kein Gegenbeispiel gefunden** (Abschnitt 6b) |
 | Ansteckung stärker als proportional | **Nein im Allgemeinen.** Exakte Beispiele mit mehreren Gleichgewichten und mit Schwingungen |
 
 ## 2. Modell und Bedingungen
@@ -29,7 +30,7 @@ Im SIRS-Fall ohne G ist das x_i Σ_j W_ij g_ij(y_j). Mit G_i kann auch der gesam
 
 **(S)** Jede Funktion g_iq auf [0, 1] und jedes G_i auf [0, ∞) ist stetig, 0 bei 0, sonst positiv, **monoton steigend** (Plateaus erlaubt), und **g(y)/y ist monoton fallend** (konstant erlaubt).
 
-Beispiele: y, y/(1 + cy), 1 − e^(−cy), ln(1 + cy), min(y, c), y^p mit 0 < p ≤ 1. Konkav mit g(0) = 0 genügt. Differenzierbar muss g nicht sein.
+Beispiele: y, y/(1 + cy), 1 − e^(−cy), ln(1 + cy), min(y, c), y^p mit 0 < p ≤ 1. Konkav, **monoton steigend** und g(0) = 0 genügt. Konkav allein genügt auf [0, 1] nicht: g = y(1,01 − y) fällt ab y = 0,505, und V' kann dort positiv werden (exaktes Beispiel in `pruefungen/pr-052.md`, Befund 1). Differenzierbar muss g nicht sein.
 
 Die zwei schwächeren Bedingungen betreffen nur Typ A (SIRS mit Geburten), dort sei g einmal stetig differenzierbar auf [0, 1], g > 0 für y > 0:
 
@@ -183,6 +184,7 @@ S_k' = b_k − Σ_j β_kj f_k(S_k) g_j(I_j) − μ_k1 S_k + δ_k R_k ,   I_k' = 
 - **(H\*)** ist eine Bedingung nur an f_k und das Gleichgewicht. Für f(S) = S/(1 + λS), auch λ = 0, wird sie dort zu μ_k1 S_k* ≥ δ_k R_k*.
 
 Bewiesen ist dort für R0 > 1: (H), (H\*), (6), (7) ⇒ jeder Verlauf läuft ins Gleichgewicht. **Als offen genannt** (Remark 3, Abschnitt 5): ob (H) ohne (H\*) reicht, und ob es ohne (6) geht.
+Abschnitt 5 nennt noch eine **dritte offene Frage**: dieselben Ergebnisse für ein SEIRS-Modell mit einer gemeinsamen Gruppe S und E, mehreren Gruppen I_i, R_i und einem Rückfluss Σ r_j I_j nach E. **Dazu sagt dieser Text nichts,** kein Satz hier ist auf dieses Modell bezogen.
 In (H) fehlt f_k(0) = 0. Ohne das kann S negativ werden, ich setze es voraus.
 
 **Maßstab:** S_k0 = b_k/μ_k1 wird 1, also x = S/S_0 usw. (g passend umskaliert). Je Stadt a = μ_1, p = μ_2 − μ_1, q = μ_3 − μ_1, r = a + p + γ, d = a + q + δ:
@@ -207,11 +209,14 @@ x' = a(1 − x) − J + δz, y' = J − ry, z' = γy − dz, J = f(x)F. Die Summ
 |---|---|
 | f(S) = S, gleiche Sterberaten, alle g | **Ja, (H) reicht.** (H\*) ist unnötig |
 | f(S) = S, verschiedene Sterberaten mit (6), alle g | **Ja, wenn (T) in jeder Stadt gilt** (oder (T')). Sonst offen. Dort lief in der Simulation alles ins Gleichgewicht |
-| Allgemeines f, gleiche Sterberaten, eine Stadt | Ja (Satz 4a, bekannt) |
-| Allgemeines f, gleiche Sterberaten, Netz | Ja, wenn f (X) erfüllt (Satz 4c), sonst offen |
-| Allgemeines f, verschiedene Sterberaten | Nur gegen kleine Störungen: **ja, auch ohne (6)** (Satz 5a). Für alle Verläufe offen |
-| Gegenbeispiel unter (H) | **Keines gefunden. Mit differenzierbaren f, g kann es kein instabiles und kein zweites Gleichgewicht geben,** höchstens Verläufe, die neben dem Gleichgewicht nie zur Ruhe kommen |
+| Allgemeines **glattes** f, gleiche Sterberaten, eine Stadt | Ja, wenn zusätzlich g differenzierbar ist (Satz 4a, bekannt) |
+| Allgemeines **glattes** f, gleiche Sterberaten, Netz | Ja, wenn f (X) erfüllt (Satz 4c), sonst offen. **Bewiesen ist (X) nur für f(S) = S,** für andere f gibt es nur Hinweise auf einem Gitter |
+| Allgemeines f, verschiedene Sterberaten | Nur gegen kleine Störungen: **ja, auch ohne (6)**, wenn f und g im Gleichgewicht differenzierbar sind und dort f_k' > 0 in mindestens einer Stadt ist (Satz 5a). Für alle Verläufe offen |
+| f oder g nur wie in (H), also nicht differenzierbar | Bei f(S) = S gelten die ersten beiden Zeilen auch dann. Bei anderem f ist nur gezeigt, dass es genau ein endemisches Gleichgewicht gibt |
+| Gegenbeispiel unter (H) | **Keines gefunden.** Ein zweites endemisches Gleichgewicht gibt es nie. Sind f und g im Gleichgewicht differenzierbar, hat es keinen Eigenwert mit positivem Realteil. Stabil ist es nachweislich, wenn dazu f_k' > 0 in mindestens einer Stadt ist |
 | Läse man „g(I)/I steigt“ | Nein, Beispiele A und B aus Abschnitt 7. Das ist aber nicht (H) |
+
+„Glatt“ heißt wie in Satz 4: f stetig differenzierbar mit f' > 0. (H) allein verlangt das nicht. **Im Netz ist die Frage für alle Verläufe also bisher nur für f(S) = S beantwortet,** und auch dort bei verschiedenen Sterberaten nur unter (T) oder (T').
 
 Satz 4 ist für Summe 1 bewiesen. Bei gleichen Sterberaten strebt die Summe gegen 1, und der Schluss am Ende dieses Abschnitts überträgt das Ergebnis.
 
@@ -287,7 +292,16 @@ Komponenten positiv. Längs ihm ist V' ≤ 0, also bleibt er von 0 weg und läuf
 x = 1 − TJ). Das endemische Gleichgewicht liegt also in Ω. (iii) Es ist stabil: V hat dort ein striktes Minimum, und in der Nähe ist V' ≤ 0. Für Städte mit ε = 0 nimmt man K(n − 1)² mit großem K dazu, das gleicht das einzige zusätzliche Glied
 −Dφ(u)(ν − 1) aus, weil E bei ν = 1 in der Nähe mindestens ein Vielfaches von σ² + w² ist. Aus (ii) und (iii) folgt Ω = {Gleichgewicht}. ∎
 
-**Warum (T)?** Das ist die Bedingung, unter der **diese** Funktion nachweislich reicht, keine Grenze der Aussage. In 4.000 Netzen, in denen (T) und (T') verletzt waren, war V' trotzdem nie positiv. Bei extremen Raten (bĉ = 0,05) versagt E ≥ 0 aber.
+**Warum (T)?** (T) und (T') sind die Bedingungen, unter denen die beiden Funktionen V nachweislich reichen. **Sind beide verletzt, reicht im Allgemeinen keine von beiden.** Beispiele mit einer Stadt, f(S) = S, gefunden vom Prüfer
+(`pruefungen/pr-052.md`, Befund 2), hier mit `death_rates.py` in Gleitkomma nachgerechnet:
+
+| Funktion aus Fall | μ_1, p, q, γ, δ | g | x* | x/x*, y/y*, z/z* | V'/J* |
+|---|---|---|---|---|---|
+| (T) | 1/50, 2, 0, 9, 900 | y | 1/100 | 217/1000, 195/2, 2367/500 | 110,5 |
+| (T') | 1/1000, 1/10, 0, 2, 20 | y/(1 + 1000y) | 1/100 | 147/10, 27/10, 1/10 | 2,34 |
+
+Das widerlegt nur diese Funktionen, nicht die Aussage: In den Simulationen lief auch dort alles ins Gleichgewicht (Hinweis, kein Beleg). Für den offenen Rest braucht man eine andere Funktion. Dass `death_rates.py lyapunov` in 4.000 Netzen, in denen mindestens eine
+Stadt (T) und (T') verletzt, kein V' > 0 fand, sagt nichts: Es benutzt in Städten ohne (T) die Funktion aus (T'), und Zufallszustände treffen die seltenen Verletzungen nicht.
 
 ## 7. Was ohne die Bedingung passiert, und Nachrechnung
 
@@ -328,6 +342,7 @@ Nicht numerisch geprüft: Typ II mit mehreren Schweregraden, Städte vom Typ I i
 - **Viele Gruppen ohne Immunitätsverlust:** Guo, Li, Shuai 2006 und 2008 (Matrix-Baum-Satz). Li, Shuai, Wang 2010 (J. Math. Anal. Appl. 361, 38–47) [V] mit proportionaler Ansteckung. Für nichtlineare Ansteckung Yuan und Wang 2010, Sun 2010, Shu, Fan, Wei 2012 [A].
 - **Viele Gruppen mit Immunitätsverlust:** Muroya, Enatsu, Kuniya 2013 (Nonlinear Anal. RWA 14, 1693–1704) [V]: proportionale Ansteckung, Bedingung μS* ≥ δR* in jeder Gruppe. **Am nächsten:** Tang, Teng, Jiang 2015, „Global behaviors for a class of multi-group SIRS
   epidemic models with nonlinear incidence rate“ (Taiwanese J. Math. 19(5), 1509–1532, doi 10.11650/tjm.19.2015.4205) [V]: SIRS, viele Gruppen, β_kj f_k(S_k) g_j(I_j), verschiedene Sterberaten, globale Stabilität bei R0 > 1 unter (H) und (H\*). Vergleich in Abschnitt 6b.
+  Von ihren drei offenen Fragen (ohne (H\*), ohne (6), ein SEIRS-Modell mit mehreren infektiösen Gruppen) betrifft dieser Text nur die ersten beiden, und die nur zum Teil.
   Ob jemand ihre offene Frage seit 2015 beantwortet hat, ist **nicht geklärt**: zwei Websuchen und eine Suche auf alphaXiv am 22.12.2026 ergaben nichts, die Arbeiten, die sie zitieren, habe ich nicht durchgesehen.
 - **Ohne (S):** Liu, Levin, Iwasa 1986 (J. Math. Biol. 23, 187–204, doi 10.1007/BF00276956) [A]: Hopf-, Sattel-Knoten- und homokline Verzweigungen bei SIRS mit nichtlinearer Ansteckung. 1987 (J. Math. Biol. 25, 359–380) [A]: λI^pS^q mit mehreren Einzugsgebieten und periodischen
   Lösungen. Beispiele A und B sind also nicht als neu anzusehen.
@@ -346,7 +361,7 @@ Latenzzeit: dieselbe Änderung an derselben Stelle. Am billigsten ist es, g **vo
 
 ## 10. Schwache Stellen
 
-1. Niemand außer dem Verfasser hat die Beweise gelesen. Satz 1 für Typ I und II erbt jeden Fehler aus [IV]. Für Typ A und SEIRS genügt `erweiterung/SATZ.md` (B: dort Schritt 1 ebenso mit (1) ändern).
+1. Gelesen haben die Beweise nur der Verfasser und ein Prüfer, beide Claude Opus 5.6. Satz 1 für Typ I und II erbt jeden Fehler aus [IV]. Für Typ A und SEIRS genügt `erweiterung/SATZ.md` (B: dort Schritt 1 ebenso mit (1) ändern).
 2. Am ehesten prüfen: Schritt 3 (wird die Form der Ansteckung in [IV] wirklich nirgends benutzt?), Satz 2 (a) ab „Kein geschlossener Umlauf“, Satz 4 (c).
 3. Existenz von Lösungen, LaSalle bei nicht eindeutigen Lösungen (unendliche Steigung in 0), Perron-Frobenius und Poincaré-Bendixson sind benutzt, nicht bewiesen. Schritt 5 und 6 sind knapp.
 4. Sättigung, die von der Bevölkerungsgröße, von x und y zugleich oder von der Zeit abhängt, ist nicht enthalten, ebenso Impfung. Todesfälle durch die Krankheit nur in Satz 5, also nur für SIRS.
