@@ -207,6 +207,18 @@ noncomputable def termDot (P : Params ι) (θ : ℝ) (b m : ι → ℝ) (e : Sta
 variable {P : Params ι} {e s : State ι} {θ : ℝ} {b m : ι → ℝ}
 
 omit [Fintype ι] in
+/-- The factor `θ` only matters for the term `-p`. -/
+theorem term_eq_of_ne (θ θ' : ℝ) {k : ι × Fin 6} (hk : k.2 ≠ 1) :
+    term θ b m e k s = term θ' b m e k s := by
+  obtain ⟨i, k⟩ := k
+  fin_cases k <;> simp_all [term]
+
+theorem termDot_eq_of_ne (θ θ' : ℝ) {k : ι × Fin 6} (hk : k.2 ≠ 1) :
+    termDot P θ b m e k s = termDot P θ' b m e k s := by
+  obtain ⟨i, k⟩ := k
+  fin_cases k <;> simp_all [termDot]
+
+omit [Fintype ι] in
 theorem continuous_term (k : ι × Fin 6) : Continuous (term θ b m e k) := by
   have hy : Continuous fun s : State ι => devY e s k.1 :=
     (((continuous_apply k.1).comp continuous_fst).div_const _).sub continuous_const

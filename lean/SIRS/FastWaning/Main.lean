@@ -63,14 +63,8 @@ theorem tendsto_of_fastWaning (hP : P.Valid) (hF : FastWaning P) (he : P.IsEndem
       obtain ⟨i, k⟩ := k
       rintro rfl
       simp [term] at ha
-    have hsame : ∀ j : ι × Fin 6, j.2 ≠ 1 → term 1 b m e j s = term 0 b m e j s := by
-      rintro ⟨i, j⟩ hj
-      fin_cases j <;> first | exact absurd rfl hj | rfl
-    have hsame' : termDot P 1 b m e k s = termDot P 0 b m e k s := by
-      obtain ⟨i, j⟩ := k
-      fin_cases j <;> first | exact absurd rfl hk1 | rfl
-    rw [← hsame']
-    refine termDot_neg hP he hS hs ha (fun j => ?_) (hsame k hk1) fun h => absurd h hk1
+    rw [termDot_eq_of_ne 0 1 hk1]
+    refine termDot_neg hP he hS hs ha (fun j => ?_) (term_eq_of_ne 1 0 hk1) fun h => absurd h hk1
     by_cases hj : j.2 = 1
     · obtain ⟨i, j⟩ := j
       obtain rfl : j = 1 := hj
@@ -78,22 +72,19 @@ theorem tendsto_of_fastWaning (hP : P.Valid) (hF : FastWaning P) (he : P.IsEndem
       change -(1 * devY e s i) ≤ 1
       have := div_nonneg (hs.y_nonneg i) (he.y_pos hP i).le
       simp only [devY]; linarith
-    · exact (hsame j hj).trans_le (hmax j)
+    · exact (term_eq_of_ne 1 0 hj).trans_le (hmax j)
   have ht₁0 : 0 < t₁ := one_pos.trans_le ht₁
   -- so all terms, `-p` included, are at most some `c < 1`
   obtain ⟨c, hc0, hc1, hc⟩ : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ k, term 1 b m e k (u t₁) ≤ c := by
     have h1 : ∀ k, term 1 b m e k (u t₁) < 1 := by
-      rintro ⟨i, k⟩
-      have h2 := hlt₁ (i, k)
-      fin_cases k
-      · exact h2
-      · change -(1 * devY e (u t₁) i) < 1
+      intro k
+      by_cases hk : k.2 = 1
+      · obtain ⟨i, k⟩ := k
+        obtain rfl : k = 1 := hk
+        change -(1 * devY e (u t₁) i) < 1
         rw [one_mul]
         exact hone (hypos t₁ ht₁0 i)
-      · exact h2
-      · exact h2
-      · exact h2
-      · exact h2
+      · exact (term_eq_of_ne 1 0 hk).trans_lt (hlt₁ k)
     have h2 : ∀ᶠ c in 𝓝[<] (1 : ℝ), ∀ k, term 1 b m e k (u t₁) ≤ c :=
       eventually_all.2 fun k => ((eventually_gt_nhds (h1 k)).filter_mono nhdsWithin_le_nhds).mono
         fun c hc => hc.le
