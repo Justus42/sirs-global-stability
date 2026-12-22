@@ -1,0 +1,32 @@
+(1) B with alpha = (1/100, 50), Delta = (1/10, 1/10) and (1/50, 1/50)
+ Delta [1/50, 1/50] R0 ~ 0.925501483452
+  eliminant degree 6 positive real roots 4
+  equilibrium [0.93795919, 3.4716038, 0.049238737, 0.068846754, 0.012309684, 0.017211689] eigenvalues (40-digit numerics) max Re 0.24804
+  equilibrium [0.66801061, 0.80411753, 0.26348364, 0.12089527, 0.065870910, 0.030223817] eigenvalues (40-digit numerics) max Re -0.75091
+  inadmissible [0.389092, -0.176744, 0.484848, 0.140034, 0.121212, 0.0350085]
+  inadmissible [-125.430, 0.000302223, 100.341, 0.136579, 25.0853, 0.0341449]
+ Delta [1/10, 1/10] R0 ~ 0.943294845118
+  eliminant degree 6 positive real roots 4
+  equilibrium [0.95154955, 4.1128632, 0.038452738, 0.056334377, 0.0096131845, 0.014083594] eigenvalues (40-digit numerics) max Re 0.1974
+  equilibrium [0.65989682, 0.82109683, 0.26992316, 0.12056396, 0.067480789, 0.030140991] eigenvalues (40-digit numerics) max Re -0.80499
+  inadmissible [0.392992, -0.184230, 0.481752, 0.140180, 0.120438, 0.0350450]
+  inadmissible [-127.151, 0.000298179, 101.707, 0.136580, 25.4268, 0.0341449]
+(2) paper, p. 25-26; its system (15) with Delta_1=Delta_2=1/10 equals Delta=0 with tau*(9/10)
+  set 1 R0 ~ 0.71253 | admissible endemic equilibria: 0 | all roots I1: [-774.82829, -393.68463]
+     N1^0 = 1000.00  S1 >= 0 needs I1 <= 411.089 ; paper's I1: [-774.8283, -393.6846] -> S1 = [2884.819, 1957.663]
+  set 3, tau=0.1 as printed R0 ~ 0.071253 | admissible endemic equilibria: 0 | all roots I1: [-748.71199, 1096.7389]
+     N1^0 = 1000.00  S1 >= 0 needs I1 <= 411.089 ; paper's I1: [1096.7389, -748.712] -> S1 = [-1667.887, 2821.289]
+  set 3, tau=1 (matches its R01) R0 ~ 0.71253 | admissible endemic equilibria: 0 | all roots I1: [-774.82829, -393.68463]
+     N1^0 = 1000.00  S1 >= 0 needs I1 <= 411.089 ; paper's I1: [1096.7389, -748.712] -> S1 = [-1667.887, 2821.289]
+  set 4 R0 ~ 0.10274 | admissible endemic equilibria: 0 | all roots I1: [0.99991464, 15.963247]
+     N1^0 = 8.80000  S1 >= 0 needs I1 <= 0.818605 ; paper's I1: [0.9999, 15.9632] -> S1 = [-1.949, -162.804]
+(3) Hopf
+  equilibrium identity in y holds
+  Delta_1: signs at ends 1 1 zeros in between 0 poles 0 zeros simple True
+  Delta_2: signs at ends 1 1 zeros in between 0 poles 0 zeros simple True
+  Delta_3: signs at ends 1 1 zeros in between 0 poles 0 zeros simple True
+  Delta_4: signs at ends 1 1 zeros in between 0 poles 0 zeros simple True
+  Delta_5: signs at ends -1 1 zeros in between 1 poles 0 zeros simple True
+  a6 sign 1 zeros 0
+  y = 1023/5 (right,left) = (2, 4) tau1 = 1023/2000 A2 = 97.2324 R0 = 1.43812
+  y = 1024/5 (right,left) = (0, 6) tau1 = 64/125 A2 = 97.2649 R0 = 1.43863
