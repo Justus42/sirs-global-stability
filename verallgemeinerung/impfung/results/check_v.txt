@@ -1,0 +1,3 @@
+seed 1: 700 networks (902 cities with nu >= rho), V' > 0 in 0 states (0 networks), largest V'/scale -0.026, largest relative deviation from the formula 1e-08
+seed 2: 700 networks (886 cities with nu >= rho), V' > 0 in 0 states (0 networks), largest V'/scale -0.014, largest relative deviation from the formula 4e-08
+seed 2 CONTROL: 700 networks (886 cities with nu >= rho), V' > 0 in 112 states (6 networks), largest V'/scale 0.032
