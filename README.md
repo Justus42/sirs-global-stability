@@ -7,8 +7,10 @@ immunity. Gatti and Como ([arXiv:2604.21065](https://arxiv.org/abs/2604.21065)) 
 epidemic threshold, every outbreak converges to the same endemic equilibrium. This repository tries to prove
 or refute that conjecture, with proofs in Lean 4.
 
-**Status:** the conjecture is still open here. So far only the known one-city case is checked in Lean, as a
-control: a Lyapunov function decreases, given that an endemic equilibrium exists. See [`STATUS.md`](STATUS.md) (German).
+**Status:** the conjecture is still open here. Convergence is proved in Lean, and checked by a separate AI session,
+under conditions on the rates: for any number of cities if immunity is lost at least as fast as infected people
+recover (the strict case is essentially known, Muroya and Kuniya 2014), and for two cities under weaker conditions.
+Slow loss of immunity is open. See [`STATUS.md`](STATUS.md) (German).
 
 ## How this project works
 

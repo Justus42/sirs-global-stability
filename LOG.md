@@ -20,3 +20,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Eingriffe von Justus:** Freigabe von drei Webseiten (Freigaben zählen nach Abschnitt 9 nicht mit) und ein Literaturhinweis.
 - **Verweigert:** mehrere Webseiten und Lean-Server, Review-Anfragen an Justus. Kein Merge. Sicherheitsfilter: keiner bemerkt.
 - **Abweichung:** Der Koordinator-Chat hat nur Lesezugriff. Merges und Logbuch laufen über einen eigenen Thread.
+
+## 22.12.2026, Runde 2 (Stufe 1, dazu Vorgriff auf Stufe 4)
+
+- **Aufträge:** 10 neue Threads, dazu weitergeführt Literatur sowie Merge und Logbuch. Etwa 09:32 bis 11:53 Uhr Berliner Zeit. Modell Opus 5.6.
+- **Denkstufe:** high für vier Beweiser (klassisch, gekoppelt, Konvergenz, schneller Immunitätsverlust), Gegenspieler und fünf Prüfer. Mittel für Literatur, Merge und Logbuch.
+- **Ergebnis:** Stufe 1 erfüllt: „Gilt die Bedingung, sinkt V“ ist geprüft (`pr-009`, `pr-010`), die Konvergenz bei zwei Städten auch (`pr-013`, `pr-019`).
+- **Vorgriff auf Stufe 4:** Konvergenz für beliebig viele Städte bei schnellem Immunitätsverlust geprüft (`pr-014`). Anstoß war ein Argument des Gegenspielers. Stufe 4 ist damit nicht erfüllt.
+- **Geprüfte Bausteine:** 5 (gezählt nach Urteilen, nicht nach Sätzen).
+- **Vom Prüfer gefundene Fehler:** keine schweren oder mittleren, 18 leichte Textpunkte (5, 3, 5, 3 und 2 je Urteil).
+- **Gegenspieler:** nichts widerlegt, aber Einschränkungen bei Reichweite und Neuheit gefunden. Literatur danach: Der Fall δ_i > γ_i ist im Kern bekannt (Muroya und Kuniya 2014).
+- **Eingriffe von Justus:** Branch-Schutz eingerichtet (Freigabe), Arbeit von Muroya und Kuniya als PDF hochgeladen (auf Bitte).
+- **Verweigert:** Lean-Server, ScienceDirect, Project Euclid, Review-Anfragen an Justus. Kein Merge. Sicherheitsfilter: keiner bemerkt.
