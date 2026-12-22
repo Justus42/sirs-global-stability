@@ -48,6 +48,8 @@ verträgt sie im Median 0,6 % (moderate), 0,05 % (wide) und 0,01 % (slow) Abweic
 
 ## 3. Satz 2: größere Bedingung B
 
+(Nicht zu verwechseln mit der gleichnamigen Bedingung B der klassischen Bauform in `stufe1/klassisch/SATZ.md`.)
+
 Gesucht sind drei Zahlen μ_1 < 1, μ_2 < 1 und 0 < η < 1. Sie sind frei wählbar, B prüft sie nach. Sei λ_i = 1 − μ_i,
 A_i = λ_i/P_i, K_i = A_i k_i, σ = η/(1 − η), c = max(0, λ_2 m_2 − λ_1 m_1).
 
@@ -82,6 +84,7 @@ In Lean kommt **E3** für B0 dazu: W = [[1, 101/100], [51/50, 1]], γ = δ = (20
 - **E1** liegt weit weg vom Rang eins (Determinante −5), hat γ_1 ≠ γ_2, und keine Stadt ist allein endemisch
   (W_ii < γ_i). Damit fällt es weder unter Gatti und Como noch unter Theorem 4.1 von Lin und So. Vorbehalt wie in
   `literatur/`: Yang u. a. 2017 ist nicht gelesen; laut Zweitquelle setzt die Arbeit ein ungerichtetes Netz voraus.
+  Der gleichzeitig entstandene Satz in `stufe1/klassisch/` deckt E1 ebenfalls ab (dort gilt Q = (1/9, 1/8)), E2 nicht.
 - **E2** zeigt, dass die Bauform mehr kann als die klassische: Für diese Raten gibt es **keine** Gewichte a, b, c ≥ 0
   der klassischen Bauform (exakter Nachweis mit vier Zuständen, `compare_classical.py`, Prüfcode aus `numerik/`).
 - **Offene Menge:** B und B0 bestehen aus strengen Ungleichungen zwischen Ausdrücken, die stetig von (W, x*, y*)
@@ -131,12 +134,20 @@ konkav ist. Sie ist also positiv, wenn sie an den vier Ecken positiv ist. Das is
   (bis 10⁻¹⁰), eine Stadt genau bei 0, z nahe z*, Umgebung des Gleichgewichts, danach lokale Optimierung.
 - Reichweite bei allgemeinen Zufallsraten (je 120, R0 > 1,05): B in 41 („moderate“), 14 („wide“), 1 („slow“). Die Bauform selbst,
   ohne B, in 51, 19 und 1. B verliert also wenig. Bei langsamem Immunitätsverlust fern vom Rang eins trägt die Bauform kaum.
+- Vergleich mit dem klassischen Satz aus `stufe1/klassisch/` (`overlap.py`, je 120 Systeme, Untergrenzen für „gekoppelt“):
+
+  | Raten | beide | nur klassisch | nur gekoppelt | keiner |
+  |---|---|---|---|---|
+  | allgemein: moderate, wide, slow | 34, 8, 0 | 64, 43, 17 | 12, 10, 0 | 10, 59, 103 |
+  | höchstens 5 % neben Rang eins: moderate, wide, slow | 99, 36, 6 | 2, 21, 12 | 19, 50, 53 | 0, 13, 49 |
+
+  Die beiden Sätze ergänzen sich: Der gekoppelte gewinnt vor allem nahe Rang eins und bei langsamem Immunitätsverlust.
 - Das Beispiel aus `ZIEL.md`, Punkt 4, wird **nicht** abgedeckt (Suche, kein Nachweis).
 
 ## 8. Wiederholen
 
 Python 3 mit numpy und scipy. `python check_exact.py` (1 s), `python compare_classical.py` (wenige s),
-`python search.py 1` (1 min).
+`python search.py 1` (1 min), `python overlap.py` (15 s).
 
 ## 9. Lean
 

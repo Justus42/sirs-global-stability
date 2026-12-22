@@ -1,0 +1,7 @@
+120 systems each:                     both  only classical  only coupled  neither
+moderate  general                      34              64            12       10
+moderate  near 5                       99               2            19        0
+wide      general                       8              43            10       59
+wide      near 5                       36              21            50       13
+slow      general                       0              17             0      103
+slow      near 5                        6              12            53       49
