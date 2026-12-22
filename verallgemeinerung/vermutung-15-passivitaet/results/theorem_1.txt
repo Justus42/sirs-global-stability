@@ -1,0 +1,5 @@
+control S/2, q = 1: 1763 cases, V increases somewhere in 102
+control: region of PR 56, q = 1: 780 cases, V increases somewhere in 780
+nu < Gamma, large R0: 999 cases, V increases somewhere in 0
+nu < Gamma, small R0: 1752 cases, V increases somewhere in 0
+nu >= Gamma: 2538 cases, V increases somewhere in 0
