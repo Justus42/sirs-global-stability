@@ -8,6 +8,13 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/Lyapunov.lean` | the function `V`, its derivative along solutions, "`V` decreases" as a `Prop` |
 | `SIRS/OneCity.lean` | one city: `V' ≤ 0` (known result, used as positive control) |
 | `SIRS/Examples.lean` | concrete rates that satisfy the hypotheses, for one and two cities |
+| `SIRS/TwoCity/Classical.lean`, `ClassicalExample.lean` | two cities: explicit weights and a condition under which the classical `V` strictly decreases |
+| `SIRS/TwoCity/Coupled*.lean` | two cities: the function `V` with a coupled logarithm |
+| `SIRS/Dynamics/Existence.lean` | any number of cities: solutions exist for all times, are unique and stay admissible |
+| `SIRS/Dynamics/Positivity.lean` | any number of cities: the infection reaches every city at once and stays |
+| `SIRS/Dynamics/Convergence.lean`, `ClassicalV.lean` | any number of cities: a strictly decreasing function forces convergence |
+| `SIRS/Dynamics/Equilibrium.lean` | any number of cities: an endemic equilibrium exists if `1 < R0` |
+| `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |

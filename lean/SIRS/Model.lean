@@ -114,8 +114,8 @@ def GlobalStabilityConjectureFor (n : ℕ) : Prop :=
 def GlobalStabilityConjecture : Prop := ∀ n, GlobalStabilityConjectureFor n
 
 /-- Every admissible start has a solution for all times `t ≥ 0` that stays admissible. This is
-standard, but it is not proved here. `GloballyStable` speaks about *given* solutions, so it does
-not contain this statement; see `lean/MATHLIB.md`. -/
+only the statement; the proof is `Params.globalExistence` in `SIRS/Dynamics/Existence.lean`.
+`GloballyStable` speaks about *given* solutions, so it does not contain this statement. -/
 def GlobalExistence (P : Params ι) : Prop :=
   ∀ s : State ι, s.Admissible →
     ∃ u : ℝ → State ι, u 0 = s ∧ P.IsSolution u ∧ ∀ t, 0 ≤ t → (u t).Admissible
