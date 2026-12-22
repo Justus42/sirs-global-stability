@@ -1,0 +1,31 @@
+exact ok: P'
+exact ok: formula (1)
+exact ok: formula (2)
+exact ok: closed, nu<gamma
+exact ok: closed, nu>=gamma
+exact ok: case I
+exact ok: C
+exact ok: C bound
+E>=0 IIc          IIc       states  1200000  min E/size 8.5e-12
+E>=0 K            I         states   478420  min E/size 2.3e-10
+E>=0 K            IIa       states   522320  min E/size 9.5e-11
+E>=0 K            IIb       states   199260  min E/size 3.1e-11
+E>=0 assumption2  I         states   507780  min E/size 4.2e-10
+E>=0 assumption2  IIa       states   346220  min E/size 3.3e-10
+E>=0 assumption2  IIb       states   346000  min E/size 5.4e-11
+E>=0 closed       closed<   states   619240  min E/size 5.1e-12
+E>=0 closed       closed>=  states   580760  min E/size 3.1e-11
+V' on mixed networks, pairwise saturation: max V'/size -1.3e-04
+trajectories not at the predicted limit: no infection 0, infected R0=3 0, infected R0=0.8 0, of 60 each
+largest y in the runs without infection: 0
+(K) alone, no infection: min lam/a = 2.4e-03
+control, weights times 0.3
+E>=0 IIc          IIc       states   400000  min E/size -2.4e-01
+E>=0 K            I         states   158160  min E/size -5.4e-01
+E>=0 K            IIa       states   175680  min E/size -5.4e-01
+E>=0 K            IIb       states    66160  min E/size -5.4e-01
+E>=0 assumption2  I         states   170060  min E/size -5.4e-01
+E>=0 assumption2  IIa       states   114660  min E/size -5.4e-01
+E>=0 assumption2  IIb       states   115280  min E/size -5.3e-01
+E>=0 closed       closed<   states   205280  min E/size -5.0e-01
+E>=0 closed       closed>=  states   194720  min E/size -4.6e-01
