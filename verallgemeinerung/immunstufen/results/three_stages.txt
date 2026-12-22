@@ -1,0 +1,26 @@
+beta=152 gamma=133 delta=(1,1,1)  R0=8/7
+  equilibrium x=7/8 y=1/3200 z=133/3200, 133/3200, 133/3200
+  characteristic polynomial: 1, 1219/400, 473/50, 4019/200, 19
+  Routh column: 1, a1=1219/400, H2/a1=174687/60950, H3/H2=-1882211/17468700, a4=19   (H3=-1882211/2000000 = -0.9411)
+  roots with positive real part (sign changes): 2
+beta=160 gamma=140 delta=(1,1,1)  R0=8/7
+  equilibrium x=7/8 y=1/3368 z=35/842, 35/842, 35/842
+  characteristic polynomial: 1, 1283/421, 4123/421, 8881/421, 20
+  Routh column: 1, a1=1283/421, H2/a1=1550908/540143, H3/H2=-21613858/163233067, a4=20   (H3=-86455432/74618461 = -1.1586)
+  roots with positive real part (sign changes): 2
+beta=1050 gamma=1000 delta=(1,1,1)  R0=21/20
+  equilibrium x=20/21 y=1/63021 z=1000/63021, 1000/63021, 1000/63021
+  characteristic polynomial: 1, 9053/3001, 59153/3001, 153151/3001, 50
+  Routh column: 1, a1=9053/3001, H2/a1=75905958/27168053, H3/H2=-336272908396/113896889979, a4=50   (H3=-672545816792/27027009001 = -24.8842)
+  roots with positive real part (sign changes): 2
+controls (stable):
+beta=114 gamma=100 delta=(1,1,1)  R0=57/50
+  equilibrium x=50/57 y=1/2451 z=100/2451, 100/2451, 100/2451
+  characteristic polynomial: 1, 131/43, 335/43, 649/43, 14
+  Routh column: 1, a1=131/43, H2/a1=15978/5633, H3/H2=19400/343527, a4=14   (H3=38800/79507 = 0.4880)
+  roots with positive real part (sign changes): 0
+beta=266 gamma=133 delta=(1,1,1)  R0=2
+  equilibrium x=1/2 y=1/800 z=133/800, 133/800, 133/800
+  characteristic polynomial: 1, 1333/400, 2411/50, 26933/200, 133
+  Routh column: 1, a1=1333/400, H2/a1=520563/66650, H3/H2=4056083677/52056300, a4=133   (H3=4056083677/2000000 = 2028.0418)
+  roots with positive real part (sign changes): 0

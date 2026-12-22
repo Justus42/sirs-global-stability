@@ -1,0 +1,17 @@
+m=3  Theta=324.0000  tan^2=5.0000  smallest of 1500 unequal choices 324.005
+m=4  Theta=75.8519  tan^2=1.6667  smallest of 1500 unequal choices 75.857
+m=5  Theta=38.7982  tan^2=0.8899  smallest of 1500 unequal choices 38.800
+m=6  Theta=26.0408  tan^2=0.5695  smallest of 1500 unequal choices 26.046
+m=8  Theta=16.4130  tan^2=0.3004
+m=10  Theta=12.6168  tan^2=0.1885
+m=20  Theta=7.5945  tan^2=0.0473
+m=50  Theta=5.6273  tan^2=0.0078
+fixed duration: Theta=4.603339
+m=3 gamma*T=330: unstable for R0 in (1.116629553201611, 1.1430263201407234)
+m=3 gamma*T=400: unstable for R0 in (1.0797652717745674, 1.1593353173008496)
+m=3 gamma*T=1000: unstable for R0 in (1.026070419128459, 1.1316413657250197)
+m=3 gamma*T=3000: unstable for R0 in (1.008204770796111, 1.0849239109112354)
+m=4 gamma*T=100: unstable for R0 in (1.1712878468048655, 1.3840088222040023)
+m=4 gamma*T=400: unstable for R0 in (1.0337698506987716, 1.221199961849116)
+m=10 gamma*T=20: unstable for R0 in (1.4605745534237453, 2.6400924631739504)
+m=10 gamma*T=100: unstable for R0 in (1.069479195622602, 1.521473948830906)

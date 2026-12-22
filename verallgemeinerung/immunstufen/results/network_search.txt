@@ -1,0 +1,6 @@
+1 cities, 2 stages: largest Re/|eigenvalue| found -1.04e-08
+1 cities, 3 stages: largest Re/|eigenvalue| found 9.48e-03
+1 cities, 4 stages: largest Re/|eigenvalue| found 2.76e-02
+2 cities, 2 stages: largest Re/|eigenvalue| found -7.46e-09
+2 cities, 3 stages: largest Re/|eigenvalue| found 9.38e-03
+3 cities, 2 stages: largest Re/|eigenvalue| found -5.61e-06
