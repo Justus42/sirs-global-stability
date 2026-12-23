@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT of 23 December 2026, not submitted. The scope of the statements is still open. The description has not been approved.
+# Comparator configuration: lean/comparator-network-sairs.json. The other two entries of this repository have their own files.
+version: "v0.4"
+
+project:
+  name: "Global stability of a multi-city SAIRS epidemic model with vaccination, under conditions on recovery and immunity"
+  description: |-
+    DRAFT. Many cities infect each other. The infection has two infectious stages, people may be vaccinated, and immunity fades. Does the epidemic settle at a steady level in every city? We prove in Lean 4 with Mathlib that it does whenever the basic reproduction number R0 exceeds 1 and every city satisfies one of two conditions, (d) or (e). Whether it settles without them is not known to us.
+
+    The model is the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993). In city i let S_i, A_i, I_i, R_i be the fractions of people who are susceptible, in the first (asymptomatic) stage, in the second (symptomatic) stage, and immune. With F_i = sum_j (betaA_ij A_j + betaI_ij I_j), the equations are
+    S_i' = mu_i - F_i S_i - (mu_i + nu_i) S_i + gamma_i R_i,
+    A_i' = F_i S_i - (alpha_i + deltaA_i + mu_i) A_i,
+    I_i' = alpha_i A_i - (deltaI_i + mu_i) I_i,
+    R_i' = deltaA_i A_i + deltaI_i I_i + nu_i S_i - (gamma_i + mu_i) R_i.
+    All rates may differ between cities. We assume alpha_i > 0, gamma_i > 0, deltaI_i + mu_i > 0, all others nonnegative, and that betaA + betaI is irreducible. R0 is the spectral radius of the next-generation matrix.
+
+    Let 1/omega_i be the mean duration of an infection. Condition (d) asks for deltaA <= deltaI, for gamma (deltaI - deltaA) <= omega min(alpha + deltaA + mu, deltaI + mu), and, if nu + mu > omega, for gamma <= omega. It holds for every vaccination rate if gamma <= omega and deltaA <= deltaI <= alpha + 2 deltaA + mu. Condition (e) allows shorter immunity but needs nu + mu <= omega. Different cities may satisfy different conditions.
+
+    Under these conditions there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution that starts with somebody who can still infect others converges to it. Existence and uniqueness of solutions need no condition.
+
+    The source proves global stability for lifelong immunity (Theorem 14, not contained here) and for equal recovery rates under a condition on the equilibrium (Theorem 15, contained here for gamma > 0 without that condition). It leaves different infection and recovery rates as an open problem. The result here is a partial answer. In a limited search up to 23 December 2026 we found no such theorem for two infectious stages with different recovery rates. For a first stage that is not infectious, Fan, Hao, Sun and Wei (2018) may contain a part of it; we could read only their abstract. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+  authors:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+
+classification:
+  arxiv: [math.DS, q-bio.PE]
+  msc2020: [34D23, 92D30, 37N25]
+
+sources:
+  - title: "Global stability of multi-group SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "arXiv:2202.02993v2"
+    type: paper
+    location: "https://arxiv.org/abs/2202.02993v2; Math. Methods Appl. Sci. (2023), doi:10.1002/mma.9303"
+    relationship: adapts
+    note: >-
+      Source of the model and of the open problem. Read in the arXiv version; the published article was not compared. Theorem 15 is contained
+      for gamma > 0, without its condition on the equilibrium. Theorem 14 (gamma = 0) and the results for R0 <= 1 are not contained. In our reading the
+      printed formula for the matrix behind R0 carries the death rate of the infected city where the next-generation matrix needs that of the
+      infecting city. Both agree if all death rates are equal. We use the latter. No human has checked this remark, and the authors were not contacted.
+    author_endorsement: not-contacted
+  - title: "Global stability of SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "arXiv:2109.05122v1"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501"
+    relationship: background
+    note: "The same model for one population. Its Conjecture 15 is the subject of a separate entry (lean/ChallengeSAIRS.lean) and is not a special case of the statements here."
+  - title: "Global stability of multi-group SEIRS epidemic models with vaccination"
+    authors: ["Fan", "Hao", "Sun", "Wei"]
+    id: "doi:10.1142/S1793524518500067"
+    type: paper
+    location: "International Journal of Biomathematics (2018)"
+    relationship: background
+    note: "Known to us only from the abstract, which names no conditions. The first stage is not infectious there. It may prove a part of the case betaA = deltaA = 0."
+  - title: "Global asymptotic stability in epidemic models"
+    authors: ["Horst R. Thieme"]
+    id: "doi:10.1007/BFb0103284"
+    type: paper
+    location: "Lecture Notes in Mathematics 1017 (1983), 608-615"
+    relationship: background
+    note: "Known to us only from a review. Several subpopulations with a latent period and loss of immunity, under restrictions that we do not know. The review does not mention vaccination."
+  - title: "Global stability in many-species systems"
+    authors: ["B. S. Goh"]
+    id: "doi:10.1086/283144"
+    type: paper
+    location: "American Naturalist 111 (1977), 135-143"
+    relationship: background
+    note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
+    relationship: independent
+    note: "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/33137"
+    relationship: independent
+    note: "An open pull request, seen on 23 December 2026 at commit c21397f and not used here. The model for one population."
+
+status:
+  scope: >-
+    DRAFT. The five theorems of ChallengeNetworkSAIRS.lean, under the conditions stated there. Not included: R0 <= 1, deltaI < deltaA, lifelong
+    immunity, vaccination of the newborn, deaths from the disease, rates that change with time, chance, speed of convergence. The count of 0 below refers to the
+    proofs, that is, to SolutionNetworkSAIRS.lean and the modules of the library SIRS that it imports. ChallengeNetworkSAIRS.lean contains five deliberate
+    gaps, one for each statement, as the format requires.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments and web search. The Lyapunov
+        functions, the paper proofs, the Lean proofs, the literature search, the reviews of statements and proofs and all texts of this entry were produced by the model.
+      cost:
+        wall_time: "23 December 2026, alongside other work in the same project. Computing time was not recorded."
+        spend_usd: "not recorded"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+  notes: >-
+    The main work was done by the AI model listed above. The human maintainer, a physician and not a mathematician, started the project,
+    decided on goals and decides on publication. No idea for a proof came from the maintainer.
+
+fidelity:
+  divergences: >-
+    Rates use the symbols of the source, but alpha, deltaA, deltaI and gamma may differ between cities; the source keeps them equal. Only betaA + betaI
+    has to be irreducible; the source asks this of both matrices and positive diagonals. Here gamma > 0. R0 is the spectral radius of the
+    next-generation matrix, see the remark on the printed formula under sources. Convergence is stated for all starts with somebody who
+    can still infect others, and stability in epsilon-delta form for admissible starts. The conditions (d) and (e) do not occur in the source.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
+  notes: >-
+    DRAFT. Reviewed so far: the paper proof (pruefungen/pr-153.md), the statement in the library (pruefungen/pr-158.md) and the Lean theorem in the library
+    (pruefungen/pr-160.md), all in German. Not yet reviewed: ChallengeNetworkSAIRS.lean, its translation, these texts and the check scripts.
+    No human mathematician and no model of another family has read anything of this entry.
+
+alignment:
+  namespace: NetworkSAIRS
+  statements:
+    - source: "Existence, uniqueness and invariance (standard)"
+      lean: NetworkSAIRS.solutions
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "For every value of R0, without the conditions."
+    - source: "Ottaviano, Sensi and Sottile, open problem in the conclusion; partial answer under (d) or (e)"
+      lean: NetworkSAIRS.globallyStable
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "Condition (e) refers to the equilibrium. The existence of the equilibrium needs neither condition."
+    - source: "The same under conditions on the rates alone"
+      lean: NetworkSAIRS.globallyStable_of_rates
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "(d) or (e') in every city."
+    - source: "Special case: immunity lasts at least as long as an infection"
+      lean: NetworkSAIRS.globallyStable_of_long_immunity
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "For every vaccination rate."
+    - source: "Ottaviano, Sensi and Sottile, Theorem 15, for gamma > 0"
+      lean: NetworkSAIRS.globallyStable_of_equal_recovery
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "Without the condition on the equilibrium."
+
+acknowledgements: "Lean 4, Mathlib and their contributors."
