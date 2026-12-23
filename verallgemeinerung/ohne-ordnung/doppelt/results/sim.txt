@@ -1,0 +1,1 @@
+2232 networks (892 with a city violating (B), all cities violate (K)): 0 did not reach the equilibrium, largest relative distance 3.3e-09

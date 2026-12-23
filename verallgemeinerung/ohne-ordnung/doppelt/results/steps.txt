@@ -1,0 +1,20 @@
+54435405 points
+facts: Q <= N                          smallest scaled value  4.0e-04   below -1e-11: 0
+facts: -Q <= m                         smallest scaled value  7.7e-22   below -1e-11: 0
+facts: kappa p <= N                    smallest scaled value  1.9e-07   below -1e-11: 0
+facts: N >= g_x                        smallest scaled value  0.0e+00   below -1e-11: 0
+facts: 1/N <= c~, 1/Y <= c~            smallest scaled value  3.0e-07   below -1e-11: 0
+F >= 0                                 smallest scaled value -6.1e-33   below -1e-11: 0
+F >= c~ w^2 (q<=1<=M, or q>=1>=M)      smallest scaled value -2.9e-29   below -1e-11: 0
+A loss, q<=1, Q>=0                     smallest scaled value  2.6e-09   below -1e-11: 0
+A loss, q<=1, Q<0                      smallest scaled value  2.5e-09   below -1e-11: 0
+A loss, q>=1, Q>0                      smallest scaled value  1.8e-19   below -1e-11: 0
+A loss, q>=1, Q<0                      smallest scaled value  4.0e-16   below -1e-11: 0
+A total with loss bound                smallest scaled value  5.4e-46   below -1e-11: 0
+A E >= 0                               smallest scaled value  6.0e-17   below -1e-11: 0
+B loss, q<=1, Q>=0                     smallest scaled value  3.2e-09   below -1e-11: 0
+B loss, q<=1, Q<0                      smallest scaled value  2.5e-09   below -1e-11: 0
+B loss, q>=1, Q>0                      smallest scaled value  7.2e-19   below -1e-11: 0
+B loss, q>=1, Q<0                      smallest scaled value  4.0e-16   below -1e-11: 0
+B total with loss bound                smallest scaled value  4.5e-46   below -1e-11: 0
+B E >= 0                               smallest scaled value  6.0e-17   below -1e-11: 0
