@@ -16,7 +16,7 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [Z] aus zwei
 
 | Gesucht | Ergebnis |
 |---|---|
-| Spätere Fassung von 2109.05122 | **Keine.** arXiv führt nur v1 vom 10.09.2021. Die Vermutung ist dort nicht geändert. Ob die Druckfassung (doi 10.1016/j.nonrwa.2021.103501) sie anders fasst, ist hier nicht verglichen (aus zweiter Hand: Abschnitt 6) |
+| Spätere Fassung von 2109.05122 | **Keine.** arXiv führt nur v1 vom 10.09.2021. Die Vermutung ist dort nicht geändert. Die Druckfassung (doi 10.1016/j.nonrwa.2021.103501) hat sie im selben Wortlaut, ohne Zusatzbedingung, und nennt sie im Schluss offen (Abschnitt 6) |
 | Arbeiten, die sie zitieren | 69 bei Semantic Scholar, dieselbe Zahl wie gestern. Nach Titel und hinterlegter Zitatstelle durchgesehen: keine sagt, die Vermutung sei gelöst. Viele Einträge haben keine Zitatstelle |
 | Neuere Arbeiten von Ottaviano, Sensi, Sottile | Die neuesten Treffer der arXiv-Autorensuche durchgesehen, nur nach Titel: nach 2202.02993 nichts zur Vermutung. Sensi arbeitet weiter an SIRS, aber zu schnellen und langsamen Vorgängen und zu räumlichen Wellen (zum Beispiel 2608.04594) |
 | Gruppe um Avram | Zwei Arbeiten vom Mai 2026, 2605.24629 und 2605.01755 [T]. Keine behandelt die Vermutung. In 2605.24629 heißt es, dass globale Stabilität bei Rückfluss zu den Empfänglichen nicht mehr von selbst folgt (Theorem 8) |
@@ -125,10 +125,12 @@ Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Mo
 
 ## 6. Theorem 14 von Ottaviano u. a.: Was genau fehlt
 
-Anlass ist dieselbe Gegenlese. Sie gibt an, die Druckfassung und Lu und Lu 2017 im Volltext gelesen zu haben [Z]. **Wir selbst haben beide nicht gelesen.** Nachgelesen ist hier nur der Wortlaut in arXiv 2109.05122v1 [T].
+Anlass ist dieselbe Gegenlese. **Lesestand:** Die Druckfassung (Nonlinear Anal. RWA 65 (2022) 103501, frei bei der TU Delft) und arXiv 2109.05122v1 sind hier selbst nachgelesen, und zwar Abschnitt 4.1.3, Anhang A.2 und Schluss [T].
+Lu und Lu 2017 haben wir **nicht** gelesen, dazu gilt nur die Angabe der Gegenlese [Z].
 
-- **Nach der Gegenlese [Z]:** Lu und Lu fordern die Bedingung je Zeile, mit einem gemeinsamen C(t) für alle Startpunkte. Die Druckfassung von Ottaviano u. a. enthält denselben fraglichen Schritt und Vermutung 15 ohne Zusatzbedingung. Die Frage „Steht das Kriterium im Original genauso?“ aus `2026-12-22_vermutung-15.md` wäre damit mit Ja beantwortet, aber nur aus zweiter Hand.
-- **In arXiv v1 bestätigt [T]:** (H4) verlangt wörtlich **ein** C(t), das für alle t ≥ T₁ und **alle** x(0) in K gilt. Der Beweis von Theorem 14 setzt für C(t) dagegen Schranken ein, die vom einzelnen Verlauf abhängen (Glieder wie S'/S + R'/R), und zeigt nur ihre einzelnen Zeitmittel. Ein gemeinsames C(t) zeigt er nicht.
+- **Nach der Gegenlese [Z]:** Lu und Lu fordern die Bedingung je Zeile, mit einem gemeinsamen C(t) für alle Startpunkte. Die Frage „Steht das Kriterium im Original genauso?“ aus `2026-12-22_vermutung-15.md` wäre damit mit Ja beantwortet, aber nur aus zweiter Hand.
+- **In der Druckfassung und in arXiv v1 gleich [T]:** (H4) verlangt wörtlich **ein** C(t), das für alle t ≥ T₁ und **alle** x(0) in K gilt. Der Beweis von Theorem 14 setzt für C(t) dagegen Schranken ein, die vom einzelnen Verlauf abhängen (Glieder wie S'/S + R'/R), und zeigt nur ihre einzelnen Zeitmittel. Ein gemeinsames C(t) zeigt er nicht. Die Druckfassung behebt das nicht.
+- **Kleinere Fehler im Druck (S. 13–15) [T]:** In (32) steht δ_I I zweimal, einmal muss es δ_A A heißen. In der Schranke der zweiten Zeile steht c·I'/I, richtig ist I'/I. Die Wahl von c < 1 braucht εβ_I + ν > 0. Die ersten beiden ändern am Ergebnis nichts, die dritte schließt nur den Randfall β_I = ν = 0 aus.
 - **Zwei Lesarten von (H4) [E], ungeprüft:**
   - *C darf vom Startpunkt abhängen:* Dann reicht das Kriterium nicht. Dagegen richten sich die Gegenbeispiele in `pruefungen/pr-073.md`, Abschnitt 3.
   - *Ein C für alle Startpunkte, wie es wörtlich dasteht:* Dann treffen diese Gegenbeispiele nicht. Auf der größten kompakten invarianten Teilmenge von K ist jeder Punkt zu jeder Zeit t ≥ T₁ von einem ihrer Punkte aus erreicht. Die Zeilensumme dort ist also überall höchstens das kleinste c_i(t), und damit höchstens h_i < 0. Alle Zeilen sind dann gleichzeitig negativ. Diese Bedingung ist viel stärker, und der Beweis von Theorem 14 weist sie nicht nach.
