@@ -236,8 +236,7 @@ This describes the proof. It is not a claim that the result is new.
 ## What is proved, and what was known
 
 Everything in the right column is accepted by Lean and was reviewed by a separate session of the same AI model, which compared the
-statement with its plain-language form. For `threshold_any_deaths` this has so far been done only for an earlier version with a
-stronger condition in place of (Z).
+statement with its plain-language form.
 
 | Statement | Known before | Here |
 |---|---|---|

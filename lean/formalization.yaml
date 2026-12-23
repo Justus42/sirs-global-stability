@@ -378,8 +378,9 @@ review:
     ChatGPT (Dot) found no mathematical error in the statements and only the three standard axioms, and asked for more precise
     texts. Gemini 4 Neon found assumptions missing in the abstract. The abstract was then rewritten and the texts were corrected
     (pruefungen/gegenlesen-dot.md and gegenlesen-gemini.md, in German). Neither has read the new versions.
-    SIRS.threshold_any_deaths was added after all these readings. An earlier version with a stronger condition in place of (Z) was compared with
-    its plain-language form by a separate session of Claude Opus 5.6 (pruefungen/pr-114.md, in German). No model of another
+    SIRS.threshold_any_deaths was added after all these readings. A separate session of Claude Opus 5.6
+    compared it with its plain-language form, restated it independently in Lean, checked that its assumptions can be satisfied and ran numerical
+    tests; it found no error in the statement and did not follow the proof line by line (pruefungen/pr-126.md, in German). No model of another
     family has read this theorem or its proof.
 
 alignment:
