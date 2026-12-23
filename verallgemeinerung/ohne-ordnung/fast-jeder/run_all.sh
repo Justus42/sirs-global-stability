@@ -24,7 +24,7 @@ $PY scan_limit.py 800 .01 201 .12 .006 .085 > $R/limit_scan_n800.txt &
 $PY limit_large_n.py 3200 .004 401 .006 .045 > $R/limit_scan_n3200.txt &
 $PY limit_large_n.py 12800 .003 401 .006 .03 > $R/limit_scan_n12800.txt &
 wait
-# direct simulations of the 1,800 equations (minutes each)
+# direct simulations of the 1,800 equations (minutes each). One seed each; the 30 % run is not typical, see BERICHT.md section 3
 $PY perturb.py $R/start_n300.txt /tmp/n10.start .1 1
 $PY perturb.py $R/start_n300.txt /tmp/n30.start .3 2
 $PY swap_rates.py $R/start_n300.txt $R/rates_n300_f100.txt /tmp/f100.start
