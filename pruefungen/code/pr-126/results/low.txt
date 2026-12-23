@@ -1,0 +1,2 @@
+krit               Netze   800  nicht angekommen/instabil 0  nicht eindeutig 0
+unter              Netze  3200  nicht angekommen/instabil 0  nicht eindeutig 0

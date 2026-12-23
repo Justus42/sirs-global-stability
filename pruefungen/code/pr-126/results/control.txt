@@ -1,0 +1,3 @@
+Immunstufen 1: größter Realteil -0.1182, läuft ins Gleichgewicht: True
+Immunstufen 2: größter Realteil -0.0888, läuft ins Gleichgewicht: True
+Immunstufen 20: größter Realteil +0.0110, läuft ins Gleichgewicht: False

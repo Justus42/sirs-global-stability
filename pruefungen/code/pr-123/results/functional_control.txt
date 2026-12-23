@@ -1,0 +1,2 @@
+control: 1084 minimisations (0 collapsed to s = 1), 20 negative, smallest value / mean h(1/s) = -36409.32337
+   there al, ka, ga, nu, de, mu = [8.253 7.108 0.09  0.042 9.198 0.09 ], P = 0.000123

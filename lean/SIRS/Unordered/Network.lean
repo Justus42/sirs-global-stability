@@ -14,8 +14,8 @@ for every force of infection `f` in a set `Fs`. The weighted sum of such functio
 network (`sum_decreases`). Hence
 
 * `stable_of_cityV`: the endemic equilibrium is stable if every city has such a function near it;
-* `tendsto_of_cityV`: it attracts all solutions with infection if every city has one on all states with
-  positive numbers, with compact sublevel sets.
+* `tendsto_of_cityV`: it attracts all solutions with infection if every city has one, with compact sublevel
+  sets, on a set of states that such solutions enter and do not leave.
 -/
 
 open Set Filter Topology
@@ -222,7 +222,9 @@ theorem tendsto_of_cityV (hP : Valid P) (he : e ∈ P.admissible) (hI : e ∈ in
     (hF : P.field e = 0) (hv : ∀ i, ∃ Dom v vx vy vz,
       CityV (P.γ i) (P.δ i) (P.ν i) (P.μS i) (P.μI i) (P.μR i) (e.x i) (e.y i) (e.z i)
         Dom (Ici 0) v vx vy vz ∧
-      (∀ x y z, 0 < x → 0 < y → 0 < z → (P.μS i = 0 → x + y + z = 1) → (x, y, z) ∈ Dom) ∧
+      (∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ infected ι →
+        (cityAt (u 0) i ∈ Dom → ∀ t, 0 ≤ t → cityAt (u t) i ∈ Dom) ∧
+        ∃ T, ∀ t, T ≤ t → cityAt (u t) i ∈ Dom) ∧
       (∀ p ∈ Dom, 0 ≤ v p) ∧ ∀ b, ∃ K ⊆ Dom, IsCompact K ∧ ∀ p ∈ Dom, v p ≤ b → p ∈ K)
     {u : ℝ → State ι} (hu : Solves P.field u) (h0 : u 0 ∈ P.admissible) (h1 : u 0 ∈ infected ι) :
     Tendsto u atTop (𝓝 e) := by
@@ -230,15 +232,14 @@ theorem tendsto_of_cityV (hP : Valid P) (he : e ∈ P.admissible) (hI : e ∈ in
     (inner_of_equilibrium hP he hI hF i).2.1⟩ : 0 < e.x i ∧ 0 < e.y i)
   have : Nonempty ι := ⟨hI.choose⟩
   obtain ⟨c, hc0, hc⟩ := exists_weights hP hin
-  choose Dom v vx vy vz hv hinner hnn hcomp using hv
+  choose Dom v vx vy vz hv henter hnn hcomp using hv
   let G : Set (State ι) := {s | ∀ i, cityAt s i ∈ Dom i} ∩ P.admissible
-  have hG : ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ infected ι → ∀ t, 0 < t → u t ∈ G :=
-    fun u hu h0 h1 t ht => by
-      have h2 := inner_of_infected hP hu h0 h1 ht
-      have h3 := stays_admissible hP hu h0 ht.le
-      exact ⟨fun i => hinner i _ _ _ (h2 i).1 (h2 i).2.1 (h2 i).2.2 (h3 i).2.2.2, h3⟩
+  choose T hT using fun i => (henter i u hu h0 h1).2
+  obtain ⟨t₀, ht₀⟩ : ∃ t₀, 0 ≤ t₀ ∧ ∀ i, T i ≤ t₀ :=
+    ⟨∑ i, |T i|, Finset.sum_nonneg fun i _ => abs_nonneg _, fun i => (le_abs_self _).trans
+      (Finset.single_le_sum (f := fun i => |T i|) (fun i _ => abs_nonneg _) (Finset.mem_univ i))⟩
   refine tendsto_of_strict (G := G) (L := fun s => ∑ i, c i * v i (cityAt s i))
-    (D := netD P c vx vy vz) (t₀ := 1) ((continuousOn_sum hv).mono inter_subset_left)
+    (D := netD P c vx vy vz) (t₀ := t₀) ((continuousOn_sum hv).mono inter_subset_left)
     ((continuousOn_netD hP hv).mono inter_subset_left) (fun b => ?_)
     (fun s hs hne => sum_decreases hP hin hF hv hc0 hc hs.1
       (fun i => force_nonneg hP (fun j => (hs.2 j).2.1) i) hne) (netD_self hF) (fun s hs => ?_)
@@ -262,12 +263,11 @@ theorem tendsto_of_cityV (hP : Valid P) (he : e ∈ P.admissible) (hI : e ∈ in
       rw [hw0]
       exact ⟨i, ((hv i).pos _ (hs.1 i)).2.ne'⟩
     refine ⟨w, hw0, fun t ht => ?_⟩
-    have h2 : w t ∈ G := by
-      rcases ht.eq_or_lt with rfl | ht
-      · rw [hw0]; exact hs
-      · exact hG w hw (hw0 ▸ hs.2) hwI t ht
+    have h2 : w t ∈ G := ⟨fun i => (henter i w hw (hw0 ▸ hs.2) hwI).1 (by rw [hw0]; exact hs.1 i) t ht,
+      stays_admissible hP hw (hw0 ▸ hs.2) ht⟩
     exact ⟨h2, hasDeriv_sum hv hw ht h2.1⟩
-  · have h2 := hG u hu h0 h1 t (by linarith)
-    exact ⟨h2, (hasDeriv_sum hv hu (by linarith) h2.1).mono (Ici_subset_Ici.2 zero_le_one)⟩
+  · have ht0 : 0 ≤ t := ht₀.1.trans ht
+    have h2 : u t ∈ G := ⟨fun i => hT i t ((ht₀.2 i).trans ht), stays_admissible hP hu h0 ht0⟩
+    exact ⟨h2, (hasDeriv_sum hv hu ht0 h2.1).mono (Ici_subset_Ici.2 ht₀.1)⟩
 
 end SIRS.Unified.Unordered

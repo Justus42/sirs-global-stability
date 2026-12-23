@@ -1,0 +1,2 @@
+lemmas: smallest (left - right)/size  Lemma 1 8.5e-14  Lemma 2 4.6e-13;  violated in 0 and 0 of 130 climbs
+control: smallest (left - right)/size  Lemma 1 -5.3e-02  Lemma 2 -1.5e-03;  violated in 67 and 24 of 130 climbs

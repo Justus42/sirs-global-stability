@@ -5,12 +5,13 @@ public import SIRS.Unordered.Model
 @[expose] public section
 
 /-!
-# Two facts for `1 < R0` that need no Lyapunov function
+# Three facts for `1 < R0` that need no Lyapunov function
 
 * `equilibrium_unique`: there is at most one equilibrium with infection. If `y` and `y'` are the infected
   people at two equilibria, compare them in the city where `y' i / y i` is smallest.
-* `not_stable_diseaseFree`: the disease-free state is not stable. Near it the infected people grow at least
-  as fast as a fixed multiple of `exp (κ t)`.
+* `exists_escape`: a solution with infection does not stay close to the disease-free state. Near it the
+  infected people grow at least as fast as a fixed multiple of `exp (κ t)`.
+* `not_stable_diseaseFree`: hence the disease-free state is not stable.
 -/
 
 open Set Filter Topology
@@ -120,9 +121,19 @@ theorem equilibrium_unique (hP : Valid P) (he : e ∈ P.admissible) (hI : e ∈ 
   rw [hx, hy i] at h3'
   exact ⟨hx, hy i, mul_left_cancel₀ (hP.waning_pos i).ne' (by linarith)⟩
 
-/-- **If `1 < R0`, the disease-free state is not stable.** -/
-theorem not_stable_diseaseFree [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
-    ¬ StableIn P.field P.admissible P.diseaseFree := by
+/-- A solution, started at a later time. -/
+theorem solves_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → E} {u : ℝ → E}
+    (hu : Solves F u) {t₀ : ℝ} (h0 : 0 ≤ t₀) : Solves F fun t => u (t₀ + t) := fun t ht => by
+  have h1 : HasDerivWithinAt (fun t => t₀ + t) 1 (Ici 0) t :=
+    ((hasDerivAt_id t).const_add t₀).hasDerivWithinAt
+  simpa [Function.comp_def] using
+    (hu _ (add_nonneg h0 ht)).scomp t h1 fun x (hx : 0 ≤ x) => add_nonneg h0 hx
+
+/-- **If `1 < R0`, every solution with infection leaves a neighbourhood of the disease-free state**, and
+the neighbourhood is the same for all solutions. -/
+theorem exists_escape [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
+    ∃ ε > 0, ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ infected ι →
+      ∃ t, 0 ≤ t ∧ ε ≤ dist (u t) P.diseaseFree := by
   obtain ⟨r, v, hr, hv, hv0, hrv⟩ := hP.exists_growing hR
   have hx := hP.x₀_pos
   have hrem := hP.removal_pos
@@ -168,35 +179,25 @@ theorem not_stable_diseaseFree [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
       Finset.sum_nonneg fun j _ => mul_nonneg (hW i j) (hs j).2.1
     refine le_trans (le_of_eq ?_) (mul_le_mul (h3 i) h5 (mul_nonneg hθ0.le h6) (hs i).1)
     ring
-  intro hstab
-  obtain ⟨d, hd, hstay⟩ := hstab ε hε
-  -- the start: a small multiple `η` of `v` is infected
-  let s : ℝ → State ι := fun η => (fun i => P.x₀ i - η * v i, fun i => η * v i, P.diseaseFree.z)
-  have hs : Continuous s := by fun_prop
-  have h0 : s 0 = P.diseaseFree := State.ext fun i =>
-    ⟨by change P.x₀ i - 0 * v i = P.x₀ i; ring, by change 0 * v i = 0; ring, rfl⟩
-  obtain ⟨η, ⟨hη1, hη2⟩, hη⟩ : ∃ η, (dist (s η) P.diseaseFree < d ∧ ∀ i, η * v i ≤ P.x₀ i) ∧ 0 < η := by
-    have h1 : ∀ᶠ η in 𝓝 (0 : ℝ), dist (s η) P.diseaseFree < d := by
-      have h2 : Tendsto (fun η => dist (s η) P.diseaseFree) (𝓝 0) (𝓝 (dist (s 0) P.diseaseFree)) :=
-        (hs.dist continuous_const).tendsto 0
-      rw [h0, dist_self] at h2
-      exact h2.eventually_lt_const hd
-    have h2 : ∀ᶠ η in 𝓝 (0 : ℝ), ∀ i, η * v i ≤ P.x₀ i := eventually_all.2 fun i => by
+  refine ⟨ε, hε, fun w hw hw0 hwI => ?_⟩
+  by_contra! hclose
+  -- at time `1` the infection is everywhere, so it is at least a small multiple `η` of `v`
+  obtain ⟨u, hud⟩ : ∃ u : ℝ → State ι, u = fun t => w (1 + t) := ⟨_, rfl⟩
+  have hu : Solves P.field u := hud ▸ solves_shift hw zero_le_one
+  have hadm : ∀ t, 0 ≤ t → u t ∈ P.admissible := fun t ht => by
+    rw [hud]; exact stays_admissible hP hw hw0 (by linarith)
+  replace hclose : ∀ t, 0 ≤ t → dist (u t) P.diseaseFree < ε := fun t ht => by
+    rw [hud]; exact hclose _ (by linarith)
+  have hin : ∀ i, 0 < (u 0).y i := fun i => by
+    rw [hud]; exact (inner_of_infected hP hw hw0 hwI (by norm_num : (0 : ℝ) < 1 + 0) i).2.1
+  obtain ⟨η, hη1, hη⟩ : ∃ η, (∀ i, η * v i ≤ (u 0).y i) ∧ 0 < η := by
+    have h1 : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ i, η * v i ≤ (u 0).y i := by
+      refine eventually_all.2 fun i => nhdsWithin_le_nhds ?_
       have h3 : Tendsto (fun η : ℝ => η * v i) (𝓝 0) (𝓝 0) := by
         have : Continuous fun η : ℝ => η * v i := by fun_prop
         simpa using this.tendsto 0
-      exact h3.eventually_le_const (hx i)
-    have h3 : ∀ᶠ η in 𝓝[>] (0 : ℝ), dist (s η) P.diseaseFree < d ∧ ∀ i, η * v i ≤ P.x₀ i :=
-      nhdsWithin_le_nhds (h1.and h2)
-    exact (h3.and self_mem_nhdsWithin).exists
-  have hsa : s η ∈ P.admissible := fun i => by
-    obtain ⟨b1, b2, b3, b4⟩ := hP.diseaseFree_mem i
-    refine ⟨sub_nonneg.2 (hη2 i), mul_nonneg hη.le (hv i), b3, fun h => ?_⟩
-    have b5 : P.x₀ i + 0 + P.diseaseFree.z i = 1 := b4 h
-    change P.x₀ i - η * v i + η * v i + P.diseaseFree.z i = 1
-    linarith
-  obtain ⟨u, hu0, hu, hadm, -⟩ := exists_unique_solution hP hsa
-  have hclose := hstay u hu (hu0 ▸ hsa) (hu0 ▸ hη1)
+      exact h3.eventually_le_const (hin i)
+    exact (h1.and self_mem_nhdsWithin).exists
   -- the infected people stay above `η * exp (κ t) * v`
   have hgrow : ∀ i t, 0 ≤ t → 0 ≤ (u t).y i - η * Real.exp (κ * t) * v i := by
     intro i t ht
@@ -216,8 +217,8 @@ theorem not_stable_diseaseFree [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
         simpa using ((hasDerivAt_id t).const_mul κ).exp
       exact (State.hasDerivWithinAt_y (hu t ht) i).sub
         ((h1.const_mul η).mul_const (v i)).hasDerivWithinAt
-    · rw [hu0, mul_zero, Real.exp_zero, mul_one]
-      exact (sub_self (η * v i)).ge
+    · rw [mul_zero, Real.exp_zero, mul_one]
+      exact sub_nonneg.2 (hη1 i)
     · obtain ⟨m, hm⟩ : ∃ m, m = η * Real.exp (κ * t) := ⟨_, rfl⟩
       have hm0 : 0 < m := hm ▸ mul_pos hη (Real.exp_pos _)
       have h1 := hnear _ (hadm t ht) (hclose t ht) i
@@ -266,5 +267,46 @@ theorem not_stable_diseaseFree [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
   rw [h4] at h5 h1
   have h6 : η * v k * (ε / (η * v k) + 1) = ε + η * v k := by field_simp
   linarith
+
+/-- **If `1 < R0`, the disease-free state is not stable.** -/
+theorem not_stable_diseaseFree [DecidableEq ι] (hP : Valid P) (hR : 1 < P.R0) :
+    ¬ StableIn P.field P.admissible P.diseaseFree := by
+  obtain ⟨-, v, -, hv, hv0, -⟩ := hP.exists_growing hR
+  have hx := hP.x₀_pos
+  obtain ⟨ε, hε, hesc⟩ := exists_escape hP hR
+  intro hstab
+  obtain ⟨d, hd, hstay⟩ := hstab ε hε
+  -- the start: a small multiple `η` of `v` is infected
+  let s : ℝ → State ι := fun η => (fun i => P.x₀ i - η * v i, fun i => η * v i, P.diseaseFree.z)
+  have hs : Continuous s := by fun_prop
+  have h0 : s 0 = P.diseaseFree := State.ext fun i =>
+    ⟨by change P.x₀ i - 0 * v i = P.x₀ i; ring, by change 0 * v i = 0; ring, rfl⟩
+  obtain ⟨η, ⟨hη1, hη2⟩, hη⟩ : ∃ η, (dist (s η) P.diseaseFree < d ∧ ∀ i, η * v i ≤ P.x₀ i) ∧ 0 < η := by
+    have h1 : ∀ᶠ η in 𝓝 (0 : ℝ), dist (s η) P.diseaseFree < d := by
+      have h2 : Tendsto (fun η => dist (s η) P.diseaseFree) (𝓝 0) (𝓝 (dist (s 0) P.diseaseFree)) :=
+        (hs.dist continuous_const).tendsto 0
+      rw [h0, dist_self] at h2
+      exact h2.eventually_lt_const hd
+    have h2 : ∀ᶠ η in 𝓝 (0 : ℝ), ∀ i, η * v i ≤ P.x₀ i := eventually_all.2 fun i => by
+      have h3 : Tendsto (fun η : ℝ => η * v i) (𝓝 0) (𝓝 0) := by
+        have : Continuous fun η : ℝ => η * v i := by fun_prop
+        simpa using this.tendsto 0
+      exact h3.eventually_le_const (hx i)
+    have h3 : ∀ᶠ η in 𝓝[>] (0 : ℝ), dist (s η) P.diseaseFree < d ∧ ∀ i, η * v i ≤ P.x₀ i :=
+      nhdsWithin_le_nhds (h1.and h2)
+    exact (h3.and self_mem_nhdsWithin).exists
+  have hsa : s η ∈ P.admissible := fun i => by
+    obtain ⟨b1, b2, b3, b4⟩ := hP.diseaseFree_mem i
+    refine ⟨sub_nonneg.2 (hη2 i), mul_nonneg hη.le (hv i), b3, fun h => ?_⟩
+    have b5 : P.x₀ i + 0 + P.diseaseFree.z i = 1 := b4 h
+    change P.x₀ i - η * v i + η * v i + P.diseaseFree.z i = 1
+    linarith
+  obtain ⟨k, hk⟩ : ∃ k, 0 < v k := by
+    by_contra! h
+    exact hv0 (funext fun i => le_antisymm (h i) (hv i))
+  have hsI : s η ∈ infected ι := ⟨k, (mul_pos hη hk).ne'⟩
+  obtain ⟨u, hu0, hu, -, -⟩ := exists_unique_solution hP hsa
+  obtain ⟨t, ht, h1⟩ := hesc u hu (hu0 ▸ hsa) (hu0 ▸ hsI)
+  exact (hstay u hu (hu0 ▸ hsa) (hu0 ▸ hη1) t ht).not_ge h1
 
 end SIRS.Unified.Unordered
