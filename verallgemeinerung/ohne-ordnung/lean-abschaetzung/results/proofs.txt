@@ -1,0 +1,8 @@
+== Endgame
+'SIRS.Unified.Unordered.not_tendsto_of_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+== MatrixSound
+'Probe.colOk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FastVariable
+'Probe.fast_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.slow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.fast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

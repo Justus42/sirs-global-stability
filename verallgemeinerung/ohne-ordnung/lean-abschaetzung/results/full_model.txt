@@ -1,0 +1,4 @@
+eps 1e-03  |G_eps-G_0| 8.6e-01 (/eps 864)  derivative error in 3 directions ['5.4e-01', '4.8e-01', '7.8e-01']
+eps 1e-04  |G_eps-G_0| 1.3e-01 (/eps 1306)  derivative error in 3 directions ['8.1e-02', '7.3e-02', '1.2e-01']
+eps 1e-05  |G_eps-G_0| 1.4e-02 (/eps 1420)  derivative error in 3 directions ['1.4e-02', '1.5e-02', '1.4e-02']
+eps 1e-06  |G_eps-G_0| 1.4e-03 (/eps 1440)  derivative error in 3 directions ['2.6e-03', '1.1e-03', '1.3e-03']
