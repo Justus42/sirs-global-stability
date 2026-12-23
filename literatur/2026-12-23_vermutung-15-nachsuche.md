@@ -16,7 +16,7 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [Z] aus zwei
 
 | Gesucht | Ergebnis |
 |---|---|
-| Spätere Fassung von 2109.05122 | **Keine.** arXiv führt nur v1 vom 10.09.2021. Die Vermutung ist dort nicht geändert. Ob die Druckfassung (doi 10.1016/j.nonrwa.2021.103501) sie anders fasst, ist hier nicht verglichen |
+| Spätere Fassung von 2109.05122 | **Keine.** arXiv führt nur v1 vom 10.09.2021. Die Vermutung ist dort nicht geändert. Die Druckfassung (doi 10.1016/j.nonrwa.2021.103501) hat sie im selben Wortlaut, ohne Zusatzbedingung, und nennt sie im Schluss offen (Abschnitt 6) |
 | Arbeiten, die sie zitieren | 69 bei Semantic Scholar, dieselbe Zahl wie gestern. Nach Titel und hinterlegter Zitatstelle durchgesehen: keine sagt, die Vermutung sei gelöst. Viele Einträge haben keine Zitatstelle |
 | Neuere Arbeiten von Ottaviano, Sensi, Sottile | Die neuesten Treffer der arXiv-Autorensuche durchgesehen, nur nach Titel: nach 2202.02993 nichts zur Vermutung. Sensi arbeitet weiter an SIRS, aber zu schnellen und langsamen Vorgängen und zu räumlichen Wellen (zum Beispiel 2608.04594) |
 | Gruppe um Avram | Zwei Arbeiten vom Mai 2026, 2605.24629 und 2605.01755 [T]. Keine behandelt die Vermutung. In 2605.24629 heißt es, dass globale Stabilität bei Rückfluss zu den Empfänglichen nicht mehr von selbst folgt (Theorem 8) |
@@ -91,12 +91,54 @@ doi 10.1016/j.jmaa.2024.128564
 
 **Folge für unseren Text:** Beide Arbeiten zitieren, bei Li, Chen und Zhang offen sagen, dass nur Auszüge gelesen sind. Dieser Rest an Unsicherheit gehört zur Aussage „keine Lösung gefunden“ dazu.
 
-### 5.3 Weitere, nachrangig
+### 5.3 Cai, Sun 2024: nimmt die Vermutung nicht vorweg
+
+Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence“, Pure Mathematics (Hans) 14(5) (2024), 92–103, doi 10.12677/pm.2024.145165, chinesisch.
+
+**Lesestand [V]:** Justus hat das PDF geliefert. Zwei Sitzungen haben es gelesen, diese hier alle zwölf Seiten im chinesischen Original. Vom Beweis von Satz 3 sind die Schlussschritte nachgerechnet, nicht jede Umformung.
+
+- **Modell (2):** das von Ottaviano u. a., mit Impfung ν und Immunitätsverlust γ. Die Ansteckung ist gesättigt: S(β_A A/(1 + cA) + β_I I/(1 + cI)) mit c > 0. Die Schwelle R0 für dieses Modell ist wie im Original.
+- **Satz 2:** Für R0 < 1 ist das krankheitsfreie Gleichgewicht global stabil, auch mit γ > 0.
+- **Satz 3:** Für R0 > 1 ist das endemische Gleichgewicht global stabil. **Behandelt wird nur γ = 0** (Abschnitt 4.2: zur Vereinfachung, lebenslange Immunität, System (7)).
+- **Gibt es irgendwo eine Aussage zur globalen Stabilität des endemischen Gleichgewichts für γ > 0? Keine begründete, aber der Wortlaut ist an drei Stellen missverständlich:**
+  - Satz 3 spricht von „Modell (3)“. Die Nummer (3) tragen im Text die rechten Seiten des Modells **mit** γ. Wörtlich genommen wäre das eine Behauptung für γ > 0. Wir lesen es als falsche Nummer [E]: Der Satz steht direkt hinter System (7), der Beweis benutzt nur (7), und der Schluss des Beweises nennt wieder eine andere Nummer, (8), unter der gar kein Modell steht.
+  - Abstract und Einleitung von Abschnitt 4 kündigen die Stabilität beider Gleichgewichte an, ohne γ = 0 zu nennen.
+  - Das Schlusswort (Abschnitt 5) stellt es klar: Global stabil sei das endemische Gleichgewicht „für das vereinfachte Modell“ (übersetzt).
+- **Für γ > 0 und R0 > 1** steht dort nur, dass ein endemisches Gleichgewicht existiert (Lemma 2 in Abschnitt 3). Eigene Bemerkungen dazu, offene Fragen oder Numerik enthält die Arbeit nicht. Ottaviano u. a. zitiert sie nur für die Vektorschreibweise des Modells, die Vermutung erwähnt sie nicht.
+- **Einordnung:** Der offene Fall γ > 0 bleibt unberührt. Mit c = 0 hätte Satz 3 die Aussage von Theorem 11 bei Ottaviano u. a.
+- **Die gedruckte Schwelle ist falsch, und damit Satz 3 in der gedruckten Form.** Gefunden von einem fremden Modell (Gegenlese „Dot“, 23.12.2026), hier am Original und von Hand nachgerechnet:
+  - Die R0-Formel vor Satz 3 (S. 99) lautet (β_A(δ_I + μ) + αβ_I)/((δ_I + μ)(α + δ_A + μ)). Es fehlt der Faktor μ/(μ + ν), der Anteil der Empfänglichen ohne Krankheit. In Lemma 1 (S. 94) steht er richtig: Mit γ = 0 folgt er dort.
+  - Beispiel: μ = α = δ_A = δ_I = 1/10, ν = 3/10, β_A = β_I = 2/5, c = 1. Gedruckt ergibt sich R0 = 2, richtig ist 1/2. Ein endemisches Gleichgewicht gibt es nicht: I = A/2 und A' = 0 verlangen S ≥ 1/2, S' = 0 verlangt S ≤ μ/(μ + ν) = 1/4.
+  - Für ν = 0 stimmen beide Formeln überein. Mit der richtigen Schwelle ist Satz 3 durch dieses Beispiel nicht widerlegt.
+- **Der gedruckte Beweis von Satz 3 (S. 100–102) trägt für c > 0 nicht.** Zwei Stellen, beide am Original gesehen:
+  - Das Gewicht c₁ = c₂ = αA*(1 + c·g(z)I*)/(I*S*β_I) mit z = I/I* hängt vom Zustand ab. Abgeleitet wurde V aber mit festen Gewichten, der Term aus der Ableitung des Gewichts fehlt.
+  - Im Nenner wird y durch g(y) = y − 1 − ln y ersetzt, ebenso 1 und z. Die behauptete Abschätzung gilt nicht allgemein. In Zufallsproben in Gleitkomma mit c = 1 ist die Schlussungleichung je nach Raten verschieden oft verletzt, mit c = 0 nie.
+  - In unserer Probe nahm V immer ab. Bei anderen Raten wächst V aber an manchen Zuständen (Beispiel in `pruefungen/pr-134.md`, hier nachgerechnet). Die gedruckte Funktion ist also im Allgemeinen keine Lyapunov-Funktion. Eine Widerlegung des Satzes mit richtiger Schwelle haben wir nicht.
+  - Die lokale Stabilität, auf die sich der Schluss beruft, wird nicht gezeigt.
+
+**Folge für unseren Text:** Die Arbeit behauptet Stabilität im Modell mit lebenslanger Immunität (γ = 0), Schwelle und Beweis im Druck brauchen Korrekturen. Nicht schreiben, sie „beweise“ den Fall γ = 0 mit Sättigung. Die falsche Modellnummer in Satz 3 erwähnen, wenn gesagt wird, dass sie zu γ > 0 nichts begründet. Vermutung 15 nimmt sie nicht vorweg.
+
+### 5.4 Weitere, nachrangig
 
 1. **Hoang 2024:** https://doi.org/10.1515/jaa-2024-0019. Zu klären: Welches SEIRS-Modell genau, und ohne Zusatzbedingung?
 2. **Kadyrov, Aitzhanov, Muminov 2025:** https://doi.org/10.1134/S199508022560027X. Zu klären: Gibt es Immunitätsverlust im Modell?
 
-## 6. Suchweg und Lücken
+## 6. Theorem 14 von Ottaviano u. a.: Was genau fehlt
+
+Anlass ist dieselbe Gegenlese. **Lesestand:** Die Druckfassung (Nonlinear Anal. RWA 65 (2022) 103501, frei bei der TU Delft) und arXiv 2109.05122v1 sind hier selbst nachgelesen, und zwar Abschnitt 4.1.3, Anhang A.2 und Schluss [T].
+Lu und Lu 2017 haben wir **nicht** gelesen. Die Gegenlese hat in einer Volltextkopie nach eigener Angabe die Teile zum Kriterium gelesen [Z].
+
+- **Nach der Gegenlese [Z]:** Lu und Lu fordern die Bedingung je Zeile, mit einem gemeinsamen C(t) für alle Startpunkte. Die Frage „Steht das Kriterium im Original genauso?“ aus `2026-12-22_vermutung-15.md` wäre damit mit Ja beantwortet, aber nur aus zweiter Hand.
+- **In der Druckfassung und in arXiv v1 gleich [T]:** (H4) verlangt wörtlich **ein** C(t), das für alle t ≥ T₁ und **alle** x(0) in K gilt. Der Beweis von Theorem 14 setzt für C(t) dagegen Schranken ein, die vom einzelnen Verlauf abhängen (Glieder wie S'/S + R'/R), und zeigt nur ihre einzelnen Zeitmittel. Ein gemeinsames C(t) zeigt er nicht. Die Druckfassung behebt das nicht.
+- **Kleinere Fehler im Druck (S. 13–15) [T]:** In (32) steht δ_I I zweimal, einmal muss es δ_A A heißen. In der Schranke der zweiten Zeile steht c·I'/I, richtig ist I'/I. Die Wahl von c < 1 braucht εβ_I + ν > 0. Die ersten beiden ändern am Ergebnis nichts, die dritte schließt nur den Randfall β_I = ν = 0 aus.
+- **Zwei Lesarten von (H4) [E], von einer zweiten Sitzung nachvollzogen (`pruefungen/pr-134.md`):**
+  - *C darf vom Startpunkt abhängen:* Dann reicht das Kriterium nicht. Dagegen richten sich die Gegenbeispiele in `pruefungen/pr-073.md`, Abschnitt 3.
+  - *Ein C für alle Startpunkte, wie es wörtlich dasteht:* Dann treffen diese Gegenbeispiele nicht. Auf der größten kompakten invarianten Teilmenge von K ist jeder Punkt zu jeder Zeit t ≥ T₁ von einem ihrer Punkte aus erreicht. Die Zeilensumme dort ist also überall höchstens das kleinste c_i(t), und damit höchstens h_i < 0. Alle Zeilen sind dann gleichzeitig negativ. Diese Bedingung ist viel stärker, und der Beweis von Theorem 14 weist sie nicht nach.
+- **Folge:** Die Lücke in Theorem 14 bleibt in beiden Lesarten. Falsch wäre aber die pauschale Aussage, das zitierte Kriterium sei widerlegt. Das gilt nur für die erste Lesart. Widerlegt ist Theorem 14 nicht.
+
+**Übrige Angaben der Gegenlese zur Literatur:** Zu Essak und Boukanjime, Li, Chen und Zhang, Earn und McCluskey sowie El Bechir u. a. steht dort nichts, was unseren Notizen widerspricht.
+
+## 7. Suchweg und Lücken
 
 - arXiv (Fassungen, Autorensuche), Semantic Scholar (Zitate zu 2109.05122, 2202.02993, Essak und Boukanjime, Earn und McCluskey), alphaXiv, erweiterte Websuche.
 - **zbMATH antwortete heute nicht** (Serverfehler 502, auch beim zweiten Versuch). Es gilt der Stand von gestern: 7 Treffer zu „SAIRS“, keine Lösung.
