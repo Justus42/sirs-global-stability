@@ -122,8 +122,8 @@ Offen:
 - [ ] Danach stimmen diese Stellen erst und sind anzupassen: Entwurfshinweise oben in `EXPLAINER.md` und `formalization.yaml`, die Zeile in der Tabelle „Stand“ und der Satz davor in `KURZFASSUNG.md`, der Prüfbericht zum Zahlenteil unter `review`, `lean/README.md` (Zeile zum Ordner `Counterexample`).
 - [ ] Mit zehn Sätzen neu laufen lassen: Bau, Vergleich mit allen drei Kernen, beide GitHub-Prüfungen. Bauzeit und Speicher mit dem Zahlenteil beachten.
 - [ ] Ein Modell einer anderen Familie liest den neuen Satz (Protokoll, Abschnitt 8), Justus bekommt das geänderte Abstract im Wortlaut.
-- [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen. Dabei besonders: „ohne (6) und ohne deren Zusatzbedingung gilt es nicht allgemein“ (Tang, Teng, Jiang 2015, Abschnitt 5) ist **meine Folgerung**.
-  Grund: Ihr Modell (4) enthält mit f(S) = S und g(I) = I unser Netz, und dort sind beide Bedingungen verletzt. Streng gedruckt ist g(I) = I bei ihnen ausgeschlossen, sie nennen es aber selbst als Beispiel (`literatur/2026-12-22_tang-teng-jiang.md`).
+- [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen.
+  Die Folgerung zu Tang, Teng, Jiang 2015 (Abschnitt 5) hat eine andere Sitzung vorab am Original bestätigt, mit dem Vorbehalt zu g(I) = I. Er steht jetzt in den Texten. Die Ersatzfassung `60f4d14` hat hier noch den alten Wortlaut.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss
