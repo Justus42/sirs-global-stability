@@ -43,15 +43,16 @@ all these starts are included in `conjecture15`. It says more in three ways:
 
 * It also covers starts on the boundary of `Γ̄` with somebody who can still infect others (`Rates.Infectious`).
 * Existence and uniqueness of the equilibrium are part of the statement (Lemma 9 of the paper).
-* `γ = 0` (lifelong immunity) is included. The paper proves this case as Theorem 11.
+* `γ = 0` (lifelong immunity) is included, as in Theorem 11 of the paper.
 
 `S`, `A` and `I` are positive at the equilibrium, and `R` is if anybody ever becomes immune
 (`0 < δA`, `0 < δI` or `0 < ν`). Otherwise `R = 0`, and the equilibrium lies on the boundary of `Γ̄`.
 
-**What was known.** Besides `γ = 0`, the paper proves the case `βA = βI`, `δA = δI` (Theorem 12) and states the
-case `βA < δI` (Theorem 14). We found no proof and no counterexample for the general case in a search up to 23
-December 2026, and a paper of December 2026 still calls it open. The search had gaps, so whether the result is
-new is unknown. Sources and gaps are listed in `palomar-vermutung-15/formalization.yaml`.
+**What was known.** The paper treats the cases `γ = 0` (Theorem 11), `βA = βI` with `δA = δI` (Theorem 12) and
+`βA < δI` (Theorem 14). In a search up to 23 December 2026 we found neither a proof nor a counterexample for
+the general case, and a paper of December 2026 still calls it open. The search had gaps: two papers that may
+matter are known to us only from excerpts. So it is unknown whether the result is new. Sources and gaps are
+listed in `palomar-vermutung-15/formalization.yaml`.
 
 **Example.** `βA = 3`, `βI = 5`, `α = 1`, `δA = 2`, `δI = 1`, `γ = ν = 1/10`, `μ = 1/50` satisfy the assumptions, with
 `1 < R0`, and are in none of the three cases above.
