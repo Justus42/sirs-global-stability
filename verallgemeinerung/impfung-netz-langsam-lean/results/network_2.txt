@@ -1,0 +1,2 @@
+1200000 states on 300 networks, V' > - sum c J* loss: 0
+  control, equal weights: 1200000 states on 300 networks, V' > - sum c J* loss: 3353

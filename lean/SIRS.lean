@@ -24,3 +24,5 @@ public import SIRS.Latency.Example
 public import SIRS.TwoStage.Example
 public import SIRS.TwoStage.ThreeStages
 public import SIRS.VaccinatedStages.Example
+public import SIRS.VaccinatedNetwork.Conditions
+public import SIRS.VaccinatedNetwork.Example
