@@ -7,8 +7,8 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-lean = Path(sys.argv[1]).resolve(); folder = lean / 'SIRS' / 'Unordered' / 'Counterexample' / 'Certificate'
-MOD = 'SIRS.Unordered.Counterexample.Certificate.'
+lean = Path(sys.argv[1]).resolve(); folder = lean / 'SIRS' / 'Unordered' / 'Counterexample' / 'CertificateData'
+MOD = 'SIRS.Unordered.Counterexample.CertificateData.'
 INV = 'inverse0 ++ inverse1 ++ inverse2 ++ inverse3'
 literal = re.compile('0x[0-9a-f]+')
 

@@ -11,7 +11,7 @@ theorem exists_certificate : Nonempty (Certificate (Fin 200) prev)
 `Certificate` und `prev` stehen in `lean/SIRS/Unordered/Counterexample/Certificate.lean`. **Diese Datei ist die Schnittstelle.** Ihre Felder sind die Bedingungen (Z1) bis (Z6) aus `BEWEIS.md`, zum Teil mit anderen Schranken: In Lean ist die Welle schärfer verlangt (10⁻¹³ statt 10⁻¹²), die Ableitung lockerer (10⁻⁵ statt 10⁻⁶), weil sie die teure Rechnung ist. Maßgeblich ist Lean.
 Der zweite Auftrag braucht vom übrigen Beweis nur `Limit.lean` und `Certificate.lean`. Er berührt weder das echte Modell noch die schnellen Größen.
 
-**Grenzen.** Eigener Zweig und eigener Pull Request. Neue Dateien nur unter `lean/SIRS/Unordered/Counterexample/Certificate/`, Erzeuger und Protokolle unter `verallgemeinerung/ohne-ordnung/zertifikat/`. Eine Schranke in `Certificate.lean` ist im Weg: nicht ändern, sondern melden, ich rechne nach, ob sie nachgeben kann.
+**Grenzen.** Eigener Zweig und eigener Pull Request. Neue Dateien nur unter `lean/SIRS/Unordered/Counterexample/CertificateData/`, Erzeuger und Protokolle unter `verallgemeinerung/ohne-ordnung/zertifikat/`. Eine Schranke in `Certificate.lean` ist im Weg: nicht ändern, sondern melden, ich rechne nach, ob sie nachgeben kann.
 
 ## Koordinaten
 

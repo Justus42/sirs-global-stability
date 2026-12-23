@@ -8,7 +8,7 @@ public import SIRS.Unordered.Statement
 # Without a condition on the death rates, an infection need not settle
 
 This file contains one statement, no proof. The proof is `counterexample` in `Final.lean`. It joins `Main.lean`
-(the statement follows from a `Certificate` for the limit model) and `Certificate/Main.lean` (there is one).
+(the statement follows from a `Certificate` for the limit model) and `CertificateData/Main.lean` (there is one).
 
 `SIRS.Unified.Unordered.ThresholdTheorem` gives convergence to the equilibrium with infection under the
 assumption that every city satisfies condition (Z) or condition (B). The statement below says that
