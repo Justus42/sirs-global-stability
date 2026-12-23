@@ -57,13 +57,12 @@ The statements use four functions of time and the letters of the paper. They are
 
 | Case, always for *R₀ > 1* | Source |
 |---|---|
-| *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025 |
+| *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025; stated with saturated infection rates by Cai and Sun 2024 |
 | *β_A = β_I* and *δ_A = δ_I* | Theorem 12 of the paper |
 | *β_A < δ_I* | Theorem 14 of the paper; we have an unconfirmed objection to its proof, see below |
 | *β_A = δ_A = ν = 0*, a latent period instead of a first infectious stage | Lu and Lu 2017, according to the abstract; the full text was not available to us |
 | *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; their printed hypotheses do not cover infection proportional to *SA* and *SI* |
 | deaths from the disease and treatment in addition | Essak and Boukanjime 2023, "under certain conditions" that we do not know |
-| saturated infection rates in addition | Cai and Sun 2024, stability of the equilibria "by Lyapunov functions"; we do not know their conditions |
 | *α > 0*, *δ_I + μ > 0*, all others *≥ 0* | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
 
 **Our objection to the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). In the form
@@ -76,9 +75,9 @@ the proof, not the statement: for the rates allowed here, the statement of Theor
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
-Scholar. Three papers that may matter are known to us only from excerpts: Essak and Boukanjime (2023); Li, Chen and Zhang (2024), who
-cite the paper and treat two epidemic models that we could not identify; and Cai and Sun (2024), whose model seems to include
-vaccination and loss of immunity. If its infection rate can be chosen without saturation, it contains the model here.
+Scholar. Two papers that may matter are known to us only from excerpts: Essak and Boukanjime (2023), and Li, Chen and Zhang (2024), who
+cite the paper and treat two epidemic models that we could not identify. Cai and Sun (2024) study the same model with saturated infection
+rates, but treat the equilibrium with infection only for *γ = 0* (their Theorem 3).
 
 **Other work in Lean.** An open [pull request](https://github.com/facebookresearch/atlas-lean/pull/33137) in the project atlas-lean
 formalizes the same model, with existence of solutions and the equilibria. It lists Theorems 11, 12 and 14 as goals without proof, and says that
@@ -157,7 +156,7 @@ No model of another family has read this entry so far.
 - A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Anal. Real World Appl. (2023), 103887](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
 - J. Li, Y. Chen, F. Zhang. *An improved algebraic approach to proving global stability of autonomous polynomial differential systems with applications to epidemic models.* [J. Math. Anal. Appl. (2024), 128564](https://doi.org/10.1016/j.jmaa.2024.128564). Abstract and excerpts only.
 - A. J. El Bechir, Y. Mohamed, S. Didi. *Stability and Bifurcation of a SAIR Model with Case-Driven Behavior.* [Mathematics 14 (2026), 4516](https://doi.org/10.3390/math14234516). Read in parts.
-- J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. Known from search excerpts only.
+- J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. The model and the part on the equilibrium with infection were read.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - D. J. D. Earn, C. C. McCluskey. *Global stability of epidemic models with uniform susceptibility.* [PNAS 122 (2025), e2510156122](https://doi.org/10.1073/pnas.2510156122), [arXiv:2512.11003](https://arxiv.org/abs/2512.11003). Read in parts.
 - G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only.

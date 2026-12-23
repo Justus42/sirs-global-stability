@@ -63,7 +63,7 @@ Beide stehen unter `related_formalizations`. **Vor der Einreichung noch einmal a
 - [x] Prüfung von Pull Request 125: bestanden (`pruefungen/pr-125.md`, Pull Request 130). Die Hinweise zu Voraussetzungen und Randfall sind hier eingearbeitet.
 - [ ] Pull Requests 125 und 133 gemergt und hier übernommen. `formalization.yaml` verweist auf `pruefungen/pr-128.md` aus 133.
 - [x] Andere Sitzung hat `ChallengeSAIRS.lean` gegen das Original gelesen, dazu Texte und Prüfskripte.
-- [ ] **Cai, Sun 2024** ansehen (siehe Risiken). Bis dahin nicht einreichen.
+- [x] Cai, Sun 2024 gelesen (siehe Risiken).
 - [ ] Am Ende noch einmal: `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8).
 - [ ] GitHub-Prüfungen grün am Stand, der eingereicht wird.
@@ -74,6 +74,6 @@ Einreichen und registrieren kann nur Justus.
 
 ## Größte Risiken
 
-- **Neuheit, neu am 23.12.:** Cai und Sun, „Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence“, Pure Mathematics 14 (2024), 92–103, [PDF](https://pdf.hanspub.org/pm2024145_121252396.pdf), chinesisch. Von hier gesperrt, nur aus Suchauszügen bekannt: SAIRS mit Impfung und Immunitätsverlust, Stabilität „mit Lyapunov-Funktionen“. Ob global und unter welchen Bedingungen, ist offen. Lässt sich die Sättigung auf null setzen, ist es unser Modell.
+- **Cai und Sun 2024** (doi 10.12677/pm.2024.145165, chinesisch), am 23.12. im Volltext angesehen: nimmt Vermutung 15 nicht vorweg. Dasselbe Modell mit Sättigung c > 0, aber global stabil bei R0 > 1 nur für γ = 0 (Satz 3 dort). Mit c = 0 wäre das Theorem 11 des Originals, also schon bekannt.
 - **Neuheit:** Li, Chen, Zhang 2024 und Essak, Boukanjime 2023 sind nur aus Auszügen bekannt. Der Text sagt das offen und behauptet keine Neuheit.
 - **Theorem 14 des Originals:** Nach unserer Lesart hat der gedruckte Beweis eine Lücke (`pruefungen/pr-073.md`). Außerhalb ist das nicht geprüft. Der Eintrag nennt den Einwand, sagt, dass er von uns stammt und nicht bestätigt ist, und dass er nur den Beweis trifft, nicht die Aussage.

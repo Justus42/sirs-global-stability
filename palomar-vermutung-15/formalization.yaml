@@ -32,8 +32,8 @@ project:
     in most cases, a quadratic storage function for the delayed response of the immune group.
 
     We found no earlier solution in a search up to 23 December 2026, and a paper of December 2026 calls the general case
-    open. The search had gaps, and three papers that may matter (Essak and Boukanjime 2023; Cai and Sun 2024; Li, Chen and
-    Zhang 2024) are known to us only from excerpts, so novelty is unknown. Statements and proofs were written by an AI model. Lean checked the
+    open. The search had gaps, and two papers that may matter (Essak and Boukanjime 2023; Li, Chen and Zhang 2024) are known
+    to us only from excerpts, so novelty is unknown. Statements and proofs were written by an AI model. Lean checked the
     proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
@@ -95,9 +95,9 @@ sources:
     location: "Pure Mathematics 14 (2024), no. 5, 92-103 (in Chinese)"
     relationship: background
     note: >-
-      Known to us only from search excerpts. According to them, a SAIRS model with saturated incidence, vaccination and loss of immunity, whose
-      equilibria are shown to be stable by Lyapunov functions. We do not know whether local or global stability is meant, nor the conditions.
-      The paper may therefore prove a part of SAIRS.conjecture15.
+      The model and the part on the equilibrium with infection were read. The model of Ottaviano, Sensi and Sottile with infection rates
+      beta A / (1 + c A) and beta I / (1 + c I), where c is positive. Global stability for R0 > 1 is stated only without loss of immunity,
+      gamma = 0 (their Theorem 3). For c = 0 and gamma = 0 the model is that of Theorem 11 of Ottaviano, Sensi and Sottile.
   - title: "Stability and Bifurcation of a SAIR Model with Case-Driven Behavior"
     authors: ["Ahmed Jidou El Bechir", "Yahya Mohamed", "Sultana Didi"]
     id: "doi:10.3390/math14234516"

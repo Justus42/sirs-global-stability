@@ -53,7 +53,7 @@ unlike in Lemma 9 of the paper, which places it in the interior.
 **What was known.** The paper treats the cases `γ = 0` (Theorem 11), `βA = βI` with `δA = δI` (Theorem 12) and
 `βA < δI` (Theorem 14; we have an unconfirmed objection to its printed proof, not to its statement, see
 `palomar-vermutung-15/EXPLAINER.md`). In a search up to 23 December 2026 we found neither a proof nor a counterexample for
-the general case, and a paper of December 2026 still calls it open. The search had gaps: three papers that may
+the general case, and a paper of December 2026 still calls it open. The search had gaps: two papers that may
 matter are known to us only from excerpts. So it is unknown whether the result is new. Sources and gaps are
 listed in `palomar-vermutung-15/formalization.yaml`.
 
