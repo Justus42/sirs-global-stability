@@ -1,0 +1,5 @@
+Stadt 0: F*=9, eps=1, p=6, eps(1+p)=7, 2(eps-a+ap)=12; (a-tau nu)/q1=2; (K) False, (Z) True, (B) False
+Stadt 1: F*=4, eps=3, p=2, eps(1+p)=9, 2(eps-a+ap)=12; (a-tau nu)/q1=3; (K) False, (Z) False, (B) True
+R0 = 5/4 + sqrt(105)/4 = 3.81174
+200000 rationale Städte: einfache Fassung 184487-mal erfüllt, (Z) galt immer, davon 9411-mal mit Gleichheit; (K) 118422-mal, immer auch (Z); alte Ordnung 166936-mal, immer (K); ohne Zusatzbedingung nu<=2 gamma oder mR<=mI verletzt mS<=2min(mI,mR) (Z) 11430-mal
+x0, z0 sind stationär; bei nu = 0 und mS <= r+e ist eps = mS

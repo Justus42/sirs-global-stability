@@ -1,0 +1,17 @@
+gemischt BK        Netze   505  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt BKZ       Netze   767  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt BKZc      Netze   187  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt BKc       Netze   293  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt BZ        Netze   553  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt BZc       Netze   360  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt Bc        Netze   186  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt KZ        Netze  2165  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt KZc       Netze  1051  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt Kc        Netze   730  nicht angekommen/instabil 0  nicht eindeutig 0
+gemischt Zc        Netze   866  nicht angekommen/instabil 0  nicht eindeutig 0
+klein              Netze     9  nicht angekommen/instabil 0  nicht eindeutig 0
+nur B              Netze   399  nicht angekommen/instabil 0  nicht eindeutig 0
+nur K              Netze  1493  nicht angekommen/instabil 0  nicht eindeutig 0
+nur Z              Netze  1740  nicht angekommen/instabil 0  nicht eindeutig 0
+nur c              Netze   562  nicht angekommen/instabil 0  nicht eindeutig 0
+offen              Netze   134  nicht angekommen/instabil 0  nicht eindeutig 0

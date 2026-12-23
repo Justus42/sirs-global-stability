@@ -1,0 +1,217 @@
+import SIRS.Unified.Example
+import SIRS.Unordered.Main
+import SIRS.Unordered.Example
+
+/-! Eigene Fassung des Prüfers zu Pull Request 126. Gehört nicht zum Projekt. -/
+
+open Set Filter Topology
+namespace SIRS.Pruefung
+open SIRS.Unified SIRS.Unified.Unordered
+
+/-- Das Modell, je Stadt und Gleichung ausgeschrieben, ohne Wörter des Projekts. -/
+def Sol {n : ℕ} (W : Fin n → Fin n → ℝ) (g : Fin n → Fin n → ℝ → ℝ) (γ δ ν μS μI μR : Fin n → ℝ)
+    (x y z : ℝ → Fin n → ℝ) : Prop :=
+  ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (fun t => x t i)
+      (μS i - μS i * x t i - ν i * x t i + δ i * z t i - x t i * ∑ j, W i j * g i j (y t j)) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => y t i)
+      (x t i * (∑ j, W i j * g i j (y t j)) - γ i * y t i - μI i * y t i) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => z t i)
+      (γ i * y t i + ν i * x t i - δ i * z t i - μR i * z t i) (Ici 0) t
+
+theorem sol_iff {n : ℕ} (P : Unified.Params (Fin n)) (x y z : ℝ → Fin n → ℝ) :
+    Solves P.field (fun t => (x t, y t, z t)) ↔ Sol P.W P.g P.γ P.δ P.ν P.μS P.μI P.μR x y z := by
+  unfold Solves Sol
+  refine forall₂_congr fun t _ => ?_
+  constructor
+  · intro h i
+    have h1 := hasDerivWithinAt_pi.1
+      ((ContinuousLinearMap.fst ℝ (Fin n → ℝ) ((Fin n → ℝ) × (Fin n → ℝ))).hasFDerivAt.comp_hasDerivWithinAt t h) i
+    have h0 := (ContinuousLinearMap.snd ℝ (Fin n → ℝ) ((Fin n → ℝ) × (Fin n → ℝ))).hasFDerivAt.comp_hasDerivWithinAt t h
+    have h2 := hasDerivWithinAt_pi.1
+      ((ContinuousLinearMap.fst ℝ (Fin n → ℝ) (Fin n → ℝ)).hasFDerivAt.comp_hasDerivWithinAt t h0) i
+    have h3 := hasDerivWithinAt_pi.1
+      ((ContinuousLinearMap.snd ℝ (Fin n → ℝ) (Fin n → ℝ)).hasFDerivAt.comp_hasDerivWithinAt t h0) i
+    refine ⟨h1.congr_deriv ?_, h2.congr_deriv ?_, h3.congr_deriv ?_⟩ <;>
+      simp [Unified.Params.field, Unified.Params.newInfections, Unified.State.x, Unified.State.y, Unified.State.z] <;> ring
+  · intro h
+    refine HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ((h i).1).congr_deriv ?_)
+      (HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ((h i).2.1).congr_deriv ?_)
+        (hasDerivWithinAt_pi.2 fun i => ((h i).2.2).congr_deriv ?_)) <;>
+      simp [Unified.Params.newInfections, Unified.State.x, Unified.State.y, Unified.State.z] <;> ring
+
+/-- τ als Formel. -/
+noncomputable def tau (γ δ r e : ℝ) : ℝ := ((r - e) + √((r - e) ^ 2 + 4 * γ * δ)) / (2 * γ)
+
+theorem root_iff {γ δ r e : ℝ} (hγ : 0 < γ) (hδ : 0 < δ) (τ : ℝ) :
+    (0 < τ ∧ γ * τ ^ 2 - (r - e) * τ - δ = 0) ↔ τ = tau γ δ r e := by
+  have hd : 0 < 4 * γ * δ := by positivity
+  have hs := Real.sq_sqrt (show 0 ≤ (r - e) ^ 2 + 4 * γ * δ by positivity)
+  have h1 : |r - e| < √((r - e) ^ 2 + 4 * γ * δ) := by
+    rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith)
+  have ha := abs_lt.1 h1
+  unfold tau
+  set s := √((r - e) ^ 2 + 4 * γ * δ)
+  constructor
+  · rintro ⟨h0, h⟩
+    rw [eq_div_iff (by positivity)]
+    have h2 : (2 * γ * τ - (r - e) - s) * (2 * γ * τ - (r - e) + s) = 0 := by nlinarith
+    rcases mul_eq_zero.1 h2 with h3 | h3
+    · linarith
+    · exfalso
+      have : 0 < γ * τ := by positivity
+      linarith [ha.1, ha.2]
+  · rintro rfl
+    refine ⟨div_pos (by linarith [ha.1]) (by positivity), ?_⟩
+    field_simp
+    nlinarith
+
+/-- (Z) am ausgeschriebenen τ: a - τν ≤ 2 q₁ mit q₁ = r - γτ. Keine leere Bedingung. -/
+theorem Z_iff {n : ℕ} {P : Unified.Params (Fin n)} (hP : Unordered.Valid P) (i : Fin n) :
+    Unordered.ConditionZ P i ↔
+      (P.μS i + P.ν i) - tau (P.γ i) (P.δ i) (P.γ i + P.μI i) (P.δ i + P.μR i) * P.ν i ≤
+        2 * ((P.γ i + P.μI i) - P.γ i * tau (P.γ i) (P.δ i) (P.γ i + P.μI i) (P.δ i + P.μR i)) := by
+  have h := root_iff (r := P.γ i + P.μI i) (e := P.δ i + P.μR i) (hP.γ_pos i) (hP.δ_pos i)
+  constructor
+  · intro hZ
+    obtain ⟨h0, h1⟩ := (h _).2 rfl
+    linarith [hZ _ h0 h1]
+  · intro hZ τ h0 h1
+    rw [(h τ).1 ⟨h0, h1⟩]
+    linarith
+
+/-- (5) und (B) aus SATZ.md, mit den Zwischengrößen L, M, B. -/
+noncomputable def eps (a r e γ δ ν : ℝ) : ℝ :=
+  let L := r * e - γ * δ
+  let M := a * e - δ * ν
+  let B := e * M + a * r ^ 2 + γ * δ * (r + a + e)
+  min a (min (r * M / L) (B / (r ^ 2 + e ^ 2 + 2 * γ * δ)))
+
+theorem B_iff {n : ℕ} (P : Unified.Params (Fin n)) (s : Unified.State (Fin n)) (i : Fin n) :
+    Unordered.ConditionB P s i ↔
+      let a := P.μS i + P.ν i
+      let ε := eps a (P.γ i + P.μI i) (P.δ i + P.μR i) (P.γ i) (P.δ i) (P.ν i)
+      let p := P.μS i / (a * s.x i)
+      let F := ∑ j, P.W i j * P.g i j (s.y j)
+      0 < P.μS i ∧ ((1 ≤ p ∧ F < ε * (1 + p) ∧ F < 2 * (ε - a + a * p)) ∨ (p < 1 ∧ F < 2 * ε * p)) := by
+  simp only [Unordered.ConditionB, Unordered.BoundB]
+  refine and_congr Iff.rfl ?_
+  rcases le_or_gt 1 (P.μS i / ((P.μS i + P.ν i) * s.x i)) with h | h
+  · simp only [h, h.not_gt, false_and, or_false, true_and, false_imp_iff, and_true, true_imp_iff]; exact Iff.rfl
+  · simp only [h, h.not_ge, false_and, false_or, true_and, false_imp_iff, true_imp_iff]; exact Iff.rfl
+
+/-- Die Aussage aus dem Auftrag in einfacher Fassung, am ausgeschriebenen Modell, für beliebig viele Städte. -/
+theorem einfach {n : ℕ} (P : Unified.Params (Fin n)) (hP : Unordered.Valid P) (hR : 1 < P.R0)
+    (h : ∀ i, P.μS i = 0 ∨ (P.μS i ≤ 2 * P.μI i ∧ P.μS i ≤ 2 * P.μR i ∧ (P.ν i ≤ 2 * P.γ i ∨ P.μR i ≤ P.μI i))) :
+    ∃ X Y Z : Fin n → ℝ, (∃ i, Y i ≠ 0) ∧ (∀ i, 0 ≤ X i ∧ 0 ≤ Y i ∧ 0 ≤ Z i) ∧
+      ∀ x y z, Sol P.W P.g P.γ P.δ P.ν P.μS P.μI P.μR x y z →
+        (∀ i, 0 ≤ x 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i ∧ (P.μS i = 0 → x 0 i + y 0 i + z 0 i = 1)) →
+        (∃ i, 0 < y 0 i) →
+        ∀ i, Tendsto (fun t => x t i) atTop (𝓝 (X i)) ∧ Tendsto (fun t => y t i) atTop (𝓝 (Y i)) ∧
+          Tendsto (fun t => z t i) atTop (𝓝 (Z i)) := by
+  obtain ⟨-, -, e, he, hI, -, -, -, hc⟩ := (Unordered.thresholdTheorem n P hP).2.2 hR
+  refine ⟨e.1, e.2.1, e.2.2, hI, fun i => ⟨(he i).1, (he i).2.1, (he i).2.2.1⟩, fun x y z hs h0 hy i => ?_⟩
+  have := hc (fun i => Or.inl ((h i).elim (Unordered.conditionZ_of_closed hP)
+    fun h => Unordered.conditionZ_of_double hP h.1 h.2.1 h.2.2)) _ ((sol_iff P x y z).2 hs) h0
+    (hy.imp fun _ h => h.ne')
+  have h1 := (continuous_fst.tendsto e).comp this
+  have h2 := ((continuous_fst.comp continuous_snd).tendsto e).comp this
+  have h3 := ((continuous_snd.comp continuous_snd).tendsto e).comp this
+  exact ⟨tendsto_pi_nhds.1 h1 i, tendsto_pi_nhds.1 h2 i, tendsto_pi_nhds.1 h3 i⟩
+
+/-- Eine Stadt allein mit W = 0 ist ausgeschlossen: dort wäre R0 = 0, aber „irreduzibel“ ist verletzt. -/
+example (P : Unified.Params (Fin 1)) (h : P.W = 0) : ¬ Unordered.Valid P := fun hP => by
+  have key : ∀ (W : Matrix (Fin 1) (Fin 1) ℝ), W = 0 → ¬ W.IsIrreducible := by
+    rintro _ rfl hW
+    let _ := Matrix.toQuiver (0 : Matrix (Fin 1) (Fin 1) ℝ)
+    obtain ⟨p, hp⟩ := hW.2 0 0
+    cases p with
+    | nil => simp at hp
+    | cons _ f => exact lt_irrefl (0 : ℝ) f.down
+  exact key _ h hP.irreducible
+
+/-- Der bisherige Hauptsatz folgt, ohne übrige Voraussetzung. -/
+theorem alt : Unified.ThresholdTheorem := Unordered.unified_of_unordered Unordered.thresholdTheorem
+
+/-- Auch die Fassung aus Pull Request 114, (K) oder (B) je Stadt, folgt. -/
+theorem fassung114 {n : ℕ} (P : Unified.Params (Fin n)) (hP : Unordered.Valid P) (hR : 1 < P.R0) :
+    ∃ e ∈ P.admissible, e ∈ infected (Fin n) ∧ P.field e = 0 ∧
+      ((∀ i, Unordered.ConditionK P i ∨ Unordered.ConditionB P e i) → ∀ u, Solves P.field u →
+        u 0 ∈ P.admissible → u 0 ∈ infected (Fin n) → Tendsto u atTop (𝓝 e)) := by
+  obtain ⟨-, -, e, he, hI, hF, -, -, hc⟩ := (Unordered.thresholdTheorem n P hP).2.2 hR
+  exact ⟨e, he, hI, hF, fun h => hc fun i => (h i).imp_left (Unordered.conditionZ_of_conditionK hP)⟩
+
+/-! ### Drei Städte: geschlossen; (Z) mit Gleichheit und Impfung, nicht (K); (B), nicht (Z). Mit Sättigung. -/
+
+noncomputable def drei : Unified.Params (Fin 3) where
+  W := !![2, 5/2, 1; 4, 5/2, 2; 4, 5, 2]
+  g _ _ := fun y => y / (1 + |y|)
+  γ _ := 1
+  δ _ := 1
+  ν := ![1, 1, 0]
+  μS := ![0, 1, 3]
+  μI := ![0, 1/2, 1]
+  μR := ![0, 1/2, 1]
+
+theorem drei_valid : Unordered.Valid drei where
+  irreducible := by
+    have h : ∀ i j, 0 < drei.W i j := fun i j => by fin_cases i <;> fin_cases j <;> norm_num [drei]
+    refine ⟨fun i j => (h i j).le, ?_⟩
+    let _ := Matrix.toQuiver drei.W
+    intro i j
+    have e : i ⟶ j := ⟨h i j⟩
+    exact ⟨e.toPath, by simp⟩
+  saturating _ _ := SIRS.Unified.Examples.isSaturating_ratio
+  γ_pos _ := one_pos
+  δ_pos _ := one_pos
+  ν_nonneg i := by fin_cases i <;> norm_num [drei]
+  deaths i := by fin_cases i <;> norm_num [drei]
+
+noncomputable def dreiE : Unified.State (Fin 3) := (![1/6, 1/3, 1/2], ![1/3, 2/3, 1], ![1/2, 2/3, 1/2])
+
+theorem dreiE_mem : dreiE ∈ drei.admissible := fun i => by
+  fin_cases i <;> norm_num [drei, dreiE, Unified.State.x, Unified.State.y, Unified.State.z]
+
+theorem dreiE_inf : dreiE ∈ infected (Fin 3) := ⟨2, by norm_num [dreiE, Unified.State.y]⟩
+
+theorem dreiE_field : drei.field dreiE = 0 := by
+  refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_)) <;> fin_cases i <;>
+    norm_num [Unified.Params.field, Unified.Params.newInfections, drei, dreiE, Unified.State.x, Unified.State.y, Unified.State.z, Fin.sum_univ_three, abs_of_pos]
+
+theorem drei_R0 : 1 < drei.R0 := by
+  by_contra! h
+  exact ((Unordered.thresholdTheorem 3 drei drei_valid).2.1 h).1 dreiE dreiE_mem dreiE_inf dreiE_field
+
+theorem drei_cond (i : Fin 3) : Unordered.ConditionZ drei i ∨ Unordered.ConditionB drei dreiE i := by
+  fin_cases i
+  · exact Or.inl (Unordered.conditionZ_of_closed drei_valid (by norm_num [drei]))
+  · exact Or.inl (Unordered.conditionZ_of_double drei_valid (by norm_num [drei]) (by norm_num [drei])
+      (by norm_num [drei]))
+  · exact Or.inr (Unordered.conditionB_of_no_vaccination drei_valid dreiE_mem dreiE_inf dreiE_field
+      (by norm_num [drei]) (by norm_num [drei]) (by norm_num [drei]) (by norm_num [drei, dreiE, Unified.State.x, Unified.State.z]))
+
+theorem drei_nicht_K : ¬ Unordered.ConditionK drei 1 := fun h => by
+  have := h 1 one_pos (by norm_num [drei]); norm_num [drei] at this
+
+theorem drei_nicht_Z : ¬ Unordered.ConditionZ drei 2 := fun h => by
+  have := h 1 one_pos (by norm_num [drei]); norm_num [drei] at this
+
+theorem drei_konvergiert {u : ℝ → Unified.State (Fin 3)} (hu : Solves drei.field u) (h0 : u 0 ∈ drei.admissible)
+    (h1 : u 0 ∈ infected (Fin 3)) : Tendsto u atTop (𝓝 dreiE) := by
+  obtain ⟨-, -, e, -, -, -, huniq, -, hc⟩ := (Unordered.thresholdTheorem 3 drei drei_valid).2.2 drei_R0
+  obtain rfl := huniq dreiE dreiE_mem dreiE_inf dreiE_field
+  exact hc drei_cond u hu h0 h1
+
+end SIRS.Pruefung
+
+#print axioms SIRS.Unified.Unordered.thresholdTheorem
+#print axioms SIRS.Unified.Unordered.conditionZ_of_double
+#print axioms SIRS.Unified.Unordered.unified_of_unordered
+#print axioms SIRS.Unified.Unordered.Examples.pair_tendsto
+#print axioms SIRS.Pruefung.sol_iff
+#print axioms SIRS.Pruefung.Z_iff
+#print axioms SIRS.Pruefung.B_iff
+#print axioms SIRS.Pruefung.einfach
+#print axioms SIRS.Pruefung.alt
+#print axioms SIRS.Pruefung.fassung114
+#print axioms SIRS.Pruefung.drei_konvergiert
