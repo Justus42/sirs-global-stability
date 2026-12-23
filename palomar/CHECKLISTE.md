@@ -3,7 +3,7 @@
 Stand 23.12.2026, Claude Opus 5.6, vierte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
 Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bedingung an die Sterberaten).
 
-**ENTWURF, nicht mergen und nicht einreichen.** Der Zahlenteil des Gegenbeispiels ist in Lean noch nicht bewiesen, deshalb baut `Solution.lean` auf diesem Zweig nicht. Die Ersatzfassung mit neun Sätzen und einem bloßen Hinweis ist der Commit `60f4d14` auf demselben Zweig.
+**ENTWURF, nicht mergen und nicht einreichen.** Der Zahlenteil des Gegenbeispiels ist in Lean noch nicht bewiesen, deshalb baut `Solution.lean` auf diesem Zweig nicht. Die Ersatzfassung mit neun Sätzen und einem bloßen Hinweis ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 Was vor der Übernahme zu tun ist, steht unter „Offen“.
 
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
@@ -119,11 +119,11 @@ Offen:
 - [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
 - [ ] **Zahlenteil in Lean fertig und gelesen.** `Solution.lean` erwartet `Counterexample.exists_certificate : Nonempty (Certificate (Fin 200) prev)` im Modul `SIRS.Unordered.Counterexample.Certificate.Main`. Den Satz nennt der Auftrag in Pull Request 140 so, der Modulname ist **geraten** und muss angepasst werden.
 - [ ] Vorher auf `main`: 135 bis 138, 140 bis 142 und der Pull Request mit dem Zahlenteil.
-- [ ] Danach stimmen diese Stellen erst und sind anzupassen: Entwurfshinweise oben in `EXPLAINER.md` und `formalization.yaml`, die Zeile in der Tabelle „Stand“ und der Satz davor in `KURZFASSUNG.md`, der Prüfbericht zum Zahlenteil unter `review`, `lean/README.md` (Zeile zum Ordner `Counterexample`).
+- [ ] Danach stimmen diese Stellen erst und sind anzupassen: Entwurfshinweise oben in `EXPLAINER.md` und `formalization.yaml`, der Satz „Everything in the right column is accepted by Lean and was reviewed“ in `EXPLAINER.md`, die Zeile in der Tabelle „Stand“ und der Satz davor in `KURZFASSUNG.md`, der Prüfbericht zum Zahlenteil unter `review`, `lean/README.md` (Zeile zum Ordner `Counterexample`).
 - [ ] Mit zehn Sätzen neu laufen lassen: Bau, Vergleich mit allen drei Kernen, beide GitHub-Prüfungen. Bauzeit und Speicher mit dem Zahlenteil beachten.
 - [ ] Ein Modell einer anderen Familie liest den neuen Satz (Protokoll, Abschnitt 8), Justus bekommt das geänderte Abstract im Wortlaut.
 - [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen.
-  Die Folgerung zu Tang, Teng, Jiang 2015 (Abschnitt 5) hat eine andere Sitzung vorab am Original bestätigt, mit dem Vorbehalt zu g(I) = I. Er steht jetzt in den Texten. Die Ersatzfassung `60f4d14` hat hier noch den alten Wortlaut.
+  Die Folgerung zu Tang, Teng, Jiang 2015 (Abschnitt 5) hat eine andere Sitzung vorab am Original bestätigt, mit dem Vorbehalt zu g(I) = I. Er steht jetzt in den Texten.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss

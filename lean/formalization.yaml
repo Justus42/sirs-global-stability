@@ -9,7 +9,7 @@ project:
     Does an epidemic with fading immunity on a network of finitely many cities always settle at an equilibrium? For multi-group
     models this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
     SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model, under
-    conditions on the death rates, and show that it can fail without any such condition.
+    conditions on the death rates that always hold in their model, and show that without any such condition it can fail.
 
     Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of the equilibrium size of the city without
     infection and vaccination. With the new infections J_i = x_i sum_j W_ij g_ij(y_j), the equations are
@@ -243,7 +243,7 @@ sources:
     location: "https://arxiv.org/abs/2511.09196"
     relationship: background
     note: >-
-      Read in parts. One population with constant rates: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
+      Read in parts. One population with rates that do not change with calendar time: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
       immunity depend there on the time since infection.
   - title: "Time-periodic solutions of an SIS epidemic model"
     authors: ["Fang Li", "Pengfei Song", "Kexin Zhang", "Maolin Zhou"]
@@ -421,7 +421,7 @@ review:
     its paper proof that needed an explicit bound; the bound was added (pruefungen/gegenlesen-dot-2.md). The Lean proof takes another way at that
     step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
     SIRS.not_every_solution_settles was added after all these readings, and no model of another family has read it. Separate sessions of Claude Opus 5.6 checked
-    a proof on paper with programs of their own (pruefungen/pr-135.md), computed the wave numerically (pruefungen/pr-135-numerik.md) and read the Lean statement and the
+    a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md) and read the Lean statement and the
     step from the limiting model to the full model (pruefungen/pr-140.md, all in German).
 
 alignment:
