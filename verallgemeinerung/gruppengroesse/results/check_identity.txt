@@ -1,0 +1,3 @@
+rational part: True
+ln sigma: True | ln F and ln w cancel by inspection
+control, d replaced by 2d in D: False

@@ -1,0 +1,6 @@
+[same] 1/gamma = 30 days
+  immunity: several equilibria; instability at R0 > 1; instability at R0 > 1.05; each: free / equal fatality
+  0.5 years: 6.22% [4 of 4 starts, worst 6.22%] / excluded (Theorem 6);  98% [3 of 4 starts, worst 98%] / excluded (Theorem 6);  none up to 99.9% / excluded (Theorem 6)  [several equilibria excluded below 0.82%, Theorem 5]
+  2 years: 19% [4 of 4 starts, worst 19%] / excluded (Theorem 6);  96.5% [4 of 4 starts, worst 96.5%] / excluded (Theorem 6);  97.5% [4 of 4 starts, worst 97.5%] / excluded (Theorem 6)  [several equilibria excluded below 2.8%, Theorem 5]
+  10 years: 50.5% [4 of 4 starts, worst 50.5%] / excluded (Theorem 6);  95.5% [4 of 4 starts, worst 95.5%] / excluded (Theorem 6);  96.2% [4 of 4 starts, worst 96.3%] / excluded (Theorem 6)  [several equilibria excluded below 11%, Theorem 5]
+  50 years: 77.2% [4 of 4 starts, worst 77.2%] / excluded (Theorem 6);  93.8% [4 of 4 starts, worst 93.8%] / excluded (Theorem 6);  94.7% [4 of 4 starts, worst 94.7%] / excluded (Theorem 6)  [several equilibria excluded below 29%, Theorem 5]

@@ -1,0 +1,9 @@
+[hopf] A_2 = 10*(8*(19*y - 520)/(11*y + 520)), interval y in [1023/5, 1024/5]
+  Hurwitz determinant 1: roots in interval 0, signs at the ends 1, 1
+  Hurwitz determinant 2: roots in interval 0, signs at the ends 1, 1
+  Hurwitz determinant 3: roots in interval 0, signs at the ends 1, 1
+  Hurwitz determinant 4: roots in interval 0, signs at the ends 1, 1
+  Hurwitz determinant 5: roots in interval 1, signs at the ends -1, 1
+  Hurwitz determinant 6: roots in interval 1, signs at the ends -1, 1
+  the root of determinant 5 is simple; y = [204.697368931455]
+  m2 has the signs 1 1 and no root or pole in the interval: True

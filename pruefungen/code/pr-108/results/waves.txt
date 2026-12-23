@@ -1,0 +1,37 @@
+waves 7 d, same, immunity 0.5 y: ['none', 'none', 'none', 'none']
+waves 7 d, same, immunity 2 y: ['none', 'none', 'none', 'none']
+waves 7 d, same, immunity 10 y: ['none', 'none', 'none', 'none']
+waves 7 d, same, immunity 50 y: ['none', 'none', '97.04%', 'none']
+     best: life [70. 70.] 1/gamma days [7. 7.] immune years [50. 50.] fatality [0.53261 0.97039] R [2.202 0.339] Phi 0.0002271 R0 - 1 = 0.0782
+waves 7 d, differ, immunity 0.5 y: ['1.99%', '1.99%', '1.99%', '1.99%']
+     best: life [80. 39.] 1/gamma days [21.   2.3] immune years [0.17 0.17] fatality [0.00947 0.01987] R [2.115 0.436] Phi 0.0009489 R0 - 1 = 4.58e-09
+waves 7 d, differ, immunity 2 y: ['6.47%', '6.47%', '6.47%', '6.47%']
+     best: life [80. 39.] 1/gamma days [21.   2.3] immune years [0.67 0.67] fatality [0.02988 0.06469] R [2.114 0.415] Phi 0.000283 R0 - 1 = 7.04e-10
+waves 7 d, differ, immunity 10 y: ['23.39%', '23.39%', '23.39%', '23.39%']
+     best: life [80.  38.7] 1/gamma days [21.   2.3] immune years [3.33 3.33] fatality [0.11519 0.23392] R [2.1   0.413] Phi 6.034e-05 R0 - 1 = 3.97e-09
+waves 7 d, differ, immunity 50 y: ['54.43%', '54.43%', '54.43%', '54.43%']
+     best: life [80. 20.] 1/gamma days [21.   2.3] immune years [150. 150.] fatality [1.000e-04 5.443e-01] R [2.141 0.309] Phi 4.08e-05 R0 - 1 = 0.0519
+waves 30 d, same, immunity 0.5 y: ['none', 'none', 'none', 'none']
+waves 30 d, same, immunity 2 y: ['none', 'none', 'none', 'none']
+waves 30 d, same, immunity 10 y: ['none', 'none', 'none', 'none']
+waves 30 d, same, immunity 50 y: ['none', 'none', 'none', 'none']
+waves 30 d, differ, immunity 0.5 y: ['3.39%', '3.39%', '3.39%', '3.39%']
+     best: life [80.  38.4] 1/gamma days [90. 10.] immune years [0.17 0.17] fatality [0.01802 0.03386] R [2.225 0.5  ] Phi 0.004739 R0 - 1 = 9.32e-10
+waves 30 d, differ, immunity 2 y: ['8.34%', '8.34%', '8.34%', '8.34%']
+     best: life [80.  38.3] 1/gamma days [90. 10.] immune years [0.67 0.67] fatality [0.04023 0.08343] R [2.229 0.444] Phi 0.001934 R0 - 1 = 1.71e-08
+waves 30 d, differ, immunity 10 y: ['26.21%', '26.21%', '26.21%', '26.21%']
+     best: life [80.  38.2] 1/gamma days [90. 10.] immune years [3.33 3.33] fatality [0.13305 0.26212] R [2.201 0.425] Phi 0.000474 R0 - 1 = 1.01e-08
+waves 30 d, differ, immunity 50 y: ['57.47%', '57.47%', '57.47%', '57.47%']
+     best: life [80. 20.] 1/gamma days [90. 10.] immune years [150.    16.67] fatality [1.0000e-04 5.7469e-01] R [2.211 0.368] Phi 0.0002099 R0 - 1 = 0.0515
+waves 365 d, same, immunity 0.5 y: ['none', 'none', 'none', 'none']
+waves 365 d, same, immunity 2 y: ['none', 'none', 'none', 'none']
+waves 365 d, same, immunity 10 y: ['none', 'none', 'none', 'none']
+waves 365 d, same, immunity 50 y: ['none', 'none', 'none', 'none']
+waves 365 d, differ, immunity 0.5 y: ['20.24%', '20.24%', '20.24%', '20.24%']
+     best: life [80.  37.3] 1/gamma days [273.4 121.7] immune years [0.17 0.17] fatality [0.03929 0.20241] R [2.344 0.629] Phi 0.01475 R0 - 1 = 1.33e-09
+waves 365 d, differ, immunity 2 y: ['27.70%', '27.70%', '27.70%', '27.70%']
+     best: life [80.  37.1] 1/gamma days [606.  121.7] immune years [0.67 0.67] fatality [0.1079  0.27695] R [2.503 0.583] Phi 0.01414 R0 - 1 = 1.93e-08
+waves 365 d, differ, immunity 10 y: ['44.85%', '44.85%', '44.85%', '44.85%']
+     best: life [80.  37.8] 1/gamma days [1095.   121.7] immune years [3.33 3.33] fatality [0.28838 0.44847] R [2.542 0.506] Phi 0.00863 R0 - 1 = 6.96e-08
+waves 365 d, differ, immunity 50 y: ['70.76%', '70.76%', '70.76%', '70.76%']
+     best: life [80. 20.] 1/gamma days [1095.   121.7] immune years [150.    16.67] fatality [0.51964 0.70764] R [2.393 0.483] Phi 0.003616 R0 - 1 = 0.118

@@ -1,0 +1,12 @@
+6 %: fatality ['7/200', '3/50'], sizes ratio 2.473, tau [0.0105, 0.0179], R0 = 1.0475, admissible endemic equilibria 1
+   exact (right, left) = (2, 4) leading eigenvalue 0.001995+0.02586j per year
+   run, start near: after 9000 years I_1/I_1* between 0.003 and 2.655, period 278.3 years
+   run, start far: after 9000 years I_1/I_1* between 0.003 and 2.655, period 278.3 years
+14 %: fatality ['3/40', '7/50'], sizes ratio 2.291, tau [0.011, 0.0174], R0 = 1.0451, admissible endemic equilibria 1
+   exact (right, left) = (2, 4) leading eigenvalue 0.00201+0.02564j per year
+   run, start near: after 9000 years I_1/I_1* between 0.004 and 2.665, period 282.0 years
+   run, start far: after 9000 years I_1/I_1* between 0.004 and 2.665, period 282.0 years
+40 %: fatality ['23/100', '2/5'], sizes ratio 2.273, tau [0.0132, 0.0244], R0 = 1.0415, admissible endemic equilibria 1
+   exact (right, left) = (2, 4) leading eigenvalue 0.003733+0.02726j per year
+   run, start near: after 9000 years I_1/I_1* between 0.000 and 2.949, period 284.5 years
+   run, start far: after 9000 years I_1/I_1* between 0.000 and 2.949, period 284.5 years

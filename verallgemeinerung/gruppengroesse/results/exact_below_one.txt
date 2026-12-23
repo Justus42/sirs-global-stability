@@ -1,0 +1,6 @@
+[below_one] R0 = 12/13, group numbers [2, 10/13]
+  endemic equilibria: Phi = [2/75, 1/5] (all positive roots of a polynomial of degree 2)
+  Phi = 2/75: (S, I, R) = [15/16, 273/80, 1/20, 7/100, 1/80, 7/400]
+    eigenvalues with positive real part: 1, none on the imaginary axis; numerically [0.25685, -1.0000, -2.0576] ...
+  Phi = 1/5: (S, I, R) = [2/3, 26/33, 4/15, 4/33, 1/15, 1/33]
+    eigenvalues with positive real part: 0, none on the imaginary axis; numerically [-0.75088, -1.0000, -3.8277 - 0.10575*I] ...

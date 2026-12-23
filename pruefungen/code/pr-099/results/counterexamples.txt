@@ -1,0 +1,25 @@
+inertia control ok
+
+W: R0 = 385/309 ~ 1.2459547
+  eliminant in I1: (30*I1 - 1)*(5055*I1 - 266)/151650
+  disease-free: (right,left) = (1, 5)
+  equilibrium [4/15, 721/180, 1/30, 7/90, 1/30, 1/36] in Gamma: True (right,left) = (2, 4) leading: ['0.7305-5.165j', '0.7305+5.165j', '-4.483+0j']
+  inadmissible root [-0.157666, -4.81172, 0.0526212, 0.249463, 0.0526212, 0.0890940]
+
+W': R0 = 594730536/565729381 ~ 1.0512633
+  eliminant in I1: (6*I1 - 545)*(245298524*I1 + 3114724047)/1471791144
+  disease-free: (right,left) = (1, 5)
+  equilibrium [11009/9, 6153/2, 545/6, 225/4, 545/18, 5625/4] in Gamma: True (right,left) = (2, 4) leading: ['0.7698-31.65j', '0.7698+31.65j', '-1.933+0j']
+
+B: R0 = 12/13 ~ 0.92307692
+  eliminant in I1: (15*I1 - 4)*(20*I1 - 1)/300
+  disease-free: (right,left) = (0, 6)
+  equilibrium [15/16, 273/80, 1/20, 7/100, 1/80, 7/400] in Gamma: True (right,left) = (1, 5) leading: ['0.2568+0j', '-1+0j', '-2.058+0j']
+  equilibrium [2/3, 26/33, 4/15, 4/33, 1/15, 1/33] in Gamma: True (right,left) = (0, 6) leading: ['-0.7509+0j', '-1+0j', '-3.828-0.1058j']
+
+T: R0 = 1801/1775 ~ 1.0146479
+  eliminant in I1: (I1 - 78)*(7*I1 - 93)*(14*I1 - 341)/98
+  disease-free: (right,left) = (1, 8)
+  equilibrium [6975/7, 3975/2, 1625/14, 93/7, 53/8, 65/42, 93/7, 53/8, 1625/21] in Gamma: True (right,left) = (0, 9) leading: ['-0.01393+0j', '-1+0j', '-1+0j']
+  equilibrium [6820/7, 1760, 600/7, 341/14, 11, 15/7, 341/14, 11, 750/7] in Gamma: True (right,left) = (1, 8) leading: ['0.01448+0j', '-1+0j', '-1+0j']
+  equilibrium [867, 61268/57, 663/19, 78, 1378/57, 1014/323, 78, 1378/57, 50700/323] in Gamma: True (right,left) = (0, 9) leading: ['-0.1059+0j', '-1+0j', '-1+0j']

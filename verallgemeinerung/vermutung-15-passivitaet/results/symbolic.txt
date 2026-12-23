@@ -1,0 +1,39 @@
+ok    r a* = 1, r gamma = m, kappa - 1 = alpha (kappa - gamma)/m
+ok    equilibrium: kappa a* + gamma y* + nu x* = delta z*
+ok    R0 - 1 = (1 + delta)/(A x*), from x* + a* + y* + z* = population
+ok    z equation
+ok    y equation
+ok    p = -Z0 xi'' + b1 xi'
+ok    (1 + Z0) p + Z0 (m/alpha) w = b2 xi'
+ok    b1 e + Z0 D0 = -(nu - 1)((kappa - 1) + f^2/(1 + delta)) - (kappa - 1) e
+ok    m (1 - nu) - (kappa - nu) A = (gamma - nu)(alpha + kappa - nu) - delta (kappa - nu)
+ok    -xh (a xi'' + b xi') = S' - a xi''^2 - (b e - a D0) xi'^2
+ok    -xh zh = S' + ((kappa-nu) e - m(1-nu)) xi'^2 + D0 m(1-nu) xi^2
+ok    xh^2 = (xi'' + D0 xi)^2 + e^2 xi'^2 + (e xi'^2 + e D0 xi^2)'
+ok    pair (mu, 0) with mu h/delta = c/e^2
+ok    pair (delta/A, 0)
+ok    its condition is (N)
+ok    mu h/delta = 1/(1+delta) means mu = delta/A
+ok    V0' + psi x' equals the formula, q = 0
+ok    V0' + psi x' equals the formula, q = 1
+ok    E0 affine in M
+ok    E1 + s rho + 1/rho affine in M
+ok    M = 0: zeta + 1 - n u = (1+delta) sigma
+ok    M = 0: p = sigma, w = -y* sigma
+ok    E1 at M = 0, any omega: 2(g-1) sigma + 2 - s rho - 1/rho
+ok    E0 at M = 0 with p: -(g-1)^2 - 2(g-1)u/R
+ok    -delta u p + mu u^2/R with mu = -delta Z0/h is -delta u zh
+ok    p-version minus z-version = delta Z0 x* u^2 * (-1)
+ok    delta Z0 x* = n - 1/R
+ok    -delta Z0 x* R = (1-nu) delta/A
+ok    E0 at M = T with z: -(e+n)(g-1)^2 N
+ok    n N - (n - 1/R)(g+1)^2 = beta
+ok    E0 at M = T with p
+ok    E1 at M = T, any omega
+ok    T = (1+delta) X/delta
+ok    N T = X((g+1)^2 + (2g+1)/delta)
+ok    lemma: discriminant in rho = -X (g-1)^2 (4(g+1)^2 - 4g - X(g-1)^2)
+ok    X - c = (1-mu)(g+1)^2/R - lambda
+ok    L/(g-1)^2 - 1 with rho = 1 + eps
+control (a false identity is rejected): True
+ALL OK

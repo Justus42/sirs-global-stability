@@ -1,0 +1,2 @@
+al = 0: 40 runs with N(0) off by up to a factor 10, largest relative distance of I to equilibrium 1.7e-11
+al up to 0.05 d: 40 runs with N(0) off by up to a factor 10, largest relative distance of I to equilibrium 5.3e-10

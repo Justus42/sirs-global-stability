@@ -1,0 +1,8 @@
+control: region of PR 56, q = 1: 740 cases, V increases somewhere in 738
+control: theorem 2, R0 thirty times the bound, q = 1: 482 cases, V increases somewhere in 219
+theorem 1, nu + mu < Gamma, large R0: 498 cases, V increases somewhere in 0
+theorem 1, nu + mu < Gamma, small R0: 786 cases, V increases somewhere in 0
+theorem 1, nu + mu >= Gamma: 1128 cases, V increases somewhere in 0
+theorem 2 (a): 1152 cases, V increases somewhere in 0
+theorem 2 (b): 408 cases, V increases somewhere in 0
+theorem 2 (c): 1023 cases, V increases somewhere in 0

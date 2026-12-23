@@ -1,0 +1,3 @@
+Theorem 5, max a = min(1+q): 4000 networks, more than one equilibrium 0, equilibrium at R0 < 1 0
+control, max a = 30 min(1+q): 4000 networks, more than one equilibrium 4, equilibrium at R0 < 1 4
+Theorem 6, same a and q: 4000 networks, more than one equilibrium 0, equilibrium at R0 < 1 0

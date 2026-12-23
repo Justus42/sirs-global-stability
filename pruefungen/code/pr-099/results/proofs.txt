@@ -1,0 +1,13 @@
+no death identity exact: True | log coefficients: True
+death identity exact: True | log coefficients: True
+control, wrong coefficient detected: True
+bracket identity: True
+(8) exact: True
+step 2 equivalence exact: True
+V' formula of theorem 3 with N-dependent contacts, Delta>0: 16300 states, worst relative error 5.2e-13
+lemma: 4000000 points, max Re G = 1.000000000000000, violations 0; control below (6): 53.65% violated
+eigenvalues under (6), 3000 networks, half of the groups on the boundary, also xi=0: largest Re/min d = -2.27e-03
+  (6) W [True, False]
+  (6) W' [True, False]
+  (6) B [True, False]
+  (6) T [True, False, True]

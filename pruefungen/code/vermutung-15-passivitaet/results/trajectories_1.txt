@@ -1,0 +1,5 @@
+control, three stages settle: False (must be False)
+control, three equal stages settle: True (must be True)
+k<g settled 245
+k>=g needed the longer second run 1
+k>=g settled 631
