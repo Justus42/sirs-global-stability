@@ -1,0 +1,8 @@
+eps 1.0e-20  bounds: v 1.5473  p 19.791  p2 12.791  rho1 4.303e-14  rho2 2.031e-16  theta 2.135e-14
+ball is mapped into itself: Y + forcing + (Z+lip) R               9.7767e-8 < 1.0e-7       ok
+contraction                                                         0.64949 < 1            ok
+period stays in the set                                           4.6886e-5 < 0.01         ok
+phi stays above c1                                                 0.078179 < 0.078258     ok
+phi stays below c2                                                   1.5457 < 1.5473       ok
+Lipschitz bound of phi                                             2.253e+6 < 1.0e+9       ok
+ALL CHECKS PASSED

@@ -2,7 +2,7 @@
   a' = L m a (S(P a) - a),   v' = L m (1 - S(P a) v),   P' = L c P (v - P),   (S f)(t) = f(t + 1/n),  period 1, unknown a, v, P, L.
 The residual is computed with exact integer arithmetic, matrix products with an a priori rounding bound (SATZ.md, section 4).
 usage: limit_proof.py start.npz n m0 c0 K [shift of L, control only]"""
-import numpy as np, sys, time, os
+import numpy as np, sys, time, json
 from fractions import Fraction as Fr
 from mpmath import mp, mpf, cos, sin, pi
 n,m0,c0=int(sys.argv[2]),Fr(sys.argv[3]),Fr(sys.argv[4]); K=int(sys.argv[5]); d=np.load(sys.argv[1]); T0=time.time()
@@ -132,3 +132,14 @@ if not ok: print('no radius works'); sys.exit(1)
 # --- consequences: positivity, nonconstancy
 s=lambda x:x.sum().real
 print('a(0)=%.6f v(0)=%.6f P(0)=%.6f (errors < r), lam=%.15f'%(s(a),s(v),s(P),lam),' |a_1|=%.4f -> nonconstant'%abs(a[Ks+1]),'%.0fs'%(time.time()-T0))
+# --- constants for explicit_rates.py: the same map with a small forcing g in L^2 on the right-hand side
+R=1e-7; M=1<<16; con=dict(n=n,m0=str(m0),c0=str(c0),K=K,w=list(w),Y=float(Y),R=R,Z=float(Z1+G(R)),lam=lam)
+for b,(nm,x) in enumerate(zip('avP',(a,v,P))):
+    col=(np.array(w)@RA)[1+b*D:1+(b+1)*D]                       # weighted norms of the columns of the approximate inverse
+    con['C_'+nm]=float(np.sqrt((col**2).sum()+2*(w[1+b]/(2*np.pi))**2/K)*infl)     # L^2 -> weighted l^1
+    z=np.zeros(M,complex); z[ks%M]=x; y=np.fft.fft(z).real; e=(2*np.pi*np.abs(ks*x)).sum()/(2*M)+1e-9+R/w[1+b]
+    con[nm]=[float(y.min()-e),float(y.max()+e)]
+z=np.zeros(M,complex); q=fl(shift(mul(PI,aI))); j=np.arange(len(q))-len(q)//2; z[j%M]=q; y=np.fft.fft(z).real
+e=(2*np.pi*np.abs(j*q)).sum()/(2*M)+1e-9+(hat[1]*R/w[3]+hat[3]*R/w[1]+R*R)*1.01; con['Pa']=[float(y.min()-e),float(y.max()+e)]
+if not ctl: json.dump(con,open('results/constants_K%d.json'%K,'w'),indent=1)
+print(con)
