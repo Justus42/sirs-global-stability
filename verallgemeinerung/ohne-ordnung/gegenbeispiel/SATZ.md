@@ -1,6 +1,6 @@
 # Gegenbeispiel: Bei beliebigen Sterberaten pendelt sich nicht jede Infektion ein
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Von keiner anderen Sitzung geprüft, nicht in Lean, kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Die Abschnitte 1 bis 5 (Fassung `f3d3559`) hat eine andere KI-Sitzung geprüft und bestanden gegeben: `pruefungen/pr-135.md` (Pull Request 136). Die Nachrechnung von Abschnitt 6 steht aus. Nicht in Lean, kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Baut auf `../SATZ.md` (**[O]**) und `../DOPPELT.md` auf. Modell und Bezeichnungen wie dort, ohne Impfung (ν = 0), g(y) = y.
 
 ## 1. Ergebnis
@@ -17,14 +17,14 @@ Das Netz ist ein Ring aus 200 gleichen Paaren (M, C). Jede Stadt wird nur von ih
 | Von dort zum echten Modell mit ε = 10⁻²⁰ | Beweis von Hand, Zahlen mit `explicit_rates.py` eingesetzt, Abschnitt 5 |
 | Beispiele mit milderen festen Raten (ε = 10⁻⁶; 400 Paare) | **Numerik, kein Beweis**, Abschnitt 6 |
 
-Nach Abschnitt 4 des Protokolls ist das noch **kein geprüftes Gegenbeispiel**. Es fehlen ein zweites, unabhängig geschriebenes Programm und eine Prüfung des Beweises.
+Abschnitt 4 des Protokolls verlangt exakte Parameter, einen strengen Nachweis und zwei unabhängig geschriebene Programme. Das zweite Programm liegt mit dem Prüfbericht vor (Intervallrechnung, `pruefungen/code/pr-135/`). Den Status ändert der Koordinator, bis dahin bleibt er **behauptet**.
 
 **Was nicht widerlegt ist.**
 - Die Vermutung von Gatti und Como: Dort sterben und kommen keine Menschen dazu.
 - Der Hauptsatz und Satz 3 und 4 (Bedingungen (K), (B), (Z)): Dort muss **jede** Stadt eine Bedingung erfüllen. Die Städte C erfüllen (K) und (Z). Die Städte M erfüllen **keine**: Im Netz aus Satz G ist dort a = 10²⁰, 2q₁ ≈ 8·10⁻¹⁹, und F\* ≈ 1,25·10³⁸ liegt weit über der Schranke von (B), etwa 2·10²⁰. Zahlen für das mildere Beispiel in Abschnitt 6.
 - Satz 2: Das Gleichgewicht ist trotzdem stabil. Kleine Störungen klingen ab, nur große Wellen nicht.
 
-Die Raten sind medizinisch sinnlos. In den mildesten gerechneten Beispielen sterben Empfängliche in M über zwei Millionen Mal so schnell wie Infizierte und Immune, in Satz G noch viel schneller. Der Satz sagt nur: Für **alle** positiven Raten gilt die Konvergenz nicht. Wo zwischen den bewiesenen Bedingungen und solchen Raten die Grenze liegt, bleibt offen.
+Die Raten sind medizinisch sinnlos. Eine Stadt ohne Infektion hat hier 1 Einwohner (Normierung). Im Gleichgewicht aus Satz G hat M etwa 1,3·10¹⁸ Infizierte und C etwa 10⁻⁶⁰, das Gewicht W(M von C) ist etwa 10⁹⁸. In den mildesten gerechneten Beispielen sterben Empfängliche in M über zwei Millionen Mal so schnell wie Infizierte und Immune, in Satz G noch viel schneller. Der Satz sagt nur: Für **alle** positiven Raten gilt die Konvergenz nicht. Wo zwischen den bewiesenen Bedingungen und solchen Raten die Grenze liegt, bleibt offen.
 
 ## 2. Umrechnung
 
@@ -79,7 +79,7 @@ a' = λm a (S(Pa) − a) ,     v' = λm (1 − S(Pa) v) ,     P' = λc P (v − 
 
 **Satz W.** (3) hat für n = 200, m = 399/10, c = 5694/10000 eine Lösung mit a, v, P > 0, nicht konstant, |λ − 1,000046786| < 10⁻⁹.
 
-*Beweis (rechnergestützt, Newton-Kantorowitsch).* Raum X: λ ∈ ℂ und die Folgen der Fourier-Koeffizienten von a, v, P in ℓ¹, Norm |λ| + ‖a‖ + 0,3‖v‖ + 10‖P‖. ℓ¹ ist eine Banachalgebra (Faltung), S hat Norm 1. 𝓕(X) = 0 sei (3), linke minus rechte Seite, dazu eine Phasenbedingung η(a) = 0 (η ein fester reeller linearer Ausdruck in den Fourier-Koeffizienten von a).
+*Beweis (rechnergestützt, Newton-Kantorowitsch).* Raum X: λ ∈ ℂ und die Folgen der Fourier-Koeffizienten von a, v, P in ℓ¹, Norm |λ| + ‖a‖ + 0,3‖v‖ + 10‖P‖. ℓ¹ ist eine Banachalgebra (Faltung), S hat Norm 1. 𝓕(X) = 0 sei (3), linke minus rechte Seite, dazu eine Phasenbedingung η(a − ā) = 0 (ā aus der Näherung X̄, η ein fester linearer Ausdruck in den Fourier-Koeffizienten, reell für reelle Funktionen).
 Zur Näherung X̄ (Moden |k| ≤ 700, exakte Gleitkommazahlen) sei 𝒜 die Matrix, die numerisch die Ableitung auf |k| ≤ K umkehrt, und 1/(2πik) für |k| > K. Das Programm berechnet obere Schranken
 
 - Y ≥ ‖𝒜𝓕(X̄)‖. 𝓕(X̄) wird mit ganzen Zahlen auf 140 Binärstellen gerechnet.
@@ -97,7 +97,7 @@ Die Näherung gehört zu reellen Funktionen und (3) bleibt beim Konjugieren glei
 
 ## 5. Von ε = 0 zu ε = 10⁻²⁰
 
-Die Strichableitung ' ist hier nach der wahren Zeit, alle Funktionen haben Periode λ mit 0,99 ≤ λ ≤ 1,01. |f| ist das Maximum. Kleine Buchstaben mit Dach sind obere Schranken. `explicit_rates.py` setzt alle Zahlen ein.
+Die Strichableitung ' ist hier nach der wahren Zeit, alle Funktionen haben Periode λ mit 0,99 ≤ λ ≤ 1,01. |f| ist das Maximum. Kleine Buchstaben mit Dach sind obere Schranken. `explicit_rates.py` setzt alle Zahlen ein. Es rechnet mit 60 Stellen, die Konstanten aus `limit_proof.py` sind aber gewöhnliche Gleitkommazahlen mit kleinem Zuschlag. Streng gerundet ist die Rechnung des Prüfers (`section5.py` in `pruefungen/code/pr-135/`): 7,76·10⁻⁸ statt der 10⁻⁷, die in Schritt 3 erlaubt sind.
 
 **Idee.** Zu einem Eingang φ löst man das echte Modell. Es erfüllt die Grenzgleichungen bis auf kleine Fehler ρ₁, ρ₂, θ. Mit genau diesen Fehlern als Störung löst man die Grenzgleichungen im Ring neu und bekommt einen neuen Eingang φ̃. Ein Fixpunkt φ̃ = φ ist eine Welle des echten Modells. Den Fixpunkt liefert der Satz von Schauder.
 
@@ -151,7 +151,7 @@ Also ist X ↦ X − 𝒜(𝓕(X) − G(X)) dort eine Kontraktion, und (5) hat i
 
 **Schritt 4, Fixpunkt.** Sei Ψ(φ, λ) = (φ̃, λ̃).
 
-- *Ψ bildet 𝒦 in sich ab:* Das Programm prüft c₁ ≤ φ̃ ≤ c₂, |λ̃ − 1| < 0,01 und |φ̃'| ≤ φ̃·(|p̃₂'/p̃₂| + |ζ̃'/ζ̃| + |θ'|) < 2,3·10⁶ < L.
+- *Ψ bildet 𝒦 in sich ab:* Das Programm prüft c₁ ≤ φ̃ ≤ c₂, |λ̃ − 1| < 0,01 und |φ̃'| ≤ φ̃·(|p̃₂'/p̃₂| + |ζ̃'/ζ̃| + |θ'|) < L. (In skalierter Zeit gerechnet: höchstens 2,3·10⁶, erlaubt sind dort 10⁹. Der Unterschied zur wahren Zeit liegt unter 2 %.)
 - *Ψ ist stetig:* Die periodische Lösung von (1) hängt stetig von (φ, λ) ab (linear, eindeutig), also auch ρ₁, ρ₂, θ in C⁰, und dann φ̃, λ̃ nach Schritt 3.
 - Nach dem Satz von Schauder gibt es (φ, λ) ∈ 𝒦 mit φ̃ = φ, λ̃ = λ.
 - *Das ist eine Welle:* ζ und ζ̃ lösen beide ζ' = m(1 − ζ/φ) + ρ₁. Diese Gleichung hat nur eine periodische Lösung, also ζ̃ = ζ. Ebenso p̃₂ = p₂. Damit ist φ = φ̃ = S(p₂ζe^θ) = S(v₂). Das ist die Bedingung aus Abschnitt 2.
@@ -194,9 +194,9 @@ Benötigt: Python 3, numpy, scipy, mpmath.
 
 ## 8. Schwache Stellen
 
-1. **Zuerst angreifen:** Schritt 1 und 2 in Abschnitt 5 (Stimmt (4)? Stimmen die Schranken?) und in Schritt 3 die Störung G. Eine Stichprobe bei ε = 10⁻², 3·10⁻³ und 10⁻³ mit einem festen φ hielt alle Schranken aus Schritt 1 und 2 ein (Programm nicht abgelegt).
-2. `limit_proof.py`: die Schranken für die Spalten K < |k| und die Rundungsschranke. Sie setzt voraus, dass die Matrixbibliothek gewöhnlich multipliziert (kein Strassen) und nach IEEE rundet. Es ist keine Intervallrechnung und **nicht** von einem zweiten Programm bestätigt.
+1. **Abschnitt 5 ist ein Beweis von Hand.** Der Prüfer hat ihn Schritt für Schritt nachgerechnet. Verfasser und Prüfer sind aber dasselbe Modell. Wer noch einmal prüft, sollte bei (4), Schritt 1 und der Störung G beginnen.
+2. `limit_proof.py` ist keine Intervallrechnung. Es setzt voraus, dass die Matrixbibliothek gewöhnlich multipliziert (kein Strassen) und nach IEEE rundet. Satz W stützt sich deshalb auch auf das unabhängige Programm des Prüfers in Intervallrechnung (`wave_interval.py`, gleiches Ergebnis).
 3. ε = 10⁻²⁰ ist kaum optimiert. Bei 10⁻¹⁹ reichen die Schranken schon nicht mehr. Die Numerik findet die Welle bis 10⁻⁵.
-4. Benutzt, nicht bewiesen: die Fixpunktsätze von Banach und Schauder, Arzelà-Ascoli.
-5. **Lean:** nach erster Einschätzung machbar, aber sehr aufwendig. Hart ist der Rechenbeweis aus Abschnitt 4 mit einer Matrix von etwa 4.200 Zeilen, den Lean selbst nachrechnen müsste. Abschnitt 5 ist gewöhnliche Analysis. Ob der Satz von Schauder in Mathlib steht, haben wir nicht nachgesehen.
+4. Benutzt, nicht bewiesen: die bekannten Fixpunktsätze von Banach und Schauder und der Satz von Arzelà-Ascoli. Der Prüfer hat ihre Anwendung geprüft.
+5. **Lean:** eine vorläufige Einschätzung steht in `versuche/gegenbeispiel-einfacher.md`.
 6. 200 Paare sind nicht als kleinste Zahl gezeigt. Mit dieser Sorte Welle fanden wir numerisch nichts unter etwa 170 Paaren. Andere Netze sind kaum untersucht.

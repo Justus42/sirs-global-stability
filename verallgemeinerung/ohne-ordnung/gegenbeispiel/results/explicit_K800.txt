@@ -4,5 +4,5 @@ contraction                                                         0.48181 < 1 
 period stays in the set                                           4.6886e-5 < 0.01         ok
 phi stays above c1                                                 0.078179 < 0.078258     ok
 phi stays below c2                                                   1.5457 < 1.5473       ok
-Lipschitz bound of phi                                             2.253e+6 < 1.0e+9       ok
+Lipschitz bound of phi (scaled time)                               2.253e+6 < 1.0e+9       ok
 ALL CHECKS PASSED
