@@ -1,0 +1,19 @@
+$ python3 scheme.py 0
+Counter({'high': 8508, 'nhigh': 6775, 'low': 5276, 'nlow': 4528, 'nd': 2410, 'zero': 2273, 'U': 2230})
+U largest value -1.9e-11
+high largest value -1.2e-15
+low largest value -1.7e-13
+nd largest value -2.3e-15
+nhigh largest value -2.5e-16
+nlow largest value -2.2e-16
+zero largest value -1.2e-11
+no violation
+$ python3 scheme.py 0 control
+Counter({'high': 8508, 'nhigh': 6775, 'low': 5276, 'zero': 4683, 'nlow': 4528, 'U': 2230})
+U largest value -1.9e-11
+high largest value -1.2e-15
+low largest value -1.7e-13
+nhigh largest value -2.5e-16
+nlow largest value -2.2e-16
+zero largest value 3.4e-01
+VIOLATED

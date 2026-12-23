@@ -17,12 +17,16 @@ Only definitions and one statement. The model is the system (1) of S. Ottaviano,
   `z' = κ * a + γ * y + ν * x - (δ + μ) * z`
 
 Their Conjecture 15 says: if `1 < R0`, the equilibrium with infection is globally asymptotically
-stable. `ConjectureOfSlowSecondStage` is this statement for `γ ≤ κ`: direct recovery from the first
-stage is at least as fast as recovery from the second one. (There `γ` is called `δ_I`, `κ` is called
-`δ_A`, and `δ` is called `γ`.) The rate `δ` at which immunity is lost has to be positive.
+stable. `Conjecture15` is this statement for `0 < α`, `0 < γ + μ` and all other rates `≥ 0`, including
+lifelong immunity (`δ = 0`). (There `γ` is called `δ_I`, `κ` is called `δ_A`, and `δ` is called `γ`.)
+
+The paper does not state the signs of the rates; nonnegative rates are our reading. The two strict
+inequalities exclude nothing the conjecture is about: for `α = 0` nobody reaches the second stage,
+while the paper requires infected people in both stages at the equilibrium, and for `γ + μ = 0` the
+formula for `R0` divides by zero.
 
 `Solves` and `StableIn` are defined in `SIRS/Demography/Statement.lean`. The proof is
-`VaccinatedStages.conjectureOfSlowSecondStage` in `SIRS/VaccinatedStages/Main.lean`.
+`VaccinatedStages.conjecture15` in `SIRS/VaccinatedStages/Main.lean`.
 -/
 
 open Set Filter Topology
@@ -72,14 +76,14 @@ def admissible : Set State := {s | 0 ≤ s.x ∧ 0 ≤ s.a ∧ 0 ≤ s.y ∧ 0 �
 
 namespace Params
 
-/-- The standing assumptions on the signs. People leave both stages, and immunity is lost. -/
+/-- The standing assumptions on the signs. People leave both stages. -/
 structure Valid (P : Params) : Prop where
   βA_nonneg : 0 ≤ P.βA
   βI_nonneg : 0 ≤ P.βI
   α_pos : 0 < P.α
   κ_nonneg : 0 ≤ P.κ
   γ_nonneg : 0 ≤ P.γ
-  δ_pos : 0 < P.δ
+  δ_nonneg : 0 ≤ P.δ
   ν_nonneg : 0 ≤ P.ν
   μ_nonneg : 0 ≤ P.μ
   γμ_pos : 0 < P.γ + P.μ
@@ -126,9 +130,9 @@ def HasSolutions (P : Params) : Prop :=
 
 end Params
 
-/-- **Conjecture 15 of arXiv 2109.05122 for `γ ≤ κ` and `0 < δ`**, for all other rates and every
-`R0 > 1`. -/
-def ConjectureOfSlowSecondStage : Prop :=
-  ∀ P : Params, P.Valid → P.γ ≤ P.κ → P.HasSolutions ∧ (1 < P.R0 → P.EndemicGloballyStable)
+/-- **Conjecture 15 of arXiv 2109.05122**, for `0 < α`, `0 < γ + μ`, all other rates `≥ 0` and every
+`R0 > 1`. (Without births and without loss of immunity, `δ = μ = 0`, there is `R0 = 0`.) -/
+def Conjecture15 : Prop :=
+  ∀ P : Params, P.Valid → P.HasSolutions ∧ (1 < P.R0 → P.EndemicGloballyStable)
 
 end SIRS.VaccinatedStages
