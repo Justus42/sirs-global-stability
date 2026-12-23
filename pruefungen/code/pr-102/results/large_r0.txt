@@ -1,0 +1,8 @@
+R0 = 1.001: (B) holds in 7517 of 7518 cities, largest x*/x0 1.0e+00, smallest z*/limit 0.000
+R0 = 1.1: (B) holds in 7366 of 7518 cities, largest x*/x0 1.0e+00, smallest z*/limit 0.000
+R0 = 2: (B) holds in 6638 of 7518 cities, largest x*/x0 1.0e+00, smallest z*/limit 0.000
+R0 = 10: (B) holds in 4707 of 7518 cities, largest x*/x0 1.0e+00, smallest z*/limit 0.000
+R0 = 100: (B) holds in 2447 of 7518 cities, largest x*/x0 1.0e+00, smallest z*/limit 0.001
+R0 = 10000: (B) holds in 297 of 7518 cities, largest x*/x0 9.8e-01, smallest z*/limit 0.022
+R0 = 1e+06: (B) holds in 10 of 7518 cities, largest x*/x0 3.1e-01, smallest z*/limit 0.686
+R0 = 1e+08: (B) holds in 0 of 7518 cities, largest x*/x0 4.6e-03, smallest z*/limit 0.995

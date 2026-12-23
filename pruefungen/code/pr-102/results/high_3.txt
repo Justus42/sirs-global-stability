@@ -1,0 +1,4 @@
+  recheck with 20 times the time and tolerance 1e-100: distance 5.1e+00 -> 1.1e-16
+  recheck with 20 times the time and tolerance 1e-100: distance 1.0e+00 -> 1.4e-14
+  recheck with 20 times the time and tolerance 1e-100: distance 9.1e+00 -> 1.1e-16
+high, seed 3: 14764 networks, flagged 0, solver gave up 0, worst value 4.5e-06, some muS > min(muI, muR): 12801, a city outside (K), (B): 6768, kink at y*: 5688

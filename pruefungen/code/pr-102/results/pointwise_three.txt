@@ -1,0 +1,3 @@
+three claim: 16184 networks, 48552000 states, networks with V' - sum c theta > 0 (rel. 1e-9): 0, largest relative value -4.7e-11
+  networks by city types: {'K+closed': 2374, 'K': 1589, 'B': 1635, 'B+K+closed': 4172, 'B+K': 2377, 'B+closed': 2409, 'closed': 1628}
+  (B) cities: 16177, with P < 1: 1624, with muS > min(muI, muR): 10803

@@ -1,0 +1,1 @@
+low control, seed 2: 1532 networks, flagged 1528, solver gave up 1, worst value 1.0e+00, some muS > min(muI, muR): 1311, R0 = 1: 0

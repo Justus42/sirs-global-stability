@@ -1,0 +1,2 @@
+zero zero: 3135 networks, 9405000 states, networks with V' - sum c theta > 0 (rel. 1e-9): 2393, largest relative value 8.2e-01
+  networks by city types: {'closed+open': 1922, 'closed': 594, 'open': 619}

@@ -1,0 +1,23 @@
+open (2): resolvent numerators equal the text: True True True
+open: d2 = r+a+e, d1 = M+r(a+e), d0 = rM, D = (s+r)((s+a)(s+e)-delta nu): True True True True
+d2-k = a, d1 k - d2 L - d0 = B, k^2-2L = r^2+e^2+2 gamma delta: True True True
+open (3): True
+open (4): True
+control (4) with +eps K must be False: False
+L, M positive sums:: delta*muI + gamma*muR + muI*muR | delta*muS + muR*muS + muR*nu
+closed: numerators, D: True True True
+closed (6): True
+control (6) with half of the last term must be False: False
+closed: det of 2S =: delta*gamma + delta*nu + 2*gamma*nu
+(L) open: True True
+(L) closed: True
+Satz 1: x~J/x0 - x~F = x~^2 F/x0: True
+(8): G(y)' = right side - gap: True
+(9): True
+U cancels J(p-1)^2/p; remainder x*(p-1)^2 (K/(x*p) - a): True
+control: opposite sign of U must be False: False
+derivatives of the two h-bounds: True True
+q(p) = p(1+p)(E + aP/p - a - F/(1+p)), q(1), q(P): True True True
+x* = x0 - T y*, T = L/M; mu_S/(a x0) = M/(ae): True True
+nu = 0: rM/L - a = a gamma delta/L; B - a(...) = gamma delta (r+e-a): True True
+nu = 0: x*(F* - muS(1+1/x*)) = delta z* - 2 muS x*: True

@@ -1,0 +1,6 @@
+y* = 80000800/200001  F* = 10000200001/5000025  check z*: True
+orbit start (x, y, z): ['[5.91929383179 +/- 4.13e-12]', '[11.8584109192 +/- 2.55e-11]', '[11.8780958656 +/- 2.55e-11]']
+mean h(phi) = [0.984792546497 +/- 2.29e-14]   mean h(v) in [ [2.3526935 +/- 3.57e-8] , [2.3666272 +/- 3.86e-8] ]
+proved mean h(phi) < mean h(v): True
+control phi = 2, 1/2 (50 each): mean h(phi) = [0.25000000 +/- 3e-13]  mean h(v) in [ [0.00080632685 +/- 2.69e-12] , [0.0015993450 +/- 2.13e-11] ]  proved <: False
+(K) fails: True   (B) fails, delta z* > 2 muS x*: True
