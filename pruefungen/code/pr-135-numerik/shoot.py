@@ -2,7 +2,7 @@
 
 If pair j repeats pair 0 delayed by j*tau, then flow_tau(X)_j = X_{j-1}. Unknowns: all 2400 values and tau.
 Residuals in __float128 (Taylor series), Newton matrix in double. Also gives the Floquet multipliers.
-Usage: shoot.py start|perturbed        (perturbed: start values changed by 5 percent, independent of the given digits)
+Usage: shoot.py start
 """
 import subprocess
 import sys
@@ -18,12 +18,6 @@ P, params = setup()
 n, sc = P[0], P[-1]
 N = 6 * n
 X = start_state(sc)
-if mode == "perturbed":
-    rng = np.random.default_rng(1)
-    k = rng.integers(1, 6, size=(6, 4))
-    a = 0.05 * rng.uniform(-1, 1, size=(6, 4))
-    X = [x * mp.mpf(1 + sum(a[i % 6, q] * np.sin(2 * np.pi * k[i % 6, q] * (i // 6) / n + q) for q in range(4)))
-         for i, x in enumerate(X)]
 tau = mp.mpf(1) / n
 
 
