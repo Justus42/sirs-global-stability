@@ -1,0 +1,12 @@
+eps 0.001  mu 0.9: ['stable']
+eps 0.001  mu 0.99: ['stable']
+eps 0.001  mu 0.999: ['stable']
+eps 0.001  mu 1.0002: ['stable', 'unstable']
+eps 0.001  mu 1.001: ['stable', 'unstable']
+eps 0.001  mu 1.003: []
+eps 0.001  mu 1.01: []
+eps 0.003  mu 1.0002: ['stable', 'unstable']
+eps 0.01  mu 1.001: []
+eps 0.01  mu 1.005: []
+eps 0.01  mu 1.02: []
+branch direction changes at eps = 0.0102

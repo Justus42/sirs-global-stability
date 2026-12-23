@@ -1,0 +1,2 @@
+sim seed 1: 1500 runs, unstable equilibria 0, integrator failed 0, not converged 0, largest relative distance 1.9e-07
+  control, 20 immune stages: not converged 6 of 6
