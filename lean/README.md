@@ -51,7 +51,8 @@ A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.
 - `Challenge.lean` and `ChallengeSAIRS.lean` may only import Mathlib. They are the only files with gaps, each as the
   whole proof of a theorem that is listed in `comparator.json` or `comparator-sairs.json`. Nothing may import them.
 - `scripts/check.sh compare` checks that the two solution files prove exactly these statements, with the Lean kernel and two
-  independent ones. It needs `bwrap` and a checkout in which nothing was built.
+  independent ones. It needs `bwrap` and a checkout in which nothing was built. Each entry gets its own fresh `.lake`:
+  between the two comparisons the script deletes that folder and downloads Mathlib's files again.
 
 ## What a green check means
 

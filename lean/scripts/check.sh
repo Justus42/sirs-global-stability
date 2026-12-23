@@ -4,7 +4,8 @@
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
 #                     Solution.lean prove the statements in Challenge.lean? The same for the second
 #                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean. Needs `bwrap`, and a
-#                     machine on which no proof file was built before
+#                     machine on which no proof file was built before. Between the two entries it
+#                     deletes lean/.lake and downloads Mathlib's files again
 #   check.sh build    source check, then build SIRS/, the controls, and both pairs of statements and proofs
 #   check.sh verify   source check and its controls, axiom audit, kernel replay, negative controls
 #   check.sh          build and verify
@@ -53,6 +54,10 @@ if [ -e ChallengeSAIRS.lean ]; then
   names=$(python3 -I scripts/source_check.py --targets . comparator-sairs.json)
   mapfile -t sairs <<<"$names"
   echo "Compared theorems, second entry: ${sairs[*]}"
+else
+  text="lean/ has no ChallengeSAIRS.lean, so the second entry was not checked"
+  echo "NOT RUN: $text"
+  [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the second entry was not checked::$text"
 fi
 echo "Modules: ${modules[*]}"
 

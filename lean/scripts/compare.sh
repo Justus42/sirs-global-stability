@@ -62,18 +62,29 @@ refused 'does not match between challenge' 's/^def two : Nat := 2/def two : Nat 
 refused 'Illegal axiom detected' 's/^@/import Extra.HiddenAxiom\n\n@/; s/^  rfl/  exact absurd Controls.byHiddenAxiom (by decide)/'
 refused 'kernel rejected the solution' 's/^@/import Extra.CycleBack\n\n@/; s/^  rfl/  exact Controls.cycle.elim/'
 
-# The second entry comes first, because it needs only a part of the library. The proof files that are built
-# for it could write into the build folder, so the next comparison starts without that folder.
-if [ -n "${sairs:-}" ]; then
-  echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
-  compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
-  rm -rf .lake/build
-  echo "COMPARISON OF THE SECOND ENTRY PASSED"
-fi
+# The entry of Challenge.lean comes first: no proof file has run here before, not even in the sandbox.
 if [ -n "${targets:-}" ]; then
   echo "== lake comparator: Solution.lean proves the statements in Challenge.lean"
   compare || fail "lake comparator rejects Solution.lean"
   echo "COMPARISON PASSED"
 else
   echo "NOT RUN: lake comparator on this project (see above). Only its controls ran."
+fi
+
+# Proof files may write to all of .lake while the sandbox runs them, and that includes Mathlib's compiled
+# files. So the second entry starts with a new .lake. Mathlib's files come from its cache in the home folder,
+# which the sandbox hides, or from the network.
+if [ -n "${sairs:-}" ]; then
+  if [ -n "${targets:-}" ]; then
+    echo "== new .lake for the second entry"
+    rm -rf .lake
+    lake exe cache get
+    git diff --exit-code -- lake-manifest.json lean-toolchain || fail "the download changed the pinned versions"
+    [ ! -e .lake/build ] || fail "the new .lake already contains built files"
+  fi
+  echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
+  compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
+  echo "COMPARISON OF THE SECOND ENTRY PASSED"
+else
+  echo "NOT RUN: lake comparator on the second entry (see above)."
 fi

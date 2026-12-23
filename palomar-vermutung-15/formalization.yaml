@@ -32,8 +32,8 @@ project:
     in most cases, a quadratic storage function for the delayed response of the immune group.
 
     We found no earlier solution in a search up to 23 December 2026, and a paper of December 2026 calls the general case
-    open. The search had gaps, and two papers that may matter (Essak and Boukanjime 2023; Li, Chen and Zhang 2024) are known
-    to us only from excerpts, so novelty is unknown. Statements and proofs were written by an AI model. Lean checked the
+    open. The search had gaps, and three papers that may matter (Essak and Boukanjime 2023; Cai and Sun 2024; Li, Chen and
+    Zhang 2024) are known to us only from excerpts, so novelty is unknown. Statements and proofs were written by an AI model. Lean checked the
     proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
@@ -61,7 +61,11 @@ sources:
       Source of the model (system (1)), of R0 (Lemma 2, formula (5)) and of the statement (Conjecture 15). Compared with the arXiv
       version only, not with the printed one. The existence and uniqueness of the equilibrium with infection (Lemma 9) and the
       convergence and stability in Theorems 11, 12 and 14 are contained in SAIRS.conjecture15; the proofs here do not follow the paper.
-      Theorem 14 rests there on a criterion attributed to Lu and Lu (2017), whose original we could not read. It is not used here. Not
+      Theorem 14 rests there on a criterion attributed to Lu and Lu (2017), whose original we could not read. In our reading the criterion
+      as quoted there is not sufficient, because it asks for negative time averages of each matrix row separately, so we do not regard the
+      printed proof as complete. This objection is our own, produced by an AI model and confirmed by nobody outside this project; the authors were not contacted
+      (pruefungen/pr-073.md, section 3, in German). It concerns the proof, not the statement, which follows from SAIRS.conjecture15 for the
+      rates allowed here. The criterion is not used here. Not
       contained: the results on R0 <= 1, the local analysis, and uniform persistence as a statement of its own.
     author_endorsement: not-contacted
   - title: "Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment"
@@ -84,8 +88,18 @@ sources:
       Known to us only from the abstract and excerpts. A method for finding Lyapunov functions with logarithmic terms. It cites
       Ottaviano, Sensi and Sottile and treats two epidemic models that the excerpts do not name. We found no sign of a solution of
       the conjecture there, but cannot exclude one.
+  - title: "Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence"
+    authors: ["Junru Cai", "Fuqin Sun"]
+    id: "doi:10.12677/pm.2024.145165"
+    type: paper
+    location: "Pure Mathematics 14 (2024), no. 5, 92-103 (in Chinese)"
+    relationship: background
+    note: >-
+      Known to us only from search excerpts. According to them, a SAIRS model with saturated incidence, vaccination and loss of immunity, whose
+      equilibria are shown to be stable by Lyapunov functions. We do not know whether local or global stability is meant, nor the conditions.
+      The paper may therefore prove a part of SAIRS.conjecture15.
   - title: "Stability and Bifurcation of a SAIR Model with Case-Driven Behavior"
-    authors: ["A. El Bechir", "Yahya Mohamed", "S. Didi"]
+    authors: ["Ahmed Jidou El Bechir", "Yahya Mohamed", "Sultana Didi"]
     id: "doi:10.3390/math14234516"
     type: paper
     location: "Mathematics 14 (2026), 4516"
@@ -193,7 +207,7 @@ fidelity:
     in Lean; under these assumptions it occurs in R0 only for gamma = nu = mu = 0, where R0 is then 0 and SAIRS.conjecture15 says nothing.
     The source asks for global asymptotic stability in the interior of the set of admissible states. The statement here covers more starts, all with
     A > 0, or with I > 0 if beta_I > 0. If nobody ever becomes immune (delta_A = delta_I = nu = 0), the equilibrium has R = 0 and is not
-    in the interior. Solutions are four functions on the real line whose equations are required for t >= 0, with a one-sided derivative at 0.
+    in the interior, unlike in Lemma 9 of the source; Lemma 7 there allows no equilibrium with infection on the boundary. Solutions are four functions on the real line whose equations are required for t >= 0, with a one-sided derivative at 0.
     Stability is stated in epsilon-delta form for each fraction, for admissible starts. None of these is known to weaken the conjecture.
 
 review:
@@ -206,8 +220,9 @@ review:
     (pruefungen/pr-113.md), and a paper proof of the full statement (pruefungen/pr-117.md; for delta_A < delta_I the Lean proof takes
     a shorter way than that paper proof). A further session reviewed the full Lean theorem in the library,
     SIRS.VaccinatedStages.conjecture15, against the arXiv version of the source and found no error (pruefungen/pr-125.md). It did not follow the proof
-    line by line. All reports are in German. The statements in ChallengeSAIRS.lean, which are derived from that theorem, and these texts have not
-    been read by another session yet.
+    line by line. All reports are in German. The statements in ChallengeSAIRS.lean, which are derived from that theorem, these texts and the check scripts
+    were reviewed by yet another session, in an earlier version (pruefungen/pr-128.md). It found the statements correct; its remarks on texts and scripts
+    have been worked in.
 
 alignment:
   namespace: SAIRS

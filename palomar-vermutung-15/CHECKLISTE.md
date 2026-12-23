@@ -1,6 +1,6 @@
 # Checkliste für den zweiten Palomar-Eintrag: Vermutung 15, eine Stadt
 
-Stand 23.12.2026, Claude Opus 5.6. Entwurf, **nichts eingereicht**. Aussage und Texte hat noch keine andere Sitzung gelesen.
+Stand 23.12.2026, Claude Opus 5.6. Entwurf, **nichts eingereicht**. Aussage, Texte und Prüfskripte hat eine andere Sitzung gelesen (`pruefungen/pr-128.md`, Pull Request 133), die Befunde sind eingearbeitet.
 
 ## Zwei Einträge aus einem Repo: erlaubt
 
@@ -37,7 +37,7 @@ Die Übersetzung in `SolutionSAIRS.lean` folgt der unabhängigen Fassung des Pr�
 
 ## Lean gegen das Original
 
-Verglichen mit dem LaTeX-Quelltext von arXiv 2109.05122v1, vom Verfasser der Datei. Eine andere Sitzung muss das wiederholen.
+Verglichen mit dem LaTeX-Quelltext von arXiv 2109.05122v1, vom Verfasser der Datei und danach von einer anderen Sitzung.
 
 | Original | Lean |
 |---|---|
@@ -61,9 +61,10 @@ Beide stehen unter `related_formalizations`. **Vor der Einreichung noch einmal a
 ## Offen vor der Einreichung
 
 - [x] Prüfung von Pull Request 125: bestanden (`pruefungen/pr-125.md`, Pull Request 130). Die Hinweise zu Voraussetzungen und Randfall sind hier eingearbeitet.
-- [ ] Pull Requests 125 und 130 gemergt.
-- [ ] Andere Sitzung liest `ChallengeSAIRS.lean` gegen das Original, dazu Texte und Prüfskripte.
-- [ ] Danach `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
+- [ ] Pull Requests 125 und 133 gemergt und hier übernommen. `formalization.yaml` verweist auf `pruefungen/pr-128.md` aus 133.
+- [x] Andere Sitzung hat `ChallengeSAIRS.lean` gegen das Original gelesen, dazu Texte und Prüfskripte.
+- [ ] **Cai, Sun 2024** ansehen (siehe Risiken). Bis dahin nicht einreichen.
+- [ ] Am Ende noch einmal: `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8).
 - [ ] GitHub-Prüfungen grün am Stand, der eingereicht wird.
 - [ ] Eintrag 1 registriert (eigene Reihenfolge). Danach dessen ID in `EXPLAINER.md` nennen.
@@ -73,5 +74,6 @@ Einreichen und registrieren kann nur Justus.
 
 ## Größte Risiken
 
+- **Neuheit, neu am 23.12.:** Cai und Sun, „Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence“, Pure Mathematics 14 (2024), 92–103, [PDF](https://pdf.hanspub.org/pm2024145_121252396.pdf), chinesisch. Von hier gesperrt, nur aus Suchauszügen bekannt: SAIRS mit Impfung und Immunitätsverlust, Stabilität „mit Lyapunov-Funktionen“. Ob global und unter welchen Bedingungen, ist offen. Lässt sich die Sättigung auf null setzen, ist es unser Modell.
 - **Neuheit:** Li, Chen, Zhang 2024 und Essak, Boukanjime 2023 sind nur aus Auszügen bekannt. Der Text sagt das offen und behauptet keine Neuheit.
-- **Theorem 14 des Originals:** Nach unserer Lesart hat der gedruckte Beweis eine Lücke (`pruefungen/pr-073.md`). Außerhalb ist das nicht geprüft. Der Eintrag sagt deshalb nur, dass wir das benutzte Kriterium nicht im Original lesen konnten und Theorem 14 nicht verwenden.
+- **Theorem 14 des Originals:** Nach unserer Lesart hat der gedruckte Beweis eine Lücke (`pruefungen/pr-073.md`). Außerhalb ist das nicht geprüft. Der Eintrag nennt den Einwand, sagt, dass er von uns stammt und nicht bestätigt ist, und dass er nur den Beweis trifft, nicht die Aussage.

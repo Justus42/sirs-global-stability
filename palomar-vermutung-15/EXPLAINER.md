@@ -1,8 +1,8 @@
 # Does an epidemic with two infectious stages and vaccination always settle?
 
 > **Draft, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). Lean checks the
-> proofs. No mathematician has read them. Another session of the same model has reviewed
-> the main theorem, but not yet this text and the form of the statements submitted here.
+> proofs. No mathematician has read them. Other sessions of the same model have
+> reviewed the main theorem, and an earlier version of this text and of the statements submitted here.
 
 This is the background text of a separate entry. The entry on models for several cities is described in
 [`palomar/EXPLAINER.md`](../palomar/EXPLAINER.md).
@@ -47,7 +47,8 @@ zero. Admissible states have nonnegative fractions with sum 1.
 in the second stage infect nobody, and a start with *A = 0* leads to no new infection.
 
 If nobody ever becomes immune (*δ_A = δ_I = ν = 0*), the equilibrium has *R = 0*. It then lies on the boundary of the set of admissible states and not in
-the interior. The theorem holds there too.
+the interior. The theorem holds there too. In this case our statement
+differs from the paper: its Lemma 9 places this equilibrium in the interior, and its Lemma 7 allows no equilibrium with infection on the boundary.
 
 The statements use four functions of time and the letters of the paper. They are in
 [`ChallengeSAIRS.lean`](../lean/ChallengeSAIRS.lean).
@@ -58,15 +59,26 @@ The statements use four functions of time and the letters of the paper. They are
 |---|---|
 | *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025 |
 | *β_A = β_I* and *δ_A = δ_I* | Theorem 12 of the paper |
-| *β_A < δ_I* | Theorem 14 of the paper |
+| *β_A < δ_I* | Theorem 14 of the paper; we have an unconfirmed objection to its proof, see below |
+| *β_A = δ_A = ν = 0*, a latent period instead of a first infectious stage | Lu and Lu 2017, according to the abstract; the full text was not available to us |
 | *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; their printed hypotheses do not cover infection proportional to *SA* and *SI* |
 | deaths from the disease and treatment in addition | Essak and Boukanjime 2023, "under certain conditions" that we do not know |
+| saturated infection rates in addition | Cai and Sun 2024, stability of the equilibria "by Lyapunov functions"; we do not know their conditions |
 | *α > 0*, *δ_I + μ > 0*, all others *≥ 0* | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
+
+**Our objection to the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). In the form
+quoted there, it asks that certain time averages are negative for each row of a matrix separately. In our reading this is not enough,
+because different rows can be decisive at different times. We have an example that satisfies the criterion as quoted, but is not globally
+stable, and in the proof of Theorem 14 the rows do contain different terms. Details, in German: [`pruefungen/pr-073.md`](../pruefungen/pr-073.md), section 3.
+This objection is our own. It comes from an AI model, nobody outside this project has confirmed it, and we have not contacted the authors.
+We read the arXiv version, not the printed one, and could not read Lu and Lu, where a further assumption may be stated. The objection concerns
+the proof, not the statement: for the rates allowed here, the statement of Theorem 14 is a special case of `SAIRS.conjecture15`, which does not use the criterion.
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
-Scholar. Two papers are known to us only from excerpts: Essak and Boukanjime (2023), and Li, Chen and Zhang (2024), who
-cite the paper and treat two epidemic models that we could not identify.
+Scholar. Three papers that may matter are known to us only from excerpts: Essak and Boukanjime (2023); Li, Chen and Zhang (2024), who
+cite the paper and treat two epidemic models that we could not identify; and Cai and Sun (2024), whose model seems to include
+vaccination and loss of immunity. If its infection rate can be chosen without saturation, it contains the model here.
 
 **Other work in Lean.** An open [pull request](https://github.com/facebookresearch/atlas-lean/pull/33137) in the project atlas-lean
 formalizes the same model, with existence of solutions and the equilibria. It lists Theorems 11, 12 and 14 as goals without proof, and says that
@@ -95,7 +107,8 @@ the Lyapunov function has three parts (`Storage.lean`, `Passive.lean`):
 
 - terms *h* for *A* and *I*;
 - a function of *S* alone, chosen for each case. It may be zero;
-- a quadratic form in the deviations of the delayed quantities, that is of the immune and of the second stage. It works like stored energy: what
+- a quadratic form in two auxiliary quantities, which determine the deviations of the immune and of the second stage from the
+  equilibrium up to terms that die out. It works like stored energy: what
   the return of the immune can feed into the swing is bounded by what was stored before. In control theory this is called
   passivity.
 
@@ -121,7 +134,8 @@ or return to a fixed distance again and again. The same Lyapunov functions give 
 
 - One population. For several connected populations the question is not settled here.
 - No deaths from the disease, no seasons, no changing behaviour, no chance.
-- The case *R₀ ≤ 1* is not treated. The paper treats it, and the conjecture does not concern it.
+- The case *R₀ ≤ 1* is not treated, and the conjecture does not concern it. The paper treats *R₀ < 1* (Theorem 5), and *R₀ = 1* only
+  without vaccination (Theorem 16).
 - Nothing is said about how long the settling takes or how large the waves before are. The theorem gives no advice on any
   measure, and in particular none on vaccination.
 
@@ -142,7 +156,8 @@ No model of another family has read this entry so far.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [arXiv:2109.05122](https://arxiv.org/abs/2109.05122), 2021; [Nonlinear Anal. Real World Appl. 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501).
 - A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Anal. Real World Appl. (2023), 103887](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
 - J. Li, Y. Chen, F. Zhang. *An improved algebraic approach to proving global stability of autonomous polynomial differential systems with applications to epidemic models.* [J. Math. Anal. Appl. (2024), 128564](https://doi.org/10.1016/j.jmaa.2024.128564). Abstract and excerpts only.
-- A. El Bechir, Y. Mohamed, S. Didi. *Stability and Bifurcation of a SAIR Model with Case-Driven Behavior.* [Mathematics 14 (2026), 4516](https://doi.org/10.3390/math14234516). Read in parts.
+- A. J. El Bechir, Y. Mohamed, S. Didi. *Stability and Bifurcation of a SAIR Model with Case-Driven Behavior.* [Mathematics 14 (2026), 4516](https://doi.org/10.3390/math14234516). Read in parts.
+- J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. Known from search excerpts only.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - D. J. D. Earn, C. C. McCluskey. *Global stability of epidemic models with uniform susceptibility.* [PNAS 122 (2025), e2510156122](https://doi.org/10.1073/pnas.2510156122), [arXiv:2512.11003](https://arxiv.org/abs/2512.11003). Read in parts.
 - G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only.
