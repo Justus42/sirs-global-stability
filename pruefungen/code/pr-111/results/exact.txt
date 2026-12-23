@@ -1,0 +1,11 @@
+L > 0, M > 0 by positive coefficients: True True
+x = -H y: True
+poles of H = eigenvalues of the matrix for (x + y, z): True
+numerator of Re H(i omega): True
+control, one sign wrong: False
+V' identity: True
+x = x0 - (L/M) y in equilibrium: True
+Routh-Hurwitz, coefficients > 0: [True, True, True]
+Routh-Hurwitz, d2 d1 - d0 > 0 by positive coefficients: True
+same with sigma = 0 (g(y) = y): True True True
+g = y/2, W = 3: R0 = W x0/r = 3/2  but y-equation needs W x = 2 r, x = 4/3 > x0 = 1
