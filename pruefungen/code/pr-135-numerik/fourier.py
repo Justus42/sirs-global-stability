@@ -5,7 +5,9 @@ x, y, z are a, b times explicit transfer functions. What remains is
     a = P_M[a] * shift(V_C[b]) ,      b = P_C[b] * V_M[a] ,      shift = advance by period/n.
 Unknowns: samples of a and b on N points and the period T. The small rates enter only through
 L = gamma muR + delta muI + muI muR, so nothing cancels.
-Usage: fourier.py N [N ...]     the first N starts from the given start values, the others from the previous result
+Usage: fourier.py given|cosine N [N ...]
+given:  the first N starts from the given start values;  cosine: from 1 + 0.9 cos + 0.27 cos, no use of those values.
+Every further N starts from the previous result.
 """
 import sys
 
@@ -13,7 +15,7 @@ import mpmath as mp
 import numpy as np
 from scipy.linalg import lu_factor, lu_solve
 
-from common import start_state
+from common import BUILD, scales, start_state
 from model import derived, equilibrium, load
 
 LD = np.longdouble
@@ -44,56 +46,70 @@ class Pair:
         return -F * (s * s + (r + e) * s + L) / ((s + a) * den), r / (s + r), r * e / den
 
 
-def solve(pair, a, b, T, tol=1e-16, maxit=60, verbose=True):
-    """Newton with a dense double Jacobian and long double residuals. Returns a, b, T, history."""
-    N, n = len(a), pair.n
-    om = 2 * LD(mp.nstr(mp.pi, 30)) * np.arange(N // 2 + 1).astype(LD)
-    hist = []
-    lu = None
-    phase = np.cos(2 * np.pi * np.arange(N) / N), np.sin(2 * np.pi * np.arange(N) / N)
-    ref = None
+class Problem:
+    """Residual and dense Jacobian on N points for given rates."""
 
-    def conv(h, f):
+    def __init__(self, pair, N):
+        self.pair, self.N = pair, N
+        self.om = 2 * LD(mp.nstr(mp.pi, 30)) * np.arange(N // 2 + 1).astype(LD)
+        self.idx = (np.arange(N)[:, None] - np.arange(N)[None]) % N
+
+    def conv(self, h, f):
         g = np.fft.rfft(f) * h
         g[-1] = g[-1].real
-        return np.fft.irfft(g, N)
+        return np.fft.irfft(g, self.N)
 
-    def kernels(T):
-        s = 1j * om / T
-        hp, hv, _ = pair.transfer(0, s)
-        hq, hw, _ = pair.transfer(1, s)
-        return hp, hv, hq, hw * np.exp(1j * om / n)
+    def kernels(self, T):
+        s = 1j * self.om / T
+        hp, hv, _ = self.pair.transfer(0, s)
+        hq, hw, _ = self.pair.transfer(1, s)
+        return hp, hv, hq, hw * np.exp(1j * self.om / self.pair.n)
 
-    def parts(a, b, T):
-        hp, hv, hq, hw = kernels(T)
-        return 1 + conv(hp, a - 1), conv(hv, a), 1 + conv(hq, b - 1), conv(hw, b)
+    def parts(self, a, b, T):
+        hp, hv, hq, hw = self.kernels(T)
+        return 1 + self.conv(hp, a - 1), self.conv(hv, a), 1 + self.conv(hq, b - 1), self.conv(hw, b)
 
-    def residual(a, b, T):
-        p, v, q, w = parts(a, b, T)
+    def residual(self, a, b, T):
+        p, v, q, w = self.parts(a, b, T)
         return np.concatenate([a - p * w, b - q * v])
 
-    def circulant(h):
-        c = conv(h, np.eye(1, N, dtype=LD)[0]).astype(float)
-        return c[(np.arange(N)[:, None] - np.arange(N)[None]) % N]
+    def circulant(self, h):
+        return self.conv(h, np.eye(1, self.N, dtype=LD)[0]).astype(float)[self.idx]
 
-    # phase condition: the first Fourier coefficient of b keeps its angle
-    ang = np.angle(np.sum(b.astype(float) * (phase[0] - 1j * phase[1])))
-    row = -(np.sin(ang) * phase[0] + np.cos(ang) * phase[1])
+    def jacobian(self, a, b, T):
+        """Derivative with respect to (a, b, T); the last row is the phase condition."""
+        N = self.N
+        p, v, q, w = (x.astype(float) for x in self.parts(a, b, T))
+        hp, hv, hq, hw = self.kernels(T)
+        J = np.zeros((2 * N + 1, 2 * N + 1))
+        J[:N, :N] = np.eye(N) - w[:, None] * self.circulant(hp)
+        J[:N, N:2 * N] = -p[:, None] * self.circulant(hw)
+        J[N:2 * N, :N] = -q[:, None] * self.circulant(hv)
+        J[N:2 * N, N:2 * N] = np.eye(N) - v[:, None] * self.circulant(hq)
+        dT = LD(1e-7)
+        J[:2 * N, -1] = ((self.residual(a, b, T + dT) - self.residual(a, b, T - dT)) / (2 * dT)).astype(float)
+        J[-1, N:2 * N] = phase_row(b)
+        return J
+
+
+def phase_row(b):
+    """Phase condition: the first Fourier coefficient of b keeps its angle."""
+    x = 2 * np.pi * np.arange(len(b)) / len(b)
+    ang = np.angle(np.sum(b.astype(float) * np.exp(-1j * x)))
+    return -(np.sin(ang) * np.cos(x) + np.cos(ang) * np.sin(x))
+
+
+def solve(pair, a, b, T, tol=1e-16, maxit=60, verbose=True):
+    """Newton with a dense double Jacobian and long double residuals. Returns a, b, T, history."""
+    N = len(a)
+    prob = Problem(pair, N)
+    hist = []
+    lu = None
     for it in range(maxit):
-        R = np.append(residual(a, b, T), LD(0))
+        R = np.append(prob.residual(a, b, T), LD(0))
         g = float(abs(R).max())
-        if lu is None or it < 12 and g > 1e-9:
-            p, v, q, w = (x.astype(float) for x in parts(a, b, T))
-            hp, hv, hq, hw = kernels(T)
-            J = np.zeros((2 * N + 1, 2 * N + 1))
-            J[:N, :N] = np.eye(N) - w[:, None] * circulant(hp)
-            J[:N, N:2 * N] = -p[:, None] * circulant(hw)
-            J[N:2 * N, :N] = -q[:, None] * circulant(hv)
-            J[N:2 * N, N:2 * N] = np.eye(N) - v[:, None] * circulant(hq)
-            dT = LD(1e-7)
-            J[:2 * N, -1] = ((residual(a, b, T + dT) - residual(a, b, T - dT)) / (2 * dT)).astype(float)
-            J[-1, N:2 * N] = row
-            lu = lu_factor(J, overwrite_a=True, check_finite=False)
+        if lu is None or g > 1e-9:
+            lu = lu_factor(prob.jacobian(a, b, T), overwrite_a=True, check_finite=False)
         d = lu_solve(lu, (R / LD(g)).astype(float)).astype(LD) * LD(g)
         size = float(abs(d).max())
         lam = LD(min(1.0, 0.5 / size))
@@ -132,7 +148,6 @@ def initial(N, n=400):
     """Incidences from the given start values: pair j at time 0 is pair 0 at time -j/n."""
     data = load()
     pair = Pair(*data)
-    from common import scales
     X = np.array([LD(mp.nstr(v, 25)) for v in start_state(scales(pair.eq))]).reshape(n, 6)
     a = X[:, 0] * np.roll(X[:, 4], 1)
     b = X[:, 3] * X[:, 1]
@@ -141,8 +156,12 @@ def initial(N, n=400):
 
 
 if __name__ == "__main__":
-    sizes = [int(v) for v in sys.argv[1:]]
+    mode, sizes = sys.argv[1], [int(v) for v in sys.argv[2:]]
     pair, a, b = initial(sizes[0])
+    if mode == "cosine":
+        t = 2 * np.pi * np.arange(sizes[0]) / sizes[0]
+        b = (1 + 0.9 * np.cos(t) + 0.27 * np.cos(2 * t - 0.5)).astype(LD)
+        a = np.roll(b, -1)
     T = LD(1)
     for N in sizes:
         a, b, T, _ = solve(pair, resample(a, N), resample(b, N), T)
@@ -152,4 +171,4 @@ if __name__ == "__main__":
         for nm, f in zip(("x_M", "y_M", "z_M", "x_C", "y_C", "z_C"), st):
             g = resample(f, 16 * N) if N < 9000 else f
             print(f"   {nm}/equilibrium: min {g.min():.15f}  max {g.max():.15f}")
-        np.savez(f"/tmp/pr135-build/fourier_{N}.npz", a=a, b=b, T=T)
+        np.savez(f"{BUILD}/fourier_{mode}_{N}.npz", a=a, b=b, T=T)
