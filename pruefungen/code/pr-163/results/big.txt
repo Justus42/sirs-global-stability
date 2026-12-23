@@ -1,0 +1,4 @@
+seed 1: 60 runs, not yet settled 0, persistent 0
+seed 2: 60 runs, not yet settled 0, persistent 0
+seed 3: 60 runs, not yet settled 0, persistent 0
+seed 4: 60 runs, not yet settled 0, persistent 0

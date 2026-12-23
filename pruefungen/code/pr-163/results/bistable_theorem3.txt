@@ -1,0 +1,10 @@
+last peaks % after outbreak start: [11.9021, 11.9021, 11.9021] period 73.7228169164573
+periodic orbit: residual 5.6e-15 period 73.72282 peak 11.90207 % | multipliers [1.00000e+00+0.j 5.36898e-01+0.j 1.56600e-03+0.j 2.21000e-04+0.j]
+  start i = 1.10 i*, rest at equilibrium: last peak 0.9804 % (i* = 0.9804 %)
+  start i = 2.00 i*, rest at equilibrium: last peak 0.9804 % (i* = 0.9804 %)
+  start i = 0.50 i*, rest at equilibrium: last peak 0.9804 % (i* = 0.9804 %)
+  start i = 0.30 i*, rest at equilibrium: last peak 0.9804 % (i* = 0.9804 %)
+  start i = 0.20 i*, rest at equilibrium: last peak 0.9805 % (i* = 0.9804 %)
+  start i = 0.10 i*, rest at equilibrium: last peak 11.9021 % (i* = 0.9804 %)
+  start i = 0.05 i*, rest at equilibrium: last peak 11.9021 % (i* = 0.9804 %)
+  start i = 0.01 i*, rest at equilibrium: last peak 11.9021 % (i* = 0.9804 %)

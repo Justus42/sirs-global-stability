@@ -1,0 +1,1 @@
+(B) just holds, any p, P_v, F: 1407 cases, unstable 0 | (B) fails: constructed unstable F without vaccination 1404 cases, failures 0
