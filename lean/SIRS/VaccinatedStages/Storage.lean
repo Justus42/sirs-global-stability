@@ -141,59 +141,63 @@ theorem exists_quad_lower {a b c : ℝ} (ha : 0 < a) (hc : 0 < c) (h : b ^ 2 < 4
   linarith
 
 /-- The linear system for `zh` and `yh` is stable, with `xh` as a perturbation. -/
-theorem exists_linear_decay (ν : ℝ) (hα : 0 < α) (hγ : 0 < γ) (hδ : 0 < δ) (hκ : γ ≤ κ) :
-    ∃ w₁ > 0, ∃ w₂ > 0, ∃ c > 0, ∃ K ≥ 0, ∀ xh zh yh : ℝ,
-      2 * w₁ * zh * ((γ - κ) * yh + (ν - κ) * xh - (κ + δ) * zh)
-        + 2 * w₂ * yh * (-(α * (xh + zh)) - (α + γ) * yh)
-        ≤ -c * (w₁ * zh ^ 2 + w₂ * yh ^ 2) + K * xh ^ 2 := by
-  have hκ0 : 0 < κ := hγ.trans_le hκ
-  obtain ⟨k, hk⟩ : ∃ k, k = κ - γ := ⟨_, rfl⟩
-  have hk0 : 0 ≤ k := by linarith
-  obtain ⟨p, hp⟩ : ∃ p, p = (κ + δ) * (α + γ) / α := ⟨_, rfl⟩
-  have hpα : p * α = (κ + δ) * (α + γ) := by rw [hp]; field_simp
-  have hkp : k < p := by
-    rw [hp, lt_div_iff₀ hα, hk]
-    nlinarith [mul_pos hα hγ, mul_pos hδ hα, mul_pos hδ hγ, mul_pos hκ0 hγ]
-  obtain ⟨w, hw⟩ : ∃ w, w = (k + p) / 2 := ⟨_, rfl⟩
-  have hw0 : 0 < w := by linarith
-  have hkw : k < w := by linarith
-  have hwp : w < p := by linarith
-  obtain ⟨c₀, hc₀, hq⟩ := exists_quad_lower (a := 2 * α * (κ + δ)) (b := 2 * α * (k + w))
-    (c := 2 * w * (α + γ)) (by positivity) (by positivity) (by
-      have h1 : (k + w) ^ 2 < 4 * (w * p) := by nlinarith
-      have h2 := mul_lt_mul_of_pos_left h1 (by positivity : 0 < 4 * α ^ 2)
-      have h3 : 4 * α ^ 2 * (4 * (w * p)) = 16 * α * w * (p * α) := by ring
-      rw [h3, hpα] at h2
-      linarith)
-  obtain ⟨u, hu⟩ : ∃ u, u = α + w := ⟨_, rfl⟩
-  have hu0 : 0 < u := by rw [hu]; positivity
-  refine ⟨α, hα, w, hw0, c₀ / (2 * u), by positivity,
-    2 * ((α * (ν - κ)) ^ 2 + (w * α) ^ 2) / c₀, by positivity, fun xh zh yh => ?_⟩
-  have h1 := hq zh yh
-  have h2 : 2 * (α * (ν - κ)) * (zh * xh) ≤ c₀ / 2 * zh ^ 2 + 2 * (α * (ν - κ)) ^ 2 / c₀ * xh ^ 2 := by
-    have : c₀ / 2 * zh ^ 2 + 2 * (α * (ν - κ)) ^ 2 / c₀ * xh ^ 2 - 2 * (α * (ν - κ)) * (zh * xh)
-        = (c₀ * zh - 2 * (α * (ν - κ)) * xh) ^ 2 / (2 * c₀) := by field_simp; ring
-    have h3 : 0 ≤ (c₀ * zh - 2 * (α * (ν - κ)) * xh) ^ 2 / (2 * c₀) := by positivity
+theorem exists_linear_decay (ν : ℝ) (hα : 0 < α) (hγ : 0 < γ) (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) :
+    ∃ a b c : ℝ, ∃ k > 0, ∃ l > 0, ∃ K ≥ 0,
+      (∀ z y : ℝ, k * (z ^ 2 + y ^ 2) ≤ a * z ^ 2 + b * (z * y) + c * y ^ 2) ∧
+      ∀ xh z y : ℝ, (2 * a * z + b * y) * ((γ - κ) * y + (ν - κ) * xh - (κ + δ) * z)
+        + (b * z + 2 * c * y) * (-(α * (xh + z)) - (α + γ) * y)
+        ≤ -l * (a * z ^ 2 + b * (z * y) + c * y ^ 2) + K * xh ^ 2 := by
+  -- the determinant and minus the trace of the matrix
+  obtain ⟨D, hD⟩ : ∃ D, D = (κ + δ) * (α + γ) + α * (γ - κ) := ⟨_, rfl⟩
+  have hD0 : 0 < D := by
+    have h1 : D = κ * γ + δ * (α + γ) + α * γ := by rw [hD]; ring
+    rw [h1]; positivity
+  obtain ⟨t, ht⟩ : ∃ t, t = κ + δ + (α + γ) := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  -- `D` times the identity plus the square of the adjugate matrix
+  obtain ⟨a, ha⟩ : ∃ a, a = D + (α + γ) ^ 2 + α ^ 2 := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = 2 * ((α + γ) * (γ - κ) - α * (κ + δ)) := ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c, c = D + (γ - κ) ^ 2 + (κ + δ) ^ 2 := ⟨_, rfl⟩
+  have ha0 : 0 < a := by rw [ha]; positivity
+  have hc0 : 0 < c := by rw [hc]; positivity
+  have hlow : ∀ z y : ℝ, D * (z ^ 2 + y ^ 2) ≤ a * z ^ 2 + b * (z * y) + c * y ^ 2 := fun z y => by
+    have h1 : a * z ^ 2 + b * (z * y) + c * y ^ 2 = D * (z ^ 2 + y ^ 2)
+        + ((α + γ) * z + (γ - κ) * y) ^ 2 + (α * z - (κ + δ) * y) ^ 2 := by
+      rw [ha, hb, hc]; ring
+    rw [h1]
+    linarith [sq_nonneg ((α + γ) * z + (γ - κ) * y), sq_nonneg (α * z - (κ + δ) * y)]
+  have hup : ∀ z y : ℝ, a * z ^ 2 + b * (z * y) + c * y ^ 2 ≤ (a + c) * (z ^ 2 + y ^ 2) := by
+    intro z y
+    have h1 : (a + c) * (z ^ 2 + y ^ 2) - (a * z ^ 2 + b * (z * y) + c * y ^ 2)
+        = D * (z ^ 2 + y ^ 2) + ((α + γ) * y - (γ - κ) * z) ^ 2 + (α * y + (κ + δ) * z) ^ 2 := by
+      rw [ha, hb, hc]; ring
+    have h2 : 0 ≤ D * (z ^ 2 + y ^ 2) + ((α + γ) * y - (γ - κ) * z) ^ 2
+        + (α * y + (κ + δ) * z) ^ 2 := by positivity
     linarith
-  have h3 : -(2 * (w * α)) * (yh * xh) ≤ c₀ / 2 * yh ^ 2 + 2 * (w * α) ^ 2 / c₀ * xh ^ 2 := by
-    have : c₀ / 2 * yh ^ 2 + 2 * (w * α) ^ 2 / c₀ * xh ^ 2 - -(2 * (w * α)) * (yh * xh)
-        = (c₀ * yh + 2 * (w * α) * xh) ^ 2 / (2 * c₀) := by field_simp; ring
-    have h3 : 0 ≤ (c₀ * yh + 2 * (w * α) * xh) ^ 2 / (2 * c₀) := by positivity
+  obtain ⟨l₁, hl₁⟩ : ∃ l, l = 2 * a * (ν - κ) - b * α := ⟨_, rfl⟩
+  obtain ⟨l₂, hl₂⟩ : ∃ l, l = b * (ν - κ) - 2 * c * α := ⟨_, rfl⟩
+  have hw : 0 < 2 * (t * D) := by positivity
+  refine ⟨a, b, c, D, hD0, t * D / (a + c), by positivity,
+    (l₁ ^ 2 + l₂ ^ 2) / (2 * (t * D)) , by positivity, hlow, fun xh z y => ?_⟩
+  have h1 : (2 * a * z + b * y) * ((γ - κ) * y + (ν - κ) * xh - (κ + δ) * z)
+        + (b * z + 2 * c * y) * (-(α * (xh + z)) - (α + γ) * y)
+      = -(2 * (t * D)) * (z ^ 2 + y ^ 2) + (l₁ * z + l₂ * y) * xh := by
+    rw [hl₁, hl₂, ha, hb, hc, ht, hD]; ring
+  have h2 : ∀ l z : ℝ, l * z * xh ≤ t * D / 2 * z ^ 2 + l ^ 2 / (2 * (t * D)) * xh ^ 2 := by
+    intro l z
+    have h3 : t * D / 2 * z ^ 2 + l ^ 2 / (2 * (t * D)) * xh ^ 2 - l * z * xh
+        = (t * D * z - l * xh) ^ 2 / (2 * (t * D)) := by field_simp; ring
+    have h4 : 0 ≤ (t * D * z - l * xh) ^ 2 / (2 * (t * D)) := by positivity
     linarith
-  have h4 : c₀ / (2 * u) * (α * zh ^ 2 + w * yh ^ 2) ≤ c₀ / 2 * (zh ^ 2 + yh ^ 2) := by
-    have h5 : α * zh ^ 2 + w * yh ^ 2 ≤ u * (zh ^ 2 + yh ^ 2) := by
-      have := mul_nonneg hw0.le (sq_nonneg zh)
-      have := mul_nonneg hα.le (sq_nonneg yh)
-      rw [hu]; linarith
-    calc c₀ / (2 * u) * (α * zh ^ 2 + w * yh ^ 2) ≤ c₀ / (2 * u) * (u * (zh ^ 2 + yh ^ 2)) := by
-          gcongr
-      _ = _ := by field_simp
-  have h5 : 2 * ((α * (ν - κ)) ^ 2 + (w * α) ^ 2) / c₀ * xh ^ 2
-      = 2 * (α * (ν - κ)) ^ 2 / c₀ * xh ^ 2 + 2 * (w * α) ^ 2 / c₀ * xh ^ 2 := by ring
-  rw [h5]
-  have h6 : γ - κ = -k := by linarith
-  rw [h6]
-  linarith
+  have h3 : t * D / (a + c) * (a * z ^ 2 + b * (z * y) + c * y ^ 2) ≤ t * D * (z ^ 2 + y ^ 2) := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    have := mul_le_mul_of_nonneg_left (hup z y) (by positivity : 0 ≤ t * D)
+    linarith
+  have h4 : (l₁ ^ 2 + l₂ ^ 2) / (2 * (t * D)) * xh ^ 2
+      = l₁ ^ 2 / (2 * (t * D)) * xh ^ 2 + l₂ ^ 2 / (2 * (t * D)) * xh ^ 2 := by ring
+  have h5 : 0 ≤ t * D * (z ^ 2 + y ^ 2) := by positivity
+  rw [h1, h4]
+  linarith [h2 l₁ z, h2 l₂ y]
 
 end
 
