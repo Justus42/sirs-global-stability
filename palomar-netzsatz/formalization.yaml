@@ -21,7 +21,9 @@ project:
 
     What stays open: this convergence for several cities if somewhere people recover faster from the first stage than from the second, and immunity is very short or vaccination very fast.
 
-    What was known: for alpha, deltaA, deltaI and gamma equal in all cities, the source proves the threshold (Theorems 5, 6 and 9; for R0 = 1 only without vaccination), global stability for lifelong immunity (Theorem 14), and global stability for deltaA = deltaI under a condition on the equilibrium (Theorem 15). It leaves different recovery rates as an open problem. The result here is a partial answer. In a limited search up to 23 December 2026 we found no such theorem for two infectious stages with different recovery rates and fading immunity. For a first stage that is not infectious, Fan, Hao, Sun and Wei (2018) may contain a part of it; we could read only their abstract. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+    For one city, others published complete Lean proofs of convergence for all rates about a week before ours (from 15 December 2026, see related_formalizations); we have not checked them. So the case of one city is not new here.
+
+    What was known for several cities: for alpha, deltaA, deltaI and gamma equal in all cities, the source proves the threshold (Theorems 5, 6 and 9; for R0 = 1 only without vaccination), global stability for lifelong immunity (Theorem 14), and global stability for deltaA = deltaI under a condition on the equilibrium (Theorem 15). It leaves different recovery rates as an open problem. The result here is a partial answer. In a limited search up to 23 December 2026 we found no such theorem for this model on networks with different recovery rates and fading immunity. For a first stage that is not infectious, Fan, Hao, Sun and Wei (2018) may contain a part of it; we could read only their abstract. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -56,7 +58,7 @@ sources:
     type: paper
     location: "Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501"
     relationship: background
-    note: "The same model for one population. Its Conjecture 15 is the subject of a separate entry (lean/ChallengeSAIRS.lean) and is not a special case of the statements here."
+    note: "The same model for one population. Its Conjecture 15 is the subject of a separate entry (lean/ChallengeSAIRS.lean) and is not a special case of the statements here. Others published proofs of it before us, see related_formalizations."
   - title: "Global stability of multi-group SEIRS epidemic models with vaccination"
     authors: ["Fan", "Hao", "Sun", "Wei"]
     id: "doi:10.1142/S1793524518500067"
@@ -79,7 +81,31 @@ sources:
     relationship: background
     note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
 
+  - title: "Stability analysis of a multistage compartmental model of infection"
+    authors: ["Somnic", "Gasparyan", "Rao"]
+    id: "doi:10.1080/17513758.2026.2728357"
+    type: paper
+    location: "Journal of Biological Dynamics 20 (2026), 2728357"
+    relationship: background
+    note: "Known to us only from the abstract. SIRS models with two and three infectious stages for one population, global stability under conditions. The abstract mentions neither vaccination nor groups."
+  - title: "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models, and the role of left and right Perron eigenvectors in mathematical epidemiology"
+    authors: ["Avram", "Adenane", "Halanay", "Horvath", "Khong"]
+    id: "arXiv:2605.24629v1"
+    type: paper
+    location: "https://arxiv.org/abs/2605.24629v1"
+    relationship: background
+    note: "General bilinear epidemic models. Its global result for R0 > 1 is for one class of susceptible people without return from immunity, so it does not contain the statements here."
+
 related_formalizations:
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769"
+    relationship: independent
+    note: "Account CaseyRDolan: the case of one city (Conjecture 15 of arXiv:2109.05122). General proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (commits 1efa156, e24d06d), for nonnegative rates with alpha > 0 and deltaI + mu > 0. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133"
+    relationship: independent
+    note: "Account 0thomas: the case of one city. Lean proof dated 15 December 2026, commit 51fa2e1 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989"
+    relationship: independent
+    note: "Account bigdog69-lab: the case of one city. Lean proof dated 16 December 2026, commit 59e1e76 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
   - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
     relationship: independent
     note: "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups."

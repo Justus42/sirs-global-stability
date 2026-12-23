@@ -43,7 +43,8 @@ irreducible.
 
 **What stays open.** Convergence for `1 < R0` if some city has `δI < δA`, `0 < γ` and `δI < γ + ν`: people recover faster
 from the first stage than from the second, and immunity is very short or vaccination very fast. We know neither a proof nor a
-counterexample for several cities. For one city `ChallengeSAIRS.lean` needs no such condition.
+counterexample for several cities. For one city no such condition is needed: see `ChallengeSAIRS.lean`, and
+older proofs by others, listed in `palomar-netzsatz/formalization.yaml`.
 
 **Not contained.** Vaccination of the newborn; deaths from the disease; rates that change with time; chance; and any
 statement on how long the convergence takes.

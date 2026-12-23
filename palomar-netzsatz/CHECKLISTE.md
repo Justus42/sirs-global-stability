@@ -1,6 +1,6 @@
 # Checkliste für den dritten Palomar-Eintrag: Netzsatz
 
-Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut Koordinator voraussichtlich endgültig, die unabhängige Prüfung des Satzes in der Bibliothek läuft.
+Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage noch nicht endgültig, siehe „Offen“.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 
@@ -22,6 +22,8 @@ Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [ ] **Prüfung des Satzes in der Bibliothek** mit γ = 0 (Commit 1a5b763) abwarten. Ohne γ = 0 bestanden, Bericht in Pull Request 170.
 - [x] **Nicht als neu dargestellt:** lebenslange Immunität bei gleichen Raten (Theorem 14 in arXiv 2202.02993), ebenso Aussterben und genau ein Gleichgewicht bei gleichen Raten (Theoreme 5, 6, 9).
 - [x] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen.
+- [x] **Eine Stadt nicht als neu dargestellt:** drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8).
+- [ ] **Endfassung voraussichtlich ohne Bedingungen** bei R0 > 1. Handbeweis in Pull Request 171, Prüfung in 172, Lean wird gebaut. Danach Aussagen und Texte noch einmal umstellen. Dann ist SEIRS ganz enthalten, die Lücke bei Fan u. a. 2018 und Thieme 1983 wiegt schwerer.
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [ ] Andere Sitzung liest Aussagen gegen das Original, Übersetzung, Texte und Skripte.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
