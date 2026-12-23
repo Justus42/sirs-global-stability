@@ -1,0 +1,4 @@
+kernel accepts SIRS.VaccinatedNetwork.ThresholdStatement
+kernel accepts SIRS.VaccinatedNetwork.Extinction
+kernel accepts SIRS.VaccinatedNetwork.Threshold
+kernel accepts SIRS.VaccinatedNetwork.ThresholdExample

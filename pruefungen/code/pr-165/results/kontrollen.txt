@@ -1,0 +1,9 @@
+rejected Sorry: FORBIDDEN AXIOM: Controls.bySorry depends on sorryAx
+rejected HiddenSorry: FORBIDDEN AXIOM: Controls.byHiddenSorry depends on sorryAx
+rejected NativeDecide: FORBIDDEN AXIOM: Controls.byNativeDecide depends on _private.Controls.NativeDecide.0.Controls.byNativeDecide._native.native_decide.ax_1_1
+rejected CustomAxiom: FORBIDDEN AXIOM: Controls.byAxiom depends on Controls.assumed
+rejected OutsideImport: UNCHECKED IMPORT: Controls.KernelBypass
+rejected HiddenAxiom: FORBIDDEN AXIOM: Controls.byHiddenAxiom depends on _private.Controls.HiddenAxiom.0.secret
+rejected ForgedRecord: FORBIDDEN AXIOM: Controls.byForgedRecord depends on sorryAx
+replay rejected KernelBypass: leanchecker found a problem in Controls.KernelBypass uncaught exception: while replaying declaration 'Controls.byKernelBypass': (kernel) declaration type mismat
+replay rejected HiddenBypass: leanchecker found a problem in Controls.HiddenBypass uncaught exception: while replaying declaration '_private.Controls.HiddenBypass.0.hidden': (kernel) declara
