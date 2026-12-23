@@ -1,6 +1,6 @@
 """Lean certificate for `sum_j |1 - A D|_ij <= 1/5` in every row i, D = derivative of the 401-dimensional fixed point
 equation (from wave.npz), A = its approximate inverse. Integer matrices; every column of A is one natural number.
-The kernel evaluates the check; `MatrixSound.lean` proves that such a check bounds the entries.
+The kernel evaluates the check; `MatrixSound.lean.txt` proves that such a check bounds the entries.
 usage: gen_matrix.py OUT.lean [bad]      (bad: one digit of A is wrong, the check has to fail)"""
 import sys
 import numpy as np
