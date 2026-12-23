@@ -8,7 +8,7 @@ public import Mathlib
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
 the number of infected people settle, or can it swing forever? For the models below it settles, and one
 number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail, and
-`threshold_any_deaths` leaves one case open.
+`threshold_any_deaths` leaves one case open. In that case it can fail too, by a proof outside this entry.
 
 **The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
 numbers of susceptible, infected and immune people, measured in units of the normal size of the city
@@ -42,7 +42,9 @@ and never falls, and `g i j y / y` never rises. All rates may differ between the
   `R0 ≤ 1` is as before, and for `1 < R0` there is still exactly one equilibrium with infection, and it is
   stable. That every infected start converges to it is proved **if each city satisfies one of two
   conditions**, (Z) or (B). In particular the susceptible may die twice as fast as the infected and the
-  immune, if vaccination is at most twice as fast as recovery.
+  immune, if vaccination is at most twice as fast as recovery. Without a condition not every infected start
+  converges: for this the repository contains a computer-assisted proof on paper, for a network of 400 cities
+  with extreme rates. That proof is not formalized in full, and no theorem of this entry states it.
 * `threshold_basic`, `lyapunov_basic`: the same as `threshold` and `lyapunov` for the basic model without
   births, deaths, vaccination and saturation, in the form of the literature and with an explicit weight for
   the immune term in `V`.

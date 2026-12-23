@@ -96,8 +96,20 @@ with births, *μS*, *μI*, *μR* may be any positive numbers. The other assumpti
     susceptible people are replaced. Without vaccination, and if *μS ≤ γ + μI + δ + μR*, it is enough that
     *δ z\* < 2 μS x\**: at the equilibrium, fewer than twice as many people return from immunity as susceptible people die.
 
-If some city violates both, the theorem still says that solutions starting close to the equilibrium stay close. Whether every
-solution with an infection converges to it is then open here. We know no counterexample.
+If some city violates both, the theorem still says that solutions starting close to the equilibrium stay close. It does not say
+that every solution with an infection converges to it.
+
+**A hint outside this entry: without a condition, not every solution does.** The repository contains a computer-assisted proof on paper (in
+German) for a network of 400 cities with positive death rates, *ν = 0*, *g(y) = y* and *R₀ > 1*, in which a wave runs round forever. Another session of
+the same AI model checked it with a program of its own. **Lean has not checked the complete proof, and no theorem of this entry states the result.** Four points limit it:
+
+- It concerns *every* start, not *almost every* start. It gives one precisely chosen solution and says nothing about starts nearby.
+  In a milder example with 800 cities, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
+- The rates are extreme. In half of the cities susceptible people die more than 10³⁸ times as fast as the others, and *R₀* is about 7.5·10¹⁹.
+  No real disease is like that.
+- It shows that (Z) and (B) cannot be dropped without a replacement. It does not show that they are the best possible conditions. Where between them and such extreme
+  rates convergence starts to fail is open.
+- It does not touch the conjecture of Gatti and Como. In their model nobody is born or dies, and condition (Z) always holds.
 
 ## Several stages
 
@@ -274,7 +286,8 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. In that case their condition is
   *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others.
   `threshold_any_deaths` answers this in part: yes, if every city satisfies (Z) or (B), for example if susceptible people die at most
-  twice as fast and vaccination is at most twice as fast as recovery. In general the question stays open. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
+  twice as fast and vaccination is at most twice as fast as recovery. The example outside this entry described [above](#death-rates-in-any-order) indicates that
+  it does not hold in general if both this assumption and their additional condition are dropped. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group
@@ -282,6 +295,11 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 - **Nyamoradi, Allali and Ahmad (2026)** state global stability for one city with two infectious stages and no direct recovery from the
   first one. Their printed hypotheses do not cover infection proportional to *x y*, and the convergence of
   solutions is taken over from a paper on a different model.
+- **Relatives of the example outside this entry.** A limited search found no such example for several groups with constant rates, infection proportional to *x y* and
+  different death rates. The phenomenon as such is known. Scarabel, Coldwell and Cassidy (2025) find numerically, for one population, a stable equilibrium
+  and next to it a stable oscillation; there infectiousness and immunity depend on the time since infection. Li, Song, Zhang and Zhou (2026, preprint)
+  prove periodic solutions of an SIS model whose rates differ from place to place but not in time; there infected people move
+  faster than susceptible ones. Oscillations caused by delays have been known for decades (Hethcote, Stech and van den Driessche 1981).
 - **Fan, Hao, Sun and Wei (2018)** treat several populations with a latent period and vaccination, **Muroya, Kuniya and Enatsu
   (2015)** several populations with delays and relapse, **Yang, Draief and Yang (2017)** SIRS on network nodes. We could not
   read these three. They may contain parts of the results.
@@ -318,7 +336,8 @@ particular disease. They give no advice on any measure, and in particular none o
 
 - **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
 - **Convergence for *R₀ > 1* if a city violates both (Z) and (B)**, for example some cases in which susceptible people die more than twice
-  as fast as the others. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
+  as fast as the others. For several cities it can fail, by the example outside this entry described [above](#death-rates-in-any-order). Open are the exact
+  limit and whether almost every start converges. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
   checked it, and it is not part of this entry.
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
 - **Migration, seasons, changing behaviour and chance** are not in the models.
@@ -375,6 +394,8 @@ The main work was done by AI models.
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205).
 - S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao. *Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor.* [J. Appl. Math. Comput. 72 (2026), 212](https://doi.org/10.1007/s12190-026-02864-2).
 - Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
+- F. Scarabel, H. Coldwell, T. Cassidy. *Genuine and spurious bistability in a simple epidemic model with waning immunity.* [arXiv:2511.09196](https://arxiv.org/abs/2511.09196), 2025. Read in parts.
+- F. Li, P. Song, K. Zhang, M. Zhou. *Time-periodic solutions of an SIS epidemic model.* [arXiv:2610.29062](https://arxiv.org/abs/2610.29062), 2026. Preprint, read in parts.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - A. d'Onofrio, P. Manfredi, E. Salinelli. *Lyapunov stability of an SIRS epidemic model with varying population: ecological vs physical approaches.* [Far East J. Math. Sci. 117 (2019), 147–160](https://doi.org/10.17654/MS117020147).
 - L. Yang, M. Draief, X. Yang. *Heterogeneous virus propagation in networks: a theoretical study.* [Math. Methods Appl. Sci. 40 (2017), 1396–1413](https://doi.org/10.1002/mma.4061). Abstract only.

@@ -32,7 +32,11 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 
 **Sterberaten in beliebiger Ordnung.** Ein weiterer Satz lässt auch zu, dass Empfängliche schneller sterben als Infizierte oder Immune. Bei R0 ≤ 1 stirbt die Krankheit weiter aus. Bei R0 > 1 gibt es weiter genau ein festes Niveau, und es ist stabil.
 Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
-Für die übrigen Fälle ist das hier offen.
+Für die übrigen Fälle sagt der Satz das nicht.
+
+**Hinweis außerhalb des Eintrags: Ganz ohne Bedingung endet nicht jeder Verlauf dort.** Im Repo liegt ein Beweis auf Papier mit Computerhilfe für ein Netz aus 400 Städten, in dem eine Welle für immer umläuft. Eine zweite Sitzung desselben KI-Modells hat ihn mit
+eigenem Programm nachgerechnet. In Lean ist er nicht vollständig geprüft, deshalb steht er nicht als Satz im Eintrag. Widerlegt wäre damit nur „jeder Verlauf“. Ob es „fast jeder“ tut, bleibt offen: In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
+Die Raten sind extrem (R0 rund 7,5·10¹⁹), eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -84,5 +88,6 @@ Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunit
 
 - **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
 - Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch ohne die Ordnung der Sterberaten geht. Unser Satz zu beliebigen Sterberaten beantwortet das nur zum Teil. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
+- Ein Gegenbeispiel wie das oben haben wir in einer begrenzten Suche nicht gefunden. Das Phänomen selbst ist bekannt: Scarabel, Coldwell und Cassidy (2025) zeigen es numerisch für eine Bevölkerung, Li, Song, Zhang und Zhou (2026) beweisen dauerhafte Wellen in einem anderen Modell ohne Immunität.
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.

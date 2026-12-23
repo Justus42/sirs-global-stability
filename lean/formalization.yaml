@@ -34,7 +34,9 @@ project:
     solutions and on R0 <= 1 still hold, and for R0 > 1 there is still exactly one admissible equilibrium with infection, and it is
     Lyapunov stable. Convergence to it from every admissible start with infection is proved if each city satisfies one of two explicit
     conditions, one on its rates and one on the equilibrium. The first holds, for example, if muS_i <= 2 min(muI_i, muR_i)
-    and nu_i <= 2 gamma_i. If some city violates both, we leave convergence open.
+    and nu_i <= 2 gamma_i. If some city violates both, the
+    theorem claims no convergence. Not every infected start converges then: the repository contains a computer-assisted proof on paper of a
+    counterexample with extreme rates (400 cities). Lean has not checked it, and it is not a theorem of this entry.
 
     For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
     R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
@@ -167,7 +169,8 @@ sources:
       rate and under its own assumptions on death rates and saturation. They also ask whether their assumption (6), that susceptible people do
       not die faster than the others, can be dropped. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
       satisfies condition (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
-      recovery. In general the question stays open. Incidence nonlinear in the susceptible is not covered.
+      recovery. A counterexample outside this entry (computer-assisted proof on paper, not checked by Lean) indicates that convergence does not hold in
+      general without both (6) and their additional condition. Incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -228,6 +231,24 @@ sources:
       introduction describes one and two stages without births as known (Hethcote 1976; Stech and Williams 1981). Infected and
       immune people die at least as fast as susceptible ones. Theorem 3.1 rests on a sign condition for the response of the
       susceptible, the same kind of idea as in part of the proof of SIRS.threshold_any_deaths.
+  - title: "Genuine and spurious bistability in a simple epidemic model with waning immunity"
+    authors: ["Francesca Scarabel", "Harry Coldwell", "Tyler Cassidy"]
+    id: "arXiv:2511.09196"
+    type: paper
+    location: "https://arxiv.org/abs/2511.09196"
+    relationship: background
+    note: >-
+      Read in parts. One population with constant rates: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
+      immunity depend there on the time since infection.
+  - title: "Time-periodic solutions of an SIS epidemic model"
+    authors: ["Fang Li", "Pengfei Song", "Kexin Zhang", "Maolin Zhou"]
+    id: "arXiv:2610.29062"
+    type: paper
+    location: "https://arxiv.org/abs/2610.29062"
+    relationship: background
+    note: >-
+      Preprint, read in parts. Periodic solutions of an SIS model with rates that depend on the place but not on time, if infected people move faster than
+      susceptible ones. No immunity, no births and deaths, another form of the incidence.
   - title: "Stability in a class of cyclic epidemic models with delay"
     authors: ["Harlan Stech", "Michael Williams"]
     id: "doi:10.1007/BF00275827"
@@ -302,6 +323,7 @@ status:
     convergence for R0 > 1 if some city violates both condition (Z) and condition (B),
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
     Solution.lean and the library SIRS. Challenge.lean contains nine deliberate gaps, one for each statement, as the format requires.
+    ChallengeSAIRS.lean, with two further deliberate gaps, belongs to a separate entry.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0
