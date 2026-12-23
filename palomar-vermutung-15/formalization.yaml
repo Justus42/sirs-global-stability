@@ -96,8 +96,9 @@ sources:
     relationship: background
     note: >-
       The model and the part on the equilibrium with infection were read. The model of Ottaviano, Sensi and Sottile with infection rates
-      beta A / (1 + c A) and beta I / (1 + c I), where c is positive. Global stability for R0 > 1 is stated only without loss of immunity,
-      gamma = 0 (their Theorem 3). For c = 0 and gamma = 0 the model is that of Theorem 11 of Ottaviano, Sensi and Sottile.
+      beta A / (1 + c A) and beta I / (1 + c I), where c is positive. In our reading, global stability for R0 > 1 is proved only without
+      loss of immunity, gamma = 0: Theorem 3 there refers to "model (3)", the equations with loss of immunity, but its section, its proof and the
+      conclusion treat the simplified model with gamma = 0. For c = 0 and gamma = 0 the model is that of Theorem 11 of Ottaviano, Sensi and Sottile.
   - title: "Stability and Bifurcation of a SAIR Model with Case-Driven Behavior"
     authors: ["Ahmed Jidou El Bechir", "Yahya Mohamed", "Sultana Didi"]
     id: "doi:10.3390/math14234516"

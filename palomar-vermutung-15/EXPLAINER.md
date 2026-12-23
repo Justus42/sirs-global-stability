@@ -77,7 +77,9 @@ the proof, not the statement: for the rates allowed here, the statement of Theor
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
 Scholar. Two papers that may matter are known to us only from excerpts: Essak and Boukanjime (2023), and Li, Chen and Zhang (2024), who
 cite the paper and treat two epidemic models that we could not identify. Cai and Sun (2024) study the same model with saturated infection
-rates, but treat the equilibrium with infection only for *γ = 0* (their Theorem 3).
+rates. In our reading they prove global stability of the equilibrium with infection only for *γ = 0*. Their Theorem 3 refers to "model (3)", the
+equations with loss of immunity, and their abstract does not mention the restriction. But the section with this theorem introduces
+*γ = 0* as a simplification, the proof uses the equations without loss of immunity, and the conclusion speaks of the simplified model.
 
 **Other work in Lean.** An open [pull request](https://github.com/facebookresearch/atlas-lean/pull/33137) in the project atlas-lean
 formalizes the same model, with existence of solutions and the equilibria. It lists Theorems 11, 12 and 14 as goals without proof, and says that
