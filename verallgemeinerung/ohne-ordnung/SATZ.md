@@ -13,7 +13,7 @@ Baut auf `verallgemeinerung/hauptsatz/SATZ.md` auf, hier **[H]**, Stand `ff419f6
 | **R0 ≤ 1** | **Ja, ganz ohne Ordnung.** Die Infektion stirbt in jedem Netz aus (Satz 1) |
 | **R0 > 1, Stabilität** | **Ja, ganz ohne Ordnung.** Das einzige Gleichgewicht mit Infektion ist stabil, auch wenn die g_ij Knicke haben (Satz 2) |
 | **R0 > 1, alle Verläufe** | **Teilweise.** Ja, wenn jede Stadt (K) aus [H] **oder** die neue Bedingung (B) erfüllt (Satz 3). (B) gilt immer, wenn R0 nahe genug über 1 liegt (Folgerung) |
-| R0 > 1, eine Stadt verletzt (K) und (B) | **offen**. Kein Gegenbeispiel gefunden. Die Methode aus [H] kann dort nicht überall gehen (Abschnitt 6). Nachtrag 23.12.2026: Ein Teil davon ist in `DOPPELT.md` behandelt (Status dort) |
+| R0 > 1, eine Stadt verletzt (K) und (B) | **Nicht jeder Verlauf** läuft ins Gleichgewicht (Nachtrag 23.12.2026): `gegenbeispiel/SATZ.md`, Satz G, geprüft, Netz aus 400 Städten mit extremen Raten. **Offen** bleibt, ob fast jeder Verlauf es tut und bei welchen Raten jeder. Die Methode aus [H] kann dort nicht überall gehen (Abschnitt 6). Ein Teil davon ist in `DOPPELT.md` behandelt (Status dort) |
 
 **Ohne Impfung** und mit μS ≤ γ + μI + δ + μR lautet (B) einfach: **δ z\* < 2 μS x\***. Das heißt: Im Gleichgewicht kommen weniger als doppelt so viele Menschen aus der Immunität zurück, wie Empfängliche sterben.
 Muroya, Enatsu und Kuniya (2013) verlangen nach unserer Literaturnotiz (`todesfaelle/SATZ.md`, Abschnitt 8) δz\* ≤ μS x\* **und** μS ≤ min(μI, μR).

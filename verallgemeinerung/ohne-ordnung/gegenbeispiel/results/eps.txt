@@ -1,0 +1,5 @@
+eps 1e-07  residual 3.8e-11  period 0.99998960  max|ln phi - limit| 4.29e-04  ln phi in [-2.547, 0.417]  ok
+eps 1e-06  residual 4.8e-12  period 0.99946451  max|ln phi - limit| 4.53e-03  ln phi in [-2.550, 0.417]  ok
+eps 3e-06  residual 1.6e-12  period 0.99822407  max|ln phi - limit| 1.41e-02  ln phi in [-2.556, 0.417]  ok
+eps 1e-05  residual 2.3e-12  period 0.99261960  max|ln phi - limit| 5.44e-02  ln phi in [-2.582, 0.418]  ok
+eps 3e-05  residual 6.3e-03  period 0.97718384  max|ln phi - limit| 1.70e-01  ln phi in [-2.659, 0.423]  NOT SOLVED
