@@ -1,0 +1,15 @@
+I disc E0 619 largest E/size -1.36e-06, E/dist^2 -1.56e-06
+I disc E0 suspect 4 
+I disc E1 630 largest E/size -1.95e-07, E/dist^2 -3.90e-07
+I psi=0 E0 112 largest E/size -7.05e-07, E/dist^2 -5.93e-09
+I psi=0 E1 113 largest E/size -2.65e-07, E/dist^2 -3.51e-06
+II beta E0 408 largest E/size -1.91e-05, E/dist^2 -8.41e-06
+II beta E1 426 largest E/size -4.05e-04, E/dist^2 -5.68e-08
+II disc E0 367 largest E/size -1.99e-03, E/dist^2 -8.59e-06
+II disc E1 405 largest E/size -9.83e-04, E/dist^2 -2.00e-03
+III beta E0 89 largest E/size -1.90e-05, E/dist^2 -2.51e-04
+III beta E1 99 largest E/size -2.42e-04, E/dist^2 -4.67e-08
+corner beta E0 262 largest E/size -1.69e-04, E/dist^2 -1.66e-04
+corner beta E1 268 largest E/size -1.35e-05, E/dist^2 -1.32e-07
+corner small E0 705 largest E/size -1.57e-05, E/dist^2 -1.00e-06
+corner small E1 724 largest E/size -9.38e-07, E/dist^2 -2.16e-06

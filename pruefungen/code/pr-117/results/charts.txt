@@ -1,0 +1,10 @@
+F_t, 1-e = k w             smallest coefficient 4247/1000 proved
+F_t, w = k(1-e)            smallest coefficient 1 proved
+F_1 - 0.013(1-e)^2         smallest coefficient 987/1000 proved
+control: v0 = 1, no v w^2  smallest coefficient -2 NOT proved
+author's polynomial = positive constant x text formula: s<=1 constants {1}
+author's polynomial = positive constant x text formula: s<=1 constants {1}
+author's polynomial = positive constant x text formula: s<=1 constants {1}
+author's polynomial = positive constant x text formula: s>=1 constants {1}
+author's polynomial = positive constant x text formula: lemma 4 constants {1}
+all ok

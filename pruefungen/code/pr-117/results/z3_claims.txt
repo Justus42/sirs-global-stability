@@ -1,0 +1,6 @@
+control_disc_P_ge_2d     counterexample  [g = 5/4, P = 33/32, d = 31/64]  [control, must be sat]
+control_disc_only_G      counterexample  [g = 3/4, P = 2, d = 0]  [control, must be sat]
+corner_F1_loss           PROVED (unsat)
+disc_s_above_1           PROVED (unsat)
+disc_s_below_1           PROVED (unsat)
+lemma4                   PROVED (unsat)
