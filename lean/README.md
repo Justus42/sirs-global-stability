@@ -24,6 +24,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/ImmuneStages/` | the same with two stages of immunity; `ThreeStages.lean`: a counterexample with three |
 | `SIRS/Unified/` | **the main theorem** `Unified.thresholdTheorem`: births, three death rates, vaccination and saturation at once |
 | `SIRS/Unordered/` | the main model with arbitrary positive death rates; for `1 < R0` convergence if every city satisfies one of two conditions |
+| `SIRS/Unordered/Counterexample/` | without these conditions a solution with infection need not converge: `counterexample` in `Final.lean`, a network of 400 cities with extreme rates (`R0` about `5 * 10 ^ 14`). `Main.lean` derives it from a `Certificate` for a simpler limit model, `CertificateData/` proves that one exists, with 4.4 MB of numbers that the kernel checks |
 | `SIRS/VaccinatedStages/` | one city, two infectious stages with vaccination: Conjecture 15 of arXiv 2109.05122 for `α > 0`, `γ + μ > 0`, all other rates `≥ 0` and every `R0 > 1`, including lifelong immunity |
 | `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
 | `Solution.lean` | the same statements, proved from `SIRS/` |
