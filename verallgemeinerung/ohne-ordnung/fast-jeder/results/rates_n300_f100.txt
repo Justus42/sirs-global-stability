@@ -1,0 +1,4 @@
+# control: rates_n300.txt with muI and muR of city M times 100
+# muS gamma muI delta muR W
+1.4e+04 5.4e+03 0.1 1.8e+04 0.33 1.5e+13
+0.00039 27 1.7e+03 3.5 2.2e+02 0.0022

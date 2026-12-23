@@ -1,0 +1,5 @@
+R0 = 59.485879
+M: x* 0.999911 y* 627.212 z* 188.164 F* 3.38725e+6 q1 0.00153077 | (K) False  (Z) False, muS/(2 q1) = 4.573e+6  (B) False
+C: x* 0.000282625 y* 2.25817e-7 z* 2.72799e-8 F* 1.37987 q1 223.437 | (K) True  (Z) True, muS/(2 q1) = 8.727e-7  (B) True
+slowest exponents of the equilibrium per unit of time: [-0.568 +3.0945j -0.568 -3.0945j -0.568 -2.9899j -0.568 +2.9899j
+ -0.5686+2.8901j]
