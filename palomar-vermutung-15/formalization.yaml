@@ -20,7 +20,7 @@ project:
     R' = delta_A A + delta_I I + nu S - (gamma + mu) R.
     Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. The basic reproduction number of the paper, which takes vaccination into account, is
     R0 = (beta_A + alpha beta_I / (delta_I + mu)) (gamma + mu) / ((alpha + delta_A + mu) (nu + gamma + mu)).
-    For alpha = 0 there is no equilibrium with I > 0. For delta_I + mu = 0, and for nu = gamma = mu = 0, this formula divides by
+    For alpha = 0 and delta_I + mu > 0 there is no equilibrium with I > 0. For delta_I + mu = 0, and for nu = gamma = mu = 0, this formula divides by
     zero. So the theorem covers all nonnegative rates for which the formula is defined and exceeds 1 and an equilibrium with both
     stages of the infection can exist.
 
@@ -69,7 +69,7 @@ sources:
       function that depends on the solution, and shows that each of these functions has a negative time average. We do not see a common bound
       for all starting points there, and separate negative row averages do not ensure decay for linear systems that depend on time. This
       concerns the proof, not the theorem, which follows from SAIRS.conjecture15 for the rates allowed here. We do not use the criterion. We
-      found the same step in the arXiv version and in the published article. We could not read Lu and Lu; only ChatGPT (Dot) did, for its review. No human has checked this remark, and the authors were not contacted
+      found the same step in the arXiv version and in the published article. We could not read Lu and Lu; only ChatGPT (Dot) read the parts on the criterion, for its review. No human has checked this remark, and the authors were not contacted
       (pruefungen/gegenlesen-dot-vermutung-15.md, in German). Not
       contained: the results on R0 <= 1, the local analysis, and uniform persistence as a statement of its own.
     author_endorsement: not-contacted
@@ -147,7 +147,7 @@ sources:
     type: paper
     location: "Nonlinear Analysis: Real World Applications 36 (2017), 20-43"
     relationship: background
-    note: "Only the abstract was available to us; ChatGPT (Dot) read the full text for its review. Global stability with a latent period; a criterion from it is used for Theorem 14 of the source."
+    note: "Only the abstract was available to us; ChatGPT (Dot) read the parts on the criterion in a full-text copy for its review. Global stability with a latent period; a criterion from it is used for Theorem 14 of the source."
   - title: "Global stability in many-species systems"
     authors: ["B. S. Goh"]
     id: "doi:10.1086/283144"
@@ -211,7 +211,7 @@ automation:
 fidelity:
   divergences: >-
     Rates use the same symbols as the source. The source does not state their signs explicitly; here alpha > 0, delta_I + mu > 0 and all
-    others >= 0. For alpha = 0 there is no equilibrium with I > 0, and for delta_I + mu = 0 and for
+    others >= 0. For alpha = 0 and delta_I + mu > 0 there is no equilibrium with I > 0; for delta_I + mu = 0 and for
     gamma = nu = mu = 0 the formula for R0 is undefined. Division by zero is 0
     in Lean; under these assumptions it occurs in R0 only for gamma = nu = mu = 0, where R0 is then 0 and SAIRS.conjecture15 says nothing.
     The source asks for global asymptotic stability in the interior of the set of admissible states. The statement here covers more starts, all with
@@ -224,7 +224,7 @@ review:
   reviewers:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
     - "Gemini 4 Neon (Google, setting high): read only this metadata file, in a draft of 23 December 2026; no Lean files, no proofs, no cited papers"
-    - "ChatGPT (OpenAI, Dot; model version not verified): at commit b92cf2b read ChallengeSAIRS.lean, SolutionSAIRS.lean, the paper proof and the route of the Lean proof, these texts, both versions of the source, Lu and Lu 2017 and Cai and Sun 2024, recalculated central identities, and ran numerical tests; it could not run Lean and did not re-derive all steps"
+    - "ChatGPT (OpenAI, Dot; model version not verified): at commit b92cf2b read ChallengeSAIRS.lean, SolutionSAIRS.lean, the paper proof and the route of the Lean proof, these texts, both versions of the source, the relevant parts of Lu and Lu 2017 and of Cai and Sun 2024, recalculated central identities, and ran numerical tests; it could not run Lean and did not re-derive all steps"
   notes: >-
     No human mathematician has reviewed the statements or the proofs, and no model of another family has run Lean on this entry or
     re-derived the whole proof. ChatGPT (Dot) found no error in the statements and no gap in the steps it recalculated (pruefungen/gegenlesen-dot-vermutung-15.md).

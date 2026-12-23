@@ -28,8 +28,8 @@ who are susceptible, in the first stage of the infection (in the paper: asymptom
 * `ν`: vaccination rate of the susceptible. `μ`: birth rate, equal to the death rate.
 
 **The assumptions** (`Rates.Valid`): `0 < α`, `0 < δI + μ`, and no rate is negative. The paper does
-not state the signs of the rates explicitly; this is our reading. For `α = 0` there is no equilibrium
-with `0 < I`. For `δI + μ = 0`, and for `ν = γ = μ = 0`, the formula for `R0` divides by zero. In the last case `R0`
+not state the signs of the rates explicitly; this is our reading. For `α = 0` and `0 < δI + μ`
+there is no equilibrium with `0 < I`. For `δI + μ = 0`, and for `ν = γ = μ = 0`, the formula for `R0` divides by zero. In the last case `R0`
 is `0` here, and `conjecture15` says nothing. So `conjecture15` covers all nonnegative rates for which the formula is
 defined and exceeds `1` and an equilibrium with both stages of the infection can exist.
 

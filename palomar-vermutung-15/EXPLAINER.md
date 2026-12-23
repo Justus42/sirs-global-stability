@@ -34,7 +34,7 @@ interior of the set of admissible states. No further condition is named, and the
 
 ## What is proved
 
-Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper does not state the signs explicitly. For *α = 0*
+Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper does not state the signs explicitly. For *α = 0* and *δ_I + μ > 0*
 there is no equilibrium with *I > 0*. For *δ_I + μ = 0*, and for *ν = γ = μ = 0*, the formula for *R₀* divides by zero; in the last case Lean sets *R₀*
 to 0, and the second result below says nothing. So it covers all nonnegative rates for which the formula is defined and exceeds 1 and an equilibrium
 with both stages of the infection can exist. Admissible states have nonnegative fractions with sum 1.
@@ -75,7 +75,7 @@ Details, in German: [`pruefungen/gegenlesen-dot-vermutung-15.md`](../pruefungen/
 
 This remark concerns the proof, not the theorem. For the rates allowed here, the statement of Theorem 14 is a special case of
 `SAIRS.conjecture15`, which does not use the criterion. We found the same step in the arXiv version and in the published article. We could not read
-Lu and Lu; only ChatGPT (Dot) did, for its review. No human has checked the remark, and we have not contacted the authors.
+Lu and Lu; only ChatGPT (Dot) read the parts on the criterion, for its review. No human has checked the remark, and we have not contacted the authors.
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
@@ -168,5 +168,5 @@ proof, recalculated central steps and found no error in them. It could not run L
 - J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. Read.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - D. J. D. Earn, C. C. McCluskey. *Global stability of epidemic models with uniform susceptibility.* [PNAS 122 (2025), e2510156122](https://doi.org/10.1073/pnas.2510156122), [arXiv:2512.11003](https://arxiv.org/abs/2512.11003). Read in parts.
-- G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only; read in full by ChatGPT (Dot) for its review.
+- G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only; ChatGPT (Dot) read the parts on the criterion in a full-text copy for its review.
 - B. S. Goh. *Global stability in many-species systems.* [American Naturalist 111 (1977), 135–143](https://doi.org/10.1086/283144).
