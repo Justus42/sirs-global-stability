@@ -1,6 +1,6 @@
 # Vermutung 15, eine Stadt: der offene Rest und die Gesamtaussage
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine zweite Sitzung hat den Stand `a5500f2` geprüft und keine Beweislücke gefunden (`pruefungen/pr-117.md`, Pull Request 119), danach sind nur ihre sechs Befunde eingearbeitet. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Vier Ungleichungen in zwei oder drei Variablen beweist ein Programm mit rationalen Zahlen (`certify.py`), alles andere steht hier.
 Modell und Vermutung: `verallgemeinerung/vermutung-15/SATZ.md`, Abschnitt 2. Vorgänger, hier **[P]**: `verallgemeinerung/vermutung-15-passivitaet/SATZ.md`. Bezeichnungen von dort.
 
@@ -17,18 +17,19 @@ Die Fälle sind vollständig und überschneiden sich nicht. Γ = (γ + μ)(α + 
 
 | Fall | Beweis | Stand |
 |---|---|---|
-| δ = 0 | Abschnitt 6 (Satz 4), im Original Theorem 11 | **neu hier, ungelesen** |
+| δ = 0 | Abschnitt 6 (Satz 4), im Original Theorem 11 | **neu hier**, gegengelesen |
 | δ > 0, κ ≥ γ | [P], Folgerung aus Satz 1 | gegengelesen; in Lean in Pull Request 113 |
 | δ > 0, κ < γ, ν ≤ κ | Pull Request 56 (`impfung/SATZ.md`, Teil B, stützt sich auf Pull Request 46) | gegengelesen |
-| δ > 0, κ < γ, ν > κ, ν + μ ≥ Γ | Abschnitt 4 (Satz 3) | **neu hier, ungelesen** |
-| δ > 0, κ < γ, ν > κ, ν + μ < Γ | Abschnitt 5 (Satz 3) | **neu hier, ungelesen** |
+| δ > 0, κ < γ, ν > κ, ν + μ ≥ Γ | Abschnitt 4 (Satz 3) | **neu hier**, gegengelesen |
+| δ > 0, κ < γ, ν > κ, ν + μ < Γ | Abschnitt 5 (Satz 3) | **neu hier**, gegengelesen |
 
 **Satz 3.** Bei α, δ, γ + μ > 0, übrigen Raten ≥ 0, **κ < γ, ν > κ** und **jedem R0 > 1** gilt die Gesamtaussage, für jede Aufteilung der Ansteckung auf die beiden Stadien.
 **Satz 4.** Bei **δ = 0**, α, γ + μ > 0, übrigen Raten ≥ 0 und R0 > 1 gilt sie auch.
 
-Die Gesamtaussage ist nur so sicher wie ihr schwächster Teil. **Solange niemand diesen Text geprüft hat, ist die Vermutung nicht entschieden, sondern ihr Beweis behauptet.**
+Die Gesamtaussage ist nur so sicher wie ihr schwächster Teil. **Der Status bleibt „behauptet“:** Prüfer und Verfasser sind dasselbe Modell, und Satz 3 und 4 stehen nicht in Lean.
 
 Aus älteren Texten benutzt der Beweis von Satz 3 nur [P]: Abschnitt 3 bis 6, Satz 2 (a), (b), und `impfung/SATZ.md`, Teil D (Stabilität gegen kleine Störungen, alle Raten). Satz 4 benutzt nichts davon.
+Dass es bei δ > 0 genau ein Gleichgewicht mit Infizierten gibt, steht in `impfung/SATZ.md`, Abschnitt 5, und im Original als Lemma 9. Für δ = 0 steht es in Abschnitt 6.
 
 ## 2. Bezeichnungen (für Satz 3, δ > 0)
 
@@ -44,7 +45,7 @@ s = x/ℓ, u = s − 1, g = √s, e = a/a*, v = y/y*, ρ = v/e, ω = ρ − 1, M
 
 Mit **Y := 1 + δẑ − νx̂** ist Y − 1 = δp − u/P und p = 1 − u/P − M, also δM = (1 + δ)(1 − u/P) − Y.
 
-**Ansatz.** V = 𝒢(a) + (q/(αa*))𝒢(y) + ℓ∫₁^{x/ℓ}ψ ds + (1 − q)S₀ + qS₁, q der Anteil des zweiten Stadiums, S₀ und S₁ quadratische Formen in (ẑ, ŷ), **ψ dieselbe Funktion für alle q**. Dann ist V' = (1 − q)E₀ + qE₁ + (abklingend) mit
+**Ansatz.** V = 𝒢(a) + (q/(αa*))𝒢(y) + ℓ∫₁^{x/ℓ}ψ ds + (1 − q)S₀ + qS₁, q der Anteil des zweiten Stadiums, S₀ und S₁ quadratische Formen in (ξ, ξ'), als Funktionen der Zeit, **ψ dieselbe Funktion für alle q**. Dann ist V' = (1 − q)E₀ + qE₁ + (abklingend) mit
 
 (2)  E₀ = e(u − sψ) − u + ψY + S₀',  E₁ = v(u − sψ) + 2 − sρ − 1/ρ + ψY + S₁'.
 
@@ -61,6 +62,8 @@ Das Maximum über Y ist quadratisch in ψ und am kleinsten bei **ψ_v = Λ((a + 
 (C2)  1/(4Λs) + Λ(a − b)²s/4 ≤ (a + b)/2 + Φ(g),  Φ(g) = (2g + 1)/(g + 1)².
 
 Wir nehmen immer **ψ = max(u/s, ψ_v)**. Gilt (C2) bei s, so ist dort E₀, E₁ ≤ 0. Gilt (C2) nicht, so braucht man ψ_v ≥ u/s und eine Zusatzrechnung.
+
+Gilt (C2) mit „<“, so ist E₀, E₁ < 0 für u ≠ 0. Das braucht der Schluss, und so gilt (C2) an jeder Stelle unten: in 4.1 lassen die Zahlen Abstand, in 5.1 bei d > 0 beweist `certify.py` es mit Rand 1/1000, bei d = 0 sind die Abschätzungen streng.
 
 *Welche a, b gibt es?*
 
@@ -137,8 +140,8 @@ Weil 1/a* = m/γ ≤ m/B und 1/y* = m/α ≤ m/B ist, gilt **ηe ≤ M, ηv ≤ 
 
 **A. F ≥ 1, u > 0.**
 *M ≥ 1:* Dann ist D < 0, kein Verlust, und in (4) sind die Glieder mit F̂ ≥ 0. Ist uω + ω²/ρ < 0, so ist ρ > 1/1,4 und v ≥ ρ > 1/4 (weil v = Mρ/(a* + y*ρ)). Also H > 0.
-*M < 1:* e und v liegen auf verschiedenen Seiten von 1.
-Ist v > 1 > e, so ist ω ≥ v − e ≥ F̂, also uω ≥ uF̂. Der Verlust ist ≤ ηPτ₁²/4 ≤ ω²/ρ, weil ηv ≤ 1, e < 1.
+*M < 1:* e und v liegen auf verschiedenen Seiten von 1, oder es ist v = 1 > e.
+Ist v ≥ 1 > e (v = 1 kommt nur bei κ = 0 vor), so ist ω ≥ v − e ≥ F̂, also uω ≥ uF̂. Der Verlust ist ≤ ηPτ₁²/4 ≤ ω²/ρ, weil ηv ≤ 1, e < 1.
 Ist e > 1 > v, so ist ω = −τ₁/e, F̂ ≤ χ(e − 1) ≤ χτ₁, also H ≥ vu² − uτ₁(1/e + χ) + τ₁²[1/(ev) − ηPχ²/4]. Das ist > 0, wenn (1 + χe)² < 4e − ηPχ²e²v. Aus a*e < 1 folgt e < r, χe < κ. Links steht < (2 − B)² = 4 − 4B + B², rechts > 4 − ηP ≥ 4 − B.
 
 **B. F < 1, u > 0.** Dann ist −uF̂ = u|F̂|.
@@ -172,7 +175,7 @@ Sei **d = max(0, β̂ − 1)** aus Abschnitt 3 und **T = r(1 + δ)/A**. Mit G = 
 *Beweis.* (δ/A)(1 − ν) ≤ 1. Sonst ist 1 + d = (δ/A)E²/p₁ mit E = (1 + δ)b₁ = m(1 − ν) + AB, p₁ = (1 + δ)c₁ = D₁E − m(1 − ν)(1 + δ). E/A fällt in ν, (1 − ν)/E auch, also fällt 1 + d. T fällt auch. Es genügt ν = κ.
 Dort ist 1 + d = [δB/(κ + δ)]·1/(1 − q₁) ≤ 1/(1 − q₁), q₁ = m(1 + δ)/D₁². Mit e₁ = B/f ∈ (0, 1/3] und t₁ = (1 + δ)/D₁ (D₁ = f + 1 + δ) ist q₁ = (1 + e₁)t₁(1 − t₁) ≤ 1/3, also d ≤ 1/2.
 Es ist r < m − B = f, denn m − r = rB/(r − 1). Also 1/T = (κ + δ)/(r(1 + δ)) ≥ (1/f)(1 − B/(1 + δ)) ≥ e₁(1 − e₁(1 − t₁)/t₁).
-Bleibt **q₁/(1 − q₁) ≤ 5/13 + (35/52)e₁(1 − e₁(1 − t₁)/t₁), wo die Klammer ≥ 0 ist (`certify.py`)**. ∎
+Bleibt **q₁/(1 − q₁) ≤ 5/13 + (35/52)e₁(1 − e₁(1 − t₁)/t₁) (`certify.py`)**. Die Klammer ist 1 − B/(1 + δ), also immer positiv. ∎
 
 Sei **P₁ = min(1,3; 1 + 7/(4T))**. Nach Lemma 4 ist 2,6d ≤ P₁. Ist d = 0, so nimm für jedes P die Scheibe (5.1). Ist d > 0, so nimm sie für P ≥ P₁, dann ist P ≥ 1 und P ≥ 2,6d, und für P ≤ P₁ die Funktion mit ψ = 0 (5.2).
 
@@ -214,7 +217,8 @@ Setze b₂ = 1 − 1/ρ < 1 und t = −u ∈ [−P, 1). Dann ist −uω − ω²
 
 (6)  (1 + τ)J > X[K/(1 − b₂) + 2y₁ − b₂],  −P ≤ b₂ ≤ 1/2, und für b* < b₂ < 1 (t = 1)  (7)  (b₂ + τ)²J > 4τXb₂K₂.
 
-*(6).* Rechts konvex in b₂, es genügen die Enden: 2K + 2y₁ − ½ = 2T + (2T − 2)y₁ − ½ und K/(1 + P) + 2y₁ + P ≤ T + Ty₁ + 1,3. Links ist J/X ≥ 3 + 4y₁ und τ ≥ T/1,3, also ≥ (1 + 0,76T)(3 + 4y₁) ≥ 3 + 2,2T + 4y₁ + 3Ty₁. Das ist größer.
+*(6).* Rechts konvex in b₂, es genügen die Enden: 2K + 2y₁ − ½ = 2T + (2T − 2)y₁ − ½ und K/(1 + P) + 2y₁ + P ≤ T + Ty₁ + 1,3.
+Das zweite ist für T ≥ 2 klar. Für T < 2 ist K/(1 + P) + 2y₁ = T + Ty₁ + [(2 − T)y₁ − T]P/(1 + P), und wegen y₁ ≤ T − 1 ist (2 − T)y₁ ≤ ¼ < T. In (6) steht links J/X ≥ 3 + 4y₁ und τ ≥ T/1,3, also ≥ (1 + 0,76T)(3 + 4y₁) ≥ 3 + 2,2T + 4y₁ + 3Ty₁. Das ist größer.
 
 *(7) für T ≤ 4.* Es ist τ > 0,76, b* > 0,3, also K₂ ≤ K + max(0; 1,4y₁ − 0,21). Außerdem X = T − y₁, J/X = 4 + 4y₁ − 1/X.
 T ≤ 3: (b₂ + τ)² ≥ 4τb₂. Es genügt J/X > K₂, und J/X ≥ 3 + 4y₁. Für y₁ ≥ 0,15 ist K₂ ≤ 2,79 + 2,4y₁. Für y₁ < 0,15 ist K₂ ≤ T + max(0, T − 2)y₁ ≤ 3 + y₁, und J/X > K₂, weil bei T > 2 auch X > 1,8 ist und bei T ≤ 2 K₂ ≤ 2.
@@ -289,6 +293,6 @@ Gemeinsam ist den Fällen mit κ ≥ γ (Satz 1), Satz 3 und Satz 4 dieselbe Fun
 | `symbolic.py`, exakt | alle Formeln, auch (2) und (3) aus dem Vektorfeld und V' für δ = 0 | eine falsche Formel fällt auf |
 | `certify.py`, **Teil des Beweises**: rationale Zahlen, Bernstein-Koeffizienten auf halbierten Kästen | die fett markierten Ungleichungen in 4.2, Lemma 4 und 5.1 | dieselbe Aussage für P ≥ 2d, und (G) ohne (C2): nicht beweisbar |
 | `hand.py`, Gleitkomma | die von Hand bewiesenen Ungleichungen, je bis 1,5 Millionen Stichproben, keine verletzt | Lemma 3 mit P bis 4.000 statt 2/5 ist verletzt |
-| `theorem.py`, Gleitkomma: V' aus dem ursprünglichen Modell mit Geburten, x ≤ X₀, R0 − 1 von 10⁻³ bis 10⁴, Suche mit Bergsteigen, auch dicht am Rand | **0 Verstöße in 31.278 Fällen** | mit der Funktion des Nachbarfalls steigt V in 1.547 von 6.274 Fällen |
+| `theorem.py`, Gleitkomma: V' aus dem ursprünglichen Modell mit Geburten, x ≤ X₀, R0 − 1 von 10⁻³ bis 10⁴, Suche mit Bergsteigen, auch dicht am Rand | **0 Verstöße in 23.979 Fällen.** Nicht mitgezählt sind die Bereiche von [P], Satz 2, die das Programm nur zieht und nicht rechnet | mit der Funktion des Nachbarfalls steigt V in 1.780 von 7.215 Fällen |
 
 **Schwachstellen, zuerst angreifen:** Lemma 3 mit seinen vielen Fällen. Der Übergang von ψ_v zu (G) in 5.1. In 5.2 die Rückführung von (5) auf (6) und (7). Dass E₀ und E₁ in 4.1 und 5.1 mit derselben Funktion ψ und derselben Form auskommen. Ob `certify.py` wirklich die Ungleichungen aus dem Text prüft. Ob die Fälle in der Tabelle in Abschnitt 1 lückenlos sind und die älteren Teile genau das liefern, was dort steht.

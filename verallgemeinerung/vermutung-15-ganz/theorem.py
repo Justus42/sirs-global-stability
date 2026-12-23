@@ -137,7 +137,7 @@ if __name__ == '__main__':
             M = Model(p, q)
             c = M.setup()
             if 'old' in c or c == 'singular':
-                C[c, 'cases'] += 1
+                C[c, 'skipped'] += 1            # no function of this folder here, V' is not computed
                 continue
             C[c, 'cases'] += 1
             if old.violated(M):
@@ -150,4 +150,9 @@ if __name__ == '__main__':
             C[t, 'cases'] += 1
             C[t, 'V increases'] += old.violated(M)
     for c in sorted({k[0] for k in C}):
-        print(f"{c}: {C[c, 'cases']} cases, V increases somewhere in {C[c, 'V increases']}")
+        if C[c, 'skipped']:
+            print(f"{c}: {C[c, 'skipped']} drawn, NOT tested here")
+        else:
+            print(f"{c}: {C[c, 'cases']} cases, V increases somewhere in {C[c, 'V increases']}")
+    new = [c for c in {k[0] for k in C} if not c.startswith('control')]
+    print(f"tested: {sum(C[c, 'cases'] for c in new)} cases, V increases somewhere in {sum(C[c, 'V increases'] for c in new)}")
