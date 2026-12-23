@@ -13,7 +13,7 @@ Gefragt war Vermutung 15 aus Ottaviano, Sensi, Sottile, arXiv 2109.05122: Läuft
 | Bereich (eine Stadt) | Ergebnis |
 |---|---|
 | **Jede** Impfrate und **alle** übrigen Raten mit α, δ, γ + μ, β_A > 0, q unter einer Schranke, die nur von den Raten abhängt und immer positiv ist | **Ja** (Satz, Abschnitt 3) |
-| Lücke 1 (ν > κ ≠ γ) und Lücke 2 (κ > γ mit δ(κ − ν) ≥ (γ − ν)(α + κ − ν)), q über der Schranke | **Offen.** Numerisch passt eine Funktion in allen 1.943 Fällen, eine Formel für ihre Gewichte fehlt (Abschnitt 5) |
+| Lücke 1 (ν > κ ≠ γ) und Lücke 2 (κ > γ mit δ(κ − ν) ≥ (γ − ν)(α + κ − ν)), q über der Schranke | Hier **offen**. Numerisch passt eine Funktion in allen 1.943 Fällen, eine Formel für ihre Gewichte fehlt (Abschnitt 5). **Nachtrag:** Lücke 2 und in Lücke 1 der Fall κ > γ sind inzwischen behauptet, der Rest zum Teil. Aktueller Stand: `verallgemeinerung/vermutung-15-schwelle/STAND.md` |
 | Gegenbeispiel | Keines gefunden (Abschnitt 6) |
 
 Bei ausgewürfelten Raten lag die Schranke in der Hälfte der Fälle über 0,70, in 5 % unter 0,28 (`results/theorem.txt`). Sie liegt nie über 1/√2. Steckt nur das zweite Stadium an (q = 1), sagt der Satz nichts.

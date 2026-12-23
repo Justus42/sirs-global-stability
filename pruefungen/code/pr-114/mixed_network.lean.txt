@@ -1,0 +1,143 @@
+-- Review of pull request 114. Copy outside the project as X.lean, then in lean/: lake env lean X.lean
+import SIRS.Unordered.Main
+import SIRS.Unified.Example
+open Set Filter Topology
+namespace SIRS.Unified.Unordered.Review
+
+/-- Four cities, saturation `y/(1+|y|)`: 0 closed; 1 open, order violated, (K); 2 and 3 open with
+vaccination, (K) violated, (B) with `p ≥ 1` and with `p < 1`. -/
+noncomputable def F4 : Fin 4 → ℝ := ![1, 9 / 5, 7 / 3, 4 / 3]
+noncomputable def Y4 : Fin 4 → ℝ := ![1 / 4, 3 / 10, 7 / 12, 4 / 15]
+noncomputable def S4 : ℝ := 1 / 5 + 3 / 13 + 7 / 19 + 4 / 19
+
+noncomputable def mix : Params (Fin 4) where
+  W := Matrix.of fun i _ => F4 i / S4
+  g _ _ := fun y => y / (1 + |y|)
+  γ := ![1, 2, 1, 1]
+  δ := ![1, 1, 1, 1]
+  ν := ![1, 0, 1 / 2, 4]
+  μS := ![0, 3 / 2, 2, 2]
+  μI := ![0, 1, 1, 1]
+  μR := ![0, 3, 1, 1]
+
+noncomputable def mixE : State (Fin 4) :=
+  (![1 / 4, 1 / 2, 1 / 2, 2 / 5], Y4, ![1 / 2, 3 / 20, 5 / 12, 14 / 15])
+
+theorem S4_pos : 0 < S4 := by norm_num [S4]
+
+theorem mix_valid : Valid mix where
+  irreducible := by
+    have h0 : ∀ i, 0 < F4 i := by norm_num [F4, Fin.forall_fin_succ]
+    have h : ∀ i j, 0 < mix.W i j := fun i j => div_pos (h0 i) S4_pos
+    refine ⟨fun i j => (h i j).le, ?_⟩
+    let _ := Matrix.toQuiver mix.W
+    intro i j
+    have e : i ⟶ j := ⟨h i j⟩
+    exact ⟨e.toPath, by simp⟩
+  saturating _ _ := by exact SIRS.Unified.Examples.isSaturating_ratio
+  γ_pos i := by fin_cases i <;> norm_num [mix]
+  δ_pos i := by fin_cases i <;> norm_num [mix]
+  ν_nonneg i := by fin_cases i <;> norm_num [mix]
+  deaths i := by fin_cases i <;> norm_num [mix]
+
+theorem force4 (i : Fin 4) : ∑ j, mix.W i j * mix.g i j (mixE.y j) = F4 i := by
+  have h : ∑ j, mix.g i j (mixE.y j) = S4 := by
+    simp only [Fin.sum_univ_four, mix, mixE, State.y, Y4, S4]
+    norm_num [abs_of_pos]
+  have h2 : ∀ j, mix.W i j * mix.g i j (mixE.y j) = F4 i / S4 * mix.g i j (mixE.y j) := fun j => rfl
+  simp only [h2]
+  rw [← Finset.mul_sum, h, div_mul_cancel₀ _ S4_pos.ne']
+
+theorem mixE_mem : mixE ∈ mix.admissible := fun i => by
+  fin_cases i <;> norm_num [mix, mixE, Y4, State.x, State.y, State.z]
+theorem mixE_inf : mixE ∈ infected (Fin 4) := ⟨0, by norm_num [mixE, Y4, State.y]⟩
+theorem mixE_field : mix.field mixE = 0 := by
+  refine State.ext fun i => ⟨?_, ?_, ?_⟩
+  · change mix.μS i * (1 - mixE.x i) - mix.ν i * mixE.x i + mix.δ i * mixE.z i
+      - mixE.x i * ∑ j, mix.W i j * mix.g i j (mixE.y j) = 0
+    rw [force4]
+    fin_cases i <;> norm_num [mix, mixE, Y4, F4, State.x, State.y, State.z]
+  · change mixE.x i * ∑ j, mix.W i j * mix.g i j (mixE.y j) - (mix.γ i + mix.μI i) * mixE.y i = 0
+    rw [force4]
+    fin_cases i <;> norm_num [mix, mixE, Y4, F4, State.x, State.y, State.z]
+  · change mix.γ i * mixE.y i + mix.ν i * mixE.x i - (mix.δ i + mix.μR i) * mixE.z i = 0
+    fin_cases i <;> norm_num [mix, mixE, Y4, F4, State.x, State.y, State.z]
+
+theorem K0 : ConditionK mix 0 := conditionK_of_closed mix_valid (by norm_num [mix])
+theorem K1 : ConditionK mix 1 := fun τ h0 h => by
+  norm_num [mix] at h ⊢
+  have : (2 * τ - 1) * (τ + 1) = 0 := by linear_combination h
+  have := (mul_eq_zero.1 this).resolve_right (by linarith)
+  linarith
+theorem notK2 : ¬ ConditionK mix 2 := fun h => by
+  have := h 1 one_pos (by norm_num [mix]); norm_num [mix] at this
+theorem notK3 : ¬ ConditionK mix 3 := fun h => by
+  have := h 1 one_pos (by norm_num [mix]); norm_num [mix] at this
+theorem notB0 : ¬ ConditionB mix mixE 0 := fun h => by
+  have := h.1; norm_num [mix] at this
+theorem B2 : ConditionB mix mixE 2 := by
+  refine ⟨by norm_num [mix], ?_⟩
+  rw [force4]
+  norm_num [BoundB, margin, mix, mixE, F4, State.x]
+theorem B3 : ConditionB mix mixE 3 := by
+  refine ⟨by norm_num [mix], ?_⟩
+  rw [force4]
+  norm_num [BoundB, margin, mix, mixE, F4, State.x]
+theorem not_ordered : ¬ mix.Valid := fun h => by
+  have := h.μS_le_μI 1; norm_num [mix] at this
+
+theorem mix_R0 : 1 < mix.R0 := by
+  by_contra! h
+  exact ((thresholdTheorem 4 mix mix_valid).2.1 h).1 _ mixE_mem mixE_inf mixE_field
+
+theorem mix_tendsto {u : ℝ → State (Fin 4)} (hu : Solves mix.field u) (h0 : u 0 ∈ mix.admissible)
+    (h1 : u 0 ∈ infected (Fin 4)) : Tendsto u atTop (𝓝 mixE) := by
+  obtain ⟨-, -, e, -, -, -, huniq, -, hc⟩ := (thresholdTheorem 4 mix mix_valid).2.2 mix_R0
+  obtain rfl := huniq _ mixE_mem mixE_inf mixE_field
+  refine hc (fun i => ?_) u hu h0 h1
+  fin_cases i
+  exacts [Or.inl K0, Or.inl K1, Or.inr B2, Or.inr B3]
+#print axioms mix_tendsto
+
+/-- The case `R0 ≤ 1` occurs too, with violated order. -/
+noncomputable def small : Params (Fin 1) where
+  W := Matrix.of fun _ _ => 1
+  g _ _ := fun y => y
+  γ _ := 1
+  δ _ := 1
+  ν _ := 0
+  μS _ := 2
+  μI _ := 1
+  μR _ := 1
+theorem small_valid : Valid small where
+  irreducible := by
+    refine ⟨fun i j => zero_le_one, ?_⟩
+    let _ := Matrix.toQuiver small.W
+    intro i j
+    have e : i ⟶ j := ⟨(one_pos : (0 : ℝ) < 1)⟩
+    exact ⟨e.toPath, by simp⟩
+  saturating _ _ := isSaturating_id
+  γ_pos _ := one_pos
+  δ_pos _ := one_pos
+  ν_nonneg _ := le_rfl
+  deaths _ := Or.inl ⟨two_pos, one_pos, one_pos⟩
+theorem small_R0 : small.R0 ≤ 1 := by
+  by_contra! h
+  obtain ⟨-, -, e, he, ⟨i, hi⟩, hF, -⟩ := (thresholdTheorem 1 small small_valid).2.2 h
+  obtain ⟨b1, b2, b3⟩ := city_balance hF i
+  have hi0 : i = 0 := Subsingleton.elim _ _
+  subst hi0
+  have hy : 0 < e.y 0 := lt_of_le_of_ne (he 0).2.1 (Ne.symm hi)
+  have hz := (he 0).2.2.1
+  simp only [force, small, Matrix.of_apply, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton,
+    one_mul] at b1 b2 b3
+  have hx : e.x 0 = 2 := by
+    have : (e.x 0 - 2) * e.y 0 = 0 := by linear_combination b3
+    linarith [(mul_eq_zero.1 this).resolve_right hy.ne']
+  rw [hx] at b1 b2
+  linarith
+#print axioms small_R0
+
+/-- (B) is a real restriction: numbers of an open city for which it fails. -/
+example : ¬ BoundB (margin 2 2 2 1 1 0) 2 2 7 := by norm_num [BoundB, margin]
+end SIRS.Unified.Unordered.Review

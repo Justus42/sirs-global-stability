@@ -23,3 +23,4 @@ public import SIRS.Demography.Example
 public import SIRS.Latency.Example
 public import SIRS.TwoStage.Example
 public import SIRS.TwoStage.ThreeStages
+public import SIRS.VaccinatedStages.Example
