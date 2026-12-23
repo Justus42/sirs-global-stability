@@ -130,12 +130,12 @@ theorem hasDerivWithinAt_val (hS : S.Valid C) {f fY fZ f₁ f₂ : ℝ → ℝ} 
 
 /-- The errors decay. -/
 theorem quadDot_le (hC : C.Valid) (v w : ℝ) :
-    2 * C.α * (C.δ + C.g) * w ^ 2 ≤ 2 * ((C.α + C.g) * (C.κ - C.g) * v ^ 2
+    2 * C.α * (C.δ + C.g) * w ^ 2 + 2 * C.g * (C.κ - C.g) * v ^ 2 ≤ 2 * ((C.α + C.g) * (C.κ - C.g) * v ^ 2
       + 2 * C.α * (C.κ - C.g) * v * w + C.α * (C.κ + C.δ) * w ^ 2) := by
   have hα := hC.α_pos
   have hg := hC.g_pos
   have hκ : 0 < C.κ - C.g := sub_pos.2 hC.g_lt
-  have h1 : 0 ≤ (C.κ - C.g) * (C.α * (v + w) ^ 2 + C.g * v ^ 2) := by positivity
+  have h1 : 0 ≤ (C.κ - C.g) * (C.α * (v + w) ^ 2) := by positivity
   linear_combination 2 * h1
 
 end Store
@@ -151,12 +151,13 @@ theorem exists_store {C : Early} (hC : C.Valid) {R : ℝ} (hR : 1 < R)
           ≤ hfun (1 / s) + (1 - 1 / s) * ((C.ν * (s - 1) - C.δ * Z) / (C.H * (R - 1))) ∧
         (S.dot C s Y Z t₁ t₂
           = hfun (1 / s) + (1 - 1 / s) * ((C.ν * (s - 1) - C.δ * Z) / (C.H * (R - 1))) →
-          s = 1 ∧ Z = 0 ∧ t₁ = 1 ∧ t₂ = 1) := by
+          s = 1 ∧ Y = 0 ∧ Z = 0 ∧ t₁ = 1 ∧ t₂ = 1) := by
   obtain ⟨L, k₁, k₂, j₁, j₂, l, hL, hM, hl, hρ, hRρ, hRρ', hD₁, hD₂, hD₀⟩ := exists_lag hC hR h
   refine ⟨L, hL, hRρ, hRρ', fun ξ hξ => ?_⟩
   have hα := hC.α_pos
   have hδ := hC.δ_pos
   have hg := hC.g_pos
+  have hκ : 0 < C.κ - C.g := sub_pos.2 hC.g_lt
   have hH := H_pos hC
   have hρ1 := hL.ρ_gt
   have hρ0 : 0 < L.ρ := by linarith
@@ -180,6 +181,7 @@ theorem exists_store {C : Early} (hC : C.Valid) {R : ℝ} (hR : 1 < R)
   have h1 := Lag.dot_le hL hs0 hsρ hok hD₀
   obtain ⟨v, hv⟩ : ∃ v, v = S.errY Y t₁ t₂ := ⟨_, rfl⟩
   obtain ⟨w, hw⟩ : ∃ w, w = S.errZ Z t₁ t₂ := ⟨_, rfl⟩
+  have hY : Y = j₁ * (t₁ - 1) + j₂ * (t₂ - 1) + v := by rw [hv, hS]; unfold Store.errY; ring
   have hZ : Z = k₁ * (t₁ - 1) + k₂ * (t₂ - 1) + w := by rw [hw, hS]; unfold Store.errZ; ring
   -- the drift
   have h2 : (C.ν * (s - 1) - C.δ * Z) / (C.H * (R - 1))
@@ -215,13 +217,17 @@ theorem exists_store {C : Early} (hC : C.Valid) {R : ℝ} (hR : 1 < R)
     linear_combination k2 + k3
   have h6 := h5 L.p₁ t₁ hp₁ hL.p_lt.le
   have h7 := h5 L.p₂ t₂ hp₂ le_rfl
+  obtain ⟨N, hN⟩ : ∃ N, N = 2 * C.g * (C.κ - C.g) := ⟨_, rfl⟩
+  have hN0 : 0 < N := by rw [hN]; positivity
   have h8 := Store.quadDot_le hC v w
-  rw [← hM'] at h8
+  rw [← hM', ← hN] at h8
   have h9 : E ^ 2 / (ξ ^ 2 * c) * w ^ 2 = (K - 1) * (M * w ^ 2) := by rw [hK]; field_simp; ring
   obtain ⟨q, hq⟩ : ∃ q, q = 2 * ((C.α + C.g) * (C.κ - C.g) * v ^ 2
       + 2 * C.α * (C.κ - C.g) * v * w + C.α * (C.κ + C.δ) * w ^ 2) := ⟨_, rfl⟩
   rw [← hq] at h8
   have h10 := mul_le_mul_of_nonneg_left h8 (by rw [hK]; simp; positivity : 0 ≤ K - 1)
+  have h10' : 0 ≤ (K - 1) * (N * v ^ 2) :=
+    mul_nonneg (by rw [hK]; simp; positivity) (by positivity)
   have h11 : S.dot C s Y Z t₁ t₂ = L.storeDot s t₁ t₂
       + (η * (2 * (t₁ - 1) * (L.p₁ * (s - t₁))) + η * (2 * (t₂ - 1) * (L.p₂ * (s - t₂)))) - K * q := by
     rw [Store.dot, ← hv, ← hw, hq, hS]; ring
@@ -229,7 +235,7 @@ theorem exists_store {C : Early} (hC : C.Valid) {R : ℝ} (hR : 1 < R)
       = (1 - 1 / s) * (l * C.ν / C.H * (s - 1) + L.D₁ * (t₁ - 1) + L.D₂ * (t₂ - 1)) / (L.ρ - 1)
         - (1 - 1 / s) * (E * w) := by rw [h2]; ring
   have key : S.dot C s Y Z t₁ t₂ + (c / 4 * (s - 1) ^ 2 + η * L.p₁ * (t₁ - 1) ^ 2
-      + η * L.p₂ * (t₂ - 1) ^ 2 + M * w ^ 2)
+      + η * L.p₂ * (t₂ - 1) ^ 2 + (M * w ^ 2 + N * v ^ 2))
       ≤ hfun (1 / s) + (1 - 1 / s) * ((C.ν * (s - 1) - C.δ * Z) / (C.H * (R - 1))) := by
     rw [h11, h12]
     linarith
@@ -237,17 +243,20 @@ theorem exists_store {C : Early} (hC : C.Valid) {R : ℝ} (hR : 1 < R)
   have n2 : 0 ≤ η * L.p₁ * (t₁ - 1) ^ 2 := by positivity
   have n3 : 0 ≤ η * L.p₂ * (t₂ - 1) ^ 2 := by positivity
   have n4 : 0 ≤ M * w ^ 2 := by positivity
+  have n5 : 0 ≤ N * v ^ 2 := by positivity
   refine ⟨by linarith, fun heq => ?_⟩
   rw [heq] at key
   have e1 : c / 4 * (s - 1) ^ 2 = 0 := by linarith
   have e2 : η * L.p₁ * (t₁ - 1) ^ 2 = 0 := by linarith
   have e3 : η * L.p₂ * (t₂ - 1) ^ 2 = 0 := by linarith
   have e4 : M * w ^ 2 = 0 := by linarith
+  have e5 : N * v ^ 2 = 0 := by linarith
   have f1 : s = 1 := by simpa [hc0.ne', sub_eq_zero] using e1
   have f2 : t₁ = 1 := by simpa [hη0.ne', hp₁.ne', sub_eq_zero] using e2
   have f3 : t₂ = 1 := by simpa [hη0.ne', hp₂.ne', sub_eq_zero] using e3
   have f4 : w = 0 := by simpa [hM0.ne'] using e4
-  exact ⟨f1, by rw [hZ, f2, f3, f4]; ring, f2, f3⟩
+  have f5 : v = 0 := by simpa [hN0.ne'] using e5
+  exact ⟨f1, by rw [hY, f2, f3, f5]; ring, by rw [hZ, f2, f3, f4]; ring, f2, f3⟩
 
 end Early
 
