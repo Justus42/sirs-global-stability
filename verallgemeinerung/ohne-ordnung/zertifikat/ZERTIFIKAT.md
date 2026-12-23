@@ -19,7 +19,7 @@ Alle Zahlen sind ganze Zahlen geteilt durch eine Zweierpotenz. Der Lean-Kern rec
 | `Check`, `MatrixCheck` | was der Kern rechnet |
 | `Digits`, `Poly`, `Wave`, `Variation`, `Glue`, `Curve`, `Fields` | was die Prüfungen von Welle und Ableitung bedeuten, und alle Felder außer der Inversen |
 | `MatrixSound`, `MatrixInverse`, `MatrixEnd` | was die Prüfung der Inversen bedeutet |
-| `WaveData0` bis `7`, `Start1` bis `8`, `Inverse0` bis `3`, `InverseEnd` | erzeugte Zahlen, 3,9 MB |
+| `WaveData0` bis `7`, `Start1` bis `8`, `Inverse0` bis `3`, `InverseEnd` | erzeugte Zahlen, 4,4 MB |
 | `WaveOk0` bis `7`, `VarOk0` bis `7`, `MatrixOk` (alle erzeugt), `Links` | die Rechnungen im Kern |
 | `Main` | der Satz |
 
