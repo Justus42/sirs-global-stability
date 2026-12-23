@@ -7,10 +7,12 @@ public import Mathlib
 
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
 the number of infected people settle, or can it swing forever? For the models below it settles, and one
-number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail.
+number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail, and
+`threshold_any_deaths` leaves one case open.
 
 **The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
-numbers of susceptible, infected and immune people, measured in units of the normal size of the city:
+numbers of susceptible, infected and immune people, measured in units of the normal size of the city
+(its equilibrium size without infection and vaccination):
 
   `x i' = μS i * (1 - x i) - ν i * x i + δ i * z i - x i * ∑ j, W i j * g i j (y j)`
   `y i' = x i * ∑ j, W i j * g i j (y j) - (γ i + μI i) * y i`
@@ -26,19 +28,24 @@ numbers of susceptible, infected and immune people, measured in units of the nor
 **The assumptions** (`Params.Valid`). The infection can travel from every city to every other one, possibly
 through other cities (`W` is irreducible). `γ i, δ i > 0`, `ν i, μS i ≥ 0`. The infected and the immune die
 at least as fast as the susceptible. Where vaccination is faster than recovery, the immune die at most as
-fast as the infected. A city without births has no deaths either. Each `g i j` starts at `0` with
-slope `1` and never falls, and `g i j y / y` never rises. All rates may differ between the cities.
+fast as the infected. A city without births has no deaths either. Each `g i j` starts at `0` with slope `1`
+and never falls, and `g i j y / y` never rises. All rates may differ between the cities.
 
 **The results.**
 
 * `threshold`: the main model has the behaviour `ThresholdLaw`. If `R0 ≤ 1`, the disease dies out from every
   start. If `1 < R0`, there is exactly one state in which the disease persists, and every start with an
   infection converges to it. The limit is stable.
-* `lyapunov`: for `1 < R0` a function `V`, a sum of simple terms, falls along every solution that
-  starts with an infection, at every time `t > 0` until the equilibrium is reached.
-* `threshold_basic`, `lyapunov_basic`: the same for the basic model without births, deaths, vaccination and
-  saturation, in the form of the literature and with an explicit weight for the immune
-  term in `V`.
+* `lyapunov`: for `1 < R0` a function `V`, a sum of simple terms, falls along every solution that starts
+  with an infection, at every time `t > 0` until the equilibrium is reached.
+* `threshold_any_deaths`: the main model with arbitrary positive death rates in every open city. The case
+  `R0 ≤ 1` is as before, and for `1 < R0` there is still exactly one equilibrium with infection, and it is
+  stable. That every infected start converges to it is proved **if each city satisfies one of two
+  conditions**, (Z) or (B). In particular the susceptible may die twice as fast as the infected and the
+  immune, if vaccination is at most twice as fast as recovery.
+* `threshold_basic`, `lyapunov_basic`: the same as `threshold` and `lyapunov` for the basic model without
+  births, deaths, vaccination and saturation, in the form of the literature and with an explicit weight for
+  the immune term in `V`.
 * `threshold_stages`: the same behaviour if an infection runs through any number of stages, with any
   infectiousness in each stage, **as long as the recovery rate is the same in all stages of a city**.
 * `threshold_two_stages`: two stages, one after the other, with different recovery rates `κ i ≤ γ i`. With
@@ -46,42 +53,46 @@ slope `1` and never falls, and `g i j y / y` never rises. All rates may differ b
 * `threshold_immune_stages`: immunity is lost in two steps, one after the other.
 * `three_stages_unstable`: with three such steps the behaviour can fail, already in one city.
 
-**How they are related.** `threshold_basic` is a special case of `threshold`. So is the model with births
-and equal death rates `μS i = μI i = μR i`. The three theorems on stages are separate: they allow stages,
-but no saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no
-births.
+**How they are related.** `threshold` is a special case of `threshold_any_deaths`, because its order of the
+death rates implies (Z). `threshold_basic` is a special case of `threshold`. So is the model with births and
+equal death rates `μS i = μI i = μR i`. The theorems on stages are separate: they allow stages, but no
+saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no births.
 
 **What no model contains.** Nobody moves between cities, rates do not change with time, and there is no
 chance. Nothing is said about how long the convergence takes.
 
-**What was known.** The basic model is stated in the form of Gatti and Como
-(arXiv:2604.21065v2). They prove
+**What was known.** The basic model is stated in the form of Gatti and Como (arXiv:2604.21065v2). They prove
 existence and uniqueness of solutions (Lemma 1), the case `R0 ≤ 1` (Theorem 2) and, for `1 < R0`, that the
 endemic equilibrium exists, is unique (Corollary 1) and is locally stable (Theorem 3). That *every* start
 with an infection converges to it is what they conjecture from simulations, and prove for `W` of rank one
 with equal recovery rates (Proposition 2).
 
 For one population, corresponding theorems are known. Thieme and van den Driessche (1999, doi
-10.1090/fic/021/38) prove global stability with births and deaths from the disease, and with births also for two
-stages of immunity. They describe the cases of one and two stages without births as known (Hethcote 1976;
-Stech and Williams 1981, doi 10.1007/BF00275827).
+10.1090/fic/021/38) prove global stability with births and deaths from the disease, and with births also for
+two stages of immunity, and Tang, Teng and Abdurahman (2017, doi 10.1007/s40840-016-0315-5) with three
+arbitrary positive death rates, if `ν < γ * (μS + μR) / (μI + μR)`, for positive starts and a continuously
+differentiable `g`. Thieme and van den Driessche describe the cases of one and two stages without births as
+known (Hethcote 1976; Stech and Williams 1981, doi 10.1007/BF00275827).
 
 **`three_stages_unstable` is not a new discovery.** That the equilibrium can be unstable and oscillations
 can arise from three stages of immunity on has been known since Hethcote, Stech and van den Driessche (1981,
 doi 10.1137/0140001). The theorem here is a formal proof for one concrete choice of the rates.
 
-For several cities ("groups" in the literature) we know proofs only under additional conditions. Luo, Zhang,
-Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several groups, diffusion,
-nonlinear incidence and temporary immunity. According to the abstract, the endemic steady state is globally asymptotically stable
-when `1 < R0`; the abstract states no further condition. We could not obtain the full text and do not know
-the exact hypotheses. The paper may therefore anticipate `threshold`, in whole or in part. For one city and
-a special case of two stages of infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and
-Ahmad (2026, doi 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection
-proportional to `x * y`, and convergence is taken over from a paper on a different model.
+For several cities ("groups" in the literature) we know proofs only under additional conditions. Those that
+allow different death rates and whose hypotheses we know let the susceptible die at most as fast as the
+others. Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several
+groups, diffusion, nonlinear incidence and temporary immunity. According to the abstract, the endemic steady
+state is globally asymptotically stable when `1 < R0`; the abstract states no further condition. We could
+not obtain the full text and do not know the exact hypotheses. The paper may therefore anticipate
+`threshold` and `threshold_any_deaths`, in whole or in part. The stability in `threshold_any_deaths` may be
+contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we could not read. For one city and a special case of two stages of
+infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and Ahmad (2026, doi
+10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection proportional to `x * y`, and
+convergence is taken over from a paper on a different model.
 
-For networks, a search found neither `threshold` without additional conditions nor
-`threshold_immune_stages`. The search had gaps, and not finding a result does not make it new. Whether
-anything stated here is new is unknown.
+A search found, for networks, neither `threshold` without additional conditions nor
+`threshold_immune_stages` nor the convergence statements of `threshold_any_deaths`. The search had gaps, and
+not finding a result does not make it new. Whether anything stated here is new is unknown.
 -/
 
 @[expose] public section
@@ -283,7 +294,79 @@ theorem lyapunov (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) (e : Unif
           + κ i * G (e.z i) (s.z i)) := by
   sorry
 
-/-! ## 2. The basic model
+/-! ## 2. The main model with arbitrary death rates
+
+The model is that of section 1. Here the infected and the immune may also die more slowly than the
+susceptible: the three death rates of an open city are arbitrary positive numbers. -/
+namespace Unified.Unordered
+
+variable {ι : Type*}
+
+/-- The standing assumptions: those of `Unified.Params.Valid` without any order between the death rates.
+A city is open, with three positive death rates, or closed, without births and deaths. -/
+structure Valid (P : Params ι) : Prop where
+  irreducible : P.W.IsIrreducible
+  saturating : ∀ i j, IsSaturating (P.g i j)
+  γ_pos : ∀ i, 0 < P.γ i
+  δ_pos : ∀ i, 0 < P.δ i
+  ν_nonneg : ∀ i, 0 ≤ P.ν i
+  deaths : ∀ i, (0 < P.μS i ∧ 0 < P.μI i ∧ 0 < P.μR i) ∨ (P.μS i = 0 ∧ P.μI i = 0 ∧ P.μR i = 0)
+
+/-- **Condition (Z)** on the rates of city `i`. The quadratic equation for `τ` has exactly one positive
+solution. The condition does not mention the equilibrium. It holds in closed cities and in every city that
+satisfies the order in `Unified.Params.Valid`. It also holds if both `μS ≤ 2 * μI` and `μS ≤ 2 * μR`, and in
+addition at least one of `ν ≤ 2 * γ` and `μR ≤ μI`: the susceptible may die twice as fast as the others. -/
+def ConditionZ (P : Params ι) (i : ι) : Prop :=
+  ∀ τ, 0 < τ → P.γ i * τ ^ 2 - ((P.γ i + P.μI i) - (P.δ i + P.μR i)) * τ - P.δ i = 0 →
+    P.μS i + P.ν i - P.ν i * τ ≤ 2 * (P.γ i + P.μI i - P.γ i * τ)
+
+/-- The number `ε` in condition (B), for `a = μS + ν`, `r = γ + μI`, `e = δ + μR`. It is positive in an
+open city. -/
+noncomputable def margin (a r e γ δ ν : ℝ) : ℝ :=
+  min a (min (r * (a * e - δ * ν) / (r * e - γ * δ))
+    ((e * (a * e - δ * ν) + a * r ^ 2 + γ * δ * (r + a + e)) / (r ^ 2 + e ^ 2 + 2 * γ * δ)))
+
+/-- Condition (B) for numbers: `F` is the force of infection at the equilibrium, `p = μS / (a x*)`. -/
+def BoundB (ε a p F : ℝ) : Prop :=
+  (1 ≤ p → F < ε * (1 + p) ∧ F < 2 * (ε - a + a * p)) ∧ (p < 1 → F < 2 * ε * p)
+
+/-- **Condition (B)** on city `i` at the equilibrium `s`: the city is open, and the force of infection is
+small compared with the rates at which the susceptible are replaced. -/
+def ConditionB [Fintype ι] (P : Params ι) (s : State ι) (i : ι) : Prop :=
+  0 < P.μS i ∧
+    BoundB (margin (P.μS i + P.ν i) (P.γ i + P.μI i) (P.δ i + P.μR i) (P.γ i) (P.δ i) (P.ν i))
+      (P.μS i + P.ν i) (P.μS i / ((P.μS i + P.ν i) * s.x i)) (∑ j, P.W i j * P.g i j (s.y j))
+
+end Unified.Unordered
+
+/-- **The threshold theorem without an order between the death rates**, for any number of cities.
+
+* Every admissible start has exactly one solution for `t ≥ 0`, and it stays admissible.
+* If `R0 ≤ 1`, there is no equilibrium with infection, and the disease dies out from every start.
+* If `1 < R0`, there is exactly one equilibrium `e` with infection, and it is stable. **If every city
+  satisfies (Z) or (B)**, every solution with infection at time `0` converges to `e`. Otherwise the theorem
+  leaves open whether all of them do. -/
+theorem threshold_any_deaths (n : ℕ) (P : Unified.Params (Fin n)) (hP : Unified.Unordered.Valid P) :
+    (∀ s ∈ P.admissible, ∃ u : ℝ → Unified.State (Fin n), u 0 = s ∧ Solves P.field u ∧
+      (∀ t, 0 ≤ t → u t ∈ P.admissible) ∧
+      ∀ v : ℝ → Unified.State (Fin n), v 0 = s → Solves P.field v → ∀ t, 0 ≤ t → v t = u t) ∧
+    (P.R0 ≤ 1 →
+      (∀ e ∈ P.admissible, e ∈ Unified.infected (Fin n) → P.field e ≠ 0) ∧
+      StableIn P.field P.admissible P.diseaseFree ∧
+      ∀ u, Solves P.field u → u 0 ∈ P.admissible → Tendsto u atTop (𝓝 P.diseaseFree)) ∧
+    (1 < P.R0 →
+      ¬ StableIn P.field P.admissible P.diseaseFree ∧
+      (∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∉ Unified.infected (Fin n) →
+        Tendsto u atTop (𝓝 P.diseaseFree)) ∧
+      ∃ e ∈ P.admissible, e ∈ Unified.infected (Fin n) ∧ P.field e = 0 ∧
+        (∀ e' ∈ P.admissible, e' ∈ Unified.infected (Fin n) → P.field e' = 0 → e' = e) ∧
+        StableIn P.field P.admissible e ∧
+        ((∀ i, Unified.Unordered.ConditionZ P i ∨ Unified.Unordered.ConditionB P e i) →
+          ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ Unified.infected (Fin n) →
+            Tendsto u atTop (𝓝 e))) := by
+  sorry
+
+/-! ## 3. The basic model
 
   `x i' = δ i * z i - x i * ∑ j, W i j * y j`
   `y i' = x i * ∑ j, W i j * y j - γ i * y i`
@@ -384,7 +467,7 @@ theorem lyapunov_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) (e : State 
         fun s => ∑ i, c i * (G (e.x i) (s.x i) + G (e.y i) (s.y i) + e.y i * G (e.z i) (s.z i)) := by
   sorry
 
-/-! ## 3. Any number of stages of infection, with the same recovery rate in all stages of a city
+/-! ## 4. Any number of stages of infection, with the same recovery rate in all stages of a city
 
 City `i` has the set `κ i` of stages. With `J i = x i * ∑ j, ∑ q, W i j q * I j q`:
 
@@ -524,7 +607,7 @@ theorem threshold_stages (n : ℕ) (m : Fin n → ℕ) (P : Stages.Params fun i 
     ThresholdLaw P.field (Stages.admissible _) P.infected (Stages.diseaseFree _) P.R0 := by
   sorry
 
-/-! ## 4. Two stages of infection, one after the other, with different recovery rates
+/-! ## 5. Two stages of infection, one after the other, with different recovery rates
 
 With `J i = x i * ∑ j, (WA i j * a j + WI i j * y j)`:
 
@@ -656,7 +739,7 @@ theorem threshold_two_stages (n : ℕ) (P : TwoStage.Params (Fin n)) (hP : P.Val
     ThresholdLaw P.field (Latency.admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0 := by
   sorry
 
-/-! ## 5. Two stages of immunity, one after the other
+/-! ## 6. Two stages of immunity, one after the other
 
   `x i'  = δ₂ i * z₂ i - x i * ∑ j, W i j * y j`
   `y i'  = x i * ∑ j, W i j * y j - γ i * y i`
@@ -754,7 +837,7 @@ theorem threshold_immune_stages (n : ℕ) (P : ImmuneStages.Params (Fin n)) (hP 
       (ImmuneStages.diseaseFree (Fin n)) P.R0 := by
   sorry
 
-/-! ## 6. Where the behaviour ends: three stages, already in one city
+/-! ## 7. Where the behaviour ends: three stages, already in one city
 
   `x'  = δ₃ * z₃ - β * x * y`,  `y' = β * x * y - γ * y`,
   `z₁' = γ * y - δ₁ * z₁`,  `z₂' = δ₁ * z₁ - δ₂ * z₂`,  `z₃' = δ₂ * z₂ - δ₃ * z₃`
