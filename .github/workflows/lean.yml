@@ -18,7 +18,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       # Fresh checkout, no build cache of this repository. Only Mathlib's own files are downloaded.
       - &checkout

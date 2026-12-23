@@ -3,10 +3,11 @@
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
 #                     Solution.lean prove the statements in Challenge.lean? The same for the second
-#                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean. Needs `bwrap`, and a
-#                     machine on which no proof file was built before. Between the two entries it
+#                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean, and for the third,
+#                     SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean. Needs `bwrap`, and a
+#                     machine on which no proof file was built before. Between two entries it
 #                     deletes lean/.lake and downloads Mathlib's files again
-#   check.sh build    source check, then build SIRS/, the controls, and both pairs of statements and proofs
+#   check.sh build    source check, then build SIRS/, the controls, and all pairs of statements and proofs
 #   check.sh verify   source check and its controls, axiom audit, kernel replay, negative controls
 #   check.sh          build and verify
 #
@@ -59,11 +60,23 @@ else
   echo "NOT RUN: $text"
   [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the second entry was not checked::$text"
 fi
+network=()
+if [ -e ChallengeNetworkSAIRS.lean ]; then
+  modules+=(SolutionNetworkSAIRS)
+  names=$(python3 -I scripts/source_check.py --targets . comparator-network-sairs.json)
+  mapfile -t network <<<"$names"
+  echo "Compared theorems, third entry: ${network[*]}"
+else
+  text="lean/ has no ChallengeNetworkSAIRS.lean, so the third entry was not checked"
+  echo "NOT RUN: $text"
+  [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the third entry was not checked::$text"
+fi
 echo "Modules: ${modules[*]}"
 
 if [ "$mode" = build ] || [ "$mode" = all ]; then
   echo "== build"
-  lake build SIRS Controls ${targets:+Challenge Solution} ${sairs:+ChallengeSAIRS SolutionSAIRS}
+  lake build SIRS Controls ${targets:+Challenge Solution} ${sairs:+ChallengeSAIRS SolutionSAIRS} \
+    ${network:+ChallengeNetworkSAIRS SolutionNetworkSAIRS}
   [ "$mode" = all ] || exit 0
   [ -z "${targets:-}" ] || echo "NOT RUN: lake comparator, this takes a separate call: check.sh compare"
 fi
@@ -86,7 +99,7 @@ if [ "$mode" = compare ]; then
 fi
 
 # The compiled files may only hold our own modules. A forged `Mathlib/Extra.olean` would be trusted.
-own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}"
+own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}${network:+|(Challenge|Solution)NetworkSAIRS\\.[a-z.]+\$}"
 alien=$(find .lake/build/lib/lean -mindepth 1 | { grep -vE "^\.lake/build/lib/lean/($own)" || true; })
 [ -z "$alien" ] || fail "unexpected compiled files: $alien"
 
@@ -214,6 +227,36 @@ broken_sairs 'without other settings' comparator-sairs.json 's/"SolutionSAIRS"/"
 small_sairs; rm "$tmp/t/SolutionSAIRS.lean"
 expect_rejection 'ChallengeSAIRS.lean, comparator-sairs.json: only complete with' source_check "$tmp/t"
 
+echo "== the same controls for the third entry"
+small_network() {
+  small
+  local statement='theorem NetworkSAIRS.main : 1 + 1 = 2 := by'
+  sed "s/^theorem.*/$statement/" "$tmp/t/Challenge.lean" > "$tmp/t/ChallengeNetworkSAIRS.lean"
+  sed "s/^theorem.*/$statement/" "$tmp/t/Solution.lean" > "$tmp/t/SolutionNetworkSAIRS.lean"
+  sed 's/"Challenge"/"ChallengeNetworkSAIRS"/; s/"Solution"/"SolutionNetworkSAIRS"/; s/SIRS\.main/NetworkSAIRS.main/' \
+    "$tmp/t/comparator.json" > "$tmp/t/comparator-network-sairs.json"
+}
+# broken_network <text that must appear> <file> <sed script that breaks the file>
+broken_network() {
+  small_network
+  cp "$tmp/t/$2" "$tmp/before"
+  sed -i "$3" "$tmp/t/$2"
+  if cmp -s "$tmp/before" "$tmp/t/$2"; then fail "control changes nothing: $2: $3"; fi
+  expect_rejection "$1" small_check "$2: $3"
+}
+small_network; source_check "$tmp/t" || fail "the small project with the third entry is rejected"
+broken_network 'not an admissible import' ChallengeNetworkSAIRS.lean '3a public import SIRS.Model'
+broken_network 'not an admissible import' SolutionNetworkSAIRS.lean '3a public import ChallengeNetworkSAIRS'
+broken_network 'not an admissible import' SolutionNetworkSAIRS.lean '3a public import Solution'
+broken_network 'not an admissible import' SIRS/Model.lean '3a public import ChallengeNetworkSAIRS'
+broken_network 'needs the module header' ChallengeNetworkSAIRS.lean '1,2d; s/^public import/import/; /^@/d'
+broken_network 'SolutionNetworkSAIRS.lean:8: `sorry`: gap in a proof' SolutionNetworkSAIRS.lean 's/^  rfl/  sorry/'
+broken_network 'ChallengeNetworkSAIRS.lean:9: `sorry`: gap in a proof' ChallengeNetworkSAIRS.lean '$a def NetworkSAIRS.gap : Nat := sorry'
+broken_network 'without other settings' comparator-network-sairs.json 's/"propext"/"propext", "sorryAx"/'
+broken_network 'without other settings' comparator-network-sairs.json 's/"SolutionNetworkSAIRS"/"Solution"/'
+small_network; rm "$tmp/t/SolutionNetworkSAIRS.lean"
+expect_rejection 'ChallengeNetworkSAIRS.lean, comparator-network-sairs.json: only complete with' source_check "$tmp/t"
+
 echo "== axiom and import audit"
 audit "${modules[@]}"
 if [ -n "${targets:-}" ]; then
@@ -223,6 +266,10 @@ fi
 if [ -n "${sairs:-}" ]; then
   echo "== statements in ChallengeSAIRS.lean: gaps only in the compared theorems"
   audit --challenge ChallengeSAIRS "${sairs[@]}"
+fi
+if [ -n "${network:-}" ]; then
+  echo "== statements in ChallengeNetworkSAIRS.lean: gaps only in the compared theorems"
+  audit --challenge ChallengeNetworkSAIRS "${network[@]}"
 fi
 
 echo "== kernel replay"

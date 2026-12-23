@@ -32,3 +32,10 @@ name = "ChallengeSAIRS"
 
 [[lean_lib]]
 name = "SolutionSAIRS"
+
+# The same for a third, separate entry: networks of cities, two infectious stages and vaccination.
+[[lean_lib]]
+name = "ChallengeNetworkSAIRS"
+
+[[lean_lib]]
+name = "SolutionNetworkSAIRS"
