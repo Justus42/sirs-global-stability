@@ -35,22 +35,22 @@ project:
     to it.
 
     Arbitrary positive death rates. All of this remains true without the order of the death rates, except that for R0 > 1 we
-    prove convergence only if each city satisfies one of two explicit conditions. The first holds, for example, if muS_i <= 2
-    min(muI_i, muR_i) and nu_i <= 2 gamma_i. Without the conditions convergence can fail: we prove that some network with
-    positive death rates and R0 > 1 has an admissible solution with infection that converges to no state at all. The proof
-    uses 400 cities with extreme rates that match no real disease. Whether almost every infected start converges remains
-    open.
+    prove convergence under the assumption that each city satisfies one of two explicit conditions. The first holds, for
+    example, if muS_i <= 2 min(muI_i, muR_i) and nu_i <= 2 gamma_i. Without the conditions convergence can fail: we prove
+    that some network with positive death rates and R0 > 1 has an admissible solution with infection that converges to no
+    state at all. The proof uses 400 cities with extreme rates that match no real disease. Whether almost every infected
+    start converges remains open.
 
     Stages. Without vaccination and saturation, and with equal birth and death rates in each city, we prove the same
     behaviour for (1) any number of infection stages with the same positive recovery rate within each city, (2) two
     successive infection stages, if direct recovery from the first is at most as fast as from the second, and (3) two
-    successive immune stages, without births and deaths. The exact assumptions are in Challenge.lean. With three immune
-    stages the equilibrium with infection can be unstable, as has been known since Hethcote, Stech and van den Driessche
-    (1981); we prove this for an example with one city.
+    successive immune stages, without births and deaths. The exact assumptions, and what counts as infection at the start,
+    are in Challenge.lean. With three immune stages the equilibrium with infection can be unstable, as has been known since
+    Hethcote, Stech and van den Driessche (1981); we prove this for an example with one city.
 
     Gatti and Como proved the case R0 <= 1 of their model and, for R0 > 1, existence, uniqueness and local stability of the
-    equilibrium with infection, but convergence only for W of rank one with equal recovery rates. Our proofs use Lyapunov
-    functions that combine known terms and network weights with a further term for each city.
+    equilibrium with infection, but convergence only for W of rank one with equal recovery rates. For the main theorem with
+    R0 > 1 we give a Lyapunov function that combines known terms and network weights with a further term for each city.
 
     Novelty is unknown. For one population, theorems corresponding to the main theorem are known. For several populations, we
     know of proofs only under additional conditions. But the search had gaps, and a paper by Luo, Zhang, Teng and Zheng
@@ -347,7 +347,7 @@ automation:
       framework: "Claude app"
       tool_setup: >-
         A separate chat with the maintainer, before and during the project. It drafted the rules, the goal and the
-        preparatory work, and made proposals on further goals and on narrowing the results down.
+        preparatory work, made proposals on further goals and on narrowing the results down, and wrote the abstract above.
     - method: agent
       models: ["Claude Sonnet 5.6 (Anthropic)"]
       framework: "Claude Code"
@@ -422,8 +422,9 @@ review:
     version of the entry (pruefungen/palomar-eintrag1-gegenbeispiel.md, both in German). ChatGPT (Dot) then read the new theorem and found no mathematical error. By its own
     whole-number calculation the stored wave, the matrices along it and the inverse matrix satisfy the bounds that the Lean proof uses. It asked for more precise
     texts, among them what the example says about the question of Tang, Teng and Jiang; the texts were corrected (pruefungen/gegenlesen-dot-3.md, in German). It did not run
-    Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one;
-    no model of another family has read it in this form.
+    Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
+    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. None of the readings by
+    other models listed above covers it.
 
 alignment:
   namespace: SIRS
