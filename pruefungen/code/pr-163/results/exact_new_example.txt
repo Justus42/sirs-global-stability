@@ -1,0 +1,5 @@
+p 0 i* 2/159 degree 17 | Re>0: H 0  ODE(33) 0 | leading root [-0.0140231 +/- 2.87e-8] + [0.120546 +/- 2.48e-9]j
+p 1/43 i* 34/6837 degree 17 | Re>0: H 2  ODE(33) 2 | leading root [0.00159792 +/- 1.84e-9] + [0.109749 +/- 4.51e-7]j
+p 1/28 i* 1/1113 degree 17 | Re>0: H 0  ODE(33) 0 | leading root [-0.0136493 +/- 4.59e-8] + [0.0804117 +/- 9.01e-9]j
+edge of the unstable range between p = 0.881 /43 and 0.882 /43 (bisection, one sign change assumed)
+edge of the unstable range between p = 1.338 /43 and 1.337 /43 (bisection, one sign change assumed)
