@@ -6,6 +6,8 @@ public import SIRS.ImmuneStages.ThreeStages
 public import SIRS.Stages.Main
 public import SIRS.TwoStage.Main
 public import SIRS.Unified.SpecialCases
+public import SIRS.Unordered.Main
+public import SIRS.VaccinatedStages.Main
 
 /-!
 # The proofs for `Challenge.lean`
@@ -120,6 +122,26 @@ theorem lyapunov (n : ℕ) (P : Unified.Params (Fin n)) (hP : P.Valid) (e : Unif
   rw [huniq u rfl hu τ hτ.le]
   exact hadm τ hτ.le
 
+theorem threshold_any_deaths (n : ℕ) (P : Unified.Params (Fin n)) (hP : Unified.Unordered.Valid P) :
+    (∀ s ∈ P.admissible, ∃ u : ℝ → Unified.State (Fin n), u 0 = s ∧ Solves P.field u ∧
+      (∀ t, 0 ≤ t → u t ∈ P.admissible) ∧
+      ∀ v : ℝ → Unified.State (Fin n), v 0 = s → Solves P.field v → ∀ t, 0 ≤ t → v t = u t) ∧
+    (P.R0 ≤ 1 →
+      (∀ e ∈ P.admissible, e ∈ Unified.infected (Fin n) → P.field e ≠ 0) ∧
+      StableIn P.field P.admissible P.diseaseFree ∧
+      ∀ u, Solves P.field u → u 0 ∈ P.admissible → Tendsto u atTop (𝓝 P.diseaseFree)) ∧
+    (1 < P.R0 →
+      ¬ StableIn P.field P.admissible P.diseaseFree ∧
+      (∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∉ Unified.infected (Fin n) →
+        Tendsto u atTop (𝓝 P.diseaseFree)) ∧
+      ∃ e ∈ P.admissible, e ∈ Unified.infected (Fin n) ∧ P.field e = 0 ∧
+        (∀ e' ∈ P.admissible, e' ∈ Unified.infected (Fin n) → P.field e' = 0 → e' = e) ∧
+        StableIn P.field P.admissible e ∧
+        ((∀ i, Unified.Unordered.ConditionK P i ∨ Unified.Unordered.ConditionB P e i) →
+          ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ Unified.infected (Fin n) →
+            Tendsto u atTop (𝓝 e))) := by
+  exact Unified.Unordered.thresholdTheorem n P hP
+
 theorem threshold_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))
       (Demography.diseaseFree (Fin n)) P.R0 := by
@@ -155,6 +177,18 @@ theorem threshold_stages (n : ℕ) (m : Fin n → ℕ) (P : Stages.Params fun i 
 theorem threshold_two_stages (n : ℕ) (P : TwoStage.Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Latency.admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0 := by
   exact TwoStage.thresholdTheorem n P hP
+
+theorem vaccinated_two_stages (P : VaccinatedStages.Params) (hP : P.Valid) (hκ : P.γ ≤ P.κ) :
+    (∀ s ∈ VaccinatedStages.admissible, ∃ u : ℝ → VaccinatedStages.State, u 0 = s ∧ Solves P.field u ∧
+      (∀ t, 0 ≤ t → u t ∈ VaccinatedStages.admissible) ∧
+      ∀ v : ℝ → VaccinatedStages.State, v 0 = s → Solves P.field v → ∀ t, 0 ≤ t → v t = u t) ∧
+    (1 < P.R0 →
+      ∃ e ∈ VaccinatedStages.admissible, e ∈ P.infected ∧ P.field e = 0 ∧
+        (∀ e' ∈ VaccinatedStages.admissible, e' ∈ P.infected → P.field e' = 0 → e' = e) ∧
+        StableIn P.field VaccinatedStages.admissible e ∧
+        ∀ u : ℝ → VaccinatedStages.State, Solves P.field u → u 0 ∈ VaccinatedStages.admissible →
+          u 0 ∈ P.infected → Tendsto u atTop (𝓝 e)) := by
+  exact VaccinatedStages.conjectureOfSlowSecondStage P hP hκ
 
 theorem threshold_immune_stages (n : ℕ) (P : ImmuneStages.Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (ImmuneStages.admissible (Fin n)) (ImmuneStages.infected (Fin n))

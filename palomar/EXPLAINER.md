@@ -1,6 +1,6 @@
 # When does an epidemic with fading immunity settle?
 
-> **Draft, 22 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
+> **Draft of the extended version, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
 > are checked by Lean and were reviewed by separate sessions of the same AI model. No mathematician has read them.
 > Who did what is listed [below](#who-did-what).
 
@@ -81,9 +81,26 @@ All rates may differ from city to city, and city A may infect city B more strong
 The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves.
 Only condition 1 remains, and *γ* and *δ* must be positive.
 
+## Death rates in any order
+
+Assumption 3 of the main theorem puts the three death rates in an order. A further theorem, `threshold_any_deaths`, drops it: in every city
+with births, *μS*, *μI*, *μR* may be any positive numbers. The other assumptions stay. Then:
+
+- **If *R₀ ≤ 1*, the disease still dies out**, whatever the start.
+- **If *R₀ > 1*, there is still exactly one endemic equilibrium, and it is stable.** The disease-free state is not.
+- **Convergence of every start with an infection is proved only under a condition.** Each city has to satisfy (K) or (B).
+  - (K) is an inequality between the rates of the city. It follows from assumption 3 and always holds in cities without births
+    and deaths. So the convergence in the main theorem is a special case.
+  - (B) concerns the endemic equilibrium. It says that the infection pressure there is small compared with the rates at which susceptible
+    people are replaced. Without vaccination, and if *μS ≤ γ + μI + δ + μR*, it is enough that
+    *δ z\* < 2 μS x\**: at the equilibrium, fewer than twice as many people return from immunity as susceptible people die.
+
+If some city violates both, the theorem still says that solutions starting close to the equilibrium stay close. Whether every
+solution with an infection converges to it is open here.
+
 ## Several stages
 
-In the main model a person is infected in one way and immune in one way. Three separate theorems allow stages. They
+In the main model a person is infected in one way and immune in one way. Three separate theorems for networks allow stages. They
 give the same conclusion, but without vaccination, saturation and deaths from the disease.
 
 - **Any number of stages of infection.** Each stage may infect differently, and the course may branch or return. The
@@ -103,6 +120,19 @@ passing through the stages are positive; the two stages may have different rates
 With several stages of infection, "a start with an infection" means that at least one person is in a stage from which
 further infections are still possible, now or in a later stage. If all infected people are past that point, the infection
 dies out even for *R₀ > 1*.
+
+**One city with vaccination.** A fourth theorem on stages, `vaccinated_two_stages`, answers part of a published question. Ottaviano,
+Sensi and Sottile (2022, arXiv:2109.05122) study one city with two stages of infection, one after the other, vaccination of susceptible people, and births and
+deaths at the same rate. Their Conjecture 15 says that for *R₀ > 1* the endemic equilibrium is globally stable, whatever the rates. We
+prove this if
+
+- direct recovery from the first stage is **at least as fast** as recovery from the second (*κ ≥ γ*; in the paper *δ_A ≥ δ_I*), and
+- immunity is lost at a positive rate.
+
+Every start with somebody who can still infect others then converges to the equilibrium, for every *R₀ > 1* and every vaccination rate.
+**The conjecture is not settled in full.** The case *κ < γ* stays open here, and it contains all numerical examples of the paper.
+Note that the theorem on two stages for networks asks for the opposite,
+*κ ≤ γ*, but without vaccination.
 
 **With three stages this can fail.** This has been known since Hethcote, Stech and van den Driessche (1981). The last
 theorem is a formal proof for one concrete example with a single city: *R₀ = 152/133 = 8/7*, there is
@@ -185,13 +215,23 @@ stages of a city. This term vanishes if people recover at the same rate in both 
 **Two stages of immunity.** *V* has one term *G* for each of the four fractions of a city, with weights taken from
 the equilibrium. The work lies again in one inequality for each city by itself.
 
+**Death rates in any order.** Under (K) the function of the main model still works. Under (B), and for the stability, the three
+terms for *x*, *x + y + t z* and *z* are replaced by a quadratic function of the deviations from the equilibrium, and under (B) also a term in *x* alone.
+The reason why it works without any order: if more people than at the equilibrium are infected per day, the number of susceptible
+people responds, on balance over time, by falling. Control theory calls such a response *passive*.
+
+**One city with vaccination.** If vaccination is slow, the model can be rewritten as one without vaccination, and *V* is again a sum of terms of the form
+*G*, with weighted sums of two groups in place of the immune. Otherwise *V* combines such terms with two quadratic functions as in the previous paragraph. The
+remaining inequality then only has to be checked in two extreme cases, nobody infected and nobody immune.
+
 ## Why it is true for *R₀ ≤ 1*
 
 In the basic model there is a positive number *vᵢ* for each city with *Σⱼ Wᵢⱼ vⱼ ≤ γᵢ vᵢ*. Look at the city
 where *yᵢ/vᵢ* is largest. New infections there cannot make up for recoveries, because some people are infected or
 immune and cannot be infected again. So this largest value falls, and it cannot stop above zero. Once the
 infection is gone, immunity fades as well. In the main model the same idea works with the largest of five suitable
-quantities per city. Assumption 3 is used here too, to choose them. With any number of stages one follows instead the number of infections still to come,
+quantities per city. Assumption 3 is used here too, to choose them. Without this assumption a weighted sum over the cities is used, of *y* and
+a quadratic function of the deviations from the disease-free state. With any number of stages one follows instead the number of infections still to come,
 which can only fall.
 
 ## What the proof adds to known parts
@@ -217,10 +257,13 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which our theorem needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which `threshold` needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
+| Main model with death rates in any order, one city | with vaccination below a bound and a differentiable infection function: yes (Tang, Teng and Abdurahman 2017), even without (K) or (B) | `threshold_any_deaths`, for *R₀ > 1* convergence under (K) or (B) |
+| The same, several cities | Equilibrium unique and stable for *R₀ > 1*: with equal death rates in each city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1* and convergence under (B): no proof found | `threshold_any_deaths` |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
+| Two infection stages with vaccination, one city, *R₀ > 1* | conjectured by Ottaviano, Sensi and Sottile (2022). In their paper: proved for lifelong immunity and for stages with equal rates (Theorems 11 and 12), stated if the infection rate of the first stage is below the recovery rate of the second (Theorem 14). Under conditions we do not know: Essak and Boukanjime 2023 (abstract only). No proof of the whole conjecture found | `vaccinated_two_stages`, only for *κ ≥ γ* and with loss of immunity |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
@@ -242,8 +285,8 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   global stability of the endemic equilibrium under an additional condition and pose as an open problem whether such a condition
   is needed. Our main theorem shows that it is not needed for infection proportional to the number of susceptible
   people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. In that case their condition is
-  *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others. We keep that
-  assumption. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
+  *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others. `threshold_any_deaths` answers this only in part:
+  convergence is proved if every city satisfies (K) or (B). Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group
@@ -257,7 +300,9 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 
 **What the method takes from others.** Terms of the form *G* go back to Volterra and were used systematically by
 Goh. The choice of the weights *cᵢ* for models with several populations is due to Guo, Li and Shuai. For one
-population, *G* was used for the immune people by d'Onofrio, Manfredi and Salinelli (2019). In the papers on several cities
+population, *G* was used for the immune people by d'Onofrio, Manfredi and Salinelli (2019). The idea of a sign condition on the response of the
+susceptible, used for `threshold_any_deaths` and `vaccinated_two_stages`, is also not new: for one population it goes back to Stech and Williams (1981) and was used by
+Thieme and van den Driessche (1999). In the papers on several cities
 that we could read, the immune enter as a square, *(z − z\*)²*, and the theorems need extra conditions.
 
 ## What it means for real epidemics
@@ -283,8 +328,10 @@ particular disease. They give no advice on any measure, and in particular none o
 
 ## Where the theorems stop
 
-- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
-- **Death rates outside assumption 3**, for example if immune people die more slowly than susceptible people.
+- **Stages together with saturation or deaths from the disease**, stages with vaccination in several cities, and two immune stages with births.
+- **Convergence for *R₀ > 1* if a city violates both (K) and (B).** We know no counterexample. For a single city there is
+  a proof on paper without (K) and (B) in the repository (in German). Lean has not checked it, and it is not part of this entry.
+- **The rest of Conjecture 15**: one city, two stages with vaccination, *κ < γ*.
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
 - **Migration, seasons, changing behaviour and chance** are not in the models.
 
@@ -307,6 +354,8 @@ The main work was done by AI models.
 - **ChatGPT (Dot)** (OpenAI, model version not known): a reading of the whole package before submission. It read the eight statements, the texts and part
   of the literature, built the Lean files and printed the axioms. It did not follow the proofs in full, and its comparison of statements and proofs
   could not run. It found no mathematical error and asked for more precise texts. It has not read the corrections.
+- **Not read by any of the other models:** the theorems `threshold_any_deaths` and `vaccinated_two_stages`, which were added afterwards, and the texts about them.
+  Separate sessions of Claude Opus 5.6 compared both statements in the library with their plain-language form.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 
@@ -324,6 +373,10 @@ The main work was done by AI models.
 - H. R. Thieme, P. van den Driessche. *Global stability in cyclic epidemic models with disease fatalities.* [Fields Inst. Commun. 21 (1999), 459–472](https://doi.org/10.1090/fic/021/38).
 - A. Lahrouz, L. Omari, D. Kiouach, A. Belmaâti. *Complete global stability for an SIRS epidemic model with generalized non-linear incidence and vaccination.* [Appl. Math. Comput. 218 (2012), 6519–6525](https://doi.org/10.1016/j.amc.2011.12.024). Abstract only.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303), [arXiv:2202.02993](https://arxiv.org/abs/2202.02993).
+- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [Nonlinear Analysis: Real World Applications 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501), [arXiv:2109.05122](https://arxiv.org/abs/2109.05122).
+- A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Analysis: Real World Applications (2023), 103887](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
+- H. W. Hethcote, H. R. Thieme. *Stability of the endemic equilibrium in epidemic models with subpopulations.* [Math. Biosci. 75 (1985), 205–227](https://doi.org/10.1016/0025-5564(85)90038-0). Not read.
+- H. R. Thieme. *Local stability in epidemic models for heterogeneous populations.* Mathematics in Biology and Medicine, Lect. Notes Biomath. 57 (1985), 185–189. Not read.
 - G. Röst, T. Tekeli. *Stability and oscillations of multistage SIS models depend on the number of stages.* [Appl. Math. Comput. 380 (2020), 125259](https://doi.org/10.1016/j.amc.2020.125259). Abstract only. One population, several stages of infection; generalises stability results for SIRS.
 - S. Gonçalves, G. Abramson, M. F. C. Gomes. *Oscillations in SIRS model with distributed delays.* [arXiv:0912.1250v3](https://arxiv.org/abs/0912.1250v3), 2010.
 - N. Vassena, F. Avram, R. Adenane. *Finding bifurcations in mathematical epidemiology via reaction network methods.* [arXiv:2405.14576v2](https://arxiv.org/abs/2405.14576v2), 2024.

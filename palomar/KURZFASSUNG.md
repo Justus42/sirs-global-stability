@@ -1,6 +1,6 @@
 # Kurzfassung für Justus
 
-Entwurf vom 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
+Entwurf vom 23.12.2026, Claude Opus 5.6, erweiterte Fassung mit zwei weiteren Sätzen. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
 
 **Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
@@ -29,6 +29,12 @@ oder kann sie für immer schwanken?
 - Die Sättigungskurve beginnt bei null mit Steigung 1 und fällt nie. Die Anfangssteigung muss also endlich und positiv sein, Kurven wie √y sind ausgeschlossen. Die Ansteckung je Infiziertem nimmt mit deren Zahl nie zu. Lean verlangt dazu eine technische Bedingung (lokal Lipschitz-stetig), die für nichtnegative Zahlen aus den übrigen folgt.
 
 Im einfachen Modell bleiben davon nur die ersten beiden übrig.
+
+**Neu: Sterberaten in beliebiger Ordnung.** Empfängliche dürfen auch schneller sterben als Infizierte oder Immune. Dann gilt weiter: Bei R0 ≤ 1 stirbt die Krankheit aus. Bei R0 > 1 gibt es genau ein festes Niveau, und es ist stabil.
+Dass jeder Verlauf mit Infizierten dort endet, ist nur bewiesen, wenn jede Stadt eine von zwei Zusatzbedingungen erfüllt. Eine davon folgt aus den Bedingungen oben. Ohne sie bleibt das hier offen.
+
+**Neu: ein Teil einer veröffentlichten Vermutung.** Ottaviano, Sensi und Sottile (2022) vermuten für eine Stadt mit zwei Infektionsstadien und Impfung, dass sich bei R0 > 1 jeder Verlauf mit Infizierten auf einem festen Niveau einpendelt.
+Wir beweisen das für den Fall, dass die Immunität nachlässt und man aus dem ersten Stadium mindestens so schnell genest wie aus dem zweiten. Der umgekehrte Fall bleibt offen, und dort liegen alle Zahlenbeispiele der Arbeit. Die Vermutung ist also **nur zum Teil** entschieden.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -60,17 +66,19 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
-| Satz | Bericht | Stand am 22.12. |
+| Satz | Bericht | Stand am 23.12. |
 |---|---|---|
 | Hauptsatz | `pr-071` | auf `main` |
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
+| Sterberaten in beliebiger Ordnung | `pr-114` | Pull Request 114, noch nicht auf `main` |
+| Eine Stadt mit Impfung, Teil der Vermutung | `pr-113` | Pull Request 113, noch nicht auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
 (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
-**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird.
+**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird, und zwar für jede Ordnung der Sterberaten.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
