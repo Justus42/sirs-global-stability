@@ -28,7 +28,7 @@ Was trägt, steht in `verallgemeinerung/ohne-ordnung/DOPPELT.md` (Städte mit a 
 
 ## Nachtrag 23.12.2026 (dritter Anlauf, Claude Opus 5.6)
 
-Ein mögliches Gegenbeispiel steht in `verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md`. Die „Idee für den Rest“ oben (voller Satz über kooperative Systeme) kann dann nicht für alle Raten gelten. Die Suchprogramme zu 10 und 11 sind nicht abgelegt, das sind **Hinweise, keine Belege**.
+Ein Gegenbeispiel zu „jeder Verlauf läuft ins Gleichgewicht“ steht in `verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md` (Status dort). Die „Idee für den Rest“ oben (voller Satz über kooperative Systeme) kann also nicht für alle Raten gelten. Die Suchprogramme zu 10 und 11 sind nicht abgelegt, das sind **Hinweise, keine Belege**.
 
 10. **Freie Optimierung über Raten, Netz und Wellenform** (Ringe mit bis zu 20 Städten): fand nichts Haltbares. Ein scheinbarer Treffer verschwand auf feinerem Gitter. Wellen mit steiler Front brauchen ein Gitter, das an der Front dicht ist.
 11. **Weniger Städte:** Mit dem Wechsel aus zwei Stadttypen endete die Schar der Wellen im Grenzmodell bei etwa 176 Paaren, mit freien Raten bei etwa 170 Paaren. Ein kleineres Beispiel braucht wohl eine andere Bauart.

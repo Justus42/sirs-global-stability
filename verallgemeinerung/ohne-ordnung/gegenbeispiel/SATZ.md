@@ -1,11 +1,14 @@
 # Gegenbeispiel: Bei beliebigen Sterberaten pendelt sich nicht jede Infektion ein
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Die Abschnitte 1 bis 5 (Fassung `f3d3559`) hat eine andere KI-Sitzung geprüft und bestanden gegeben: `pruefungen/pr-135.md` (Pull Request 136). Die Nachrechnung von Abschnitt 6 steht aus. Nicht in Lean, kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Nicht in Lean, kein Mathematiker hat das gelesen. Verfasser und beide Prüfer sind dasselbe KI-Modell.
+**Status von Satz G (400 Städte, ε = 10⁻²⁰): geprüft.** Bericht `pruefungen/pr-135.md` (Pull Request 136) zur Fassung `f3d3559`, danach wurden dort nur dessen kleine Befunde eingearbeitet.
+**Status des milderen Beispiels (800 Städte): numerisch, kein Beweis.** Nachgerechnet in `pruefungen/pr-135-numerik.md` (Pull Request 138): Die Welle gibt es dort, sie ist aber **instabil**.
+**Neuheit:** In einer begrenzten Suche wurde kein solches Beispiel gefunden (`literatur/2026-12-23_gegenbeispiel-sterberaten.md`, Pull Request 137). Verwandte Arbeiten am Ende von Abschnitt 1.
 Baut auf `../SATZ.md` (**[O]**) und `../DOPPELT.md` auf. Modell und Bezeichnungen wie dort, ohne Impfung (ν = 0), g(y) = y.
 
 ## 1. Ergebnis
 
-Offen war (`../SATZ.md`, Abschnitt 1, letzte Zeile): R0 > 1, beliebige positive Sterberaten, mehrere Städte. Läuft jede Lösung mit Infektion ins Gleichgewicht mit Infektion? Die Antwort ist nach dieser Rechnung **nein**.
+Offen war (`../SATZ.md`, Abschnitt 1, letzte Zeile): R0 > 1, beliebige positive Sterberaten, mehrere Städte. Läuft jede Lösung mit Infektion ins Gleichgewicht mit Infektion? Die Antwort ist **nein**: Nicht **jede** Lösung tut das. Ob es **fast jede** tut, ist damit nicht entschieden.
 
 **Satz G.** Das Netz aus Abschnitt 3 mit **ε = 10⁻²⁰** besteht aus 400 offenen Städten. Alle Raten sind feste positive rationale Zahlen, das Netz ist irreduzibel, und R0 > 1. Es hat eine positive, periodische, nicht konstante Lösung. Diese Lösung läuft nicht ins Gleichgewicht.
 
@@ -15,16 +18,27 @@ Das Netz ist ein Ring aus 200 gleichen Paaren (M, C). Jede Stadt wird nur von ih
 |---|---|
 | Welle im Grenzmodell (ε = 0) | rechnergestützter Beweis mit Fehlerschranken, `limit_proof.py`, Abschnitt 4 |
 | Von dort zum echten Modell mit ε = 10⁻²⁰ | Beweis von Hand, Zahlen mit `explicit_rates.py` eingesetzt, Abschnitt 5 |
-| Beispiele mit milderen festen Raten (ε = 10⁻⁶; 400 Paare) | **Numerik, kein Beweis**, Abschnitt 6 |
+| Beispiele mit milderen festen Raten (ε = 10⁻⁶; 400 Paare) | **Numerik, kein Beweis**, Abschnitt 6, nachgerechnet in Pull Request 138 |
 
-Abschnitt 4 des Protokolls verlangt exakte Parameter, einen strengen Nachweis und zwei unabhängig geschriebene Programme. Das zweite Programm liegt mit dem Prüfbericht vor (Intervallrechnung, `pruefungen/code/pr-135/`). Den Status ändert der Koordinator, bis dahin bleibt er **behauptet**.
+Abschnitt 4 des Protokolls verlangt exakte Parameter, einen strengen Nachweis und zwei unabhängig geschriebene Programme. Für Satz G liegt beides vor. Das zweite Programm gehört zum Prüfbericht (Intervallrechnung, `pruefungen/code/pr-135/`).
 
 **Was nicht widerlegt ist.**
 - Die Vermutung von Gatti und Como: Dort sterben und kommen keine Menschen dazu.
 - Der Hauptsatz und Satz 3 und 4 (Bedingungen (K), (B), (Z)): Dort muss **jede** Stadt eine Bedingung erfüllen. Die Städte C erfüllen (K) und (Z). Die Städte M erfüllen **keine**: Im Netz aus Satz G ist dort a = 10²⁰, 2q₁ ≈ 8·10⁻¹⁹, und F\* ≈ 1,25·10³⁸ liegt weit über der Schranke von (B), etwa 2·10²⁰. Zahlen für das mildere Beispiel in Abschnitt 6.
-- Satz 2: Das Gleichgewicht ist trotzdem stabil. Kleine Störungen klingen ab, nur große Wellen nicht.
+- Satz 2: Das Gleichgewicht ist stabil, auch in diesen Netzen. Wer nahe am Gleichgewicht startet, bleibt in seiner Nähe.
+- „**Fast jede** Lösung mit Infektion läuft ins Gleichgewicht.“ Satz G liefert **eine** genau getroffene Lösung, die es nicht tut (und ihre zeitlichen Verschiebungen). Er sagt nichts darüber, was nahe Starts tun.
 
-Die Raten sind medizinisch sinnlos. Eine Stadt ohne Infektion hat hier 1 Einwohner (Normierung). Im Gleichgewicht aus Satz G hat M etwa 1,3·10¹⁸ Infizierte und C etwa 10⁻⁶⁰, das Gewicht W(M von C) ist etwa 10⁹⁸. In den mildesten gerechneten Beispielen sterben Empfängliche in M über zwei Millionen Mal so schnell wie Infizierte und Immune, in Satz G noch viel schneller. Der Satz sagt nur: Für **alle** positiven Raten gilt die Konvergenz nicht. Wo zwischen den bewiesenen Bedingungen und solchen Raten die Grenze liegt, bleibt offen.
+**Ist die Welle stabil?** Satz G sagt dazu nichts.
+- *Milderes Beispiel, 800 Städte:* **nein**, nach der Rechnung aus Pull Request 138 (Numerik). Kleine Abweichungen von der Welle wachsen je Umlauf um etwa 18 %. In allen dort gerechneten Läufen verschwand die Welle nach einer Störung, und alles lief ins Gleichgewicht. In der Wirklichkeit und in gewöhnlichen Simulationen sähe man sie also nicht auf Dauer.
+- *Beispiel aus Satz G, 400 Städte, ε = 10⁻²⁰:* **nicht gerechnet**. Im Grenzmodell (ε = 0, gleiche m, c und n) ist die Welle nach Pull Request 138 numerisch instabil. Für ε = 10⁻²⁰ ist dasselbe zu erwarten, aber nicht gezeigt.
+
+Die Raten sind medizinisch sinnlos. Eine Stadt ohne Infektion hat hier 1 Einwohner (Normierung). Im Gleichgewicht aus Satz G hat M etwa 1,3·10¹⁸ Infizierte und C etwa 10⁻⁶⁰, das Gewicht W(M von C) ist etwa 10⁹⁸. In den mildesten gerechneten Beispielen sterben Empfängliche in M über zwei Millionen Mal so schnell wie Infizierte und Immune, in Satz G noch viel schneller. Der Satz sagt nur: Für beliebige positive Raten konvergiert nicht jeder Verlauf. Wo zwischen den bewiesenen Bedingungen und solchen Raten die Grenze liegt, bleibt offen.
+
+**Verwandte Arbeiten** (nach der Literaturnotiz aus Pull Request 137).
+- Li, Song, Zhang und Zhou, „Time-periodic solutions of an SIS epidemic model“, [arXiv 2610.29062](https://arxiv.org/abs/2610.29062), Oktober 2026, Vorabdruck. Dort schwingt ein SIS-Modell mit ortsabhängigen, zeitlich konstanten Raten. Dass Unterschiede zwischen Orten allein das Einpendeln verhindern können, ist als Gedanke also nicht neu.
+  Die Unterschiede: Dort wandern Menschen, es gibt keine Immunität, keine Geburten und Todesfälle und eine andere Ansteckungsformel. Die Schwingung entsteht dort klein am instabil werdenden Gleichgewicht. Hier bleibt das Gleichgewicht stabil, und die Welle ist groß. Keine der beiden Aussagen folgt erkennbar aus der anderen.
+- Schwingungen durch Verzögerung, etwa durch eine feste Immunitätsdauer, sind seit Jahrzehnten bekannt (Hethcote, Stech, van den Driessche 1981). Hier gibt es keine Verzögerung.
+- Die offene Frage von Lin und So (1990, 1993) wird **nicht** beantwortet. Dort hat jede Gruppe nur eine Sterberate.
 
 ## 2. Umrechnung
 
@@ -161,6 +175,8 @@ Also ist X ↦ X − 𝒜(𝓕(X) − G(X)) dort eine Kontraktion, und (5) hat i
 
 ## 6. Beispiele mit festen Raten: Numerik, kein Beweis
 
+Nachgerechnet mit eigenen Programmen in `pruefungen/pr-135-numerik.md` (Pull Request 138): Raten und Welle bestätigt, mit zwei verschiedenen Verfahren. Die Welle in (b) ist instabil.
+
 **(a) Raten aus Abschnitt 3 mit größerem ε** (hier γ = δ in M, sonst gleich; `wave.py eps`, `results/eps.txt`): Für ε = 10⁻⁷ bis 10⁻⁵ findet das Newton-Verfahren die Welle im vollen Modell mit Restfehler unter 10⁻¹⁰. Der Abstand zur Grenzwelle schrumpft etwa wie ε, die Periode geht gegen 1,000047. Bei ε = 3·10⁻⁵ findet es keine mehr. Raten und Startwerte für ε = 10⁻⁶: `results/rates_eps1e-6.txt` (μI und μR von M nur auf etwa 5 Stellen, Auslöschung) und `results/start_eps1e-6.csv`.
 
 **(b) Mildere Raten, 400 Paare** (800 Städte, `results/mild_n400.npz`). Periode 1, R0 = 29,7. Diese Raten entstanden durch schrittweises Abmildern mit einem Suchprogramm, das hier nicht liegt. Zum Nachrechnen genügen die Dateien:
@@ -174,9 +190,9 @@ Das direkte Lösen der Periodengleichung auf Gittern mit 251, 351 und 501 Punkte
 
 W: M wird von C mit 1,14273590·10¹³ angesteckt, C von M mit 0,00337053293. (`conditions.py`, `simulate.py`.)
 
-*Direkte Simulation aller 800 Städte* im ursprünglichen Modell (`simulate.py`, eigener Löser ohne Annahme über Wellen). Start auf der Welle: Über drei Perioden bleiben Kleinst- und Größtwert von ln(y/y\*) bei −2,293 und 0,408 und das Maß H bei 0,18154. Halbe Schrittweite bis t = 1,5: ebenso. Längere Läufe fehlen.
+*Direkte Simulation aller 800 Städte* im ursprünglichen Modell (`simulate.py`, eigener Löser ohne Annahme über Wellen). Start auf der Welle: Über drei Perioden bleiben Kleinst- und Größtwert von ln(y/y\*) bei −2,293 und 0,408 und das Maß H bei 0,18154. Halbe Schrittweite bis t = 1,5: ebenso. In längeren Läufen (Pull Request 138) bricht auch dieser Start nach etwa 116 bis 153 Umläufen ab und läuft ins Gleichgewicht, umso später, je genauer gerechnet wird. Das passt zu einer echten, aber instabilen periodischen Lösung.
 
-**Vorsicht bei Nachrechnungen durch Simulation.** Die Welle zieht nicht alles an. Starts mit 3 % Zufallsstörung oder mit deutlich kleinerer Welle verloren in unseren Läufen rasch an Höhe, bei 1 % Störung sank H in drei Perioden von 0,18 auf 0,16 (`results/sim_n400_noise1e-2.txt`, die übrigen Läufe sind nicht abgelegt). Ob sie nahe Starts anzieht, ist offen. Dass eine gestörte Simulation abklingt, widerlegt die Welle also nicht. Aussagekräftig ist es, die Periodengleichung in Abschnitt 2 direkt zu lösen, ergänzt durch Starts genau auf der Welle mit mehreren Schrittweiten. Als Kontrolle: Erfüllt auch M die Bedingung (Z), darf es nach `../DOPPELT.md` keine Welle geben.
+**Vorsicht bei Nachrechnungen durch Simulation.** Die Welle ist instabil: Eine kleine Abweichung wächst je Umlauf um den Faktor 1,178 (Pull Request 138). Starts mit 3 % Zufallsstörung oder mit deutlich kleinerer Welle verloren in unseren Läufen rasch an Höhe, bei 1 % Störung sank H in drei Perioden von 0,18 auf 0,16 (`results/sim_n400_noise1e-2.txt`, die übrigen Läufe sind nicht abgelegt). Dass eine gestörte Simulation abklingt, widerlegt die Welle also nicht. Aussagekräftig ist es, die Periodengleichung in Abschnitt 2 direkt zu lösen, ergänzt durch Starts genau auf der Welle mit mehreren Schrittweiten. Als Kontrolle: Erfüllt auch M die Bedingung (Z), darf es nach `../DOPPELT.md` keine Welle geben.
 
 ## 7. Dateien
 
@@ -199,4 +215,5 @@ Benötigt: Python 3, numpy, scipy, mpmath.
 3. ε = 10⁻²⁰ ist kaum optimiert. Bei 10⁻¹⁹ reichen die Schranken schon nicht mehr. Die Numerik findet die Welle bis 10⁻⁵.
 4. Benutzt, nicht bewiesen: die bekannten Fixpunktsätze von Banach und Schauder und der Satz von Arzelà-Ascoli. Der Prüfer hat ihre Anwendung geprüft.
 5. **Lean:** eine vorläufige Einschätzung steht in `versuche/gegenbeispiel-einfacher.md`.
-6. 200 Paare sind nicht als kleinste Zahl gezeigt. Mit dieser Sorte Welle fanden wir numerisch nichts unter etwa 170 Paaren. Andere Netze sind kaum untersucht.
+6. Ob die Welle aus Satz G instabil ist, ist nicht gerechnet (Abschnitt 1). Nicht untersucht ist auch, ob es andere, vielleicht stabile Wellen gibt.
+7. 200 Paare sind nicht als kleinste Zahl gezeigt. Mit dieser Sorte Welle fanden wir numerisch nichts unter etwa 170 Paaren. Andere Netze sind kaum untersucht.
