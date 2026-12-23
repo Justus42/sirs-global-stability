@@ -1,17 +1,18 @@
-# Impfen macht keine Wellen, wenn der Schutz nach Infektion allein keine macht
+# Impfen macht das Gleichgewicht nicht instabil, wenn der Schutz nach Infektion allein es nicht tut
 
-Stand 23.12.2026, Claude Opus 5.6. **Status: behauptet, nicht geprüft.** Handbeweis und ein exaktes Beispiel, kein Lean. Kein Mathematiker hat das geprüft.
+Stand 23.12.2026, Claude Opus 5.6. **Status: behauptet.** Handbeweis und exakte Beispiele, kein Lean. Eine andere Sitzung hat eine frühere Fassung geprüft und die drei Sätze für richtig befunden (`pruefungen/pr-163.md`), Text und Beispiel zu Satz 3 sind danach geändert. Kein Mathematiker hat das geprüft.
 Ob es neu ist, ist offen (Abschnitt 7). Hintergrund, Quellen und Zahlen zu Krankheiten: `BERICHT.md`.
 
 ## 1. Aussage im Klartext
 
-**Satz 1 (eine Stadt).** Man betrachtet, wie lange der Schutz nach einer Infektion bei verschiedenen Menschen hält. Ist diese Schutzkurve so, dass ohne Impfung bei keinem R0 Wellen von selbst entstehen
-(genau: Bedingung (B) unten), dann entstehen auch mit Impfung keine. Das gilt für jede Impfrate, jede Schutzkurve der Impfung und jedes R0, bei dem die Infektion trotz Impfung bleibt.
+**Satz 1 (eine Stadt).** Man betrachtet, wie lange der Schutz nach einer Infektion bei verschiedenen Menschen hält. Macht diese Schutzkurve das Gleichgewicht mit Infektion ohne Impfung bei keinem R0 instabil
+(genau: Bedingung (B) unten), dann ist es auch mit Impfung stabil. Das gilt für jede Impfrate, jede Schutzkurve der Impfung und jedes R0, bei dem die Infektion trotz Impfung bleibt.
 Kleine Störungen klingen ab, die Zahl der Infizierten geht auf ihren festen Wert zurück.
 
-**Satz 2 (mehrere Städte).** Dasselbe gilt für beliebig viele Städte mit beliebigen Ansteckungsraten dazwischen, wenn in jeder Stadt zusätzlich die Schutzkurve der Impfung die entsprechende Bedingung (B_v) erfüllt.
+**Satz 2 (mehrere Städte).** Für beliebig viele Städte mit beliebigen Ansteckungsraten dazwischen ist das Gleichgewicht ebenso stabil, wenn in jeder Stadt (B) gilt und zusätzlich die Impfung die Bedingung (B_v) erfüllt.
+**Anders als in Satz 1 gilt das nicht für jede Impfrate:** (B_v) enthält die Rate. Dieselbe Schutzkurve kann sie bei kleiner Rate erfüllen und bei großer verletzen.
 
-**Satz 3 (Gegenstück).** Ohne (B) kann Impfen Wellen auslösen. In einem Beispiel mit R0 = 2 ist das Gleichgewicht ohne Impfung stabil, bei mittlerer Impfrate instabil und bei hoher wieder stabil.
+**Satz 3 (Gegenstück).** Ohne (B) kann Impfen das Gleichgewicht instabil machen. In einem Beispiel mit R0 = 3 ist das Gleichgewicht ohne Impfung stabil, bei mittlerer Impfrate instabil und bei hoher wieder stabil.
 
 **Was vorausgesetzt ist**
 
@@ -21,7 +22,7 @@ Kleine Störungen klingen ab, die Zahl der Infizierten geht auf ihren festen Wer
 4. Geimpft werden **nur Empfängliche**, mit fester Rate je Kopf. Wer noch geschützt ist, wird nicht aufgefrischt.
 5. Die Aussage ist **lokal**: Sie betrifft kleine Störungen des Gleichgewichts. Über große Störungen sagt sie nichts.
 
-**Was nicht behauptet ist:** nichts zu Latenzzeit, zu Auffrischimpfungen für noch Geschützte (Impfart B in `BERICHT.md`), zu Impfkampagnen mit festen Terminen. Satz 3 zeigt Instabilität. Dass daraus Dauerwellen werden, zeigt nur die Simulation.
+**Was nicht behauptet ist:** nichts zu Latenzzeit, zu Auffrischimpfungen für noch Geschützte (Impfart B in `BERICHT.md`), zu Impfkampagnen mit festen Terminen. Nichts zu Dauerwellen: Auch neben einem stabilen Gleichgewicht kann es Wellen geben, die erst ein größerer Ausbruch auslöst (Abschnitt 6). Satz 3 handelt nur vom Gleichgewicht.
 
 **Wann (B) gilt:** immer, wenn der Schutz am Anfang am schnellsten verloren geht und dann immer langsamer (konvexe Kurve, etwa exponentiell). Ebenso bei Gamma-verteilter Dauer mit Standardabweichung ab 71 % des Mittelwerts.
 (B) scheitert, wenn fast alle den Schutz etwa gleichzeitig verlieren und er lange hält.
@@ -47,7 +48,7 @@ Für Re z ≥ 0 sei P̂(z) = ∫_0^∞ P(t)e^{−zt}dt, ebenso P̂_v, und D(z) =
 
 Ist X die zufällige Schutzdauer, so ist ∫P(t)cos(ωt)dt = E sin(ωX)/ω. (B) heißt also: E sin(ωX) > −ω für alle ω > 0.
 
-**(B) und „keine Wellen ohne Impfung“.** Für p = 0 ist nach `../immunstufen/SATZ.md`, Satz 3 (Beweis von Teil 1, 2 und 4), das Gleichgewicht bei jedem R0 > 1 stabil, wenn (B) gilt. Ist die linke Seite von (B) für ein ω negativ, gibt es ein R0 mit instabilem Gleichgewicht.
+**(B) und „stabil ohne Impfung bei jedem R0“.** Für p = 0 ist nach `../immunstufen/SATZ.md`, Satz 3 (Beweis von Teil 1, 2 und 4), das Gleichgewicht bei jedem R0 > 1 stabil, wenn (B) gilt. Ist die linke Seite von (B) für ein ω negativ, gibt es ein R0 mit instabilem Gleichgewicht.
 Offen bleibt nur der Grenzfall, dass ihr Minimum genau 0 ist. Die Sätze 1 und 2 hier brauchen das nicht, sie benutzen nur (B) selbst.
 
 ## 3. Zwei Hilfsaussagen
@@ -120,31 +121,36 @@ Damit ist der Betrag der Klammer in (4) > γ_k. Sei r = max_k |ŷ_k|/i_k* > 0, a
 Der Übergang zur vollen Gleichung geht wie in Schritt 3, mit Matrizen: Die zugehörige Determinante hat nach (4) keine Nullstelle in Re z ≥ 0, und dafür gelten dieselben beiden Sätze. ∎
 
 Ohne Impfung ist das Satz 4 in `../immunstufen/SATZ.md`, von dort stammt auch der Schluss mit dem Maximum. Neu gegenüber dem Repo ist die Impfung.
-Offen ist, ob (B_v) in Netzen nötig ist. Der Beweis braucht nur Re(D_k/V_k) > 0. Für eine Stadt ist (B_v) nicht nötig (Satz 1).
+Für eine Stadt ist (B_v) nicht nötig (Satz 1). In Netzen lässt es sich nicht einfach streichen: Der Prüfbericht gibt in Abschnitt 5 ein exaktes Gegenbeispiel mit vier Städten im Ring. Der Beweis hier braucht nur Re(D_k/V_k) > 0.
 
 **Folgerung.** Sind alle Schutzkurven nach Infektion und Impfung konvex, gelten (B) und (B_v) immer: Für konvexe, fallende, integrierbare P ist ∫P cos(ωt)dt ≥ 0 (bekannt, Pólya).
 Bei Gamma-verteilter Dauer mit Form κ und Skala τ ist ∫P cos(ωt)dt = (1 + ω²τ²)^{−κ/2} sin(κ arctan ωτ)/ω. Für κ ≤ 2 bleibt der Winkel unter 180°, der Ausdruck ist positiv. κ ≤ 2 heißt Standardabweichung ≥ 1/√2 des Mittelwerts.
 
 ## 6. Satz 3: das exakte Beispiel
 
-**Satz 3.** Sei R0 = 2. Der Schutz nach Infektion und nach Impfung durchlaufe zehn gleiche Stufen von im Mittel je 5 Zeiteinheiten (Mittel 50, Streuung 1/√10 ≈ 32 %). Die Zahl der Nullstellen von (2) mit positivem Realteil ist
+**Satz 3.** Sei R0 = 3. Der Schutz nach Infektion und nach Impfung durchlaufe 16 gleiche Stufen von im Mittel je 13/4 Zeiteinheiten (Mittel 52, Streuung 1/4). Die Zahl der Nullstellen von (2) mit positivem Realteil ist
 
 | Impfrate p | Gleichgewicht i* | Nullstellen rechts | Gleichgewicht |
 |---|---|---|---|
-| 0 | 1/102 ≈ 0,98 % | 0 | stabil |
-| 1/200 | 1/136 ≈ 0,74 % | 2 | **instabil** |
-| 9/500 | 1/1020 ≈ 0,10 % | 0 | stabil |
+| 0 | 2/159 ≈ 1,26 % | 0 | stabil |
+| 1/43 | 34/6837 ≈ 0,50 % | 2 | **instabil** |
+| 1/28 | 1/1113 ≈ 0,09 % | 0 | stabil |
 
-*Beweis durch exakte Rechnung* (`exact_example.py`, nur Brüche). Das Modell ist hier ein System von Differentialgleichungen. Sein charakteristisches Polynom vom Grad 11 wird auf zwei Wegen bestimmt, aus (2) und aus der Jacobi-Matrix. Beide stimmen genau überein.
+„Stabil“ und „instabil“ meinen kleine Störungen dieses Gleichgewichts, sonst nichts.
+
+*Beweis durch exakte Rechnung* (`exact_example.py`, nur Brüche). Das Modell ist hier ein System von Differentialgleichungen. Sein charakteristisches Polynom vom Grad 17 wird auf zwei Wegen bestimmt, aus (2) und aus der Jacobi-Matrix. Beide stimmen genau überein.
 Das Routh-Schema zählt die Nullstellen rechts, kein Eintrag der ersten Spalte ist null, also liegt auch keine auf der imaginären Achse. Stabilität und Instabilität der vollen Gleichung folgen aus dem üblichen Satz über die Linearisierung. ∎
 
-- **In Zahlen:** Bei 7 Tagen Ansteckungsdauer hält der Schutz im Mittel 350 Tage. p = 1/200 sind rund 13 Impfungen je 100 Personen und Jahr, p = 9/500 rund 47.
-- **Simulation (nur Hinweis, `sharpness.py`):** Bei p = 1/200 entstehen Dauerwellen alle 72 Zeiteinheiten, mit im Mittel 0,73 %, im Gipfel 6,3 % und im Tal 0,00025 % Infizierten. Ohne Impfung sind es konstant 0,98 %. Ein Tal so tief würde eine kleinere Stadt kaum überstehen.
+**Was die Simulation dazu zeigt (nur Hinweis, `starts.py`).** Bei 7 Tagen Ansteckungsdauer hält der Schutz im Mittel ein Jahr. p = 1/43 sind rund 40 Impfungen je 100 Personen und Jahr, p = 1/28 rund 62.
+Aus je 200 sehr verschiedenen Starts wurde es ohne Impfung und bei p = 1/28 immer ruhig, bei p = 1/43 entstand immer dieselbe Dauerwelle: Periode 65 Zeiteinheiten, Gipfel 3,1 %, Tal 0,004 %.
+
+**Warnung: Aus Satz 3 allein folgt nicht, dass Impfen Wellen auslöst.** Das frühere Beispiel hier (R0 = 2, 10 Stufen, Mittel 50, p = 0, 1/200, 9/500) hat dieselbe exakte Zählung 0, 2, 0. Dort gibt es aber nach einem Ausbruch schon ohne Impfung Dauerwellen, mit Gipfel 11,9 %,
+und Impfen mit p = 1/200 senkt ihn auf 6,3 %. Der Prüfer hat das gefunden, die Nachrechnung bestätigt es (59 von 60 Starts).
 
 ## 7. Einordnung
 
 - **Der Beweis ist sehr kurz.** Schritt 2 ist eine Zeile. Es ist gut möglich, dass die Regel Fachleuten bekannt ist oder als Übungsaufgabe gilt. Gefunden habe ich sie nicht, auch nicht bei einer weiteren gezielten Suche (alphaXiv, 23.12.2026).
   Nicht lesbar war [Nakata u. a. 2014](https://doi.org/10.55937/sut/1424972727), das eine hinreichende Bedingung ohne Impfung enthält. MathSciNet, zbMATH und Google Scholar sind für diese Frage nicht durchsucht.
 - **Benutzt, nicht bewiesen:** Poisson-Darstellung beschränkter harmonischer Funktionen, Paley-Wiener und Grossman-Miller für Volterra-Gleichungen (Lehrbuch: Gripenberg, Londen, Staffans, Volterra Integral and Functional Equations, 1990, aus dem Gedächtnis zitiert, nicht nachgeschlagen), Routh-Schema, Satz von Pólya.
-- **Änderung gegenüber der Skizze in PR 163:** Der frühere Weg über Winkel und ein wanderndes F ist überflüssig. Die Netz-Aussage war dort nur vermutet, hier steht ein Beweis.
+- **Änderung gegenüber der Skizze in PR 163:** Der frühere Weg über Winkel und ein wanderndes F ist überflüssig. Die Netz-Aussage war dort nur vermutet, hier steht ein Beweis. Das Beispiel zu Satz 3 ist nach der Prüfung ersetzt.
 - **Numerische Gegenprobe (Hinweis, kein Beleg):** Satz 1: 10.268 Zufallsfälle, keine Ausnahme. Satz 2: 483 Fälle, keine Ausnahme (`results/theorem_check.txt`). Verletzt eine Gamma-Kurve (B), fand sich in 300 von 300 Zufallsfällen ein R0 mit Instabilität ohne Impfung (`results/sharpness.txt`).

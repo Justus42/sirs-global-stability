@@ -1,3 +1,6 @@
-p = 0 | infected share 1/102 | roots in the right half-plane: 0
-p = 1/200 | infected share 1/136 | roots in the right half-plane: 2
-p = 9/500 | infected share 1/1020 | roots in the right half-plane: 0
+main   p = 0 | infected share 2/159 | roots in the right half-plane: 0
+main   p = 1/43 | infected share 34/6837 | roots in the right half-plane: 2
+main   p = 1/28 | infected share 1/1113 | roots in the right half-plane: 0
+second p = 0 | infected share 1/102 | roots in the right half-plane: 0
+second p = 1/200 | infected share 1/136 | roots in the right half-plane: 2
+second p = 9/500 | infected share 1/1020 | roots in the right half-plane: 0

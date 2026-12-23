@@ -1,0 +1,36 @@
+T=52 K=100 (CV 0.10) R0=8.2: equilibrium without vaccination stable, unstable for efforts 0.49 to 0.92
+   effort 0.00: calm 12, waves 0, undecided 0 of 12, equilibrium 1.6567 %
+   effort 0.71: calm 0, waves 12, undecided 0 of 12, equilibrium 0.4887 %, wave peaks 6.004 to 6.005 %, lowest trough 2.0e-05 %
+T=52 K=25 (CV 0.20) R0=3: equilibrium without vaccination stable, unstable for efforts 0.34 to 0.85
+   effort 0.00: calm 8, waves 4, undecided 0 of 12, equilibrium 1.2579 %, wave peaks 27.226 to 27.238 %, lowest trough 9.5e-12 %
+   effort 0.59: calm 0, waves 12, undecided 0 of 12, equilibrium 0.5094 %, wave peaks 4.323 to 4.323 %, lowest trough 1.6e-04 %
+T=52 K=11 (CV 0.30) R0=2: equilibrium without vaccination stable, unstable for efforts 0.09 to 0.73
+   effort 0.00: calm 2, waves 10, undecided 0 of 12, equilibrium 0.9434 %, wave peaks 12.633 to 12.636 %, lowest trough 5.4e-07 %
+   effort 0.41: calm 0, waves 12, undecided 0 of 12, equilibrium 0.5566 %, wave peaks 3.976 to 3.978 %, lowest trough 8.5e-04 %
+T=380 K=100 (CV 0.10) R0=3: equilibrium without vaccination stable, unstable for efforts 0.46 to 0.98
+   effort 0.00: calm 7, waves 5, undecided 0 of 12, equilibrium 0.1750 %, wave peaks 28.215 to 30.030 %, lowest trough 5.7e-119 %
+   effort 0.72: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0490 %, wave peaks 2.300 to 2.323 %, lowest trough 7.3e-32 %
+T=380 K=100 (CV 0.10) R0=5: equilibrium without vaccination stable, unstable for efforts 0.8300000000000001 to 0.98
+   effort 0.00: calm 8, waves 4, undecided 0 of 12, equilibrium 0.2100 %, wave peaks 45.575 to 46.326 %, lowest trough 1.0e-125 %
+   effort 0.91: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0199 %, wave peaks 0.525 to 0.526 %, lowest trough 5.6e-16 %
+T=380 K=100 (CV 0.10) R0=8.2: equilibrium without vaccination stable, unstable for efforts 0.93 to 0.99
+   effort 0.00: calm 12, waves 0, undecided 0 of 12, equilibrium 0.2305 %
+   effort 0.96: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0092 %, wave peaks 0.139 to 0.139 %, lowest trough 2.0e-08 %
+T=380 K=25 (CV 0.20) R0=2: equilibrium without vaccination stable, unstable for efforts 0.81 to 0.97
+   effort 0.00: calm 7, waves 5, undecided 0 of 12, equilibrium 0.1312 %, wave peaks 14.997 to 15.126 %, lowest trough 2.1e-76 %
+   effort 0.89: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0144 %, wave peaks 0.165 to 0.165 %, lowest trough 3.4e-08 %
+T=380 K=25 (CV 0.20) R0=3: equilibrium without vaccination stable, unstable for efforts 0.91 to 0.97
+   effort 0.00: calm 9, waves 3, undecided 0 of 12, equilibrium 0.1750 %, wave peaks 25.806 to 26.098 %, lowest trough 5.8e-80 %
+   effort 0.94: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0105 %, wave peaks 0.095 to 0.095 %, lowest trough 2.1e-06 %
+T=380 K=11 (CV 0.30) R0=1.28: equilibrium without vaccination stable, unstable for efforts 0.48 to 0.92
+   effort 0.00: calm 4, waves 8, undecided 0 of 12, equilibrium 0.0574 %, wave peaks 2.471 to 2.484 %, lowest trough 1.4e-27 %
+   effort 0.70: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0172 %, wave peaks 0.205 to 0.205 %, lowest trough 2.2e-08 %
+T=380 K=11 (CV 0.30) R0=2: equilibrium without vaccination stable, unstable for efforts 0.88 to 0.96
+   effort 0.00: calm 9, waves 3, undecided 0 of 12, equilibrium 0.1312 %, wave peaks 11.971 to 12.262 %, lowest trough 1.6e-50 %
+   effort 0.92: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0105 %, wave peaks 0.068 to 0.068 %, lowest trough 4.1e-05 %
+T=380 K=6 (CV 0.41) R0=1.28: equilibrium without vaccination stable, unstable for efforts 0.4 to 0.88
+   effort 0.00: calm 4, waves 8, undecided 0 of 12, equilibrium 0.0574 %, wave peaks 2.011 to 2.013 %, lowest trough 1.1e-19 %
+   effort 0.64: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0207 %, wave peaks 0.236 to 0.236 %, lowest trough 2.6e-07 %
+T=380 K=4 (CV 0.50) R0=1.28: equilibrium without vaccination stable, unstable for efforts 0.35000000000000003 to 0.78
+   effort 0.00: calm 4, waves 8, undecided 0 of 12, equilibrium 0.0574 %, wave peaks 1.037 to 1.038 %, lowest trough 3.1e-09 %
+   effort 0.57: calm 0, waves 12, undecided 0 of 12, equilibrium 0.0250 %, wave peaks 0.176 to 0.176 %, lowest trough 1.0e-04 %

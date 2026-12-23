@@ -1,24 +1,29 @@
 """Exact example: moderate vaccination destabilises, strong vaccination stabilises again.  Rational arithmetic only.
 
-One city, R0 = 2, infectious period 1, protection = 10 equal stages of mean 5 (mean 50, coefficient of variation
-1/sqrt(10)), the same protection after infection and after vaccination.  Susceptibles are vaccinated at rate p.
+Statement about the EQUILIBRIUM only.  One city, infectious period 1, protection in equal stages, the same after
+infection and after vaccination.  Susceptibles are vaccinated at rate p.
+Main example: R0 = 3, 16 stages of mean 13/4 (mean 52, coefficient of variation 1/4).
+Second example: R0 = 2, 10 stages of mean 5 (mean 50); there starts.py finds waves even without vaccination.
 Two routes: (a) characteristic polynomial from the function H of SATZ.md, (b) Jacobian of the differential
 equations, characteristic polynomial by Faddeev-LeVerrier.  Roots in Re z > 0 are counted by the Routh array."""
 from fractions import Fraction as Q
 from math import comb
 
-K, TAU, R0 = 10, Q(5), Q(2)
-T = K * TAU
+MAIN = 16, Q(13, 4), Q(3)
+SECOND = 10, Q(5), Q(2)
 
 
-def equilibrium(p):
+def equilibrium(ex, p):
+    K, TAU, R0 = ex
+    T = K * TAU
     i = (1 - 1 / R0 - p * T / R0) / (1 + T)
     return 1 / R0, i, [TAU * (i + p / R0)] * K
 
 
-def poly_H(p):
+def poly_H(ex, p):
     """(1 + tau z)^K H(z), highest degree first."""
-    F = R0 * equilibrium(p)[1]
+    K, TAU, R0 = ex
+    F = R0 * equilibrium(ex, p)[1]
     a = [comb(K, j) * TAU**j for j in range(K + 1)]     # (1 + tau z)^K
     b = a[1:] + [Q(0)]                                  # ((1 + tau z)^K - 1)/z
     c = [Q(0)] * (K + 2)
@@ -28,9 +33,10 @@ def poly_H(p):
     return c[::-1]
 
 
-def poly_jacobian(p):
+def poly_jacobian(ex, p):
     """States i, r_1..r_K; s = 1 - i - sum r."""
-    s, i, r = equilibrium(p)
+    K, TAU, R0 = ex
+    s, i, r = equilibrium(ex, p)
     n = K + 1
     assert s > 0 and i > 0 and s + i + sum(r) == 1 and R0 * s == 1
     assert i + p * s == r[0] / TAU
@@ -65,9 +71,10 @@ if __name__ == "__main__":
     # controls of the root count: (z+1)(z+2)(z+3) and (z^2-z+1)(z+1)(z+2)
     assert right_half_plane_roots([Q(v) for v in (1, 6, 11, 6)]) == 0
     assert right_half_plane_roots([Q(v) for v in (1, 2, 0, 1, 2)]) == 2
-    for p, want in ((Q(0), 0), (Q(1, 200), 2), (Q(9, 500), 0)):
-        a, b = poly_H(p), poly_jacobian(p)
-        assert [v / a[0] for v in a] == b               # both routes give the same polynomial
-        n = right_half_plane_roots(b)
-        assert n == want
-        print("p =", p, "| infected share", equilibrium(p)[1], "| roots in the right half-plane:", n)
+    for name, ex, rates in (("main  ", MAIN, (Q(0), Q(1, 43), Q(1, 28))), ("second", SECOND, (Q(0), Q(1, 200), Q(9, 500)))):
+        for p, want in zip(rates, (0, 2, 0)):
+            a, b = poly_H(ex, p), poly_jacobian(ex, p)
+            assert [v / a[0] for v in a] == b           # both routes give the same polynomial
+            n = right_half_plane_roots(b)
+            assert n == want
+            print(name, "p =", p, "| infected share", equilibrium(ex, p)[1], "| roots in the right half-plane:", n)

@@ -1,0 +1,36 @@
+covid     SIR                        G=  39 R0=8.20 | no vaccination   8.9 % | largest with vaccination  14.0 % at 0.78 of the elimination rate
+covid     SIR                        G=  52 R0=8.20 | no vaccination   8.0 % | largest with vaccination  14.3 % at 0.83 of the elimination rate
+covid     SIR                        G= 167 R0=8.20 | no vaccination   5.2 % | largest with vaccination  14.9 % at 0.95 of the elimination rate
+covid     latent period 0.5          G=  39 R0=8.20 | no vaccination  11.3 % | largest with vaccination  14.2 % at 0.66 of the elimination rate
+covid     latent period 0.5          G=  52 R0=8.20 | no vaccination  10.1 % | largest with vaccination  14.4 % at 0.74 of the elimination rate
+covid     latent period 0.5          G= 167 R0=8.20 | no vaccination   6.4 % | largest with vaccination  14.7 % at 0.91 of the elimination rate
+covid     latent 0.5, narrow         G=  39 R0=8.20 | no vaccination  10.6 % | largest with vaccination  14.3 % at 0.74 of the elimination rate
+covid     latent 0.5, narrow         G=  52 R0=8.20 | no vaccination   9.8 % | largest with vaccination  14.4 % at 0.83 of the elimination rate
+covid     latent 0.5, narrow         G= 167 R0=8.20 | no vaccination   6.2 % | largest with vaccination  14.8 % at 0.95 of the elimination rate
+covid     narrow infectious period   G=  39 R0=8.20 | no vaccination   8.1 % | largest with vaccination  14.2 % at 0.87 of the elimination rate
+covid     narrow infectious period   G=  52 R0=8.20 | no vaccination   7.2 % | largest with vaccination  14.3 % at 0.91 of the elimination rate
+covid     narrow infectious period   G= 167 R0=8.20 | no vaccination   4.7 % | largest with vaccination  13.7 % at 0.95 of the elimination rate
+influenza SIR                        G= 380 R0=1.28 | no vaccination  22.5 % | largest with vaccination  52.8 % at 0.58 of the elimination rate
+influenza SIR                        G= 380 R0=1.50 | no vaccination  15.7 % | largest with vaccination  46.4 % at 0.83 of the elimination rate
+influenza SIR                        G= 380 R0=2.00 | no vaccination  11.9 % | largest with vaccination  36.6 % at 0.91 of the elimination rate
+influenza SIR                        G= 760 R0=1.28 | no vaccination  13.5 % | largest with vaccination  52.7 % at 0.78 of the elimination rate
+influenza SIR                        G= 760 R0=1.50 | no vaccination  13.0 % | largest with vaccination  46.3 % at 0.91 of the elimination rate
+influenza SIR                        G= 760 R0=2.00 | no vaccination   7.5 % | largest with vaccination  35.3 % at 0.95 of the elimination rate
+influenza latent period 0.5          G= 380 R0=1.28 | no vaccination  54.9 % | largest with vaccination  54.9 % at 0.08 of the elimination rate
+influenza latent period 0.5          G= 380 R0=1.50 | no vaccination  23.4 % | largest with vaccination  47.2 % at 0.70 of the elimination rate
+influenza latent period 0.5          G= 380 R0=2.00 | no vaccination  13.0 % | largest with vaccination  37.3 % at 0.87 of the elimination rate
+influenza latent period 0.5          G= 760 R0=1.28 | no vaccination  25.4 % | largest with vaccination  53.5 % at 0.62 of the elimination rate
+influenza latent period 0.5          G= 760 R0=1.50 | no vaccination  13.8 % | largest with vaccination  46.7 % at 0.87 of the elimination rate
+influenza latent period 0.5          G= 760 R0=2.00 | no vaccination  10.4 % | largest with vaccination  37.4 % at 0.95 of the elimination rate
+influenza latent 0.5, narrow         G= 380 R0=1.28 | no vaccination  56.5 % | largest with vaccination  56.5 % at 0.00 of the elimination rate
+influenza latent 0.5, narrow         G= 380 R0=1.50 | no vaccination  23.4 % | largest with vaccination  47.5 % at 0.78 of the elimination rate
+influenza latent 0.5, narrow         G= 380 R0=2.00 | no vaccination  14.8 % | largest with vaccination  37.8 % at 0.91 of the elimination rate
+influenza latent 0.5, narrow         G= 760 R0=1.28 | no vaccination  16.7 % | largest with vaccination  53.8 % at 0.70 of the elimination rate
+influenza latent 0.5, narrow         G= 760 R0=1.50 | no vaccination  16.4 % | largest with vaccination  46.7 % at 0.91 of the elimination rate
+influenza latent 0.5, narrow         G= 760 R0=2.00 | no vaccination   9.4 % | largest with vaccination  37.0 % at 0.95 of the elimination rate
+influenza narrow infectious period   G= 380 R0=1.28 | no vaccination  25.0 % | largest with vaccination  53.4 % at 0.70 of the elimination rate
+influenza narrow infectious period   G= 380 R0=1.50 | no vaccination  15.8 % | largest with vaccination  46.2 % at 0.91 of the elimination rate
+influenza narrow infectious period   G= 380 R0=2.00 | no vaccination  10.8 % | largest with vaccination  37.4 % at 0.95 of the elimination rate
+influenza narrow infectious period   G= 760 R0=1.28 | no vaccination  17.1 % | largest with vaccination  53.0 % at 0.87 of the elimination rate
+influenza narrow infectious period   G= 760 R0=1.50 | no vaccination  12.0 % | largest with vaccination  46.4 % at 0.95 of the elimination rate
+influenza narrow infectious period   G= 760 R0=2.00 | no vaccination   7.1 % | largest with vaccination  26.4 % at 0.99 of the elimination rate
