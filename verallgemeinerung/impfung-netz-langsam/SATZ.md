@@ -1,6 +1,7 @@
 # Langsame Impfung und zwei Infektionsstadien auf mehreren Städten
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, Suche in `literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md`.
+**Teilweise in Lean:** Der Satz aus Abschnitt 2 für Städte mit (d) oder (e) ist dort bewiesen und geprüft (`lean/SIRS/VaccinatedNetwork/`, Beweisweg in `verallgemeinerung/impfung-netz-langsam-lean/BEWEIS.md`, Prüfung in `pruefungen/pr-160.md`). **Nicht in Lean** sind die älteren Bedingungen aus der Tabelle in `verallgemeinerung/impfung-netz/SATZ.md`, die der Satz hier ebenfalls zulässt. Dieser Teil bleibt behauptet. Der Lean-Beweis geht an mehreren Stellen einen anderen Weg als der Handbeweis unten.
 Eine zweite Sitzung desselben KI-Modells hat den Stand `30be0d6` und dann die Erweiterung (e) am Stand `8e023f1` geprüft und keine Beweislücke gefunden (`pruefungen/pr-153.md`, Pull Request 155). Der Anstoß zu (e) kam vom Prüfer selbst, für Abschnitt 8a wiegt die Prüfung deshalb weniger.
 Danach sind nur seine Textbefunde eingearbeitet, der Beweis ist unverändert. Alle Änderungen stehen in Abschnitt 13.
 Vorgänger: **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`. Was der Beweis daraus benutzt, steht mit Fundstelle dabei.
