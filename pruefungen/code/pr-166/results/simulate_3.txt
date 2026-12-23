@@ -1,0 +1,2 @@
+simulation: 150 networks (start types {2: 61, 0: 52, 1: 37}), not at the equilibrium: 0, needed a longer run: 1
+control, 20 immune stages: distance from the equilibrium at the end 1.08 (not settled expected)
