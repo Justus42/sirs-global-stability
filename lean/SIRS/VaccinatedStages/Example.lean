@@ -7,9 +7,10 @@ public import SIRS.VaccinatedStages.Main
 /-!
 # One city, two infectious stages and vaccination: examples
 
-Two choices of rates that satisfy all assumptions of `conjectureOfSlowSecondStage`, one for each case
-of the proof: `fastVaccination` belongs to `Rates.good_of_fast`, `slowVaccination` to
-`Rates.good_of_slow`. In both examples `γ < βA`, so the sufficient condition `βA < γ` of
+Rates that satisfy all assumptions of `conjecture15`, one choice for each case of the proof:
+`fastVaccination` belongs to `Rates.good_of_fast`, `slowVaccination` to `Rates.good_of_slow`,
+`quickFast` to `Rates.good_of_quick_fast`, `quickSlow` to `Rates.good_of_quick_slow` and `lifelong` to
+`Rates.good_of_lifelong`. In all examples `γ < βA`, so the sufficient condition `βA < γ` of
 arXiv 2109.05122 is not satisfied.
 -/
 
@@ -37,6 +38,39 @@ noncomputable def slowVaccination : Params where
   ν := 1 / 10
   μ := 1 / 50
 
+/-- No recovery from the first stage, fast vaccination. -/
+noncomputable def quickFast : Params where
+  βA := 4
+  βI := 4
+  α := 1
+  κ := 0
+  γ := 2
+  δ := 1
+  ν := 1
+  μ := 0
+
+/-- No recovery from the first stage, no vaccination, births and deaths. -/
+noncomputable def quickSlow : Params where
+  βA := 4
+  βI := 4
+  α := 1
+  κ := 0
+  γ := 2
+  δ := 1
+  ν := 0
+  μ := 1 / 50
+
+/-- Lifelong immunity, births and deaths. -/
+noncomputable def lifelong : Params where
+  βA := 4
+  βI := 4
+  α := 1
+  κ := 1 / 2
+  γ := 2
+  δ := 0
+  ν := 1 / 100
+  μ := 1 / 50
+
 theorem fastVaccination_valid : fastVaccination.Valid := by
   constructor <;> norm_num [fastVaccination]
 
@@ -50,12 +84,22 @@ theorem slowVaccination_R0 : 1 < slowVaccination.R0 := by
   norm_num [Params.R0, Params.x₀, slowVaccination]
 
 theorem fastVaccination_stable : fastVaccination.EndemicGloballyStable :=
-  (conjectureOfSlowSecondStage _ fastVaccination_valid le_rfl).2 (by
-    rw [fastVaccination_R0]; norm_num)
+  (conjecture15 _ fastVaccination_valid).2 (by rw [fastVaccination_R0]; norm_num)
 
 theorem slowVaccination_stable : slowVaccination.EndemicGloballyStable :=
-  (conjectureOfSlowSecondStage _ slowVaccination_valid (by norm_num [slowVaccination])).2
-    slowVaccination_R0
+  (conjecture15 _ slowVaccination_valid).2 slowVaccination_R0
+
+theorem quickFast_stable : quickFast.EndemicGloballyStable :=
+  (conjecture15 _ (by constructor <;> norm_num [quickFast])).2 (by
+    norm_num [Params.R0, Params.x₀, quickFast])
+
+theorem quickSlow_stable : quickSlow.EndemicGloballyStable :=
+  (conjecture15 _ (by constructor <;> norm_num [quickSlow])).2 (by
+    norm_num [Params.R0, Params.x₀, quickSlow])
+
+theorem lifelong_stable : lifelong.EndemicGloballyStable :=
+  (conjecture15 _ (by constructor <;> norm_num [lifelong])).2 (by
+    norm_num [Params.R0, Params.x₀, lifelong])
 
 /-- The second example is not covered by the case of fast vaccination. -/
 theorem slowVaccination_slow :

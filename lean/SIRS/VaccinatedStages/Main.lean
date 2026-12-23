@@ -2,6 +2,9 @@ module
 
 public import SIRS.VaccinatedStages.Dynamics
 public import SIRS.VaccinatedStages.Fast
+public import SIRS.VaccinatedStages.Lifelong
+public import SIRS.VaccinatedStages.QuickFast
+public import SIRS.VaccinatedStages.QuickSlow
 public import SIRS.VaccinatedStages.Slow
 
 @[expose] public section
@@ -9,12 +12,18 @@ public import SIRS.VaccinatedStages.Slow
 /-!
 # One city, two infectious stages and vaccination: the main theorem
 
-`conjectureOfSlowSecondStage` is the statement of `SIRS/VaccinatedStages/Statement.lean`.
+`conjecture15` is the statement of `SIRS/VaccinatedStages/Statement.lean`.
 
-`Rates.good` combines the two cases of `Fast.lean` and `Slow.lean`. The rest of the file translates
-between a solution of the model and the ratios to the equilibrium (`Params.rates`): deaths are added to
-the rates `κ`, `γ`, `ν`, and the time starts when the susceptible fraction is below its value without
-infection.
+`Rates.good` combines the cases.
+
+* `δ = 0`: `Lifelong.lean`.
+* `0 < δ`, `γ ≤ κ`: `Fast.lean` and `Slow.lean`.
+* `0 < δ`, `κ < γ`: `QuickFast.lean` and `QuickSlow.lean`, for vaccination faster and slower than the
+  average recovery, in the units of `Normal.lean`.
+
+The rest of the file translates between a solution of the model and the ratios to the equilibrium
+(`Params.rates`): deaths are added to the rates `κ`, `γ`, `ν`, and the time starts when the susceptible
+fraction is below its value without infection.
 -/
 
 open Set Filter Topology
@@ -40,6 +49,37 @@ theorem Rates.good_of_le {R : Rates} (hR : R.Valid) (hδ : 0 < R.δ) (hκ : R.γ
     have h4 : 0 < (R.γ - R.ν) * (R.α + R.κ - R.ν) :=
       (mul_pos hδ (sub_pos.2 h3)).trans h2
     exact good_of_slow hR hδ hκ (sub_pos.1 (pos_of_mul_pos_left h4 (by linarith))) h2
+
+/-- `κ < γ`, by a change of units. -/
+theorem Rates.good_of_lt {R : Rates} (hR : R.Valid) (hδ : 0 < R.δ) (hκ : R.κ < R.γ) : R.Good := by
+  have hE := hR.E_pos
+  have hY := hR.Y_pos
+  have hr := hR.r_pos
+  have hN : 0 < R.E + R.Y := by positivity
+  obtain ⟨c, hc⟩ : ∃ c, c = (R.α + R.κ) * R.E / (R.E + R.Y) := ⟨_, rfl⟩
+  have hc0 : 0 < c := by rw [hc]; positivity
+  have hcN : c * (R.E + R.Y) = (R.α + R.κ) * R.E := by rw [hc]; field_simp
+  -- `(α + κ) E = γ Y + κ E > κ (E + Y)`
+  have hκc : R.κ < c := by
+    have h1 := mul_lt_mul_of_pos_right hκ hY
+    have h2 := hR.eq_Y
+    exact lt_of_mul_lt_mul_right (by linarith : R.κ * (R.E + R.Y) < c * (R.E + R.Y)) hN.le
+  have h : (R.scale c (R.E + R.Y)).Normal := by
+    refine ⟨hR.scale hc0 hN, div_pos hδ hc0, (div_lt_one hc0).2 hκc, ?_, ?_⟩
+    · simp only [Rates.scale]; field_simp
+    · simp only [Rates.scale]; field_simp; linarith
+  refine Rates.Good.of_scale hR.X_pos hc0 hN ?_
+  rcases le_or_gt 1 (R.scale c (R.E + R.Y)).ν with h1 | h1
+  · exact Rates.good_of_quick_fast h h1
+  · exact Rates.good_of_quick_slow h h1
+
+/-- **`Good` holds for all rates.** -/
+theorem Rates.good {R : Rates} (hR : R.Valid) : R.Good := by
+  rcases hR.δ_nonneg.eq_or_lt with hδ | hδ
+  · exact Rates.good_of_lifelong hR hδ.symm
+  · rcases le_or_gt R.γ R.κ with hκ | hκ
+    · exact Rates.good_of_le hR hδ hκ
+    · exact Rates.good_of_lt hR hδ hκ
 
 variable {P : Params}
 
@@ -349,8 +389,7 @@ theorem endemicGloballyStable : P.EndemicGloballyStable := by
 
 end
 
-/-- **The main theorem**: Conjecture 15 of arXiv 2109.05122 for `γ ≤ κ` and `0 < δ`. -/
-theorem conjectureOfSlowSecondStage : ConjectureOfSlowSecondStage := fun P hP hκ =>
-  ⟨P.hasSolutions hP, endemicGloballyStable hP hκ⟩
+/-- **The main theorem**: Conjecture 15 of arXiv 2109.05122 for all rates. -/
+theorem conjecture15 : Conjecture15 := fun P hP => ⟨P.hasSolutions hP, endemicGloballyStable hP⟩
 
 end SIRS.VaccinatedStages
