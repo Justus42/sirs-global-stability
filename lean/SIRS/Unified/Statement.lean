@@ -47,8 +47,9 @@ structure Params (ι : Type*) where
   μR : ι → ℝ
 
 /-- **Saturation.** The infectiousness `g y` grows with the number `y` of infected people, but at most
-in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` only fixes
-the unit. Examples are `g y = y` and `g y = y / (1 + |y|)`.
+in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` says
+that the initial slope is finite and positive, so `√y` is excluded; the value `1` only fixes the unit.
+Examples are `g y = y` and `g y = y / (1 + |y|)`.
 
 `lipschitz` matters only for `y < 0`, which never occurs in the model; for `y ≥ 0` it follows from the
 other conditions. -/

@@ -1,6 +1,7 @@
 # Beliebig viele Infektionsstadien in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** am Stand `0b5a465` (`pruefungen/pr-054.md`). Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
+Danach kamen in den Lean-Dateien nur Kopfzeilen des Modulsystems dazu, keine Aussage und kein Beweis ist geändert.
 Handbeweis für R0 > 1: `verallgemeinerung/infektionsverlauf/SATZ.md` (Pull Request 46), dort Typ II mit einem Schweregrad (K = 1). Der Fall R0 ≤ 1 fehlte dort und steht unten in Abschnitt 4.
 
 ## 1. Der Satz

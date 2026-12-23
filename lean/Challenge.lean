@@ -7,7 +7,7 @@ public import Mathlib
 
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
 the number of infected people settle, or can it swing forever? For the models below it settles, and one
-number, the basic reproduction number `R0`, decides where. The last theorem shows where this ends.
+number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail.
 
 **The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
 numbers of susceptible, infected and immune people, measured in units of the normal size of the city:
@@ -61,18 +61,18 @@ endemic equilibrium exists, is unique (Corollary 1) and is locally stable (Theor
 with an infection converges to it is what they conjecture from simulations, and prove for `W` of rank one
 with equal recovery rates (Proposition 2).
 
-For one population, corresponding theorems are known. With births and deaths from the disease, and with births also
-for two stages of immunity, global stability is proved by Thieme and van den Driessche (1999, doi
-10.1090/fic/021/38), who describe the cases of one and two stages without births as known (Hethcote 1976;
+For one population, corresponding theorems are known. Thieme and van den Driessche (1999, doi
+10.1090/fic/021/38) prove global stability with births and deaths from the disease, and with births also for two
+stages of immunity. They describe the cases of one and two stages without births as known (Hethcote 1976;
 Stech and Williams 1981, doi 10.1007/BF00275827).
 
 **`three_stages_unstable` is not a new discovery.** That the equilibrium can be unstable and oscillations
 can arise from three stages of immunity on has been known since Hethcote, Stech and van den Driessche (1981,
 doi 10.1137/0140001). The theorem here is a formal proof for one concrete choice of the rates.
 
-For several groups we know proofs only under additional conditions. Luo, Zhang, Teng and Zheng (2021, doi
-10.1016/j.matcom.2020.11.002) study a model with several groups, diffusion, nonlinear incidence and
-temporary immunity. According to the abstract, the endemic steady state is globally asymptotically stable
+For several cities ("groups" in the literature) we know proofs only under additional conditions. Luo, Zhang,
+Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several groups, diffusion,
+nonlinear incidence and temporary immunity. According to the abstract, the endemic steady state is globally asymptotically stable
 when `1 < R0`; the abstract states no further condition. We could not obtain the full text and do not know
 the exact hypotheses. The paper may therefore anticipate `threshold`, in whole or in part. For one city and
 a special case of two stages of infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and
@@ -140,7 +140,7 @@ only for `q = q₀`, and it grows without bound as `q` approaches `0`. -/
 noncomputable def G (q₀ q : ℝ) : ℝ := q - q₀ - q₀ * Real.log (q / q₀)
 
 /-- **`V` is a strict Lyapunov function** for the equilibrium `e` of the model `s' = F s`, on the set `Pos`
-of states in which every group of every city is present:
+of states in which every city has susceptible, infected and immune people:
 
 * `V` is `0` at `e` and positive at every other state in `Pos`;
 * every admissible solution with infection at time `0` is in `Pos` at every time `t > 0`, and there the
@@ -177,8 +177,9 @@ structure Params (ι : Type*) where
   μR : ι → ℝ
 
 /-- **Saturation.** The infectiousness `g y` grows with the number `y` of infected people, but at most
-in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` only fixes
-the unit. Examples are `g y = y` and `g y = y / (1 + |y|)`.
+in proportion to it: `g` increases and `g y / y` decreases (both need not be strict). `slope` says
+that the initial slope is finite and positive, so `√y` is excluded; the value `1` only fixes the unit.
+Examples are `g y = y` and `g y = y / (1 + |y|)`.
 
 `lipschitz` matters only for `y < 0`, which never occurs in the model; for `y ≥ 0` it follows from the
 other conditions. -/
@@ -649,7 +650,7 @@ end Params
 
 end TwoStage
 
-/-- **The threshold theorem with two infectious stages**: any number of cities, all rates may differ between
+/-- **The threshold theorem with two stages of infection**: any number of cities, all rates may differ between
 the cities, no condition beyond `Params.Valid`. -/
 theorem threshold_two_stages (n : ℕ) (P : TwoStage.Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Latency.admissible (Fin n)) P.infected (Latency.diseaseFree (Fin n)) P.R0 := by
@@ -806,8 +807,8 @@ def example₃ : Params := { β := 152, γ := 133, δ₁ := 1, δ₂ := 1, δ₃
 end ImmuneStages.ThreeStages
 
 /-- **With three stages the threshold behaviour can fail.** This phenomenon has been known since Hethcote, Stech
-and van den Driessche (1981); here is a formal proof for one choice of the rates. For the rates `example₃`, `R0 = 152 / 133 > 1` and
-there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
+and van den Driessche (1981); here is a formal proof for one choice of the rates. For the rates `example₃`,
+`R0 = 152 / 133 = 8 / 7 > 1` and there is exactly one equilibrium with infection, but it is not stable: there is a fixed distance such that
 solutions which start arbitrarily close to the equilibrium reach that distance. Hence `ThresholdLaw` is false.
 Nothing is claimed about the size of that distance or about what these solutions do later. -/
 theorem three_stages_unstable :

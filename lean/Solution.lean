@@ -30,7 +30,7 @@ only for `q = q₀`, and it grows without bound as `q` approaches `0`. -/
 noncomputable def G (q₀ q : ℝ) : ℝ := q - q₀ - q₀ * Real.log (q / q₀)
 
 /-- **`V` is a strict Lyapunov function** for the equilibrium `e` of the model `s' = F s`, on the set `Pos`
-of states in which every group of every city is present:
+of states in which every city has susceptible, infected and immune people:
 
 * `V` is `0` at `e` and positive at every other state in `Pos`;
 * every admissible solution with infection at time `0` is in `Pos` at every time `t > 0`, and there the
