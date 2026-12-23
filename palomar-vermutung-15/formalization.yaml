@@ -234,7 +234,7 @@ review:
     SIRS.VaccinatedStages.conjecture15, against arXiv:2109.05122v1 and found no error (pruefungen/pr-125.md). It did not follow the proof
     line by line. All reports are in German. The statements in ChallengeSAIRS.lean, which are derived from that theorem, these texts and the check scripts
     were reviewed by yet another session, in an earlier version (pruefungen/pr-128.md). It found the statements correct; its remarks on texts and scripts
-    have been worked in.
+    have been addressed.
 
 alignment:
   namespace: SAIRS
