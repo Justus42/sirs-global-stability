@@ -1,10 +1,10 @@
 # Vermutung 15 für Städtenetze in Lean: der Beweis, wie er dort steht
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an, eine zweite Sitzung hat ihn noch nicht geprüft, kein Mathematiker hat ihn gelesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), hier **[S]**. Bezeichnungen von dort. Der Probelauf davor: `BERICHT.md`.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an, eine zweite Sitzung hat bisher nur die Zielaussage geprüft, nicht den Beweis, kein Mathematiker hat ihn gelesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), hier **[S]**. Bezeichnungen von dort. Der Probelauf davor: `BERICHT.md`.
 
 ## 1. Was bewiesen ist
 
-`networkTheorem` und `ratesTheorem` in `lean/SIRS/VaccinatedNetwork/Main.lean` beweisen die beiden Zielaussagen aus `Statement.lean`. `Statement.lean` ist seit dem Probelauf (Pull Request 158) unverändert.
+`networkTheorem` und `ratesTheorem` in `lean/SIRS/VaccinatedNetwork/Main.lean` beweisen die beiden Zielaussagen aus `Statement.lean`. Die Aussagen und Definitionen in `Statement.lean` sind seit dem Probelauf (Pull Request 158) unverändert, nur der Kopfkommentar ist ergänzt.
 
 > Endlich viele Städte, alle Raten je Stadt verschieden, α, δ, γ + μ > 0, alle übrigen Raten ≥ 0, Netz unzerlegbar, R0 > 1. Dann gibt es ein Gleichgewicht mit Infizierten. Erfüllt jede Stadt dort (d) oder (e), dann ist es das einzige, es ist stabil, und jeder Verlauf mit Infizierten läuft hinein.
 >
@@ -14,7 +14,9 @@ Außerdem (`HasSolutions`): Zu jedem erlaubten Start gibt es genau einen Verlauf
 
 `Examples.ringSlow_globallyStable` wendet den Satz auf einen Ring aus drei Städten an. Die Voraussetzungen sind also erfüllbar.
 
-**Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, und (e'').
+**Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, (e'') als eigene Bedingung (sie folgt aus (e)) und geimpfte Neugeborene.
+
+**Der Satz gilt nur unter Bedingungen.** Er enthält deshalb zwei ältere Lean-Sätze nicht als Spezialfall: `TwoStage.thresholdTheorem` (Netz ohne Impfung, κ ≤ γ, beliebig kurze Immunität) und `VaccinatedStages.conjecture15` (eine Stadt, alle Raten). Darauf hat die Prüfung der Zielaussage hingewiesen (`pruefungen/pr-158.md`, Pull Request 159).
 
 ## 2. Wo der Beweis vom Handbeweis abweicht
 
@@ -119,5 +121,5 @@ Aus dem Probelauf, unverändert: `Statement`, `Storage`, `Deficit`, `City`, `Con
 ## 10. Geprüft und nicht geprüft
 
 - `lake build SIRS` läuft durch. Quelltextprüfung bestanden. `AxiomAudit.lean` über alle Module von `SIRS`: nur propext, Classical.choice, Quot.sound. `leanchecker` nimmt alle zwölf Dateien dieses Ordners an. Kein `sorry`.
-- Was die Zielaussage bedeutet, prüft Lean nicht. Ob sie dem Handbeweis entspricht, muss eine andere Sitzung lesen.
+- Ob die Zielaussage dem Handbeweis entspricht, prüft Lean nicht. Eine andere Sitzung hat sie am Stand `226adb1` verglichen (`pruefungen/pr-158.md`). Der Beweis selbst (die sechs neuen Dateien) und dieser Text sind noch von niemand anderem gelesen.
 - Neuheit: hier nicht untersucht, siehe den Literaturbericht in Pull Request 157.

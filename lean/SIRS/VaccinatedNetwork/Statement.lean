@@ -7,7 +7,7 @@ public import SIRS.TwoStage.Statement
 /-!
 # Two infectious stages and vaccination in a network of cities: the target statement
 
-Only definitions and two statements, **neither of which is proved here**. The model is the one of
+Only definitions and two statements. Both are proved in `SIRS/VaccinatedNetwork/Main.lean`. The model is the one of
 `SIRS/TwoStage/Statement.lean` with vaccination of the susceptible at the rate `ν i`:
 
   `x i' = μ i * (1 - x i) + δ i * z i - ν i * x i - x i * ∑ j, (WA i j * a j + WI i j * y j)`
@@ -22,6 +22,10 @@ arXiv 2109.05122).
 cities that satisfy (d) or (e). The older conditions of `verallgemeinerung/impfung-netz/SATZ.md`, which
 section 2 also admits, are **not** included. `RatesTheorem` is the version in which the conditions
 involve only the rates, (d) or (e').
+
+**The conditions are needed for the proof.** Therefore these statements do not contain two older theorems
+as special cases: `TwoStage.thresholdTheorem` (no vaccination, `κ ≤ γ`, immunity of any duration) and
+`VaccinatedStages.conjecture15` (one city, all rates). Newborns are not vaccinated in this model.
 -/
 
 open Set Filter Topology
