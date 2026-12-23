@@ -1,0 +1,8 @@
+f4096 max difference of the 1800 values to quad solution 2.92e-08  without p of M 1.13e-09 shift -7.4e-10
+s40 max difference of the 1800 values to quad solution 9.62e-11  without p of M 1.12e-12 shift 2.7e-12
+s_radau5_80 max difference of the 1800 values to quad solution 2.49e-13  without p of M 2.55e-15 shift 6.9e-15
+s_radau5_160 max difference of the 1800 values to quad solution 3.55e-15  without p of M 2.22e-16 shift 9.6e-17
+s_radau4_160 max difference of the 1800 values to quad solution 1.97e-12  without p of M 3.01e-14 shift 5.5e-14
+s_radau3_320 max difference of the 1800 values to quad solution 4.93e-10  without p of M 2.02e-12 shift -1.4e-11
+q160 max difference of the 1800 values to quad solution 0.00e+00  without p of M 0.00e+00 shift 0.0e+00
+ranges at the 300 pairs (p v u of M, p v u of C): min [0.80353684 0.00338124 0.00341912 0.88590413 0.00313779 0.00869216] max [31.07283891  1.56622956  1.56623035  1.23118433  1.62776591  1.62759605]

@@ -1,0 +1,2 @@
+Schur backward error 5.628153362472393e-12
+eigenvalues outside the circle: 1  gap to circle -0.0011816480721068556 0.0010031801206571433

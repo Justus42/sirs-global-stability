@@ -1,0 +1,30 @@
+tableau radau5 steps 80 long double
+it 0 max residual 1.11e-8  period 0.9859545615  3s
+it 1 max residual 1.924e-16  period 0.985954561709053521718150342536  2s
+it 2 max residual 6.858e-18  period 0.985954561709053523423933023592  1s
+it 3 max residual 1.075e-17  period 0.985954561709053523175310967541  1s
+norm inverse (row sums) 5.522e+04
+tableau radau5 steps 160 long double
+it 0 max residual 1.11e-8  period 0.9859545615  4s
+it 1 max residual 1.786e-16  period 0.985954561709053514313224711337  4s
+it 2 max residual 2.565e-18  period 0.985954561709053526032556376337  1s
+it 3 max residual 1.105e-17  period 0.985954561709053525440954301772  1s
+norm inverse (row sums) 5.522e+04
+tableau radau4 steps 160 long double
+it 0 max residual 1.11e-8  period 0.9859545615  3s
+it 1 max residual 1.916e-16  period 0.985954561709053518115070634261  3s
+it 2 max residual 6.155e-18  period 0.98595456170905352862983387485  1s
+it 3 max residual 2.215e-17  period 0.985954561709053531287224437387  1s
+norm inverse (row sums) 5.522e+04
+tableau radau3 steps 320 long double
+it 0 max residual 1.154e-8  period 0.9859545615  4s
+it 1 max residual 1.635e-16  period 0.985954561709046003747910813097  4s
+it 2 max residual 4.339e-18  period 0.98595456170904600586829436563  1s
+it 3 max residual 4.27e-18  period 0.985954561709046007528222741604  1s
+norm inverse (row sums) 5.522e+04
+radau5 steps 160, quadruple residual
+it 0 max residual 3.185e-17  period 0.985954561709053525440954301772  21s
+it 1 max residual 1.287e-28  period 0.985954561709053496626762377436  20s
+it 2 max residual 1.698e-32  period 0.985954561709053496626762377437  18s
+it 3 max residual 5.214e-33  period 0.985954561709053496626762377437  18s
+norm inverse (row sums) 5.522e+04

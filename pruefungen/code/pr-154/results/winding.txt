@@ -1,0 +1,18 @@
+grid 2048 T 0.9859545617088938  line Re sigma = -0.35  i.e. |mu| = 0.7081607970496402
+multipliers of one driven M: [ 2.55758261e-16+0.j -5.49148118e-32+0.j  1.30172124e-32+0.j]  of one driven C: [2.77487843e-01+0.j 3.03771039e-23+0.j 1.80781821e-22+0.j]
+poles per pattern k right of the line: 0
+check: K(0) must have the eigenvalue 1 (time shift): distance 2.944699490306052e-05
+largest phase step 0.953  closest eigenvalue to 1: 0.0030  total winding 1.000163535
+multipliers with |mu| > 0.7082, all 300 patterns together: 1
+grid 2048 T 0.9859545617088938  line Re sigma = 0.1  i.e. |mu| = 1.103619746681662
+multipliers of one driven M: [ 2.55758261e-16+0.j -5.49148118e-32+0.j  1.30172124e-32+0.j]  of one driven C: [2.77487843e-01+0.j 3.03771039e-23+0.j 1.80781821e-22+0.j]
+poles per pattern k right of the line: 0
+check: K(0) must have the eigenvalue 1 (time shift): distance 2.944699490306052e-05
+largest phase step 1.211  closest eigenvalue to 1: 0.0008  total winding -0.000425592
+multipliers with |mu| > 1.1036, all 300 patterns together: 0
+grid 2048 T 0.9859545617088938  line Re sigma = 1.0  i.e. |mu| = 2.680369241492921
+multipliers of one driven M: [ 2.55758261e-16+0.j -5.49148118e-32+0.j  1.30172124e-32+0.j]  of one driven C: [2.77487843e-01+0.j 3.03771039e-23+0.j 1.80781821e-22+0.j]
+poles per pattern k right of the line: 0
+check: K(0) must have the eigenvalue 1 (time shift): distance 2.944699490306052e-05
+largest phase step 0.879  closest eigenvalue to 1: 0.0067  total winding -0.000019830
+multipliers with |mu| > 2.6804, all 300 patterns together: 0
