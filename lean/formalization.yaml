@@ -22,7 +22,7 @@ project:
 
     Every admissible start has a unique solution for all t >= 0, and it stays admissible. Let R0 be the spectral radius of
     the next-generation matrix, which takes vaccination into account. If R0 <= 1, the disease-free equilibrium is Lyapunov
-    stable and every admissible solution converges to it. If R0 > 1, there is exactly one equilibrium with infection; it
+    stable and every admissible solution converges to it. If R0 > 1, there is exactly one admissible equilibrium with infection; it
     is Lyapunov stable, and every admissible solution with infection in at least one city at the start converges to it.
 
     For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
@@ -33,7 +33,7 @@ project:
 
     Three further theorems prove the same behaviour with stages, without vaccination or saturation and with equal birth and
     death rates in each city: (1) any number of infection stages with arbitrary transitions, if people recover at the same
-    rate from every stage of a city; (2) two successive infection stages, if direct recovery from the first is at most as
+    positive rate from every stage of a city; (2) two successive infection stages, if direct recovery from the first is at most as
     fast as from the second; (3) two successive immune stages, without births and deaths. Again the next-generation matrix is
     irreducible and immunity is lost at positive rates. In (1) and (2), infection at the start means somebody in a stage
     from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
