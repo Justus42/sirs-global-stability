@@ -1,0 +1,60 @@
+module
+
+public import SolutionSAIRS
+
+/-! Own check by the reviewer: what the submitted theorem says about the wording of the source. -/
+
+@[expose] public section
+
+open Set Filter Topology SAIRS
+
+/-- Conjecture 15 in the wording of the paper: starts in the relative interior, equilibrium in the interior. -/
+theorem original (r : Rates) (hr : r.Valid) (hR0 : 1 < r.R0) (him : 0 < r.δA + r.δI + r.ν) :
+    ∃ S₁ A₁ I₁ R₁ : ℝ, (0 < S₁ ∧ 0 < A₁ ∧ 0 < I₁ ∧ 0 < R₁ ∧ S₁ + A₁ + I₁ + R₁ = 1) ∧
+      r.IsEquilibrium S₁ A₁ I₁ R₁ ∧ r.Stable S₁ A₁ I₁ R₁ ∧
+      ∀ S A I R : ℝ → ℝ, r.Solves S A I R → 0 < S 0 → 0 < A 0 → 0 < I 0 → 0 < R 0 →
+        S 0 + A 0 + I 0 + R 0 = 1 →
+        Tendsto S atTop (𝓝 S₁) ∧ Tendsto A atTop (𝓝 A₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁) := by
+  obtain ⟨S₁, A₁, I₁, R₁, ⟨h1, h2⟩, ⟨p1, p2, p3, p4⟩, -, h5, h6⟩ := conjecture15 r hr hR0
+  have h7 : 0 < R₁ := p4 (by
+    by_contra h
+    push Not at h
+    linarith [h.1, h.2.1, h.2.2])
+  exact ⟨S₁, A₁, I₁, R₁, ⟨p1, p2, p3, h7, h1.2.2.2.2⟩, h2, h5, fun S A I R hs a b c d e =>
+    h6 S A I R hs ⟨a.le, b.le, c.le, d.le, e⟩ (Or.inl b)⟩
+
+/-- The example in the text. -/
+noncomputable def ex : Rates := ⟨3, 5, 1, 2, 1, 1 / 10, 1 / 10, 1 / 50⟩
+
+theorem ex_valid : ex.Valid := by constructor <;> norm_num [ex]
+theorem ex_R0 : ex.R0 = 40300 / 28237 := by norm_num [ex, Rates.R0]
+theorem ex_outside : ¬ ex.γ = 0 ∧ ¬ (ex.βA = ex.βI ∧ ex.δA = ex.δI) ∧ ¬ ex.βA < ex.δI := by norm_num [ex]
+
+/-- Text: for `α = 0` there is no equilibrium with `0 < I` (if people leave stage `I`). -/
+theorem no_eq (r : Rates) (hα : r.α = 0) (h : 0 < r.δI + r.μ) (S A I R : ℝ)
+    (he : r.IsEquilibrium S A I R) : ¬ 0 < I := by
+  intro hI
+  have h1 := he.2.2.1
+  rw [Rates.dI, hα] at h1
+  linarith [mul_pos h hI]
+
+/-- Text: if nobody ever becomes immune, `R = 0` at every equilibrium (here for `1 < R0`). -/
+theorem R_zero (r : Rates) (hr : r.Valid) (h1 : r.δA = 0) (h2 : r.δI = 0) (h3 : r.ν = 0) (S A I R : ℝ)
+    (he : r.IsEquilibrium S A I R) : R = 0 := by
+  have h4 := he.2.2.2
+  rw [Rates.dR, h1, h2, h3] at h4
+  have h5 := hr.leave_I
+  rw [h2] at h5
+  have h6 : 0 < r.γ + r.μ := by linarith [hr.γ_nonneg]
+  have h7 : (r.γ + r.μ) * R = 0 := by linarith
+  exact (mul_eq_zero.1 h7).resolve_left h6.ne'
+
+/-- Text: with `βI = 0` and `A = 0` at the start there is no new infection, so the set of starts is sharp. -/
+theorem sharp (r : Rates) (hr : r.Valid) (hR0 : 1 < r.R0) (hβ : r.βI = 0) :
+    ∃ Sₑ Aₑ Iₑ Rₑ, r.IsEquilibrium Sₑ Aₑ Iₑ Rₑ ∧ 0 < Aₑ ∧ ¬ r.Infectious 0 1 := by
+  obtain ⟨S₁, A₁, I₁, R₁, ⟨-, h2⟩, ⟨-, p2, -⟩, -⟩ := conjecture15 r hr hR0
+  exact ⟨S₁, A₁, I₁, R₁, h2, p2, by simp [Rates.Infectious, hβ]⟩
+
+#print axioms original
+#print axioms SAIRS.conjecture15
+#print axioms SAIRS.solutions
