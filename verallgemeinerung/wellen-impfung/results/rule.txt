@@ -1,0 +1,2 @@
+no vaccination   : rule calm/exact calm 3071 | rule calm/exact waves 534 | rule waves/exact calm 3 | rule waves/exact waves 870
+with vaccination : rule calm/exact calm 3363 | rule calm/exact waves 467 | rule waves/exact calm 4 | rule waves/exact waves 688

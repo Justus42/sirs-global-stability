@@ -1,0 +1,2 @@
+one city : hypothesis holds 10268 cases, waves 0 | hypothesis fails 9732 cases, waves 1182
+networks : hypothesis holds 483 cases, waves 0 | hypothesis fails 1299 cases, waves 32
