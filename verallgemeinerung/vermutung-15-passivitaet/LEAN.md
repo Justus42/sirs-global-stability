@@ -1,6 +1,7 @@
 # Vermutung 15 für κ ≥ γ und δ > 0, eine Stadt, in Lean
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Kein Mathematiker hat das gelesen, und noch keine zweite Sitzung hat die Lean-Aussage mit diesem Text verglichen. Neuheit: **unbekannt**.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**.
+Eine zweite Sitzung hat den Stand `5a65eb8` geprüft, Urteil „bestanden“ (`pruefungen/pr-113.md`, Pull Request 116). Die Lean-Dateien sind seitdem unverändert, in diesem Text sind die zwei Textbefunde von dort eingearbeitet.
 In Lean steht die „Folgerung“ aus `SATZ.md`, Abschnitt 1, samt allem, was sie aus Pull Request 46 und 56 braucht. Der dort stehende Hinweis „nicht in Lean“ gilt für die Folgerung also nicht mehr, für Satz 2 (κ < γ) weiterhin.
 
 ## Satz
@@ -37,13 +38,15 @@ Das Original vermutet die globale Stabilität für Starts im Inneren des zuläss
 **Nicht enthalten:**
 
 - **κ < γ.** Vermutung 15 ist damit **nicht ganz** entschieden, auch nicht für eine Stadt.
+  Dazu gehören **alle Zahlenbeispiele des Originals**: In allen sechs Bildunterschriften mit Zahlen für beide Raten ist δ_A < δ_I (0,1 und 0,15; viermal 0,125 und 0,15; 0,1 und 0,51). Über diese Beispiele sagt der Satz hier nichts.
 - **δ = 0**, lebenslange Immunität.
 - Mehrere Städte.
 - R0 ≤ 1. Dazu sagt die Vermutung nichts, und hier steht dazu nichts.
 
 ## Beispiele
 
-In `Example.lean`, je eines pro Fall des Beweises. Voraussetzungen und R0 > 1 sind in Lean nachgewiesen. In beiden ist β_A > γ, die hinreichende Bedingung β_A < δ_I des Originals ist also verletzt.
+In `Example.lean`, je eines pro Fall des Beweises. Voraussetzungen und R0 > 1 sind in Lean nachgewiesen. In beiden ist β_A > γ, die hinreichende Bedingung β_A < δ_I aus Theorem 14 des Originals ist also verletzt.
+**`fastVaccination` ist trotzdem kein neuer Fall:** Dort ist β_A = β_I und κ = γ, und dafür steht die globale Stabilität schon im Original, als Theorem 12, für jedes R0 > 1. `slowVaccination` fällt unter keines der beiden Theoreme, weil dort κ > γ ist.
 
 | | β_A = β_I | α | κ | γ | δ | ν | μ | R0 |
 |---|---|---|---|---|---|---|---|---|
@@ -79,7 +82,6 @@ Probeweise eingesetzt in die Fassung aus Pull Request 93 (Kopf vom 23.12., 823 Z
 
 ## Offen und Lücken
 
-- Prüfung nach Protokoll, Abschnitt 4 (Punkt 3 und 4), steht aus.
-- Sonst keine Lücke bekannt. Kein `sorry`, keine Zusatzannahme, vorhandene Definitionen und Sätze sind unverändert.
+- Keine Lücke bekannt. Kein `sorry`, keine Zusatzannahme, vorhandene Definitionen und Sätze sind unverändert.
 
 Prüfen: `cd lean && lake exe cache get && scripts/check.sh`
