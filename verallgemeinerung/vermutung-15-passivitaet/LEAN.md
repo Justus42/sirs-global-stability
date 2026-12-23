@@ -46,7 +46,7 @@ Das Original vermutet die globale Stabilität für Starts im Inneren des zuläss
 ## Beispiele
 
 In `Example.lean`, je eines pro Fall des Beweises. Voraussetzungen und R0 > 1 sind in Lean nachgewiesen. In beiden ist β_A > γ, die hinreichende Bedingung β_A < δ_I aus Theorem 14 des Originals ist also verletzt.
-**`fastVaccination` ist trotzdem kein neuer Fall:** Dort ist β_A = β_I und κ = γ, und dafür steht die globale Stabilität schon im Original, als Theorem 12, für jedes R0 > 1. `slowVaccination` fällt unter keines der beiden Theoreme, weil dort κ > γ ist.
+**`fastVaccination` ist trotzdem kein neuer Fall:** Dort ist β_A = β_I und κ = γ, und dafür steht die globale Stabilität schon im Original, als Theorem 12, für jedes R0 > 1. `slowVaccination` fällt auch nicht unter Theorem 12, weil dort κ > γ ist.
 
 | | β_A = β_I | α | κ | γ | δ | ν | μ | R0 |
 |---|---|---|---|---|---|---|---|---|
