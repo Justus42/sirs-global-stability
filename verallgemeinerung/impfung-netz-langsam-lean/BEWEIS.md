@@ -1,4 +1,4 @@
-# Vermutung 15 für Städtenetze in Lean: der Beweis, wie er dort steht
+# Vermutung 15 für Städtenetze unter Bedingungen: der Beweis, wie er in Lean steht
 
 Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an, eine zweite Sitzung hat bisher nur die Zielaussage geprüft, nicht den Beweis, kein Mathematiker hat ihn gelesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), hier **[S]**. Bezeichnungen von dort. Der Probelauf davor: `BERICHT.md`.
 
@@ -12,11 +12,16 @@ Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Be
 
 Außerdem (`HasSolutions`): Zu jedem erlaubten Start gibt es genau einen Verlauf, und er bleibt erlaubt.
 
-`Examples.ringSlow_globallyStable` wendet den Satz auf einen Ring aus drei Städten an. Die Voraussetzungen sind also erfüllbar.
+**Beispiele, auf die der Satz in Lean angewandt ist:**
 
-**Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, (e'') als eigene Bedingung (sie folgt aus (e)) und geimpfte Neugeborene.
+- `Examples.ringSlow_globallyStable`: Ring aus drei gleichen Städten mit langsamer Impfung und (d).
+- `Examples.mixed_globallyStable`: zwei verschiedene Städte. Die eine erfüllt (e), aber weder (d) noch (e'). Die andere hat Geburten, schnelle Impfung und (d).
 
-**Der Satz gilt nur unter Bedingungen.** Er enthält deshalb zwei ältere Lean-Sätze nicht als Spezialfall: `TwoStage.thresholdTheorem` (Netz ohne Impfung, κ ≤ γ, beliebig kurze Immunität) und `VaccinatedStages.conjecture15` (eine Stadt, alle Raten). Darauf hat die Prüfung der Zielaussage hingewiesen (`pruefungen/pr-158.md`, Pull Request 159).
+(e'') aus [S] ist ein Sonderfall von (e) (`condE_of_condE''`).
+
+**Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, und geimpfte Neugeborene.
+
+**Der Satz gilt nur unter Bedingungen.** Er enthält deshalb zwei ältere Lean-Sätze nicht als Spezialfall: `TwoStage.thresholdTheorem` (Netz ohne Impfung, κ ≤ γ, beliebig kurze Immunität) und `VaccinatedStages.conjecture15` (eine Stadt, alle Raten). `Examples.short_not_covered` ist eine Stadt ohne Impfung, die der ältere Satz abdeckt und dieser nicht. Darauf hat die Prüfung der Zielaussage hingewiesen (`pruefungen/pr-158.md`, Pull Request 159).
 
 ## 2. Wo der Beweis vom Handbeweis abweicht
 
@@ -107,7 +112,7 @@ Im Gleichgewicht ist y_i = (α_i/γ_i) a_i und x_i = X_i − T_i a_i mit T_i = [
 
 ## 9. Dateien in `lean/SIRS/VaccinatedNetwork/`
 
-Aus dem Probelauf, unverändert: `Statement`, `Storage`, `Deficit`, `City`, `Conditions`, `Example`. Neu, zusammen 1.956 Zeilen (geschätzt waren 1.300 bis 2.000):
+Aus dem Probelauf, unverändert: `Statement`, `Storage`, `Deficit`, `City`, `Conditions`, `Example`. Neu, ohne `Mixed.lean` zusammen 1.956 Zeilen (geschätzt waren 1.300 bis 2.000):
 
 | Datei | Inhalt | Zeilen |
 |---|---|---|
@@ -117,9 +122,10 @@ Aus dem Probelauf, unverändert: `Statement`, `Storage`, `Deficit`, `City`, `Con
 | `Mix.lean` | die Funktion mix | 128 |
 | `LyapunovV.lean` | V und der Abstieg, Abschnitt 3 | 446 |
 | `Main.lean` | Abschnitt 6, Punkt 3, Abschnitt 8, Endsätze | 506 |
+| `Mixed.lean` | (e''), zweites Beispiel, Grenze des Satzes. Aus der Prüfung (159) übernommen | 192 |
 
 ## 10. Geprüft und nicht geprüft
 
-- `lake build SIRS` läuft durch. Quelltextprüfung bestanden. `AxiomAudit.lean` über alle Module von `SIRS`: nur propext, Classical.choice, Quot.sound. `leanchecker` nimmt alle zwölf Dateien dieses Ordners an. Kein `sorry`.
-- Ob die Zielaussage dem Handbeweis entspricht, prüft Lean nicht. Eine andere Sitzung hat sie am Stand `226adb1` verglichen (`pruefungen/pr-158.md`). Der Beweis selbst (die sechs neuen Dateien) und dieser Text sind noch von niemand anderem gelesen.
+- `lake build SIRS` läuft durch. Quelltextprüfung bestanden. `AxiomAudit.lean` über alle Module von `SIRS`: nur propext, Classical.choice, Quot.sound. `leanchecker` nimmt alle dreizehn Dateien dieses Ordners an. Kein `sorry`.
+- Ob die Zielaussage dem Handbeweis entspricht, prüft Lean nicht. Eine andere Sitzung hat sie am Stand `226adb1` verglichen (`pruefungen/pr-158.md`). Der Beweis selbst (die sechs neuen Dateien ohne `Mixed.lean`) und dieser Text sind noch von niemand anderem gelesen.
 - Neuheit: hier nicht untersucht, siehe den Literaturbericht in Pull Request 157.

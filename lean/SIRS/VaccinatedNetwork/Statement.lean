@@ -7,8 +7,8 @@ public import SIRS.TwoStage.Statement
 /-!
 # Two infectious stages and vaccination in a network of cities: the target statement
 
-Only definitions and two statements. Both are proved in `SIRS/VaccinatedNetwork/Main.lean`. The model is the one of
-`SIRS/TwoStage/Statement.lean` with vaccination of the susceptible at the rate `ν i`:
+Only definitions and two statements. Both are proved in `SIRS/VaccinatedNetwork/Main.lean`. The model is
+the one of `SIRS/TwoStage/Statement.lean` with vaccination of the susceptible at the rate `ν i`:
 
   `x i' = μ i * (1 - x i) + δ i * z i - ν i * x i - x i * ∑ j, (WA i j * a j + WI i j * y j)`
   `a i' = x i * ∑ j, (WA i j * a j + WI i j * y j) - (α i + κ i + μ i) * a i`

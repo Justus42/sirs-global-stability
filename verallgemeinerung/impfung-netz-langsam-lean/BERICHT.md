@@ -1,4 +1,4 @@
-# Vermutung 15 für Städtenetze in Lean: Probelauf
+# Vermutung 15 für Städtenetze unter Bedingungen, in Lean: Probelauf
 
 > **Überholt am 23.12.2026:** Der volle Beweis steht inzwischen in Lean (`networkTheorem`, `ratesTheorem`), Beschreibung in `BEWEIS.md`. Dieser Bericht gibt den Stand des Probelaufs wieder. Berichtigt sind nur zwei Schreibfehler im Abschnitt „Die Funktion ohne Knicke“, die Definitionen von q und G (gefunden in `pruefungen/pr-158.md`, Pull Request 159).
 
