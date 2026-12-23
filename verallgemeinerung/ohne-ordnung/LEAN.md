@@ -50,7 +50,7 @@ Ebenfalls in Lean:
 
 ## Platz in `lean/Challenge.lean`
 
-Der Satz steht dort als `SIRS.threshold_any_deaths`, mit denselben Definitionen wie in `Statement.lean`. Die Datei hat damit 908 Zeilen, die Grenze ist 1000.
+Der Satz steht dort als `SIRS.threshold_any_deaths`, mit denselben Definitionen wie in `Statement.lean`. Die Datei hat damit 931 Zeilen, die Grenze ist 1000.
 
 ## Dateien in `lean/SIRS/Unordered/`
 

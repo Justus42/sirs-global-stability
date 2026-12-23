@@ -1,5 +1,7 @@
 # When does an epidemic with fading immunity settle?
 
+> **Not final: the Lean proof of `not_every_solution_settles` is not complete yet.** This text describes the state after its completion.
+>
 > **Draft, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
 > are checked by Lean and were reviewed by separate sessions of the same AI model. No mathematician has read them.
 > Who did what is listed [below](#who-did-what).
@@ -99,14 +101,14 @@ with births, *μS*, *μI*, *μR* may be any positive numbers. The other assumpti
 If some city violates both, the theorem still says that solutions starting close to the equilibrium stay close. It does not say
 that every solution with an infection converges to it.
 
-**A hint outside this entry: without a condition, not every solution does.** The repository contains a computer-assisted proof on paper (in
-German) for a network of 400 cities with positive death rates, *ν = 0*, *g(y) = y* and *R₀ > 1*, in which a wave runs round forever. Another session of
-the same AI model checked it with a program of its own. **Lean has not checked the complete proof, and no theorem of this entry states the result.** Four points limit it:
+**Without a condition, not every solution does.** The theorem `not_every_solution_settles` says: there is a network with positive death
+rates, without vaccination and saturation (*ν = 0*, *g(y) = y*) and with *R₀ > 1*, in which some solution with an infection approaches no state at all.
+In the proof this is a wave that runs forever round a ring of 400 cities. Four points limit the result:
 
 - It concerns *every* start, not *almost every* start. It gives one precisely chosen solution and says nothing about starts nearby.
-  In a milder example with 800 cities, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
-- The rates are extreme. In half of the cities susceptible people die more than 10³⁸ times as fast as the others, and *R₀* is about 7.5·10¹⁹.
-  No real disease is like that.
+  In a milder example with 800 cities and *R₀* about 30, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
+- The rates in the proof are extreme. In half of the cities susceptible people die about 5·10⁶⁴ times as fast as the others, at the endemic equilibrium these
+  cities are about 5·10³² times as large as without the infection, and *R₀* is about 5·10¹⁴. No real disease is like that.
 - It shows that (Z) and (B) cannot be dropped without a replacement. It does not show that they are the best possible conditions. Where between them and such extreme
   rates convergence starts to fail is open.
 - It does not touch the conjecture of Gatti and Como. In their model nobody is born or dies, and condition (Z) always holds.
@@ -213,6 +215,11 @@ change: the term for *x + y + t z* becomes a square, and the immune are compared
 that moves with the other numbers. One also has to show that every solution
 reaches a region in which this function works, and stays there.
 
+**The solution that never settles.** Here the proof goes a different way. The network is a ring of 200 pairs of cities, and each city is infected only by the one before it.
+The rates contain one very large number. If it grows without bound, the model turns into a simpler one with two slow quantities per pair. For that limit, an
+approximate wave is given in exact numbers, and Lean checks how large its error is and how it reacts to small changes. From this follows a true solution of the full model that looks, after a fixed time,
+exactly as at the start, only moved on by one pair. It returns again and again and is not constant, so it approaches no state.
+
 **Any number of stages.** Each stage gets as its weight the number of infections that a person in this stage will
 still cause on average. People in different stages then become comparable. Because everybody in a city recovers at the
 same rate, the immune part of the model does not notice the stages at all.
@@ -260,6 +267,7 @@ statement with its plain-language form.
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Death rates in any order, one city | under the same bound on vaccination and with a continuously differentiable infection function: yes (Tang, Teng and Abdurahman 2017), even without (Z) or (B) | contained in `threshold_any_deaths`, for *R₀ > 1* convergence under (Z) or (B) |
 | Death rates in any order, several cities | Equilibrium unique and stable for *R₀ > 1*: with one death rate per city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1*, and convergence if susceptible people die faster than others: no proof found. Tang, Teng and Jiang (2015) ask about the latter | `threshold_any_deaths` |
+| Death rates in any order: some infected start does not converge | no such example found for several groups with constant rates and infection proportional to *x y*. Similar behaviour in other models: yes, see below | `not_every_solution_settles` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
@@ -286,8 +294,8 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. In that case their condition is
   *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others.
   `threshold_any_deaths` answers this in part: yes, if every city satisfies (Z) or (B), for example if susceptible people die at most
-  twice as fast and vaccination is at most twice as fast as recovery. The example outside this entry described [above](#death-rates-in-any-order) indicates that
-  it does not hold in general if both this assumption and their additional condition are dropped. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
+  twice as fast and vaccination is at most twice as fast as recovery. `not_every_solution_settles` shows that
+  it does not hold in general if both this assumption and their additional condition are dropped: the network of its proof violates both. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group
@@ -295,7 +303,7 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 - **Nyamoradi, Allali and Ahmad (2026)** state global stability for one city with two infectious stages and no direct recovery from the
   first one. Their printed hypotheses do not cover infection proportional to *x y*, and the convergence of
   solutions is taken over from a paper on a different model.
-- **Relatives of the example outside this entry.** A limited search found no such example for several groups with constant rates, infection proportional to *x y* and
+- **Relatives of `not_every_solution_settles`.** A limited search found no such example for several groups with constant rates, infection proportional to *x y* and
   different death rates. The phenomenon as such is known. Scarabel, Coldwell and Cassidy (2025) find numerically, for one population, a stable equilibrium
   and next to it a stable oscillation; there infectiousness and immunity depend on the time since infection. Li, Song, Zhang and Zhou (2026, preprint)
   prove periodic solutions of an SIS model whose rates differ from place to place but not in time; there infected people move
@@ -313,13 +321,16 @@ that we could read, the immune enter as a square, *(z − z\*)²*, and the theor
 
 ## What it means for real epidemics
 
-Within the main model and under the assumptions above, neither differences between cities nor their connections, nor births, vaccination at a constant
+Within the main model and under the assumptions of the main theorem, neither differences between cities nor their connections, nor births, vaccination at a constant
 rate, deaths or saturation can keep an epidemic swinging. After an outbreak there may be further waves, but in the
 end they die down and a fixed level remains. If a real infection keeps returning in waves of equal size, the reason
 must be something that this model leaves out, such as seasons, changing behaviour, new variants, chance, or a
 course of infection or immunity that is more regular.
 
-That last point is where the stages come in. In the models, a person's immunity can end at any moment with the same
+The wave of `not_every_solution_settles` is no such reason. It needs rates that no disease has, and in the milder example that was computed it disappears after any
+computed disturbance.
+
+The last point of the list, a more regular course, is where the stages come in. In the models, a person's immunity can end at any moment with the same
 probability, no matter how long it has lasted. If it passes through several stages in a row, its length varies less
 from person to person. In the model of the theorem, with two such stages every epidemic still settles. With three, the endemic
 equilibrium can already be unstable. This alone does not prove lasting waves. For a
@@ -336,7 +347,7 @@ particular disease. They give no advice on any measure, and in particular none o
 
 - **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
 - **Convergence for *R₀ > 1* if a city violates both (Z) and (B)**, for example some cases in which susceptible people die more than twice
-  as fast as the others. For several cities it can fail, by the example outside this entry described [above](#death-rates-in-any-order). Open are the exact
+  as fast as the others. For several cities it can fail, by `not_every_solution_settles`. Open are the exact
   limit and whether almost every start converges. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
   checked it, and it is not part of this entry.
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
@@ -364,7 +375,7 @@ The main work was done by AI models.
   was added afterwards: its statement, its paper proof by its own calculation, the changed texts and the two papers by Tang and others. Of Luo and others it saw only the abstract and the preview. It found no error in the
   statement, and one step of the paper proof that lacked an explicit bound, which was then added. It did not run Lean, did not follow the Lean proof and did not read the other eight statements again.
 - **Gemini 4 Neon** (Google) again: a second reading of the title and the abstract only, which were then revised.
-- **Not read by any of the other models:** the changes made after these readings.
+- **Not read by any of the other models:** the changes made after these readings, among them the whole theorem `not_every_solution_settles`.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 

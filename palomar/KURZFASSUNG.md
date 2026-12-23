@@ -34,9 +34,9 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
 Für die übrigen Fälle sagt der Satz das nicht.
 
-**Hinweis außerhalb des Eintrags: Ganz ohne Bedingung endet nicht jeder Verlauf dort.** Im Repo liegt ein Beweis auf Papier mit Computerhilfe für ein Netz aus 400 Städten, in dem eine Welle für immer umläuft. Eine zweite Sitzung desselben KI-Modells hat ihn mit
-eigenem Programm nachgerechnet. In Lean ist er nicht vollständig geprüft, deshalb steht er nicht als Satz im Eintrag. Widerlegt wäre damit nur „jeder Verlauf“. Ob es „fast jeder“ tut, bleibt offen: In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
-Die Raten sind extrem (R0 rund 7,5·10¹⁹), eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
+**Ganz ohne Bedingung endet nicht jeder Verlauf dort.** Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
+Widerlegt ist damit nur „jeder Verlauf“. Ob es „fast jeder“ tut, bleibt offen: In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
+Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der Städte sterben Empfängliche rund 5·10⁶⁴-mal so schnell wie die anderen. Eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -59,14 +59,14 @@ ein weiteres Glied für die drei Gruppen zusammen dazu. Die Kunst liegt in den G
 
 ![Links und Mitte: fünf Starts in drei Städten enden auf demselben Niveau, V sinkt dabei. Rechts: bei 20 Immunstufen kommt die Infektion in Wellen wieder.](figure/figure.svg)
 
-**Medizinisch heißt das:** Unterschiede zwischen Städten, Geburten, Impfung mit fester Rate, Todesfälle und Sättigung reichen in diesem Modell nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
+**Medizinisch heißt das:** Unter den Bedingungen des Hauptsatzes reichen Unterschiede zwischen Städten, Geburten, Impfung mit fester Rate, Todesfälle und Sättigung nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
 Ausbruch kann es weitere Wellen geben, am Ende laufen sie aus. Kommt eine echte Infektion in gleich starken Wellen wieder, steckt etwas dahinter, das im Modell
 fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer Verlauf von Infektion oder Immunität.
 
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
+**Stand.** Alle Sätze bis auf den letzten in der Tabelle sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -75,6 +75,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
 | Beliebige Sterberaten | `pr-126` | auf `main` |
+| Nicht jeder Verlauf pendelt sich ein | `pr-140` nur zum Teil, **der Zahlenteil fehlt noch** | noch nicht fertig |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
@@ -88,6 +89,6 @@ Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunit
 
 - **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
 - Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch ohne die Ordnung der Sterberaten geht. Unser Satz zu beliebigen Sterberaten beantwortet das nur zum Teil. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
-- Ein Gegenbeispiel wie das oben haben wir in einer begrenzten Suche nicht gefunden. Das Phänomen selbst ist bekannt: Scarabel, Coldwell und Cassidy (2025) zeigen es numerisch für eine Bevölkerung, Li, Song, Zhang und Zhou (2026) beweisen dauerhafte Wellen in einem anderen Modell ohne Immunität.
+- Ein früheres Beispiel wie die umlaufende Welle oben haben wir in einer begrenzten Suche nicht gefunden. Das Phänomen selbst ist bekannt: Scarabel, Coldwell und Cassidy (2025) zeigen es numerisch für eine Bevölkerung, Li, Song, Zhang und Zhou (2026) beweisen dauerhafte Wellen in einem anderen Modell ohne Immunität.
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.

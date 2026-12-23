@@ -6,6 +6,8 @@ public import SIRS.ImmuneStages.ThreeStages
 public import SIRS.Stages.Main
 public import SIRS.TwoStage.Main
 public import SIRS.Unified.SpecialCases
+public import SIRS.Unordered.Counterexample.Certificate.Main
+public import SIRS.Unordered.Counterexample.Main
 public import SIRS.Unordered.Main
 
 /-!
@@ -140,6 +142,14 @@ theorem threshold_any_deaths (n : ℕ) (P : Unified.Params (Fin n)) (hP : Unifie
           ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ Unified.infected (Fin n) →
             Tendsto u atTop (𝓝 e))) := by
   exact Unified.Unordered.thresholdTheorem n P hP
+
+theorem not_every_solution_settles :
+    ∃ (n : ℕ) (P : Unified.Params (Fin n)), Unified.Unordered.Valid P ∧
+      (∀ i, 0 < P.μS i) ∧ (∀ i, P.ν i = 0) ∧ (∀ i j y, P.g i j y = y) ∧ 1 < P.R0 ∧
+      ∃ u : ℝ → Unified.State (Fin n), Solves P.field u ∧ u 0 ∈ P.admissible ∧
+        u 0 ∈ Unified.infected (Fin n) ∧ ∀ e, ¬ Tendsto u atTop (𝓝 e) := by
+  obtain ⟨C⟩ := Unified.Unordered.Counterexample.exists_certificate
+  exact Unified.Unordered.Counterexample.counterexample_of_certificate_200 C
 
 theorem threshold_basic (n : ℕ) (P : Params (Fin n)) (hP : P.Valid) :
     ThresholdLaw P.field (Demography.admissible (Fin n)) (Demography.infected (Fin n))

@@ -1,8 +1,11 @@
 # Checkliste für Palomar
 
 Stand 23.12.2026, Claude Opus 5.6, vierte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
-**Diese Fassung ist die Ersatzfassung mit Hinweis auf das Gegenbeispiel** (Satz G in `verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md`, Pull Requests 135 und 136). Sie gilt nur, falls der Lean-Beweis dazu nicht fertig wird.
-Voraussetzung: 135, 136, 137 und 138 sind vorher auf `main`, weil die Texte auf das Repo verweisen. Der Lean-Code ist unverändert, geändert sind nur Kommentare und Texte.
+Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bedingung an die Sterberaten).
+
+**ENTWURF, nicht mergen und nicht einreichen.** Der Zahlenteil des Gegenbeispiels ist in Lean noch nicht bewiesen, deshalb baut `Solution.lean` auf diesem Zweig nicht. Die Ersatzfassung mit neun Sätzen und einem bloßen Hinweis ist der Commit `60f4d14` auf demselben Zweig.
+Was vor der Übernahme zu tun ist, steht unter „Offen“.
+
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
 
@@ -28,7 +31,7 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | erfüllt |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 908 Zeilen, 43 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 931 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
 | `comparator.json` | Entwurf |
 | `formalization.yaml` | ausgefüllt, keine offene Stelle |
@@ -43,15 +46,16 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 
 | Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
 |---|---|---|---|
-| `threshold` | 281 | **Hauptsatz** | `Unified/` |
-| `lyapunov` | 289 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
-| `threshold_any_deaths` | 351 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
-| `threshold_basic` | 456 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
-| `lyapunov_basic` | 463 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
-| `threshold_stages` | 608 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
-| `threshold_two_stages` | 740 | zwei Infektionsstadien | `TwoStage/` |
-| `threshold_immune_stages` | 837 | zwei Immunstufen | `ImmuneStages/` |
-| `three_stages_unstable` | 899 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
+| `threshold` | 293 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 301 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
+| `threshold_any_deaths` | 363 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
+| `not_every_solution_settles` | 387 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/`, Zahlenteil fehlt noch |
+| `threshold_basic` | 479 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 486 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 631 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 763 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 860 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 922 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
 Entscheidungen, die Justus oder der Koordinator noch ändern können:
 
@@ -67,12 +71,12 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 272, 432, 559, 731, 828, 887 |
-| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 207, 392, 572, 690, 765 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 284, 455, 582, 754, 851, 910 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 219, 415, 595, 713, 788 |
 | Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten**, in `threshold_any_deaths` ohne sie. Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
-| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 242 |
-| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 565, 706 |
-| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 161 |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 254 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 588, 729 |
+| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 173 |
 
 ## Hinweise für die Texte aus den Prüfberichten und der Literatur
 
@@ -92,6 +96,9 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 **Fassung mit neun Sätzen, 23.12.2026, lokal:** Quelltextprüfung und Bau von `SIRS`, `Challenge` und `Solution` bestanden. `lake comparator` direkt aufgerufen: Lean, `con-ron` und `nanoda` nehmen alle neun Sätze an, nur mit den drei Standardaxiomen.
 `check.sh compare` und `check.sh verify` mit ihren Kontrollen liefen lokal nicht, sie laufen auf GitHub.
 
+**Entwurf mit zehn Sätzen, 23.12.2026, lokal:** `Challenge.lean` baut. `Solution.lean` baut nur in einer Probekopie, in der der Zahlenteil als unbewiesener Platzhalter steht (Stand 140, `ae859a3`). Damit ist geprüft, dass der neue Satz dasselbe sagt wie `CounterexampleStatement` und aus 140 folgt, sobald das Zertifikat da ist. **Bewiesen ist er damit nicht.**
+In der Probekopie lehnt `con-ron` den Platzhalter ab, wie es sein soll. Der echte Vergleich steht aus.
+
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
 ## Vor der Einreichung
@@ -110,6 +117,11 @@ Offen:
 - [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
 - [x] Dieselbe Sitzung hat die Nacharbeit am Stand `bea70f0` gelesen, bestanden (`pruefungen/pr-129.md`). Danach sind nur einzelne Textstellen geändert.
 - [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
+- [ ] **Zahlenteil in Lean fertig und gelesen.** `Solution.lean` erwartet `Counterexample.exists_certificate : Nonempty (Certificate (Fin 200) prev)` im Modul `SIRS.Unordered.Counterexample.Certificate.Main`. Den Satz nennt der Auftrag in Pull Request 140 so, der Modulname ist **geraten** und muss angepasst werden.
+- [ ] Vorher auf `main`: 135 bis 138, 140 bis 142 und der Pull Request mit dem Zahlenteil.
+- [ ] Danach stimmen diese Stellen erst und sind anzupassen: Entwurfshinweise oben in `EXPLAINER.md` und `formalization.yaml`, die Zeile in der Tabelle „Stand“ und der Satz davor in `KURZFASSUNG.md`, der Prüfbericht zum Zahlenteil unter `review`, `lean/README.md` (Zeile zum Ordner `Counterexample`).
+- [ ] Mit zehn Sätzen neu laufen lassen: Bau, Vergleich mit allen drei Kernen, beide GitHub-Prüfungen. Bauzeit und Speicher mit dem Zahlenteil beachten.
+- [ ] Ein Modell einer anderen Familie liest den neuen Satz (Protokoll, Abschnitt 8), Justus bekommt das geänderte Abstract im Wortlaut.
 - [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen. Dabei besonders: „ohne (6) und ohne deren Zusatzbedingung gilt es nicht allgemein“ (Tang, Teng, Jiang 2015, Abschnitt 5) ist **meine Folgerung**.
   Grund: Ihr Modell (4) enthält mit f(S) = S und g(I) = I unser Netz, und dort sind beide Bedingungen verletzt. Streng gedruckt ist g(I) = I bei ihnen ausgeschlossen, sie nennen es aber selbst als Beispiel (`literatur/2026-12-22_tang-teng-jiang.md`).
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.

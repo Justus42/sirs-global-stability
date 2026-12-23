@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # Metadata of 23 December 2026 for the Palomar registry.
+# NOT FINAL: the Lean proof of SIRS.not_every_solution_settles is not complete yet. Do not submit this version.
 version: "v0.4"
 
 project:
@@ -7,7 +8,8 @@ project:
   description: >-
     Does an epidemic with fading immunity on a network of finitely many cities always settle at an equilibrium? For multi-group
     models this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
-    SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model.
+    SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model, under
+    conditions on the death rates, and show that it can fail without any such condition.
 
     Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of the equilibrium size of the city without
     infection and vaccination. With the new infections J_i = x_i sum_j W_ij g_ij(y_j), the equations are
@@ -34,9 +36,10 @@ project:
     solutions and on R0 <= 1 still hold, and for R0 > 1 there is still exactly one admissible equilibrium with infection, and it is
     Lyapunov stable. Convergence to it from every admissible start with infection is proved if each city satisfies one of two explicit
     conditions, one on its rates and one on the equilibrium. The first holds, for example, if muS_i <= 2 min(muI_i, muR_i)
-    and nu_i <= 2 gamma_i. If some city violates both, the
-    theorem claims no convergence. Not every infected start converges then: the repository contains a computer-assisted proof on paper of a
-    counterexample with extreme rates (400 cities). Lean has not checked it, and it is not a theorem of this entry.
+    and nu_i <= 2 gamma_i. The conditions cannot be dropped without a
+    replacement: we prove that there is a network with positive death rates, nu_i = 0, g_ij(y) = y and R0 > 1 in which some admissible solution with
+    infection converges to no state at all. The proof uses a ring of 400 cities with extreme rates (R0 is about 5*10^14) that match no real disease. This
+    refutes convergence for every infected start, not for almost every one, and it does not show that our conditions are the best possible.
 
     For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
     R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
@@ -53,7 +56,9 @@ project:
     somebody in a stage from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
     since Hethcote, Stech and van den Driessche (1981); we prove this for a one-city example.
 
-    Novelty is unknown. For one population, theorems corresponding to the main one are known, and Tang, Teng and Abdurahman (2017)
+    Novelty is unknown. A limited search found no earlier example like the network above, but similar behaviour is known in other models: a stable equilibrium next to
+    a lasting oscillation for one population (Scarabel, Coldwell and Cassidy 2025, numerically), and periodic solutions of an SIS model with migration (Li, Song, Zhang and
+    Zhou 2026). For one population, theorems corresponding to the main one are known, and Tang, Teng and Abdurahman (2017)
     prove global stability for arbitrary positive death rates without our two conditions, if nu < gamma (muS + muR)/(muI + muR) and g is continuously
     differentiable. For several populations, we know of proofs only under additional conditions. But the search had gaps, and a paper by Luo, Zhang, Teng and
     Zheng (2021) on a related multi-group model with diffusion, whose full text we could not obtain, may anticipate these results in whole or in part.
@@ -169,8 +174,8 @@ sources:
       rate and under its own assumptions on death rates and saturation. They also ask whether their assumption (6), that susceptible people do
       not die faster than the others, can be dropped. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
       satisfies condition (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
-      recovery. A counterexample outside this entry (computer-assisted proof on paper, not checked by Lean) indicates that convergence does not hold in
-      general without both (6) and their additional condition. Incidence nonlinear in the susceptible is not covered.
+      recovery. SIRS.not_every_solution_settles shows that convergence does not hold in general if both (6) and their
+      additional condition are dropped. Incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -318,11 +323,11 @@ related_formalizations: []
 
 status:
   scope: >-
-    All nine theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
+    All ten theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
-    convergence for R0 > 1 if some city violates both condition (Z) and condition (B),
+    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there,
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
-    Solution.lean and the library SIRS. Challenge.lean contains nine deliberate gaps, one for each statement, as the format requires.
+    Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
     ChallengeSAIRS.lean, with two further deliberate gaps, belongs to a separate entry.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
@@ -340,7 +345,7 @@ automation:
         and web search. The functions V, the paper proofs, the Lean proofs, the literature search, the
         reviews of statements and proofs and all texts of this entry were produced by the model.
       cost:
-        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths was added on 23 December. Computing time was not recorded."
+        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths and SIRS.not_every_solution_settles were added on 23 December. Computing time was not recorded."
         spend_usd: "not recorded"
         hardware: "Cloud containers and GitHub Actions"
       prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
@@ -415,6 +420,9 @@ review:
     session read these texts against the statements (pruefungen/pr-129.md, in German). ChatGPT (Dot) then found no error in the statement of this theorem and one step in
     its paper proof that needed an explicit bound; the bound was added (pruefungen/gegenlesen-dot-2.md). The Lean proof takes another way at that
     step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
+    SIRS.not_every_solution_settles was added after all these readings, and no model of another family has read it. Separate sessions of Claude Opus 5.6 checked
+    a proof on paper with programs of their own (pruefungen/pr-135.md), computed the wave numerically (pruefungen/pr-135-numerik.md) and read the Lean statement and the
+    step from the limiting model to the full model (pruefungen/pr-140.md, all in German).
 
 alignment:
   namespace: SIRS
@@ -434,6 +442,11 @@ alignment:
       module: Challenge
       status: proved
       note: "Convergence for R0 > 1 only if every city satisfies condition (Z) or (B). SIRS.threshold is a special case, because its order of the death rates implies (Z)."
+    - source: "No source found for several groups with constant rates and infection proportional to x*y, in a limited search. Similar behaviour in other models: Scarabel, Coldwell and Cassidy 2025; Li, Song, Zhang and Zhou 2026"
+      lean: SIRS.not_every_solution_settles
+      module: Challenge
+      status: proved
+      note: "Refutes convergence of every infected start without a condition such as (Z) or (B). Leaves open whether almost every one converges. The rates in the proof are extreme."
     - source: "Gatti and Como, Lemma 1, Corollary 1 (i) and (ii), Theorems 2 and 3, and the conjecture after Theorem 3"
       lean: SIRS.threshold_basic
       module: Challenge
