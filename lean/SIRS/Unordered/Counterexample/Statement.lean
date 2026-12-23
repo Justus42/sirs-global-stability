@@ -7,11 +7,11 @@ public import SIRS.Unordered.Statement
 /-!
 # Without a condition on the death rates, an infection need not settle
 
-This file contains one statement, no proof. **The statement is not proved yet.** `Main.lean` proves it under
-the assumption that a `Certificate` for the limit model exists; that such a certificate exists is still open.
+This file contains one statement, no proof. The proof is `counterexample` in `Final.lean`. It joins `Main.lean`
+(the statement follows from a `Certificate` for the limit model) and `Certificate/Main.lean` (there is one).
 
 `SIRS.Unified.Unordered.ThresholdTheorem` gives convergence to the equilibrium with infection under the
-assumption that every city satisfies condition (Z) or condition (B). The statement below, if true, says that
+assumption that every city satisfies condition (Z) or condition (B). The statement below says that
 this assumption cannot simply be dropped.
 -/
 
@@ -19,12 +19,12 @@ open Set Filter Topology
 
 namespace SIRS.Unified.Unordered
 
-/-- **An infection that never settles (statement only, proved so far only from a `Certificate`).** It says:
-there is a network with positive death rates, without vaccination and without saturation, and with `1 < R0`,
-in which some solution with infection converges to no state at all, so in particular not to the equilibrium
-with infection.
+/-- **An infection that never settles** (statement only, proved in `Final.lean`). It says: there is a
+network with positive death rates, without vaccination and without saturation, and with `1 < R0`, in which
+some solution with infection converges to no state at all, so in particular not to the equilibrium with
+infection.
 
-If true, this refutes that *every* solution with infection converges. It leaves open whether *almost every*
+This refutes that *every* solution with infection converges. It leaves open whether *almost every*
 solution does: nothing is said about how many starts behave in this way. That the equilibrium with infection
 is stable is not part of this statement; it follows from `ThresholdTheorem`.
 
