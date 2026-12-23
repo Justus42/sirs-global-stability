@@ -1,0 +1,7 @@
+Theorem 4, mixed networks: 21251 networks (15579 with several city types), 42502000 states, V' > 0 in 0 networks, largest V'/scale -1.2e-04
+  cities by type and case of [H]: {'Z': 31912, 'B': 10518, 'I': 3008, 'C': 10449, 'IIb': 3771, 'IIa': 2703, 'IIc': 1410}
+control: without the omega^2 term: 1668 networks, V' > 0 in 67, largest 1.0e+00
+control: M replaced by its value at equilibrium: 1614 networks, V' > 0 in 3, largest 8.5e-01
+control: S_eps times 0.1 in B cities: 1946 networks, V' > 0 in 269, largest 8.2e-01
+control: k between 4 and 30: 1569 networks, V' > 0 in 1, largest 2.1e-02
+outside range (3) (no claim there): 1822 networks, V' > 0 in 0, largest -6.7e-04
