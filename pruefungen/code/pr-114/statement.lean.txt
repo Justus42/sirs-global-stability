@@ -1,0 +1,124 @@
+-- Review of pull request 114. Copy outside the project as X.lean, then in lean/: lake env lean X.lean
+import SIRS.Unordered.Main
+import SIRS.Unordered.Example
+open Set Filter Topology
+namespace SIRS.Unified.Unordered.Review
+
+#print axioms SIRS.Unified.Unordered.thresholdTheorem
+#check (SIRS.Unified.Unordered.thresholdTheorem : SIRS.Unified.Unordered.ThresholdTheorem)
+/-- the earlier theorem, with no hypothesis left -/
+theorem old : SIRS.Unified.ThresholdTheorem := unified_of_unordered thresholdTheorem
+#print axioms old
+
+/-- `Valid`, spelled out. -/
+theorem valid_iff {n} (P : Params (Fin n)) : Valid P ↔
+    P.W.IsIrreducible ∧ (∀ i j, IsSaturating (P.g i j)) ∧ (∀ i, 0 < P.γ i ∧ 0 < P.δ i ∧ 0 ≤ P.ν i) ∧
+    ∀ i, (0 < P.μS i ∧ 0 < P.μI i ∧ 0 < P.μR i) ∨ (P.μS i = 0 ∧ P.μI i = 0 ∧ P.μR i = 0) :=
+  ⟨fun h => ⟨h.1, h.2, fun i => ⟨h.3 i, h.4 i, h.5 i⟩, h.6⟩,
+   fun ⟨a, b, c, d⟩ => ⟨a, b, fun i => (c i).1, fun i => (c i).2.1, fun i => (c i).2.2, d⟩⟩
+
+/-- (K) as in SATZ.md: `τ` is the positive root, here by its formula. -/
+theorem K_iff {n} (P : Params (Fin n)) (hP : Valid P) (i : Fin n) (r e τ : ℝ) (hr : r = P.γ i + P.μI i)
+    (he : e = P.δ i + P.μR i) (hτ : τ = ((r - e) + √((r - e) ^ 2 + 4 * P.γ i * P.δ i)) / (2 * P.γ i)) :
+    (0 < τ ∧ P.γ i * τ ^ 2 - (r - e) * τ - P.δ i = 0) ∧
+    (ConditionK P i ↔ (P.γ i - P.ν i) * τ ≤ P.γ i - P.ν i + P.μI i - P.μS i) := by
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hq := mul_pos hγ hδ
+  obtain ⟨s, hs⟩ : ∃ s, s = √((r - e) ^ 2 + 4 * P.γ i * P.δ i) := ⟨_, rfl⟩
+  have hs2 : s ^ 2 = (r - e) ^ 2 + 4 * P.γ i * P.δ i := by rw [hs]; exact Real.sq_sqrt (by positivity)
+  have hs0 : 0 ≤ s := hs ▸ Real.sqrt_nonneg _
+  have hgt : |r - e| < s := abs_lt_of_sq_lt_sq (by nlinarith) hs0
+  have hτ0 : 0 < τ := by
+    rw [hτ, ← hs]; exact div_pos (by linarith [neg_abs_le (r - e)]) (by linarith)
+  have hroot : P.γ i * τ ^ 2 - (r - e) * τ - P.δ i = 0 := by
+    have : 2 * P.γ i * τ = (r - e) + s := by rw [hτ, ← hs]; field_simp
+    have h4 : 4 * P.γ i * (P.γ i * τ ^ 2 - (r - e) * τ - P.δ i) = 0 := by
+      linear_combination (2 * P.γ i * τ + s - (r - e)) * this + hs2
+    exact (mul_eq_zero.1 h4).resolve_left (by positivity)
+  refine ⟨⟨hτ0, hroot⟩, fun h => h τ hτ0 (by rw [← hr, ← he]; exact hroot), fun h t ht h2 => ?_⟩
+  rw [← hr, ← he] at h2
+  have : t = τ := by
+    have h3 : (t - τ) * (P.γ i * t * τ + P.δ i) = 0 := by linear_combination τ * h2 - t * hroot
+    have h5 : P.γ i * t * τ + P.δ i ≠ 0 := by positivity
+    linarith [(mul_eq_zero.1 h3).resolve_right h5]
+  rw [this]; exact h
+
+/-- (5) and (B) as in SATZ.md, letter by letter. -/
+theorem B_iff {n} (P : Params (Fin n)) (s : State (Fin n)) (i : Fin n) (a r e L M B ε p F : ℝ)
+    (ha : a = P.μS i + P.ν i) (hr : r = P.γ i + P.μI i) (he : e = P.δ i + P.μR i)
+    (hL : L = r * e - P.γ i * P.δ i) (hM : M = a * e - P.δ i * P.ν i)
+    (hB : B = e * M + a * r ^ 2 + P.γ i * P.δ i * (r + a + e))
+    (hε : ε = min a (min (r * M / L) (B / (r ^ 2 + e ^ 2 + 2 * P.γ i * P.δ i))))
+    (hp : p = P.μS i / (a * s.1 i)) (hF : F = ∑ j, P.W i j * P.g i j (s.2.1 j)) :
+    ConditionB P s i ↔ 0 < P.μS i ∧
+      (1 ≤ p → F < ε * (1 + p) ∧ F < 2 * (ε - a + a * p)) ∧ (p < 1 → F < 2 * ε * p) := by
+  subst ha hr he hL hM hB hε hp hF
+  rfl
+
+theorem margin_pos {n} (P : Params (Fin n)) (hP : Valid P) (i : Fin n) (h : 0 < P.μS i) :
+    0 < margin (P.μS i + P.ν i) (P.γ i + P.μI i) (P.δ i + P.μR i) (P.γ i) (P.δ i) (P.ν i) := by
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hν := hP.ν_nonneg i
+  obtain ⟨hI, hR⟩ := hP.opened i h
+  have hL : 0 < (P.γ i + P.μI i) * (P.δ i + P.μR i) - P.γ i * P.δ i := by
+    ring_nf; positivity
+  have hM : 0 < (P.μS i + P.ν i) * (P.δ i + P.μR i) - P.δ i * P.ν i := by
+    ring_nf; positivity
+  unfold margin; positivity
+
+/-- The model and the four claims without the project's own words (only `IsSaturating`, `R0`,
+`ConditionK`, `ConditionB` are kept). Solutions are given by their coordinates. -/
+def Sol {n} (W : Fin n → Fin n → ℝ) (g : Fin n → Fin n → ℝ → ℝ) (γ δ ν μS μI μR : Fin n → ℝ)
+    (x y z : ℝ → Fin n → ℝ) : Prop := ∀ t, 0 ≤ t → ∀ i,
+  HasDerivWithinAt (fun t => x t i)
+    (μS i - μS i * x t i - ν i * x t i + δ i * z t i - x t i * ∑ j, W i j * g i j (y t j)) (Ici 0) t ∧
+  HasDerivWithinAt (fun t => y t i) (x t i * ∑ j, W i j * g i j (y t j) - γ i * y t i - μI i * y t i) (Ici 0) t ∧
+  HasDerivWithinAt (fun t => z t i) (γ i * y t i + ν i * x t i - δ i * z t i - μR i * z t i) (Ici 0) t
+
+theorem sol_iff {n} (P : Params (Fin n)) (x y z : ℝ → Fin n → ℝ) :
+    Sol P.W P.g P.γ P.δ P.ν P.μS P.μI P.μR x y z ↔ Solves P.field fun t => (x t, y t, z t) := by
+  refine forall_congr' fun t => forall_congr' fun _ => ?_
+  constructor
+  · intro h
+    refine HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ?_) (HasDerivWithinAt.prodMk
+      (hasDerivWithinAt_pi.2 fun i => ?_) (hasDerivWithinAt_pi.2 fun i => ?_))
+    · refine (h i).1.congr_deriv ?_
+      change _ = P.μS i * (1 - x t i) - P.ν i * x t i + P.δ i * z t i - x t i * ∑ j, P.W i j * P.g i j (y t j)
+      ring
+    · refine (h i).2.1.congr_deriv ?_
+      change _ = x t i * ∑ j, P.W i j * P.g i j (y t j) - (P.γ i + P.μI i) * y t i
+      ring
+    · refine (h i).2.2.congr_deriv ?_
+      change _ = P.γ i * y t i + P.ν i * x t i - (P.δ i + P.μR i) * z t i
+      ring
+  · intro h i
+    refine ⟨(State.hasDerivWithinAt_x h i).congr_deriv ?_, (State.hasDerivWithinAt_y h i).congr_deriv ?_,
+      (State.hasDerivWithinAt_z h i).congr_deriv ?_⟩
+    · change P.μS i * (1 - x t i) - P.ν i * x t i + P.δ i * z t i - x t i * ∑ j, P.W i j * P.g i j (y t j) = _
+      ring
+    · change x t i * ∑ j, P.W i j * P.g i j (y t j) - (P.γ i + P.μI i) * y t i = _
+      ring
+    · change P.γ i * y t i + P.ν i * x t i - (P.δ i + P.μR i) * z t i = _
+      ring
+
+/-- Claim 4 in coordinates. -/
+theorem claim4 {n} (P : Params (Fin n)) (hP : Valid P) (hR : 1 < P.R0) :
+    ∃ X Y Z : Fin n → ℝ, (∀ i, 0 ≤ X i ∧ 0 ≤ Y i ∧ 0 ≤ Z i) ∧ (∃ i, 0 < Y i) ∧
+      Sol P.W P.g P.γ P.δ P.ν P.μS P.μI P.μR (fun _ => X) (fun _ => Y) (fun _ => Z) ∧
+      ((∀ i, ConditionK P i ∨ ConditionB P (X, Y, Z) i) → ∀ x y z,
+        Sol P.W P.g P.γ P.δ P.ν P.μS P.μI P.μR x y z →
+        (∀ i, 0 ≤ x 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i) → (∀ i, P.μS i = 0 → x 0 i + y 0 i + z 0 i = 1) →
+        (∃ i, 0 < y 0 i) → ∀ i, Tendsto (fun t => x t i) atTop (𝓝 (X i)) ∧
+          Tendsto (fun t => y t i) atTop (𝓝 (Y i)) ∧ Tendsto (fun t => z t i) atTop (𝓝 (Z i))) := by
+  obtain ⟨-, -, ⟨X, Y, Z⟩, he, ⟨k, hk⟩, hF, -, -, hc⟩ := (thresholdTheorem n P hP).2.2 hR
+  refine ⟨X, Y, Z, fun i => ⟨(he i).1, (he i).2.1, (he i).2.2.1⟩,
+    ⟨k, lt_of_le_of_ne (he k).2.1 (Ne.symm hk)⟩, (sol_iff P _ _ _).2 (solves_const hF), ?_⟩
+  intro hKB x y z hs h0 h1 ⟨i, hi⟩ j
+  have h := hc hKB _ ((sol_iff P x y z).1 hs) (fun i => ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2, h1 i⟩) ⟨i, hi.ne'⟩
+  exact ⟨((State.continuous_x j).tendsto _).comp h, ((State.continuous_y j).tendsto _).comp h,
+    ((State.continuous_z j).tendsto _).comp h⟩
+#print axioms claim4
+#print axioms K_iff
+end SIRS.Unified.Unordered.Review
