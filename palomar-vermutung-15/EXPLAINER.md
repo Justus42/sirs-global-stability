@@ -150,7 +150,7 @@ The main work was done by an AI model.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 
-Gemini (Google, version not stated) has read the metadata of this entry, but neither the Lean files nor the proofs nor the cited papers.
+Gemini 4 Neon (Google, setting high) has read the metadata of this entry, but neither the Lean files nor the proofs nor the cited papers.
 
 ## References
 

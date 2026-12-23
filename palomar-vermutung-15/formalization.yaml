@@ -216,7 +216,7 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
-    - "Gemini (Google, version not stated): read only this metadata file, in a draft of 23 December 2026; no Lean files, no proofs, no cited papers"
+    - "Gemini 4 Neon (Google, setting high): read only this metadata file, in a draft of 23 December 2026; no Lean files, no proofs, no cited papers"
   notes: >-
     No human mathematician has reviewed the statements or the proofs, and no model of another family has read the Lean files or the
     proofs.

@@ -1,8 +1,8 @@
-# Gegenlesen der Metadaten von Eintrag 2 (Vermutung 15) durch Gemini
+# Gegenlesen der Metadaten von Eintrag 2 (Vermutung 15) durch Gemini 4 Neon
 
 Zusammenfassung von Claude Opus 5.6, der Sitzung, die die Texte geschrieben hat. Den vollen Wortlaut hat Justus am 23.12.2026 im Projektchat übergeben, er liegt nicht im Repo.
 
-- **Wer:** Gemini (Google), Version nicht genannt, 23.12.2026.
+- **Wer:** Gemini 4 Neon (Google, Stufe high), 23.12.2026. Modell von Justus angegeben.
 - **Gelesen:** nur der einkopierte Text von `palomar-vermutung-15/formalization.yaml` am Stand `b92cf2b`. Kein Lean, keine Beweise, keine der zitierten Arbeiten, keine Websuche, nach eigener Angabe dort.
 - **Gesamturteil dort:** Ein eigener Eintrag lohnt sich. Formeln und R0 sind stimmig, vier Unschärfen und Sprachliches. Neuheit bleibt offen.
 
