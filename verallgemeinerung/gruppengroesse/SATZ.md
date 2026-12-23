@@ -18,7 +18,7 @@ Arbeit: S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao, J. Appl. Math. Comput. 72 (2026
 | (b) mit Todesfällen, allgemein | **Nein.** Schon bei zwei Gruppen gibt es R0 > 1 mit genau einem endemischen Gleichgewicht, das instabil ist. Fast kein Verlauf läuft in ein Gleichgewicht | Satz 2 |
 | (b) eindeutig bei R0 > 1? | **Nein.** Drei Gruppen mit drei endemischen Gleichgewichten, zwei davon stabil. Bei zwei Gruppen ohne bevorzugte Kontakte ist es eindeutig | Satz 2 |
 | R0 < 1 mit Todesfällen | Die Infektion kann bleiben. **Theorem 2 der Arbeit ist in dieser Allgemeinheit falsch.** Die Arbeit berichtet solche Gleichgewichte an anderer Stelle selbst, ihre Zahlenbeispiele dafür tragen aber nicht (Abschnitt 4) | Satz 2 |
-| (b) mit genügend kleinen Todesraten | **Ja**, eindeutig und global stabil. Wie klein, ist hier nicht beziffert, ausdrückliche Bedingungen für Δ = 0 stehen in `gruppengroesse-todesraten` (behauptet, ungeprüft) | Satz 3 |
+| (b) mit genügend kleinen Todesraten | **Ja**, eindeutig und global stabil. Wie klein, ist hier nicht beziffert, ausdrückliche Bedingungen für Δ = 0 stehen in `gruppengroesse-todesraten` (behauptet, `pruefungen/pr-108.md`) | Satz 3 |
 | (b) ohne bevorzugte Kontakte, wenn jede Gruppe für sich die Infektion fast halten kann | Eindeutig und stabil gegen kleine Störungen. Global offen | Satz 4 |
 
 **Warum die Todesfälle alles ändern:** Stirbt eine wenig ansteckende Gruppe durch die Krankheit weg, treffen sich die übrigen Menschen häufiger untereinander. Die Krankheit verstärkt sich so selbst. Bei festen Kontakten (`todesfaelle-anteil`) fehlt dieser Weg, dort gilt der Satz ohne Bedingung.
