@@ -1,0 +1,3 @@
+branch_infected_1: period 1.016678136649457942, y_M/y* 0.111434 .. 1.498073, smallest component 0.1101, shift residual 6.3e-17
+   largest multipliers over one period: +1.27357+0.00000i (|mu| 1.273568) -0.26216+1.02623i (|mu| 1.059184) -0.26216-1.02623i (|mu| 1.059184) +1.00000+0.00000i (|mu| 1.000000) +0.91180+0.00000i (|mu| 0.911796)
+   multipliers with |mu| > 1 + 1e-6: 3
