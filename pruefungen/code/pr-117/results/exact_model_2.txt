@@ -1,0 +1,14 @@
+I disc control (no quadratic form) > 0 2754
+I disc states 28453
+I psi=0 control (no quadratic form) > 0 461
+I psi=0 states 1323
+II beta control (no quadratic form) > 0 2184
+II beta states 17018
+II disc control (no quadratic form) > 0 653
+II disc states 5400
+III beta control (no quadratic form) > 0 1624
+III beta states 9746
+corner beta control (no quadratic form) > 0 705
+corner beta states 2476
+corner small control (no quadratic form) > 0 1001
+corner small states 4645

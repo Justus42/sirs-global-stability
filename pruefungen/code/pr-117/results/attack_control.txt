@@ -1,0 +1,40 @@
+I disc E0 574 largest E/size 3.33e-01, E/dist^2 3.33e-01
+I disc E0 VIOLATED 148 
+I disc E0 suspect 148 
+I disc E1 631 largest E/size 1.67e-01, E/dist^2 9.37e-07
+I disc E1 VIOLATED 62 
+I disc E1 suspect 62 
+I psi=0 E0 101 largest E/size 3.28e-01, E/dist^2 2.52e-01
+I psi=0 E0 VIOLATED 34 
+I psi=0 E0 suspect 34 
+I psi=0 E1 121 largest E/size 3.18e-01, E/dist^2 3.91e-01
+I psi=0 E1 VIOLATED 14 
+I psi=0 E1 suspect 14 
+II beta E0 383 largest E/size 3.13e-01, E/dist^2 3.20e-01
+II beta E0 VIOLATED 169 
+II beta E0 suspect 169 
+II beta E1 360 largest E/size 2.00e-01, E/dist^2 2.46e+01
+II beta E1 VIOLATED 116 
+II beta E1 suspect 116 
+II disc E0 419 largest E/size -3.90e-04, E/dist^2 -7.10e-07
+II disc E1 356 largest E/size 3.09e-02, E/dist^2 2.02e-01
+II disc E1 VIOLATED 9 
+II disc E1 suspect 9 
+III beta E0 77 largest E/size 3.10e-01, E/dist^2 1.35e+01
+III beta E0 VIOLATED 48 
+III beta E0 suspect 48 
+III beta E1 86 largest E/size 1.86e-01, E/dist^2 3.68e+00
+III beta E1 VIOLATED 40 
+III beta E1 suspect 40 
+corner beta E0 277 largest E/size 3.31e-01, E/dist^2 2.12e+05
+corner beta E0 VIOLATED 176 
+corner beta E0 suspect 176 
+corner beta E1 283 largest E/size 3.30e-01, E/dist^2 1.24e+00
+corner beta E1 VIOLATED 162 
+corner beta E1 suspect 162 
+corner small E0 719 largest E/size 3.31e-01, E/dist^2 1.27e+04
+corner small E0 VIOLATED 457 
+corner small E0 suspect 457 
+corner small E1 722 largest E/size 3.30e-01, E/dist^2 5.85e+01
+corner small E1 VIOLATED 452 
+corner small E1 suspect 452 
