@@ -144,7 +144,7 @@ Gleitkommawerte aus `limit_values.py` (nicht bewiesen, gemessen an 65 Zeitpunkte
 Folglich konvergiert diese Lösung gegen keinen Zustand. Außerdem ist R0 > 1.
 
 *Die Folgerung.* Mit u(T) = Ru(0) ist wegen der Drehsymmetrie u(200T) = u(0), die Lösung ist periodisch und nicht konstant, konvergiert also nicht. Zu R0 direkt: Ohne Impfung ist x = 1 im krankheitsfreien Zustand, und beide Sorten haben γ + μI = K. Die Matrix (W_ij/K) ist ein einziger Kreis der Länge 400, also ist R0^400 das Produkt ihrer Einträge ungleich 0. Je zwei aufeinanderfolgende geben 1/(x*_M·x*_C), somit R0² = (K+1)(1+cK)/K > 1.
-In Lean läuft der Schluss anders: Bei R0 ≤ 1 würde jede Lösung gegen den krankheitsfreien Zustand konvergieren (`threshold_any_deaths` im Repo, benutzt in `lean/SIRS/Unordered/Counterexample/Rotation.lean`).
+In Lean läuft der Schluss anders: Bei R0 ≤ 1 würde jede Lösung gegen den krankheitsfreien Zustand konvergieren (`extinction_of_R0_le_one` im Repo, benutzt in `lean/SIRS/Unordered/Counterexample/Rotation.lean`).
 
 *Kein Widerspruch zum Hauptsatz.* Die Städte M verletzen die Bedingungen (Z) und (B) aus `lean/SIRS/Unordered/Statement.lean`, denn μS = K ist dort viel größer als μI = m/K.
 
