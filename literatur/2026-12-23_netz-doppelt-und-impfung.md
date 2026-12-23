@@ -67,7 +67,7 @@ Luo u. a. 2021 bleibt die Lücke für [D]. Justus hat den Volltext am 22.12.2026
 
 ## 5. Suchweg und Lücken
 
-- Semantic Scholar: Arbeiten, die 2202.02993, 2604.21065, Muroya u. a. 2013, Muroya und Kuniya 2014, Enatsu, Kuniya, Muroya 2015, Luo u. a. 2021, Li u. a. 2026 und Fan u. a. 2018 zitieren. Bei Muroya 2013 (86 Arbeiten) nur die Titel ab 2019, sonst alle Titel. Von drei freien Suchen gelang eine, zwei scheiterten an der Abfragegrenze.
-- alphaXiv: SIRS und SAIRS mit mehreren Gruppen, dazu eigens ab Mai 2026. Zehn erweiterte Websuchen und eine einfache.
+- Semantic Scholar: Arbeiten, die 2202.02993, 2604.21065, Muroya u. a. 2013, Muroya und Kuniya 2014, Enatsu, Kuniya, Muroya 2015, Luo u. a. 2021, Li u. a. 2026 und Fan u. a. 2018 zitieren. Bei Muroya u. a. 2013 (86 Arbeiten) und Enatsu u. a. 2015 (4) nur die Titel ab 2019, sonst alle Titel. Von drei freien Suchen gelang eine, zwei scheiterten an der Abfragegrenze.
+- alphaXiv: SIRS und SAIRS mit mehreren Gruppen, dazu eigens ab Mai 2026. 13 erweiterte Websuchen und eine einfache.
 - **zbMATH antwortete heute nicht.** Am 22.12.2026 ergaben „multi-group SIRS“ und „multigroup SIRS“ je 7 Treffer, keiner davon mit dieser Aussage (`2026-12-22_luo-2021.md`).
 - Nicht durchsucht: MathSciNet, Google Scholar, IEEE Xplore, chinesische Datenbanken. Ein Satz mit anderen Worten für dasselbe Modell kann mir entgangen sein.
