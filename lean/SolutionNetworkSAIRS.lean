@@ -1,14 +1,14 @@
 module
 
-public import SIRS.VaccinatedNetwork.Main
+public import SIRS.VaccinatedNetwork.PermanentMain
 
 /-!
 # The proofs for `ChallengeNetworkSAIRS.lean`
 
 The proof development is the folder `SIRS/VaccinatedNetwork/` of this project. It proves the main theorem in other
 letters and for the fractions `a`, `y`, `z` (here `A`, `I`, `R`), with `x = 1 - a - y - z` (here `S`):
-`VaccinatedNetwork.networkTheorem` and `VaccinatedNetwork.ratesTheorem`. This file repeats the definitions of
-`ChallengeNetworkSAIRS.lean` word for word, translates, and derives the two simple cases.
+`VaccinatedNetwork.lifelongUnconditionalTheorem` and `VaccinatedNetwork.lifelongThresholdTheorem`. This file repeats the definitions of
+`ChallengeNetworkSAIRS.lean` word for word and translates.
 -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ structure Rates (n : ℕ) where
   δA : Fin n → ℝ
   /-- Recovery rates from stage `I`. -/
   δI : Fin n → ℝ
-  /-- Rates at which immunity is lost. -/
+  /-- Rates at which immunity is lost. For `γ i = 0` it lasts for life. -/
   γ : Fin n → ℝ
   /-- Vaccination rates of the susceptible. -/
   ν : Fin n → ℝ
@@ -42,9 +42,10 @@ variable {n : ℕ}
 
 namespace Rates
 
-/-- The standing assumptions: no rate is negative, `α i`, `γ i` and `δI i + μ i` are positive, and the network
+/-- The standing assumptions: no rate is negative, `α i`, `δI i + μ i` and `γ i + μ i` are positive, and the network
 is connected in the sense that an infection can get from every city to every city, directly or through others,
-by people in either stage. For one city this means `0 < βA + βI`. -/
+by people in either stage. For one city this means `0 < βA + βI`. Lifelong immunity, `γ i = 0`, is allowed if there are
+births, `0 < μ i`. -/
 structure Valid (r : Rates n) : Prop where
   βA_nonneg : ∀ i j, 0 ≤ r.βA i j
   βI_nonneg : ∀ i j, 0 ≤ r.βI i j
@@ -52,14 +53,19 @@ structure Valid (r : Rates n) : Prop where
   α_pos : ∀ i, 0 < r.α i
   δA_nonneg : ∀ i, 0 ≤ r.δA i
   δI_nonneg : ∀ i, 0 ≤ r.δI i
-  γ_pos : ∀ i, 0 < r.γ i
+  γ_nonneg : ∀ i, 0 ≤ r.γ i
   ν_nonneg : ∀ i, 0 ≤ r.ν i
   μ_nonneg : ∀ i, 0 ≤ r.μ i
   leave_I : ∀ i, 0 < r.δI i + r.μ i
+  leave_R : ∀ i, 0 < r.γ i + r.μ i
 
 /-- The fraction of susceptible people in city `i` without infection. -/
 noncomputable def S₀ (r : Rates n) (i : Fin n) : ℝ :=
   (r.γ i + r.μ i) / (r.γ i + r.μ i + r.ν i)
+
+/-- The fraction of immune people in city `i` without infection, due to vaccination alone. -/
+noncomputable def R₀ (r : Rates n) (i : Fin n) : ℝ :=
+  r.ν i / (r.γ i + r.μ i + r.ν i)
 
 /-- The next-generation matrix: the expected number of infections in city `i`, where the fraction `S₀ i` is
 susceptible, caused by one newly infected person of city `j` during both stages. -/
@@ -135,57 +141,16 @@ def Attracts (r : Rates n) (Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ) : Prop :=
     r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) → r.Infectious (A 0) (I 0) →
     Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto A atTop (𝓝 Aₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ)
 
-/-- **Global stability**: the state is the only equilibrium with infection, it is stable, and every solution
-that starts with somebody who can still infect others converges to it. -/
-def GloballyStable (r : Rates n) (Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ) : Prop :=
-  (∀ S A I R : Fin n → ℝ, r.Endemic S A I R → S = Sₑ ∧ A = Aₑ ∧ I = Iₑ ∧ R = Rₑ) ∧
-  r.Stable Sₑ Aₑ Iₑ Rₑ ∧ r.Attracts Sₑ Aₑ Iₑ Rₑ
-
-/-! ## The conditions -/
-
-/-- `1 / ω i` is the mean duration of an infection in city `i`: `1 / (α + δA + μ)` in stage `A`, and then, with
-probability `α / (α + δA + μ)`, on average `1 / (δI + μ)` in stage `I`. People who die are included. -/
-noncomputable def ω (r : Rates n) (i : Fin n) : ℝ :=
-  (r.δI i + r.μ i) * (r.α i + r.δA i + r.μ i) / (r.α i + r.δI i + r.μ i)
-
-/-- The number `Λ i` measures how much the recovery rates differ and how fast immunity is lost. -/
-noncomputable def Λ (r : Rates n) (i : Fin n) : ℝ :=
-  r.γ i * (r.δI i - r.δA i) / (r.ω i * min (r.α i + r.δA i + r.μ i) (r.δI i + r.μ i))
-
-/-- **Condition (d).** Recovery from stage `I` is at least as fast as from stage `A`, and `Λ i ≤ 1`. If
-vaccination and deaths together are faster than `ω i`, immunity must also last at least as long as an infection,
-on average. -/
-def CondD (r : Rates n) (i : Fin n) : Prop :=
-  r.δA i ≤ r.δI i ∧
-  r.γ i * (r.δI i - r.δA i) ≤ r.ω i * min (r.α i + r.δA i + r.μ i) (r.δI i + r.μ i) ∧
-  (r.ω i < r.ν i + r.μ i → r.γ i ≤ r.ω i)
-
-/-- An auxiliary number for condition (e). -/
-noncomputable def m (r : Rates n) (i : Fin n) (ξ : ℝ) : ℝ :=
-  (r.ν i + r.μ i) * (r.ω i + r.γ i) * ξ / (r.ω i * (r.ν i + r.μ i + r.γ i) * (1 - ξ))
-
-/-- Another auxiliary number for condition (e). -/
-noncomputable def Ξ (r : Rates n) (i : Fin n) (ξ : ℝ) : ℝ :=
-  r.Λ i ^ 2 * (1 - ξ) / (1 + r.γ i / r.ω i) ^ 2
-
-/-- **Condition (e)**, for vaccination and deaths together not faster than `ω i`. It allows shorter immunity than
-(d). Here `ξ` is `S i / S₀ i` at the equilibrium with infection, so (e) depends on the whole network. -/
-def CondE (r : Rates n) (i : Fin n) (ξ : ℝ) : Prop :=
-  r.δA i ≤ r.δI i ∧ r.ν i + r.μ i ≤ r.ω i ∧
-  r.Ξ i ξ ≤ 2 - (1 + r.m i ξ) * (1 - ξ) ∧
-  r.Λ i * r.γ i * ξ / (r.ν i + r.μ i + r.γ i)
-    ≤ r.γ i / r.ω i * ((1 + r.m i ξ) * (1 - ξ)) + √((1 + 2 * r.m i ξ) * (1 - r.Ξ i ξ / 2))
-
-/-- **Condition (e')**, a version of (e) that involves only the rates of city `i`. -/
-def CondE' (r : Rates n) (i : Fin n) : Prop :=
-  r.δA i ≤ r.δI i ∧ r.ν i + r.μ i ≤ r.ω i ∧ r.Λ i ≤ 1 + r.γ i / r.ω i ∧
-  r.γ i ^ 2 * (r.ω i + r.γ i) ≤ 4 * r.ω i * (r.ν i + r.μ i) * (r.ν i + r.μ i + r.γ i)
+/-- **Extinction**: every solution that starts in `Γ̄` converges to the state without infection. -/
+def DiesOut (r : Rates n) : Prop :=
+  ∀ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) →
+    Tendsto S atTop (𝓝 r.S₀) ∧ Tendsto A atTop (𝓝 0) ∧ Tendsto I atTop (𝓝 0) ∧ Tendsto R atTop (𝓝 r.R₀)
 
 end Rates
 
 /-! ## Translation to the library -/
 
-open SIRS.VaccinatedNetwork (Params networkTheorem ratesTheorem)
+open SIRS.VaccinatedNetwork (Params lifelongUnconditionalTheorem lifelongThresholdTheorem)
 open SIRS.Latency (admissible State)
 
 namespace Rates
@@ -193,9 +158,9 @@ namespace Rates
 /-- The same rates in the letters of the library. -/
 def toParams (r : Rates n) : Params (Fin n) := ⟨⟨r.βA, r.βI, r.α, r.δA, r.δI, r.γ, r.μ⟩, r.ν⟩
 
-theorem Valid.toParams {r : Rates n} (h : r.Valid) : r.toParams.Valid :=
-  ⟨h.βA_nonneg, h.βI_nonneg, h.irreducible, h.α_pos, h.δA_nonneg, h.δI_nonneg, h.γ_pos, h.ν_nonneg,
-    h.μ_nonneg, h.leave_I⟩
+theorem Valid.toParams {r : Rates n} (h : r.Valid) : r.toParams.Basic :=
+  ⟨h.βA_nonneg, h.βI_nonneg, h.irreducible, h.α_pos, h.δA_nonneg, h.δI_nonneg, h.γ_nonneg, h.ν_nonneg,
+    h.μ_nonneg, h.leave_I, h.leave_R⟩
 
 variable {r : Rates n} {S A I R : ℝ → Fin n → ℝ}
 
@@ -276,7 +241,7 @@ theorem Endemic.toLibrary (hr : r.Valid) {S A I R : Fin n → ℝ} (h : r.Endemi
     r.toParams.IsEndemic (A, I, R) := by
   obtain ⟨h1, h2, i₀, h3⟩ := h
   obtain ⟨g1, g2⟩ := h1.toLibrary
-  refine ⟨g1, ⟨i₀, Or.inl fun h4 => ?_⟩, (Params.Valid.field_eq_zero_iff).2 fun i => ?_⟩
+  refine ⟨g1, ⟨i₀, Or.inl fun h4 => ?_⟩, (Params.Basic.field_eq_zero_iff).2 fun i => ?_⟩
   · have h4 : A i₀ = 0 := h4
     have h5 : r.α i₀ * A i₀ - (r.δI i₀ + r.μ i₀) * I i₀ = 0 := (h2 i₀).2.2.1
     rw [h4, mul_zero, zero_sub, neg_eq_zero] at h5
@@ -291,7 +256,7 @@ theorem Endemic.toLibrary (hr : r.Valid) {S A I R : Fin n → ℝ} (h : r.Endemi
 theorem endemic_of_library {e : State (Fin n)} (h : r.toParams.IsEndemic e) :
     r.Endemic e.x e.a e.y e.z := by
   refine ⟨admissible_of_library h.1, fun i => ?_, h.2.1.imp fun i h => h.imp id fun h => h.1⟩
-  obtain ⟨h1, h2, h3⟩ := (Params.Valid.field_eq_zero_iff).1 h.2.2 i
+  obtain ⟨h1, h2, h3⟩ := (Params.Basic.field_eq_zero_iff).1 h.2.2 i
   change e.x i * r.force e.a e.y i = (r.α i + r.δA i + r.μ i) * e.a i at h1
   change r.α i * e.a i = (r.δI i + r.μ i) * e.y i at h2
   change r.δA i * e.a i + r.δI i * e.y i + r.ν i * e.x i = (r.γ i + r.μ i) * e.z i at h3
@@ -306,17 +271,25 @@ theorem dist_lt {s e : State (Fin n)} {η : ℝ} (hη : 0 < η) : dist s e < η 
     dist_pi_lt_iff hη]
   rfl
 
-/-- Global stability in the library gives global stability in the sense of this file. -/
-theorem globallyStable_of_library (hr : r.Valid) {Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ} (he : r.Endemic Sₑ Aₑ Iₑ Rₑ)
-    (h : r.toParams.GloballyStable (Aₑ, Iₑ, Rₑ)) : r.GloballyStable Sₑ Aₑ Iₑ Rₑ := by
-  obtain ⟨h1, h2, h3⟩ := h
-  have hS := he.1.toLibrary.2
-  have hSi : ∀ i, Sₑ i + Aₑ i + Iₑ i + Rₑ i = 1 := fun i => (he.1 i).2.2.2.2
-  refine ⟨fun S A I R h => ?_, fun ε hε => ?_, fun S A I R h h0 hI => ?_⟩
-  · have h4 := h1 _ (h.toLibrary hr)
-    have h5 : S = Sₑ := by rw [← h.1.toLibrary.2, ← hS, h4]
-    simp only [Prod.mk.injEq] at h4
-    exact ⟨h5, h4⟩
+/-- Stability in the library is stability in the sense of this file. -/
+theorem stable_iff {Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ} (he : Admissible Sₑ Aₑ Iₑ Rₑ) :
+    r.Stable Sₑ Aₑ Iₑ Rₑ ↔ SIRS.StableIn r.toParams.field (admissible (Fin n)) (Aₑ, Iₑ, Rₑ) := by
+  have hSi : ∀ i, Sₑ i + Aₑ i + Iₑ i + Rₑ i = 1 := fun i => (he i).2.2.2.2
+  refine ⟨fun h2 ε hε => ?_, fun h2 ε hε => ?_⟩
+  · obtain ⟨η, hη, h4⟩ := h2 ε hε
+    refine ⟨η / 3, by positivity, fun u hu h0 hd t ht => ?_⟩
+    obtain ⟨a1, a2, a3⟩ := (dist_lt (by positivity)).1 hd
+    refine (dist_lt hε).2 ?_
+    have h5 := h4 _ _ _ _ (solves_of_library hu) (admissible_of_library h0) (fun i => ?_) t ht
+    · exact ⟨fun i => (h5 i).2.1, fun i => (h5 i).2.2.1, fun i => (h5 i).2.2.2⟩
+    have a1 : |(u 0).a i - Aₑ i| < η / 3 := a1 i
+    have a2 : |(u 0).y i - Iₑ i| < η / 3 := a2 i
+    have a3 : |(u 0).z i - Rₑ i| < η / 3 := a3 i
+    refine ⟨?_, by linarith, by linarith, by linarith⟩
+    have a4 := (u 0).sum_eq_one i
+    have a5 := hSi i
+    rw [abs_lt] at a1 a2 a3 ⊢
+    constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2]
   · obtain ⟨η, hη, h4⟩ := h2 (ε / 3) (by positivity)
     refine ⟨η, hη, fun S A I R h h0 hd t ht i => ?_⟩
     obtain ⟨a1, a2, a3⟩ := (dist_lt (by positivity)).1 (h4 _ (h.toLibrary h0) h0.toLibrary.1
@@ -329,37 +302,32 @@ theorem globallyStable_of_library (hr : r.Valid) {Sₑ Aₑ Iₑ Rₑ : Fin n �
     have a5 := hSi i
     rw [abs_lt] at a1 a2 a3 ⊢
     constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2]
-  · have h4 := h3 _ (h.toLibrary h0) h0.toLibrary.1
-      (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩)
-    have b1 : Tendsto A atTop (𝓝 Aₑ) := (continuous_fst.tendsto _).comp h4
-    have b2 : Tendsto I atTop (𝓝 Iₑ) := ((continuous_fst.comp continuous_snd).tendsto _).comp h4
-    have b3 : Tendsto R atTop (𝓝 Rₑ) := ((continuous_snd.comp continuous_snd).tendsto _).comp h4
-    refine ⟨tendsto_pi_nhds.2 fun i => ?_, b1, b2, b3⟩
-    have b4 := (((tendsto_const_nhds (x := (1 : ℝ))).sub (tendsto_pi_nhds.1 b1 i)).sub
-      (tendsto_pi_nhds.1 b2 i)).sub (tendsto_pi_nhds.1 b3 i)
-    rw [show 1 - Aₑ i - Iₑ i - Rₑ i = Sₑ i by linarith [hSi i]] at b4
-    refine b4.congr' ?_
-    filter_upwards [eventually_ge_atTop 0] with t ht
-    linarith [h.sum_eq h0 ht i]
 
-/-- Immunity at least as long as an infection gives (d). -/
-theorem Valid.condD_of_long_immunity (hr : r.Valid) {i : Fin n}
-    (h : r.γ i ≤ r.ω i ∧ r.δA i ≤ r.δI i ∧ r.δI i ≤ r.α i + 2 * r.δA i + r.μ i) : r.CondD i := by
-  refine ⟨h.2.1, mul_le_mul h.1 (le_min ?_ ?_) (by linarith) ((hr.γ_pos i).le.trans h.1), fun _ => h.1⟩
-  · linarith [h.2.2]
-  · linarith [hr.δA_nonneg i, hr.μ_nonneg i]
+/-- Convergence in the library gives convergence of the four families of functions. -/
+theorem tendsto_of_library {S A I R : ℝ → Fin n → ℝ} {Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ} (he : Admissible Sₑ Aₑ Iₑ Rₑ)
+    (h : r.Solves S A I R) (h0 : Admissible (S 0) (A 0) (I 0) (R 0))
+    (h4 : Tendsto (fun t => ((A t, I t, R t) : State (Fin n))) atTop (𝓝 (Aₑ, Iₑ, Rₑ))) :
+    Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto A atTop (𝓝 Aₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ) := by
+  have b1 : Tendsto A atTop (𝓝 Aₑ) := (continuous_fst.tendsto _).comp h4
+  have b2 : Tendsto I atTop (𝓝 Iₑ) := ((continuous_fst.comp continuous_snd).tendsto _).comp h4
+  have b3 : Tendsto R atTop (𝓝 Rₑ) := ((continuous_snd.comp continuous_snd).tendsto _).comp h4
+  refine ⟨tendsto_pi_nhds.2 fun i => ?_, b1, b2, b3⟩
+  have b4 := (((tendsto_const_nhds (x := (1 : ℝ))).sub (tendsto_pi_nhds.1 b1 i)).sub
+    (tendsto_pi_nhds.1 b2 i)).sub (tendsto_pi_nhds.1 b3 i)
+  rw [show 1 - Aₑ i - Iₑ i - Rₑ i = Sₑ i by linarith [(he i).2.2.2.2]] at b4
+  refine b4.congr' ?_
+  filter_upwards [eventually_ge_atTop 0] with t ht
+  linarith [h.sum_eq h0 ht i]
 
-/-- Equal recovery rates and vaccination not faster than recovery give (d). -/
-theorem Valid.condD_of_equal_recovery (hr : r.Valid) {i : Fin n} (h : r.δA i = r.δI i ∧ r.ν i ≤ r.δI i) :
-    r.CondD i := by
-  have h1 := hr.leave_I i
-  have h2 := hr.α_pos i
-  have h3 : 0 < r.α i + r.δI i + r.μ i := by linarith
-  have hω : r.ω i = r.δI i + r.μ i := by rw [ω, h.1, mul_div_assoc, div_self h3.ne', mul_one]
-  refine ⟨h.1.le, ?_, fun h4 => ?_⟩
-  · rw [hω, h.1, sub_self, mul_zero]
-    exact mul_nonneg h1.le (le_min h3.le h1.le)
-  · rw [hω] at h4; linarith [h.2]
+/-- The state without infection is admissible. -/
+theorem Valid.free_admissible (hr : r.Valid) : Admissible r.S₀ 0 0 r.R₀ := fun i => by
+  have h1 := hr.leave_R i
+  have h2 := hr.ν_nonneg i
+  have h3 : 0 < r.γ i + r.μ i + r.ν i := by linarith
+  refine ⟨(div_pos h1 h3).le, le_rfl, le_rfl, div_nonneg h2 h3.le, ?_⟩
+  simp only [S₀, R₀, Pi.zero_apply]
+  field_simp
+  ring
 
 end Rates
 
@@ -371,7 +339,7 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : Ad
       ∀ S' A' I' R' : ℝ → Fin n → ℝ, S' 0 = s ∧ A' 0 = a ∧ I' 0 = i ∧ R' 0 = q → r.Solves S' A' I' R' →
         ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
   obtain ⟨g1, g2⟩ := h.toLibrary
-  obtain ⟨u, hu0, hu, hadm, huni⟩ := (networkTheorem n r.toParams hr.toParams).1 _ g1
+  obtain ⟨u, hu0, hu, hadm, huni⟩ := (lifelongUnconditionalTheorem n r.toParams hr.toParams).1 _ g1
   refine ⟨fun t => (u t).x, fun t => (u t).a, fun t => (u t).y, fun t => (u t).z,
     ⟨by simpa only [hu0] using g2, by simp only [hu0]; rfl, by simp only [hu0]; rfl, by simp only [hu0]; rfl⟩,
     Rates.solves_of_library hu, fun t ht => admissible_of_library (hadm t ht), ?_⟩
@@ -381,24 +349,29 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : Ad
   simp only [← h1]
   exact ⟨funext fun i => (hS.x_eq h0 ht i).symm, rfl, rfl, rfl⟩
 
-theorem globallyStable (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
-    (∃ S A I R : Fin n → ℝ, r.Endemic S A I R) ∧
-    ∀ S A I R : Fin n → ℝ, r.Endemic S A I R →
-      (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
-        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i)) ∧
-      ((∀ i, r.CondD i ∨ r.CondE i (S i / r.S₀ i)) → r.GloballyStable S A I R) := by
+theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
+    (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧ r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut := by
+  obtain ⟨h1, h2, h3⟩ := (lifelongUnconditionalTheorem n r.toParams hr.toParams).2.1 hR0
+  exact ⟨fun S A I R h => h1 _ (h.toLibrary hr), (Rates.stable_iff hr.free_admissible).2 h2,
+    fun S A I R h h0 => Rates.tendsto_of_library hr.free_admissible h h0 (h3 _ (h.toLibrary h0) h0.toLibrary.1)⟩
+
+theorem equilibrium (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
+    ¬ r.Stable r.S₀ 0 0 r.R₀ ∧
+    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧
+      (∀ S' A' I' R' : Fin n → ℝ, r.Endemic S' A' I' R' → S' = S ∧ A' = A ∧ I' = I ∧ R' = R) ∧
+      ∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
+        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i) := by
   have hP := hr.toParams
-  obtain ⟨⟨e, he⟩, h2⟩ := (networkTheorem n r.toParams hP).2 hR0
-  refine ⟨⟨_, _, _, _, Rates.endemic_of_library he⟩, fun S A I R h => ?_⟩
-  have h3 := h.toLibrary hr
-  have h4 := h.1.toLibrary.2
-  refine ⟨fun i => ?_, fun hC => Rates.globallyStable_of_library hr h (h2 _ h3 fun i => ?_)⟩
-  · obtain ⟨p1, p2, p3, -⟩ := hP.endemic_mem_domain h3 i
-    have p4 := hP.x_lt_x₀ h3 i
-    rw [h4] at p1 p4
-    refine ⟨p1, p4, p2, p3, fun hi => lt_of_le_of_ne (h.1 i).2.2.2.1 fun hz => ?_⟩
-    have p2 : 0 < A i := p2
-    have p3 : 0 < I i := p3
+  obtain ⟨h1, -, e, he, h2⟩ := (lifelongUnconditionalTheorem n r.toParams hP).2.2 hR0
+  refine ⟨fun h => h1 ((Rates.stable_iff hr.free_admissible).1 h), e.x, e.a, e.y, e.z, Rates.endemic_of_library he,
+    fun S A I R h => ?_, fun i => ?_⟩
+  · have h3 := h2 _ (h.toLibrary hr)
+    have h4 := h.1.toLibrary.2
+    rw [h3] at h4
+    exact ⟨h4.symm, congrArg State.a h3, congrArg State.y h3, congrArg State.z h3⟩
+  · have h := Rates.endemic_of_library he
+    obtain ⟨p1, p2, p3, -⟩ := hP.endemic_mem_domain he i
+    refine ⟨p1, hP.x_lt_x₀ he i, p2, p3, fun hi => lt_of_le_of_ne (h.1 i).2.2.2.1 fun hz => ?_⟩
     have h5 := (h.2.1 i).2.2.2
     simp only [Rates.dR, ← hz] at h5
     have q1 := mul_nonneg (hr.δA_nonneg i) p2.le
@@ -408,23 +381,14 @@ theorem globallyStable (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
     · linarith [mul_pos hi p2]
     · linarith [mul_pos hi p3]
     · linarith [mul_pos hi p1]
-  · rw [h4]; exact hC i
 
-theorem globallyStable_of_rates (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
-    (h : ∀ i, r.CondD i ∨ r.CondE' i) :
-    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.GloballyStable S A I R := by
-  obtain ⟨e, he, h1⟩ := ratesTheorem n r.toParams hr.toParams h hR0
-  have h2 := Rates.endemic_of_library he
-  exact ⟨_, _, _, _, h2, Rates.globallyStable_of_library hr h2 h1⟩
-
-theorem globallyStable_of_long_immunity (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
-    (h : ∀ i, r.γ i ≤ r.ω i ∧ r.δA i ≤ r.δI i ∧ r.δI i ≤ r.α i + 2 * r.δA i + r.μ i) :
-    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.GloballyStable S A I R := by
-  exact globallyStable_of_rates r hr hR0 fun i => Or.inl (hr.condD_of_long_immunity (h i))
-
-theorem globallyStable_of_equal_recovery (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
-    (h : ∀ i, r.δA i = r.δI i ∧ r.ν i ≤ r.δI i) :
-    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.GloballyStable S A I R := by
-  exact globallyStable_of_rates r hr hR0 fun i => Or.inl (hr.condD_of_equal_recovery (h i))
+theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
+    (h : ∀ i, r.δA i ≤ r.δI i ∨ r.γ i + r.ν i ≤ r.δI i ∨ r.γ i = 0) :
+    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.Stable S A I R ∧ r.Attracts S A I R := by
+  obtain ⟨-, -, e, h1, h2, h3, -, h4, h5⟩ := (lifelongThresholdTheorem n r.toParams hr.toParams h).2.2 hR0
+  have he := Rates.endemic_of_library ⟨h1, h2, h3⟩
+  refine ⟨e.x, e.a, e.y, e.z, he, (Rates.stable_iff he.1).2 h4, fun S A I R h h0 hI => ?_⟩
+  exact Rates.tendsto_of_library he.1 h h0 (h5 _ (h.toLibrary h0) h0.toLibrary.1
+    (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩))
 
 end NetworkSAIRS

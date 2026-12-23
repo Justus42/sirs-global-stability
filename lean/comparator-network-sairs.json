@@ -3,10 +3,9 @@
   "solution_module": "SolutionNetworkSAIRS",
   "theorem_names": [
     "NetworkSAIRS.solutions",
-    "NetworkSAIRS.globallyStable",
-    "NetworkSAIRS.globallyStable_of_rates",
-    "NetworkSAIRS.globallyStable_of_long_immunity",
-    "NetworkSAIRS.globallyStable_of_equal_recovery"
+    "NetworkSAIRS.extinction",
+    "NetworkSAIRS.equilibrium",
+    "NetworkSAIRS.convergence"
   ],
   "definition_names": [],
   "permitted_axioms": [
