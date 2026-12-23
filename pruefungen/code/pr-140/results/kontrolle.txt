@@ -1,0 +1,6 @@
+1. Endlage gegen gedrehten Start, anderer Loeser: 6.23e-13
+   V(1) v gegen Differenzenquotient, 20 zufaellige v: 1.32e-10 (erlaubt waeren 1e-5 Defekt)
+2. falsche Drehrichtung: Abstand 2.041; ohne Drehung: 1.223
+   Ruhelage z=q=1: kleinster Singulaerwert von M 0.0e+00, max/min z = 1: A_inv und not_const schliessen sie aus
+3. A_le fuer l = Einheitsvektor k: k=199: 2749, kleinster 2749 (k=199), groesster 1.32e+06; 1 von 400 bleiben unter 3600
+4. Zuschlag zwischen den Gitterpunkten: z relativ 7.5e-04, q relativ 3.8e-05, speed 0.0041, rate 0.0043, V_le 0.035

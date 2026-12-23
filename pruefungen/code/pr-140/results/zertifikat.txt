@@ -1,0 +1,23 @@
+  Newton 0 Residuum 6.30e-05 tau-1 = 0.000000e+00
+  Newton 1 Residuum 1.35e-09 tau-1 = 4.678651e-05
+  Newton 2 Residuum 3.07e-19 tau-1 = 4.678610e-05
+  Newton 3 Residuum 2.95e-32 tau-1 = 4.678610e-05
+Feld                                   Wert   Schranke Reserve
+tau_near                        4.67861e-05     0.0001 ok, 53.21 %
+range z >=                        0.0817025       0.08 ok, 2.13 %
+range z <=                          1.50722       1.55 ok, 2.76 %
+range q >=                         0.951503       0.92 ok, 3.42 %
+range q <=                          1.06533       1.08 ok, 1.36 %
+z_defect (streng)               1.61924e-34      1e-13 ok, 100.00 %
+q_defect (streng)               1.73966e-38      1e-13 ok, 100.00 %
+z_close (streng)                1.27135e-32      5e-15 ok, 100.00 %
+q_close (streng)                1.43401e-33      4e-15 ok, 100.00 %
+speed                               1.42818        1.5 ok, 4.79 %
+rate                                1.53648        1.6 ok, 3.97 %
+V_le                                2.49766        2.6 ok, 3.94 %
+V_defect                        2.38861e-15      1e-05 ok, 100.00 %
+A_le (A auf 4 Stellen)              2749.24       3600 ok, 23.63 %
+A_inv                             0.0132551        0.2 ok, 93.37 %
+not_const max/min z(0)              18.3653       1.01 ok, 1718.35 %
+Betraege der groessten Floquet-Multiplikatoren: [1.007542 1.001144 1.001144 1.       0.998723 0.998723]
+groesste Zeilensumme von A in Zeile 259
