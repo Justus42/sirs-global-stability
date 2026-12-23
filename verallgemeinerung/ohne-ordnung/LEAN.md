@@ -23,7 +23,7 @@ Voraussetzungen (`Valid`): W irreduzibel, jedes g_ij sättigend, γ, δ > 0, ν 
 
 **In Worten:** (Z) gilt, wenn Empfängliche höchstens doppelt so schnell sterben wie Infizierte und wie Immune und zusätzlich ν ≤ 2γ oder μR ≤ μI ist (`conditionZ_of_double`).
 
-**Offen bleibt** auch in Lean: mehrere Städte, R0 > 1, und eine Stadt verletzt (Z) und (B).
+**Verletzt eine Stadt (Z) und (B)**, läuft nicht immer jeder Verlauf ins Gleichgewicht: `Counterexample.counterexample` in `Counterexample/Final.lean`, ein Netz aus 400 Städten mit extremen Raten (Bericht `pruefungen/pr-146.md`). Offen bleibt, für welche solchen Netze es trotzdem gilt und ob fast jeder Verlauf es tut.
 
 Ebenfalls in Lean:
 
@@ -50,7 +50,7 @@ Ebenfalls in Lean:
 
 ## Platz in `lean/Challenge.lean`
 
-Der Satz steht dort als `SIRS.threshold_any_deaths`, mit denselben Definitionen wie in `Statement.lean`. Die Datei hat damit 906 Zeilen, die Grenze ist 1000.
+Der Satz steht dort als `SIRS.threshold_any_deaths`, mit denselben Definitionen wie in `Statement.lean`. Die Datei hat damit 931 Zeilen, die Grenze ist 1000.
 
 ## Dateien in `lean/SIRS/Unordered/`
 

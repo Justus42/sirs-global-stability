@@ -5,12 +5,14 @@ version: "v0.4"
 project:
   name: "Global threshold theorems for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
-    Does an epidemic with fading immunity on a network of finitely many cities always settle at an equilibrium? For multi-group
-    models this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
-    SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model.
+    Does an epidemic with fading immunity on a network of cities always settle at an equilibrium? For multi-group models this
+    has been a recurring question since Lin and So (1993). Gatti and Como (arXiv:2604.21065, 2026) conjectured that it does
+    in a network SIRS model without births, deaths or migration. We prove this in Lean 4 with Mathlib, and extend it to a
+    model with births, deaths, vaccination and saturation, under conditions on the rates. We also prove that convergence can
+    fail if such conditions are dropped.
 
-    Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of the equilibrium size of the city without
-    infection and vaccination. With the new infections J_i = x_i sum_j W_ij g_ij(y_j), the equations are
+    Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of the equilibrium size of the city
+    without infection and vaccination. With the new infections J_i = x_i sum_j W_ij g_ij(y_j), the equations are
 
     x_i' = muS_i (1 - x_i) - nu_i x_i + delta_i z_i - J_i,
 
@@ -18,45 +20,42 @@ project:
 
     z_i' = gamma_i y_i + nu_i x_i - (delta_i + muR_i) z_i.
 
-    Here gamma_i, delta_i, nu_i are the rates of recovery, loss of immunity and vaccination, muS_i, muI_i, muR_i are death rates, and
-    muS_i is also the constant birth rate. We assume: W is nonnegative and irreducible; gamma_i, delta_i > 0; nu_i >= 0. Each city has either
-    births, muS_i > 0, or neither births nor deaths, muS_i = muI_i = muR_i = 0; both kinds may occur in one network. The death
-    rates are ordered: muS_i <= muI_i, muS_i <= muR_i, and muR_i <= muI_i where nu_i > gamma_i. Each g_ij is nondecreasing on
-    [0, infinity) with g_ij(0) = 0 and slope 1 at 0, and g_ij(y)/y is nonincreasing for y > 0; hence g_ij is Lipschitz continuous there. Admissible
-    states are nonnegative, with x_i + y_i + z_i = 1 in cities without births.
+    Here W_ij is the infection rate from city j to city i, and g_ij describes saturation. The rates of recovery, loss of
+    immunity and vaccination are gamma_i, delta_i and nu_i. The death rates are muS_i, muI_i and muR_i, and muS_i is also the
+    birth rate. We assume that W is nonnegative and irreducible, gamma_i, delta_i > 0 and nu_i >= 0. In each city the three
+    death rates are all positive or all zero. Each g_ij is nondecreasing on [0, infinity) with g_ij(0) = 0 and slope 1 at 0,
+    and g_ij(y)/y is nonincreasing for y > 0. Admissible states are nonnegative, with x_i + y_i + z_i = 1 in cities without
+    births.
 
+    Main theorem. Suppose that muS_i <= muI_i and muS_i <= muR_i in every city, and muR_i <= muI_i where nu_i > gamma_i.
     Every admissible start has a unique solution for all t >= 0, and it stays admissible. Let R0 be the spectral radius of
-    the next-generation matrix, which takes vaccination into account. If R0 <= 1, the disease-free equilibrium is Lyapunov
-    stable and every admissible solution converges to it. If R0 > 1, there is exactly one admissible equilibrium with infection; it
-    is Lyapunov stable, and every admissible solution with infection in at least one city at the start converges to it.
+    the next-generation matrix, which takes vaccination into account. If R0 <= 1, every admissible solution converges to the
+    disease-free equilibrium, which is Lyapunov stable. If R0 > 1, there is exactly one admissible equilibrium with
+    infection. It is Lyapunov stable, and every admissible solution that starts with infection in at least one city converges
+    to it.
 
-    A further theorem drops the order of the death rates: in cities with births they may be any positive numbers. The statements on
-    solutions and on R0 <= 1 still hold, and for R0 > 1 there is still exactly one admissible equilibrium with infection, and it is
-    Lyapunov stable. Convergence to it from every admissible start with infection is proved if each city satisfies one of two explicit
-    conditions, one on its rates and one on the equilibrium. The first holds, for example, if muS_i <= 2 min(muI_i, muR_i)
-    and nu_i <= 2 gamma_i. If some city violates both, we leave convergence open.
+    Arbitrary positive death rates. All of this remains true without the order of the death rates, except that for R0 > 1 we
+    prove convergence under the assumption that each city satisfies one of two explicit conditions. The first holds, for
+    example, if muS_i <= 2 min(muI_i, muR_i) and nu_i <= 2 gamma_i. Without the conditions convergence can fail: we prove
+    that some network with positive death rates and R0 > 1 has an admissible solution with infection that converges to no
+    state at all. The proof uses 400 cities with extreme rates that match no real disease. Whether almost every infected
+    start converges remains open.
 
-    For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
-    R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
-    W of rank one with equal recovery rates. For the main theorem we give a strict Lyapunov function. It combines known terms
-    q - q* - q* log(q/q*) with known network weights. In general it also needs such a term for x_i + y_i + a_i z_i with a suitable constant a_i,
-    and an inequality for each city, which is the main work. The further theorem uses modified functions with quadratic terms.
+    Stages. Without vaccination and saturation, and with equal birth and death rates in each city, we prove the same
+    behaviour for (1) any number of infection stages with the same positive recovery rate within each city, (2) two
+    successive infection stages, if direct recovery from the first is at most as fast as from the second, and (3) two
+    successive immune stages, without births and deaths. The exact assumptions, and what counts as infection at the start,
+    are in Challenge.lean. With three immune stages the equilibrium with infection can be unstable, as has been known since
+    Hethcote, Stech and van den Driessche (1981); we prove this for an example with one city.
 
-    Three further theorems prove the same behaviour with stages, without vaccination and saturation, with one common rate mu_i >= 0 for
-    births and all deaths in city i: (1) any number of infection stages with arbitrary transitions between the stages of a city, if
-    people recover at the same positive rate from every stage of a city; (2) two successive infection stages with positive rates of
-    progression and of recovery from the second stage, if direct recovery from the first is at most as fast as from the second; (3) two
-    successive immune stages, only for mu_i = 0. Immunity is lost at positive rates, and the next-generation matrix is irreducible. It has one row and
-    one column for each city, not for each stage, so stages in which no infection starts are allowed. In (1) and (2), infection at the start means
-    somebody in a stage from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
-    since Hethcote, Stech and van den Driessche (1981); we prove this for a one-city example.
+    Gatti and Como proved the case R0 <= 1 of their model and, for R0 > 1, existence, uniqueness and local stability of the
+    equilibrium with infection, but convergence only for W of rank one with equal recovery rates. For the main theorem with
+    R0 > 1 we give a Lyapunov function that combines known terms and network weights with a further term for each city.
 
-    Novelty is unknown. For one population, theorems corresponding to the main one are known, and Tang, Teng and Abdurahman (2017)
-    prove global stability for arbitrary positive death rates without our two conditions, if nu < gamma (muS + muR)/(muI + muR) and g is continuously
-    differentiable. For several populations, we know of proofs only under additional conditions. But the search had gaps, and a paper by Luo, Zhang, Teng and
-    Zheng (2021) on a related multi-group model with diffusion, whose full text we could not obtain, may anticipate these results in whole or in part.
-    Definitions, statements and proofs were written by an AI model. Lean checked the proofs; they contain no sorry and use only
-    Lean's three standard axioms. No mathematician has read any of this.
+    Novelty is unknown. For one population, theorems corresponding to the main theorem are known. For several populations, we
+    know of proofs only under additional conditions. But the search had gaps, and a paper by Luo, Zhang, Teng and Zheng
+    (2021), whose full text we could not obtain, may anticipate these results in whole or in part. Definitions, statements
+    and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -164,10 +163,12 @@ sources:
       Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
       asks whether it is needed. If infection is proportional to the number of susceptible people, their condition is
       muS_i S_i* >= delta_i R_i* in every group (Corollary 2). SIRS.threshold shows that this is not needed, if immunity is lost at a positive
-      rate and under its own assumptions on death rates and saturation. They also ask whether their assumption (6), that susceptible people do
-      not die faster than the others, can be dropped. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
+      rate and under its own assumptions on death rates and saturation. They also ask whether the results extend to the model without both
+      this condition and their assumption (6), that susceptible people do not die faster than the others. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
       satisfies condition (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
-      recovery. In general the question stays open. Incidence nonlinear in the susceptible is not covered.
+      recovery. SIRS.not_every_solution_settles shows that for g(I) = I, which they name as an example, convergence from every infected
+      start can fail if both (6) and their additional condition are dropped. This does not settle their question as printed, because hypothesis (H) requires I/g(I) to be
+      strictly increasing, which excludes g(I) = I. Nor does it say what happens if only one of the two conditions is dropped. Incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -228,6 +229,24 @@ sources:
       introduction describes one and two stages without births as known (Hethcote 1976; Stech and Williams 1981). Infected and
       immune people die at least as fast as susceptible ones. Theorem 3.1 rests on a sign condition for the response of the
       susceptible, the same kind of idea as in part of the proof of SIRS.threshold_any_deaths.
+  - title: "Genuine and spurious bistability in a simple epidemic model with waning immunity"
+    authors: ["Francesca Scarabel", "Harry Coldwell", "Tyler Cassidy"]
+    id: "arXiv:2511.09196"
+    type: paper
+    location: "https://arxiv.org/abs/2511.09196"
+    relationship: background
+    note: >-
+      Read in parts. One population with rates that do not change with calendar time: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
+      immunity depend there on the time since infection.
+  - title: "Time-periodic solutions of an SIS epidemic model"
+    authors: ["Fang Li", "Pengfei Song", "Kexin Zhang", "Maolin Zhou"]
+    id: "arXiv:2610.29062"
+    type: paper
+    location: "https://arxiv.org/abs/2610.29062"
+    relationship: background
+    note: >-
+      Preprint, read in parts. Periodic solutions of an SIS model with rates that depend on the place but not on time, if infected people move faster than
+      susceptible ones. No immunity, no births and deaths, another form of the incidence.
   - title: "Stability in a class of cyclic epidemic models with delay"
     authors: ["Harlan Stech", "Michael Williams"]
     id: "doi:10.1007/BF00275827"
@@ -297,11 +316,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    All nine theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
+    All ten theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
-    convergence for R0 > 1 if some city violates both condition (Z) and condition (B),
+    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there,
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
-    Solution.lean and the library SIRS. Challenge.lean contains nine deliberate gaps, one for each statement, as the format requires.
+    Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
+    ChallengeSAIRS.lean, with two further deliberate gaps, belongs to a separate entry.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0
@@ -318,7 +338,7 @@ automation:
         and web search. The functions V, the paper proofs, the Lean proofs, the literature search, the
         reviews of statements and proofs and all texts of this entry were produced by the model.
       cost:
-        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths was added on 23 December. Computing time was not recorded."
+        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths and SIRS.not_every_solution_settles were added on 23 December. Computing time was not recorded."
         spend_usd: "not recorded"
         hardware: "Cloud containers and GitHub Actions"
       prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
@@ -327,7 +347,7 @@ automation:
       framework: "Claude app"
       tool_setup: >-
         A separate chat with the maintainer, before and during the project. It drafted the rules, the goal and the
-        preparatory work, and made proposals on further goals and on narrowing the results down.
+        preparatory work, made proposals on further goals and on narrowing the results down, and wrote the abstract above.
     - method: agent
       models: ["Claude Sonnet 5.6 (Anthropic)"]
       framework: "Claude Code"
@@ -372,6 +392,7 @@ review:
     - "Gemini 4 Neon (Google): read only the title and the abstract at commit 6432012; no Lean files, no proofs, no other texts"
     - "ChatGPT (OpenAI, Dot), in a second reading at commit 535578a: read SIRS.threshold_any_deaths with its definitions, recalculated its paper proof (verallgemeinerung/ohne-ordnung/DOPPELT.md, with SATZ.md as input) including three central identities by computer algebra, and read the changed texts, Tang, Teng and Abdurahman 2017, Tang, Teng and Jiang 2015, and the abstract and preview of Luo et al. 2021; no Lean run, no line-by-line check of the Lean proofs, and it did not read the other eight theorems in this version"
     - "Gemini 4 Neon (Google, setting high), in a second reading: read only the title and the abstract, in a draft of 23 December 2026"
+    - "ChatGPT (OpenAI, Dot), in a third reading at commit e7f6a3d: checked the statement of SIRS.not_every_solution_settles with its definitions and its compatibility with SIRS.threshold_any_deaths, recalculated the paper proof of the step from the limiting model to the full model, checked the stored numbers of the Lean proof with a program of its own, and read the changed texts and three cited papers; it followed the chain of Lean files without running Lean and did not check the nine earlier theorems again"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -393,6 +414,17 @@ review:
     session read these texts against the statements (pruefungen/pr-129.md, in German). ChatGPT (Dot) then found no error in the statement of this theorem and one step in
     its paper proof that needed an explicit bound; the bound was added (pruefungen/gegenlesen-dot-2.md). The Lean proof takes another way at that
     step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
+    SIRS.not_every_solution_settles was added after these readings. Separate sessions of Claude Opus 5.6 checked
+    a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md), restated the Lean statement independently and proved
+    the two versions equivalent (pruefungen/pr-140-lean.md), and recalculated the paper proof of the step from the limiting model to the full model (pruefungen/pr-140.md, all in German). Another
+    session examined the complete Lean proof (pruefungen/pr-146.md): it wrote the statement out without any definition of this repository and derived it from the theorem, computed the wave
+    again with another method, saw all three kernels accept the proof, and saw Lean's kernel reject numbers that it had falsified. It did not read the whole proof line by line. A further session read this
+    version of the entry (pruefungen/palomar-eintrag1-gegenbeispiel.md, both in German). ChatGPT (Dot) then read the new theorem and found no mathematical error. By its own
+    whole-number calculation the stored wave, the matrices along it and the inverse matrix satisfy the bounds that the Lean proof uses. It asked for more precise
+    texts, among them what the example says about the question of Tang, Teng and Jiang; the texts were corrected (pruefungen/gegenlesen-dot-3.md, in German). It did not run
+    Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
+    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. None of the readings by
+    other models listed above covers it.
 
 alignment:
   namespace: SIRS
@@ -411,7 +443,12 @@ alignment:
       lean: SIRS.threshold_any_deaths
       module: Challenge
       status: proved
-      note: "Convergence for R0 > 1 only if every city satisfies condition (Z) or (B). SIRS.threshold is a special case, because its order of the death rates implies (Z)."
+      note: "For R0 > 1, convergence from every infected start is proved if every city satisfies condition (Z) or (B). The theorem does not say that this is necessary. SIRS.threshold is a special case, because its order of the death rates implies (Z)."
+    - source: "No source found for several groups with constant rates and infection proportional to x*y, in a limited search. Similar behaviour in other models: Scarabel, Coldwell and Cassidy 2025; Li, Song, Zhang and Zhou 2026"
+      lean: SIRS.not_every_solution_settles
+      module: Challenge
+      status: proved
+      note: "Refutes convergence of every infected start without a condition such as (Z) or (B). Leaves open whether almost every one converges. The rates in the proof are extreme."
     - source: "Gatti and Como, Lemma 1, Corollary 1 (i) and (ii), Theorems 2 and 3, and the conjecture after Theorem 3"
       lean: SIRS.threshold_basic
       module: Challenge

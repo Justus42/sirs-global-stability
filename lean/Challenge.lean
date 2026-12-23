@@ -6,9 +6,9 @@ public import Mathlib
 # When does an epidemic with fading immunity settle?
 
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
-the number of infected people settle, or can it swing forever? For the models below it settles, and one
-number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail, and
-`threshold_any_deaths` leaves one case open.
+the number of infected people settle, or can it swing forever? Under the conditions stated below it settles, and one
+number, the basic reproduction number `R0`, decides where. Two theorems show that this can fail:
+`not_every_solution_settles` for extreme death rates, and the last one if immunity is lost in three steps.
 
 **The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
 numbers of susceptible, infected and immune people, measured in units of the normal size of the city
@@ -43,6 +43,8 @@ and never falls, and `g i j y / y` never rises. All rates may differ between the
   stable. That every infected start converges to it is proved **if each city satisfies one of two
   conditions**, (Z) or (B). In particular the susceptible may die twice as fast as the infected and the
   immune, if vaccination is at most twice as fast as recovery.
+* `not_every_solution_settles`: these conditions cannot be dropped without a replacement. There is a network
+  with positive death rates and `1 < R0` in which some infected start leads to no state at all.
 * `threshold_basic`, `lyapunov_basic`: the same as `threshold` and `lyapunov` for the basic model without
   births, deaths, vaccination and saturation, in the form of the literature and with an explicit weight for
   the immune term in `V`.
@@ -57,6 +59,12 @@ and never falls, and `g i j y / y` never rises. All rates may differ between the
 death rates implies (Z). `threshold_basic` is a special case of `threshold`. So is the model with births and
 equal death rates `μS i = μI i = μR i`. The theorems on stages are separate: they allow stages, but no
 saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no births.
+
+**What `not_every_solution_settles` does not say.** It refutes that *every* infected start converges. Whether
+*almost every* one does is open. The equilibrium of the same network is stable, by `threshold_any_deaths`. The
+proof uses 400 cities and rates that no disease has: `R0` is about `5 * 10 ^ 14`, and in half of the cities the
+susceptible die about `5 * 10 ^ 64` times as fast as the others. The theorem does not show that (Z) or (B) is
+the best possible condition. It says nothing about the basic model, where nobody is born or dies.
 
 **What no model contains.** Nobody moves between cities, rates do not change with time, and there is no
 chance. Nothing is said about how long the convergence takes.
@@ -89,6 +97,12 @@ contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we could not
 infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and Ahmad (2026, doi
 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection proportional to `x * y`, and
 convergence is taken over from a paper on a different model.
+
+**Relatives of `not_every_solution_settles`.** That a stable equilibrium can coexist with lasting oscillations
+is known: Scarabel, Coldwell and Cassidy (arXiv:2511.09196) show it numerically for one population, where
+infectiousness and immunity depend on the time since infection. Li, Song, Zhang and Zhou (arXiv:2610.29062)
+prove periodic solutions of an SIS model in which the infected move faster than the susceptible. A limited
+search found no earlier example for several groups with constant rates and infection proportional to `x * y`.
 
 A search found, for networks, neither `threshold` without additional conditions nor
 `threshold_immune_stages` nor the convergence statements of `threshold_any_deaths`. The search had gaps, and
@@ -344,8 +358,8 @@ end Unified.Unordered
 * Every admissible start has exactly one solution for `t ≥ 0`, and it stays admissible.
 * If `R0 ≤ 1`, there is no equilibrium with infection, and the disease dies out from every start.
 * If `1 < R0`, there is exactly one equilibrium `e` with infection, and it is stable. **If every city
-  satisfies (Z) or (B)**, every solution with infection at time `0` converges to `e`. Otherwise the theorem
-  leaves open whether all of them do. -/
+  satisfies (Z) or (B)**, every solution with infection at time `0` converges to `e`. Otherwise not all of
+  them need to: see `not_every_solution_settles`. -/
 theorem threshold_any_deaths (n : ℕ) (P : Unified.Params (Fin n)) (hP : Unified.Unordered.Valid P) :
     (∀ s ∈ P.admissible, ∃ u : ℝ → Unified.State (Fin n), u 0 = s ∧ Solves P.field u ∧
       (∀ t, 0 ≤ t → u t ∈ P.admissible) ∧
@@ -364,6 +378,17 @@ theorem threshold_any_deaths (n : ℕ) (P : Unified.Params (Fin n)) (hP : Unifie
         ((∀ i, Unified.Unordered.ConditionZ P i ∨ Unified.Unordered.ConditionB P e i) →
           ∀ u, Solves P.field u → u 0 ∈ P.admissible → u 0 ∈ Unified.infected (Fin n) →
             Tendsto u atTop (𝓝 e))) := by
+  sorry
+
+/-- **An infection that never settles.** There is a network with positive death rates, without vaccination and
+saturation, and with `1 < R0`, in which some solution with infection at time `0` converges to no state at all. By
+`threshold_any_deaths` some city of it violates both (Z) and (B). Nothing is said about how many starts
+behave in this way, or about solutions close to this one. -/
+theorem not_every_solution_settles :
+    ∃ (n : ℕ) (P : Unified.Params (Fin n)), Unified.Unordered.Valid P ∧
+      (∀ i, 0 < P.μS i) ∧ (∀ i, P.ν i = 0) ∧ (∀ i j y, P.g i j y = y) ∧ 1 < P.R0 ∧
+      ∃ u : ℝ → Unified.State (Fin n), Solves P.field u ∧ u 0 ∈ P.admissible ∧
+        u 0 ∈ Unified.infected (Fin n) ∧ ∀ e, ¬ Tendsto u atTop (𝓝 e) := by
   sorry
 
 /-! ## 3. The basic model

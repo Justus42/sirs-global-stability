@@ -13,7 +13,8 @@ stable, and every outbreak converges to it. The two main results are:
 
 - **One theorem for several extensions at once** (`SIRS.Unified.thresholdTheorem`): births, different death rates for
   susceptible, infected and immune people, vaccination and saturating infection, under explicit conditions on the
-  death rates. It contains the conjecture.
+  death rates. It contains the conjecture. Without any such condition convergence can fail: there is a network of 400
+  cities with extreme death rates in which an infection never settles (`SIRS.Unified.Unordered.Counterexample.counterexample`).
 - **Two stages of immunity, but not three** (`SIRS.ImmuneStages.thresholdTheorem`): without births and deaths, the
   result still holds if immunity is lost in two successive stages. With three stages it fails in general: there is an
   explicit example with a single population whose endemic equilibrium is not stable. According to

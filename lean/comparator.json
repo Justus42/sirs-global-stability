@@ -5,6 +5,7 @@
     "SIRS.threshold",
     "SIRS.lyapunov",
     "SIRS.threshold_any_deaths",
+    "SIRS.not_every_solution_settles",
     "SIRS.threshold_basic",
     "SIRS.lyapunov_basic",
     "SIRS.threshold_stages",

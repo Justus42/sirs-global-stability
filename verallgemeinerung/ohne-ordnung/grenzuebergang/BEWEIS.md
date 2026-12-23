@@ -140,6 +140,7 @@ Bei anderen Wahlen kann auch ‖A‖ größer sein. Der Prüfer fand mit ℓ = h
 Gleitkommawerte aus `limit_values.py` (nicht bewiesen, gemessen an 65 Zeitpunkten): τ̄ = 1,0000468. e^ā zwischen 0,0817 und 1,508. e^b̄ zwischen 0,951 und 1,066. ‖X̄(1) − RX̄(0)‖ = 2·10⁻¹⁵. ‖V̄‖ ≤ 2,498, λ ≤ 1,537, ‖Dh‖ ≤ 5,031, ‖h‖ ≤ 1,429. ‖A‖ = 2749,2 und ‖1 − AM‖ = 0,013, wenn man A auf vier Nachkommastellen rundet. Die Werte ā_j(0) liegen bis zu 2,9 auseinander.
 
 **Verhältnis zu Lean.** Die Struktur `Certificate` in `lean/SIRS/Unordered/Counterexample/Certificate.lean` verlangt dasselbe mit etwas anderen Schranken (zum Beispiel 10⁻¹³ statt 10⁻¹² in (Z2), 10⁻⁵ statt 10⁻⁶ in (Z3)). Für den Lean-Beweis gelten die Zahlen dort, nicht die hier.
+Für den in Lean gespeicherten Zahlensatz hat ChatGPT (Dot) in (Z3) die obere Schranke 1,343·10⁻⁶ berechnet (`pruefungen/gegenlesen-dot-3.md`, K6). Sie belegt 10⁻⁶ nicht und widerlegt es nicht. Abschnitt 7 verträgt auch 1,4·10⁻⁶: Mit diesem Wert in `constants.py` gelten alle Ungleichungen dort mit denselben rechten Seiten (nachgerechnet am 23.12.2026).
 
 ## 7. Satz und Beweis
 

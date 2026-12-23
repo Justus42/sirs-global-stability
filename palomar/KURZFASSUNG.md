@@ -1,6 +1,6 @@
 # Kurzfassung für Justus
 
-Entwurf vom 23.12.2026, Claude Opus 5.6, vierte Fassung mit beliebigen Sterberaten. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
+Fassung vom 23.12.2026, Claude Opus 5.6, die fünfte: mit beliebigen Sterberaten und dem Gegenbeispiel dazu. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
 
 **Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
@@ -32,7 +32,11 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 
 **Sterberaten in beliebiger Ordnung.** Ein weiterer Satz lässt auch zu, dass Empfängliche schneller sterben als Infizierte oder Immune. Bei R0 ≤ 1 stirbt die Krankheit weiter aus. Bei R0 > 1 gibt es weiter genau ein festes Niveau, und es ist stabil.
 Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
-Für die übrigen Fälle ist das hier offen.
+Für die übrigen Fälle sagt der Satz das nicht.
+
+**Ohne eine solche Zusatzbedingung kann es Verläufe geben, die nicht dort enden**, selbst wenn niemand geimpft wird und die Ansteckung nicht gesättigt ist. Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
+Widerlegt ist damit, dass jeder Verlauf mit Infizierten dort endet. Ob es fast jeder tut, bleibt offen. Bewiesen ist auch nicht, dass die Welle stabil ist oder dass Starts in ihrer Nähe ebenfalls nicht zur Ruhe kommen. In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
+Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der Städte sterben Empfängliche rund 5·10⁶⁴-mal so schnell wie die anderen. Eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -55,14 +59,14 @@ ein weiteres Glied für die drei Gruppen zusammen dazu. Die Kunst liegt in den G
 
 ![Links und Mitte: fünf Starts in drei Städten enden auf demselben Niveau, V sinkt dabei. Rechts: bei 20 Immunstufen kommt die Infektion in Wellen wieder.](figure/figure.svg)
 
-**Medizinisch heißt das:** Unterschiede zwischen Städten, Geburten, Impfung mit fester Rate, Todesfälle und Sättigung reichen in diesem Modell nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
+**Medizinisch heißt das:** Unter den Bedingungen des Hauptsatzes reichen Unterschiede zwischen Städten, Geburten, Impfung mit fester Rate, Todesfälle und Sättigung nicht aus, um dauerhafte Wellen zu erzeugen. Nach einem
 Ausbruch kann es weitere Wellen geben, am Ende laufen sie aus. Kommt eine echte Infektion in gleich starken Wellen wieder, steckt etwas dahinter, das im Modell
 fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer Verlauf von Infektion oder Immunität.
 
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
+**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Den letzten Satz in der Tabelle hat auch ChatGPT (Dot) geprüft, samt den gespeicherten Zahlen, aber ohne Lean laufen zu lassen (`gegenlesen-dot-3`). Einen mathematischen Fehler fand es nicht.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -71,6 +75,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
 | Beliebige Sterberaten | `pr-126` | auf `main` |
+| Nicht jeder Verlauf pendelt sich ein | `pr-146` | auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
@@ -83,6 +88,7 @@ Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunit
 **Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne weitere Bedingungen an das Gleichgewicht oder die Raten, wie frühere Arbeiten sie brauchen, noch den Satz mit zwei Immunstufen noch die Konvergenz bei beliebigen Sterberaten gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 
 - **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
-- Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch ohne die Ordnung der Sterberaten geht. Unser Satz zu beliebigen Sterberaten beantwortet das nur zum Teil. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
+- Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch geht, wenn man die Ordnung der Sterberaten und zugleich ihre Zusatzbedingung weglässt. Unter unseren Bedingungen ja. Bei der einfachen Ansteckung g(I) = I, die sie selbst als Beispiel nennen, kann es sonst scheitern: Im Netz mit der umlaufenden Welle ist beides verletzt. Ihre gedruckte Voraussetzung (H) verlangt aber, dass I/g(I) streng wächst, und schließt diesen Fall wörtlich aus. Ihre Frage in dieser strengen Form bleibt damit offen. Fällt nur eines von beiden weg, sagt unser Beispiel nichts. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
+- Ein früheres Beispiel wie die umlaufende Welle oben haben wir in einer begrenzten Suche nicht gefunden. Das Phänomen selbst ist bekannt: Scarabel, Coldwell und Cassidy (2025) zeigen es numerisch für eine Bevölkerung, Li, Song, Zhang und Zhou (2026) beweisen dauerhafte Schwingungen in einem anderen Modell ohne Immunität.
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.
