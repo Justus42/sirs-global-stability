@@ -9,7 +9,11 @@ public import SIRS.Unordered.Counterexample.Newton
 # The counterexample, given a certificate for the limit model
 
 `counterexample_of_certificate`: from a certified wave of the limit model to a network in which an infection
-never settles.
+never settles. The existence of the certificate is an assumption here, it is not proved in this file.
+
+The network has `K = 10 ^ 32`. Its rates are extreme: `R0` is about `5 * 10 ^ 14`, and in half of the cities
+the susceptible die about `5 * 10 ^ 64` times as fast as the infected and the immune. It is a mathematical
+example, not a model of a disease.
 -/
 
 @[expose] public section

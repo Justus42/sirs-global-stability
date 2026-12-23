@@ -9,6 +9,8 @@ Hier steht der Schritt von dort zum echten Modell (1.200 Gleichungen, einige Rat
 
 **Was nicht bewiesen wird.** Dass (Z1) bis (Z6) gelten. Sie betreffen nur das Grenzmodell. (Z1) bis (Z4) sind aber Aussagen über **alle** s in [0, 1], also keine endliche Liste. Endlich werden sie erst, wenn man X̄ und V̄ stückweise als Polynome mit rationalen Zahlen angibt und jedes Stück streng abschätzt. **Dieser Schritt fehlt hier.** Gleitkommawerte stehen in Abschnitt 6, sie passen mit Abstand, sind aber kein Beweis.
 
+**Einordnung.** Das Netz ist ein mathematisches Beispiel, keine Krankheit hat solche Raten. Bei κ = 10⁻¹⁶, also K = 10³² (so in Lean), ist R0 rund 5·10¹⁴. In den Städten M sterben Gesunde rund 5·10⁶⁴-mal so schnell wie Infizierte und Immune, und im Gleichgewicht hat M rund 5·10³²-mal so viele Einwohner wie ohne Infektion. Satz 1 sagt nichts über Netze mit realistischen Raten.
+
 **Programme** (`run_all.sh`): `identities.py` prüft die Umformungen symbolisch. `constants.py` prüft die Zahlenungleichungen unten exakt mit Brüchen, und zwar bei κ = 10⁻¹⁶. Kleinere κ sind mit abgedeckt: Kürzt man die Potenzen von K, so stehen Glieder mit κ oder ε entweder auf der kleinen Seite und schrumpfen mit κ, oder sie schmälern die große Seite und tun das bei kleinerem κ weniger. `bounds.py` vergleicht die Schranken aus Abschnitt 3 bis 5 mit Simulationen für K = 10⁵ und 10⁶ (Start: `wave_start.npy`, die Welle des Grenzmodells aus Pull Request 139). `limit_values.py` rechnet die Gleitkommawerte in Abschnitt 6 aus. Ausgaben in `results/`.
 
 ## 1. Modell
