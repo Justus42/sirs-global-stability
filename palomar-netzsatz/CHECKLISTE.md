@@ -19,7 +19,8 @@ Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht, Umfang der Aus
 
 ## Offen
 
-- [ ] **Umfang:** R0 ≤ 1, κ ≥ γ (hier δ_A ≥ δ_I) und der Versuch ohne Bedingungen laufen in anderen Threads. Danach Aussagen, Kopf der Aussagedatei, Metadaten und Texte anpassen.
+- [ ] **Umfang**, Stand 23.12.2026, 22:08 UTC laut Koordinator: R0 ≤ 1 ist in Lean geprüft (Pull Request 165, Bericht 167). Für δ_A ≤ δ_I (dort κ ≤ γ) gibt es einen Handbeweis ohne Bedingung an die Immunität (166), seine Prüfung läuft. δ_A > δ_I ist offen. Danach Aussagen, Kopf der Aussagedatei, Metadaten, Texte und `KRANKHEITEN.md` anpassen.
+- [ ] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen (bei R0 ≤ 1: α, δ, γ + μ > 0 in den Buchstaben der Bibliothek, und ein zusammenhängendes Netz).
 - [ ] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Vorher rund 28 Minuten.
 - [ ] Andere Sitzung liest Aussagen gegen das Original, Übersetzung, Texte und Skripte.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
