@@ -4,6 +4,7 @@
   "theorem_names": [
     "SIRS.threshold",
     "SIRS.lyapunov",
+    "SIRS.threshold_any_deaths",
     "SIRS.threshold_basic",
     "SIRS.lyapunov_basic",
     "SIRS.threshold_stages",

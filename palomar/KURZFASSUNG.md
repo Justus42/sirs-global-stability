@@ -1,6 +1,6 @@
 # Kurzfassung für Justus
 
-Entwurf vom 22.12.2026, Claude Opus 5.6, dritte Fassung mit dem gemeinsamen Hauptsatz. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
+Entwurf vom 23.12.2026, Claude Opus 5.6, vierte Fassung mit beliebigen Sterberaten. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
 
 **Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
@@ -29,6 +29,10 @@ oder kann sie für immer schwanken?
 - Die Sättigungskurve beginnt bei null mit Steigung 1 und fällt nie. Die Anfangssteigung muss also endlich und positiv sein, Kurven wie √y sind ausgeschlossen. Die Ansteckung je Infiziertem nimmt mit deren Zahl nie zu. Lean verlangt dazu eine technische Bedingung (lokal Lipschitz-stetig), die für nichtnegative Zahlen aus den übrigen folgt.
 
 Im einfachen Modell bleiben davon nur die ersten beiden übrig.
+
+**Sterberaten in beliebiger Ordnung.** Ein weiterer Satz lässt auch zu, dass Empfängliche schneller sterben als Infizierte oder Immune. Bei R0 ≤ 1 stirbt die Krankheit weiter aus. Bei R0 > 1 gibt es weiter genau ein festes Niveau, und es ist stabil.
+Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
+Für die übrigen Fälle ist das hier offen.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -60,23 +64,25 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 
 **Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
 
-| Satz | Bericht | Stand am 22.12. |
+| Satz | Bericht | Stand am 23.12. |
 |---|---|---|
 | Hauptsatz | `pr-071` | auf `main` |
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
+| Beliebige Sterberaten | `pr-126` | auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
 (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
-**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird.
+**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird (ν < γ(μS + μR)/(μI + μR)), und zwar für jede Ordnung der Sterberaten.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
 
-**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne Zusatzbedingung noch den Satz mit zwei Immunstufen gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
+**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne weitere Bedingungen an das Gleichgewicht oder die Raten, wie frühere Arbeiten sie brauchen, noch den Satz mit zwei Immunstufen noch die Konvergenz bei beliebigen Sterberaten gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 
-- **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen.
+- **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
+- Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch ohne die Ordnung der Sterberaten geht. Unser Satz zu beliebigen Sterberaten beantwortet das nur zum Teil. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.
