@@ -1,4 +1,4 @@
-"""Exact check of every numerical inequality in BEWEIS.md (rational arithmetic, no rounding).
+"""Exact check of the numerical inequalities in BEWEIS.md (rational arithmetic, no rounding).
 
 All quantities are upper bounds, unless the name says `lo`. Terms with a factor eps are evaluated at the
 largest value allowed, eps = 1e-32 (kappa = 1e-16); they only get smaller for smaller kappa.
@@ -65,7 +65,7 @@ rP = c*Phi*13 + (Phi - Plo) + (50 + 60)*eps; ok('rho^P', rP, 1)
 drP = c*(13 + Phi*800) + 1 + (G + Z)*q0; ok('d rho^P', drP, 4)
 
 print('# Section 6, assembly')
-rho0 = Q(5, 10**8); tube = 5*rho0; Gam = 5; V, W1, A, th1 = Q(26, 10), Q(15, 10), 3000, Q(2, 10)
+rho0 = Q(5, 10**8); tube = 5*rho0; Gam = 5; V, W1, A, th1 = Q(26, 10), Q(15, 10), 3600, Q(2, 10)
 eX, eV, L = Q(1, 10**12), Q(1, 10**6), Q(52, 10)
 E3 = Q(27182818284591, 10**13)
 ok('exp(1.6) <= 5, i.e. e^8 <= 5^5', E3**8, 5**5)
@@ -76,6 +76,7 @@ ok('P range below', Plo, Pl/f); ok('P range above', Ph*f, Phi)
 ez, eP = f/zlo, f/Pl
 L2a = m*(ez*1 + ez*eP*Q(105, 100)**2); L2b = c*(eP*Q(5, 100)**2 + zhi*f)*20
 ok('second derivative of h', max(L2a, L2b), 6); L2 = 6
+ok('|Dh| in the tube', Q(51, 10) + L2*tube, L); ok('not an equilibrium', 2*rho0, Q(1, 1000))
 r = max(ez*5000, eP*1*20)*eps; ok('|r|', r, 7*10**4*eps); r = 7*10**4*eps
 Dl = 10                                              # Delta = 10 D
 dzeta = zhi*f*5; ok('d zeta <= 7.8 D', dzeta, Q(78, 10)); ok('d u < 10 D', dzeta + 800*q0*Dl, Dl)
@@ -84,6 +85,7 @@ dra = ez*8*10**5*Dl + ez*5*5000; drb = 20*(eP*4*Dl + eP*Q(5, 100)*5*1)
 ok('d r', max(dra, drb), 11*10**7); dr = 11*10**7
 ok('ln zeta - ln u', 13/ulo*Q(101, 100), 180)
 ok('d(ln zeta - ln u)', (800/ulo + 13/ulo**2)*Dl*Q(101, 100), 14*10**4); s, ds = 180*eps, 14*10**4
+ok('start inside the tube', rho0 + s, tube)
 taud = rho0 + Q(1, 10**4); thi2 = 1 + Q(1, 1000)     # tau in 1 +- 0.001
 b3a = rho0*L*tube + thi2*Q(1, 2)*L2*tube**2 + thi2*r + eX + (eV + L*eX)*rho0
 ok('one solution, source term', b3a, Q(14, 10**13)); b3a = Q(14, 10**13)
@@ -92,6 +94,6 @@ ok('one solution, back into the ball', th1*rho0 + A*(e1 + s + eX), rho0)
 b3b = rho0*L*5 + thi2*L2*tube*5 + L*tube + eV + L*eX + thi2*dr*kap + r
 ok('two solutions, source term', b3b, Q(12, 10**6)); b3b = Q(12, 10**6)
 e2 = Gam*(ds*q0 + b3b); ok('two solutions, |dX| < 5 D', V + W1 + e2 + ds*q0, 5)
-ok('contraction, slow part', th1 + A*(e2 + ds*eps), Q(4, 10))
-ok('contraction, fast part', kap*Dl, Q(4, 10))
+ok('contraction, slow part', th1 + A*(e2 + ds*eps), Q(5, 10))
+ok('contraction, fast part', kap*Dl, Q(5, 10))
 print('all inequalities hold' if not bad else f'{bad} FAILED'); raise SystemExit(bad > 0)

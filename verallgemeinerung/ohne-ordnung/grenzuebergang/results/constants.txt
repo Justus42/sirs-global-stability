@@ -39,6 +39,8 @@ ok  u range above: 1.55 < 1.6
 ok  P range below: 0.9 < 0.92
 ok  P range above: 1.08 < 1.1
 ok  second derivative of h: 5.48219 < 6
+ok  |Dh| in the tube: 5.1 < 5.2
+ok  not an equilibrium: 1e-07 < 0.001
 ok  |r|: 6.25e-28 < 7e-28
 ok  d zeta <= 7.8 D: 7.75 < 7.8
 ok  d u < 10 D: 7.75 < 10
@@ -46,11 +48,12 @@ ok  d P < 10 D: 0.27 < 10
 ok  d r: 1.00313e+08 < 1.1e+08
 ok  ln zeta - ln u: 175.067 < 180
 ok  d(ln zeta - ln u): 131076 < 140000
+ok  start inside the tube: 5e-08 < 2.5e-07
 ok  one solution, source term: 1.30269e-12 < 1.4e-12
 ok  one solution, tube: 2.05007e-07 < 2.5e-07
-ok  one solution, back into the ball: 3.4e-08 < 5e-08
+ok  one solution, back into the ball: 3.88e-08 < 5e-08
 ok  two solutions, source term: 1.11185e-05 < 1.2e-05
 ok  two solutions, |dX| < 5 D: 4.10006 < 5
-ok  contraction, slow part: 0.38 < 0.4
-ok  contraction, fast part: 1e-15 < 0.4
+ok  contraction, slow part: 0.416 < 0.5
+ok  contraction, fast part: 1e-15 < 0.5
 all inequalities hold
