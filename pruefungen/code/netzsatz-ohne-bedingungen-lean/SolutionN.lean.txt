@@ -1,0 +1,583 @@
+module
+
+public import SIRS.VaccinatedNetwork.GeneralMain
+
+@[expose] public section
+
+/-! Reviewer's statement of the network theorem without conditions on the rates. Mathlib only: no definition of
+the repository is used. The notation is that of arXiv 2202.02993 (`S, A, I, R, βA, βI, α, δA, δI, γ, ν, μ`), but
+every rate may depend on the city. -/
+
+open Set Filter Topology
+
+namespace ReviewN
+
+structure Rates (n : ℕ) where
+  (βA βI : Fin n → Fin n → ℝ)
+  (α δA δI γ ν μ : Fin n → ℝ)
+
+variable {n : ℕ}
+
+/-- `α`, `δI + μ`, `γ + μ` positive, everything else nonnegative, and from every city `j` infection can reach
+every city `i` (also `i = j`) in one or more steps. -/
+def Rates.Ok (P : Rates n) : Prop :=
+  (∀ i j, 0 ≤ P.βA i j ∧ 0 ≤ P.βI i j) ∧
+  (∀ i, 0 < P.α i ∧ 0 ≤ P.δA i ∧ 0 ≤ P.δI i ∧ 0 ≤ P.γ i ∧ 0 ≤ P.ν i ∧ 0 ≤ P.μ i ∧
+    0 < P.δI i + P.μ i ∧ 0 < P.γ i + P.μ i) ∧
+  ∀ i j, Relation.TransGen (fun i j => 0 < P.βA i j ∨ 0 < P.βI i j) i j
+
+/-- Fractions: four nonnegative numbers per city with sum one. -/
+def Fractions (S A I R : Fin n → ℝ) : Prop :=
+  ∀ i, 0 ≤ S i ∧ 0 ≤ A i ∧ 0 ≤ I i ∧ 0 ≤ R i ∧ S i + A i + I i + R i = 1
+
+/-- The right-hand sides of system (2.1) of arXiv 2202.02993. -/
+def Rates.fS (P : Rates n) (S A I R : Fin n → ℝ) (i : Fin n) : ℝ :=
+  P.μ i - (∑ j, (P.βA i j * A j + P.βI i j * I j)) * S i - (P.μ i + P.ν i) * S i + P.γ i * R i
+def Rates.fA (P : Rates n) (S A I : Fin n → ℝ) (i : Fin n) : ℝ :=
+  (∑ j, (P.βA i j * A j + P.βI i j * I j)) * S i - (P.α i + P.δA i + P.μ i) * A i
+def Rates.fI (P : Rates n) (A I : Fin n → ℝ) (i : Fin n) : ℝ :=
+  P.α i * A i - (P.δI i + P.μ i) * I i
+def Rates.fR (P : Rates n) (S A I R : Fin n → ℝ) (i : Fin n) : ℝ :=
+  P.δA i * A i + P.δI i * I i + P.ν i * S i - (P.γ i + P.μ i) * R i
+
+/-- A course: continuous for `t ≥ 0`, starts with fractions, and solves the four equations for `t > 0`. -/
+structure Rates.Course (P : Rates n) (S A I R : ℝ → Fin n → ℝ) : Prop where
+  cont : ∀ i, ContinuousOn (fun t => S t i) (Ici 0) ∧ ContinuousOn (fun t => A t i) (Ici 0) ∧
+    ContinuousOn (fun t => I t i) (Ici 0) ∧ ContinuousOn (fun t => R t i) (Ici 0)
+  start : Fractions (S 0) (A 0) (I 0) (R 0)
+  eqs : ∀ t, 0 < t → ∀ i,
+    HasDerivAt (fun t => S t i) (P.fS (S t) (A t) (I t) (R t) i) t ∧
+    HasDerivAt (fun t => A t i) (P.fA (S t) (A t) (I t) i) t ∧
+    HasDerivAt (fun t => I t i) (P.fI (A t) (I t) i) t ∧
+    HasDerivAt (fun t => R t i) (P.fR (S t) (A t) (I t) (R t) i) t
+
+/-- An equilibrium in which at least one person somewhere is infected. -/
+def Rates.Endemic (P : Rates n) (S A I R : Fin n → ℝ) : Prop :=
+  Fractions S A I R ∧ (∃ i, 0 < A i ∨ 0 < I i) ∧
+  ∀ i, P.fS S A I R i = 0 ∧ P.fA S A I i = 0 ∧ P.fI A I i = 0 ∧ P.fR S A I R i = 0
+
+/-- All fractions in all cities are closer than `ε`. -/
+def Near (ε : ℝ) (S A I R S' A' I' R' : Fin n → ℝ) : Prop :=
+  ∀ i, |S i - S' i| < ε ∧ |A i - A' i| < ε ∧ |I i - I' i| < ε ∧ |R i - R' i| < ε
+
+/-- Lyapunov stability with respect to all courses. -/
+def Rates.Stable (P : Rates n) (S' A' I' R' : Fin n → ℝ) : Prop :=
+  ∀ ε > 0, ∃ η > 0, ∀ S A I R, P.Course S A I R → Near η (S 0) (A 0) (I 0) (R 0) S' A' I' R' →
+    ∀ t, 0 ≤ t → Near ε (S t) (A t) (I t) (R t) S' A' I' R'
+
+def Limit (S A I R : ℝ → Fin n → ℝ) (S' A' I' R' : Fin n → ℝ) : Prop :=
+  ∀ ε > 0, ∃ T, ∀ t, T ≤ t → Near ε (S t) (A t) (I t) (R t) S' A' I' R'
+
+/-- Susceptible fraction without infection. -/
+noncomputable def Rates.S₀ (P : Rates n) (i : Fin n) : ℝ := (P.γ i + P.μ i) / (P.γ i + P.μ i + P.ν i)
+
+/-- New infections, linearised at the state without infection; compartments `A` (left), `I` (right). -/
+noncomputable def Rates.F (P : Rates n) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ
+  | .inl i, .inl j => ((P.βA i j * P.S₀ i : ℝ) : ℂ)
+  | .inl i, .inr j => ((P.βI i j * P.S₀ i : ℝ) : ℂ)
+  | .inr _, _ => 0
+
+/-- All other transitions, with the sign of a loss. -/
+noncomputable def Rates.V (P : Rates n) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ
+  | .inl i, .inl j => if i = j then ((P.α i + P.δA i + P.μ i : ℝ) : ℂ) else 0
+  | .inl _, .inr _ => 0
+  | .inr i, .inl j => if i = j then ((-P.α i : ℝ) : ℂ) else 0
+  | .inr i, .inr j => if i = j then ((P.δI i + P.μ i : ℝ) : ℂ) else 0
+
+/-- `r` is an eigenvalue of the next-generation matrix `F * V⁻¹` (van den Driessche, Watmough). The number
+`R0` is the largest absolute value of these numbers. -/
+def Rates.Eigen (P : Rates n) (r : ℂ) : Prop :=
+  ∃ v : Fin n ⊕ Fin n → ℂ, v ≠ 0 ∧ (P.F * P.V⁻¹).mulVec v = r • v
+
+/-! ### Translation to the definitions of the repository -/
+
+open SIRS.VaccinatedNetwork
+open SIRS (Solves StableIn)
+open SIRS.Latency (admissible)
+
+def tr (P : Rates n) : Params (Fin n) :=
+  ⟨⟨Matrix.of P.βA, Matrix.of P.βI, P.α, P.δA, P.δI, P.γ, P.μ⟩, P.ν⟩
+
+theorem pow_pos_of_transGen {M : Matrix (Fin n) (Fin n) ℝ} (h0 : ∀ i j, 0 ≤ M i j) {i j : Fin n}
+    (h : Relation.TransGen (fun i j => 0 < M i j) i j) : ∃ k > 0, 0 < (M ^ k) i j := by
+  have hp : ∀ k i j, 0 ≤ (M ^ k) i j := fun k => by
+    induction k with
+    | zero => intro i j; rw [pow_zero, Matrix.one_apply]; split_ifs <;> norm_num
+    | succ k ih => intro i j; rw [pow_succ, Matrix.mul_apply]
+                   exact Finset.sum_nonneg fun l _ => mul_nonneg (ih _ _) (h0 _ _)
+  induction h with
+  | single h => exact ⟨1, one_pos, by rwa [pow_one]⟩
+  | tail _ h ih =>
+    obtain ⟨k, -, h2⟩ := ih
+    refine ⟨k + 1, k.succ_pos, ?_⟩
+    rw [pow_succ, Matrix.mul_apply]
+    exact Finset.sum_pos' (fun l _ => mul_nonneg (hp _ _ _) (h0 _ _)) ⟨_, Finset.mem_univ _, mul_pos h2 h⟩
+
+theorem tr_basic {P : Rates n} (h : P.Ok) : (tr P).Basic := by
+  obtain ⟨h1, h2, h3⟩ := h
+  refine ⟨fun i j => (h1 i j).1, fun i j => (h1 i j).2, ?_, fun i => (h2 i).1, fun i => (h2 i).2.1,
+    fun i => (h2 i).2.2.1, fun i => (h2 i).2.2.2.1, fun i => (h2 i).2.2.2.2.1, fun i => (h2 i).2.2.2.2.2.1,
+    fun i => (h2 i).2.2.2.2.2.2.1, fun i => (h2 i).2.2.2.2.2.2.2⟩
+  have h0 : ∀ i j, 0 ≤ ((tr P).WA + (tr P).WI) i j := fun i j => add_nonneg (h1 i j).1 (h1 i j).2
+  rw [Matrix.isIrreducible_iff_exists_pow_pos h0]
+  intro i j
+  refine pow_pos_of_transGen h0 (Relation.TransGen.mono (r := fun i j => 0 < P.βA i j ∨ 0 < P.βI i j) (fun a b hab => ?_) _ _ (h3 i j))
+  change 0 < P.βA a b + P.βI a b
+  rcases hab with h | h
+  · linarith [(h1 a b).2]
+  · linarith [(h1 a b).1]
+
+def path (A I R : ℝ → Fin n → ℝ) (t : ℝ) : State (Fin n) := (A t, I t, R t)
+
+theorem sum_one {P : Rates n} {S A I R : ℝ → Fin n → ℝ} (h : P.Course S A I R) {t : ℝ} (ht : 0 ≤ t)
+    (i : Fin n) : S t i + A t i + I t i + R t i = 1 := by
+  let g : ℝ → ℝ := fun t => (S t i + A t i + I t i + R t i - 1) * Real.exp (P.μ i * t)
+  have hc : ContinuousOn g (Ici 0) := by
+    obtain ⟨c1, c2, c3, c4⟩ := h.cont i
+    exact ((((c1.add c2).add c3).add c4).sub continuousOn_const).mul (Continuous.continuousOn (by fun_prop))
+  have hd : ∀ t ∈ interior (Ici (0 : ℝ)), HasDerivAt g 0 t := fun t ht => by
+    rw [interior_Ici] at ht
+    obtain ⟨h1, h2, h3, h4⟩ := h.eqs t ht i
+    have h5 := (((h1.add h2).add h3).add h4).sub_const 1
+    have h6 : HasDerivAt (fun t => Real.exp (P.μ i * t)) (Real.exp (P.μ i * t) * (P.μ i * 1)) t :=
+      ((hasDerivAt_id t).const_mul (P.μ i)).exp
+    refine (h5.mul h6).congr_deriv ?_
+    simp only [Pi.add_apply, Rates.fS, Rates.fA, Rates.fI, Rates.fR]
+    ring
+  have m1 := monotoneOn_of_deriv_nonneg (convex_Ici 0) hc
+    (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt) fun t ht => (hd t ht).deriv.ge
+  have m2 := antitoneOn_of_deriv_nonpos (convex_Ici 0) hc
+    (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt) fun t ht => (hd t ht).deriv.le
+  have e := le_antisymm (m2 (mem_Ici.2 le_rfl) (mem_Ici.2 ht) ht) (m1 (mem_Ici.2 le_rfl) (mem_Ici.2 ht) ht)
+  have e0 : g 0 = 0 := by simp only [g]; rw [(h.start i).2.2.2.2, sub_self, zero_mul]
+  rw [e0] at e
+  have := (mul_eq_zero.1 e).resolve_right (Real.exp_pos _).ne'
+  linarith
+
+theorem path_x {P : Rates n} {S A I R : ℝ → Fin n → ℝ} (h : P.Course S A I R) {t : ℝ} (ht : 0 ≤ t)
+    (i : Fin n) : (path A I R t).x i = S t i := by
+  change 1 - A t i - I t i - R t i = _
+  linarith [sum_one h ht i]
+
+theorem field_eq (P : Rates n) {S A I R : Fin n → ℝ} (h : ∀ i, S i + A i + I i + R i = 1) :
+    (tr P).field (A, I, R) = (P.fA S A I, P.fI A I, P.fR S A I R) := by
+  have hx : ∀ i, SIRS.Latency.State.x (A, I, R) i = S i := fun i => by
+    change 1 - A i - I i - R i = _; linarith [h i]
+  refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_))
+  · change SIRS.Latency.State.x (A, I, R) i * ∑ j, (P.βA i j * A j + P.βI i j * I j)
+      - (P.α i + P.δA i + P.μ i) * A i = _
+    rw [hx]; simp only [Rates.fA]; ring
+  · rfl
+  · change P.δA i * A i + P.δI i * I i + P.ν i * SIRS.Latency.State.x (A, I, R) i - (P.γ i + P.μ i) * R i = _
+    rw [hx]; rfl
+
+theorem path_solves {P : Rates n} {S A I R : ℝ → Fin n → ℝ} (h : P.Course S A I R) :
+    Solves (tr P).field (path A I R) := by
+  have hc : ContinuousOn (path A I R) (Ici 0) :=
+    (continuousOn_pi.2 fun i => (h.cont i).2.1).prodMk
+      ((continuousOn_pi.2 fun i => (h.cont i).2.2.1).prodMk (continuousOn_pi.2 fun i => (h.cont i).2.2.2))
+  have hd : ∀ t, 0 < t → HasDerivAt (path A I R) ((tr P).field (path A I R t)) t := fun t ht => by
+    have e := field_eq P (S := S t) (A := A t) (I := I t) (R := R t) (sum_one h ht.le)
+    change HasDerivAt _ ((tr P).field (A t, I t, R t)) t
+    rw [e]
+    exact (hasDerivAt_pi.2 fun i => (h.eqs t ht i).2.1).prodMk
+      ((hasDerivAt_pi.2 fun i => (h.eqs t ht i).2.2.1).prodMk (hasDerivAt_pi.2 fun i => (h.eqs t ht i).2.2.2))
+  intro t ht
+  rcases ht.eq_or_lt with rfl | ht
+  · refine hasDerivWithinAt_Ici_of_tendsto_deriv (s := Ioi 0)
+      (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt)
+      ((hc 0 (mem_Ici.2 le_rfl)).mono Ioi_subset_Ici_self) self_mem_nhdsWithin ?_
+    have h1 : Tendsto (fun t => (tr P).field (path A I R t)) (𝓝[>] 0) (𝓝 ((tr P).field (path A I R 0))) :=
+      ((Params.contDiff_field (tr P)).continuous.tendsto _).comp
+        ((hc 0 (mem_Ici.2 le_rfl)).mono Ioi_subset_Ici_self)
+    exact h1.congr' (eventually_nhdsWithin_of_forall fun t ht => (hd t ht).deriv.symm)
+  · exact (hd t ht).hasDerivWithinAt
+
+theorem adm_iff {S A I R : Fin n → ℝ} (h : Fractions S A I R) : ((A, I, R) : State (Fin n)) ∈ admissible (Fin n) :=
+  fun i => ⟨by change 0 ≤ 1 - A i - I i - R i; linarith [(h i).1, (h i).2.2.2.2], (h i).2.1, (h i).2.2.1,
+    (h i).2.2.2.1⟩
+
+theorem fractions_of_adm {s : State (Fin n)} (h : s ∈ admissible (Fin n)) : Fractions s.x s.a s.y s.z :=
+  fun i => ⟨(h i).1, (h i).2.1, (h i).2.2.1, (h i).2.2.2, by
+    change 1 - s.a i - s.y i - s.z i + s.a i + s.y i + s.z i = 1; ring⟩
+
+theorem x_eq {S A I R : Fin n → ℝ} (h : ∀ i, S i + A i + I i + R i = 1) :
+    SIRS.Latency.State.x ((A, I, R) : State (Fin n)) = S :=
+  funext fun i => by change 1 - A i - I i - R i = _; linarith [h i]
+
+theorem fS_eq (P : Rates n) {S A I R : Fin n → ℝ} (h : ∀ i, S i + A i + I i + R i = 1) (i : Fin n) :
+    P.fS S A I R i = -(P.fA S A I i + P.fI A I i + P.fR S A I R i) := by
+  simp only [Rates.fS, Rates.fA, Rates.fI, Rates.fR]
+  linear_combination (-P.μ i) * h i
+
+/-- A solution of the repository is a course. -/
+theorem course_of {P : Rates n} {u : ℝ → State (Fin n)} (h : Solves (tr P).field u)
+    (h0 : u 0 ∈ admissible (Fin n)) :
+    P.Course (fun t => (u t).x) (fun t => (u t).a) (fun t => (u t).y) (fun t => (u t).z) := by
+  refine ⟨fun i => ⟨fun t ht => ?_, fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩, fractions_of_adm h0,
+    fun t ht i => ?_⟩
+  · exact (SIRS.Latency.State.hasDerivWithinAt_x (h t ht) i).continuousWithinAt
+  · exact (SIRS.Latency.State.hasDerivWithinAt_a (h t ht) i).continuousWithinAt
+  · exact (SIRS.Latency.State.hasDerivWithinAt_y (h t ht) i).continuousWithinAt
+  · exact (SIRS.Latency.State.hasDerivWithinAt_z (h t ht) i).continuousWithinAt
+  · have hn : Ici (0 : ℝ) ∈ 𝓝 t := Ici_mem_nhds ht
+    have hs : ∀ i, (u t).x i + (u t).a i + (u t).y i + (u t).z i = 1 := fun i => by
+      change 1 - (u t).a i - (u t).y i - (u t).z i + (u t).a i + (u t).y i + (u t).z i = 1; ring
+    have e : (tr P).field (u t) = _ := field_eq P hs
+    have hd := h t ht.le
+    rw [e] at hd
+    have ha := (SIRS.Latency.State.hasDerivWithinAt_a hd i).hasDerivAt hn
+    have hy := (SIRS.Latency.State.hasDerivWithinAt_y hd i).hasDerivAt hn
+    have hz := (SIRS.Latency.State.hasDerivWithinAt_z hd i).hasDerivAt hn
+    have hx := (SIRS.Latency.State.hasDerivWithinAt_x hd i).hasDerivAt hn
+    refine ⟨?_, ha, hy, hz⟩
+    rw [fS_eq P hs]
+    exact hx
+
+theorem near_dist {s e : State (Fin n)} {η : ℝ} (hη : 0 < η) : dist s e < η ↔
+    (∀ i, |s.a i - e.a i| < η) ∧ (∀ i, |s.y i - e.y i| < η) ∧ ∀ i, |s.z i - e.z i| < η := by
+  rw [Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff, dist_pi_lt_iff hη, dist_pi_lt_iff hη,
+    dist_pi_lt_iff hη]
+  rfl
+
+theorem near_of {S A I R S' A' I' R' : Fin n → ℝ} {ε : ℝ} (hε : 0 < ε) (h : ∀ i, S i + A i + I i + R i = 1)
+    (h' : ∀ i, S' i + A' i + I' i + R' i = 1)
+    (hd : dist ((A, I, R) : State (Fin n)) (A', I', R') < ε / 3) : Near ε S A I R S' A' I' R' := by
+  obtain ⟨h1, h2, h3⟩ := (near_dist (by positivity)).1 hd
+  intro i
+  have a1 : |A i - A' i| < ε / 3 := h1 i
+  have a2 : |I i - I' i| < ε / 3 := h2 i
+  have a3 : |R i - R' i| < ε / 3 := h3 i
+  refine ⟨?_, by linarith, by linarith, by linarith⟩
+  have := h i
+  have := h' i
+  rw [abs_lt] at a1 a2 a3 ⊢
+  constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2]
+
+theorem stable_iff {P : Rates n} {S' A' I' R' : Fin n → ℝ} (h' : ∀ i, S' i + A' i + I' i + R' i = 1) :
+    P.Stable S' A' I' R' ↔ StableIn (tr P).field (admissible (Fin n)) (A', I', R') := by
+  constructor
+  · intro h ε hε
+    obtain ⟨η, hη, h2⟩ := h ε hε
+    refine ⟨η / 3, by positivity, fun u hu h0 hd t ht => ?_⟩
+    have hc := course_of hu h0
+    have h3 := h2 _ _ _ _ hc (near_of hη (fun i => (hc.start i).2.2.2.2) h' hd) t ht
+    exact (near_dist hε).2 ⟨fun i => (h3 i).2.1, fun i => (h3 i).2.2.1, fun i => (h3 i).2.2.2⟩
+  · intro h ε hε
+    obtain ⟨η, hη, h2⟩ := h (ε / 3) (by positivity)
+    refine ⟨η, hη, fun S A I R hc hn t ht => near_of hε (sum_one hc ht) h' ?_⟩
+    exact h2 (path A I R) (path_solves hc) (adm_iff hc.start)
+      ((near_dist hη).2 ⟨fun i => (hn i).2.1, fun i => (hn i).2.2.1, fun i => (hn i).2.2.2⟩) t ht
+
+theorem limit_of {P : Rates n} {S A I R : ℝ → Fin n → ℝ} {S' A' I' R' : Fin n → ℝ} (hc : P.Course S A I R)
+    (h' : ∀ i, S' i + A' i + I' i + R' i = 1) (h : Tendsto (path A I R) atTop (𝓝 (A', I', R'))) :
+    Limit S A I R S' A' I' R' := by
+  intro ε hε
+  obtain ⟨T, hT⟩ := (Metric.tendsto_atTop.1 h) (ε / 3) (by positivity)
+  exact ⟨max T 0, fun t ht => near_of hε (sum_one hc ((le_max_right _ _).trans ht)) h'
+    (hT t ((le_max_left _ _).trans ht))⟩
+
+theorem endemic_tr {P : Rates n} (hP : P.Ok) {S A I R : Fin n → ℝ} (h : P.Endemic S A I R) :
+    (tr P).IsEndemic (A, I, R) := by
+  obtain ⟨h1, ⟨i₀, h2⟩, h3⟩ := h
+  refine ⟨adm_iff h1, ⟨i₀, Or.inl fun h4 => ?_⟩, ?_⟩
+  · change A i₀ = 0 at h4
+    rcases h2 with h2 | h2
+    · exact h2.ne' h4
+    · have h5 := (h3 i₀).2.2.1
+      have h6 := mul_pos (hP.2.1 i₀).2.2.2.2.2.2.1 h2
+      rw [Rates.fI, h4] at h5
+      linarith
+  · rw [field_eq P fun i => (h1 i).2.2.2.2]
+    exact Prod.ext (funext fun i => (h3 i).2.1) (Prod.ext (funext fun i => (h3 i).2.2.1)
+      (funext fun i => (h3 i).2.2.2))
+
+theorem endemic_back {P : Rates n} (hP : P.Ok) {e : State (Fin n)} (h : (tr P).IsEndemic e) :
+    P.Endemic e.x e.a e.y e.z ∧ ∀ i, 0 < e.x i ∧ 0 < e.a i ∧ 0 < e.y i := by
+  have hd := (tr_basic hP).endemic_mem_domain h
+  have hF := fractions_of_adm h.1
+  have hs := fun i => (hF i).2.2.2.2
+  refine ⟨⟨hF, ?_, fun i => ?_⟩, fun i => ⟨(hd i).1, (hd i).2.1, (hd i).2.2.1⟩⟩
+  · obtain ⟨i, -⟩ := h.2.1
+    exact ⟨i, Or.inl (hd i).2.1⟩
+  · have e1 : (tr P).field e = _ := field_eq P hs
+    rw [h.2.2] at e1
+    have a1 : P.fA e.x e.a e.y i = 0 := (congrFun (congrArg Prod.fst e1) i).symm
+    have a2 : P.fI e.a e.y i = 0 := (congrFun (congrArg (fun p => p.2.1) e1) i).symm
+    have a3 : P.fR e.x e.a e.y e.z i = 0 := (congrFun (congrArg (fun p => p.2.2) e1) i).symm
+    exact ⟨by rw [fS_eq P hs, a1, a2, a3]; norm_num, a1, a2, a3⟩
+
+/-! ### The reproduction number -/
+
+/-- The next-generation matrix of the repository. -/
+noncomputable def K (P : Rates n) : Matrix (Fin n) (Fin n) ℂ := (tr P).nextGen.map (algebraMap ℝ ℂ)
+
+noncomputable def W (P : Rates n) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ
+  | .inl i, .inl j => if i = j then ((1 / (P.α i + P.δA i + P.μ i) : ℝ) : ℂ) else 0
+  | .inl _, .inr _ => 0
+  | .inr i, .inl j => if i = j then ((P.α i / ((P.α i + P.δA i + P.μ i) * (P.δI i + P.μ i)) : ℝ) : ℂ) else 0
+  | .inr i, .inr j => if i = j then ((1 / (P.δI i + P.μ i) : ℝ) : ℂ) else 0
+
+theorem V_inv {P : Rates n} (hP : P.Ok) : P.V⁻¹ = W P := by
+  refine Matrix.inv_eq_right_inv ?_
+  ext i j
+  have hh := fun i => hP.2.1 i
+  rw [Matrix.mul_apply, Fintype.sum_sum_type]
+  rcases i with i | i <;> rcases j with j | j <;>
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hh i <;>
+    have k1 : P.α i + P.δA i + P.μ i ≠ 0 := by positivity
+  all_goals have k2 := h7.ne'
+  · simp only [Rates.V, W, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Finset.sum_const_zero,
+      add_zero, Matrix.one_apply, Sum.inl.injEq]
+    split_ifs
+    · rw [← Complex.ofReal_mul, mul_one_div_cancel k1, Complex.ofReal_one]
+    · rw [mul_zero]
+  · simp [Rates.V, W, Matrix.one_apply]
+  · simp only [Rates.V, W, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Matrix.one_apply,
+      reduceCtorEq, ite_false]
+    split_ifs
+    · rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, ← Complex.ofReal_add, Complex.ofReal_eq_zero]
+      field_simp; ring
+    · ring
+  · simp only [Rates.V, W, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_zero, Finset.sum_const_zero,
+      Matrix.one_apply, Sum.inr.injEq, zero_add]
+    split_ifs
+    · rw [← Complex.ofReal_mul, mul_one_div_cancel k2, Complex.ofReal_one]
+    · rw [mul_zero]
+
+theorem FV_inl {P : Rates n} (hP : P.Ok) (i j : Fin n) : (P.F * P.V⁻¹) (.inl i) (.inl j) = K P i j := by
+  rw [V_inv hP, Matrix.mul_apply, Fintype.sum_sum_type]
+  simp only [Rates.F, W, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, ← Complex.ofReal_add]
+  change _ = (((tr P).nextGen i j : ℝ) : ℂ)
+  congr 1
+  change _ = (P.γ i + P.μ i) / (P.γ i + P.μ i + P.ν i) * (P.βA i j / (P.α j + P.δA j + P.μ j)
+    + P.βI i j * P.α j / ((P.α j + P.δA j + P.μ j) * (P.δI j + P.μ j)))
+  rw [Rates.S₀]
+  ring
+
+theorem FV_inr (P : Rates n) (i : Fin n) (j) : (P.F * P.V⁻¹) (.inr i) j = 0 := by
+  rw [Matrix.mul_apply]
+  exact Finset.sum_eq_zero fun k _ => by simp only [Rates.F, zero_mul]
+
+theorem mem_spectrum_iff (M : Matrix (Fin n) (Fin n) ℂ) (r : ℂ) :
+    r ∈ spectrum ℂ M ↔ ∃ v : Fin n → ℂ, v ≠ 0 ∧ M.mulVec v = r • v := by
+  rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum]
+  constructor
+  · intro h
+    obtain ⟨v, hv⟩ := h.exists_hasEigenvector
+    exact ⟨v, hv.2, by simpa using hv.apply_eq_smul⟩
+  · rintro ⟨v, hv, h⟩
+    exact Module.End.hasEigenvalue_of_hasEigenvector (x := v)
+      (Module.End.hasEigenvector_iff.2 ⟨Module.End.mem_eigenspace_iff.2 (by simpa using h), hv⟩)
+
+theorem eigen_iff {P : Rates n} (hP : P.Ok) {r : ℂ} (hr : r ≠ 0) : P.Eigen r ↔ r ∈ spectrum ℂ (K P) := by
+  rw [mem_spectrum_iff]
+  constructor
+  · rintro ⟨v, hv, h⟩
+    have h1 : ∀ i, v (.inr i) = 0 := fun i => by
+      have h2 := congrFun h (.inr i)
+      simp only [Matrix.mulVec, dotProduct, FV_inr, zero_mul, Finset.sum_const_zero, Pi.smul_apply,
+        smul_eq_mul] at h2
+      exact (mul_eq_zero.1 h2.symm).resolve_left hr
+    refine ⟨fun i => v (.inl i), fun h2 => hv (funext ?_), funext fun i => ?_⟩
+    · rintro (i | i)
+      · exact congrFun h2 i
+      · exact h1 i
+    · have h2 := congrFun h (.inl i)
+      simp only [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, h1, mul_zero, Finset.sum_const_zero, add_zero,
+        FV_inl hP] at h2
+      exact h2
+  · rintro ⟨v, hv, h⟩
+    refine ⟨Sum.elim v 0, fun h2 => hv (funext fun i => congrFun h2 (.inl i)), funext ?_⟩
+    rintro (i | i)
+    · simp only [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply,
+        mul_zero, Finset.sum_const_zero, add_zero, FV_inl hP]
+      exact congrFun h i
+    · simp [Matrix.mulVec, dotProduct, FV_inr]
+
+theorem R0_le_iff {P : Rates n} (hP : P.Ok) : (tr P).R0 ≤ 1 ↔ ∀ r, P.Eigen r → ‖r‖ ≤ 1 := by
+  have h1 : (tr P).R0 = ⨆ r ∈ spectrum ℂ (K P), (‖r‖₊ : ENNReal) := by
+    change spectralRadius ℂ (K P) = _
+    exact spectralRadius_eq_of_unital ..
+  rw [h1, iSup₂_le_iff]
+  constructor
+  · intro h r hr
+    by_cases h0 : r = 0
+    · simp [h0]
+    · exact_mod_cast h r ((eigen_iff hP h0).1 hr)
+  · intro h r hr
+    by_cases h0 : r = 0
+    · simp [h0]
+    · exact_mod_cast h r ((eigen_iff hP h0).2 hr)
+
+theorem free_eq {P : Rates n} (hP : P.Ok) : (tr P).diseaseFree = ((0, 0, fun i => 1 - P.S₀ i) : State (Fin n)) := by
+  refine Prod.ext rfl (Prod.ext rfl (funext fun i => ?_))
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hP.2.1 i
+  change P.ν i / (P.γ i + P.μ i + P.ν i) = 1 - P.S₀ i
+  rw [Rates.S₀]; field_simp; ring
+
+/-! ### The theorems -/
+
+/-- Every start has exactly one course, and fractions remain fractions. -/
+theorem courses (P : Rates n) (hP : P.Ok) (S₁ A₁ I₁ R₁ : Fin n → ℝ) (h : Fractions S₁ A₁ I₁ R₁) :
+    ∃ S A I R, P.Course S A I R ∧ S 0 = S₁ ∧ A 0 = A₁ ∧ I 0 = I₁ ∧ R 0 = R₁ ∧
+      (∀ t, 0 ≤ t → Fractions (S t) (A t) (I t) (R t)) ∧
+      ∀ S' A' I' R', P.Course S' A' I' R' → S' 0 = S₁ → A' 0 = A₁ → I' 0 = I₁ → R' 0 = R₁ →
+        ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
+  obtain ⟨u, hu0, hu, hu1, hu2⟩ := (everyNetworkTheorem n (tr P) (tr_basic hP)).1 _ (adm_iff h)
+  have hc := course_of hu (hu0.symm ▸ adm_iff h)
+  refine ⟨_, _, _, _, hc, ?_, congrArg Prod.fst hu0, congrArg (fun p => p.2.1) hu0,
+    congrArg (fun p => p.2.2) hu0, fun t ht => fractions_of_adm (hu1 t ht),
+    fun S' A' I' R' hc' _ v2 v3 v4 t ht => ?_⟩
+  · change (u 0).x = _
+    rw [hu0]; exact x_eq fun i => (h i).2.2.2.2
+  · have h5 : path A' I' R' 0 = (A₁, I₁, R₁) := by rw [path, v2, v3, v4]
+    have h6 := hu2 (path A' I' R') h5 (path_solves hc') t ht
+    refine ⟨funext fun i => ?_, congrArg Prod.fst h6, congrArg (fun p => p.2.1) h6, congrArg (fun p => p.2.2) h6⟩
+    rw [← path_x hc' ht i, h6]
+
+theorem free_sum (P : Rates n) (i : Fin n) : P.S₀ i + (0 : Fin n → ℝ) i + (0 : Fin n → ℝ) i + (1 - P.S₀ i) = 1 := by
+  simp
+
+/-- `R0 ≤ 1`. -/
+theorem dies_out (P : Rates n) (hP : P.Ok) (h : ∀ r, P.Eigen r → ‖r‖ ≤ 1) :
+    (∀ S A I R, ¬ P.Endemic S A I R) ∧
+    P.Stable P.S₀ 0 0 (fun i => 1 - P.S₀ i) ∧
+    ∀ S A I R, P.Course S A I R → Limit S A I R P.S₀ 0 0 (fun i => 1 - P.S₀ i) := by
+  obtain ⟨h1, h2, h3⟩ := (everyNetworkTheorem n (tr P) (tr_basic hP)).2.1 ((R0_le_iff hP).2 h)
+  rw [free_eq hP] at h2 h3
+  refine ⟨fun S A I R he => ?_, (stable_iff (free_sum P)).2 h2, fun S A I R hc => limit_of hc (free_sum P)
+    (h3 _ (path_solves hc) (adm_iff hc.start))⟩
+  have h4 := endemic_tr hP he
+  exact h1 _ h4.1 h4.2.1 h4.2.2
+
+/-- `1 < R0`. The last hypothesis on the start: somebody is in the first stage, or somebody is in the second stage
+of a city whose second stage infects some city. -/
+theorem settles (P : Rates n) (hP : P.Ok) (h : ∃ r, P.Eigen r ∧ 1 < ‖r‖) :
+    ¬ P.Stable P.S₀ 0 0 (fun i => 1 - P.S₀ i) ∧
+    ∃ S' A' I' R', P.Endemic S' A' I' R' ∧ (∀ i, 0 < S' i ∧ 0 < A' i ∧ 0 < I' i) ∧
+      (∀ S A I R, P.Endemic S A I R → S = S' ∧ A = A' ∧ I = I' ∧ R = R') ∧
+      P.Stable S' A' I' R' ∧
+      ∀ S A I R, P.Course S A I R → (∃ i, 0 < A 0 i ∨ (0 < I 0 i ∧ ∃ k, 0 < P.βI k i)) →
+        Limit S A I R S' A' I' R' := by
+  have hR : 1 < (tr P).R0 := by
+    rw [← not_le, R0_le_iff hP]
+    push Not
+    exact h
+  obtain ⟨h1, -, e, he1, he2, he3, h4, h5, h6⟩ := (everyNetworkTheorem n (tr P) (tr_basic hP)).2.2 hR
+  rw [free_eq hP] at h1
+  obtain ⟨h7, h8⟩ := endemic_back hP ⟨he1, he2, he3⟩
+  have hs := fun i => (h7.1 i).2.2.2.2
+  refine ⟨fun h => h1 ((stable_iff (free_sum P)).1 h), _, _, _, _, h7, h8, fun S A I R hE => ?_,
+    (stable_iff hs).2 h5, fun S A I R hc hI => limit_of hc hs
+      (h6 _ (path_solves hc) (adm_iff hc.start) (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩))⟩
+  have h9 := endemic_tr hP hE
+  have h10 := h4 _ h9.1 h9.2.1 h9.2.2
+  have h11 := x_eq fun i => (hE.1 i).2.2.2.2
+  rw [h10] at h11
+  exact ⟨h11.symm, congrArg Prod.fst h10, congrArg (fun p => p.2.1) h10, congrArg (fun p => p.2.2) h10⟩
+
+/-! ### One city -/
+
+/-- The number of arXiv 2109.05122, Lemma 2 (one city). -/
+noncomputable def oneR0 (βA βI α δA δI γ ν μ : ℝ) : ℝ :=
+  (βA + α * βI / (δI + μ)) * ((γ + μ) / ((α + δA + μ) * (ν + γ + μ)))
+
+/-- System (1) of arXiv 2109.05122 for `t ≥ 0`. -/
+def One (βA βI α δA δI γ ν μ : ℝ) (S A I R : ℝ → ℝ) : Prop :=
+  ∀ t, 0 ≤ t → HasDerivWithinAt S (μ - (βA * A t + βI * I t) * S t - (μ + ν) * S t + γ * R t) (Ici 0) t ∧
+    HasDerivWithinAt A ((βA * A t + βI * I t) * S t - (α + δA + μ) * A t) (Ici 0) t ∧
+    HasDerivWithinAt I (α * A t - (δI + μ) * I t) (Ici 0) t ∧
+    HasDerivWithinAt R (δA * A t + δI * I t + ν * S t - (γ + μ) * R t) (Ici 0) t
+
+
+
+noncomputable def one (βA βI α δA δI γ ν μ : ℝ) : Rates 1 :=
+  ⟨fun _ _ => βA, fun _ _ => βI, fun _ => α, fun _ => δA, fun _ => δI, fun _ => γ, fun _ => ν, fun _ => μ⟩
+
+theorem one_course {βA βI α δA δI γ ν μ : ℝ} {S A I R : ℝ → ℝ} (h : One βA βI α δA δI γ ν μ S A I R)
+    (hS : 0 ≤ S 0) (hA : 0 ≤ A 0) (hI : 0 ≤ I 0) (hR : 0 ≤ R 0) (h1 : S 0 + A 0 + I 0 + R 0 = 1) :
+    (one βA βI α δA δI γ ν μ).Course (fun t _ => S t) (fun t _ => A t) (fun t _ => I t) (fun t _ => R t) := by
+  refine ⟨fun _ => ⟨fun t ht => (h t ht).1.continuousWithinAt, fun t ht => (h t ht).2.1.continuousWithinAt,
+    fun t ht => (h t ht).2.2.1.continuousWithinAt, fun t ht => (h t ht).2.2.2.continuousWithinAt⟩,
+    fun _ => ⟨hS, hA, hI, hR, h1⟩, fun t ht _ => ?_⟩
+  have hn : Ici (0 : ℝ) ∈ 𝓝 t := Ici_mem_nhds ht
+  obtain ⟨h1, h2, h3, h4⟩ := h t ht.le
+  refine ⟨?_, ?_, h3.hasDerivAt hn, h4.hasDerivAt hn⟩
+  · simpa [Rates.fS, one] using h1.hasDerivAt hn
+  · simpa [Rates.fA, one] using h2.hasDerivAt hn
+
+/-- For one city the number of the paper is an eigenvalue of `F * V⁻¹`, and the only one apart from `0`. -/
+theorem one_eigen {βA βI α δA δI γ ν μ : ℝ} (hP : (one βA βI α δA δI γ ν μ).Ok) {r : ℂ} (hr : r ≠ 0) :
+    (one βA βI α δA δI γ ν μ).Eigen r ↔ r = (oneR0 βA βI α δA δI γ ν μ : ℂ) := by
+  have e : K (one βA βI α δA δI γ ν μ) 0 0 = (oneR0 βA βI α δA δI γ ν μ : ℂ) := by
+    change (((γ + μ) / (γ + μ + ν) * (βA / (α + δA + μ) + βI * α / ((α + δA + μ) * (δI + μ))) : ℝ) : ℂ) = _
+    congr 1
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hP.2.1 0
+    simp only [one] at h1 h2 h3 h4 h5 h6 h7 h8
+    have k1 : 0 < α + δA + μ := by linarith
+    have k2 : 0 < γ + μ + ν := by linarith
+    rw [oneR0, show ν + γ + μ = γ + μ + ν by ring]; field_simp
+  rw [eigen_iff hP hr, mem_spectrum_iff]
+  constructor
+  · rintro ⟨v, hv, h⟩
+    have h0 := congrFun h 0
+    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_one, e, Pi.smul_apply, smul_eq_mul] at h0
+    have hv0 : v 0 ≠ 0 := fun h => hv (funext fun i => by rw [Fin.eq_zero i]; exact h)
+    exact (mul_right_cancel₀ hv0 h0).symm
+  · intro h
+    refine ⟨1, one_ne_zero, funext fun i => ?_⟩
+    rw [Fin.eq_zero i]
+    simp [Matrix.mulVec, dotProduct, e, h]
+
+/-- **Conjecture 15 of arXiv 2109.05122**, start in the interior as in the paper. All rates nonnegative, `α` and
+`δI + μ` positive. -/
+theorem conjecture15 (βA βI α δA δI γ ν μ : ℝ) (h1 : 0 ≤ βA) (h2 : 0 ≤ βI) (h3 : 0 < α) (h4 : 0 ≤ δA)
+    (h5 : 0 ≤ δI) (h6 : 0 ≤ γ) (h7 : 0 ≤ ν) (h8 : 0 ≤ μ) (h9 : 0 < δI + μ)
+    (h : 1 < oneR0 βA βI α δA δI γ ν μ) :
+    ∃ s a i r : ℝ, 0 < s ∧ 0 < a ∧ 0 < i ∧ 0 ≤ r ∧ (0 < ν → 0 < r) ∧ s + a + i + r = 1 ∧
+      (∀ ε > 0, ∃ η > 0, ∀ S A I R : ℝ → ℝ, One βA βI α δA δI γ ν μ S A I R →
+        0 ≤ S 0 → 0 ≤ A 0 → 0 ≤ I 0 → 0 ≤ R 0 → S 0 + A 0 + I 0 + R 0 = 1 →
+        |S 0 - s| < η → |A 0 - a| < η → |I 0 - i| < η → |R 0 - r| < η →
+        ∀ t, 0 ≤ t → |S t - s| < ε ∧ |A t - a| < ε ∧ |I t - i| < ε ∧ |R t - r| < ε) ∧
+      ∀ S A I R : ℝ → ℝ, One βA βI α δA δI γ ν μ S A I R →
+        0 < S 0 → 0 < A 0 → 0 < I 0 → 0 < R 0 → S 0 + A 0 + I 0 + R 0 = 1 →
+        Tendsto S atTop (𝓝 s) ∧ Tendsto A atTop (𝓝 a) ∧ Tendsto I atTop (𝓝 i) ∧ Tendsto R atTop (𝓝 r) := by
+  have p1 : 0 < α + δA + μ := by linarith
+  have hγ : 0 < γ + μ := by
+    refine (add_nonneg h6 h8).lt_of_ne' fun h0 => ?_
+    rw [oneR0, h0] at h; norm_num at h
+  have hβ : 0 < βA ∨ 0 < βI := by
+    by_contra! h0
+    rw [oneR0, le_antisymm h0.1 h1, le_antisymm h0.2 h2] at h; norm_num at h
+  have hP : (one βA βI α δA δI γ ν μ).Ok :=
+    ⟨fun _ _ => ⟨h1, h2⟩, fun _ => ⟨h3, h4, h5, h6, h7, h8, h9, hγ⟩, fun _ _ => .single hβ⟩
+  have hpos : 0 < oneR0 βA βI α δA δI γ ν μ := by linarith
+  obtain ⟨-, S', A', I', R', hE, hE0, -, hst, hlim⟩ := settles _ hP
+    ⟨_, (one_eigen hP (Complex.ofReal_ne_zero.2 hpos.ne')).2 rfl, by
+      rwa [Complex.norm_real, Real.norm_of_nonneg hpos.le]⟩
+  obtain ⟨g1, g2, g3⟩ := hE0 0
+  have g4 := (hE.1 0).2.2.2.1
+  refine ⟨S' 0, A' 0, I' 0, R' 0, g1, g2, g3, g4, fun hν => ?_, (hE.1 0).2.2.2.2, fun ε hε => ?_, fun S A I R h hS hA hI hR hs => ?_⟩
+  · have h10 := (hE.2.2 0).2.2.2
+    simp only [Rates.fR, one] at h10
+    refine g4.lt_of_ne' fun h0 => ?_
+    rw [h0] at h10
+    have := mul_pos hν g1
+    have := mul_nonneg h4 g2.le
+    have := mul_nonneg h5 g3.le
+    linarith
+  · obtain ⟨η, hη, h10⟩ := hst ε hε
+    refine ⟨η, hη, fun S A I R h hS hA hI hR hs a1 a2 a3 a4 t ht => ?_⟩
+    exact h10 _ _ _ _ (one_course h hS hA hI hR hs)
+      (fun i => by rw [Fin.eq_zero i]; exact ⟨a1, a2, a3, a4⟩) t ht 0
+  · have h10 := hlim _ _ _ _ (one_course h hS.le hA.le hI.le hR.le hs) ⟨0, Or.inl hA⟩
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> refine Metric.tendsto_atTop.2 fun ε hε => ?_ <;>
+      obtain ⟨T, hT⟩ := h10 ε hε <;> refine ⟨T, fun t ht => ?_⟩
+    · exact (hT t ht 0).1
+    · exact (hT t ht 0).2.1
+    · exact (hT t ht 0).2.2.1
+    · exact (hT t ht 0).2.2.2
+
+end ReviewN
