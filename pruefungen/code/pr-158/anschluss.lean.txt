@@ -1,0 +1,284 @@
+module
+
+public import SIRS.VaccinatedNetwork.Conditions
+public import SIRS.VaccinatedNetwork.Example
+public import SIRS.VaccinatedStages.Main
+public import SIRS.TwoStage.Main
+
+@[expose] public section
+
+/-! Reviewer's file for pull request 158, head 226adb1. Part A: consistency with theorems that are
+already proved, and equilibria. -/
+
+open Set Filter Topology
+
+namespace SIRS.VaccinatedNetwork.Review158
+
+open Latency (admissible)
+
+/-! ### No vaccination: the existing theorem `TwoStage.thresholdTheorem` gives the conclusion -/
+
+theorem no_vaccination {n : ℕ} {P : Params (Fin n)} (hP : P.Valid) (hν : ∀ i, P.ν i = 0)
+    (hκ : ∀ i, P.κ i ≤ P.γ i) (hγ : ∀ i, 0 < P.γ i) :
+    P.HasSolutions ∧ (1 < P.R0 → ∃ e, P.IsEndemic e ∧ P.GloballyStable e) := by
+  have hr : ∀ i, 0 < P.α i + P.κ i + P.μ i := fun i => hP.r_pos i
+  have hV : P.toParams.Valid :=
+    ⟨hP.WA_nonneg, hP.WI_nonneg, (TwoStage.Params.nextGen_isIrreducible_iff hP.WA_nonneg
+      hP.WI_nonneg hr hP.α_pos hP.γμ_pos).2 hP.irreducible, hP.α_pos, hP.κ_nonneg, hκ, hγ,
+      hP.δ_pos, hP.μ_nonneg⟩
+  have h := TwoStage.thresholdTheorem n P.toParams hV
+  have hf := field_eq_of_no_vaccination (P := P) hν
+  have hR : P.R0 = P.toParams.R0 := by
+    rw [Params.R0, TwoStage.Params.R0, nextGen_eq_of_no_vaccination hP hν]
+  unfold ThresholdLaw at h
+  rw [← hf] at h
+  refine ⟨h.1, fun h1 => ?_⟩
+  obtain ⟨-, -, e, he, hI, hF, hu, hs, hc⟩ := h.2.2 (hR ▸ h1)
+  exact ⟨e, ⟨he, hI, hF⟩, fun e' h' => hu e' h'.1 h'.2.1 h'.2.2, hs, hc⟩
+
+/-! ### One city: `VaccinatedStages.conjecture15` gives the conclusion, without (d) and (e) -/
+
+/-- The same rates in the model with one city. -/
+def one (P : Params (Fin 1)) : VaccinatedStages.Params :=
+  ⟨P.WA 0 0, P.WI 0 0, P.α 0, P.κ 0, P.γ 0, P.δ 0, P.ν 0, P.μ 0⟩
+
+/-- One number as a function on the single city. -/
+noncomputable abbrev c1 : ℝ ≃L[ℝ] (Fin 1 → ℝ) := (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ).symm
+
+noncomputable def φ : VaccinatedStages.State ≃L[ℝ] State (Fin 1) := c1.prodCongr (c1.prodCongr c1)
+
+theorem φ_apply (s : VaccinatedStages.State) :
+    φ s = ((fun _ => s.1), (fun _ => s.2.1), fun _ => s.2.2) := rfl
+
+theorem φ_symm (s : State (Fin 1)) : φ.symm s = (s.1 0, s.2.1 0, s.2.2 0) := rfl
+
+theorem dist_φ (s t : VaccinatedStages.State) : dist (φ s) (φ t) = dist s t := by
+  have h : ∀ a b : ℝ, dist (fun _ : Fin 1 => a) (fun _ => b) = dist a b := fun a b => by
+    simp [dist_pi_def]
+  simp only [φ_apply, Prod.dist_eq, h]
+
+theorem field_φ (P : Params (Fin 1)) (s : VaccinatedStages.State) :
+    P.field (φ s) = φ ((one P).field s) := by
+  simp only [φ_apply]
+  refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_)) <;>
+  · fin_cases i
+    simp [Params.field, TwoStage.Params.da, TwoStage.Params.dy, Params.dz, TwoStage.Params.force,
+      Latency.State.x, Latency.State.a, Latency.State.y, Latency.State.z, one,
+      VaccinatedStages.Params.field, VaccinatedStages.Params.newInfections,
+      VaccinatedStages.State.x, VaccinatedStages.State.a, VaccinatedStages.State.y,
+      VaccinatedStages.State.z]
+
+theorem adm_φ (s : VaccinatedStages.State) :
+    φ s ∈ admissible (Fin 1) ↔ s ∈ VaccinatedStages.admissible := by
+  constructor
+  · intro h; exact h 0
+  · intro h i; exact h
+
+theorem inf_φ (P : Params (Fin 1)) (s : VaccinatedStages.State) :
+    φ s ∈ P.toParams.infected ↔ s ∈ (one P).infected := by
+  constructor
+  · rintro ⟨i, hi⟩
+    fin_cases i
+    refine hi.imp id fun h => ⟨h.1, ?_⟩
+    obtain ⟨k, hk⟩ := h.2
+    fin_cases k
+    exact hk
+  · intro h
+    exact ⟨0, h.imp id fun h => ⟨h.1, 0, h.2⟩⟩
+
+theorem solves_φ (P : Params (Fin 1)) (u : ℝ → VaccinatedStages.State) :
+    Solves P.field (fun t => φ (u t)) ↔ Solves (one P).field u := by
+  constructor
+  · intro h t ht
+    have h1 := (φ.symm : State (Fin 1) →L[ℝ] VaccinatedStages.State).hasFDerivAt.comp_hasDerivWithinAt
+      t (h t ht)
+    have h2 : (φ.symm : State (Fin 1) →L[ℝ] VaccinatedStages.State) (P.field (φ (u t)))
+        = (one P).field (u t) := by
+      rw [field_φ]; exact φ.symm_apply_apply _
+    rw [h2] at h1
+    refine h1.congr_of_eventuallyEq (Eventually.of_forall fun τ => ?_) ?_
+    · exact (φ.symm_apply_apply _).symm
+    · exact (φ.symm_apply_apply _).symm
+  · intro h t ht
+    have h1 := (φ : VaccinatedStages.State →L[ℝ] State (Fin 1)).hasFDerivAt.comp_hasDerivWithinAt
+      t (h t ht)
+    rw [field_φ]
+    exact h1
+
+theorem one_R0 {P : Params (Fin 1)} (hP : P.Valid) : P.R0 = ENNReal.ofReal (one P).R0 := by
+  have hW : 0 < P.WA 0 0 + P.WI 0 0 := by
+    refine lt_of_le_of_ne (add_nonneg (hP.WA_nonneg _ _) (hP.WI_nonneg _ _)) fun h => ?_
+    obtain ⟨p, hp⟩ := hP.irreducible.connected 0 0
+    cases p with
+    | nil => exact absurd hp (lt_irrefl _)
+    | cons _ e =>
+      have := e.down
+      rename_i b _
+      fin_cases b
+      exact absurd h this.ne
+  have hr := hP.r_pos 0
+  have hg := hP.γμ_pos 0
+  have hx : 0 < P.x₀ 0 := by
+    have := hP.δ_pos 0; have := hP.μ_nonneg 0; have := hP.ν_nonneg 0
+    unfold Params.x₀; positivity
+  have hN : 0 < P.nextGen 0 0 := by
+    have h1 := hP.WA_nonneg 0 0
+    have h2 := hP.WI_nonneg 0 0
+    have h3 := hP.α_pos 0
+    simp only [Params.nextGen, Matrix.of_apply]
+    refine mul_pos hx ?_
+    rcases h1.eq_or_lt with h | h
+    · have h4 : 0 < P.WI 0 0 := by linarith
+      positivity
+    · positivity
+  have hV : (SIRS.Params.mk P.nextGen (fun _ => 1) fun _ => 1).Valid :=
+    { irreducible :=
+        { nonneg := fun i j => by fin_cases i; fin_cases j; exact hN.le
+          connected := fun i j => by
+            fin_cases i; fin_cases j
+            exact ⟨@Quiver.Path.cons _ (Matrix.toQuiver P.nextGen) _ _ _
+              (@Quiver.Path.nil _ (Matrix.toQuiver P.nextGen) 0) ⟨hN⟩, Nat.one_pos⟩ }
+      γ_pos := fun _ => one_pos
+      δ_pos := fun _ => one_pos }
+  have h1 := spectralRadius_div_eq_R0 P.nextGen (g := fun _ => (1 : ℝ)) (fun _ => one_ne_zero)
+    fun _ => 1
+  have h2 : (Matrix.of fun i j => P.nextGen i j / 1) = P.nextGen := by ext; simp
+  rw [h2] at h1
+  rw [Params.R0, h1, oneCity_R0 hV]
+  congr 1
+  change P.nextGen 0 0 / 1 = _
+  simp only [Params.nextGen, Matrix.of_apply, Params.x₀, VaccinatedStages.Params.R0,
+    VaccinatedStages.Params.x₀, one]
+  field_simp
+
+/-- **One city**: all of `NetworkTheorem`, without any of the conditions, from Conjecture 15. -/
+theorem one_city {P : Params (Fin 1)} (hP : P.Valid) :
+    P.HasSolutions ∧ (1 < P.R0 → ∃ e, P.IsEndemic e ∧ P.GloballyStable e) := by
+  have hV : (one P).Valid := ⟨hP.WA_nonneg 0 0, hP.WI_nonneg 0 0, hP.α_pos 0, hP.κ_nonneg 0,
+    hP.γ_nonneg 0, (hP.δ_pos 0).le, hP.ν_nonneg 0, hP.μ_nonneg 0, hP.γμ_pos 0⟩
+  obtain ⟨hs, hc⟩ := VaccinatedStages.conjecture15 (one P) hV
+  have back : ∀ v : ℝ → State (Fin 1), (fun t => φ (φ.symm (v t))) = v := fun v =>
+    funext fun t => φ.apply_symm_apply _
+  refine ⟨fun s hs' => ?_, fun hR => ?_⟩
+  · obtain ⟨u, h0, h1, h2, h3⟩ := hs (φ.symm s) ((adm_φ _).1 (by rwa [φ.apply_symm_apply]))
+    refine ⟨fun t => φ (u t), by simp [h0], (solves_φ P u).2 h1, fun t ht => (adm_φ _).2 (h2 t ht),
+      fun v hv0 hv t ht => ?_⟩
+    have := h3 (fun t => φ.symm (v t)) (by simp [hv0]) ((solves_φ P _).1 (by rwa [back])) t ht
+    change v t = φ (u t)
+    rw [← this, φ.apply_symm_apply]
+  · rw [one_R0 hP] at hR
+    obtain ⟨e, he, hI, hF, hu, hst, hco⟩ := hc (ENNReal.one_lt_ofReal.1 hR)
+    refine ⟨φ e, ⟨(adm_φ e).2 he, (inf_φ P e).2 hI, by rw [field_φ, hF, map_zero]⟩,
+      fun e' h' => ?_, fun ε hε => ?_, fun u h1 h2 h3 => ?_⟩
+    · obtain ⟨d, rfl⟩ := φ.surjective e'
+      rw [hu d ((adm_φ d).1 h'.1) ((inf_φ P d).1 h'.2.1)]
+      have := h'.2.2
+      rw [field_φ] at this
+      exact φ.injective (by rw [this, map_zero])
+    · obtain ⟨η, hη, h⟩ := hst ε hε
+      refine ⟨η, hη, fun u h1 h2 h3 t ht => ?_⟩
+      have key : ∀ t, dist (u t) (φ e) = dist (φ.symm (u t)) e := fun t => by
+        rw [← dist_φ, φ.apply_symm_apply]
+      rw [key] at h3 ⊢
+      exact h (fun t => φ.symm (u t)) ((solves_φ P _).1 (by rwa [back]))
+        ((adm_φ _).1 (by rwa [φ.apply_symm_apply])) h3 t ht
+    · have := hco (fun t => φ.symm (u t)) ((solves_φ P _).1 (by rwa [back]))
+        ((adm_φ _).1 (by rwa [φ.apply_symm_apply])) ((inf_φ P _).1 (by rwa [φ.apply_symm_apply]))
+      have h4 := (φ.continuous.tendsto e).comp this
+      refine h4.congr fun t => φ.apply_symm_apply _
+
+/-! ### Equilibria with infection: `0 < x* / x₀ < 1` in every city -/
+
+theorem endemic_pos {n : ℕ} {P : Params (Fin n)} (hP : P.Valid) {e : State (Fin n)}
+    (he : P.IsEndemic e) (i : Fin n) : 0 < e.a i ∧ 0 < e.x i ∧ e.x i < P.x₀ i := by
+  obtain ⟨hadm, ⟨k, hk⟩, hF⟩ := he
+  have hda : ∀ i, e.x i * P.toParams.force e i = (P.α i + P.κ i + P.μ i) * e.a i := fun i =>
+    sub_eq_zero.1 (congrFun (congrArg Prod.fst hF) i)
+  have hdy : ∀ i, P.α i * e.a i = (P.γ i + P.μ i) * e.y i := fun i =>
+    sub_eq_zero.1 (congrFun (congrArg (fun s => s.2.1) hF) i)
+  have hdz : ∀ i, P.κ i * e.a i + P.γ i * e.y i + P.ν i * e.x i = (P.δ i + P.μ i) * e.z i :=
+    fun i => sub_eq_zero.1 (congrFun (congrArg (fun s => s.2.2) hF) i)
+  have hsum : ∀ i, e.x i + e.a i + e.y i + e.z i = 1 := fun i => by
+    unfold Latency.State.x; ring
+  -- `x i > 0`
+  have hx : ∀ i, 0 < e.x i := fun i => (hadm i).1.lt_of_ne' fun h => by
+    have h1 := hda i
+    have hr := hP.r_pos i
+    have hg := hP.γμ_pos i
+    have hδ : 0 < P.δ i + P.μ i := by linarith [hP.δ_pos i, hP.μ_nonneg i]
+    rw [h, zero_mul] at h1
+    have h2 : e.a i = 0 := (mul_eq_zero.1 h1.symm).resolve_left hr.ne'
+    have h3 := hdy i
+    rw [h2, mul_zero] at h3
+    have h4 : e.y i = 0 := (mul_eq_zero.1 h3.symm).resolve_left hg.ne'
+    have h5 := hdz i
+    rw [h, h2, h4] at h5
+    have h6 : e.z i = 0 := (mul_eq_zero.1 (by linarith : (P.δ i + P.μ i) * e.z i = 0)).resolve_left
+      hδ.ne'
+    linarith [hsum i]
+  have hya : ∀ i, e.a i = 0 → e.y i = 0 := fun i h => by
+    have h3 := hdy i
+    rw [h, mul_zero] at h3
+    exact (mul_eq_zero.1 h3.symm).resolve_left (hP.γμ_pos i).ne'
+  -- no infection in `i` implies none in the cities that infect `i`
+  have hstep : ∀ i j, 0 < (P.WA + P.WI) i j → e.a i = 0 → e.a j = 0 := fun i j hij hi => by
+    have h1 := hda i
+    rw [hi, mul_zero] at h1
+    have h2 := (mul_eq_zero.1 h1).resolve_left (hx i).ne'
+    unfold TwoStage.Params.force at h2
+    have h3 : ∀ j, 0 ≤ P.WA i j * e.a j ∧ 0 ≤ P.WI i j * e.y j := fun j =>
+      ⟨mul_nonneg (hP.WA_nonneg i j) (hadm j).2.1, mul_nonneg (hP.WI_nonneg i j) (hadm j).2.2.1⟩
+    have h4 := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => add_nonneg (h3 j).1 (h3 j).2).1 h2 j
+      (Finset.mem_univ j)
+    have h5 : P.WA i j * e.a j = 0 := by linarith [(h3 j).1, (h3 j).2]
+    have h6 : P.WI i j * e.y j = 0 := by linarith [(h3 j).1, (h3 j).2]
+    have hij' : 0 < P.WA i j + P.WI i j := hij
+    rcases mul_eq_zero.1 h5 with h | h
+    · have h7 : P.WI i j ≠ 0 := by linarith
+      have h8 := (mul_eq_zero.1 h6).resolve_left h7
+      have h9 := hdy j
+      rw [h8, mul_zero] at h9
+      exact (mul_eq_zero.1 h9).resolve_left (hP.α_pos j).ne'
+    · exact h
+  have hall : ∀ i, e.a i ≠ 0 := fun i hi => by
+    obtain ⟨p, -⟩ := hP.irreducible.connected i k
+    have key : ∀ {b : Fin n} (_ : @Quiver.Path (Fin n) (Matrix.toQuiver (P.WA + P.WI)) i b),
+        e.a b = 0 := by
+      intro b q
+      induction q with
+      | nil => exact hi
+      | cons _ f ih => exact hstep _ _ f.down ih
+    have h1 := key p
+    exact hk.elim (fun h => h h1) fun h => h.1 (hya k h1)
+  have ha : 0 < e.a i := (hadm i).2.1.lt_of_ne' (hall i)
+  refine ⟨ha, hx i, ?_⟩
+  have hA : 0 < P.δ i + P.μ i + P.ν i := by
+    linarith [hP.δ_pos i, hP.μ_nonneg i, hP.ν_nonneg i]
+  unfold Params.x₀
+  rw [lt_div_iff₀ hA]
+  have h1 := hdz i
+  have h2 : e.z i = 1 - e.x i - e.a i - e.y i := by linarith [hsum i]
+  rw [h2] at h1
+  have h3 := (hadm i).2.2.1
+  have h4 := mul_nonneg (hP.κ_nonneg i) ha.le
+  have h5 := mul_nonneg (hP.γ_nonneg i) h3
+  have h6 := mul_pos (hP.δ_pos i) ha
+  have h7 := mul_nonneg (hP.δ_pos i).le h3
+  have h8 := mul_nonneg (hP.μ_nonneg i) ha.le
+  have h9 := mul_nonneg (hP.μ_nonneg i) h3
+  linarith
+
+/-- The second target statement follows from the first one. -/
+theorem rates_of_network (h : NetworkTheorem) : RatesTheorem := fun n P hP hC hR => by
+  obtain ⟨⟨e, he⟩, h2⟩ := (h n P hP).2 hR
+  refine ⟨e, he, h2 e he fun i => (hC i).imp id fun hi => ?_⟩
+  obtain ⟨-, h0, h1⟩ := endemic_pos hP he i
+  have hx := h0.trans h1
+  exact hP.condE_of_condE' i (div_pos h0 hx) ((div_lt_one hx).2 h1) hi
+
+#print axioms no_vaccination
+#print axioms one_city
+#print axioms endemic_pos
+#print axioms rates_of_network
+#print axioms one_R0
+end SIRS.VaccinatedNetwork.Review158

@@ -1,0 +1,107 @@
+module
+
+public import SIRS.VaccinatedNetwork.Statement
+
+@[expose] public section
+
+/-! Reviewer's file for pull request 158, head 226adb1. Part C: what `NetworkTheorem` says about
+convergence, written out with numbers and functions only. -/
+
+open Set Filter Topology
+
+namespace SIRS.VaccinatedNetwork.Review158
+
+open Latency (admissible)
+
+theorem written_out (main : NetworkTheorem) {n : ℕ} (WA WI : Matrix (Fin n) (Fin n) ℝ)
+    (α κ γ δ μ ν : Fin n → ℝ)
+    (hWA : ∀ i j, 0 ≤ WA i j) (hWI : ∀ i j, 0 ≤ WI i j) (hirr : (WA + WI).IsIrreducible)
+    (hα : ∀ i, 0 < α i) (hκ : ∀ i, 0 ≤ κ i) (hγ : ∀ i, 0 ≤ γ i) (hδ : ∀ i, 0 < δ i)
+    (hμ : ∀ i, 0 ≤ μ i) (hν : ∀ i, 0 ≤ ν i) (hγμ : ∀ i, 0 < γ i + μ i)
+    -- `R0 > 1`
+    (hR : 1 < spectralRadius ℂ ((Matrix.of fun i j => (δ i + μ i) / (δ i + μ i + ν i) *
+      (WA i j / (α j + κ j + μ j) + WI i j * α j / ((α j + κ j + μ j) * (γ j + μ j)))).map
+        (algebraMap ℝ ℂ)))
+    -- an equilibrium with infection
+    (X A Y Z : Fin n → ℝ) (hsum : ∀ i, X i + A i + Y i + Z i = 1)
+    (hpos : ∀ i, 0 ≤ X i ∧ 0 ≤ A i ∧ 0 ≤ Y i ∧ 0 ≤ Z i) (hinf : ∃ i, A i ≠ 0)
+    (hA : ∀ i, X i * ∑ j, (WA i j * A j + WI i j * Y j) = (α i + κ i + μ i) * A i)
+    (hY : ∀ i, α i * A i = (γ i + μ i) * Y i)
+    (hZ : ∀ i, κ i * A i + γ i * Y i + ν i * X i = (δ i + μ i) * Z i)
+    -- the mean duration of an infection is `1 / Γ`
+    (Γ Λ ξ m Ξ : Fin n → ℝ)
+    (hΓ : ∀ i, Γ i = (γ i + μ i) * (α i + κ i + μ i) / (α i + γ i + μ i))
+    (hΛ : ∀ i, Λ i = δ i * (γ i - κ i) / (Γ i * min (α i + κ i + μ i) (γ i + μ i)))
+    (hξ : ∀ i, ξ i = X i / ((δ i + μ i) / (δ i + μ i + ν i)))
+    (hm : ∀ i, m i = (ν i + μ i) * (Γ i + δ i) * ξ i / (Γ i * (ν i + μ i + δ i) * (1 - ξ i)))
+    (hΞ : ∀ i, Ξ i = Λ i ^ 2 * (1 - ξ i) / (1 + δ i / Γ i) ^ 2)
+    -- every city satisfies (d) or (e)
+    (hC : ∀ i, (κ i ≤ γ i ∧ δ i * (γ i - κ i) ≤ Γ i * min (α i + κ i + μ i) (γ i + μ i) ∧
+        (Γ i < ν i + μ i → δ i ≤ Γ i)) ∨
+      (κ i ≤ γ i ∧ ν i + μ i ≤ Γ i ∧ Ξ i ≤ 2 - (1 + m i) * (1 - ξ i) ∧
+        Λ i * δ i * ξ i / (ν i + μ i + δ i)
+          ≤ δ i / Γ i * ((1 + m i) * (1 - ξ i)) + √((1 + 2 * m i) * (1 - Ξ i / 2))))
+    -- a solution that starts with infection
+    (x a y z : ℝ → Fin n → ℝ) (hs : ∀ t i, x t i + a t i + y t i + z t i = 1)
+    (h0 : ∀ i, 0 ≤ x 0 i ∧ 0 ≤ a 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i)
+    (hI : ∃ i, a 0 i ≠ 0 ∨ (y 0 i ≠ 0 ∧ ∃ k, 0 < WI k i))
+    (ha : ∀ t, 0 ≤ t → ∀ i, HasDerivWithinAt (fun t => a t i)
+      (x t i * ∑ j, (WA i j * a t j + WI i j * y t j) - (α i + κ i + μ i) * a t i) (Ici 0) t)
+    (hy : ∀ t, 0 ≤ t → ∀ i, HasDerivWithinAt (fun t => y t i)
+      (α i * a t i - (γ i + μ i) * y t i) (Ici 0) t)
+    (hz : ∀ t, 0 ≤ t → ∀ i, HasDerivWithinAt (fun t => z t i)
+      (κ i * a t i + γ i * y t i + ν i * x t i - (δ i + μ i) * z t i) (Ici 0) t) (i : Fin n) :
+    Tendsto (fun t => x t i) atTop (𝓝 (X i)) ∧ Tendsto (fun t => a t i) atTop (𝓝 (A i)) ∧
+      Tendsto (fun t => y t i) atTop (𝓝 (Y i)) ∧ Tendsto (fun t => z t i) atTop (𝓝 (Z i)) := by
+  obtain rfl : Γ = _ := funext hΓ
+  obtain rfl : Λ = _ := funext hΛ
+  obtain rfl : ξ = _ := funext hξ
+  obtain rfl : m = _ := funext hm
+  obtain rfl : Ξ = _ := funext hΞ
+  let P : Params (Fin n) := ⟨⟨WA, WI, α, κ, γ, δ, μ⟩, ν⟩
+  let e : State (Fin n) := (A, Y, Z)
+  let u : ℝ → State (Fin n) := fun t => (a t, y t, z t)
+  have hex : ∀ i, e.x i = X i := fun i => by
+    change 1 - A i - Y i - Z i = X i; linarith [hsum i]
+  have hux : ∀ t i, (u t).x i = x t i := fun t i => by
+    change 1 - a t i - y t i - z t i = x t i; linarith [hs t i]
+  have hP : P.Valid := ⟨hWA, hWI, hirr, hα, hκ, hγ, hδ, hν, hμ, hγμ⟩
+  have he : P.IsEndemic e := by
+    refine ⟨fun i => ⟨(hex i).symm ▸ (hpos i).1, (hpos i).2⟩, hinf.imp fun i h => Or.inl h, ?_⟩
+    refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_))
+    · change e.x i * ∑ j, (WA i j * A j + WI i j * Y j) - (α i + κ i + μ i) * A i = 0
+      rw [hex]; linarith [hA i]
+    · change α i * A i - (γ i + μ i) * Y i = 0
+      linarith [hY i]
+    · change κ i * A i + γ i * Y i + ν i * e.x i - (δ i + μ i) * Z i = 0
+      rw [hex]; linarith [hZ i]
+  have hC' : ∀ i, P.CondD i ∨ P.CondE i (e.x i / P.x₀ i) := fun i => by
+    rw [hex]; exact hC i
+  have hsol : Solves P.field u := fun t ht => by
+    have h1 : HasDerivWithinAt a (P.toParams.da (u t)) (Ici 0) t := hasDerivWithinAt_pi.2 fun i => by
+      have := ha t ht i
+      rw [← hux] at this
+      exact this
+    have h2 : HasDerivWithinAt y (P.toParams.dy (u t)) (Ici 0) t :=
+      hasDerivWithinAt_pi.2 fun i => hy t ht i
+    have h3 : HasDerivWithinAt z (P.dz (u t)) (Ici 0) t := hasDerivWithinAt_pi.2 fun i => by
+      have := hz t ht i
+      rw [← hux] at this
+      exact this
+    exact h1.prodMk (h2.prodMk h3)
+  have hadm : u 0 ∈ admissible (Fin n) := fun i => ⟨(hux 0 i).symm ▸ (h0 i).1, (h0 i).2⟩
+  have hlim := (((main n P hP).2 hR).2 e he hC').2.2 u hsol hadm hI
+  have h1 : Tendsto (fun t => a t i) atTop (𝓝 (A i)) :=
+    (((continuous_apply i).comp continuous_fst).tendsto e).comp hlim
+  have h2 : Tendsto (fun t => y t i) atTop (𝓝 (Y i)) :=
+    (((continuous_apply i).comp (continuous_fst.comp continuous_snd)).tendsto e).comp hlim
+  have h3 : Tendsto (fun t => z t i) atTop (𝓝 (Z i)) :=
+    (((continuous_apply i).comp (continuous_snd.comp continuous_snd)).tendsto e).comp hlim
+  refine ⟨?_, h1, h2, h3⟩
+  have h4 := ((tendsto_const_nhds (x := (1 : ℝ))).sub h1).sub h2 |>.sub h3
+  have e1 : (fun t => 1 - a t i - y t i - z t i) = fun t => x t i := funext fun t => hux t i
+  have e2 : 1 - A i - Y i - Z i = X i := hex i
+  rwa [e1, e2] at h4
+
+#print axioms written_out
+end SIRS.VaccinatedNetwork.Review158

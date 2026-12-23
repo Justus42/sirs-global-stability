@@ -1,0 +1,130 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-! Reviewer's statement for pull request 160, with Mathlib only: no definition of the repository is
+used. The conditions follow `verallgemeinerung/impfung-netz-langsam/SATZ.md`, section 1. -/
+
+open Set Filter Topology
+
+namespace Review160
+
+/-- Data of `n` cities: infection rates of the two stages and seven rates per city. -/
+structure Rates (n : ℕ) where
+  WA : Matrix (Fin n) (Fin n) ℝ
+  WI : Matrix (Fin n) (Fin n) ℝ
+  α : Fin n → ℝ
+  κ : Fin n → ℝ
+  γ : Fin n → ℝ
+  δ : Fin n → ℝ
+  μ : Fin n → ℝ
+  ν : Fin n → ℝ
+
+/-- Four functions of time per city: susceptible, first stage, second stage, immune. -/
+structure Course (n : ℕ) where
+  x : ℝ → Fin n → ℝ
+  a : ℝ → Fin n → ℝ
+  y : ℝ → Fin n → ℝ
+  z : ℝ → Fin n → ℝ
+
+variable {n : ℕ}
+
+def Rates.Admissible (P : Rates n) : Prop :=
+  (∀ i j, 0 ≤ P.WA i j ∧ 0 ≤ P.WI i j) ∧ (P.WA + P.WI).IsIrreducible ∧
+  ∀ i, 0 < P.α i ∧ 0 ≤ P.κ i ∧ 0 ≤ P.γ i ∧ 0 < P.δ i ∧ 0 ≤ P.μ i ∧ 0 ≤ P.ν i ∧ 0 < P.γ i + P.μ i
+
+/-- The four differential equations for `t ≥ 0`, each written out, and a start with nonnegative
+fractions of sum one. -/
+def Course.Solves (u : Course n) (P : Rates n) : Prop :=
+  (∀ i, 0 ≤ u.x 0 i ∧ 0 ≤ u.a 0 i ∧ 0 ≤ u.y 0 i ∧ 0 ≤ u.z 0 i ∧
+    u.x 0 i + u.a 0 i + u.y 0 i + u.z 0 i = 1) ∧
+  ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (fun t => u.x t i) (P.μ i - P.μ i * u.x t i + P.δ i * u.z t i - P.ν i * u.x t i
+      - u.x t i * ∑ j, (P.WA i j * u.a t j + P.WI i j * u.y t j)) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.a t i) (u.x t i * ∑ j, (P.WA i j * u.a t j + P.WI i j * u.y t j)
+      - P.α i * u.a t i - P.κ i * u.a t i - P.μ i * u.a t i) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.y t i) (P.α i * u.a t i - P.γ i * u.y t i - P.μ i * u.y t i)
+      (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.z t i) (P.κ i * u.a t i + P.γ i * u.y t i + P.ν i * u.x t i
+      - P.δ i * u.z t i - P.μ i * u.z t i) (Ici 0) t
+
+/-- Four nonnegative numbers per city with sum one, somebody infected, and all four rates of change
+vanish. -/
+def Rates.Endemic (P : Rates n) (X A Y Z : Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ X i ∧ 0 ≤ A i ∧ 0 ≤ Y i ∧ 0 ≤ Z i ∧ X i + A i + Y i + Z i = 1) ∧
+  (∃ i, 0 < A i ∨ 0 < Y i) ∧
+  ∀ i, P.μ i - P.μ i * X i + P.δ i * Z i - P.ν i * X i
+      - X i * ∑ j, (P.WA i j * A j + P.WI i j * Y j) = 0 ∧
+    X i * ∑ j, (P.WA i j * A j + P.WI i j * Y j) - P.α i * A i - P.κ i * A i - P.μ i * A i = 0 ∧
+    P.α i * A i - P.γ i * Y i - P.μ i * Y i = 0 ∧
+    P.κ i * A i + P.γ i * Y i + P.ν i * X i - P.δ i * Z i - P.μ i * Z i = 0
+
+/-- Unique, stable, and the limit of every course that starts with somebody in the first stage, or with
+somebody in the second stage of a city whose second stage infects some city. -/
+def Rates.Attracting (P : Rates n) (X A Y Z : Fin n → ℝ) : Prop :=
+  (∀ X' A' Y' Z', P.Endemic X' A' Y' Z' → X' = X ∧ A' = A ∧ Y' = Y ∧ Z' = Z) ∧
+  (∀ ε > 0, ∃ η > 0, ∀ u : Course n, u.Solves P →
+    (∀ i, |u.x 0 i - X i| < η ∧ |u.a 0 i - A i| < η ∧ |u.y 0 i - Y i| < η ∧ |u.z 0 i - Z i| < η) →
+    ∀ t, 0 ≤ t → ∀ i,
+      |u.x t i - X i| < ε ∧ |u.a t i - A i| < ε ∧ |u.y t i - Y i| < ε ∧ |u.z t i - Z i| < ε) ∧
+  ∀ u : Course n, u.Solves P → (∃ i, 0 < u.a 0 i ∨ (0 < u.y 0 i ∧ ∃ k, 0 < P.WI k i)) → ∀ i,
+    Tendsto (fun t => u.x t i) atTop (𝓝 (X i)) ∧ Tendsto (fun t => u.a t i) atTop (𝓝 (A i)) ∧
+    Tendsto (fun t => u.y t i) atTop (𝓝 (Y i)) ∧ Tendsto (fun t => u.z t i) atTop (𝓝 (Z i))
+
+/-- Expected infections in city `i` by one newly infected person of city `j`: a mean time
+`1 / (α + κ + μ)` in the first stage, then with probability `α / (α + κ + μ)` a mean time `1 / (γ + μ)`
+in the second one. Without infection the fraction `(δ + μ) / (δ + μ + ν)` is susceptible. -/
+noncomputable def Rates.reproduction (P : Rates n) : ENNReal :=
+  spectralRadius ℂ (Matrix.of fun i j => (((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i) *
+    (P.WA i j * (1 / (P.α j + P.κ j + P.μ j))
+      + P.WI i j * (P.α j / (P.α j + P.κ j + P.μ j) * (1 / (P.γ j + P.μ j)))) : ℝ) : ℂ))
+
+/-- `1 / (mean duration of an infection)`; the mean duration is
+`1 / (α + κ + μ) + α / (α + κ + μ) * 1 / (γ + μ)`. -/
+noncomputable def Rates.Γ (P : Rates n) (i : Fin n) : ℝ :=
+  1 / (1 / (P.α i + P.κ i + P.μ i) + P.α i / (P.α i + P.κ i + P.μ i) * (1 / (P.γ i + P.μ i)))
+
+noncomputable def Rates.Λ (P : Rates n) (i : Fin n) : ℝ :=
+  P.δ i * (P.γ i - P.κ i) / (P.Γ i * min (P.α i + P.κ i + P.μ i) (P.γ i + P.μ i))
+
+/-- (d) -/
+def Rates.D (P : Rates n) (i : Fin n) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.Λ i ≤ 1 ∧ (P.Γ i < P.ν i + P.μ i → P.δ i ≤ P.Γ i)
+
+/-- (e) in the units of the hand proof, section 2: time in units of `1 / Γ`, `ξ = x* / X`. -/
+def Rates.E (P : Rates n) (i : Fin n) (ξ : ℝ) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.ν i + P.μ i ≤ P.Γ i ∧
+  ∀ d v p R l m B Ξ : ℝ, d = P.δ i / P.Γ i → v = (P.ν i + P.μ i) / P.Γ i → R = 1 / ξ → p = R - 1 →
+    l = (1 + d) / ((v + d) * p) → m = v * l → B = (1 + m) * p / R →
+    Ξ = P.Λ i ^ 2 * p / ((1 + d) ^ 2 * R) →
+    Ξ ≤ 2 - B ∧ P.Λ i * d / ((v + d) * R) ≤ d * B + √((1 + 2 * m) * (1 - Ξ / 2))
+
+/-- (e') in the same units. -/
+def Rates.E' (P : Rates n) (i : Fin n) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.ν i + P.μ i ≤ P.Γ i ∧
+  ∀ d v : ℝ, d = P.δ i / P.Γ i → v = (P.ν i + P.μ i) / P.Γ i →
+    P.Λ i ≤ 1 + d ∧ d ^ 2 * (1 + d) ≤ 4 * v * (v + d)
+
+theorem courses (P : Rates n) (hP : P.Admissible) (X A Y Z : Fin n → ℝ)
+    (h0 : ∀ i, 0 ≤ X i ∧ 0 ≤ A i ∧ 0 ≤ Y i ∧ 0 ≤ Z i ∧ X i + A i + Y i + Z i = 1) :
+    ∃ u : Course n, u.Solves P ∧ u.x 0 = X ∧ u.a 0 = A ∧ u.y 0 = Y ∧ u.z 0 = Z ∧
+      (∀ t, 0 ≤ t → ∀ i, 0 ≤ u.x t i ∧ 0 ≤ u.a t i ∧ 0 ≤ u.y t i ∧ 0 ≤ u.z t i ∧
+        u.x t i + u.a t i + u.y t i + u.z t i = 1) ∧
+      ∀ v : Course n, v.Solves P → v.x 0 = X → v.a 0 = A → v.y 0 = Y → v.z 0 = Z →
+        ∀ t, 0 ≤ t → v.x t = u.x t ∧ v.a t = u.a t ∧ v.y t = u.y t ∧ v.z t = u.z t := by
+  sorry
+
+theorem network (P : Rates n) (hP : P.Admissible) (hR : 1 < P.reproduction) :
+    (∃ X A Y Z, P.Endemic X A Y Z) ∧
+    ∀ X A Y Z, P.Endemic X A Y Z →
+      (∀ i, P.D i ∨ P.E i (X i / ((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i)))) →
+      P.Attracting X A Y Z := by
+  sorry
+
+theorem rates (P : Rates n) (hP : P.Admissible) (hC : ∀ i, P.D i ∨ P.E' i)
+    (hR : 1 < P.reproduction) : ∃ X A Y Z, P.Endemic X A Y Z ∧ P.Attracting X A Y Z := by
+  sorry
+
+end Review160

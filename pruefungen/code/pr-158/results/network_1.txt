@@ -1,0 +1,4 @@
+states, V'>-sum cJ*loss, loss<0, V'>0 | networks with several cities, theta=1, idle 2nd stage, slow and fast mixed
+smooth  [4500000       0       0       0    1131     844     820     783]
+noS     [900000 327613      0   7310    217    160    172    139]
+wrong   [900000      0   1345     40    229    166    171    149]
