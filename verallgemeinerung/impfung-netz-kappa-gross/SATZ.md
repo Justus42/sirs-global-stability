@@ -1,6 +1,6 @@
 # Zwei Infektionsstadien mit Impfung auf mehreren Städten: der Fall κ > γ, und damit alle Raten
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von niemandem sonst gelesen. Neuheit: **unbekannt**, nicht neu gesucht.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine zweite Sitzung desselben KI-Modells hat ihn am Stand `ab65384` geprüft und keine Lücke gefunden (`pruefungen/netz-kappa-gross.md`, Änderungen seither in Abschnitt 12), kein Mathematiker. Neuheit: **unbekannt**, nicht neu gesucht.
 Vorgänger: **[A]** = `verallgemeinerung/impfung-netz-alle-raten/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`.
 
 ## 1. Antwort
@@ -20,7 +20,7 @@ Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Sta
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle, Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), 1/Γ ist die mittlere Dauer der Infektion.
 
 **Idee.** Nach [I] bleibt je Stadt eine Ungleichung für die Empfänglichen, die Immunen und das zweite Stadium. Die Speicherfunktion ist eine Summe von zwei Gliedern, im Wesentlichen vom Typ q − 1 − ln q, eines für die Immunen, eines für eine Mischung aus Immunen und zweitem Stadium.
-In passenden Koordinaten zerfällt die Ungleichung in ein gewichtetes Mittel aus zwei Ungleichungen, die beide nur noch von einer Zahl β abhängen. Die eine (𝒦, Abschnitt 5) gehört zur Stadt ohne Impfung, die andere (Φ, Abschnitt 6) zum Rückfluss durch die Impfung und folgt aus dem Mittelwertsatz.
+In passenden Koordinaten zerfällt die Ungleichung in ein gewichtetes Mittel aus zwei Ungleichungen, die beide nur noch von einer Zahl β abhängen. Die eine (𝒦, Abschnitt 5) gehört zur Stadt ohne Impfung, die andere (Φ, Abschnitt 6) zum Rückfluss durch die Impfung und folgt aus der Ungleichung zwischen arithmetischem und geometrischem Mittel.
 
 ## 2. Satz
 
@@ -185,7 +185,7 @@ Es ist (1 − dη̃)(1 + dη̃/β) ≤ 1 wegen β ≥ 1, also t(1 + dη̃/β) < 
 
 **Schritt 5: ζ < 1, zurück auf β ∈ {0, 1, ∞}.** Halte s und ζ fest.
 
-- *β ≤ 1:* K = ln s + ζ/s − 1 − d − χ²(s + βζ) + 2χ√((1 + β)(1 + s − ζ + βζ)). Das ist **konkav in β**, denn das geometrische Mittel zweier affiner positiver Funktionen ist konkav. (Die Formel ist auch für β = 0 sinnvoll.) (9) ist (1 + β)(1 + s − ζ + βζ) ≥ χ²s², die linke Seite wächst in β. (9) gilt also auf einem Intervall [β₀, 1], mit β₀ = 0, oder β₀ > 0 und Gleichheit in (9), also K = K₀ > 0 bei β₀.
+- *β ≤ 1:* K = ln s + ζ/s − 1 − d − χ²(s + βζ) + 2χ√((1 + β)(1 + s − ζ + βζ)). Das ist **konkav in β**, denn das geometrische Mittel zweier affiner positiver Funktionen ist konkav. (Die Formel ist auch für β = 0 sinnvoll.) (9) ist (1 + β)(1 + s − ζ + βζ) ≥ χ²s², die linke Seite wächst in β. (9) gilt also für kein β ≤ 1 (dann ist nichts zu zeigen) oder auf einem Intervall [β₀, 1], mit β₀ = 0, oder β₀ > 0 und Gleichheit in (9), also K = K₀ > 0 bei β₀.
   K > 0 für alle β ∈ (0, 1] mit (9) folgt damit aus **K ≥ 0 bei β = 0** (falls (9) dort gilt) und **K > 0 bei β = 1**.
 - *β ≥ 1:* Mit a₁ := 1/β ∈ (0, 1] ist K = ln s + ζ/s − 2 − a₁ − a₁χ²s − Y + 2χ√((1 + a₁)(1 + a₁s)), wieder **konkav in a₁**. (9) ist (1 + 1/a₁)(1/a₁ + s) ≥ χ²s², das gilt für alle kleinen a₁, also auf einem Intervall (0, a₂] mit a₂ = 1 oder Gleichheit in (9) bei a₂, dann K = K₀ > 0.
   Bei a₁ → 0 ist K → ln s + ζ/s − 2 − Y + 2χ = h(1/t) + 1 − Y > 0, denn ln s = ln t + ln ζ = ln t − 2(χ − 1). Es bleibt wieder **K > 0 bei β = 1**.
@@ -273,6 +273,15 @@ Für dieses Modell bei R0 > 1 nichts, falls der Beweis hält. Nicht erfasst sind
 
 ## 11. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis geprüft.** Am heikelsten: (7), in Abschnitt 5 Schritt 5 (Konkavität und die Enden der Intervalle), Schritt 7 (ii) und (iii), und in Schritt 2 der knappe Abstand (ln(2 + ζ) − Y wird nur etwa 0,008 groß).
+1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft**, kein Mathematiker. Am heikelsten: (7), in Abschnitt 5 Schritt 5 (Konkavität und die Enden der Intervalle), Schritt 7 (ii) und (iii), und in Schritt 2 der knappe Abstand (ln(2 + ζ) − Y wird nur etwa 0,008 groß).
 2. Der Satz ohne Bedingungen setzt fünf Beweise zusammen: diesen, [A], [N] (a) und [I], Teil B und D. Fällt einer, fehlt sein Fall.
-3. In `network.py` erfüllen alle Städte (0). Gemischte Netze sind nicht gerechnet.
+3. In `network.py` erfüllen alle Städte (0). Gemischte Netze hat der Prüfer gerechnet (`pruefungen/netz-kappa-gross.md`, Abschnitt 5), ohne Verstoß. Netze mit einer Stadt nach [N], Zeile (a), oder mit Gleichheit in (0) sind nur simuliert, V' ist dort nicht gerechnet.
+
+## 12. Änderungen
+
+**Seit dem geprüften Stand `ab65384`** (Befunde aus `pruefungen/netz-kappa-gross.md`, Abschnitt 2). Satz, Beweis und Programme sind gleich geblieben.
+
+- Befund 1, Abschnitt 1: Der Name der Ungleichung für Φ ist berichtigt.
+- Befund 2, Abschnitt 5, Schritt 5: Halbsatz für den Fall, dass (9) für kein β ≤ 1 gilt.
+- Befund 3: Kopf und Abschnitt 11, Prüfstand und gemischte Netze.
+- Befund 4: Hinweis auf diesen Satz in [A], [N] und [I], dazu in `verallgemeinerung/impfung-netz-langsam/SATZ.md`.
