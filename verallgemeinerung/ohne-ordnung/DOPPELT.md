@@ -1,6 +1,6 @@
 # Empfängliche dürfen doppelt so schnell sterben
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Satz 4 und die Folgerung stehen auch in Lean (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**. Eine Suche mit Lücken fand für Netze keinen solchen Satz (`literatur/2026-12-23_netz-doppelt-und-impfung.md`).
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). ChatGPT (Dot) hat ihn danach ebenfalls nachgerechnet und die fehlende Schranke für x_j in Abschnitt 2 gemeldet, sie ist ergänzt (`pruefungen/gegenlesen-dot-2.md`). Satz 4 und die Folgerung stehen auch in Lean (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**. Eine Suche mit Lücken fand für Netze keinen solchen Satz (`literatur/2026-12-23_netz-doppelt-und-impfung.md`).
 Fortsetzung von `SATZ.md` (hier **[O]**, Sätze 1 bis 3) und `../hauptsatz/SATZ.md` (**[H]**). Modell und Bezeichnungen wie dort.
 
 ## 1. Ergebnis
@@ -63,7 +63,8 @@ M ist der Wert, zu dem u strebt, solange x = x\* ist und P sich nicht ändert. N
 
 *Der Verlauf kommt in endlicher Zeit hinein.* Der Verlauf ist beschränkt und die rechte Seite lokal Lipschitz, also sind auch die Ableitungen gleichmäßig stetig: Konvergiert eine Größe, geht ihre Ableitung gegen 0. Bliebe P immer darüber, dann fiele P monoton gegen μS/q₁, also P' → 0 und x → 0. Aber x' ≥ μS − (a + F)x mit beschränktem F hält x über einer positiven Schranke.
 Bliebe P immer darunter, dann stiege P monoton gegen μS/(kq₁), also P' → 0, x → P und y, z → 0. Dann geht auch z' → 0, also νx → 0, also ν = 0 und a = kq₁. Auch x' → 0, also xF → μS − ax → 0 und F_i → 0.
-Damit gehen alle y_j mit W_ij > 0 gegen 0, also auch y_j' → 0 und F_j → 0. Weil W irreduzibel ist, gehen so alle y gegen 0 und alle Städte gegen (x0, 0, z0). Mit c aus Satz 1 in [O] ist aber (Σ c_j y_j)' = Σ_j y_j [Σ_i c_i x_i W_ij g_ij(y_j)/y_j − c_j r_j], und die Klammern gehen gegen (R0 − 1)c_j r_j > 0. Die Summe würde also wachsen, Widerspruch.
+Weil g_ij(v) > 0 für v > 0 ist und g_ij nicht fällt, gehen damit alle y_j mit W_ij > 0 gegen 0, also auch y_j' → 0 und x_jF_j = y_j' + r_jy_j → 0.
+**Auch x_j bleibt über einer positiven Schranke:** F_j ist beschränkt. In einer offenen Stadt ist x_j' ≥ μS_j − (a_j + F_j)x_j. In einer geschlossenen ist x_j' = δ_j(1 − y_j) − (δ_j + ν_j + F_j)x_j, und wegen y_j → 0 ist der erste Summand schließlich mindestens δ_j/2. Also F_j → 0. Weil W irreduzibel ist, gehen so alle y gegen 0 und alle Städte gegen (x0, 0, z0). Mit c aus Satz 1 in [O] ist aber (Σ c_j y_j)' = Σ_j y_j [Σ_i c_i x_i W_ij g_ij(y_j)/y_j − c_j r_j], und die Klammern gehen gegen (R0 − 1)c_j r_j > 0. Die Summe würde also wachsen, Widerspruch.
 
 **Der Verlust.** Mit der Netzbilanz (8) aus [O] ist Σ c_i V_i' ≤ −Σ c_i E_i, E = J\* ln p + J(1/p − 1) − G(x)' − (die zwei letzten Glieder von V_i)'. Setze θ = q₁q₂/(γδ). Aus (1) und dem Gleichgewicht folgt (`doppelt/symbolic.py`, exakt)
 

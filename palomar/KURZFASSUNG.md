@@ -75,14 +75,14 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
 (Hethcote, Stech, van den Driessche 1981; Stech, Williams 1981; Thieme, van den Driessche 1999). Wir zeigen, dass zwei Stufen auch auf jedem Netz genügen, in dem jede Stadt jede andere erreicht.
-**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird, und zwar für jede Ordnung der Sterberaten.
+**Unseren Hauptsatz beweisen für eine Stadt zum großen Teil schon Tang, Teng und Abdurahman (2017)**, wenn nicht zu schnell geimpft wird (ν < γ(μS + μR)/(μI + μR)), und zwar für jede Ordnung der Sterberaten.
 
 Für mehrere Städte kennen wir Beweise nur unter Zusatzbedingungen. Lin und So nannten eine solche Frage schon 1993 ein herausragendes ungelöstes Problem. Tang, Teng und Jiang fragten 2015, ob es auch ohne Zusatzbedingung an die Raten geht. Unser Hauptsatz bejaht das für
 Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunität überall nachlässt und die Bedingungen oben gelten.
 
-**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne Zusatzbedingung noch den Satz mit zwei Immunstufen noch die Konvergenz bei beliebigen Sterberaten gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
+**Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne eine zusätzliche Bedingung an das Gleichgewicht, wie Tang, Teng und Jiang sie brauchen, noch den Satz mit zwei Immunstufen noch die Konvergenz bei beliebigen Sterberaten gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 
-- **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen.
+- **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
 - Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch ohne die Ordnung der Sterberaten geht. Unser Satz zu beliebigen Sterberaten beantwortet das nur zum Teil. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.

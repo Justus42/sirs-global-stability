@@ -45,7 +45,7 @@ yᵢ' = xᵢ Σⱼ Wᵢⱼ gᵢⱼ(yⱼ) − (γᵢ + μIᵢ) yᵢ
 zᵢ' = γᵢ yᵢ + νᵢ xᵢ − (δᵢ + μRᵢ) zᵢ
 ```
 
-Here *x*, *y*, *z* are measured in units of the normal size of the city. They are never negative. A city without births
+Here *x*, *y*, *z* are measured in units of the normal size of the city, its equilibrium size without infection and vaccination. They are never negative. A city without births
 keeps its size, so there *x + y + z = 1*. Only such states are considered below.
 
 One number summarises the rates, the basic reproduction number *R₀*: how many people one infected person infects
@@ -244,9 +244,9 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which `threshold` needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a continuously differentiable infection function, positive starts and *ν < γ(μS + μR)/(μI + μR)*: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which `threshold` needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
-| Death rates in any order, one city | with vaccination below a bound and a differentiable infection function: yes (Tang, Teng and Abdurahman 2017), even without (Z) or (B) | contained in `threshold_any_deaths`, for *R₀ > 1* convergence under (Z) or (B) |
+| Death rates in any order, one city | under the same bound on vaccination and with a continuously differentiable infection function: yes (Tang, Teng and Abdurahman 2017), even without (Z) or (B) | contained in `threshold_any_deaths`, for *R₀ > 1* convergence under (Z) or (B) |
 | Death rates in any order, several cities | Equilibrium unique and stable for *R₀ > 1*: with one death rate per city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1*, and convergence if susceptible people die faster than others: no proof found. Tang, Teng and Jiang (2015) ask about the latter | `threshold_any_deaths` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
@@ -262,8 +262,9 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 - **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
   According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
   further condition. We could not obtain the full text and do not know the exact hypotheses. The paper may therefore
-  anticipate our main theorem and `threshold_any_deaths`, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw model equations
-  in the publisher's preview. It reports that newly infected people pass through a latent stage there and that vaccination does not appear. We could not check this.
+  anticipate our main theorem and `threshold_any_deaths`, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw the model
+  equations in the publisher's preview: newly infected people pass through a latent stage there (SEIRS), and vaccination does not appear. It found no special case that is
+  directly our model, but could not exclude one. We could not check this ourselves.
 - **Lahrouz, Omari, Kiouach and Belmaâti (2012)** prove global stability for one population with vaccination. We know only the abstract.
   The same outside reading reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at
   a constant rate. We could not check this either, and do not know how far the two theorems overlap.
@@ -340,8 +341,11 @@ The main work was done by AI models.
   original papers where these could be read.
 - **ChatGPT (Dot)** (OpenAI, model version not known): a reading of the whole package before submission. It read the eight statements, the texts and part
   of the literature, built the Lean files and printed the axioms. It did not follow the proofs in full, and its comparison of statements and proofs
-  could not run. It found no mathematical error and asked for more precise texts. It has not read the corrections.
-- **Not read by any of the other models:** the theorem `threshold_any_deaths`, which was added afterwards, and the texts about it.
+  could not run. It found no mathematical error and asked for more precise texts. In a second reading it covered the theorem `threshold_any_deaths`, which
+  was added afterwards: its statement, its paper proof by its own calculation, the changed texts and the two papers by Tang and others. Of Luo and others it saw only the abstract and the preview. It found no error in the
+  statement, and one step of the paper proof that lacked an explicit bound, which was then added. It did not run Lean, did not follow the Lean proof and did not read the other eight statements again.
+- **Gemini** (Google, model version not recorded): a second reading of the title and the abstract only, which were then revised.
+- **Not read by any of the other models:** the changes made after these readings.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 

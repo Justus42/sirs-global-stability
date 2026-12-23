@@ -11,7 +11,8 @@ number, the basic reproduction number `R0`, decides where. The last theorem show
 `threshold_any_deaths` leaves one case open.
 
 **The main model** (`SIRS.Unified.Params`). There are `n` cities. In city `i`, `x i`, `y i`, `z i` are the
-numbers of susceptible, infected and immune people, measured in units of the normal size of the city:
+numbers of susceptible, infected and immune people, measured in units of the normal size of the city
+(its equilibrium size without infection and vaccination):
 
   `x i' = μS i * (1 - x i) - ν i * x i + δ i * z i - x i * ∑ j, W i j * g i j (y j)`
   `y i' = x i * ∑ j, W i j * g i j (y j) - (γ i + μI i) * y i`
@@ -69,8 +70,9 @@ with equal recovery rates (Proposition 2).
 For one population, corresponding theorems are known. Thieme and van den Driessche (1999, doi
 10.1090/fic/021/38) prove global stability with births and deaths from the disease, and with births also for
 two stages of immunity, and Tang, Teng and Abdurahman (2017, doi 10.1007/s40840-016-0315-5) with three
-arbitrary death rates and vaccination below a bound. Thieme and van den Driessche describe the cases of one
-and two stages without births as known (Hethcote 1976; Stech and Williams 1981, doi 10.1007/BF00275827).
+arbitrary positive death rates, if `ν < γ * (μS + μR) / (μI + μR)`, for positive starts and a continuously
+differentiable `g`. Thieme and van den Driessche describe the cases of one and two stages without births as
+known (Hethcote 1976; Stech and Williams 1981, doi 10.1007/BF00275827).
 
 **`three_stages_unstable` is not a new discovery.** That the equilibrium can be unstable and oscillations
 can arise from three stages of immunity on has been known since Hethcote, Stech and van den Driessche (1981,
@@ -311,9 +313,9 @@ structure Valid (P : Params ι) : Prop where
   deaths : ∀ i, (0 < P.μS i ∧ 0 < P.μI i ∧ 0 < P.μR i) ∨ (P.μS i = 0 ∧ P.μI i = 0 ∧ P.μR i = 0)
 
 /-- **Condition (Z)** on the rates of city `i`. The quadratic equation for `τ` has exactly one positive
-solution. The condition does not mention the equilibrium. It holds in closed cities, in every city that
-satisfies the order in `Unified.Params.Valid`, and also if `μS ≤ 2 * μI`, `μS ≤ 2 * μR`, and `ν ≤ 2 * γ` or
-`μR ≤ μI`: the susceptible may die twice as fast as the others. -/
+solution. The condition does not mention the equilibrium. It holds in closed cities and in every city that
+satisfies the order in `Unified.Params.Valid`. It also holds if both `μS ≤ 2 * μI` and `μS ≤ 2 * μR`, and in
+addition at least one of `ν ≤ 2 * γ` and `μR ≤ μI`: the susceptible may die twice as fast as the others. -/
 def ConditionZ (P : Params ι) (i : ι) : Prop :=
   ∀ τ, 0 < τ → P.γ i * τ ^ 2 - ((P.γ i + P.μI i) - (P.δ i + P.μR i)) * τ - P.δ i = 0 →
     P.μS i + P.ν i - P.ν i * τ ≤ 2 * (P.γ i + P.μI i - P.γ i * τ)
