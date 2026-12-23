@@ -1,0 +1,1 @@
+phase 0.9972092285641208  largest difference relative to equilibrium: without p of M 3.2230938140642706e-07  all 1800 values 0.00010302008322926604

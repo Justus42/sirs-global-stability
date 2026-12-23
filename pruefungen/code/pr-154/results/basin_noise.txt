@@ -1,0 +1,32 @@
+sigma 0.1 seed 11   vC 0.0031860593 1.6280638545   max|q-1| 2.249e+01  WAVE
+sigma 0.1 seed 12   vC 0.0031710033 1.6279537962   max|q-1| 2.460e+01  WAVE
+sigma 0.1 seed 13   vC 0.0033241368 1.6278561884   max|q-1| 9.967e+00  WAVE
+sigma 0.1 seed 14   vC 0.0032076635 1.6280018128   max|q-1| 1.880e+01  WAVE
+sigma 0.1 seed 15   vC 0.0032178380 1.6278562233   max|q-1| 1.694e+01  WAVE
+sigma 0.1 seed 16   vC 0.0031526331 1.6280687789   max|q-1| 2.823e+01  WAVE
+sigma 0.1 seed 17   vC 0.0031265216 1.6279443732   max|q-1| 3.102e+01  WAVE
+sigma 0.1 seed 18   vC 0.0032346215 1.6281582494   max|q-1| 1.412e+01  WAVE
+sigma 0.2 seed 11   vC 0.9964468302 1.0041992922   max|q-1| 4.199e-03  equilibrium or else
+sigma 0.2 seed 12   vC 0.0031393010 1.6280996587   max|q-1| 2.938e+01  WAVE
+sigma 0.2 seed 13   vC 0.9960473819 1.0036345913   max|q-1| 4.188e-03  equilibrium or else
+sigma 0.2 seed 14   vC 0.9967657320 1.0032880721   max|q-1| 3.344e-03  equilibrium or else
+sigma 0.2 seed 15   vC 0.0032067992 1.6283511105   max|q-1| 1.889e+01  WAVE
+sigma 0.2 seed 16   vC 0.9957810414 1.0034163709   max|q-1| 4.335e-03  equilibrium or else
+sigma 0.2 seed 17   vC 0.0033432766 1.6281391916   max|q-1| 9.215e+00  WAVE
+sigma 0.2 seed 18   vC 0.0032009255 1.6283034613   max|q-1| 2.038e+01  WAVE
+sigma 0.3 seed 11   vC 0.9961383958 1.0047054960   max|q-1| 4.711e-03  equilibrium or else
+sigma 0.3 seed 12   vC 0.9939577430 1.0038179084   max|q-1| 6.044e-03  equilibrium or else
+sigma 0.3 seed 13   vC 0.9963215141 1.0043340225   max|q-1| 4.334e-03  equilibrium or else
+sigma 0.3 seed 14   vC 0.9957599517 1.0038152297   max|q-1| 4.240e-03  equilibrium or else
+sigma 0.3 seed 15   vC 0.9953832930 1.0043650895   max|q-1| 4.828e-03  equilibrium or else
+sigma 0.3 seed 16   vC 0.9953535576 1.0036991980   max|q-1| 4.646e-03  equilibrium or else
+sigma 0.3 seed 17   vC 0.0031455555 1.6284290322   max|q-1| 2.806e+01  WAVE
+sigma 0.3 seed 18   vC 0.9963193865 1.0042175342   max|q-1| 4.528e-03  equilibrium or else
+sigma 0.4 seed 11   vC 0.9954053033 1.0058664907   max|q-1| 5.867e-03  equilibrium or else
+sigma 0.4 seed 12   vC 0.9925662781 1.0039556748   max|q-1| 7.438e-03  equilibrium or else
+sigma 0.4 seed 13   vC 0.9950134042 1.0042947978   max|q-1| 5.122e-03  equilibrium or else
+sigma 0.4 seed 14   vC 0.9948609609 1.0038932115   max|q-1| 5.249e-03  equilibrium or else
+sigma 0.4 seed 15   vC 0.9948653338 1.0054277559   max|q-1| 6.033e-03  equilibrium or else
+sigma 0.4 seed 16   vC 0.9944892541 1.0037684199   max|q-1| 5.511e-03  equilibrium or else
+sigma 0.4 seed 17   vC 0.0032406792 1.6284997098   max|q-1| 1.173e+01  WAVE
+sigma 0.4 seed 18   vC 0.9957628696 1.0049809506   max|q-1| 5.413e-03  equilibrium or else
