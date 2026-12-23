@@ -1,16 +1,13 @@
 Newton 0 tau 1.0000468 closing error 1.8724992843332632e-08
 Newton 1 tau 1.0000467860977043 closing error 1.194790794079026e-16
-largest values at 1024 times: {'ez': [0.08170252054189468, 1.5072183026502117], 'eP': [0.9515032494795724, 1.0653284638895593], 'V': 2.49535, 'lam': 1.53648, 'Dh': 5.03015, 'h': 1.42818, 'dX': 2.39541e-18, 'dV': 2.97295e-15}
+largest values at 1025 times, both ends included: {'ez': [0.08170252054189468, 1.5072183026502117], 'eP': [0.9515032494795724, 1.0653284638895593], 'V': 2.49766, 'lam': 1.53648, 'Dh': 5.03015, 'h': 1.42818, 'dX': 2.39541e-18, 'dV': 2.97295e-15}
 Z6 spread of ln zeta(0): 2.910465408352747
   l = h(X(0)): |A| = 2978.7, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
   l = 100 h: |A| = 2978.4, |1 - AM| = 6.1e-03 (A rounded to 6 decimals)
   l = h/|h|^2: |A| = 2979.1, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
   l = 0.01 h: |A| = 3007.3, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
   l = unit vector at the front: |A| = 2749.2, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
+  l = unit vector at a_199: |A| = 2749.2, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
   l = unit vector at the smallest zeta: |A| = 53788.3, |1 - AM| = 1.3e-03 (A rounded to 6 decimals)
   l = 1000 * unit vector at the front: |A| = 2749.2, |1 - AM| = 1.1e-02 (A rounded to 6 decimals)
   l = all ones on a: |A| = 377109165.2, |1 - AM| = 2.1e-03 (A rounded to 6 decimals)
-
-real	0m38.243s
-user	0m37.253s
-sys	0m0.894s

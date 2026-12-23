@@ -36,8 +36,8 @@ def period(X, tau, check=0):
         a, b, *E = series(X, tau); co = np.hstack([a, b]); C = [V]; Ef = [e.astype(float) for e in E]
         for k in range(14):
             C.append(sum(Jv(*(e[j] for e in Ef), C[k-j]) for j in range(k+1))*float(tau)/(k+1))
-        for q in range(check):
-            t = dt*q/check if check else 0
+        for q in range(check + 1 if check else 0):                 # both ends of the step included
+            t = dt*q/check
             x = sum(co[k]*t**k for k in range(ORD+1)); dx = sum(k*co[k]*t**(k-1) for k in range(1, ORD+1))
             v = sum(C[k]*float(t)**k for k in range(15)); dv = sum(k*C[k]*float(t)**(k-1) for k in range(1, 15))
             J = Dh(x); T = float(tau)*J; d = np.diag(T).copy(); off = np.abs(T); np.fill_diagonal(off, 0)
@@ -60,11 +60,11 @@ if __name__ == '__main__':
         M = np.block([[V - Rm, h(X1).astype(float)[:, None]], [l[None], np.zeros((1, 1))]])
         d = np.linalg.solve(M, np.r_[res, l@(X - X0)].astype(float)); X = X - d[:-1]; tau = tau - ld(d[-1])
     X1, V, st = period(X, tau, 16)
-    print('largest values at', 16*H, 'times:', {k: v if isinstance(v, list) else float(f'{v:.6g}') for k, v in st.items()})
+    print('largest values at', 16*H + 1, 'times, both ends included:', {k: v if isinstance(v, list) else float(f'{v:.6g}') for k, v in st.items()})
     ww = np.r_[w, 1]; hX = h(X1).astype(float); g0 = h(X).astype(float); i = int(np.argmin(X[:n]))
     print('Z6 spread of ln zeta(0):', float(np.ptp(X[:n])))
     for name, l in (('h(X(0))', g0), ('100 h', 100*g0), ('h/|h|^2', g0/(g0@g0)), ('0.01 h', .01*g0), ('unit vector at the front', np.eye(2*n)[int(np.argmax(np.abs(g0[:n])))]),
-                    ('unit vector at the smallest zeta', np.eye(2*n)[i]), ('1000 * unit vector at the front', 1000*np.eye(2*n)[int(np.argmax(np.abs(g0[:n])))]), ('all ones on a', np.r_[np.ones(n), np.zeros(n)])):
+                    ('unit vector at a_199'  , np.eye(2*n)[199]), ('unit vector at the smallest zeta', np.eye(2*n)[i]), ('1000 * unit vector at the front', 1000*np.eye(2*n)[int(np.argmax(np.abs(g0[:n])))]), ('all ones on a', np.r_[np.ones(n), np.zeros(n)])):
         M = np.block([[V - Rm, hX[:, None]], [l[None], np.zeros((1, 1))]]); A = np.linalg.inv(M)
         print(f'  l = {name}: |A| = {opn(A, ww, ww):.1f}, |1 - AM| = {opn(np.eye(2*n+1) - np.round(A, 6)@M, ww, ww):.1e} (A rounded to 6 decimals)')
     np.savez('/tmp/wave140.npz', X=X.astype(float), tau=float(tau), V=V, h1=hX)

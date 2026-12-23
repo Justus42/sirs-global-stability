@@ -48,6 +48,19 @@ kappa = 1e-20: failures []
 kappa = 1e-40: failures []
 kappa = 1e-100: failures []
 how large may kappa be? {'1e-15': [], '1e-14': [], '1e-13': ['step 2 slow'], '1e-12': ['step 2 slow'], '1e-11': ['step 2 slow'], '1e-10': ['step 2 slow'], '1e-9': ['step 2 slow'], '1e-8': ['step 1 ball', 'step 2 dX', 'step 2 du', 'step 2 slow']}
+revised version (commit dba96ec): |A| <= 3600, factor 0.5
+  kappa = 1e-16: failures []
+  kappa = 1e-17: failures []
+  kappa = 1e-20: failures []
+  kappa = 1e-40: failures []
+  kappa = 1e-100: failures []
+  7.2 Dh: 5.100002 < 5.2
+  step 1 start in tube: 5e-08 < 2.5e-07
+  step 1 ball: 3.704534e-08 < 5e-08
+  step 2 slow: 0.3999041 < 0.5
+  step 2 fast: 1e-15 < 0.5
+  not an equilibrium: 1e-07 < 0.001
+  control, |A| <= 5500 must fail: ['step 1 ball', 'step 2 slow']
 controls (each must fail):
    {'y': 8.0} -> ['L2 y down']
    {'w': 9.0} -> ['L2 w']

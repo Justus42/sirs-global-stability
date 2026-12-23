@@ -6,7 +6,7 @@ from fractions import Fraction as Q
 m, c = Q(399, 2000), Q(2847, 10**6)
 
 def steps(kap, By=2000, Bw=1100, Bg=3700, Bk=4000, y=20, w=15, g=50, k=60, rho=Q(5, 10**8), nA=3000,
-          defect=Q(1, 10**12), defV=Q(1, 10**6)):
+          defect=Q(1, 10**12), defV=Q(1, 10**6), fac=Q(4, 10)):
     e = kap**2; K = 1/e; F = K*K/(2*m); L = []
     add = lambda name, a, b: L.append((name, Q(a), Q(b)))
     ulo, uhi, Pl, Ph, tl = Q(75, 1000), Q(8, 5), Q(9, 10), Q(11, 10), Q(9, 10)
@@ -65,7 +65,7 @@ def steps(kap, By=2000, Bw=1100, Bg=3700, Bk=4000, y=20, w=15, g=50, k=60, rho=Q
     e2 = 5*(d0*q0 + b2)
     add('step 2 start', 1 + d0*q0, 5); add('step 2 dX', Q(26, 10) + Q(3, 2) + e2, 5)
     add('step 2 du', zh*(Q(41, 10) + e2) + 800*q0*10, 10); add('step 2 dP', ph/4, 10)
-    add('step 2 slow', Q(1, 5) + nA*(e2 + d0*e), Q(4, 10)); add('step 2 fast', 10*kap, Q(4, 10))
+    add('step 2 slow', Q(1, 5) + nA*(e2 + d0*e), fac); add('step 2 fast', 10*kap, fac)
     add('not an equilibrium', 2*rho, Q(1, 1000))
     return L
 
@@ -74,6 +74,12 @@ if __name__ == '__main__':
     for a, b, d in L: print(f"  {'ok ' if b < d else 'BAD'} {a}: {float(b):.7g} < {float(d):.7g}  (slack {float(1 - b/d):.1%})")
     for k in (17, 20, 40, 100): print(f'kappa = 1e-{k}: failures', [a for a, b, d in steps(Q(1, 10**k)) if not b < d])
     print('how large may kappa be?', {f'1e-{k}': [a for a, b, d in steps(Q(1, 10**k)) if not b < d] for k in (15, 14, 13, 12, 11, 10, 9, 8)})
+    new = dict(nA=3600, fac=Q(1, 2))
+    print('revised version (commit dba96ec): |A| <= 3600, factor 0.5')
+    for k in (16, 17, 20, 40, 100): print(f'  kappa = 1e-{k}: failures', [a for a, b, d in steps(Q(1, 10**k), **new) if not b < d])
+    for a, b, d in steps(Q(1, 10**16), **new):
+        if a in ('step 1 ball', 'step 2 slow', 'step 2 fast', '7.2 Dh', 'step 1 start in tube', 'not an equilibrium'): print(f'  {a}: {float(b):.7g} < {float(d):.7g}')
+    print('  control, |A| <= 5500 must fail:', [a for a, b, d in steps(Q(1, 10**16), nA=5500, fac=Q(1, 2)) if not b < d])
     print('controls (each must fail):')
     for ch in (dict(y=8), dict(w=9), dict(g=38), dict(Bk=3800), dict(Bg=3500), dict(Bw=1020), dict(By=1400),
                dict(rho=Q(2, 10**7)), dict(nA=7000), dict(defect=Q(3, 10**12)), dict(defV=Q(1, 10**5))):
