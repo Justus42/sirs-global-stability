@@ -1,6 +1,6 @@
 # Kurzfassung für Justus
 
-Entwurf vom 23.12.2026, Claude Opus 5.6, erweiterte Fassung mit zwei weiteren Sätzen. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
+Entwurf vom 23.12.2026, Claude Opus 5.6, vierte Fassung mit beliebigen Sterberaten. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
 
 **Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
@@ -30,11 +30,9 @@ oder kann sie für immer schwanken?
 
 Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 
-**Neu: Sterberaten in beliebiger Ordnung.** Empfängliche dürfen auch schneller sterben als Infizierte oder Immune. Dann gilt weiter: Bei R0 ≤ 1 stirbt die Krankheit aus. Bei R0 > 1 gibt es genau ein festes Niveau, und es ist stabil.
-Dass jeder Verlauf mit Infizierten dort endet, ist nur bewiesen, wenn jede Stadt eine von zwei Zusatzbedingungen erfüllt. Eine davon folgt aus den Bedingungen oben. Ohne sie bleibt das hier offen.
-
-**Neu: ein Teil einer veröffentlichten Vermutung.** Ottaviano, Sensi und Sottile (2022) vermuten für eine Stadt mit zwei Infektionsstadien und Impfung, dass sich bei R0 > 1 jeder Verlauf mit Infizierten auf einem festen Niveau einpendelt.
-Wir beweisen das für den Fall, dass die Immunität nachlässt und man aus dem ersten Stadium mindestens so schnell genest wie aus dem zweiten. Der umgekehrte Fall bleibt offen, und dort liegen alle Zahlenbeispiele der Arbeit. Die Vermutung ist also **nur zum Teil** entschieden.
+**Sterberaten in beliebiger Ordnung.** Ein weiterer Satz lässt auch zu, dass Empfängliche schneller sterben als Infizierte oder Immune. Bei R0 ≤ 1 stirbt die Krankheit weiter aus. Bei R0 > 1 gibt es weiter genau ein festes Niveau, und es ist stabil.
+Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
+Für die übrigen Fälle ist das hier offen.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
 
@@ -64,7 +62,7 @@ fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer V
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
+**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt, beim Satz zu beliebigen Sterberaten bisher nur eine frühere Fassung.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -72,8 +70,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
-| Sterberaten in beliebiger Ordnung | `pr-114` | auf `main` |
-| Eine Stadt mit Impfung, Teil der Vermutung | `pr-113` | auf `main` |
+| Beliebige Sterberaten | `pr-114` für eine frühere, engere Fassung | Pull Request 126, Prüfung läuft |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich

@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "A global threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
+  name: "Global threshold theorems for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
     Does an epidemic with fading immunity on a network of cities always settle at an equilibrium? For multi-group models
     this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
@@ -25,11 +25,18 @@ project:
     stable and every admissible solution converges to it. If R0 > 1, there is exactly one admissible equilibrium with infection; it
     is Lyapunov stable, and every admissible solution with infection in at least one city at the start converges to it.
 
+    A further theorem drops the order of the death rates: where muS_i > 0, muI_i and muR_i may be any positive numbers. The
+    statements on solutions and on R0 <= 1 still hold, and for R0 > 1 there is still exactly one admissible equilibrium
+    with infection, and it is Lyapunov stable. Every admissible solution with infection at the start converges to it if each
+    city satisfies one of two explicit conditions, one on its rates and one on the equilibrium. The first holds, for example,
+    if susceptible people die at most twice as fast as infected and as immune people and nu_i <= 2 gamma_i. If some city
+    violates both, we leave convergence open.
+
     For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
     R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
     W of rank one with equal recovery rates. Our strict Lyapunov function combines known terms q - q* - q* log(q/q*) with
-    known network weights. In general our proof also needs such a term for x_i + y_i + t_i z_i and an inequality for each
-    city, which is the main work.
+    known network weights. Under the order of death rates above, our proof in general also needs such a term for
+    x_i + y_i + t_i z_i and an inequality for each city, which is the main work.
 
     Three further theorems prove the same behaviour with stages, without vaccination or saturation and with equal birth and
     death rates in each city: (1) any number of infection stages with arbitrary transitions, if people recover at the same
@@ -39,19 +46,9 @@ project:
     from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
     since Hethcote, Stech and van den Driessche (1981); we prove this for a one-city example.
 
-    Two more theorems relax the assumptions in part. First, let the three death rates of every city with births be arbitrary
-    positive numbers. Then the statements on solutions and on R0 <= 1 still hold, and for R0 > 1 there is still exactly one
-    admissible equilibrium with infection, and it is Lyapunov stable. We prove that every admissible solution with infection
-    at the start converges to it if each city satisfies one of two explicit conditions: (K) on its rates, which follows from
-    the order of death rates above, or (B) on the equilibrium. Without them we leave convergence open. Second, for one city with two
-    successive infection stages, vaccination, and equal birth and death rates, Ottaviano, Sensi and Sottile (arXiv:2109.05122,
-    Conjecture 15) conjectured global stability of the endemic equilibrium for R0 > 1. We prove this if immunity is
-    lost at a positive rate and direct recovery from the first stage is at least as fast as from the second. The opposite case,
-    which contains all numerical examples of that paper, is not settled here.
-
     Novelty is unknown. For one population, theorems corresponding to the main one are known. For several, we know of proofs only under
     additional conditions, but the search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of which we had only
-    the abstract, may anticipate the main theorem in whole or in part. Definitions, statements and proofs were written by an
+    the abstract, may anticipate these results in whole or in part. Definitions, statements and proofs were written by an
     AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
@@ -160,9 +157,10 @@ sources:
       Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
       asks whether it is needed. If infection is proportional to the number of susceptible people, their condition is
       muS_i S_i* >= delta_i R_i* in every group (Corollary 2). SIRS.threshold shows that this is not needed, if immunity is lost at a positive
-      rate and under its own assumptions on death rates and saturation. Their assumption (6), that susceptible people do not die
-      faster than the others, is kept there. SIRS.threshold_any_deaths drops it and proves convergence under condition (K) or (B) in each city;
-      without these their question stays open. Incidence nonlinear in the susceptible is not covered.
+      rate and under its own assumptions on death rates and saturation. They also ask whether their assumption (6), that susceptible people do
+      not die faster than the others, can be dropped. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
+      satisfies condition (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
+      recovery. In general the question stays open. Incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -221,7 +219,7 @@ sources:
       One population. Theorem 5.1 covers births and deaths from the disease, Theorem 6.1 two stages of immunity. The
       introduction describes one and two stages without births as known (Hethcote 1976; Stech and Williams 1981). Infected and
       immune people die at least as fast as susceptible ones. Theorem 3.1 rests on a sign condition for the response of the
-      susceptible, the same kind of idea as in the proof of SIRS.threshold_any_deaths.
+      susceptible, the same kind of idea as in part of the proof of SIRS.threshold_any_deaths.
   - title: "Stability in a class of cyclic epidemic models with delay"
     authors: ["Harlan Stech", "Michael Williams"]
     id: "doi:10.1007/BF00275827"
@@ -263,30 +261,6 @@ sources:
     location: "Math. Methods Appl. Sci. (2023), arXiv:2202.02993"
     relationship: background
     note: "Several groups, two stages of infection, vaccination. Global stability under additional conditions, read in parts."
-  - title: "Global stability of SAIRS epidemic models"
-    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
-    id: "doi:10.1016/j.nonrwa.2021.103501"
-    type: paper
-    location: "Nonlinear Analysis: Real World Applications 65 (2022), 103501, arXiv:2109.05122"
-    relationship: adapts
-    note: >-
-      Source of the model, of R0 and of the statement of SIRS.vaccinated_two_stages, read in the arXiv version. Conjecture 15 states
-      global asymptotic stability of the endemic equilibrium for R0 > 1 without a further condition on the rates. The paper proves it for lifelong
-      immunity (Theorem 11) and for equal infection rates and equal recovery rates of both stages (Theorem 12), and states it if the
-      infection rate of the first stage is below the recovery rate of the second (Theorem 14). SIRS.vaccinated_two_stages covers the
-      case in which immunity is lost and direct recovery from the first stage is at least as fast as from the second. It overlaps with
-      Theorems 12 and 14 and uses neither. In all numerical examples of the paper recovery from the first stage is slower, so
-      they are not covered.
-    author_endorsement: not-contacted
-  - title: "Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment"
-    authors: ["Asif Ahmed Essak", "Brahim Boukanjime"]
-    id: "doi:10.1016/j.nonrwa.2023.103887"
-    type: paper
-    location: "Nonlinear Analysis: Real World Applications (2023), 103887"
-    relationship: background
-    note: >-
-      Only the abstract and excerpts were available. One population, a more general model with two infectious stages. If immunity is lost, global
-      stability for R0 > 1 is announced under certain conditions, which we do not know. They may contain part of SIRS.vaccinated_two_stages.
   - title: "Local stability in epidemic models for heterogeneous populations"
     authors: ["Horst R. Thieme"]
     type: paper
@@ -315,13 +289,11 @@ related_formalizations: []
 
 status:
   scope: >-
-    All ten theorems of Challenge.lean under the conditions stated there, for any finite number of cities except
-    SIRS.vaccinated_two_stages and SIRS.three_stages_unstable, which concern one city. Not
-    included: speed of convergence, stages together with saturation or deaths from the disease, stages with vaccination in
-    several cities, the part of Conjecture 15 of arXiv:2109.05122 in which recovery from the first stage is slower than from
-    the second, convergence for R0 > 1 if a city violates both (K) and (B),
+    All nine theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
+    included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
+    convergence for R0 > 1 if some city violates both condition (Z) and condition (B),
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
-    Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
+    Solution.lean and the library SIRS. Challenge.lean contains nine deliberate gaps, one for each statement, as the format requires.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0
@@ -338,7 +310,7 @@ automation:
         and web search. The functions V, the paper proofs, the Lean proofs, the literature search, the
         reviews of statements and proofs and all texts of this entry were produced by the model.
       cost:
-        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths and SIRS.vaccinated_two_stages were added on 23 December. Computing time was not recorded."
+        wall_time: "One day, 22 December 2026: about 12 hours from the first commit to the merge of the first complete version of this entry, with sessions in parallel. SIRS.threshold_any_deaths was added on 23 December. Computing time was not recorded."
         spend_usd: "not recorded"
         hardware: "Cloud containers and GitHub Actions"
       prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
@@ -374,8 +346,7 @@ automation:
 
 fidelity:
   divergences: >-
-    In SIRS.vaccinated_two_stages the conjecture is stated for solutions starting in the interior of the admissible set;
-    here every admissible start with infection is allowed. In the main model a state stores the susceptible, infected and immune people of a city, in units of its normal size. In the other models the
+    In the main model a state stores the susceptible, infected and immune people of a city, in units of its normal size. In the other models the
     susceptible fraction is defined as 1 minus the others.
     R0 is the spectral radius over the complex numbers, with values in [0, infinity]. Solutions are
     functions on the real line whose equation is required for t >= 0, with a one-sided derivative at 0.
@@ -407,10 +378,9 @@ review:
     ChatGPT (Dot) found no mathematical error in the statements and only the three standard axioms, and asked for more precise
     texts. Gemini 4 Neon found assumptions missing in the abstract. The abstract was then rewritten and the texts were corrected
     (pruefungen/gegenlesen-dot.md and gegenlesen-gemini.md, in German). Neither has read the new versions.
-    SIRS.threshold_any_deaths and SIRS.vaccinated_two_stages were added after all these readings. For each of them a separate
-    session of Claude Opus 5.6 compared the statement in the library with its plain-language form and found no error in it
-    (pruefungen/pr-114.md and pr-113.md, in German). No model of another family has read these two statements, and nobody
-    but the session that wrote it has read the present version of this file and of the other texts.
+    SIRS.threshold_any_deaths was added after all these readings. An earlier version with a stronger condition in place of (Z) was compared with
+    its plain-language form by a separate session of Claude Opus 5.6 (pruefungen/pr-114.md, in German). No model of another
+    family has read this theorem or its proof.
 
 alignment:
   namespace: SIRS
@@ -425,11 +395,11 @@ alignment:
       module: Challenge
       status: proved
       note: "The building block G and the choice of the weights c are known technique (Goh; Guo, Li and Shuai)."
-    - source: "One population: largely known, Tang, Teng and Abdurahman 2017, with vaccination below a bound. Several cities: stability possibly in Thieme 1985, for R0 <= 1 and for convergence no source found"
+    - source: "One population: largely known, Tang, Teng and Abdurahman 2017, with vaccination below a bound. Several cities: stability possibly in Thieme 1985, for R0 <= 1 and for convergence no source found; see Tang, Teng and Jiang 2015 for the question"
       lean: SIRS.threshold_any_deaths
       module: Challenge
       status: proved
-      note: "Convergence for R0 > 1 only if every city satisfies condition (K) or (B). SIRS.threshold is a special case, because its order of the death rates implies (K)."
+      note: "Convergence for R0 > 1 only if every city satisfies condition (Z) or (B). SIRS.threshold is a special case, because its order of the death rates implies (Z)."
     - source: "Gatti and Como, Lemma 1, Corollary 1 (i) and (ii), Theorems 2 and 3, and the conjecture after Theorem 3"
       lean: SIRS.threshold_basic
       module: Challenge
@@ -452,11 +422,6 @@ alignment:
       module: Challenge
       status: proved
       note: "Direct recovery from the first stage is at most as fast as from the second. Contains the model with a latent period."
-    - source: "Ottaviano, Sensi and Sottile 2022 (arXiv:2109.05122), Conjecture 15, in part"
-      lean: SIRS.vaccinated_two_stages
-      module: Challenge
-      status: proved
-      note: "One city. Only if immunity is lost and direct recovery from the first stage is at least as fast as from the second. The rest of the conjecture is not settled here."
     - source: "One population: known, Thieme and van den Driessche 1999 and references there. Several cities: no source found"
       lean: SIRS.threshold_immune_stages
       module: Challenge

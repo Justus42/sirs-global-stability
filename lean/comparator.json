@@ -9,7 +9,6 @@
     "SIRS.lyapunov_basic",
     "SIRS.threshold_stages",
     "SIRS.threshold_two_stages",
-    "SIRS.vaccinated_two_stages",
     "SIRS.threshold_immune_stages",
     "SIRS.three_stages_unstable"
   ],
