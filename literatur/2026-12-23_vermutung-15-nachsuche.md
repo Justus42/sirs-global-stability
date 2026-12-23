@@ -10,7 +10,7 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [Z] aus zwei
 - **Keine Lösung und keine Widerlegung gefunden.**
 - **Bester Beleg, dass sie noch offen ist:** Eine Arbeit vom 7. Dezember 2026 nennt den allgemeinen Fall für R0 > 1 weiter offen und zitiert dafür Ottaviano u. a. (Abschnitt 2).
 - **Neu und wichtig: Ein fremdes, öffentliches Lean-Projekt bearbeitet dieselbe Arbeit**, seit Dezember 2026 (Abschnitt 3). Die Vermutung selbst wird dort nach dem, was wir sehen konnten, nicht behauptet. Dass jemand dort an ihr arbeitet, ist nicht belegt, aber auch nicht ausgeschlossen.
-- **Größte Lücke:** Essak und Boukanjime 2023 ist weiter nicht im Volltext gelesen (Abschnitt 5).
+- **Größte Lücke:** Li, Chen und Zhang 2024 zitieren die Arbeit und behandeln zwei Epidemiemodelle, die wir nicht kennen. Essak und Boukanjime 2023 lösen die Vermutung nach eigener Zusammenfassung nicht. Beide sind nur in Auszügen gelesen (Abschnitt 5).
 
 ## 2. Was sich seit der ersten Suche ergeben hat
 
@@ -63,15 +63,41 @@ Das Modell hat weder Impfung noch Immunitätsverlust. In Abschnitt 4.4 stellen d
 - Nicht zulässig: „erste Lösung“ oder „neu“ ohne Einschränkung.
 - El Bechir u. a. 2026 gehört als Beleg für „offen“ zitiert.
 
-## 5. Volltexte, die nur über Justus gehen
+## 5. Ungelesene Volltexte
 
-1. **Essak, Boukanjime 2023:** https://www.sciencedirect.com/science/article/abs/pii/S1468121823000573. Zu klären: der Wortlaut der Bedingungen im Satz über das endemische Gleichgewicht. Nach der eigenen Zusammenfassung gilt er nur „under certain conditions“, löst die Vermutung also nicht. Er könnte aber Teilfälle vorwegnehmen.
-2. **Li, Chen, Zhang 2024:** https://www.sciencedirect.com/science/article/abs/pii/S0022247X24004864. Algebraisches Verfahren für globale Stabilität, zitiert 2109.05122. Zu klären: Ist SAIRS ein Beispiel? Im Suchauszug ist nur ein SIR-Modell mit zwei Gruppen zu sehen.
-3. **Hoang 2024:** https://doi.org/10.1515/jaa-2024-0019. Zu klären: Welches SEIRS-Modell genau, und ohne Zusatzbedingung?
-4. **Kadyrov, Aitzhanov, Muminov 2025:** https://doi.org/10.1134/S199508022560027X. Zu klären: Gibt es Immunitätsverlust im Modell?
+**Zu 1 und 2 hat Justus am 23.12.2026 keinen Zugang bekommen. Bitte nicht erneut darum bitten.** Er hat eingefügt, was die Verlagsseiten frei zeigen: Abstract, Einleitung, kurze Auszüge je Abschnitt, Teile der Literaturliste.
+**Alles in 5.1 und 5.2 stammt nur aus diesen Auszügen, kein Satz über das endemische Gleichgewicht ist im Wortlaut gelesen.**
+
+### 5.1 Essak, Boukanjime 2023: löst die Vermutung nach eigener Aussage nicht
+
+doi 10.1016/j.nonrwa.2023.103887
+
+- **Belegt:** Der Abstract sagt für R0 > 1, das endemische Gleichgewicht sei global stabil „under certain conditions“. Ohne Bedingung nennt er es nur für den Sonderfall ohne Immunitätsverlust. Die Vermutung verlangt keine Bedingung.
+- **Belegt:** Die Einleitung stellt die Arbeit als Erweiterung von Ottaviano u. a. dar (veränderliche Bevölkerung, Impfung von Neugeborenen, Todesfälle durch die Krankheit, Behandlung). Die Vermutung erwähnt sie im eingefügten Text nicht.
+- **Vergleich der Modelle [E]:** Ohne Todesfälle durch die Krankheit und ohne Impfung von Neugeborenen ist ihr Modell bei konstanter Bevölkerung genau das der Vermutung. Ihre Raten γ_I (Genesung) und η (Behandlung) entsprechen zusammen δ_I.
+- **Die Bedingung ist weiter nicht belegt.** Nur der Auszug zur Simulation nennt eine: β_A < γ_I. Falls das die Bedingung des Satzes ist [E], reicht sie im gemeinsamen Modell nicht über Theorem 14 (β_A < δ_I) hinaus, denn γ_I ≤ γ_I + η = δ_I.
+- **Offen:** ob der Satz weitere oder andere Bedingungen hat, und ob der Beweis dieselbe Lücke hat wie Theorem 14. Ein Teilfall kann dort also bewiesen sein, den wir nicht kennen.
+
+### 5.2 Li, Chen, Zhang 2024: kein Hinweis auf eine Lösung, aber nicht ausgeschlossen
+
+doi 10.1016/j.jmaa.2024.128564
+
+- **Belegt:** Die Arbeit beschreibt ein Verfahren, um Gewichte für eine Lyapunov-Funktion aus logarithmischen Bausteinen (Volterra-Typ) zu finden. Abschnitt 2 behandelt ein SIR-Modell mit zwei Gruppen, Abschnitt 4 zwei weitere Epidemiemodelle. Ottaviano u. a. 2022 steht in der Literaturliste.
+- **Belegt:** Weder Abstract noch eingefügte Einleitung nennen SAIRS, Impfung mit Immunitätsverlust oder eine gelöste Vermutung.
+- **Nicht geklärt: welche zwei Modelle Abschnitt 4 behandelt.** Gesucht habe ich in den 10 Arbeiten, die sie laut Semantic Scholar zitieren (nur Titel und hinterlegte Zitatstellen), und mit drei Websuchen. Keine Quelle nennt die Modelle. Semantic Scholar hat auch keine Zitatstelle zu Ottaviano u. a.
+- **[E] SAIRS kann eines der Modelle sein**, denn die Arbeit zitiert Ottaviano u. a. Ob dann ohne Bedingung, mit Bedingung oder nur für γ = 0, ist unbekannt.
+- **[E] Lässt sich das Verfahren für Vermutung 15 von vornherein ausschließen? Nein, nicht auf dem versuchten Weg.** Eine Zufallssuche in Gleitkomma nach Raten, bei denen schon nahe am Gleichgewicht keine Wahl der Gewichte funktioniert, fand keine. Das ist kein Beleg, dass das Verfahren für die Vermutung reicht.
+- **Dagegen spricht [E]:** Die Arbeit vom 7.12.2026 (Abschnitt 2) nennt den allgemeinen Fall zwei Jahre später noch offen. Ob ihre Autoren Li, Chen und Zhang kannten, weiß ich nicht.
+
+**Folge für unseren Text:** Beide Arbeiten zitieren, bei Li, Chen und Zhang offen sagen, dass nur Auszüge gelesen sind. Dieser Rest an Unsicherheit gehört zur Aussage „keine Lösung gefunden“ dazu.
+
+### 5.3 Weitere, nachrangig
+
+1. **Hoang 2024:** https://doi.org/10.1515/jaa-2024-0019. Zu klären: Welches SEIRS-Modell genau, und ohne Zusatzbedingung?
+2. **Kadyrov, Aitzhanov, Muminov 2025:** https://doi.org/10.1134/S199508022560027X. Zu klären: Gibt es Immunitätsverlust im Modell?
 
 ## 6. Suchweg und Lücken
 
 - arXiv (Fassungen, Autorensuche), Semantic Scholar (Zitate zu 2109.05122, 2202.02993, Essak und Boukanjime, Earn und McCluskey), alphaXiv, erweiterte Websuche.
-- **zbMATH antwortete heute nicht** (Proxy-Fehler). Es gilt der Stand von gestern: 7 Treffer zu „SAIRS“, keine Lösung.
+- **zbMATH antwortete heute nicht** (Serverfehler 502, auch beim zweiten Versuch). Es gilt der Stand von gestern: 7 Treffer zu „SAIRS“, keine Lösung.
 - Nicht durchsucht: MathSciNet, Google Scholar, chinesische Datenbanken. Eine Lösung, die 2109.05122 nicht zitiert und andere Wörter benutzt, kann mir entgangen sein.

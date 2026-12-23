@@ -1,0 +1,8 @@
+disc, s<=1                       proved  boxes 1053
+disc, s>=1                       proved  boxes 2699
+d <= 5/13 + 35/(52 T)            proved  boxes 17
+corner F_t, 1-e <= x             proved  boxes 1
+corner F_t, x <= 1-e             proved  boxes 1
+corner F_1 with loss             proved  boxes 1
+control, P >= 2d                 NOT proved  boxes 59  stuck at [(0.75, 0.75006103515625), (0.8887939453125, 0.888916015625), (0.49993896484375, 0.5)]
+control, only c>=0 branch        NOT proved  boxes 59  stuck at [(0.87908935546875, 0.879150390625), (0.9998779296875, 1.0), (0.4375, 0.43756103515625)]

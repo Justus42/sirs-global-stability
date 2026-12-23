@@ -1,0 +1,41 @@
+49471181 points
+A 1a                   points   6349418   smallest (right-left)/(right+left)  8.9e-01   violated: 0
+A 1b w>=0              points   8426333   smallest (right-left)/(right+left)  2.3e-01   violated: 0
+A 1b w<0 log           points  14770000   smallest (right-left)/(right+left)  1.3e-04   violated: 0
+A 1b w<0 loss          points  14770000   smallest (right-left)/(right+left)  9.1e-02   violated: 0
+A 1b w<0 rest          points  14770000   smallest (right-left)/(right+left)  1.0e+00   violated: 0
+A 2a log               points   7332444   smallest (right-left)/(right+left)  6.2e-04   violated: 0
+A 2a q>=2              points    546377   smallest (right-left)/(right+left)  1.2e-01   violated: 0
+A 2a m>=M/2            points   3458000   smallest (right-left)/(right+left)  1.0e-02   violated: 0
+A 2a m<M/2             points   3328067   smallest (right-left)/(right+left)  1.4e-03   violated: 0
+A 2b log               points   9905455   smallest (right-left)/(right+left)  5.8e-04   violated: 0
+A 2b q>=2              points    819624   smallest (right-left)/(right+left)  8.7e-02   violated: 0
+A 2b q>=2 rest         points    819624   smallest (right-left)/(right+left)  1.4e-01   violated: 0
+A 3 q>=4               points     45123   smallest (right-left)/(right+left)  9.6e-01   violated: 0
+A 2b m>=M/2            points   5076466   smallest (right-left)/(right+left)  3.2e-01   violated: 0
+A 2b m<M/2             points   4009365   smallest (right-left)/(right+left)  3.3e-01   violated: 0
+A 2b rest              points   9085851   smallest (right-left)/(right+left)  9.4e-03   violated: 0
+A 3 m>=M/2             points   1940041   smallest (right-left)/(right+left)  0.0e+00   violated: 0
+A 3 m<M/2              points     36700   smallest (right-left)/(right+left)  4.4e-01   violated: 0
+B 1a                   points   6349418   smallest (right-left)/(right+left)  5.2e-02   violated: 0
+B 1b w>=0              points   8426333   smallest (right-left)/(right+left)  4.3e-01   violated: 0
+B 1b w<0 log           points  14770000   smallest (right-left)/(right+left)  1.3e-04   violated: 0
+B 1b w<0 loss          points  14770000   smallest (right-left)/(right+left)  9.1e-02   violated: 0
+B 1b w<0 rest          points  14770000   smallest (right-left)/(right+left)  1.0e+00   violated: 0
+B 2a log               points   7332444   smallest (right-left)/(right+left)  6.2e-04   violated: 0
+B 2a q>=2              points    546377   smallest (right-left)/(right+left)  1.2e-01   violated: 0
+B 2a m>=M/2            points   3458000   smallest (right-left)/(right+left)  1.0e-02   violated: 0
+B 2a m<M/2             points   3328067   smallest (right-left)/(right+left)  1.4e-03   violated: 0
+B 2b log               points   9905455   smallest (right-left)/(right+left)  5.8e-04   violated: 0
+B 2b q>=2              points    819624   smallest (right-left)/(right+left)  8.7e-02   violated: 0
+B 2b q>=2 rest         points    819624   smallest (right-left)/(right+left)  7.9e-01   violated: 0
+B 3 q>=4               points     45123   smallest (right-left)/(right+left)  9.1e-01   violated: 0
+B 2b m>=3M/4           points   3818750   smallest (right-left)/(right+left)  2.1e-01   violated: 0
+B 2b m>=3M/4 rest      points   8213535   smallest (right-left)/(right+left)  1.5e-01   violated: 0
+B 2b m<3M/4            points   4394785   smallest (right-left)/(right+left)  3.5e-01   violated: 0
+B 2b m<3M/4 rest       points   8213535   smallest (right-left)/(right+left)  1.1e-01   violated: 0
+B 2b q>=3/2            points    872296   smallest (right-left)/(right+left)  5.8e-01   violated: 0
+B 2b q>=3/2 rest       points    872296   smallest (right-left)/(right+left)  6.0e-01   violated: 0
+B 3 3/2<=q<=4          points    449103   smallest (right-left)/(right+left)  7.6e-01   violated: 0
+B 3 m>=3M/4            points   1434941   smallest (right-left)/(right+left)  0.0e+00   violated: 0
+B 3 m<3M/4             points     92697   smallest (right-left)/(right+left)  7.1e-01   violated: 0

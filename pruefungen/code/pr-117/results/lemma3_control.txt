@@ -1,0 +1,1 @@
+P <= 40.0: 1277 climbs, H < 0 in 326, smallest H/dist^2 -9.93e+00, H/size there -2.89e-01

@@ -1,0 +1,13 @@
+q1 q2 = re - gamma delta       True
+(q2-q1)^2 >= 4 gamma delta     True
+P*/T = 1 + g                   True | y0 = 1 - nu/gamma g_x True
+muS = q1 P* + sigma X  <=>  x-equation True
+muS/D = theta (Y + kappa)      True
+aX/D - (g_x-g) - k theta g_x = nu r tau X/(gamma delta T) True
+omega' = -q1 Q                 True
+u' = -q2 (u - m)                True
+E without storage              True
+formula (7), g >= 0            True
+control (must be False)        False
+reduction, g <= 0              True
+(8): 1-q^2+(1-q)^2 = 2(1-q)    True
