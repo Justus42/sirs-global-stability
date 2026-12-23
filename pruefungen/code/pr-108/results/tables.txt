@@ -1,0 +1,5 @@
+section 1 table, immunity 0.5 y: unique up to 0.82%; extinct for R0 < 0.412
+section 1 table, immunity 2 y: unique up to 2.81%; extinct for R0 < 0.733
+section 1 table, immunity 10 y: unique up to 11.20%; extinct for R0 < 0.925
+section 1 table, immunity 50 y: unique up to 29.46%; extinct for R0 < 0.976
+section 5: B = [977.04375] alpha <= [1.4621366e-06] one death in [8326855.359375]
