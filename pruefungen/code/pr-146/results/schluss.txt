@@ -1,0 +1,17 @@
+'SIRS.Unified.Unordered.Counterexample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.written_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.both_conditions_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.Unified.Unordered.Counterexample.counterexample : SIRS.Unified.Unordered.CounterexampleStatement
+def SIRS.Unified.Unordered.CounterexampleStatement : Prop :=
+∃ n P,
+  SIRS.Unified.Unordered.Valid P ∧
+    (∀ (i : Fin n), 0 < P.μS i) ∧
+      (∀ (i : Fin n), P.ν i = 0) ∧
+        (∀ (i j : Fin n) (y : ℝ), P.g i j y = y) ∧
+          1 < P.R0 ∧
+            ∃ u,
+              SIRS.Solves P.field u ∧
+                u 0 ∈ P.admissible ∧
+                  u 0 ∈ SIRS.Unified.infected (Fin n) ∧ ∀ (e : SIRS.Unified.State (Fin n)), ¬Tendsto u atTop (𝓝 e)
+exit 0

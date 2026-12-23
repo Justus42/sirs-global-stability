@@ -1,0 +1,16 @@
+start 1: on 200 points a solution with tau - 1 = -4.518340e-02, range of log z 3.0667
+start 35: on 200 points a solution with tau - 1 = 1.033998e-03, range of log z 2.9108
+start 47: on 200 points a solution with tau - 1 = -4.816187e-02, range of log z 3.0802
+start 55: on 200 points a solution with tau - 1 = -4.966045e-02, range of log z 3.0768
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 1.5e-12, step 7.8e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558136e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01
+  N=1600 Newton 0: residual 7.7e-11, step 9.4e-07, tau - 1 = 4.6786097790e-05
+  N=1600 Newton 1: residual 1.9e-12, step 2.1e-12, tau - 1 = 4.6786097800e-05
+tau - 1 own 4.678609779951e-05, Lean 4.678609770425e-05 | tail of the Fourier series 9e-17 | largest distance of log z, log q to the Lean start after the best shift: 4.5e-11
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 1.7e-12, step 8.4e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558124e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 2.2e-12, step 8.7e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558125e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01

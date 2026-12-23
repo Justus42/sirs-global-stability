@@ -1,0 +1,28 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+open Set Filter Topology
+
+namespace SIRS.Unified.Unordered.Reviewer
+
+/-- The statement without any definition of the repository: everything is written out, for `Fin n` cities.
+`x, y, z : ℝ → Fin n → ℝ` are the susceptible, infected and immune. Only the spectral radius is Mathlib's. -/
+theorem written_out :
+    ∃ (n : ℕ) (W : Fin n → Fin n → ℝ) (γ δ μS μI μR : Fin n → ℝ),
+      (Matrix.of W).IsIrreducible ∧ (∀ i j, 0 ≤ W i j) ∧
+      (∀ i, 0 < γ i ∧ 0 < δ i ∧ 0 < μS i ∧ 0 < μI i ∧ 0 < μR i) ∧
+      1 < spectralRadius ℂ (Matrix.of fun i j => ((W i j / (γ j + μI j) : ℝ) : ℂ)) ∧
+      ∃ x y z : ℝ → Fin n → ℝ,
+        (∀ t, 0 ≤ t → ∀ i,
+          HasDerivWithinAt (fun t => x t i) (μS i * (1 - x t i) + δ i * z t i - x t i * ∑ j, W i j * y t j) (Ici 0) t ∧
+          HasDerivWithinAt (fun t => y t i) (x t i * ∑ j, W i j * y t j - (γ i + μI i) * y t i) (Ici 0) t ∧
+          HasDerivWithinAt (fun t => z t i) (γ i * y t i - (δ i + μR i) * z t i) (Ici 0) t) ∧
+        (∀ i, 0 ≤ x 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i) ∧ (∃ i, 0 < y 0 i) ∧
+        ¬ ∃ a b c : Fin n → ℝ, (∀ i, Tendsto (fun t => x t i) atTop (𝓝 (a i))) ∧
+          (∀ i, Tendsto (fun t => y t i) atTop (𝓝 (b i))) ∧ (∀ i, Tendsto (fun t => z t i) atTop (𝓝 (c i))) := by
+  sorry
+
+end SIRS.Unified.Unordered.Reviewer
