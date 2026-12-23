@@ -108,7 +108,7 @@ Offen:
 
 - [ ] Erweiterte Fassung: eine andere Sitzung liest die zwei neuen Aussagen in `Challenge.lean` und alle geänderten Texte, auch das Abstract.
 - [ ] Erweiterte Fassung: ein Modell einer anderen Familie liest die zwei neuen Aussagen und ihre Beweise (Protokoll, Abschnitt 8). Die bisherigen Gegenlesen decken sie nicht ab.
-- [ ] Pull Requests 102 bis 104 und 113 bis 116 sind auf `main`, denn die Texte verweisen darauf.
+- [x] Pull Requests 102 bis 104 und 113 bis 116 sind auf `main`, denn die Texte verweisen darauf.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss

@@ -72,8 +72,8 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Infektionsstadien | `pr-048` | auf `main` |
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
-| Sterberaten in beliebiger Ordnung | `pr-114` | Pull Request 114, noch nicht auf `main` |
-| Eine Stadt mit Impfung, Teil der Vermutung | `pr-113` | Pull Request 113, noch nicht auf `main` |
+| Sterberaten in beliebiger Ordnung | `pr-114` | auf `main` |
+| Eine Stadt mit Impfung, Teil der Vermutung | `pr-113` | auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
