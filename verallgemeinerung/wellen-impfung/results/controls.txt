@@ -1,0 +1,8 @@
+thresholds of gamma*T (repo: inf 4.6033, m=3 324, m=4 75.9, m=10 12.6)
+  k = inf 4.6033
+  k = 3 324.0
+  k = 4 75.8519
+  k = 10 12.6168
+winding count vs ODE eigenvalues: 4000 random cases, 501 unstable, 0 disagreements
+type B vs ODE eigenvalues: 1500 random cases, 201 unstable, 0 disagreements
+two cities vs ODE eigenvalues: 300 random cases, 103 unstable, 0 disagreements
