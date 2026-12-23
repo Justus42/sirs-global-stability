@@ -1,0 +1,5 @@
+klein              Netze     9  nicht angekommen/instabil 0  nicht eindeutig 0
+n1                 Netze  2935  nicht angekommen/instabil 0  nicht eindeutig 0
+n2                 Netze  2994  nicht angekommen/instabil 0  nicht eindeutig 0
+n3                 Netze  3108  nicht angekommen/instabil 0  nicht eindeutig 0
+n4                 Netze  2954  nicht angekommen/instabil 0  nicht eindeutig 0

@@ -1,0 +1,5 @@
+rates e^(-w) to e^w, a quarter of the draws with kappa = 0; births included in kappa, gamma, nu
+w = 1, kappa < gamma: older 20 %, (a) or (b) 46 %, together 66 %
+w = 1, kappa > gamma: older 12 %, (a) or (b) 96 %, together 96 %
+w = 3, kappa < gamma: older 20 %, (a) or (b) 42 %, together 62 %
+w = 3, kappa > gamma: older 17 %, (a) or (b) 69 %, together 73 %
