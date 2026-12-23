@@ -112,8 +112,8 @@ Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Mo
   - Für ν = 0 stimmen beide Formeln überein. Mit der richtigen Schwelle ist Satz 3 durch dieses Beispiel nicht widerlegt.
 - **Der gedruckte Beweis von Satz 3 (S. 100–102) trägt für c > 0 nicht.** Zwei Stellen, beide am Original gesehen:
   - Das Gewicht c₁ = c₂ = αA*(1 + c·g(z)I*)/(I*S*β_I) mit z = I/I* hängt vom Zustand ab. Abgeleitet wurde V aber mit festen Gewichten, der Term aus der Ableitung des Gewichts fehlt.
-  - Im Nenner wird y durch g(y) = y − 1 − ln y ersetzt, ebenso 1 und z. Die behauptete Abschätzung gilt nicht allgemein. In einer Zufallsprobe in Gleitkomma mit c = 1 (je 40.000 Zustände, drei Ratensätze) ist die Schlussungleichung bei 37 bis 52 Prozent verletzt, mit c = 0 nie.
-  - In derselben Probe nahm V trotzdem immer ab, auch mit dem fehlenden Term. Das ist kein Beweis, zeigt aber: Der Beweis ist lückenhaft, eine Widerlegung des Satzes mit richtiger Schwelle haben wir nicht.
+  - Im Nenner wird y durch g(y) = y − 1 − ln y ersetzt, ebenso 1 und z. Die behauptete Abschätzung gilt nicht allgemein. In Zufallsproben in Gleitkomma mit c = 1 ist die Schlussungleichung je nach Raten verschieden oft verletzt, mit c = 0 nie.
+  - In unserer Probe nahm V immer ab. Bei anderen Raten wächst V aber an manchen Zuständen (Beispiel in `pruefungen/pr-134.md`, hier nachgerechnet). Die gedruckte Funktion ist also im Allgemeinen keine Lyapunov-Funktion. Eine Widerlegung des Satzes mit richtiger Schwelle haben wir nicht.
   - Die lokale Stabilität, auf die sich der Schluss beruft, wird nicht gezeigt.
 
 **Folge für unseren Text:** Die Arbeit behauptet Stabilität im Modell mit lebenslanger Immunität (γ = 0), Schwelle und Beweis im Druck brauchen Korrekturen. Nicht schreiben, sie „beweise“ den Fall γ = 0 mit Sättigung. Die falsche Modellnummer in Satz 3 erwähnen, wenn gesagt wird, dass sie zu γ > 0 nichts begründet. Vermutung 15 nimmt sie nicht vorweg.
@@ -126,12 +126,12 @@ Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Mo
 ## 6. Theorem 14 von Ottaviano u. a.: Was genau fehlt
 
 Anlass ist dieselbe Gegenlese. **Lesestand:** Die Druckfassung (Nonlinear Anal. RWA 65 (2022) 103501, frei bei der TU Delft) und arXiv 2109.05122v1 sind hier selbst nachgelesen, und zwar Abschnitt 4.1.3, Anhang A.2 und Schluss [T].
-Lu und Lu 2017 haben wir **nicht** gelesen, dazu gilt nur die Angabe der Gegenlese [Z].
+Lu und Lu 2017 haben wir **nicht** gelesen. Die Gegenlese hat in einer Volltextkopie nach eigener Angabe die Teile zum Kriterium gelesen [Z].
 
 - **Nach der Gegenlese [Z]:** Lu und Lu fordern die Bedingung je Zeile, mit einem gemeinsamen C(t) für alle Startpunkte. Die Frage „Steht das Kriterium im Original genauso?“ aus `2026-12-22_vermutung-15.md` wäre damit mit Ja beantwortet, aber nur aus zweiter Hand.
 - **In der Druckfassung und in arXiv v1 gleich [T]:** (H4) verlangt wörtlich **ein** C(t), das für alle t ≥ T₁ und **alle** x(0) in K gilt. Der Beweis von Theorem 14 setzt für C(t) dagegen Schranken ein, die vom einzelnen Verlauf abhängen (Glieder wie S'/S + R'/R), und zeigt nur ihre einzelnen Zeitmittel. Ein gemeinsames C(t) zeigt er nicht. Die Druckfassung behebt das nicht.
 - **Kleinere Fehler im Druck (S. 13–15) [T]:** In (32) steht δ_I I zweimal, einmal muss es δ_A A heißen. In der Schranke der zweiten Zeile steht c·I'/I, richtig ist I'/I. Die Wahl von c < 1 braucht εβ_I + ν > 0. Die ersten beiden ändern am Ergebnis nichts, die dritte schließt nur den Randfall β_I = ν = 0 aus.
-- **Zwei Lesarten von (H4) [E], ungeprüft:**
+- **Zwei Lesarten von (H4) [E], von einer zweiten Sitzung nachvollzogen (`pruefungen/pr-134.md`):**
   - *C darf vom Startpunkt abhängen:* Dann reicht das Kriterium nicht. Dagegen richten sich die Gegenbeispiele in `pruefungen/pr-073.md`, Abschnitt 3.
   - *Ein C für alle Startpunkte, wie es wörtlich dasteht:* Dann treffen diese Gegenbeispiele nicht. Auf der größten kompakten invarianten Teilmenge von K ist jeder Punkt zu jeder Zeit t ≥ T₁ von einem ihrer Punkte aus erreicht. Die Zeilensumme dort ist also überall höchstens das kleinste c_i(t), und damit höchstens h_i < 0. Alle Zeilen sind dann gleichzeitig negativ. Diese Bedingung ist viel stärker, und der Beweis von Theorem 14 weist sie nicht nach.
 - **Folge:** Die Lücke in Theorem 14 bleibt in beiden Lesarten. Falsch wäre aber die pauschale Aussage, das zitierte Kriterium sei widerlegt. Das gilt nur für die erste Lesart. Widerlegt ist Theorem 14 nicht.
