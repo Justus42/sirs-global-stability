@@ -27,7 +27,7 @@ theorem step_aux (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (g : Good C K τ x) (g' :
     (hu : ∀ s ∈ Icc 0 T, ∀ j, |(x s).u j - (y s).u j| ≤ 20 * D) :
     ∀ s ∈ Icc 0 T, Compare K S (wall S s) (20 * D) pr (x s) (y s) ∧
       ∀ i, |(x s).slow K i - (y s).slow K i -
-        C.pred (fun i => (x 0).start i - (y 0).start i) (τ - τ') s i| ≤ 97 / 10 ^ 6 * D := by
+        C.pred (fun i => (x 0).start i - (y 0).start i) (τ - τ') s i| ≤ 143 / 10 ^ 6 * D := by
   have hK' := K_ge hS hK
   have hS0 : 0 < S := by linarith [show (0 : ℝ) < 10 ^ 16 by norm_num]
   have hK0 : 0 < K := by linarith [show (0 : ℝ) < 10 ^ 32 by norm_num]
@@ -57,7 +57,7 @@ theorem step_aux (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (g : Good C K τ x) (g' :
     nlinarith
   have key := C.linearise (T := T) hT (X₁ := fun s => (x s).slow K) (X₂ := fun s => (y s).slow K)
     (ρ₁ := fun s i => τ * (x s).R K pr i) (ρ₂ := fun s i => τ' * (y s).R K pr i) (τ₁ := τ) (τ₂ := τ')
-    (t := tube) (d := 5 * D) (D := D) (g₀ := 20 * D / 10 ^ 8) (b := 19 / 10 ^ 6 * D)
+    (t := tube) (d := 5 * D) (D := D) (g₀ := 20 * D / 10 ^ 8) (b := 28 / 10 ^ 6 * D)
     (G := fun s => a * (S * (s - s ^ 2 / 2) + s)) (r := fun s => a * wall S s)
     (v := fun i => (x 0).start i - (y 0).start i) (by unfold tube; norm_num) (by positivity) (by positivity)
     (fun i s hs => (g.traj.slow hK' (hsub s hs) (hx s (hsub s hs)).1 (hx s (hsub s hs)).2.1 i).continuousWithinAt.mono
@@ -77,7 +77,7 @@ theorem step_aux (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (g : Good C K τ x) (g' :
       refine mul_le_mul_of_nonneg_left ?_ ha0.le
       have : S * (s - s ^ 2 / 2) ≤ S * 1 := mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg s]) hS0.le
       linarith [show (1 : ℝ) ≤ 10 ^ 16 by norm_num]
-    have h3 : 19 / 10 ^ 6 * D * s ≤ 19 / 10 ^ 6 * D * 1 := mul_le_mul_of_nonneg_left h1 (by positivity)
+    have h3 : 28 / 10 ^ 6 * D * s ≤ 28 / 10 ^ 6 * D * 1 := mul_le_mul_of_nonneg_left h1 (by positivity)
     linarith
   · intro i
     have := (hc 0 ⟨le_rfl, hT0⟩).dstart i
@@ -112,7 +112,7 @@ theorem step (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (g : Good C K τ x) (g' : Goo
     (hττ : |τ - τ'| ≤ D) (hv : ∀ i, |(x 0).start i - (y 0).start i| ≤ D)
     (hf0 : ∀ k, |(x 0).fast k - (y 0).fast k| ≤ diffSize k.2 * (S * D)) :
     (∀ i, |(x 1).start i - (y 1).start i -
-      C.pred (fun i => (x 0).start i - (y 0).start i) (τ - τ') 1 i| ≤ 98 / 10 ^ 6 * D) ∧
+      C.pred (fun i => (x 0).start i - (y 0).start i) (τ - τ') 1 i| ≤ 144 / 10 ^ 6 * D) ∧
     ∀ k, |(x 1).fast k - (y 1).fast k| ≤ diffSize k.2 * (20 * D) := by
   have hK' := K_ge hS hK
   have hx := g.tame hK'; have hy := g'.tame hK'

@@ -6,7 +6,7 @@ public import SIRS.Unordered.Counterexample.Translate
 # The true model shadows the certified wave
 
 `shadow`: a solution of the true model that starts near the wave stays near it for the whole step.
-`Good.tame`: at every time it is where the certified derivative predicts, up to `11 / 10¹²`.
+`Good.tame`: at every time it is where the certified derivative predicts, up to `9 / 10¹²`.
 -/
 
 @[expose] public section
@@ -58,7 +58,7 @@ theorem IsTraj.ζ_cont (h : IsTraj K pr τ x) (j : ι) : ContinuousOn (fun s => 
 theorem shadow_aux (hK : 10 ^ 32 ≤ K) (g : Good C K τ x) {T : ℝ} (hT : T ≤ 1)
     (hr : ∀ s ∈ Icc 0 T, (x s).Range) (ht : ∀ s ∈ Icc 0 T, ∀ i, |(x s).slow K i - C.X s i| ≤ tube) :
     ∀ s ∈ Icc 0 T, (x s).Slow K pr ∧ (x s).Fast ∧
-      ∀ i, |(x s).slow K i - C.X s i - C.pred (fun i => (x 0).start i - C.X 0 i) (τ - C.τ) s i| ≤ 11 / 10 ^ 12 := by
+      ∀ i, |(x s).slow K i - C.X s i - C.pred (fun i => (x 0).start i - C.X 0 i) (τ - C.τ) s i| ≤ 9 / 10 ^ 12 := by
   have hsub : ∀ s ∈ Icc 0 T, s ∈ Icc (0 : ℝ) 1 := fun s h => ⟨h.1, h.2.trans hT⟩
   have hτ := abs_le.1 g.τ_near; have hτC := abs_le.1 C.τ_near
   have hsl : ∀ s ∈ Icc 0 T, (x s).Slow K pr := fun s hs => ⟨hr s hs, g.traj.rel s (hsub s hs)⟩
@@ -66,8 +66,8 @@ theorem shadow_aux (hK : 10 ^ 32 ≤ K) (g : Good C K τ x) {T : ℝ} (hT : T �
   have hK0 : 0 < K := by linarith [show (0 : ℝ) < 10 ^ 32 by norm_num]
   have key := C.linearise (T := T) hT (X₁ := fun s => (x s).slow K) (X₂ := C.X)
     (ρ₁ := fun s i => τ * (x s).R K pr i) (ρ₂ := fun s i => C.X' s i - C.τ * C.w s i) (τ₁ := τ) (τ₂ := C.τ)
-    (t := tube) (d := tube) (D := 5 / 10 ^ 8) (g₀ := 1 / 10 ^ 20) (b := 1 / 10 ^ 12)
-    (G := fun s => 11 / 10 ^ 13 * s) (r := fun _ => 11 / 10 ^ 13)
+    (t := tube) (d := tube) (D := 5 / 10 ^ 8) (g₀ := 1 / 10 ^ 20) (b := 15 / 10 ^ 13)
+    (G := fun s => 2 / 10 ^ 13 * s) (r := fun _ => 2 / 10 ^ 13)
     (v := fun i => (x 0).start i - C.X 0 i) (by unfold tube; norm_num) (by norm_num) (by norm_num)
     (fun i s hs => (g.traj.slow hK (hsub s hs) (hsl s hs) (hf s hs) i).continuousWithinAt.mono fun _ h => h.1)
     (fun i => (C.X_cont i).mono (Icc_subset_Icc_right hT))
@@ -90,7 +90,7 @@ theorem shadow_aux (hK : 10 ^ 32 ≤ K) (g : Good C K τ x) {T : ℝ} (hT : T �
     have h2 := mul_bd (a := τ) (A := 2) (abs_le.2 ⟨by linarith, by linarith⟩) h1
     have h3 := abs_le.1 (C.X_defect ⟨hs.1, hs.2.trans_le hT⟩ i)
     exact abs_le.2 ⟨by linarith, by linarith⟩
-  · intro s; simpa using (hasDerivAt_id s).const_mul (11 / 10 ^ 13 : ℝ)
+  · intro s; simpa using (hasDerivAt_id s).const_mul (2 / 10 ^ 13 : ℝ)
   · intro s hs; have := hs.1; positivity
   · unfold tube; norm_num
 
@@ -167,7 +167,7 @@ theorem shadow (hK : 10 ^ 32 ≤ K) (g : Good C K τ x) :
       exact abs_lt.2 ⟨by linarith, by linarith⟩
 
 theorem Good.tame (hK : 10 ^ 32 ≤ K) (g : Good C K τ x) : ∀ s ∈ Icc (0 : ℝ) 1, (x s).Slow K pr ∧ (x s).Fast ∧
-    ∀ i, |(x s).slow K i - C.X s i - C.pred (fun i => (x 0).start i - C.X 0 i) (τ - C.τ) s i| ≤ 11 / 10 ^ 12 :=
+    ∀ i, |(x s).slow K i - C.X s i - C.pred (fun i => (x 0).start i - C.X 0 i) (τ - C.τ) s i| ≤ 9 / 10 ^ 12 :=
   shadow_aux hK g le_rfl (fun s hs => (shadow hK g s hs).1) fun s hs => (shadow hK g s hs).2
 
 end SIRS.Unified.Unordered.Counterexample

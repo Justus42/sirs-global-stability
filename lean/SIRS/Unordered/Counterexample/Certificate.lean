@@ -49,22 +49,22 @@ structure Certificate (ι : Type*) [Fintype ι] [DecidableEq ι] (pr : Equiv.Per
   q_deriv : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, HasDerivWithinAt (fun s => q s j) (q' s j) (Ici s) s
   V_deriv : ∀ s ∈ Ico (0 : ℝ) 1, ∀ i j, HasDerivWithinAt (fun s => V s i j) (V' s i j) (Ici s) s
   range : ∀ s ∈ Icc (0 : ℝ) 1, InRange (z s) (q s)
-  /-- The wave solves the limit model up to `10⁻¹²`. -/
-  z_defect : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, |z' s j / z s j - τ * rhs pr (z s) (q s) (.inl j)| ≤ 1 / 10 ^ 12
-  q_defect : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, |20 * (q' s j / q s j) - τ * rhs pr (z s) (q s) (.inr j)| ≤ 1 / 10 ^ 12
+  /-- The wave solves the limit model up to `10⁻¹³`. -/
+  z_defect : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, |z' s j / z s j - τ * rhs pr (z s) (q s) (.inl j)| ≤ 1 / 10 ^ 13
+  q_defect : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, |20 * (q' s j / q s j) - τ * rhs pr (z s) (q s) (.inr j)| ≤ 1 / 10 ^ 13
   /-- After the step every pair is where the preceding pair was. -/
-  z_close : ∀ j, |z 1 j - z 0 (pr j)| ≤ 5 / 10 ^ 14
-  q_close : ∀ j, |q 1 j - q 0 (pr j)| ≤ 4 / 10 ^ 14
+  z_close : ∀ j, |z 1 j - z 0 (pr j)| ≤ 5 / 10 ^ 15
+  q_close : ∀ j, |q 1 j - q 0 (pr j)| ≤ 4 / 10 ^ 15
   /-- Speed of the wave. -/
   speed : ∀ s ∈ Icc (0 : ℝ) 1, ∀ i, |rhs pr (z s) (q s) i| ≤ 3 / 2
   /-- Perturbations grow at most at the rate `8 / 5`. -/
   rate : ∀ s ∈ Ico (0 : ℝ) 1, ∀ j, τ * (m * (21 / 20 / (q s (pr j) * z s (pr j)) - 1 / z s j)) ≤ 8 / 5
   V_zero : V 0 = 1
   V_le : ∀ s ∈ Icc (0 : ℝ) 1, ∀ i, ∑ j, |V s i j| ≤ 26 / 10
-  /-- `V` solves the linearised model up to `10⁻⁶`. -/
+  /-- `V` solves the linearised model up to `10⁻⁵`. -/
   V_defect : ∀ s ∈ Ico (0 : ℝ) 1, ∀ i,
-    ∑ j, |V' s i j - τ * lin pr (z s) (q s) (fun k => V s k j) i| ≤ 1 / 10 ^ 6
-  A_le : ∀ i, ∑ j, |A i j| ≤ 3000
+    ∑ j, |V' s i j - τ * lin pr (z s) (q s) (fun k => V s k j) i| ≤ 1 / 10 ^ 5
+  A_le : ∀ i, ∑ j, |A i j| ≤ 3600
   A_inv : ∀ i, ∑ j, |(1 - A * newtonMatrix pr (V 1) (rhs pr (z 1) (q 1)) ℓ) i j| ≤ 1 / 5
   /-- The wave is not constant. -/
   not_const : ∃ i j, z 0 i * (101 / 100) ≤ z 0 j
@@ -104,7 +104,7 @@ noncomputable def w (s : ℝ) : ι ⊕ ι → ℝ := rhs pr (C.z s) (C.q s)
 
 theorem h_X {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) : h pr (C.X s) = C.w s := h_logs (C.range s hs)
 
-theorem X_defect {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) (i : ι ⊕ ι) : |C.X' s i - C.τ * C.w s i| ≤ 1 / 10 ^ 12 := by
+theorem X_defect {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) (i : ι ⊕ ι) : |C.X' s i - C.τ * C.w s i| ≤ 1 / 10 ^ 13 := by
   rcases i with j | j
   exacts [C.z_defect s hs j, C.q_defect s hs j]
 
@@ -172,7 +172,7 @@ theorem linearise {T : ℝ} (hT : T ≤ 1) {X₁ X₂ ρ₁ ρ₂ : ℝ → ι �
     (hρ : ∀ s ∈ Ico 0 T, ∀ i, |ρ₁ s i - ρ₂ s i| ≤ r s) (hG : ∀ s, HasDerivAt G (r s) s) (hG0 : G 0 = 0)
     (hG' : ∀ s ∈ Icc 0 T, 0 ≤ G s)
     (hb : 5 / 10 ^ 8 * (54 / 10 * d + 12 * (t * d)) + 1001 / 1000 * (12 * (t * d)) + D * (54 / 10 * t + 12 * (t * t)) +
-      1 / 10 ^ 6 * D + D * (54 / 10 * (1 / 10 ^ 12)) < b) :
+      1 / 10 ^ 5 * D + D * (54 / 10 * (1 / 10 ^ 13)) < b) :
     ∀ s ∈ Icc 0 T, ∀ i, |X₁ s i - X₂ s i - C.pred v (τ₁ - τ₂) s i| ≤ 5 * (g₀ + b * s + G s) := by
   have hsub : ∀ s ∈ Ico 0 T, s ∈ Ico (0 : ℝ) 1 := fun s h => ⟨h.1, h.2.trans_le hT⟩
   have hsub' : Icc 0 T ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc_right hT
