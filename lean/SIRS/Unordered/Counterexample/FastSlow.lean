@@ -52,12 +52,15 @@ noncomputable def bW : ℝ := -2 * x.W i + x.Y i
 noncomputable def bG : ℝ := -x.G i - x.v K i * x.fP K i - x.P i * (x.Y i - x.W i)
 noncomputable def bZ : ℝ := -x.Z i + x.G i
 
-/-- The range of the slow variables, and the relation that ties `p` to the coordinates. -/
-structure Slow : Prop where
+/-- The range of the slow variables. -/
+structure Range : Prop where
   u_ge : ∀ i, 75 / 1000 ≤ x.u i
   u_le : ∀ i, x.u i ≤ 16 / 10
   P_ge : ∀ i, 9 / 10 ≤ x.P i
   P_le : ∀ i, x.P i ≤ 11 / 10
+
+/-- The range of the slow variables, and the relation that ties `p` to the coordinates. -/
+structure Slow : Prop extends x.Range where
   rel : ∀ i, x.p i * x.φ K pr i = x.u i + x.Y i / K
 
 /-- The box for the fast variables. -/
@@ -82,29 +85,29 @@ theorem mul_bd {a b A B : ℝ} (ha : |a| ≤ A) (hb : |b| ≤ B) : -(A * B) ≤ 
 
 namespace Pt
 
-theorem v_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
+theorem v_bd (hK : 10 ^ 32 ≤ K) (h : x.Range) (hf : x.Fast) (i : ι) :
     7499 / 100000 ≤ x.v K i ∧ x.v K i ≤ 160001 / 100000 := by
   have := abs_le.1 (small hK ((hf.W i).trans (by norm_num)))
   have := h.u_ge i; have := h.u_le i
   unfold v; constructor <;> linarith
 
-theorem Pv_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
+theorem Pv_bd (hK : 10 ^ 32 ≤ K) (h : x.Range) (hf : x.Fast) (i : ι) :
     6749 / 100000 ≤ x.P i * x.v K i ∧ x.P i * x.v K i ≤ 176002 / 100000 := by
   have h1 := v_bd hK h hf i; have := h.P_ge i; have := h.P_le i
   constructor <;> nlinarith
 
-theorem V_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
+theorem V_bd (hK : 10 ^ 32 ≤ K) (h : x.Range) (hf : x.Fast) (i : ι) :
     67 / 1000 ≤ x.V K i ∧ x.V K i ≤ 177 / 100 := by
   have := abs_le.1 (small hK ((hf.G i).trans (by norm_num)))
   have := Pv_bd hK h hf i
   unfold V; constructor <;> linarith
 
-theorem φ_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
+theorem φ_bd (hK : 10 ^ 32 ≤ K) (h : x.Range) (hf : x.Fast) (i : ι) :
     67 / 1000 ≤ x.φ K pr i ∧ x.φ K pr i ≤ 177 / 100 := V_bd hK h hf (pr i)
 
 theorem p_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) : 0 < x.p i ∧ x.p i ≤ 24 := by
   have := abs_le.1 (small hK ((hf.Y i).trans (by norm_num)))
-  have h1 := φ_bd hK h hf i; have h2 := h.rel i; have := h.u_ge i; have := h.u_le i
+  have h1 := φ_bd (pr := pr) hK h.toRange hf i; have h2 := h.rel i; have := h.u_ge i; have := h.u_le i
   constructor
   · by_contra hc; nlinarith
   · by_contra hc; nlinarith
@@ -114,13 +117,13 @@ theorem fP_bd (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) : |x
   have h1 := abs_le.1 (small hK (a := x.G i + x.Z i) (abs_le.2 ⟨by linarith, by linarith⟩))
   have := h.P_ge i; have := h.P_le i
   have h2 := abs_le.1 (small hK (a := 1 - x.P i + (x.G i + x.Z i) / K) (abs_le.2 ⟨by linarith, by linarith⟩))
-  have := Pv_bd hK h hf i
+  have := Pv_bd hK h.toRange hf i
   unfold fP c; exact abs_le.2 ⟨by linarith, by linarith⟩
 
 /-- The lower-order part of `bY`. -/
 theorem lowY (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
     |-x.Y i + x.φ K pr i * (1 - x.u i) - x.p i * x.G (pr i) - x.W i| ≤ 1300 := by
-  have h1 := φ_bd hK h hf i; have h2 := p_bd hK h hf i
+  have h1 := φ_bd (pr := pr) hK h.toRange hf i; have h2 := p_bd hK h hf i
   have := h.u_ge i; have := h.u_le i
   have h3 := mul_bd (abs_le.2 ⟨by linarith, h1.2⟩) (a := x.φ K pr i) (b := 1 - x.u i) (B := 1)
     (abs_le.2 ⟨by linarith, by linarith⟩)
@@ -130,14 +133,14 @@ theorem lowY (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
 
 theorem bY_neg (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) (hY : x.Y i = 20) :
     x.bY K pr i < 0 := by
-  have h1 := φ_bd hK h hf i; have h2 := abs_le.1 (lowY hK h hf i); have := h.u_ge i
+  have h1 := φ_bd (pr := pr) hK h.toRange hf i; have h2 := abs_le.1 (lowY hK h hf i); have := h.u_ge i
   have h3 : x.φ K pr i - x.u i - x.φ K pr i * x.Y i / (2 * m) ≤ -1 := by
     rw [hY, two_m, div_div_eq_mul_div]; linarith
   unfold bY; nlinarith
 
 theorem bY_pos (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) (hY : x.Y i = -20) :
     0 < x.bY K pr i := by
-  have h1 := φ_bd hK h hf i; have h2 := abs_le.1 (lowY hK h hf i); have := h.u_le i
+  have h1 := φ_bd (pr := pr) hK h.toRange hf i; have h2 := abs_le.1 (lowY hK h hf i); have := h.u_le i
   have h3 : 1 ≤ x.φ K pr i - x.u i - x.φ K pr i * x.Y i / (2 * m) := by
     rw [hY, two_m, div_div_eq_mul_div]; linarith
   unfold bY; nlinarith
@@ -145,7 +148,7 @@ theorem bY_pos (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) (hY
 /-- What `P` and `Y`, `W` do to `G`. -/
 theorem restG (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
     |-(x.v K i * x.fP K i) - x.P i * (x.Y i - x.W i)| ≤ 386 / 10 := by
-  have h1 := v_bd hK h hf i; have := h.P_ge i; have := h.P_le i
+  have h1 := v_bd hK h.toRange hf i; have := h.P_ge i; have := h.P_le i
   have := abs_le.1 (hf.Y i); have := abs_le.1 (hf.W i)
   have h3 := mul_bd (abs_le.2 ⟨by linarith, h1.2⟩) (fP_bd hK h hf i)
   have h4 := mul_bd (a := x.P i) (A := 11 / 10) (b := x.Y i - x.W i) (B := 35)

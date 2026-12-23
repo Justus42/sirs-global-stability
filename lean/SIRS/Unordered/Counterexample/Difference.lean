@@ -57,7 +57,7 @@ theorem close_up (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (hΔ : 0 < Δ) {a A : ℝ
 
 /-- `|bY| ≤ 92 K`. -/
 theorem bY_le (hK' : 10 ^ 32 ≤ K) (hy : y.Slow K pr) (hyf : y.Fast) (i : ι) : |y.bY K pr i| ≤ 92 * K := by
-  have h1 := Pt.φ_bd hK' hy hyf i; have h2 := abs_le.1 (Pt.lowY hK' hy hyf i)
+  have h1 := Pt.φ_bd (pr := pr) hK' hy.toRange hyf i; have h2 := abs_le.1 (Pt.lowY hK' hy hyf i)
   have h3 := mul_bd (a := y.φ K pr i) (abs_le.2 ⟨by linarith, h1.2⟩) (hyf.Y i)
   have := hy.u_ge i; have := hy.u_le i
   have h4 := mul_bd (a := K) (A := K) (b := y.φ K pr i - y.u i - y.φ K pr i * y.Y i / (2 * m)) (B := 91)
@@ -123,7 +123,7 @@ theorem dv (i : ι) : |x.v K i - y.v K i| ≤ 1001 / 1000 * Δ := by
 theorem dPv (i : ι) : |x.P i * x.v K i - y.P i * y.v K i| ≤ 27012 / 10000 * Δ := by
   have hK' := K_ge h.hS h.hK
   have h1 := h.dv i
-  have h2 := Pt.v_bd hK' h.hy h.hyf i
+  have h2 := Pt.v_bd hK' h.hy.toRange h.hyf i
   have h3 := mul_bd (a := x.P i) (A := 11 / 10) (abs_le.2 ⟨by linarith [h.hx.P_ge i], h.hx.P_le i⟩) h1
   have h4 := mul_bd (b := y.v K i) (B := 160001 / 100000) (h.P i) (abs_le.2 ⟨by linarith, h2.2⟩)
   rw [show x.P i * x.v K i - y.P i * y.v K i = x.P i * (x.v K i - y.v K i) + (x.P i - y.P i) * y.v K i by ring]
@@ -145,7 +145,7 @@ theorem dp (i : ι) : |x.p i - y.p i| ≤ 1100 * Δ := by
   have h2 := abs_le.1 (h.u i)
   have h3 := Pt.p_bd hK' h.hy h.hyf i
   have h4 := mul_bd (a := y.p i) (A := 24) (abs_le.2 ⟨by linarith, h3.2⟩) (h.dφ i)
-  have h5 := Pt.φ_bd hK' h.hx h.hxf i
+  have h5 := Pt.φ_bd (pr := pr) hK' h.hx.toRange h.hxf i
   rw [sub_div] at h1
   have h6 : x.φ K pr i * (x.p i - y.p i) =
       x.Y i / K - y.Y i / K + (x.u i - y.u i) - y.p i * (x.φ K pr i - y.φ K pr i) := by
@@ -173,7 +173,7 @@ theorem wall_Y (i : ι) (hY : x.Y i - y.Y i = 2000 * (Q * Δ)) :
   have hK' := K_ge h.hS h.hK
   have h0 := h.QΔ_pos
   have hQΔ : Δ ≤ Q * Δ := le_mul_of_one_le_left h.hΔ.le h.hQ
-  have hφ := Pt.φ_bd hK' h.hx h.hxf i; have hφ' := Pt.φ_bd hK' h.hy h.hyf i
+  have hφ := Pt.φ_bd (pr := pr) hK' h.hx.toRange h.hxf i; have hφ' := Pt.φ_bd (pr := pr) hK' h.hy.toRange h.hyf i
   have dφ := h.dφ i
   have dp := h.dp i
   have h1 : (67 / 1000) * (2000 * (Q * Δ)) ≤ x.φ K pr i * (x.Y i - y.Y i) := by
@@ -218,7 +218,7 @@ theorem wall_G (i : ι) (hG : x.G i - y.G i = 3700 * (Q * Δ)) :
   have hQΔ : Δ ≤ Q * Δ := le_mul_of_one_le_left h.hΔ.le h.hQ
   have h1 := abs_le.1 (Pt.restG hK' h.hy h.hyf i); have h2 := abs_le.1 (h.hyf.G i)
   have h3 := mul_bd (h.dv i) (Pt.fP_bd hK' h.hx h.hxf i)
-  have hv := Pt.v_bd hK' h.hy h.hyf i
+  have hv := Pt.v_bd hK' h.hy.toRange h.hyf i
   have h4 := mul_bd (a := y.v K i) (A := 160001 / 100000) (abs_le.2 ⟨by linarith, hv.2⟩)
     (h.dfP i)
   have hY := abs_le.1 (h.Y i); have hW := abs_le.1 (h.W i)

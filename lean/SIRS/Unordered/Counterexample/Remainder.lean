@@ -87,7 +87,7 @@ theorem ζ_rhs (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) :
   unfold rz; linear_combination -m * h2
 
 theorem rz_le (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) : |x.rz K pr i| ≤ 5000 := by
-  have h1 := abs_le.1 (ND_le hK h hf i); have h2 := v_bd hK h hf i
+  have h1 := abs_le.1 (ND_le hK h hf i); have h2 := v_bd hK h.toRange hf i
   unfold rz m; exact abs_le.2 ⟨by linarith, by linarith⟩
 
 theorem rP_le (hK : 10 ^ 32 ≤ K) (h : x.Slow K pr) (hf : x.Fast) (i : ι) : |x.rP K i| ≤ 1 := by
