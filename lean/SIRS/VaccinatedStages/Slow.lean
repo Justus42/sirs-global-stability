@@ -130,21 +130,6 @@ theorem return_eq {x' s n : ℝ} (hs : 0 < s) (hn : 0 < n) :
   field_simp
   ring
 
-/-- `h r` controls the distance of `r` from `1`. -/
-theorem abs_lt_of_hfun_lt {r a ε : ℝ} (hr : 0 < r) (ha0 : 0 < a) (ha : a * (a + 2) ≤ ε)
-    (h : hfun r < a ^ 2) : |r - 1| < ε := by
-  obtain ⟨p, hp0, rfl⟩ : ∃ p, 0 < p ∧ r = p ^ 2 :=
-    ⟨√r, Real.sqrt_pos.2 hr, (Real.sq_sqrt hr.le).symm⟩
-  have h1 := Real.log_le_sub_one_of_pos hp0
-  unfold hfun at h
-  rw [Real.log_pow] at h
-  push_cast at h
-  have h2 : |p - 1| < a := abs_lt_of_sq_lt_sq (by linarith) ha0.le
-  have h3 : p ^ 2 - 1 = (p - 1) * (p + 1) := by ring
-  rw [h3, abs_mul, abs_of_pos (by linarith : 0 < p + 1)]
-  have h4 := abs_lt.1 h2
-  exact (mul_lt_mul'' h2 (by linarith : p + 1 < a + 2) (abs_nonneg _) (by linarith)).trans_le ha
-
 namespace Rates
 
 variable {R : Rates} {s e v : ℝ → ℝ} {c d P : ℝ}
@@ -177,28 +162,28 @@ theorem obs_star (hR : R.Valid) (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.�
   linear_combination R.E * h2 + R.Y * h3
     + (R.X₀ - R.X - (R.E + R.Y)) * h4 + d * hR.balance - (c - d) * hR.eq_Y
 
-theorem obs_star_pos (hR : R.Valid) (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c d P) :
+theorem obs_star_pos (hR : R.Valid) (hδ : 0 < R.δ) (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c d P) :
     0 < R.obs c d 1 1 1 := by
-  have hP := hR.δ_pos.trans hO.lt
+  have hP := hδ.trans hO.lt
   have hPν : 0 < P + R.ν := add_pos_of_pos_of_nonneg hP hR.ν_nonneg
   have h1 : 0 < (P + R.ν) * R.obs c d 1 1 1 := by
     rw [obs_star hR hO]; exact mul_pos hP (sub_pos.2 hR.X_lt)
   exact pos_of_mul_pos_right h1 hPν.le
 
 /-- A positive quantity `ℓ` stays positive. -/
-theorem Traj.obs_pos (hR : R.Valid) (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c d P)
-    (h : R.Traj s e v) (h0 : 0 < R.obs c d (s 0) (e 0) (v 0)) {t : ℝ} (ht : 0 ≤ t) :
+theorem Traj.obs_pos (hR : R.Valid) (hδ : 0 < R.δ)
+    (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c d P) (h : R.Traj s e v) (h0 : 0 < R.obs c d (s 0) (e 0) (v 0)) {t : ℝ} (ht : 0 ≤ t) :
     0 < R.obs c d (s t) (e t) (v t) :=
   pos_of_deriv_ge (c := P + R.ν) (f := fun t => R.obs c d (s t) (e t) (v t))
     (fun _ ht => h.hasDeriv_obs hR hO ht) (fun t ht => by
-      have := mul_pos (hR.δ_pos.trans hO.lt) (sub_pos.2 (h.ok t ht).s_lt)
+      have := mul_pos (hδ.trans hO.lt) (sub_pos.2 (h.ok t ht).s_lt)
       linarith) h0 ht
 
 /-- Every quantity `ℓ` becomes positive. -/
-theorem Traj.obs_eventually_pos (hR : R.Valid)
+theorem Traj.obs_eventually_pos (hR : R.Valid) (hδ : 0 < R.δ)
     (hO : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c d P) (h : R.Traj s e v) :
     ∃ T, 0 ≤ T ∧ ∀ t, T ≤ t → 0 < R.obs c d (s t) (e t) (v t) := by
-  have hP := hR.δ_pos.trans hO.lt
+  have hP := hδ.trans hO.lt
   have hX := hR.X_pos
   obtain ⟨N₀, hN₀⟩ : ∃ N, N = R.X₀ - R.X * s 0 := ⟨_, rfl⟩
   have hN₀0 : 0 < N₀ := by rw [hN₀]; exact sub_pos.2 (h.ok 0 le_rfl).s_lt
@@ -213,7 +198,7 @@ theorem Traj.obs_eventually_pos (hR : R.Valid)
           rw [Rates.ds, mul_div_cancel₀ _ hX.ne']
         obtain ⟨h2, h3, h4, -, -⟩ := h.ok t ht
         have t1 : 0 ≤ R.δ * (R.E * e t + R.Y * v t) := by
-          have := hR.δ_pos; have := hR.E_pos; have := hR.Y_pos
+          have := hR.E_pos; have := hR.Y_pos
           positivity
         have t2 : 0 ≤ (R.α + R.κ) * R.E * R.inc (s t) (e t) (v t) := by
           have := hR.r_pos; have := hR.E_pos; have := hR.q_nonneg
@@ -255,7 +240,7 @@ theorem Traj.obs_eventually_pos (hR : R.Valid)
   exact pos_of_mul_pos_left (neg_neg_iff_pos.1 h2) (Real.exp_pos _).le
 
 /-- **The Lyapunov function for slow vaccination.** -/
-theorem exists_lyapunov_slow (hR : R.Valid) {c₁ d₁ P₁ w₁ c₂ d₂ P₂ w₂ : ℝ}
+theorem exists_lyapunov_slow (hR : R.Valid) (hδ : 0 < R.δ) {c₁ d₁ P₁ w₁ c₂ d₂ P₂ w₂ : ℝ}
     (hO₁ : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c₁ d₁ P₁)
     (hO₂ : IsObs R.α (R.κ - R.ν) (R.γ - R.ν) R.δ c₂ d₂ P₂) (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
     (hc : w₁ * c₁ + w₂ * c₂ = 0) (hd : w₁ * d₁ + w₂ * d₂ = 1) :
@@ -267,7 +252,6 @@ theorem exists_lyapunov_slow (hR : R.Valid) {c₁ d₁ P₁ w₁ c₂ d₂ P₂ 
         ∀ t, 0 ≤ t → R.X * hfun (s t) ≤ f (s t, e t, v t) := by
   have hX := hR.X_pos
   have hE := hR.E_pos
-  have hδ := hR.δ_pos
   have hν := hR.ν_nonneg
   have hγ0 := hR.γ_pos
   have hr := hR.r_pos
@@ -277,8 +261,8 @@ theorem exists_lyapunov_slow (hR : R.Valid) {c₁ d₁ P₁ w₁ c₂ d₂ P₂ 
   have hN0 : 0 < N := by rw [hN]; exact sub_pos.2 hR.X_lt
   obtain ⟨L₁, hL₁⟩ : ∃ L, L = R.obs c₁ d₁ 1 1 1 := ⟨_, rfl⟩
   obtain ⟨L₂, hL₂⟩ : ∃ L, L = R.obs c₂ d₂ 1 1 1 := ⟨_, rfl⟩
-  have hL₁0 : 0 < L₁ := hL₁ ▸ obs_star_pos hR hO₁
-  have hL₂0 : 0 < L₂ := hL₂ ▸ obs_star_pos hR hO₂
+  have hL₁0 : 0 < L₁ := hL₁ ▸ obs_star_pos hR hδ hO₁
+  have hL₂0 : 0 < L₂ := hL₂ ▸ obs_star_pos hR hδ hO₂
   have e₁ : (P₁ + R.ν) * L₁ = P₁ * N := by rw [hL₁, hN]; exact obs_star hR hO₁
   have e₂ : (P₂ + R.ν) * L₂ = P₂ * N := by rw [hL₂, hN]; exact obs_star hR hO₂
   have p₁ : 0 < P₁ + R.ν := add_pos_of_pos_of_nonneg (hδ.trans hO₁.lt) hν
@@ -432,22 +416,22 @@ theorem exists_lyapunov_slow (hR : R.Valid) {c₁ d₁ P₁ w₁ c₂ d₂ P₂ 
       linarith
 
 /-- **The case of slow vaccination.** -/
-theorem good_of_slow (hR : R.Valid) (hν : R.ν < R.γ)
+theorem good_of_slow (hR : R.Valid) (hδ : 0 < R.δ) (hκ : R.γ ≤ R.κ) (hν : R.ν < R.γ)
     (h : R.δ * (R.κ - R.ν) < (R.γ - R.ν) * (R.α + R.κ - R.ν)) : R.Good := by
   have hX := hR.X_pos
   obtain ⟨c₁, d₁, P₁, w₁, c₂, d₂, P₂, w₂, hO₁, hO₂, hw₁, hw₂, hc, hd⟩ :=
-    exists_obs (κ := R.κ - R.ν) (γ := R.γ - R.ν) hR.α_pos (sub_pos.2 hν) hR.δ_pos
-      (sub_le_sub_right hR.γ_le_κ _) (by linarith)
-  obtain ⟨a, ha, f, hf1, hfc, hf⟩ := exists_lyapunov_slow hR hO₁ hO₂ hw₁ hw₂ hc hd
+    exists_obs (κ := R.κ - R.ν) (γ := R.γ - R.ν) hR.α_pos (sub_pos.2 hν) hδ
+      (sub_le_sub_right hκ _) (by linarith)
+  obtain ⟨a, ha, f, hf1, hfc, hf⟩ := exists_lyapunov_slow hR hδ hO₁ hO₂ hw₁ hw₂ hc hd
   refine ⟨fun s e v hT => ?_, fun ε hε => ?_⟩
-  · obtain ⟨T₁, hT₁, h1⟩ := hT.obs_eventually_pos hR hO₁
-    obtain ⟨T₂, hT₂, h2⟩ := hT.obs_eventually_pos hR hO₂
+  · obtain ⟨T₁, hT₁, h1⟩ := hT.obs_eventually_pos hR hδ hO₁
+    obtain ⟨T₂, hT₂, h2⟩ := hT.obs_eventually_pos hR hδ hO₂
     have hT0 : 0 ≤ max T₁ T₂ := hT₁.trans (le_max_left _ _)
     have hT' := hT.shift hT0
     obtain ⟨V', hV, hV', hVge⟩ := hf _ _ _ hT'
       (fun t ht => h1 _ ((le_max_left _ _).trans (le_add_of_nonneg_right ht)))
       (fun t ht => h2 _ ((le_max_right _ _).trans (le_add_of_nonneg_right ht)))
-    obtain ⟨B, hB0, hB⟩ := hR.exists_bound
+    obtain ⟨B, hB0, hB⟩ := hR.exists_bound hδ
     have h3 := tendsto_of_loss (B := 0) hV (fun t ht => (hV' t ht).trans (by
       have := mul_nonneg ha.le (sq_nonneg (s (max T₁ T₂ + t) - 1))
       linarith)) (fun t ht => (mul_nonneg hX.le (hfun_nonneg (hT'.ok t ht).s_pos)).trans (hVge t ht))
@@ -468,7 +452,7 @@ theorem good_of_slow (hR : R.Valid) (hν : R.ν < R.γ)
         ∀ᶠ p in 𝓝 ((1, 1, 1) : ℝ × ℝ × ℝ), 0 < R.obs c d p.1 p.2.1 p.2.2 := fun {c d P} hO => by
       have h1 : Continuous fun p : ℝ × ℝ × ℝ => R.obs c d p.1 p.2.1 p.2.2 := by
         unfold obs; fun_prop
-      exact h1.continuousAt.eventually_const_lt (obs_star_pos hR hO)
+      exact h1.continuousAt.eventually_const_lt (obs_star_pos hR hδ hO)
     have h1 := hfc.tendsto
     rw [hf1] at h1
     obtain ⟨η, hη, h2⟩ := Metric.eventually_nhds_iff.1
@@ -477,8 +461,8 @@ theorem good_of_slow (hR : R.Valid) (hν : R.ν < R.γ)
     obtain ⟨h3, h4, h5⟩ := h2 (y := (s 0, e 0, v 0)) (by
       simp only [Prod.dist_eq, Real.dist_eq]
       exact max_lt hs (max_lt he hv))
-    obtain ⟨V', hV, hV', hVge⟩ := hf _ _ _ hT (fun t ht => hT.obs_pos hR hO₁ h4 ht)
-      (fun t ht => hT.obs_pos hR hO₂ h5 ht)
+    obtain ⟨V', hV, hV', hVge⟩ := hf _ _ _ hT (fun t ht => hT.obs_pos hR hδ hO₁ h4 ht)
+      (fun t ht => hT.obs_pos hR hδ hO₂ h5 ht)
     have h6 := le_of_deriv_nonpos hV (fun t ht => (hV' t ht).trans (by
       have := mul_nonneg ha.le (sq_nonneg (s t - 1))
       linarith)) le_rfl ht

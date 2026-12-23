@@ -22,10 +22,10 @@ open Set Filter Topology
 namespace SIRS.VaccinatedStages
 
 /-- For `γ ≤ κ` one of the two cases applies. -/
-theorem Rates.good {R : Rates} (hR : R.Valid) : R.Good := by
+theorem Rates.good_of_le {R : Rates} (hR : R.Valid) (hδ : 0 < R.δ) (hκ : R.γ ≤ R.κ) : R.Good := by
   by_cases h : (R.α + R.κ) * R.E ≤ R.ν * (R.E + R.Y)
       ∨ (R.γ - R.ν) * (R.α + R.κ - R.ν) ≤ R.δ * (R.κ - R.ν)
-  · exact good_of_fast hR h
+  · exact good_of_fast hR hδ hκ h
   · push Not at h
     obtain ⟨h1, h2⟩ := h
     have hE := hR.E_pos
@@ -33,13 +33,13 @@ theorem Rates.good {R : Rates} (hR : R.Valid) : R.Good := by
     have hα := hR.α_pos
     -- `(α + κ) E = γ Y + κ E ≤ κ (E + Y)`, so `ν < κ`
     have h3 : R.ν < R.κ := by
-      have h4 := mul_le_mul_of_nonneg_right hR.γ_le_κ hY.le
+      have h4 := mul_le_mul_of_nonneg_right hκ hY.le
       have h5 := hR.eq_Y
       exact lt_of_mul_lt_mul_right (by linarith : R.ν * (R.E + R.Y) < R.κ * (R.E + R.Y))
         (by positivity)
     have h4 : 0 < (R.γ - R.ν) * (R.α + R.κ - R.ν) :=
-      (mul_pos hR.δ_pos (sub_pos.2 h3)).trans h2
-    exact good_of_slow hR (sub_pos.1 (pos_of_mul_pos_left h4 (by linarith))) h2
+      (mul_pos hδ (sub_pos.2 h3)).trans h2
+    exact good_of_slow hR hδ hκ (sub_pos.1 (pos_of_mul_pos_left h4 (by linarith))) h2
 
 variable {P : Params}
 
@@ -77,15 +77,13 @@ noncomputable def Params.rates (P : Params) : Rates where
 
 section
 
-variable (hP : P.Valid) (hκ : P.γ ≤ P.κ) (hR : 1 < P.R0)
+variable (hP : P.Valid) (hR : 1 < P.R0)
 
-include hP
+include hP hR
 
 theorem x₀_eq : (P.δ + P.μ + P.ν) * P.x₀ = P.δ + P.μ := by
-  have := hP.A_pos
+  have := hP.A_pos (hP.inflow_pos hR)
   rw [Params.x₀]; field_simp
-
-include hR
 
 theorem force_pos : 0 < P.force := by
   have hg := hP.γμ_pos
@@ -106,14 +104,12 @@ theorem X_lt : P.X < P.x₀ := by
   rw [h1, one_lt_div hr] at hR
   rwa [Params.X, div_lt_iff₀ (force_pos hP (by rwa [h1, one_lt_div hr]))]
 
-include hκ
-
 theorem rates_valid : P.rates.Valid := by
   have hg := hP.γμ_pos
   have hr := hP.r_pos
-  have hA := hP.A_pos
+  have hA := hP.A_pos (hP.inflow_pos hR)
   have hα := hP.α_pos
-  have hδ := hP.δ_pos
+  have hδ := hP.δ_nonneg
   have hf := force_pos hP hR
   have hX := X_lt hP hR
   have hE : 0 < P.E := by
@@ -121,7 +117,8 @@ theorem rates_valid : P.rates.Valid := by
     unfold Params.E
     positivity
   have hq := mul_nonneg hP.βI_nonneg (div_pos hα hg).le
-  refine ⟨hα, hg, by simpa [Params.rates] using hκ, add_nonneg hP.ν_nonneg hP.μ_nonneg, hδ,
+  refine ⟨hα, hg, add_nonneg hP.κ_nonneg hP.μ_nonneg,
+    add_nonneg hP.ν_nonneg hP.μ_nonneg, hδ, by simp only [Params.rates]; linarith,
     div_pos hr hf, hE, mul_pos (div_pos hα hg) hE, div_nonneg hq hf.le, ?_, ?_, ?_⟩
   · refine (div_le_one hf).2 ?_
     unfold Params.force
@@ -138,7 +135,7 @@ theorem rates_valid : P.rates.Valid := by
 /-- New infections in terms of the ratios to the equilibrium. -/
 theorem newInfections_eq (s : State) : P.newInfections s
     = (P.α + P.κ + P.μ) * P.E * P.rates.inc (s.x / P.X) (s.a / P.E) (s.y / P.Y) := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
@@ -156,24 +153,24 @@ theorem newInfections_eq (s : State) : P.newInfections s
   rw [Rates.inc, h2, h3, ← h1, h4, Params.newInfections]
   field_simp
 
-omit hP hκ hR in
+omit hP hR in
 theorem endemic_x : P.endemic.x = P.X := by
   simp only [Params.endemic, State.x, State.a, State.y, State.z]; ring
 
 theorem field_endemic : P.field P.endemic = 0 := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
   have h1 : P.newInfections P.endemic = (P.α + P.κ + P.μ) * P.E := by
-    rw [newInfections_eq hP hκ hR, endemic_x]
+    rw [newInfections_eq hP hR, endemic_x]
     change _ * P.rates.inc _ (P.E / P.E) (P.Y / P.Y) = _
     rw [div_self hX.ne', div_self hE.ne', div_self hY.ne', Rates.inc]
     ring
   have h2 : P.α * P.E = (P.γ + P.μ) * P.Y := hV.eq_Y
   have h3 : (P.ν + P.μ + P.δ) * (P.x₀ - P.X)
       = P.δ * (P.E + P.Y) + (P.α + (P.κ + P.μ)) * P.E := hV.balance
-  have h4 := x₀_eq hP
+  have h4 := x₀_eq hP hR
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · change P.newInfections P.endemic - (P.α + P.κ + P.μ) * P.E = 0
     rw [h1, sub_self]
@@ -184,18 +181,18 @@ theorem field_endemic : P.field P.endemic = 0 := by
     linear_combination h4 - h3 - h2
 
 theorem endemic_admissible : P.endemic ∈ admissible := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
   refine ⟨by rw [endemic_x]; exact hX.le, hE.le, hY.le, ?_⟩
   have h1 : P.κ * P.E + P.γ * P.Y + P.ν * P.endemic.x - (P.δ + P.μ) * P.endemic.z = 0 :=
-    congrArg (fun s : State => s.2.2) (field_endemic hP hκ hR)
+    congrArg (fun s : State => s.2.2) (field_endemic hP hR)
   rw [endemic_x] at h1
   have h2 : 0 ≤ P.κ * P.E + P.γ * P.Y + P.ν * P.X := by
     have := hP.κ_nonneg; have := hP.γ_nonneg; have := hP.ν_nonneg
     positivity
-  have h3 : 0 < P.δ + P.μ := by linarith [hP.δ_pos, hP.μ_nonneg]
+  have h3 := hP.inflow_pos hR
   exact nonneg_of_mul_nonneg_right (by linarith : 0 ≤ (P.δ + P.μ) * P.endemic.z) h3
 
 /-! ### Solutions in terms of the ratios -/
@@ -203,23 +200,23 @@ theorem endemic_admissible : P.endemic ∈ admissible := by
 theorem traj {u : ℝ → State} (hu : Solves P.field u) (h0 : u 0 ∈ admissible)
     (hx : (u 0).x < P.x₀) (hpos : ∀ t, 0 ≤ t → 0 < (u t).x ∧ 0 < (u t).a ∧ 0 < (u t).y) :
     P.rates.Traj (fun t => (u t).x / P.X) (fun t => (u t).a / P.E) fun t => (u t).y / P.Y := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
   have h2 : P.α * P.E = (P.γ + P.μ) * P.Y := hV.eq_Y
   have h3 : (P.ν + P.μ + P.δ) * (P.x₀ - P.X)
       = P.δ * (P.E + P.Y) + (P.α + (P.κ + P.μ)) * P.E := hV.balance
-  have h4 := x₀_eq hP
+  have h4 := x₀_eq hP hR
   refine ⟨fun t ht => ((hasDeriv_x hu ht).div_const P.X).congr_deriv ?_,
     fun t ht => ((hasDeriv_a hu ht).div_const P.E).congr_deriv ?_,
     fun t ht => ((hasDeriv_y hu ht).div_const P.Y).congr_deriv ?_, fun t ht => ?_⟩
-  · rw [Rates.ds, newInfections_eq hP hκ hR]
+  · rw [Rates.ds, newInfections_eq hP hR]
     generalize P.rates.inc _ _ _ = i
     simp only [Params.rates]
     field_simp
     linear_combination h3 - h4
-  · rw [Rates.de, newInfections_eq hP hκ hR]
+  · rw [Rates.de, newInfections_eq hP hR]
     generalize P.rates.inc _ _ _ = i
     simp only [Params.rates]
     field_simp
@@ -238,13 +235,13 @@ theorem traj {u : ℝ → State} (hu : Solves P.field u) (h0 : u 0 ∈ admissibl
         have h6 := (mem_admissible hP hu h0 ht).2.2.2
         have h7 : (u t).x = 1 - (u t).a - (u t).y - (u t).z := rfl
         linarith
-      have h6 := mul_le_mul_of_nonneg_left h5 hP.δ_pos.le
+      have h6 := mul_le_mul_of_nonneg_left h5 hP.δ_nonneg
       linarith [hP.μ_nonneg]
     · simp only [Params.rates]
       rw [e1]
-      exact x_lt_of_lt hP hu h0 le_rfl hx ht
+      exact x_lt_of_lt hP hu h0 (hP.inflow_pos hR) le_rfl hx ht
 
-omit hP hκ hR in
+omit hP hR in
 theorem Solves.shift {u : ℝ → State} (hu : Solves P.field u) {t₀ : ℝ} (h0 : 0 ≤ t₀) :
     Solves P.field fun t => u (t₀ + t) := fun t ht => by
   have h1 : HasDerivWithinAt (fun t => t₀ + t) 1 (Ici 0) t :=
@@ -254,14 +251,15 @@ theorem Solves.shift {u : ℝ → State} (hu : Solves P.field u) {t₀ : ℝ} (h
 
 theorem tendsto_endemic {u : ℝ → State} (hu : Solves P.field u) (h0 : u 0 ∈ admissible)
     (hI : u 0 ∈ P.infected) : Tendsto u atTop (𝓝 P.endemic) := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
-  obtain ⟨T, hT, hx⟩ := exists_x_lt hP hu h0 hκ hI hR
-  have hT' := traj hP hκ hR (Solves.shift hu hT.le)
+  obtain ⟨T, hT, hx⟩ := exists_x_lt hP hu h0 hI hR
+  have hT' := traj hP hR (Solves.shift hu hT.le)
     (by simpa using mem_admissible hP hu h0 hT.le) (by simpa using hx) fun t ht =>
-      ⟨x_pos hP hu h0 hκ (by linarith), infected_pos hP hu h0 hκ hI (by linarith)⟩
+      ⟨x_pos hP hu h0 (hP.inflow_pos hR) (by linarith),
+        infected_pos hP hu h0 (hP.inflow_pos hR) hI (by linarith)⟩
   obtain ⟨h1, h2, h3⟩ := (Rates.good hV).tendsto hV hT'
   have hx1 : Tendsto (fun t => (u (T + t)).x) atTop (𝓝 P.X) := by
     simpa [hX.ne'] using h1.mul_const P.X
@@ -278,7 +276,7 @@ theorem tendsto_endemic {u : ℝ → State} (hu : Solves P.field u) (h0 : u 0 �
   simp
 
 theorem stableIn_endemic : StableIn P.field admissible P.endemic := by
-  have hV := rates_valid hP hκ hR
+  have hV := rates_valid hP hR
   have hX : 0 < P.X := hV.X_pos
   have hE : 0 < P.E := hV.E_pos
   have hY : 0 < P.Y := hV.Y_pos
@@ -316,8 +314,8 @@ theorem stableIn_endemic : StableIn P.field admissible P.endemic := by
     refine ⟨?_, a_pos_of_pos hP hu h0 p2 ht, y_pos_of_pos hP hu h0 p3 ht⟩
     rcases ht.eq_or_lt with rfl | ht
     · exact p1
-    · exact x_pos hP hu h0 hκ ht
-  obtain ⟨b1, b2, b3⟩ := h1 _ _ _ (traj hP hκ hR hu h0 p4 hpos) q1 q2 q3 t ht
+    · exact x_pos hP hu h0 (hP.inflow_pos hR) ht
+  obtain ⟨b1, b2, b3⟩ := h1 _ _ _ (traj hP hR hu h0 p4 hpos) q1 q2 q3 t ht
   have conv : ∀ {f l : ℝ}, 0 < l → |f / l - 1| < ε / (2 * M) → |f - l| < ε / (2 * M) * l :=
     fun {f l} hl h => by
       have h2 : f - l = (f / l - 1) * l := by field_simp
@@ -343,11 +341,11 @@ theorem stableIn_endemic : StableIn P.field admissible P.endemic := by
   linarith
 
 theorem endemicGloballyStable : P.EndemicGloballyStable := by
-  have hE : 0 < P.E := (rates_valid hP hκ hR).E_pos
-  refine ⟨P.endemic, endemic_admissible hP hκ hR, Or.inl hE.ne', field_endemic hP hκ hR,
-    fun e h1 h2 h3 => ?_, stableIn_endemic hP hκ hR, fun u => tendsto_endemic hP hκ hR⟩
+  have hE : 0 < P.E := (rates_valid hP hR).E_pos
+  refine ⟨P.endemic, endemic_admissible hP hR, Or.inl hE.ne', field_endemic hP hR,
+    fun e h1 h2 h3 => ?_, stableIn_endemic hP hR, fun u => tendsto_endemic hP hR⟩
   exact tendsto_nhds_unique tendsto_const_nhds
-    (tendsto_endemic hP hκ hR (solves_const h3) h1 h2)
+    (tendsto_endemic hP hR (solves_const h3) h1 h2)
 
 end
 
