@@ -1,6 +1,6 @@
 # Empfängliche dürfen doppelt so schnell sterben
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **noch von keiner anderen Sitzung gelesen**. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Fortsetzung von `SATZ.md` (hier **[O]**, Sätze 1 bis 3) und `../hauptsatz/SATZ.md` (**[H]**). Modell und Bezeichnungen wie dort.
 
 ## 1. Ergebnis
@@ -24,15 +24,15 @@ q₁ = r − γτ = μI + γ(1 − τ) = μR + δ(1 − 1/τ) > 0 ,         q₂
 (Z)     a − τν  ≤  2 q₁ .
 ```
 
-q₁ ist die Rate, mit der eine Gruppe aus Infizierten und Immunen auf Dauer schrumpft, wenn sich niemand neu ansteckt. (K) aus [H] ist genau a − τν ≤ q₁. (Z) erlaubt also das Doppelte.
+q₁ ist die Rate, mit der eine Gruppe aus Infizierten und Immunen auf Dauer schrumpft, wenn jeder, der seine Immunität verliert, **sofort wieder angesteckt** wird und sonst niemand dazukommt: Aus y' = −ry + δz, z' = γy − ez folgt (y + τz)' = −q₁(y + τz). (K) aus [H] ist genau a − τν ≤ q₁. (Z) erlaubt also das Doppelte.
 
 **Satz 4.** Sei R0 > 1. Jede Stadt sei geschlossen, oder offen (alle Sterberaten > 0) mit (K), (B) oder (Z). Dann läuft jede Lösung, die mit Infektion startet, ins Gleichgewicht mit Infektion.
 
-*Aus Satz 4 folgt die einfache Fassung.* R0 ≤ 1 ist Satz 1 in [O], die Stabilität Satz 2 in [O]. Es bleibt (Z). In t = 1 ist γt² − (r − e)t − δ = μR − μI. Also ist τ ≥ 1 genau dann, wenn μR ≤ μI ist.
+*Aus Satz 4 folgt die einfache Fassung.* R0 ≤ 1 ist Satz 1 in [O], die Stabilität Satz 2 in [O]. Dass es genau ein Gleichgewicht mit Infektion gibt, steht in [H] (Schritt 5 und Abschnitt 5). Starts ohne Infektion laufen nach (x0, 0, z0) ([H], Ende von Abschnitt 4), und dieser Zustand ist bei R0 > 1 nicht stabil (aus Satz 4 wie in [H], Schritt 4). Es bleibt (Z). In t = 1 ist γt² − (r − e)t − δ = μR − μI. Also ist τ ≥ 1 genau dann, wenn μR ≤ μI ist.
 - τ ≥ 1: q₁ ≥ μR und a − τν ≤ μS ≤ 2μR ≤ 2q₁.
 - τ < 1: Dann ist μR > μI, also ν ≤ 2γ, und a − τν = μS + ν(1 − τ) ≤ 2μI + 2γ(1 − τ) = 2q₁. ∎
 
-**Was offen bleibt.** Städte mit a − τν > 2q₁, die auch (B) verletzen. Die 2 ist nicht scharf, siehe Abschnitt 6. Ganz ohne Schranke kann dieser Weg nicht gehen ([O], Abschnitt 6).
+**Was offen bleibt.** Städte mit a − τν > 2q₁, die auch (B) verletzen. Die 2 ist vermutlich nicht scharf (nur numerische Hinweise, nicht nachprüfbar, Abschnitt 6). Ganz ohne Schranke kann dieser Weg nicht gehen ([O], Abschnitt 6).
 
 ## 2. Die Funktion für eine Stadt
 
@@ -61,7 +61,7 @@ M ist der Wert, zu dem u strebt, solange x = x\* ist und P sich nicht ändert. N
 − (1 − 1/k) y₀ ≤ ω ≤ κ .          Außerdem  g_x p ≤ N  (das ist x ≤ P) .                                                (3)
 ```
 
-*Der Verlauf kommt in endlicher Zeit hinein.* Bliebe P immer darüber, dann fiele P monoton gegen μS/q₁, also P' → 0 und x → 0. Aber x' ≥ μS − (a + F)x mit beschränktem F hält x über einer positiven Schranke.
+*Der Verlauf kommt in endlicher Zeit hinein.* Der Verlauf ist beschränkt und die rechte Seite lokal Lipschitz, also sind auch die Ableitungen gleichmäßig stetig: Konvergiert eine Größe, geht ihre Ableitung gegen 0. Bliebe P immer darüber, dann fiele P monoton gegen μS/q₁, also P' → 0 und x → 0. Aber x' ≥ μS − (a + F)x mit beschränktem F hält x über einer positiven Schranke.
 Bliebe P immer darunter, dann stiege P monoton gegen μS/(kq₁), also P' → 0, x → P und y, z → 0. Dann geht auch z' → 0, also νx → 0, also ν = 0 und a = kq₁. Auch x' → 0, also xF → μS − ax → 0 und F_i → 0.
 Damit gehen alle y_j mit W_ij > 0 gegen 0, also auch y_j' → 0 und F_j → 0. Weil W irreduzibel ist, gehen so alle y gegen 0 und alle Städte gegen (x0, 0, z0). Mit c aus Satz 1 in [O] ist aber (Σ c_j y_j)' = Σ_j y_j [Σ_i c_i x_i W_ij g_ij(y_j)/y_j − c_j r_j], und die Klammern gehen gegen (R0 − 1)c_j r_j > 0. Die Summe würde also wachsen, Widerspruch.
 
@@ -198,17 +198,17 @@ In Städten mit (2) bleiben also x, y und u/M über positiven Schranken. M liegt
 |---|---|---|
 | `symbolic.py` | (1), (4), (7), (8) und die Umrechnung in 3(a) stimmen | falsche Fassung fällt auf |
 | `check.py steps` | F, die Schranken für den λ-Verlust, die Summen in Abschnitt 5 und E an den Stellen A und B: nie negativ (über 40 Mio. Punkte) | in `net` |
-| `check.py lines`: jede einzelne Abschätzung aus Abschnitt 5, Fall für Fall | nie verletzt (über 40 Mio. Punkte) | keine |
-| `check.py net`: V' direkt aus dem Modell, 1 bis 4 Städte mit (Z) ohne (K) | nie > 0 | V ohne das Glied mit ω²: oft > 0 |
+| `check.py lines`: die Abschätzungen aus Abschnitt 5, Fall für Fall, einzelne zusammengefasst | nie verletzt (über 40 Mio. Punkte) | keine |
+| `check.py net`: V' direkt aus dem Modell, 1 bis 4 Städte mit (Z) ohne (K) | nie > 0 | V ohne das Glied mit ω²: > 0 in 598 von 8.789 Netzen (7 %) |
 | `check.py sim`: Verläufe in solchen Netzen, darunter viele, in denen eine Stadt auch (B) verletzt | alle laufen ins Gleichgewicht | keine |
 
 Nicht geprüft: Netze, die (Z) mit geschlossenen Städten oder mit (K) oder (B) mischen. Auch Knicke in g.
 
-**Ist 2 die Grenze?** Nein. Mit ln M statt ω für ω < 0 in der Funktion hielt E ≥ 0 numerisch bis etwa k = 3. Eine freie Suche nach Funktionen ähnlicher Bauart fand welche bis mindestens k = 4 (`versuche/ohne-ordnung.md`, Punkt 6). Bei extremen Raten versagt jede Funktion dieser Art ([O], Abschnitt 6). Einen Beweis für k > 2 habe ich nicht.
+**Ist 2 die Grenze?** Vermutlich nicht, aber das stützt sich nur auf Gleitkomma-Suchen, deren Programme nicht abgelegt sind. Mit ln M statt ω für ω < 0 in der Funktion hielt E ≥ 0 numerisch bis etwa k = 3. Eine freie Suche nach Funktionen ähnlicher Bauart fand welche bis mindestens k = 4 (`versuche/ohne-ordnung.md`, Punkt 6). Bei extremen Raten versagt jede Funktion dieser Art ([O], Abschnitt 6). Einen Beweis für k > 2 habe ich nicht.
 
 ## 7. Schwache Stellen
 
 1. **Zuerst angreifen:** Abschnitt 3 (b), also dass drei Stellen genügen, und die Schranken (ii) und (iii) in Fall 2. Dann der Hilfssatz vor (8).
-2. Abschnitt 5 hat viele Fälle mit Zahlenschranken. `check.py lines` prüft die Zeilen an Zufallspunkten. Das findet grobe Fehler, ersetzt aber das Nachrechnen nicht.
+2. Abschnitt 5 hat viele Fälle mit Zahlenschranken. `check.py lines` prüft die Zeilen an Zufallspunkten, einige davon nur zusammengefasst. Das findet grobe Fehler, ersetzt aber das Nachrechnen nicht.
 3. Dass der Verlauf in endlicher Zeit in den Bereich (3) kommt, benutzt R0 > 1 und Irreduzibilität.
 4. Übernommen: Netzbilanz und Schluss aus [O], für Städte mit (K) und geschlossene Städte E ≥ 0 aus [H]. Bekannte Sätze wie in [O], Abschnitt 7.
