@@ -28,9 +28,10 @@ who are susceptible, in the first stage of the infection (in the paper: asymptom
 * `ν`: vaccination rate of the susceptible. `μ`: birth rate, equal to the death rate.
 
 **The assumptions** (`Rates.Valid`): `0 < α`, `0 < δI + μ`, and no rate is negative. The paper does
-not state the signs of the rates explicitly; this is our reading. The first two conditions exclude nothing that the conjecture is about: for `α = 0` there is no equilibrium
-with `0 < I`, and for `δI + μ = 0` the formula for `R0` divides by zero. For `ν = γ = μ = 0` it does so too.
-Division by zero gives `0` here, so `R0` is then `0`, and `conjecture15` says nothing.
+not state the signs of the rates explicitly; this is our reading. For `α = 0` there is no equilibrium
+with `0 < I`. For `δI + μ = 0`, and for `ν = γ = μ = 0`, the formula for `R0` divides by zero. In the last case `R0`
+is `0` here, and `conjecture15` says nothing. So `conjecture15` covers all nonnegative rates for which the formula is
+defined and exceeds `1` and an equilibrium with both stages of the infection can exist.
 
 **The results.**
 
@@ -52,7 +53,7 @@ all these starts are included in `conjecture15`. It says more in three ways:
 unlike in Lemma 9 of the paper, which places it in the interior.
 
 **What was known.** The paper treats the cases `γ = 0` (Theorem 11), `βA = βI` with `δA = δI` (Theorem 12) and
-`βA < δI` (Theorem 14; we could not verify one step of its printed proof, see
+`βA < δI` (Theorem 14; we could not verify how its proof applies a criterion, see
 `palomar-vermutung-15/EXPLAINER.md`). In a search up to 23 December 2026 we found neither a proof nor a counterexample for
 the general case, and a paper of December 2026 still calls it open. The search had gaps: two papers that may
 matter are known to us only from excerpts. So it is unknown whether the result is new. Sources and gaps are
@@ -62,7 +63,7 @@ listed in `palomar-vermutung-15/formalization.yaml`.
 `1 < R0`, and are in none of the three cases above.
 
 **What is not contained.** Several populations, deaths from the disease, rates that change with time, chance,
-the case `R0 ≤ 1` (the conjecture does not concern it), and any statement on how long the convergence takes.
+the long-term behaviour if `R0 ≤ 1` (the conjecture does not concern it), and any statement on how long the convergence takes.
 
 Both proofs are gaps in this file, on purpose. They are in `SolutionSAIRS.lean`. Statements and proofs were
 written by an AI model, and no mathematician has read them.

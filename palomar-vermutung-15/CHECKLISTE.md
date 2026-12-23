@@ -65,7 +65,8 @@ Beide stehen unter `related_formalizations`. **Vor der Einreichung noch einmal a
 - [x] Andere Sitzung hat `ChallengeSAIRS.lean` gegen das Original gelesen, dazu Texte und Prüfskripte.
 - [x] Cai, Sun 2024 gelesen (siehe Risiken).
 - [ ] Am Ende noch einmal: `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
-- [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8).
+- [x] Gegenlese durch Modelle einer anderen Familie (Protokoll, Abschnitt 8) am Stand `b92cf2b`: ChatGPT (Dot) hat Aussagen, Beweisweg und Texte gelesen, ohne Lean-Lauf (`pruefungen/gegenlesen-dot-vermutung-15.md`). Gemini 4 Neon hat nur die Metadaten gelesen (`pruefungen/gegenlesen-gemini-vermutung-15.md`). Befunde eingearbeitet.
+- [ ] Andere Sitzung liest die Fassung nach diesen Befunden nach.
 - [ ] GitHub-Prüfungen grün am Stand, der eingereicht wird.
 - [ ] Lean-Fenster von Palomar noch einmal nachsehen, am 23.12.: v4.37.0, v4.37.1, v4.38.0-rc2. Wir haben v4.37.1.
 
@@ -73,6 +74,6 @@ Einreichen und registrieren kann nur Justus.
 
 ## Größte Risiken
 
-- **Cai und Sun 2024** (doi 10.12677/pm.2024.145165, chinesisch), am 23.12. im Volltext angesehen: nimmt Vermutung 15 nicht vorweg. Dasselbe Modell mit Sättigung c > 0, aber global stabil bei R0 > 1 nur für γ = 0 (Satz 3 dort). Mit c = 0 wäre das Theorem 11 des Originals, also schon bekannt.
+- **Cai und Sun 2024** (doi 10.12677/pm.2024.145165, chinesisch), im Volltext gelesen: nimmt Vermutung 15 nicht vorweg. Dasselbe Modell mit Sättigung c > 0, Satz 3 behandelt nach unserer Lesart nur γ = 0. Den Beweis konnten wir nicht bestätigen, und der gedruckten Schwelle bei γ = 0 fehlt der Faktor μ/(μ + ν) (`pruefungen/gegenlesen-dot-vermutung-15.md`).
 - **Neuheit:** Li, Chen, Zhang 2024 und Essak, Boukanjime 2023 sind nur aus Auszügen bekannt. Der Text sagt das offen und behauptet keine Neuheit.
-- **Theorem 14 des Originals:** Nach unserer Lesart hat der gedruckte Beweis eine Lücke (`pruefungen/pr-073.md`). Außerhalb ist das nicht geprüft. Der Eintrag nennt den Einwand, sagt, dass er von uns stammt und nicht bestätigt ist, und dass er nur den Beweis trifft, nicht die Aussage.
+- **Theorem 14 des Originals:** Wir können nicht bestätigen, wie der Beweis das Kriterium anwendet (`pruefungen/gegenlesen-dot-vermutung-15.md`, genauer als `pruefungen/pr-073.md`). Kein Mensch hat das geprüft. Die Stelle ist in der arXiv-Fassung und in der Zeitschriftenfassung gleich (`literatur/`, Pull Request 134). Lu und Lu 2017 hat nur ChatGPT (Dot) gelesen. Der Eintrag nennt den Einwand, sagt, dass er von uns stammt und nicht bestätigt ist, und dass er nur den Beweis trifft, nicht die Aussage.

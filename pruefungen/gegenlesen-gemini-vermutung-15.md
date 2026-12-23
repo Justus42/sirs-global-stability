@@ -21,8 +21,8 @@ Zusammenfassung von Claude Opus 5.6, der Sitzung, die die Texte geschrieben hat.
 | „ohne `sorry`, nur Standardaxiome“ im Abstract | Stimmt inhaltlich, steht unter `status` | nicht übernommen, wie bei Eintrag 1, damit das Abstract nicht länger wird |
 | R0 schließt Impfung ein | Stimmt | Halbsatz ergänzt |
 | Hat `Rates.Valid` versteckte Bedingungen? | Nein: α > 0, δ_I + μ > 0, alle übrigen ≥ 0, sonst nichts | keine |
-| Einwand zu Theorem 14 zu hart | Stimmt, das Original von Lu und Lu ist nicht gelesen | „we could not verify“ statt „not sufficient“ und „not complete“, in allen drei Texten. Die Begründung bleibt genannt |
+| Einwand zu Theorem 14 zu hart | Stimmt, das Original von Lu und Lu ist nicht gelesen | „we could not verify“ statt „not sufficient“ und „not complete“. Danach nach Dots Bericht neu gefasst (`gegenlesen-dot-vermutung-15.md`) |
 | Nyamoradi u. a. ohne „in our reading“ und ohne Lesestand | Stimmt. Der Volltext wurde gelesen (`literatur/2026-12-22_vermutung-15.md`, 3.1) | ergänzt |
-| „no model of another family has read this entry“ | Stimmt nicht mehr | jetzt: keines hat die Lean-Dateien oder die Beweise gelesen. **Nach der Gegenlese durch ChatGPT (Dot) neu fassen** |
+| „no model of another family has read this entry“ | Stimmt nicht mehr | jetzt: keines hat die Lean-Dateien oder die Beweise gelesen. Nach der Gegenlese durch ChatGPT (Dot) noch einmal neu gefasst |
 | Sprache: „initial state“, „from December 2026“, „that is,“, „multi-city“, „alongside“, „same symbols“, „arXiv:2109.05122v1“, „not independently confirmed“ | Geschmack oder Verbesserung | übernommen |
 | Sprache: „set the goals and makes the publication decision“ | Den Text über Justus hat er selbst freigegeben | nicht übernommen |

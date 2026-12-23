@@ -34,9 +34,10 @@ interior of the set of admissible states. No further condition is named, and the
 
 ## What is proved
 
-Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper does not state the signs explicitly. The first two
-take nothing away from the conjecture: for *α = 0* there is no equilibrium with *I > 0*, and for *δ_I + μ = 0* the formula for *R₀* divides by
-zero. It also does so for *ν = γ = μ = 0*. Lean then sets *R₀* to 0, and the second result says nothing about that case. Admissible states have nonnegative fractions with sum 1.
+Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper does not state the signs explicitly. For *α = 0*
+there is no equilibrium with *I > 0*. For *δ_I + μ = 0*, and for *ν = γ = μ = 0*, the formula for *R₀* divides by zero; in the last case Lean sets *R₀*
+to 0, and the second result below says nothing. So it covers all nonnegative rates for which the formula is defined and exceeds 1 and an equilibrium
+with both stages of the infection can exist. Admissible states have nonnegative fractions with sum 1.
 
 1. `SAIRS.solutions`: every admissible start has exactly one solution for *t ≥ 0*, and it stays admissible.
 2. `SAIRS.conjecture15`: if *R₀ > 1*, there is exactly one admissible equilibrium with infection. It is stable: solutions that
@@ -57,29 +58,33 @@ The statements use four functions of time and the letters of the paper. They are
 
 | Case, always for *R₀ > 1* | Source |
 |---|---|
-| *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025; stated with saturated infection rates by Cai and Sun 2024 |
+| *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025; with saturated infection rates stated by Cai and Sun 2024, whose proof we could not verify |
 | *β_A = β_I* and *δ_A = δ_I* | Theorem 12 of the paper |
-| *β_A < δ_I* | Theorem 14 of the paper; we could not verify one step of its proof, see below |
+| *β_A < δ_I* | Theorem 14 of the paper; we could not verify how its proof applies a criterion, see below |
 | *β_A = δ_A = ν = 0*, a latent period instead of a first infectious stage | Lu and Lu 2017, according to the abstract; the full text was not available to us |
 | *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; in our reading their printed hypotheses do not cover infection proportional to *SA* and *SI* |
 | deaths from the disease and treatment in addition | Essak and Boukanjime 2023, "under certain conditions" that we do not know |
 | *α > 0*, *δ_I + μ > 0*, all others *≥ 0* | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
 
-**What we could not verify in the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). In the form
-quoted there, it asks that certain time averages are negative for each row of a matrix separately. We could not verify that
-this is enough, because different rows can be decisive at different times. By our own calculation there is an example that satisfies the
-criterion as quoted but is not globally stable, and in the proof of Theorem 14 the rows do contain different terms. Details, in German: [`pruefungen/pr-073.md`](../pruefungen/pr-073.md), section 3.
-This remark is our own. It comes from an AI model, it has not been independently confirmed, and we have not contacted the authors.
-We read the arXiv version, not the printed one, and could not read Lu and Lu, where a further assumption may be stated. The remark concerns
-the proof, not the statement: for the rates allowed here, the statement of Theorem 14 is a special case of `SAIRS.conjecture15`, which does not use the criterion.
+**What we could not verify in the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). Its condition (H4),
+as quoted in the paper, asks for one matrix *C(t)* that serves all starting points at once and whose row sums have negative time averages. The
+proof bounds each row by a function that contains terms such as *R'/R* and *S'/S* and therefore depends on the solution. It shows
+that each of these functions has a negative time average, but we do not see a common bound for all starting points. Separate negative averages of the rows do
+not ensure decay in general, because different rows can be decisive at different times. A linear system that switches between two matrices shows this.
+Details, in German: [`pruefungen/gegenlesen-dot-vermutung-15.md`](../pruefungen/gegenlesen-dot-vermutung-15.md).
+
+This remark concerns the proof, not the theorem. For the rates allowed here, the statement of Theorem 14 is a special case of
+`SAIRS.conjecture15`, which does not use the criterion. We found the same step in the arXiv version and in the published article. We could not read
+Lu and Lu; only ChatGPT (Dot) did, for its review. No human has checked the remark, and we have not contacted the authors.
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
 Scholar. Two papers that may matter are known to us only from excerpts: Essak and Boukanjime (2023), and Li, Chen and Zhang (2024), who
 cite the paper and treat two epidemic models that we could not identify. Cai and Sun (2024) study the same model with saturated infection
-rates. In our reading they prove global stability of the equilibrium with infection only for *γ = 0*. Their Theorem 3 refers to "model (3)", the
+rates. In our reading, the global stability of the equilibrium with infection that they state concerns only *γ = 0*. Their Theorem 3 refers to "model (3)", the
 equations with loss of immunity, and their abstract does not mention the restriction. But the section with this theorem introduces
-*γ = 0* as a simplification, the proof uses the equations without loss of immunity, and the conclusion speaks of the simplified model.
+*γ = 0* as a simplification, the proof uses the equations without loss of immunity, and the conclusion speaks of the simplified model. We could not verify that proof: a weight of the Lyapunov function depends on *I* but is
+differentiated like a constant. The formula for *R₀* printed there for *γ = 0* also lacks the factor *μ/(μ + ν)*, which their general formula (Lemma 1) contains.
 
 **Other work in Lean.** An open [pull request](https://github.com/facebookresearch/atlas-lean/pull/33137) in the project atlas-lean
 formalizes the same model, with existence of solutions and the equilibria. It lists Theorems 11, 12 and 14 as goals without proof, and says that
@@ -93,8 +98,8 @@ Conjecture 15 is not one of them (seen on 23 December 2026). We did not use it.
 This describes the proof in [`lean/SIRS/VaccinatedStages/`](../lean/SIRS/VaccinatedStages/). It uses other letters: *x, a, y, z* for
 *S, A, I, R*; *κ, γ* for *δ_A, δ_I*; *δ* for *γ*. [`SolutionSAIRS.lean`](../lean/SolutionSAIRS.lean) translates. Here we keep the letters of the paper.
 
-**Preparation** (`Dynamics.lean`, `Main.lean`). Solutions exist, are unique and stay admissible. If the infection is present at the start,
-*S*, *A* and *I* are positive afterwards. From some time on, *S* is below its value without infection. Deaths are added to
+**Preparation** (`Dynamics.lean`, `Main.lean`). Solutions exist, are unique and stay admissible. If somebody can infect others at the start
+in the sense above and *R₀ > 1*, *S*, *A* and *I* are positive afterwards. From some time on, *S* is below its value without infection. Deaths are added to
 the rates of recovery and vaccination, and all quantities are divided by their values at the equilibrium.
 
 **It is enough to follow *S*** (`Ratios.lean`). If *S* converges to its equilibrium value, *A* and *I* do as well. The same holds for
@@ -135,7 +140,7 @@ or return to a fixed distance again and again. The same Lyapunov functions give 
 
 - One population. For several connected populations the question is not settled here.
 - No deaths from the disease, no seasons, no changing behaviour, no chance.
-- The case *R₀ ≤ 1* is not treated, and the conjecture does not concern it. The paper treats *R₀ < 1* (Theorem 5), and *R₀ = 1* only
+- For *R₀ ≤ 1* only the first result holds. Nothing is said about where solutions go then, and the conjecture does not concern it. The paper treats *R₀ < 1* (Theorem 5), and *R₀ = 1* only
   without vaccination (Theorem 16).
 - Nothing is said about how long the settling takes or how large the waves before are. The theorem gives no advice on any
   measure, and in particular none on vaccination.
@@ -151,6 +156,8 @@ The main work was done by an AI model.
   and decides on publication. No idea for a proof came from him.
 
 Gemini 4 Neon (Google, setting high) has read the metadata of this entry, but neither the Lean files nor the proofs nor the cited papers.
+ChatGPT (OpenAI, Dot; model version not verified) has compared the statements with both versions of the paper, read the proof on paper and the route of the Lean
+proof, recalculated central steps and found no error in them. It could not run Lean.
 
 ## References
 
@@ -158,8 +165,8 @@ Gemini 4 Neon (Google, setting high) has read the metadata of this entry, but ne
 - A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Anal. Real World Appl. (2023), 103887](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
 - J. Li, Y. Chen, F. Zhang. *An improved algebraic approach to proving global stability of autonomous polynomial differential systems with applications to epidemic models.* [J. Math. Anal. Appl. (2024), 128564](https://doi.org/10.1016/j.jmaa.2024.128564). Abstract and excerpts only.
 - A. J. El Bechir, Y. Mohamed, S. Didi. *Stability and Bifurcation of a SAIR Model with Case-Driven Behavior.* [Mathematics 14 (2026), 4516](https://doi.org/10.3390/math14234516). Read in parts.
-- J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. The model and the part on the equilibrium with infection were read.
+- J. Cai, F. Sun. *Qualitative analysis of the SAIRS infectious disease model with saturated incidence.* [Pure Mathematics 14 (2024), 92–103](https://doi.org/10.12677/pm.2024.145165). In Chinese. Read.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
 - D. J. D. Earn, C. C. McCluskey. *Global stability of epidemic models with uniform susceptibility.* [PNAS 122 (2025), e2510156122](https://doi.org/10.1073/pnas.2510156122), [arXiv:2512.11003](https://arxiv.org/abs/2512.11003). Read in parts.
-- G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only.
+- G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only; read in full by ChatGPT (Dot) for its review.
 - B. S. Goh. *Global stability in many-species systems.* [American Naturalist 111 (1977), 135–143](https://doi.org/10.1086/283144).

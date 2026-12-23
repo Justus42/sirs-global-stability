@@ -268,7 +268,7 @@ def Conjecture15 : Prop :=
   ∀ P : Params, P.Valid → P.HasSolutions ∧ (1 < P.R0 → P.EndemicGloballyStable)
 ```
 
-Bei δ = μ = 0 ist x₀ = 0 (auch bei ν = 0, weil Lean 0/0 = 0 setzt), also R0 = 0, und die Aussage ist dort leer. Eine Zusatzbedingung ist nicht nötig. Das ist kürzer als die jetzige Aussage und braucht in der Challenge-Datei nicht mehr Platz.
+Bei δ = μ = 0 ist x₀ = 0 (auch bei ν = 0, weil Lean 0/0 = 0 setzt), also R0 = 0, und der Teil zu R0 > 1 ist dort leer. Eine Zusatzbedingung ist nicht nötig. Das ist kürzer als die jetzige Aussage und braucht in der Challenge-Datei nicht mehr Platz.
 
 Der Beweis teilt sich nach der Tabelle in Abschnitt 1. Schnittstelle ist `Rates.Good`, dort sind die Geburten schon eingerechnet: x' = A(X₀ − x) − δ(a + y) − J. Das deckt δ = 0 ohne Umbau ab, sobald `Rates.Valid` δ ≥ 0 erlaubt.
 

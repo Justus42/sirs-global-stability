@@ -1,0 +1,6 @@
+Exakt: Summenbilanz, 4 Gleichgewichtsbedingungen, Normierung.
+Beispiel R0 = 40300/28237 Randfall R*=0: [Fraction(1, 4), Fraction(3, 8), Fraction(3, 8), 0]
+Exakt: beide gain-Ausdrücke und Ableitung lebenslange Immunität.
+Exakt: QuickFast-Speicherableitung.
+Stichprobe, keine Zertifizierung: {'fast-disc': 9888, 'fast-low': 6603, 'fast-u': 13183, 'small': 3963, 'tilt-far-0.3888888888888889': 22, 'tilt-far-0.4444444444444444': 39, 'tilt-far-0.5': 3534, 'tilt-high': 41437, 'tilt-low': 41331}
+Verletzungen relative Toleranz 1e-8: 0 max Residuum: 1.0563363014805406e-16
