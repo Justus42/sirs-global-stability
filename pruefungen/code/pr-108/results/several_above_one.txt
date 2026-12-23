@@ -1,0 +1,18 @@
+two groups: numerator of H has degree 2 in Phi, value at 0: R1*m1 + R2*m2 - m1 - m2 ; all terms at 1 negative: True
+  so for R0 > 1 exactly one root in (0, 1)
+three groups, R0 > 1, 1/gamma 30 d, same, immunity 0.5 y: ['8.81%', '8.78%', '8.80%', '8.79%'] first round ['15.12%', '11.48%', '13.15%', '11.53%']
+     fatality [0.0878 0.0878 0.0011] R [3.483 0.68  2.063] m [0.00878 0.77636 0.21486] R0 1.00167 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, same, immunity 2 y: ['24.93%', '24.97%', '24.92%', '24.93%'] first round ['36.96%', '30.84%', '27.14%', '40.12%']
+     fatality [0.2492 0.2492 0.0017] R [3.701 0.694 2.009] m [0.00767 0.77587 0.21646] R0 1.00165 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, same, immunity 10 y: ['58.73%', '58.75%', '58.77%', '58.79%'] first round ['70.25%', '71.20%', '68.33%', '63.50%']
+     fatality [0.5873 0.004  0.5873] R [3.574 2.168 0.662] m [0.00851 0.20898 0.78251] R0 1.00163 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, same, immunity 50 y: ['82.82%', '82.77%', '82.68%', '82.80%'] first round ['87.67%', '87.10%', '89.75%', '88.10%']
+     fatality [0.8268 0.0068 0.7638] R [0.629 2.453 4.439] m [0.80363 0.18905 0.00732] R0 1.00166 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, differ, immunity 0.5 y: ['1.34%', '1.33%', '1.30%', '1.32%'] first round ['2.83%', '9.34%', '9.64%', '6.67%']
+     fatality [0.013  0.0001 0.0019] R [0.534 2.487 5.779] m [0.77182 0.21983 0.00834] R0 1.00672 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, differ, immunity 2 y: ['3.48%', '3.47%', '3.46%', '3.48%'] first round ['8.55%', '17.13%', '15.89%', '25.30%']
+     fatality [0.0346 0.0006 0.0059] R [0.426 3.171 5.312] m [0.79657 0.19018 0.01325] R0 1.01253 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, differ, immunity 10 y: ['11.32%', '11.00%', '11.17%', '11.35%'] first round ['38.46%', '48.65%', '60.66%', '25.15%']
+     fatality [0.11   0.11   0.0069] R [6.536 0.399 2.306] m [0.00771 0.69987 0.29242] R0 1.00385 sign changes of H in (0,1): 3
+three groups, R0 > 1, 1/gamma 30 d, differ, immunity 50 y: ['35.07%', '35.12%', '34.21%', '34.91%'] first round ['62.02%', '74.16%', '78.38%', '70.73%']
+     fatality [0.3421 0.0154 0.3421] R [0.377 2.914 4.374] m [0.75963 0.22789 0.01248] R0 1.00485 sign changes of H in (0,1): 3
