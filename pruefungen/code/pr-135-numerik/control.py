@@ -11,7 +11,8 @@ import sys
 import mpmath as mp
 import numpy as np
 
-from fourier import LD, Pair, Problem, initial, solve
+from common import BUILD
+from fourier import LD, Pair, Problem, digits, initial, resample, solve
 from model import conditions, load
 
 path, N, maxsteps = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
@@ -59,7 +60,7 @@ report(0, lam, T, a, b, pair)
 w = np.concatenate([np.full(2 * N, 1 / (2 * N)), [1.0], [1.0]])  # weights of the arclength
 tangent = None
 ds = 0.02
-k = fails = 0
+k = fails = found = 0
 while k < maxsteps:
     def system(u, lam):
         prob = Problem(pair_at(lam), N)
@@ -105,9 +106,21 @@ while k < maxsteps:
         print(f"    fold of the branch near factor {np.exp(X[-1]):.8g}")
     tangent = t
     u, lam = X[:-1], X[-1]
+    if (lam0 := X0[-1]) * lam < 0 and k > 1:  # the branch passes the original rates again
+        c = lam0 / (lam0 - lam)
+        ui = X0[:-1] + c * (u - X0[:-1])
+        a, b, T, hist = solve(pair_at(0.0), ui[:N].astype(LD), ui[N:2 * N].astype(LD), LD(ui[2 * N]), verbose=False)
+        for N2 in (2 * N, 4 * N):
+            a, b, T, hist = solve(pair_at(0.0), resample(a, N2), resample(b, N2), T, verbose=False)
+        found += 1
+        np.savez(f"{BUILD}/branch_{path}_{found}.npz", a=a, b=b, T=T)
+        print(f"    wave {found + 1} at the ORIGINAL rates: period {digits(T)}, last Newton step {hist[-1][1]:.1e}, N={N2}")
     h = report(k, lam, u[2 * N], u[:N].astype(LD), u[N:2 * N].astype(LD), pair_at(lam))
     if h < 0.02:
         print("the wave has shrunk into the equilibrium")
+        break
+    if lam < np.log(0.7) and found:
+        print("the branch runs on away from (Z), stopped")
         break
     if it <= 3:
         ds = min(ds * 1.5, 0.3)
