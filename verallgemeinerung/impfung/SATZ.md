@@ -23,6 +23,8 @@ Alles gilt für beliebig viele Städte mit beliebigen, verschiedenen Raten.
 
 **Nachtrag, nur für eine Stadt:** Für κ ≥ γ gilt das Ergebnis inzwischen bei allen Raten mit α, δ, γ + μ > 0, für κ < γ in weiteren Teilbereichen (behauptet). Was noch offen ist, steht in `verallgemeinerung/vermutung-15-schwelle/STAND.md`. Das geht den Angaben „offen“ in Abschnitt 2 und 7 vor.
 
+**Nachtrag 23.12.2026:** Für beliebig viele Städte gilt das Ergebnis inzwischen bei κ ≤ γ für alle Raten, also auch für SEIRS mit Impfung, und bei δ = 0 für jedes κ, siehe `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet).
+
 β_A ist die Ansteckungsrate des ersten Stadiums bei einer Stadt. Bei SEIRS ist sie 0, also immer kleiner als γ.
 
 Außerdem, für alle diese Modelle ohne Zusatzbedingung: Bei **R0 ≤ 1 stirbt die Infektion aus**. In SAIRS und SEIRS ist das Gleichgewicht **stabil gegen kleine Störungen**. Ein Gegenbeispiel durch

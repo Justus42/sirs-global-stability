@@ -23,8 +23,11 @@ def network(rng, n, L):
     J = A * (1 - x) / (1 + de * (1 / r + al / (r * ga)))
     a, y = J / r, al * J / (r * ga)
     W = np.exp(rng.uniform(-3, 3, (n, 2 * n)))
-    if rng.random() < 0.3:
+    which = rng.random()
+    if which < 0.3:
         W[:, n:] = 0                               # only the first stage infects
+    elif which > 0.8:
+        W[:, :n] = 0                               # only the second stage infects
     W *= (J / x / (W @ np.r_[a, y]))[:, None]
     return dict(n=n, al=al, ka=ka, ga=ga, de=de, nu=nu, A=A, r=r, x=x, a=a, y=y, J=J, W=W)
 

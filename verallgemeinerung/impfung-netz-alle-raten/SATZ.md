@@ -1,6 +1,7 @@
 # Zwei Infektionsstadien mit Impfung auf mehreren Städten: κ ≤ γ und lebenslange Immunität, alle Raten
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von keiner zweiten Sitzung und keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht neu gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine zweite Sitzung desselben KI-Modells hat ihn am Stand `2c18663` geprüft und keine Lücke gefunden (`pruefungen/pr-166.md`, Änderungen seither in Abschnitt 12), kein Mathematiker.
+Neuheit: für δ = 0 bei gleichen Raten **bekannt** (Abschnitt 1), sonst **unbekannt**, nicht neu gesucht.
 Vorgänger: **[L]** = `verallgemeinerung/impfung-netz-langsam/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`. Was der Beweis daraus benutzt, steht mit Fundstelle dabei.
 
 ## 1. Antwort
@@ -8,11 +9,14 @@ Vorgänger: **[L]** = `verallgemeinerung/impfung-netz-langsam/SATZ.md`, **[N]** 
 Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Stadien (SAIRS) bei R0 > 1 jeder Verlauf mit Infizierten ins Gleichgewicht, ohne die Bedingungen (d) und (e) aus [L]?
 
 **Ja, wenn man in jeder Stadt aus dem zweiten Stadium mindestens so schnell genest wie aus dem ersten (κ ≤ γ). Dauer der Immunität, Impfrate und R0 sind beliebig. (d), (e) und die älteren Zeilen für κ ≤ γ entfallen.**
-**Bei lebenslanger Immunität (δ = 0) gilt es auch für κ > γ.** Offen bleibt hier: κ > γ mit nachlassender Immunität, soweit [N] das nicht abdeckt.
+**Bei lebenslanger Immunität (δ = 0) gilt es auch für κ > γ.** Dieser Teil ist im Kern **nicht neu**: Ottaviano, Sensi, Sottile, arXiv 2202.02993v2, Theorem 14, beweisen ihn, wenn α, κ und γ in allen Städten gleich sind, ohne Bedingung an κ und γ. Impfrate, Geburtenrate und Ansteckungsraten dürfen dort je Stadt verschieden sein.
+Hier kommt nur dazu, dass auch α, κ und γ je Stadt verschieden sein dürfen (der Beweis dort geht dafür nach Lesart des Prüfers genauso), dass Städte mit und ohne lebenslange Immunität im selben Netz liegen dürfen und dass Neugeborene geimpft werden dürfen.
+
+Offen bleibt hier: κ > γ mit nachlassender Immunität, soweit [N] das nicht abdeckt.
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle.
 
-**Was neu ist gegenüber [L]:** (1) Das logarithmische Glied L bekommt θ = γ/r statt min(1, γ/r) und unterhalb einer Schwelle eine Tangente. Das ist die größte Reserve, die eine Funktion von e/v allein liefern kann.
+**Was gegenüber [L] dazukommt:** (1) Das logarithmische Glied L bekommt θ = γ/r statt min(1, γ/r) und unterhalb einer Schwelle eine Tangente. Oberhalb der Schwelle ist das die größte Reserve, die eine Funktion von e/v allein liefern kann. Darunter gäbe eine kleinere Schwelle mehr, gebraucht wird das nicht.
 (2) Der Verlust, den [L] mit einer Bedingung an δ abfing, ist dadurch höchstens gNΘ, für alle Raten. (3) Für mehr Immune als im Gleichgewicht nimmt man eine andere Steigung g, die für ν ≤ Γ beschränkt bleibt.
 
 ## 2. Satz
@@ -105,6 +109,7 @@ F := h(1/s) + (u/s) D − g z' + E(θT) ≥ 0 .                                 
 **Q = 0:** F = h(1/s) + nu²/s + E(θT).
 
 **Q < 0:** Das ist [L], Abschnitt 6 und 7 (Lemma 2, 3 und 4 dort). Dort wird nur κ ≤ γ gebraucht, keine Bedingung an δ. Die Reserve kommt dort nur in Lemma 2 vor: für T ≤ 0 nur als Zahl ≥ 0, für T > 0 als h(1 + θ₀T) mit θ₀ = min(1, γ/r) ≥ a*. Hier steht h(1 + θT) mit θ = γa* ≥ a* da, und nur θ ≥ a* wird benutzt.
+Lemma 4 dort ist nur für bq < 1 formuliert (q = −Q/z*, wie in [L]). An der Sprungstelle Q = −1/δ, also bq = 1, gilt sein Beweis für den Wert g = cQ/z wörtlich, denn benutzt wird nur nq ≤ ζ = 1 − q, und dort ist nq = ζ.
 
 **Q > 0:** Abschnitt 7.
 
@@ -205,7 +210,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 30 Sekunden
 |---|---|---|---|
 | `identities.py` | (1), θ ≤ γ − 1 + κ, (6), (7), die Endpunkte in Schritt 3, Lemma 1, exakt | stimmt | ein falsches Vorzeichen fällt auf |
 | `inequality.py` | F ≥ 0 für κ ≤ γ in 22,7 Millionen Zuständen, Raten bis e^±8, P bis e^(−16), auch Q < 0 | nie verletzt | g = 0, halbes g, ohne L, altes L: jedes Mal verletzt, beim alten L nur 351 von 3,8 Millionen |
-| `network.py` | V' ≤ 0, aus dem Modell und den Ableitungen von V in den alten Raten, 800 Netze, 1 bis 4 Städte, auch mit δ = 0 und κ > γ | nie positiv | ohne S: 242 von 800 Netzen positiv. Ohne L: 12 von 800, **schwache Kontrolle** |
+| `network.py` | V' ≤ 0, aus dem Modell und den Ableitungen von V in den alten Raten, 800 Netze, 1 bis 4 Städte, auch mit δ = 0 und κ > γ und mit nur einem ansteckenden Stadium | nie positiv | ohne S: 240 von 800 Netzen positiv. Ohne L: 12 von 800, **schwache Kontrolle** |
 | `network.py` | 120 simulierte Netze | alle am Ende im Gleichgewicht | keine |
 
 ## 10. Was offen bleibt
@@ -215,6 +220,17 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 30 Sekunden
 
 ## 11. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis gelesen.** Am heikelsten: Lemma 2 (auch für θ > 1), der Übergang zu (5), Schritt 3 (ii) und ob [L], Abschnitt 6 und 7, wirklich nichts über δ voraussetzt.
+1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft**, kein Mathematiker. Am heikelsten: Lemma 2 (auch für θ > 1), der Übergang zu (5), Schritt 3 (ii) und ob [L], Abschnitt 6 und 7, wirklich nichts über δ voraussetzt.
 2. Der Teil für Q < 0 steht nicht hier, sondern in [L]. Er ist dort von einer zweiten Sitzung geprüft (`pruefungen/pr-153.md`).
 3. δ = 0 im Netz: Die benutzten Stellen aus [I] und [N] sind dort für δ > 0 formuliert. Warum sie auch für δ = 0 gelten, steht in Abschnitt 8.
+
+## 12. Änderungen
+
+**Seit dem geprüften Stand `2c18663`** (Befunde aus `pruefungen/pr-166.md`, Abschnitt 2). Satz und Beweis sind gleich geblieben.
+
+- Befund 1, Abschnitt 1: Theorem 14 aus arXiv 2202.02993v2 ist genannt, der Fall δ = 0 erscheint nicht mehr als neu. Am Original nachgelesen.
+- Befund 2, Abschnitt 1: „größte Reserve“ gilt nur oberhalb der Schwelle.
+- Befund 3, Abschnitt 6: Halbsatz zur Sprungstelle Q = −1/δ.
+- Befund 4, `network.py`: auch Netze, in denen nur das zweite Stadium ansteckt. Neue Ausgaben, neue Zahlen in Abschnitt 9.
+- Befund 5: Hinweis auf diesen Satz in [L], [N] und [I], dort sonst nichts geändert.
+- Kopf und Abschnitt 11: Prüfstand.

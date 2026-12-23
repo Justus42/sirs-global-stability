@@ -12,6 +12,8 @@ Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Sta
 
 **Ja, wenn man aus dem zweiten Stadium mindestens so schnell genest wie aus dem ersten (κ ≤ γ) und die Immunität nicht zu kurz ist. Dann für jede Impfrate, auch beliebig kleine. Bei langsamer Impfung (ν + μ ≤ Γ) darf die Immunität oft auch viel kürzer sein, siehe (e). Für den Rest ist es offen, ein Gegenbeispiel wurde nicht gefunden.**
 
+**Nachtrag 23.12.2026:** Für κ ≤ γ entfallen (d) und (e) nach `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet). Offen ist danach nur noch κ > γ mit δ > 0 (Abschnitt 11, Punkt 2).
+
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle. Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), 1/Γ ist die mittlere Dauer der Infektion.
 
 > **(d)**  κ ≤ γ,  δ(γ − κ) ≤ Γ · min(α + κ + μ, γ + μ),  und falls ν + μ > Γ ist, zusätzlich δ ≤ Γ.
@@ -360,7 +362,7 @@ Die kleinsten Werte liegen am Rand der zugelassenen Raten (Faktor bis e^±5). Be
 
 Für mehrere Städte:
 
-1. **κ ≤ γ mit sehr kurzer Immunität,** soweit keine Zeile aus [N] greift. Genau sind das zwei Bereiche, Λ wie in Abschnitt 1:
+1. **κ ≤ γ mit sehr kurzer Immunität,** soweit keine Zeile aus [N] greift. (Nachtrag: erledigt durch `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet).) Genau sind das zwei Bereiche, Λ wie in Abschnitt 1:
    - **ν + μ ≤ Γ und (e) verletzt.** Dann ist immer Λ > 1, also δ(γ − κ) > Γ · min(α + κ + μ, γ + μ). Ist γ ≤ α + κ, dann ist außerdem x* > 1/2 und δ > Γ. Es geht also um kurze Immunität bei schwacher Durchseuchung, oder um ein erstes Stadium, das im Mittel länger dauert als das zweite.
    - **ν + μ > Γ und (δ > Γ oder Λ > 1).** Hier ist nichts Neues dazugekommen.
 
