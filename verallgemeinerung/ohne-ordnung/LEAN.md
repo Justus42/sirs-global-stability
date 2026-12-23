@@ -1,8 +1,10 @@
 # Schwellensatz ohne Ordnung der Sterberaten: Lean
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Eine unabhängige Sitzung hat die Aussage noch nicht gelesen, ein Mathematiker auch nicht. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Kein Mathematiker hat das gelesen.
+Eine andere Sitzung (gleiches Modell) hat Aussage und Bau am Stand `2e988b5` geprüft und bestanden: `pruefungen/pr-114.md` (Pull Request 115). Danach ist nur dieser Text geändert, nach ihren Befunden. „Geprüft“ gilt laut Protokoll erst, wenn auch die GitHub-Prüfungen grün sind.
+Neuheit: **nicht belegt**. Eine Literatursuche steht in `literatur/2026-12-22_ohne-ordnung.md` (Pull Request 104): Satz 1 und Satz 3 für Netze nicht gefunden, Satz 2 zum Teil bekannt, für eine Stadt ist mehr bekannt. Vier ältere Arbeiten waren für diese Notiz nicht im Volltext gelesen.
 
-Handbeweis: `SATZ.md` in diesem Ordner (Pull Request 102). Modell und R0 sind die von `lean/SIRS/Unified/Statement.lean`, unverändert.
+Handbeweis: `SATZ.md` in diesem Ordner. Die Datei kommt erst mit Pull Request 102, der deshalb vor oder mit diesem gemergt werden sollte. Modell und R0 sind die von `lean/SIRS/Unified/Statement.lean`, unverändert.
 
 **Zum Prüfen genügt** `lean/SIRS/Unordered/Statement.lean`, dazu die Definitionen aus `lean/SIRS/Unified/Statement.lean`. Name des Satzes: `SIRS.Unified.Unordered.thresholdTheorem`.
 
@@ -32,8 +34,8 @@ Ebenfalls in Lean:
 
 ## Unterschiede zum Handbeweis
 
-- **Eine Lücke im Handbeweis ist beim Formalisieren nicht aufgefallen.** Das ersetzt keine Prüfung, denn der Weg ist an einer Stelle ein anderer:
-- Der Handbeweis führt Hilfsgrößen ξ und einen abklingenden Rest ω ein. Lean benutzt stattdessen eine quadratische Funktion von x, x + y und z selbst (`Quadratic.lean`), mit demselben ε. Damit ist V eine Funktion des Zustands, und ω, θ(t) und die Aussage (L) entfallen.
+- **Beim Formalisieren ist keine Lücke im Handbeweis aufgefallen.** Das ersetzt keine Prüfung des Handbeweises, denn der Weg ist an einer Stelle ein anderer:
+- Der Handbeweis führt Hilfsgrößen ξ und einen abklingenden Rest ω ein. Lean benutzt stattdessen eine quadratische Funktion von x, x + y und z selbst (`Quadratic.lean`), und zwar für jedes E echt kleiner als das ε des Handbeweises. Das genügt, weil (B) aus strengen Ungleichungen besteht (`BoundB.exists_lt`). In der Aussage steht ε selbst. Damit ist V eine Funktion des Zustands, und ω, θ(t) und die Aussage (L) entfallen.
 - Das Glied U(x) für (B) ist etwas geglättet, damit es keinen Knick hat.
 - Satz 1 steht in Lean nur für sättigende g_ij. Der Handbeweis braucht dafür nur 0 ≤ g(y) ≤ y.
 - Eindeutigkeit und Instabilität sind direkt bewiesen, ohne (K) (`Threshold.lean`).
