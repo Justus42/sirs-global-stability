@@ -8,7 +8,15 @@ Eine dritte hat die Änderungen seit `abf0438` am Stand `6f201be` geprüft (Pull
 2. Ergänzte Begründungen nach seinen Befunden: ρ > 0 und ℓ < 1 in Fall IIa, w in geschlossenen Städten, die Tabelle zum größten Glied in Abschnitt 4, die Eindeutigkeit ohne (K) in Abschnitt 5.
 3. Einschränkungen im Text (Abschnitte 1, 2 und 6).
 
-**Danach ergänzt und von niemandem gegengelesen:** das Schlussargument am Ende von Abschnitt 4 (ab „Schluss“), nach Befund 2 aus Pull Request 72. In Lean ist dieser Schritt bewiesen (`extinction`).
+Eine vierte Gegenlese, von außerhalb des Projekts, hat den Beweis am Stand `ae923bb` nachgerechnet, auch das Schlussargument in Abschnitt 4 (`pruefungen/gegenlesen-hauptsatz.md`). Sie fand keinen Fehler, aber Lücken in der Darstellung.
+
+**Danach geändert** nach diesen Befunden und von einer fünften Sitzung am Stand `27a0d91` geprüft (`pruefungen/pr-093-handbeweis.md`, bestanden). Der Satz ist inhaltlich gleich, neu ist die Ausführung:
+- Abschnitt 2: Voraussetzungen 1 und 4 genauer, dazu g(y) ≤ y und g(y) > 0; Definition von „zulässig“, „mit Infektion“ und „stabil“; Starts ohne Infektion im Satz; „hinreichende“ statt „schwächste“ Bedingung (K).
+- Abschnitt 2, „Vorbereitungen“ (a) bis (d): neu ausgeschrieben.
+- Abschnitt 3: geschlossene Städte als eigener Fall vor Fall I und II; in den Fällen IIa, IIb und IIc die Gewichte w und die Gründe für ρ > 0; der Gleichheitsfall; Schritt 3 nur für offene Städte; Schritt 4 ausgeschrieben; Schritt 5 ergänzt.
+- Abschnitt 4: Schranken für die Stabilität und die beiden Folgerungen am Ende.
+
+**Nach diesem Stand noch geändert**, nach den Befunden der fünften Sitzung: der Grund für ρ > 0 in Fall I, der Buchstabe N für die Summe in Vorbereitung (a), der Beweis für Starts ohne Infektion am Ende von Abschnitt 4 und der Hinweis dazu bei (K).
 
 ## 1. Antwort
 
@@ -31,12 +39,12 @@ z_i' = γ_i y_i + ν_i x_i − (δ_i + μR_i) z_i
 
 **Voraussetzungen**
 
-1. W ≥ 0 irreduzibel, γ, δ > 0, ν ≥ 0.
+1. W ≥ 0 irreduzibel, γ, δ > 0, ν ≥ 0. Bei einer einzigen Stadt heißt irreduzibel W > 0.
 2. **0 ≤ μS ≤ μI und μS ≤ μR.** Wo schneller geimpft als genesen wird (ν > γ), zusätzlich **μR ≤ μI**.
 3. Eine Stadt mit μS = 0 ist geschlossen: μI = μR = 0, und dort ist x + y + z = 1.
-4. Sättigung, für jedes Städtepaar: g_ij(0) = 0, g_ij steigt (Plateaus erlaubt), g_ij(y)/y fällt und geht für y → 0 gegen 1. Beispiele: y, y/(1 + cy), 1 − e^(−cy) geteilt durch c, min(y, c).
+4. Sättigung, für jedes Städtepaar: g_ij(0) = 0, g_ij steigt (Plateaus erlaubt), g_ij(y)/y fällt (muss nicht echt fallen) und geht für y → 0 gegen 1. Beispiele mit c > 0: y, y/(1 + cy), 1 − e^(−cy) geteilt durch c, min(y, c).
 
-„g_ij(y)/y geht gegen 1“ ist nur eine Normierung: Eine andere Steigung steckt man in W. Aus 4 folgt |g(a) − g(b)| ≤ |a − b| auf [0, ∞), g muss also nicht differenzierbar sein.
+„g_ij(y)/y geht gegen 1“ ist nur eine Normierung: Eine andere Steigung steckt man in W. Aus 4 folgt |g(a) − g(b)| ≤ |a − b| auf [0, ∞), g muss also nicht differenzierbar sein. Außerdem ist g(y) ≤ y, und g(y) > 0 für y > 0.
 
 **R0** ist der Spektralradius der Matrix `x0_i W_ij / (γ_j + μI_j)`. x0_i ist die Zahl der Empfänglichen ohne Infektion:
 
@@ -44,9 +52,14 @@ z_i' = γ_i y_i + ν_i x_i − (δ_i + μR_i) z_i
 x0 = μS(δ + μR) / ( μS(δ + μR) + ν μR ) ,    in geschlossenen Städten  x0 = δ/(δ + ν) ,        z0 = ν x0/(δ + μR) .
 ```
 
-**Satz.** Zu jedem Start mit x, y, z ≥ 0 gibt es genau eine Lösung für t ≥ 0, sie bleibt ≥ 0.
+**Zulässig** heißt ein Zustand, wenn in jeder Stadt x, y, z ≥ 0 sind und in jeder geschlossenen Stadt x + y + z = 1 ist. **Mit Infektion** heißt: y_i > 0 in mindestens einer Stadt.
+**Stabil** heißt ein Gleichgewicht, wenn es zu jedem ε > 0 ein η > 0 gibt, so dass jede Lösung mit zulässigem Start im Abstand < η für alle t ≥ 0 im Abstand < ε bleibt.
+
+**Satz.** Zu jedem zulässigen Start gibt es genau eine Lösung für t ≥ 0, und sie bleibt zulässig. Alle folgenden Aussagen gelten unter zulässigen Zuständen.
 - **R0 ≤ 1:** Es gibt kein Gleichgewicht mit Infektion. Der Zustand (x0, 0, z0) ist stabil, und jede Lösung läuft dorthin.
-- **R0 > 1:** Es gibt genau ein Gleichgewicht mit Infektion. Es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin. (x0, 0, z0) ist nicht stabil.
+- **R0 > 1:** Es gibt genau ein Gleichgewicht mit Infektion. Es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin. Jede Lösung, die ohne Infektion startet, läuft nach (x0, 0, z0), und dieser Zustand ist nicht stabil.
+
+Ohne die Bedingung x + y + z = 1 in geschlossenen Städten wäre der Satz falsch: Dort bleibt die Summe erhalten, und zu jeder Summe gehören eigene Gleichgewichte.
 
 **Was darin steckt**
 
@@ -60,15 +73,41 @@ x0 = μS(δ + μR) / ( μS(δ + μR) + ν μR ) ,    in geschlossenen Städten  
 
 Nicht enthalten: der Randfall γ = 0 (keine Genesung), den Pull Request 56 bei positiver Sterberate erlaubt, Geburten proportional zur Stadtgröße, Ansteckung nach Anteil bei schwankender Größe, unendliche Steigung von g in 0, ein zusätzliches äußeres G_i, Impfung bei der Geburt, Latenzzeit, mehrere Immunstufen.
 
-**Schwächste Bedingung, die der Beweis bei R0 > 1 trägt.** Mit r = γ + μI, e = δ + μR und der positiven Lösung τ von γτ² − (r − e)τ − δ = 0 reicht für offene Städte (alle Sterberaten > 0) statt 2.
+**Eine schwächere hinreichende Bedingung für den Teil R0 > 1.** Ob es noch schwächer geht, ist nicht untersucht. Mit r = γ + μI, e = δ + μR und der positiven Lösung τ von γτ² − (r − e)τ − δ = 0 reicht für offene Städte (alle Sterberaten > 0) statt 2.
 
 ```
 (K)    (γ − ν) τ  ≤  γ − ν + μI − μS .
 ```
 
-Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. **Ohne (K)** ist das Gleichgewicht weiter eindeutig, und wenn alle Raten außer ν positiv und die g_ij in y_j* differenzierbar sind, auch stabil gegen kleine Störungen (Abschnitt 5). Die Frage nach allen Verläufen ist offen.
+Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), siehe Schritt 3. Starts ohne Infektion brauchen weder 2. noch (K), siehe Ende von Abschnitt 4. **Ohne (K)** ist das Gleichgewicht weiter eindeutig, und wenn alle Raten außer ν positiv und die g_ij in y_j* differenzierbar sind, auch stabil gegen kleine Störungen (Abschnitt 5). Die Frage nach allen Verläufen ist offen.
+
+### Vorbereitungen für beide Fälle
+
+Kurz: a = μS + ν, r = γ + μI, e = δ + μR, F_i = Σ_j W_ij g_ij(y_j).
+
+**(a) Lösungen.** Setze g_ij(y) = 0 für y < 0. Dann ist die rechte Seite lokal Lipschitz-stetig, es gibt also lokal genau eine Lösung. Bei x = 0 ist x' = μS + δz ≥ 0, bei y = 0 ist y' = xF ≥ 0, bei z = 0 ist z' = γy + νx ≥ 0, also bleiben x, y, z ≥ 0
+(üblicher Satz über Vektorfelder, die am Rand nicht hinauszeigen). Für die Summe N = x + y + z ist N' = μS − μS x − μI y − μR z. In geschlossenen Städten ist N' = 0, also bleibt N = 1. In offenen ist N' ≤ μS − m·N mit m = min(μS, μI, μR) > 0,
+also bleibt N beschränkt. Damit existiert die Lösung für alle t ≥ 0 und bleibt zulässig.
+
+**(b) Positivität.** *Für t > 0 ist x_i > 0. Startet die Lösung mit Infektion, sind für t > 0 auch alle y_i und z_i > 0.* Immer derselbe Schluss: Ist eine Größe ≥ 0 und zu einer Zeit t₁ > 0 gleich 0, dann ist dort auch ihre Ableitung 0.
+- *x:* Wäre x_i(t₁) = 0, dann 0 = x_i' = μS + δz. Offen ist das falsch wegen μS > 0. Geschlossen folgt z_i(t₁) = 0, also auch 0 = z_i' = γy_i, also y_i(t₁) = 0, im Widerspruch zur Summe 1.
+- *y:* Wegen y_j' ≥ −r_j y_j bleibt y_j > 0, wenn es am Start so ist. Sei y_j > 0 für alle t > 0 und W_ij > 0. Wäre y_i(t₁) = 0, dann 0 = y_i' = x_i F_i ≥ x_i W_ij g_ij(y_j) > 0, falsch. Weil W irreduzibel ist, erreicht man so jede Stadt.
+- *z:* Wäre z_i(t₁) = 0, dann 0 = z_i' ≥ γy_i > 0, falsch.
+
+Ein Gleichgewicht ist eine konstante Lösung. In jedem Gleichgewicht mit Infektion sind also alle x, y, z > 0.
+
+**(c) Der Vektor v.** Die Matrix M_ij = x0_i W_ij / r_i ist ≥ 0 und irreduzibel, denn x0 > 0. Sie entsteht aus der Matrix von R0 durch M = diag(r)⁻¹ · (x0_i W_ij / r_j) · diag(r), hat also denselben Spektralradius. Nach Perron und Frobenius gibt es v > 0 mit
+
+```
+Σ_j x0_i W_ij v_j = R0 r_i v_i .
+```
+
+**(d) Die Gewichte c.** Sei (x*, y*, z*) ein Gleichgewicht mit Infektion und L_ij = x_i* W_ij g_ij(y_j*). L ist ≥ 0 und irreduzibel und hat die Zeilensummen J_i* = r_i y_i* > 0. Die Matrix L_ij/J_i* hat Zeilensummen 1, also gibt es m > 0 mit
+Σ_i m_i L_ij/J_i* = m_j. Mit c_i = m_i/J_i* haben die β_ij = c_i L_ij die Zeilensummen m_i und die Spaltensummen m_j.
 
 ## 3. Beweis für R0 > 1
+
+Das Gleichgewicht mit Infektion liefert Schritt 5, der die Schritte 1 bis 4 nicht benutzt.
 
 `*` ist das Gleichgewicht, h(q) = q − 1 − ln q ≥ 0, G(q) = q − q* − q* ln(q/q*). Je Stadt: a = μS + ν, r = γ + μI, e = δ + μR, p = x/x*, v = y/y*, u = z/z*, J* = r y*, D = δz*.
 
@@ -76,7 +115,7 @@ Für ν = 0 ist (K) genau Bedingung (A) aus Pull Request 57. Aus 2. folgt (K), s
 V = Σ_i c_i [ G(x_i) + G(y_i) + w_i G(P_i) + κ_i G(z_i) ] ,        P_i = x_i + y_i + t_i z_i ,
 ```
 
-c > 0 so, dass β_ij = c_i x_i* W_ij g_ij(y_j*) gleiche Zeilen- und Spaltensummen hat. t, w, κ > 0 werden je Stadt gewählt.
+c > 0 so, dass β_ij = c_i x_i* W_ij g_ij(y_j*) gleiche Zeilen- und Spaltensummen hat (Vorbereitung (d)). t, w, κ > 0 werden je Stadt gewählt.
 
 **Schritt 1, Netz.** Sei φ_ij = g_ij(y_j)/g_ij(y_j*). Nach Voraussetzung 4 liegt φ_ij zwischen 1 und v_j, also h(φ_ij) ≤ h(v_j). Mit p φ_ij/v_i ≥ 1 + ln p + ln φ_ij − ln v_i folgt
 
@@ -106,7 +145,26 @@ ln p − u + u/p + (π−1)²/π + χ(1 − 1/π)(u − p) + (1 − 1/u)[(1 − 
      = h(1/π) + 2h(1/b) + χ(1 − b)² + (π − χp)(u − πb)²/(uπ²b²) .                                                               (2)
 ```
 
-**Fall I, ν ≥ γ.** t = τ, also f(t) = 0 und ρ = e − δ/t > 0. κ = δ/(e + tγ), w = δγ/(er − δγ). Mit s = (ν − γ)x*/((e + tγ)z*) ist k = R = 1/(1 − ξ') = 1 − s, 0 ≤ s < 1, χ = 0. Nach (K) ist
+**Geschlossene Städte, vorab.** Hier haben die Formeln für w unten eine 0 im Nenner, deshalb ein eigener Fall: **t = w = 1.** Es ist P = P* = 1 fest, also π = 1 und p = b², und das Glied G(P) ändert sich nicht. Wegen a = ν, r = γ, e = δ, μS = 0 sind
+α = ρ = f = 0, also R = χ = λ' = B = 0 in (1). Aus z' = 0 im Gleichgewicht folgt γ = (γ − ν)x* + (δ + γ)z*.
+
+- *ν < γ:* κ = D/γ, also k = 1, und 0 < ξ' < 1. (1) ist die linke Seite von (2) bei π = 1 mit ξ' an der Stelle von χ, plus A h(p), und ξ'p = (1 − ν/γ)x < 1:
+
+```
+E/D = 2h(1/b) + ξ'(1 − b)² + (1 − ξ'p)(u − b)²/(ub²) + A h(p) .
+```
+
+- *ν ≥ γ:* κ = δ/(δ + γ). Mit s = (ν − γ)x*/((δ + γ)z*) ist k = 1 − s > 0, k(1 − ξ') = 1 und kξ' = −s. Man teilt (1) in den Anteil 1 − s, dort gilt (2) mit χ = 0, und den Anteil s, dort gilt ln p − u + u/p + (1 − 1/u)(u − p) = −h(p) + (u − p)²/(up):
+
+```
+E/D = (1 − s)[ 2h(1/b) + (u − b)²/(ub²) ] + s(u − p)²/(up) + (A − s) h(p) .
+```
+
+  A ≥ s heißt ν/δ ≥ (ν − γ)/(δ + γ), und das stimmt.
+
+In beiden Fällen ist E ≥ 0, und E = 0 nur bei b = 1 und u = 1. **Ab hier sind alle Städte offen, alle Sterberaten also > 0.**
+
+**Fall I, ν ≥ γ.** t = τ, also f(t) = 0. Es ist ρ > 0: f(r/γ) = (er − δγ)/γ > 0, also τ < r/γ und ρ = r − τγ > 0. κ = δ/(e + tγ), w = δγ/(er − δγ). Mit s = (ν − γ)x*/((e + tγ)z*) ist k = R = 1/(1 − ξ') = 1 − s, 0 ≤ s < 1, χ = 0. Nach (K) ist
 λ' = −ℓ mit ℓ ≥ 0. Wegen (1 − 1/π)(p − 1) = h(p) − h(b²) + h(1/π) wird (1) zu
 
 ```
@@ -114,13 +172,12 @@ E/D = (1 − s − ℓ) h(1/π) + 2(1 − s) h(1/b) + ℓ h(b²) + (A − s − 
 ```
 
 1 − s − ℓ > 0 folgt aus μS > 0, denn μS = ρP* − (ρ − α)x*. Und A ≥ s + ℓ heißt ae ≥ δν: Aus f(t) = 0 folgt (e + tγ)ρ + δγ = er, und damit D(s + ℓ) = δx*(νr − aγ)/((e + tγ)ρ).
-In geschlossenen Städten hat die Formel für w eine 0 im Nenner. Dort ist P = 1 fest, das Glied G(P) ändert sich nicht, und w = 1 geht. Es ist π = 1, t = 1, die Glieder mit R, ℓ, B entfallen, und A ≥ s gilt wegen a = ν.
 
 **Fall II, ν < γ.** c = (r − a)/(γ − ν) ist die Stelle mit α = ρ. (K) heißt c > 0 und f(c) ≥ 0. Immer κ = D/(γP*), also k = 1, und 0 < ξ' < 1. Sei H(t) = f(t)z* − (1 − ν/γ)ρ(t)x*, H(0) < 0.
 
-- **IIa, H(c) ≥ 0:** Wähle t in (0, c] mit H(t) = 0. Dann ist α ≤ ρ. Auch ρ > 0: Wäre ρ ≤ 0, dann wegen H(t) = 0 auch f(t) ≤ 0, also te ≤ δ + tρ ≤ δ. Zugleich wäre t ≥ r/γ, zusammen er ≤ δγ, falsch in offenen Städten. Mit w = D/(ρP*) ist R = 1, χ = ξ'.
-- **IIb, H(c) < 0 < f(c):** t = c, w so, dass χ = ξ' ist. Dann ist α = ρ > 0 und R > 1.
-- **IIc, H(c) < 0 = f(c):** t = c, χ = λ' = 0, R = 1 + 2P*/(tz*).
+- **IIa, H(c) ≥ 0:** Wähle t in (0, c] mit H(t) = 0. Dann ist α ≤ ρ. Auch ρ > 0: Wäre ρ ≤ 0, dann wegen H(t) = 0 auch f(t) ≤ 0, also te ≤ δ + tρ ≤ δ. Zugleich wäre t ≥ r/γ, zusammen er ≤ δγ, aber er − δγ = δμI + γμR + μIμR > 0. Mit w = D/(ρP*) ist R = 1, χ = ξ'.
+- **IIb, H(c) < 0 < f(c):** t = c, w = ξ'D/(f z*), also χ = ξ'. Dann ist α = ρ, und aus H(c) < 0 folgen ρ > 0 und R = (1 − ν/γ)ρx*/(f z*) > 1.
+- **IIc, H(c) < 0 = f(c):** t = c. Aus H(c) < 0 folgt ρ > 0. Mit w = (1 + 2P*/(tz*)) · D/(ρP*) ist χ = λ' = 0 und R = 1 + 2P*/(tz*).
 
 *IIa und IIb.* Sei λ = χ + λ'. In IIa ist λ ≤ χ wegen α ≤ ρ, in IIb ist λ = χ. (1) ist mindestens die rechte Seite von (2) plus λ(1 − 1/π)(p − 1) + A h(p) + B h(1/p).
 Ist λ = −ℓ < 0, dann ist wieder A ≥ ℓ und ℓ < 1: Aus der Wahl von t folgt (e + tγ)ρ = (1 − χ)(er − δγ), und A ≥ ℓ heißt dann wieder ae ≥ δν. Alles ist ≥ 0.
@@ -133,25 +190,36 @@ C = 2h(1/π) + h(πb²) + 2h(1/b) + (1 − b)² − h(b²) .    Mit q = πb:   C
 
 *Warum ℓ < 1 ist, wenn λ = −ℓ < 0:* Im Gleichgewicht ist μS = ρP* + (α − ρ)x* + f z*. In IIa heißt das λ = μS/(ρP*) − 1 > −1. In IIb kommt λ < 0 nicht vor.
 
-*IIc und geschlossene Städte.* (1) ist mindestens (2) plus (R − 1)(π − 1)²/π − χ(1 − 1/π)(u − p) mit χ = ξ'. Bei π = 1 fällt der Zusatz weg. Sonst gilt σu + χp ≤ π mit σ = tz*/P*, und R − 1 = 2/σ.
+*IIc.* (1) ist mindestens die rechte Seite von (2) mit ξ' an der Stelle von χ, plus (R − 1)(π − 1)²/π − χ(1 − 1/π)(u − p) mit χ = ξ'. Es gilt σu + χp ≤ π mit σ = tz*/P*, und R − 1 = 2/σ.
 Für π > 2 ist χ(π − 1)(u − p)/π ≤ (π − 1)/σ ≤ 2(π − 1)²/(σπ). Für π ≤ 2 zerlege u − p = (u − πb) + πb(1 − b). Der erste Teil ist höchstens σ(u − πb)²/(π²b²) + χ²b²(π − 1)²/(4σ), der zweite
 höchstens χ(1 − b)² + χb²(π − 1)²/4. Wegen χb² < 1 ist das durch (2) und den Zusatz gedeckt.
 
-In allen Fällen ist E = 0 nur bei π = b = 1 und u = 1, also im Gleichgewicht. ∎
+In allen Fällen ist E = 0 nur bei π = b = 1 und u = 1. Dann sind x = x*, z = z* und P = P*, also auch y = y*. ∎
 
-**Schritt 3, aus Voraussetzung 2 folgt (K).** ν < γ: c ≥ 1, und f(c) ≥ c(e − μS) − δ ≥ c(δ + μR − μS) − δ ≥ 0. ν ≥ γ: Wegen μR ≤ μI ist τ ≥ 1, und α − ρ = μS − μI + (ν − γ)(1 − τ) ≤ 0.
+**Schritt 3, aus Voraussetzung 2 folgt (K) in offenen Städten.** ν < γ: c ≥ 1, und f(c) ≥ c(e − μS) − δ ≥ c(δ + μR − μS) − δ ≥ 0. ν ≥ γ: Wegen μR ≤ μI ist τ ≥ 1, und α − ρ = μS − μI + (ν − γ)(1 − τ) ≤ 0.
 Nur für ν = γ reicht μS ≤ μI. ∎
 
-**Schritt 4, Schluss.** Startet eine Lösung mit Infektion, sind für t > 0 alle x, y, z positiv. V ist dort definiert, seine Niveaumengen sind kompakt und halten Abstand vom Rand, und V' < 0 außer im Gleichgewicht. Daraus folgen Konvergenz,
-Stabilität und Eindeutigkeit des Gleichgewichts.
+**Schritt 4, Schluss.** Sei E* = (x*, y*, z*) das Gleichgewicht aus Schritt 5. Nach den Schritten 1 bis 3 ist V' < 0 in jedem zulässigen Zustand mit lauter positiven Werten außer E*, und dort ist V ≥ 0 mit V = 0 nur in E*.
 
-**Schritt 5, Existenz.** Aus x' + y' = 0 und z' = 0 folgt x_i = x0_i − T_i y_i mit T_i > 0 (offen: T = (er − δγ)/(ae − δν), geschlossen: T = (γ + δ)/(δ + ν)). Gesucht ist ein Fixpunkt von
-y_i ↦ x0_i F_i/(r_i + T_i F_i), F_i = Σ_j W_ij g_ij(y_j). Die Abbildung ist monoton und beschränkt. Ist R0 > 1, gibt es v ≥ 0, v ≠ 0 und q > 1 mit Σ_j x0_i W_ij v_j ≥ q r_i v_i. Wegen g_ij(y)/y → 1 ist εv für kleines ε
-eine Unterlösung. Knaster-Tarski gibt den Fixpunkt.
+*Konvergenz.* Eine Lösung starte mit Infektion. Nach (b) sind für t > 0 alle Werte positiv. Halte ein t₀ > 0 fest und sei m der Wert von V zur Zeit t₀. Danach ist V ≤ m. Alle Glieder von V sind ≥ 0, und G(q) geht für q → 0 und für q → ∞ gegen ∞.
+Also liegen alle x, y, z ab t₀ in einem festen Intervall [q₁, q₂] mit 0 < q₁. Die Menge Ω der Häufungspunkte des Verlaufs für t → ∞ ist deshalb nicht leer und kompakt, besteht aus zulässigen Zuständen mit lauter positiven Werten, und eine Lösung, die in Ω startet, bleibt in Ω
+(Stetigkeit im Startwert). V fällt längs des Verlaufs gegen einen Grenzwert, also hat V auf ganz Ω diesen Wert. Läge ein Zustand außer E* in Ω, würde V längs der Lösung von dort sofort echt fallen, im Widerspruch dazu. Also ist Ω = {E*}, und der Verlauf läuft nach E*.
+
+*Stabilität.* Sei ε > 0 so klein, dass im Abstand ≤ ε von E* alle Werte positiv sind. Auf den zulässigen Zuständen mit Abstand genau ε hat V ein positives Minimum m_ε (gibt es keine solchen Zustände, ist nichts zu zeigen). Weil V stetig ist und V(E*) = 0, gibt es ein η < ε mit V < m_ε im
+Abstand < η. Eine Lösung von dort kann den Abstand ε nie erreichen, weil V nicht steigt.
+
+*Eindeutigkeit.* Ein zweites Gleichgewicht mit Infektion wäre eine konstante Lösung, müsste aber nach E* laufen.
+
+*(x0, 0, z0) ist nicht stabil.* Ersetze in einer Stadt x0 durch x0 − ε und y = 0 durch y = ε, mit 0 < ε < x0. Der Zustand ist zulässig, auch in geschlossenen Städten, beliebig nahe an (x0, 0, z0) und hat Infektion. Die Lösung läuft nach E*, und E* hat von (x0, 0, z0) einen festen
+positiven Abstand. ∎
+
+**Schritt 5, Existenz.** Aus x' + y' = 0 und z' = 0 folgt x_i = x0_i − T_i y_i mit T_i > 0 (offen: T = (er − δγ)/(ae − δν), geschlossen mit x + y + z = 1: T = (γ + δ)/(δ + ν)). Gesucht ist ein Fixpunkt von
+Φ_i(y) = x0_i F_i/(r_i + T_i F_i), F_i = Σ_j W_ij g_ij(y_j). Φ ist stetig und monoton, und Φ_i(y) < x0_i/T_i. Sei v > 0 aus Vorbereitung (c). Wegen g_ij(y)/y → 1 geht Φ_i(εv)/ε für ε → 0 gegen R0 v_i > v_i. Für kleines ε ist also εv ≤ Φ(εv), und
+Φ bildet die Vektoren zwischen εv und (x0_i/T_i) in sich ab. Knaster-Tarski gibt dort einen Fixpunkt. Er hat y ≥ εv > 0, dazu x = x0 − Ty > 0 und z = (νx + γy)/e > 0, ist also ein zulässiges Gleichgewicht mit Infektion. ∎
 
 ## 4. Beweis für R0 ≤ 1
 
-Es gibt v > 0 mit Σ_j x0_i W_ij v_j ≤ r_i v_i. Sei x̃ = x − x0, z̃ = z − z0 und s > 0 die positive Lösung von νs² + (e − a)s − δ = 0, λ = a − sν. Dann ist se − δ = λs und
+Nach Vorbereitung (c) gibt es v > 0 mit Σ_j x0_i W_ij v_j = R0 r_i v_i ≤ r_i v_i. Sei x̃ = x − x0, z̃ = z − z0 und s > 0 die positive Lösung von νs² + (e − a)s − δ = 0, λ = a − sν. Dann ist se − δ = λs und
 
 ```
 Q = x̃ + y + s z̃ ,     Q' = − λQ − (r − sγ − λ) y .
@@ -177,13 +245,18 @@ y_i/v_i ,     K1 (x̃_i + ηy_i) ,     K2 Q_i ,     −k1 Q_i ,     −k2 x̃_i 
 Man wählt η, K1 (mit K1 η v_i > 1), K2, k1, k2 in dieser Reihenfolge. In geschlossenen Städten ist Q = 0, das zweite und dritte Glied der Tabelle sind dort nie das Größte und positiv.
 
 *Schluss.* Sei m(t) das Maximum aus 0 und allen fünf Gliedern über alle Städte. Ist m(t) > 0, so hat nach dem eben Gezeigten jedes Glied, das dort den Wert m(t) hat, eine Ableitung < 0. Die übrigen Glieder bleiben kurz danach unter m(t), weil sie stetig sind.
-Also ist m kurz nach t **echt** kleiner als m(t), und m steigt nie. m = 0 gilt nur in (x0, 0, z0): Aus den Gliedern folgt y = 0, Q = 0, x̃ ≤ 0 und x̃ ≥ 0, also auch z̃ = 0. Damit ist (x0, 0, z0) stabil.
+Also ist m kurz nach t **echt** kleiner als m(t), und m steigt nie. m = 0 gilt nur in (x0, 0, z0): Aus den Gliedern folgt y = 0, Q = 0, x̃ ≤ 0 und x̃ ≥ 0, also auch z̃ = 0.
+Genauer ist 0 ≤ y_i ≤ v_i m, −m/k2 ≤ x̃_i ≤ m/K1 und −m/k1 ≤ Q_i ≤ m/K2, und z̃ = (Q − y − x̃)/s. Ist m klein, dann ist also der ganze Zustand nahe bei (x0, 0, z0), und umgekehrt, weil m stetig ist. Weil m nie steigt, ist (x0, 0, z0) stabil.
 
 Dass m fällt, genügt noch nicht, denn m könnte über 0 stehen bleiben. Die Verläufe sind beschränkt, weil (x + y + z)' ≤ μS(1 − (x + y + z)) ist. Die Menge Ω der Häufungspunkte eines Verlaufs für t → ∞ ist deshalb nicht leer und kompakt, und
 eine Lösung, die in Ω startet, bleibt in Ω. m fällt längs des Verlaufs gegen einen Wert m∞ ≥ 0 und ist stetig im Zustand, also ist m = m∞ auf ganz Ω. Wäre m∞ > 0, so wäre m längs einer Lösung in Ω konstant und positiv, müsste aber sofort echt fallen.
 Also ist m∞ = 0, Ω besteht nur aus (x0, 0, z0), und der Verlauf läuft dorthin.
 
-Dasselbe ohne das erste Glied zeigt: Ohne Infektion läuft jede Lösung nach (x0, 0, z0), auch bei R0 > 1. ∎
+*Kein Gleichgewicht mit Infektion.* Es wäre eine konstante Lösung, die nicht nach (x0, 0, z0) läuft, im Widerspruch zum eben Gezeigten.
+
+*Starts ohne Infektion, für jedes R0.* Mit y = 0 am Start bleibt y = 0, weil die Lösung eindeutig ist. Dann ist F = 0, und jede Stadt läuft für sich, nach linearen Gleichungen:
+x̃' = −a x̃ + δ z̃, z̃' = ν x̃ − e z̃. In offenen Städten hat die Matrix die Spur −(a + e) < 0 und die Determinante ae − δν = μS e + νμR > 0, also haben beide Eigenwerte negativen Realteil, und (x, z) läuft nach (x0, z0).
+In geschlossenen Städten ist z = 1 − x, also x̃' = −(δ + ν) x̃, mit demselben Ergebnis. Das gilt auch bei R0 > 1 und benutzt weder Voraussetzung 2 noch (K), nur dass in offenen Städten alle Sterberaten > 0 sind. ∎
 
 ## 5. Ohne (K): Stabilität gegen kleine Störungen
 
@@ -216,4 +289,4 @@ Fixpunkte mit Infektion und ist θ = min ŷ_i/y_i < 1, dann ist ŷ = Φ(ŷ) ≥ 
 
 1. Zuerst angreifen: Formel (1), die Behauptung A ≥ s + ℓ, die Ungleichung C ≥ 0, Fall IIc.
 2. Dass eine so einfache Funktion genügt, ist ein Grund, besonders misstrauisch zu prüfen. Sie könnte bekannt sein. Danach wurde nicht gesucht.
-3. Existenz der Lösungen, die Sätze über v bei R0 ≤ 1 und R0 > 1 und der Schluss von V auf Konvergenz sind hier benutzt. In Lean sind sie bewiesen.
+3. Benutzt werden bekannte Sätze: lokale Existenz und Eindeutigkeit, Stetigkeit im Startwert, Perron und Frobenius, Knaster und Tarski. In Lean ist der ganze Satz bewiesen.

@@ -1,0 +1,1 @@
+high control, seed 3: 51 networks, flagged 30, solver gave up 1, worst value 2.3e+00, some muS > min(muI, muR): 36, a city outside (K), (B): 28, kink at y*: 0

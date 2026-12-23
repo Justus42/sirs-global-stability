@@ -1,0 +1,4 @@
+(B) up to its limit: 200000 cases, min b < -1e-7: 0, smallest relative value 4.1e-06, P < 1: 100095
+control F* = 2.02 (eps + max(0, aP - a)): min b < 0 in 200000 of 200000
+near the threshold: 4000 networks at the largest R0 the estimate allows (R0 - 1 from 1.9e-05 to 6.7e-01): estimate violated 0, (B) violated 0
+W = R0 W1 with rho(W1) = 1, one city x0 = 1, r = gamma + muI = 2: threshold number is 0.6 and not 1.2

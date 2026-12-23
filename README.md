@@ -4,7 +4,7 @@ Does an epidemic with waning immunity on a network always settle?
 
 In the network SIRS model, people in connected populations become infected, recover, and slowly lose their
 immunity. Gatti and Como ([arXiv:2604.21065](https://arxiv.org/abs/2604.21065)) conjecture that, above the
-epidemic threshold, every outbreak converges to the same endemic equilibrium. This repository tries to prove
+epidemic threshold, every outbreak converges to the same endemic equilibrium. This repository set out to prove
 or refute that conjecture, with proofs in Lean 4.
 
 **Status:** the repository contains complete Lean 4 proofs of the full threshold behaviour, for any number of

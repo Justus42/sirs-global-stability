@@ -1,7 +1,8 @@
 # Zwei ansteckende Stadien in Lean
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**, noch kein Prüfer. Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
-Der Handbeweis für R0 > 1 steht in `verallgemeinerung/infektionsverlauf/SATZ.md`, Typ I (Pull Request 46, Status ebenfalls behauptet, Prüfbericht in `pruefungen/pr-046.md`, Pull Request 50).
+Stand 22.12.2026, Claude Opus 5.6. Status: **geprüft** am Stand `f87e14c` (`pruefungen/pr-048.md`). Kein Mathematiker hat das gelesen. Neuheit ist nicht geprüft.
+Danach kamen in den Lean-Dateien nur Kopfzeilen des Modulsystems dazu, keine Aussage und kein Beweis ist geändert.
+Der Handbeweis für R0 > 1 steht in `verallgemeinerung/infektionsverlauf/SATZ.md`, Typ I (Pull Request 46, Status behauptet, Prüfbericht in `pruefungen/pr-046.md`, Pull Request 50).
 
 ## Satz
 
