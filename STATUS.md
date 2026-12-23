@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite. Führt der Koordinator. Stand 22.12.2026, Runde 6 von 12 ist beendet. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
+Eine Bildschirmseite. Führt der Koordinator. Stand 23.12.2026, Runde 6 von 12 ist beendet. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
 
 **Vorgeschlagene Kernergebnisse** (von Justus noch nicht bestätigt), beide in Lean bewiesen und geprüft:
 
@@ -34,6 +34,7 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
   - Hauptsatz **ohne Ordnung der Sterberaten** (`ohne-ordnung`, `pr-102`): Für R0 ≤ 1 stirbt die Infektion immer aus, für R0 > 1 ist das Gleichgewicht immer stabil. Dass jeder Verlauf hineinläuft, ist nur unter einer Zusatzbedingung gezeigt.
   - **Frage von Tang, Teng und Jiang** (2015), bei gleichen Sterberaten bejaht (`allgemeines-f`, `pr-089`). **Todesfälle bei Ansteckung nach Anteil** (`todesfaelle-anteil`, `pr-090`), für eine Stadt sehr wahrscheinlich seit 2004 bekannt.
   - **Frage von Li u. a.** (2026, `gruppengroesse`, `pr-099`): ohne Todesfälle durch die Krankheit ja, mit ihnen im Allgemeinen nein. Exakte Gegenbeispiele, eines davon gegen Theorem 2 der Arbeit. Der Effekt dahinter ist im Grundsatz seit 1989 bekannt.
+    Ausdrückliche Bedingungen an die Todesraten, bei Kontakten nur nach Gruppengröße (`gruppengroesse-todesraten`, `pr-108`): Bei gleichen Raten in allen Gruppen ist das Gleichgewicht bei jeder Todesrate eindeutig und stabil. Für jeden Verlauf ist die Schranke zu streng, um praktisch etwas zu sagen.
 - Ansteckung schon im ersten Stadium (`erweiterung/SATZ.md`, Modell C, `pr-035`) und zwei Handbeweise der Vermutung (`pr-023`, `pr-024`).
 
 ## Offen
