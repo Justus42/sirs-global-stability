@@ -17,11 +17,10 @@ variable {R : Rates}
 
 /-- The case distinction, in units in which the mean duration of an infection and the number of
 infected people at the equilibrium are `1`. -/
-theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R.E = 1)
+theorem good_normal (hR : R.Valid) (hδ : 0 < R.δ) (hγκ : R.γ ≤ R.κ) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R.E = 1)
     (h : 1 ≤ R.ν ∨ (R.α + R.γ) * (1 - R.ν) ≤ (R.κ - R.ν) * (R.ν + R.δ)) : R.Good := by
   have hα := hR.α_pos
   have hγ0 := hR.γ_pos
-  have hδ := hR.δ_pos
   have hν := hR.ν_nonneg
   have hX := hR.X_pos
   have hE := hR.E_pos
@@ -37,7 +36,7 @@ theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R
   have hκ : 1 ≤ R.κ := by
     by_contra! h1
     have h2 := mul_pos hγ0 (sub_pos.2 h1)
-    have h3 := mul_pos hα (sub_pos.2 (hR.γ_le_κ.trans_lt h1))
+    have h3 := mul_pos hα (sub_pos.2 (hγκ.trans_lt h1))
     linarith
   have hbal : (R.ν + R.δ) * (R.X₀ - R.X) = 1 + R.δ := by
     rw [hR.balance, hEY, hr]; ring
@@ -67,7 +66,7 @@ theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R
   rcases le_or_gt 1 R.ν with hν1 | hν1
   · -- vaccination at least as fast as the average recovery
     have hS := isStorage_p hα hγ0 hδ hκ hν1
-    refine good_of_storage hR hr hγ hS hS fun s e v hs he hv h1 h2 => ?_
+    refine good_of_storage hR hδ hr hγ hS hS fun s e v hs he hv h1 h2 => ?_
     have ho : R.out 1 0 (-((R.ν - 1) / (1 + R.δ))) s e v
         = R.zh s e v - (R.ν - 1) / (1 + R.δ) * (R.X * (√s ^ 2 - 1)) := by
       rw [Real.sq_sqrt hs]; unfold out; ring
@@ -109,7 +108,7 @@ theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R
       field_simp
       linarith
     rcases le_or_gt (b₂ * (1 - R.ν) * (G + 1)) (2 * (b₁ + b₂)) with hC | hC
-    · refine good_of_storage hR hr hγ hS hS fun s e v hs he hv h1 h2 => ?_
+    · refine good_of_storage hR hδ hr hγ hS hS fun s e v hs he hv h1 h2 => ?_
       have hsG : √s ≤ G := by
         rw [hG]
         exact Real.sqrt_le_sqrt (by rw [le_div_iff₀ hX]; linarith)
@@ -144,7 +143,7 @@ theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R
           le_mul_of_one_le_left (by positivity) (by linarith)
         linarith
       have hS' := isStorage_star hα hγ0 hδ hκ h
-      refine good_of_storage hR hr hγ hS hS' fun s e v hs he hv h1 h2 => ?_
+      refine good_of_storage hR hδ hr hγ hS hS' fun s e v hs he hv h1 h2 => ?_
       have l0 := l0 s e v hs he hv h1 h2
       have hT : R.out ((R.ν + R.δ) / (1 + R.δ)) ((R.ν - 1) / (1 + R.δ) * ((R.α + R.γ) / R.α)) 0 s e v
           = (R.ν + R.δ) / (1 + R.δ) * R.zh s e v + (R.ν - 1) / (1 + R.δ) * (v - 1) := by
@@ -161,7 +160,7 @@ theorem good_normal (hR : R.Valid) (hEY : R.E + R.Y = 1) (hr : (R.α + R.κ) * R
       exact ⟨hcomb l0.1 l1.1, fun hs1 => hcomb' (l0.2 (hne s hs hs1)) (l1.2 (hne s hs hs1))⟩
 
 /-- **The passivity case**, in arbitrary units. -/
-theorem good_of_fast (hR : R.Valid)
+theorem good_of_fast (hR : R.Valid) (hδ : 0 < R.δ) (hγκ : R.γ ≤ R.κ)
     (h : (R.α + R.κ) * R.E ≤ R.ν * (R.E + R.Y)
       ∨ (R.γ - R.ν) * (R.α + R.κ - R.ν) ≤ R.δ * (R.κ - R.ν)) : R.Good := by
   have hE := hR.E_pos
@@ -171,7 +170,8 @@ theorem good_of_fast (hR : R.Valid)
   obtain ⟨c, hc⟩ : ∃ c, c = (R.α + R.κ) * R.E / (R.E + R.Y) := ⟨_, rfl⟩
   have hc0 : 0 < c := by rw [hc]; positivity
   have hcN : c * (R.E + R.Y) = (R.α + R.κ) * R.E := by rw [hc]; field_simp
-  refine Good.of_scale hR.X_pos hc0 hN (good_normal (hR.scale hc0 hN) ?_ ?_ ?_)
+  refine Good.of_scale hR.X_pos hc0 hN (good_normal (hR.scale hc0 hN)
+    (div_pos hδ hc0) (div_le_div_of_nonneg_right hγκ hc0.le) ?_ ?_ ?_)
   · simp only [scale]; field_simp
   · simp only [scale]; field_simp; linarith
   · refine h.imp (fun h => ?_) fun h => ?_

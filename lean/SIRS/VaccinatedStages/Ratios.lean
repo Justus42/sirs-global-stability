@@ -38,13 +38,14 @@ structure Rates where
 
 namespace Rates
 
-/-- Signs, `γ ≤ κ`, and the equations of the equilibrium. -/
+/-- Signs, and the equations of the equilibrium. -/
 structure Valid (R : Rates) : Prop where
   α_pos : 0 < R.α
   γ_pos : 0 < R.γ
-  γ_le_κ : R.γ ≤ R.κ
+  κ_nonneg : 0 ≤ R.κ
   ν_nonneg : 0 ≤ R.ν
-  δ_pos : 0 < R.δ
+  δ_nonneg : 0 ≤ R.δ
+  A_pos : 0 < R.ν + R.δ
   X_pos : 0 < R.X
   E_pos : 0 < R.E
   Y_pos : 0 < R.Y
@@ -91,16 +92,12 @@ def Good (R : Rates) : Prop :=
 
 variable {R : Rates} {s e v : ℝ → ℝ}
 
-theorem Valid.κ_pos (hR : R.Valid) : 0 < R.κ := hR.γ_pos.trans_le hR.γ_le_κ
-
-theorem Valid.r_pos (hR : R.Valid) : 0 < R.α + R.κ := add_pos hR.α_pos hR.κ_pos
-
-theorem Valid.A_pos (hR : R.Valid) : 0 < R.ν + R.δ := add_pos_of_nonneg_of_pos hR.ν_nonneg hR.δ_pos
+theorem Valid.r_pos (hR : R.Valid) : 0 < R.α + R.κ := add_pos_of_pos_of_nonneg hR.α_pos hR.κ_nonneg
 
 theorem Valid.X_lt (hR : R.Valid) : R.X < R.X₀ := by
   have h1 : 0 < (R.ν + R.δ) * (R.X₀ - R.X) := by
     rw [hR.balance]
-    have := hR.δ_pos; have := hR.E_pos; have := hR.Y_pos; have := hR.r_pos
+    have := hR.δ_nonneg; have := hR.E_pos; have := hR.Y_pos; have := hR.r_pos
     positivity
   linarith [pos_of_mul_pos_right h1 hR.A_pos.le]
 
@@ -124,9 +121,10 @@ noncomputable def scale (R : Rates) (c b : ℝ) : Rates :=
 theorem Valid.scale (hR : R.Valid) {c b : ℝ} (hc : 0 < c) (hb : 0 < b) : (R.scale c b).Valid where
   α_pos := div_pos hR.α_pos hc
   γ_pos := div_pos hR.γ_pos hc
-  γ_le_κ := div_le_div_of_nonneg_right hR.γ_le_κ hc.le
+  κ_nonneg := div_nonneg hR.κ_nonneg hc.le
   ν_nonneg := div_nonneg hR.ν_nonneg hc.le
-  δ_pos := div_pos hR.δ_pos hc
+  δ_nonneg := div_nonneg hR.δ_nonneg hc.le
+  A_pos := by simpa only [Rates.scale, ← add_div] using div_pos hR.A_pos hc
   X_pos := div_pos hR.X_pos hb
   E_pos := div_pos hR.E_pos hb
   Y_pos := div_pos hR.Y_pos hb
@@ -221,38 +219,48 @@ theorem v_sub_one (hR : R.Valid) (v : ℝ) : v - 1 = R.yh v / R.Y := by
   unfold yh
   field_simp
 
+/-- The derivative of a quadratic form. -/
+theorem hasDeriv_form (a b c : ℝ) {f g : ℝ → ℝ} {f' g' t : ℝ}
+    (hf : HasDerivWithinAt f f' (Ici 0) t) (hg : HasDerivWithinAt g g' (Ici 0) t) :
+    HasDerivWithinAt (fun t => a * f t ^ 2 + b * (f t * g t) + c * g t ^ 2)
+      ((2 * a * f t + b * g t) * f' + (b * f t + 2 * c * g t) * g') (Ici 0) t := by
+  refine ((((hf.fun_pow 2).const_mul a).fun_add ((hf.fun_mul hg).const_mul b)).fun_add
+    ((hg.fun_pow 2).const_mul c)).congr_deriv ?_
+  simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+  ring
+
 /-- If the susceptible people tend to the equilibrium, so do the infected ones. -/
 theorem Good.tendsto (hR : R.Valid) (hG : R.Good) (h : R.Traj s e v) :
     Tendsto s atTop (𝓝 1) ∧ Tendsto e atTop (𝓝 1) ∧ Tendsto v atTop (𝓝 1) := by
   have hs := hG.1 s e v h
-  obtain ⟨w₁, hw₁, w₂, hw₂, c, hc, K, hK, hdec⟩ :=
-    exists_linear_decay R.ν hR.α_pos hR.γ_pos hR.δ_pos hR.γ_le_κ
+  obtain ⟨a, b, c, k, hk, l, hl, K, hK, hlow, hdec⟩ :=
+    exists_linear_decay R.ν hR.α_pos hR.γ_pos hR.δ_nonneg hR.κ_nonneg
   have hx : Tendsto (fun t => R.X * (s t - 1)) atTop (𝓝 0) := by
     simpa using (hs.sub_const 1).const_mul R.X
-  have hW : Tendsto (fun t => w₁ * R.zh (s t) (e t) (v t) ^ 2 + w₂ * R.yh (v t) ^ 2) atTop (𝓝 0) := by
-    refine tendsto_zero_of_deriv_le (g := fun t => K * (R.X * (s t - 1)) ^ 2) hc
-      (fun t ht => ((((h.hasDeriv_zh hR ht).pow 2).const_mul w₁).add
-        (((h.hasDeriv_yh hR ht).pow 2).const_mul w₂))) (fun t _ => by positivity) (fun t _ => ?_)
+  have hW : Tendsto (fun t => a * R.zh (s t) (e t) (v t) ^ 2
+      + b * (R.zh (s t) (e t) (v t) * R.yh (v t)) + c * R.yh (v t) ^ 2) atTop (𝓝 0) := by
+    refine tendsto_zero_of_deriv_le (g := fun t => K * (R.X * (s t - 1)) ^ 2) hl
+      (fun t ht => hasDeriv_form a b c (h.hasDeriv_zh hR ht) (h.hasDeriv_yh hR ht))
+      (fun t _ => le_trans (by positivity) (hlow _ _))
+      (fun t _ => hdec (R.X * (s t - 1)) (R.zh (s t) (e t) (v t)) (R.yh (v t)))
       (by simpa using (hx.pow 2).const_mul K)
-    have := hdec (R.X * (s t - 1)) (R.zh (s t) (e t) (v t)) (R.yh (v t))
-    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
-    linarith
-  have hsq : ∀ {f : ℝ → ℝ} {w : ℝ}, 0 < w →
-      (∀ t, w * f t ^ 2 ≤ w₁ * R.zh (s t) (e t) (v t) ^ 2 + w₂ * R.yh (v t) ^ 2) →
-      Tendsto f atTop (𝓝 0) := fun {f w} hw hle => by
+  have hsq : ∀ {f : ℝ → ℝ},
+      (∀ t, k * f t ^ 2 ≤ a * R.zh (s t) (e t) (v t) ^ 2
+      + b * (R.zh (s t) (e t) (v t) * R.yh (v t)) + c * R.yh (v t) ^ 2) →
+      Tendsto f atTop (𝓝 0) := fun {f} hle => by
     have h1 : Tendsto (fun t => f t ^ 2) atTop (𝓝 0) := by
-      refine squeeze_zero (fun t => sq_nonneg _) (fun t => ?_) (by simpa using hW.div_const w)
-      rw [le_div_iff₀ hw]
+      refine squeeze_zero (fun t => sq_nonneg _) (fun t => ?_) (by simpa using hW.div_const k)
+      rw [le_div_iff₀ hk]
       linarith [hle t]
     have h2 := h1.sqrt
     simp only [Real.sqrt_sq_eq_abs, Real.sqrt_zero] at h2
     exact (tendsto_zero_iff_abs_tendsto_zero _).2 h2
-  have hz := hsq (f := fun t => R.zh (s t) (e t) (v t)) hw₁ fun t => by
-    have : 0 ≤ w₂ * R.yh (v t) ^ 2 := by positivity
-    linarith
-  have hy := hsq (f := fun t => R.yh (v t)) hw₂ fun t => by
-    have : 0 ≤ w₁ * R.zh (s t) (e t) (v t) ^ 2 := by positivity
-    linarith
+  have hz := hsq (f := fun t => R.zh (s t) (e t) (v t)) fun t => by
+    have : 0 ≤ k * R.yh (v t) ^ 2 := by positivity
+    linarith [hlow (R.zh (s t) (e t) (v t)) (R.yh (v t))]
+  have hy := hsq (f := fun t => R.yh (v t)) fun t => by
+    have : 0 ≤ k * R.zh (s t) (e t) (v t) ^ 2 := by positivity
+    linarith [hlow (R.zh (s t) (e t) (v t)) (R.yh (v t))]
   refine ⟨hs, ?_, ?_⟩
   · have h1 := ((((hx.add hz).add hy).neg).div_const R.E).add_const 1
     simp only [add_zero, neg_zero, zero_div, zero_add] at h1
@@ -265,8 +273,8 @@ theorem Good.tendsto (hR : R.Valid) (hG : R.Good) (h : R.Traj s e v) :
 theorem Good.stable (hR : R.Valid) (hG : R.Good) {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ s e v, R.Traj s e v → |s 0 - 1| < η → |e 0 - 1| < η → |v 0 - 1| < η →
       ∀ t, 0 ≤ t → |s t - 1| < ε ∧ |e t - 1| < ε ∧ |v t - 1| < ε := by
-  obtain ⟨w₁, hw₁, w₂, hw₂, c, hc, K, hK, hdec⟩ :=
-    exists_linear_decay R.ν hR.α_pos hR.γ_pos hR.δ_pos hR.γ_le_κ
+  obtain ⟨a, b, c', k, hk, c, hc, K, hK, hlow, hdec⟩ :=
+    exists_linear_decay R.ν hR.α_pos hR.γ_pos hR.δ_nonneg hR.κ_nonneg
   have hX := hR.X_pos
   have hE := hR.E_pos
   have hY := hR.Y_pos
@@ -275,51 +283,48 @@ theorem Good.stable (hR : R.Valid) (hG : R.Good) {ε : ℝ} (hε : 0 < ε) :
   have hζ0 : 0 < ζ := by rw [hζ]; positivity
   have hζE : ζ ≤ ε * R.E / 4 := hζ ▸ min_le_left _ _
   have hζY : ζ ≤ ε * R.Y / 2 := hζ ▸ min_le_right _ _
-  obtain ⟨a, ha⟩ : ∃ a, a = min w₁ w₂ * ζ ^ 2 := ⟨_, rfl⟩
-  have ha0 : 0 < a := by rw [ha]; have := lt_min hw₁ hw₂; positivity
-  obtain ⟨ε₁, hε₁, h1⟩ : ∃ ε₁ > 0, ∀ x : ℝ, |x| < ε₁ → K * (R.X * x) ^ 2 ≤ c * a := by
+  obtain ⟨d, hd⟩ : ∃ d, d = k * ζ ^ 2 := ⟨_, rfl⟩
+  have hd0 : 0 < d := by rw [hd]; positivity
+  obtain ⟨ε₁, hε₁, h1⟩ : ∃ ε₁ > 0, ∀ x : ℝ, |x| < ε₁ → K * (R.X * x) ^ 2 ≤ c * d := by
     have h1 : Tendsto (fun x : ℝ => K * (R.X * x) ^ 2) (𝓝 0) (𝓝 (K * (R.X * 0) ^ 2)) :=
       Continuous.tendsto (by fun_prop) 0
     rw [mul_zero, zero_pow two_ne_zero, mul_zero] at h1
-    obtain ⟨ε₁, hε₁, h2⟩ := Metric.eventually_nhds_iff.1 (h1.eventually_lt_const (mul_pos hc ha0))
+    obtain ⟨ε₁, hε₁, h2⟩ := Metric.eventually_nhds_iff.1 (h1.eventually_lt_const (mul_pos hc hd0))
     exact ⟨ε₁, hε₁, fun x hx => (h2 (by simpa using hx)).le⟩
   obtain ⟨η₁, hη₁, h2⟩ := hG.2 (min (min ε ε₁) (ζ / R.X)) (by positivity)
   obtain ⟨η₂, hη₂, h3⟩ : ∃ η₂ > 0, ∀ x y z : ℝ, |x| < η₂ → |y| < η₂ → |z| < η₂ →
-      w₁ * (-(R.X * x + (R.E * y + R.Y * z))) ^ 2 + w₂ * (R.Y * z) ^ 2 ≤ a := by
-    have h1 : Tendsto (fun p : ℝ × ℝ × ℝ => w₁ * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2))) ^ 2
-        + w₂ * (R.Y * p.2.2) ^ 2) (𝓝 0) (𝓝 0) := by
-      have : Continuous fun p : ℝ × ℝ × ℝ => w₁ * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2))) ^ 2
-        + w₂ * (R.Y * p.2.2) ^ 2 := by fun_prop
+      a * (-(R.X * x + (R.E * y + R.Y * z))) ^ 2
+        + b * (-(R.X * x + (R.E * y + R.Y * z)) * (R.Y * z)) + c' * (R.Y * z) ^ 2 ≤ d := by
+    have h1 : Tendsto (fun p : ℝ × ℝ × ℝ => a * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2))) ^ 2
+        + b * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2)) * (R.Y * p.2.2))
+        + c' * (R.Y * p.2.2) ^ 2) (𝓝 0) (𝓝 0) := by
+      have : Continuous fun p : ℝ × ℝ × ℝ => a * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2))) ^ 2
+        + b * (-(R.X * p.1 + (R.E * p.2.1 + R.Y * p.2.2)) * (R.Y * p.2.2))
+        + c' * (R.Y * p.2.2) ^ 2 := by fun_prop
       simpa using this.tendsto 0
-    obtain ⟨η₂, hη₂, h2⟩ := Metric.eventually_nhds_iff.1 (h1.eventually_lt_const ha0)
+    obtain ⟨η₂, hη₂, h2⟩ := Metric.eventually_nhds_iff.1 (h1.eventually_lt_const hd0)
     refine ⟨η₂, hη₂, fun x y z hx hy hz => (h2 (y := (x, y, z)) ?_).le⟩
     simp only [dist_zero_right, Prod.norm_def, Real.norm_eq_abs]
     exact max_lt hx (max_lt hy hz)
   refine ⟨min η₁ η₂, lt_min hη₁ hη₂, fun s e v h hs he hv t ht => ?_⟩
   have h4 := h2 s e v h (hs.trans_le (min_le_left _ _)) (he.trans_le (min_le_left _ _))
     (hv.trans_le (min_le_left _ _))
-  have h5 : w₁ * R.zh (s t) (e t) (v t) ^ 2 + w₂ * R.yh (v t) ^ 2 ≤ a := by
-    refine le_of_deriv_le (c := c) (f := fun t => w₁ * R.zh (s t) (e t) (v t) ^ 2
-      + w₂ * R.yh (v t) ^ 2) (fun t ht => ((((h.hasDeriv_zh hR ht).pow 2).const_mul w₁).add
-        (((h.hasDeriv_yh hR ht).pow 2).const_mul w₂))) (fun t ht => ?_)
-      (h3 _ _ _ (hs.trans_le (min_le_right _ _)) (he.trans_le (min_le_right _ _))
+  have h5 := le_of_deriv_le (c := c) (a := d)
+    (fun t ht => hasDeriv_form a b c' (h.hasDeriv_zh hR ht) (h.hasDeriv_yh hR ht)) (fun t ht => by
+      have h6 := hdec (R.X * (s t - 1)) (R.zh (s t) (e t) (v t)) (R.yh (v t))
+      have h7 := h1 _ (((h4 t ht).trans_le (min_le_left _ _)).trans_le (min_le_right _ _))
+      linarith)
+    (h3 _ _ _ (hs.trans_le (min_le_right _ _)) (he.trans_le (min_le_right _ _))
         (hv.trans_le (min_le_right _ _))) ht
-    have h6 := hdec (R.X * (s t - 1)) (R.zh (s t) (e t) (v t)) (R.yh (v t))
-    have h7 := h1 _ (((h4 t ht).trans_le (min_le_left _ _)).trans_le (min_le_right _ _))
-    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
-    linarith
-  have hsmall : ∀ {f w : ℝ}, min w₁ w₂ ≤ w →
-      w * f ^ 2 ≤ w₁ * R.zh (s t) (e t) (v t) ^ 2 + w₂ * R.yh (v t) ^ 2 → |f| ≤ ζ :=
-    fun {f w} hw hf => by
-      have h6 := mul_le_mul_of_nonneg_right hw (sq_nonneg f)
-      rw [ha] at h5
-      exact abs_le_of_sq_le_sq (le_of_mul_le_mul_left ((h6.trans hf).trans h5) (lt_min hw₁ hw₂))
-        hζ0.le
-  have hz := hsmall (f := R.zh (s t) (e t) (v t)) (min_le_left _ _)
-    (by have : 0 ≤ w₂ * R.yh (v t) ^ 2 := by positivity
+  have h6 := (hlow (R.zh (s t) (e t) (v t)) (R.yh (v t))).trans h5
+  have hsmall : ∀ {f : ℝ}, k * f ^ 2 ≤ d → |f| ≤ ζ := fun {f} hf => by
+    rw [hd] at hf
+    exact abs_le_of_sq_le_sq (le_of_mul_le_mul_left hf hk) hζ0.le
+  have hz := hsmall (f := R.zh (s t) (e t) (v t))
+    (by have : 0 ≤ k * R.yh (v t) ^ 2 := by positivity
         linarith)
-  have hy := hsmall (f := R.yh (v t)) (min_le_right _ _)
-    (by have : 0 ≤ w₁ * R.zh (s t) (e t) (v t) ^ 2 := by positivity
+  have hy := hsmall (f := R.yh (v t))
+    (by have : 0 ≤ k * R.zh (s t) (e t) (v t) ^ 2 := by positivity
         linarith)
   have hx : |R.X * (s t - 1)| ≤ ζ := by
     rw [abs_mul, abs_of_pos hX, ← le_div_iff₀' hX]
@@ -334,13 +339,89 @@ theorem Good.stable (hR : R.Valid) (hG : R.Good) {ε : ℝ} (hε : 0 < ε) :
     have : 0 < ε * R.Y := by positivity
     linarith
 
+/-- If the people in the first stage stay close to the equilibrium, so do the susceptible ones. -/
+theorem Valid.s_near (hR : R.Valid) {ε : ℝ} (hε : 0 < ε) :
+    ∃ η > 0, ∀ s e v, R.Traj s e v → |s 0 - 1| < η → |v 0 - 1| < η →
+      (∀ t, 0 ≤ t → |e t - 1| < η) → ∀ t, 0 ≤ t → |s t - 1| < ε := by
+  have hX := hR.X_pos
+  have hE := hR.E_pos
+  have hY := hR.Y_pos
+  have hA := hR.A_pos
+  obtain ⟨k, hk⟩ : ∃ k, k = (|R.ν - R.κ| * R.E + |R.γ - R.ν| * R.Y) / (R.ν + R.δ)
+      + (R.X + R.E + R.Y) := ⟨_, rfl⟩
+  have hk0 : 0 < k := by rw [hk]; positivity
+  have hkA : |R.ν - R.κ| * R.E + |R.γ - R.ν| * R.Y ≤ (R.ν + R.δ) * k := by
+    rw [hk, mul_add, mul_div_cancel₀ _ hA.ne']
+    have : 0 ≤ (R.ν + R.δ) * (R.X + R.E + R.Y) := by positivity
+    linarith
+  have hk1 : R.X + R.E + R.Y ≤ k := by
+    rw [hk]
+    have : 0 ≤ (|R.ν - R.κ| * R.E + |R.γ - R.ν| * R.Y) / (R.ν + R.δ) := by positivity
+    linarith
+  obtain ⟨η, hη⟩ : ∃ η, η = ε * R.X / (4 * k) := ⟨_, rfl⟩
+  have hη0 : 0 < η := by rw [hη]; positivity
+  have hηk : 4 * (k * η) = ε * R.X := by rw [hη]; field_simp
+  refine ⟨η, hη0, fun s e v h hs hv he t ht => ?_⟩
+  have two : ∀ {f f' : ℝ → ℝ} {c a : ℝ}, (∀ t, 0 ≤ t → HasDerivWithinAt f (f' t) (Ici 0) t) →
+      (∀ t, 0 ≤ t → |f' t + c * f t| ≤ c * a) → |f 0| ≤ a → ∀ t, 0 ≤ t → |f t| ≤ a :=
+    fun {f f' c a} hf h1 h2 t ht => by
+      refine abs_le.2 ⟨?_, ?_⟩
+      · have := le_of_deriv_le (c := c) (a := a) (fun t ht => (hf t ht).fun_neg)
+          (fun t ht => by linarith [(abs_le.1 (h1 t ht)).1]) (by linarith [(abs_le.1 h2).1]) ht
+        linarith
+      · exact le_of_deriv_le (c := c) (a := a) hf
+          (fun t ht => by linarith [(abs_le.1 (h1 t ht)).2]) (abs_le.1 h2).2 ht
+  have hv' : ∀ t, 0 ≤ t → |v t - 1| ≤ η :=
+    two (c := R.γ) (fun t ht => (h.dv t ht).sub_const 1) (fun t ht => by
+      have h1 : R.dv (e t) (v t) + R.γ * (v t - 1) = R.γ * (e t - 1) := by unfold Rates.dv; ring
+      rw [h1, abs_mul, abs_of_pos hR.γ_pos]
+      exact mul_le_mul_of_nonneg_left (he t ht).le hR.γ_pos.le) hv.le
+  have three : ∀ {x y z : ℝ}, |x| ≤ η → |y| ≤ η → |z| ≤ η →
+      |R.X * x + (R.E * y + R.Y * z)| ≤ k * η := fun {x y z} hx hy hz => by
+    have h1 := abs_add_le (R.X * x) (R.E * y + R.Y * z)
+    have h2 := abs_add_le (R.E * y) (R.Y * z)
+    rw [abs_mul, abs_of_pos hX] at h1
+    rw [abs_mul, abs_mul, abs_of_pos hE, abs_of_pos hY] at h2
+    have h3 := mul_le_mul_of_nonneg_left hx hX.le
+    have h4 := mul_le_mul_of_nonneg_left hy hE.le
+    have h5 := mul_le_mul_of_nonneg_left hz hY.le
+    have h6 := mul_le_mul_of_nonneg_right hk1 hη0.le
+    linarith
+  have hz' : ∀ t, 0 ≤ t → |R.zh (s t) (e t) (v t)| ≤ k * η :=
+    two (c := R.ν + R.δ) (fun t ht => h.hasDeriv_zh hR ht) (fun t ht => by
+      have h1 : (R.γ - R.κ) * R.yh (v t) + (R.ν - R.κ) * (R.X * (s t - 1))
+          - (R.κ + R.δ) * R.zh (s t) (e t) (v t) + (R.ν + R.δ) * R.zh (s t) (e t) (v t)
+          = -((R.ν - R.κ) * (R.E * (e t - 1))) + (R.γ - R.ν) * (R.Y * (v t - 1)) := by
+        unfold zh yh; ring
+      rw [h1]
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_neg, abs_mul, abs_mul, abs_mul, abs_mul, abs_of_pos hE, abs_of_pos hY]
+      have h2 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (he t ht).le hE.le)
+        (abs_nonneg (R.ν - R.κ))
+      have h3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hv' t ht) hY.le)
+        (abs_nonneg (R.γ - R.ν))
+      have h4 := mul_le_mul_of_nonneg_right hkA hη0.le
+      linarith) (by
+        unfold zh
+        rw [abs_neg]
+        exact three hs.le (he 0 le_rfl).le hv.le)
+  have h1 : R.X * (s t - 1) = -R.zh (s t) (e t) (v t)
+      - (R.X * 0 + (R.E * (e t - 1) + R.Y * (v t - 1))) := by unfold zh; ring
+  have h2 := abs_sub (-R.zh (s t) (e t) (v t)) (R.X * 0 + (R.E * (e t - 1) + R.Y * (v t - 1)))
+  rw [← h1, abs_neg, abs_mul, abs_of_pos hX] at h2
+  have h3 := three (x := 0) (by simpa using hη0.le) (he t ht).le (hv' t ht)
+  have h4 := hz' t ht
+  have h5 : R.X * |s t - 1| < R.X * ε := by
+    have := mul_pos hk0 hη0
+    linarith
+  exact lt_of_mul_lt_mul_left h5 hX.le
+
 /-- The solutions are bounded, uniformly. -/
-theorem Valid.exists_bound (hR : R.Valid) : ∃ B > 0, ∀ s e v, R.Ok s e v →
+theorem Valid.exists_bound (hR : R.Valid) (hδ : 0 < R.δ) : ∃ B > 0, ∀ s e v, R.Ok s e v →
     s ≤ B ∧ e ≤ B ∧ v ≤ B ∧ |R.ds s e v| ≤ B := by
   have hX := hR.X_pos
   have hE := hR.E_pos
   have hY := hR.Y_pos
-  have hδ := hR.δ_pos
   have hX₀ := hX.trans hR.X_lt
   have hA := hR.A_pos
   obtain ⟨b, hb⟩ : ∃ b, b = (R.ν + R.δ) * R.X₀ / (R.δ * min R.X (min R.E R.Y)) := ⟨_, rfl⟩
