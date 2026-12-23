@@ -1,4 +1,6 @@
-# Vermutung 15 für Städtenetze in Lean: Probelauf
+# Vermutung 15 für Städtenetze unter Bedingungen, in Lean: Probelauf
+
+> **Überholt am 23.12.2026:** Der volle Beweis steht inzwischen in Lean (`networkTheorem`, `ratesTheorem`), Beschreibung in `BEWEIS.md`. Dieser Bericht gibt den Stand des Probelaufs wieder. Berichtigt sind nur zwei Schreibfehler im Abschnitt „Die Funktion ohne Knicke“, die Definitionen von q und G (gefunden in `pruefungen/pr-158.md`, Pull Request 159).
 
 Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, der Satz über das Netz ist in Lean **nicht** bewiesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), Bezeichnungen und Abschnittsnummern von dort.
 
@@ -11,7 +13,7 @@ Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, der Satz über da
 
 ## Die Funktion ohne Knicke
 
-Einheiten wie im Handbeweis: Γ = 1, a* + y* = 1, Q = z − z*, q = −δQ, c₀ = b/(ℓR), g₀ = 1 − c₀, b = 1 + n = δz*. Die Funktion S(z) ist durch ihre Ableitung festgelegt:
+Einheiten wie im Handbeweis: Γ = 1, a* + y* = 1, Q = z − z*, q = −Q/z*, c₀ = b/(ℓR), g₀ = 1 − c₀, b = 1 + n = δz*. Die Funktion S(z) ist durch ihre Ableitung festgelegt:
 
 | Bereich | Handbeweis | hier |
 |---|---|---|
@@ -19,7 +21,7 @@ Einheiten wie im Handbeweis: Γ = 1, a* + y* = 1, Q = z − z*, q = −δQ, c₀
 | Q < 0, (1 + n)q ≤ 1 | −c₀ q/(1 − q) | unverändert |
 | Q < 0, (1 + n)q > 1 | −c q/(1 − q), c springt auf 1 | −c q/(1 − q) mit c = 1 − g₀(1 − q)/(nq) |
 
-- In geschlossener Form: S = c₀ · G(z; z*) + (g₀(1 + n)/n) · G(z; n/δ) + ρ · r(z − z*). Dabei ist G(z; m) = z/m − 1 − ln(z/m) unterhalb von m und 0 darüber, r(t) = t²/2 bis t = 1, danach t − ½.
+- In geschlossener Form: S = c₀ · G(z; z*) + (g₀(1 + n)/n) · G(z; n/δ) + ρ · r(z − z*). Dabei ist G(z; m) = z − m − m ln(z/m) unterhalb von m und 0 darüber, r(t) = t²/2 bis t = 1, danach t − ½.
 - Rechts genügt die Abschätzung bei Q = 1, weil der Verlust danach mit Q nicht kleiner wird.
 - Links ändert sich der Beweis von Lemma 4: Das Produkt, um das es geht, ist konkav in g₀. Es reichen g₀ = 0 und g₀ = 1.
 - **Die Schranke x ≤ X wird für ν ≤ 1 nicht gebraucht.** Lean setzt sie nicht voraus.

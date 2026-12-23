@@ -26,3 +26,5 @@ public import SIRS.TwoStage.ThreeStages
 public import SIRS.VaccinatedStages.Example
 public import SIRS.VaccinatedNetwork.Conditions
 public import SIRS.VaccinatedNetwork.Example
+public import SIRS.VaccinatedNetwork.Main
+public import SIRS.VaccinatedNetwork.Mixed
