@@ -226,7 +226,6 @@ theorem good_of_quick_fast (h : R.Normal) (hν : 1 ≤ R.ν) : R.Good := by
             have hg0 : 0 < g := by linarith
             have l1 := quick_low (y := v - 1) (n := R.E * e + R.Y * v - 1) hδ ha0 haδ ha1 hw0 hw1 h7
               (((le_div_iff₀' hX).2 h2).trans hP) (hpos h7) (hθ1 h2)
-              (le_mul_of_one_le_left (sub_nonneg.2 h8) hc1)
             simp only [max_eq_left h8]
             obtain ⟨t0, t1⟩ := gain_arc he hv (by field_simp) l1
             exact ⟨⟨t0.le, fun _ => t0⟩, t1.le, fun _ => t1⟩

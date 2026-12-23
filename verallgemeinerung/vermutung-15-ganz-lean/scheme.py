@@ -1,4 +1,8 @@
-"""Whole scheme for kappa<gamma, delta>0, normalised (r*ga=m, 1-ka=B>0). Random check of E0,E1<=0."""
+"""The proof scheme of BEWEIS.md for kappa < gamma, delta > 0, in convenient units (r*ga = m, 1-ka = B > 0).
+
+Random check, not a proof: E0 <= 0 and E1 <= 0 for random rates and states (floating point).
+Usage: python3 scheme.py SEED
+"""
 import numpy as np, sys, collections
 def ph(g): return (2*g+1)/(g+1)**2
 def pick(m,ka,de,nu,ga,P):
@@ -6,15 +10,16 @@ def pick(m,ka,de,nu,ga,P):
     G=np.sqrt(1+P)
     if nu>=1:
         A0=nu*(1+de)/A
-        if P>1 and G<=A0-1 or (P<=1 and A0>4): 
-            C=0. if P<=4*A0-1 else .5*min(1,de/nu)
-            return 'U',dict(C=C)
+        if A0>=G+.5: return 'U',dict(C=0.)
         e=(de*B/nu)/(A+m);y=de*ka+nu*m*e;a=A0/P;b=(A*y/(de*de+y))/(h*P)
         if P<=1: return 'low',dict(e=e,y=y,C=0.,a=a,b=b,lam=1.)
         return 'high',dict(e=e,y=y,C=0.,a=a,b=b,Lam=2/(1+a))
     x=m*(1-nu);b2=de*(x+A*B)**2/(A*(x*f+A*B*D1));d=max(0,b2-1);T=r*(1+de)/A
     if d==0: return ('nlow' if P<=1 else 'nhigh'),dict(d=0.,a=1/P,b=0.,Lam=P if P<=1 else 2/(1+1/P))
-    if P<=min(1.3,1+7/(4*T)): return 'zero',dict(d=d)
+    if P<=1 or (P<=7/6 and T<=12) or (P<=4/3 and T<=6): return 'zero',dict(d=d)
+    dd=.5 if P>4/3 else 4/9 if P>7/6 else 7/18
+    assert d<=dd+1e-9,(d,dd,T,P)
+    d=dd
     return 'nd',dict(d=d,a=1/P,b=-d/P,Lam=1/((1+1/P)*(1-d/P)))
 def psi_of(kind,q,s,P):
     u=s-1
@@ -23,7 +28,7 @@ def psi_of(kind,q,s,P):
     if kind=='low': Lam=(1+q['y']/q['de']**2)/q['a']
     else: Lam=q['Lam']
     p=np.maximum(u/s,Lam*((q['a']+q['b'])*u-2))
-    if kind in('low','nlow'): p=np.where(u<0,u,p)
+    if kind in('low','nlow'): p=u/np.maximum(s,1)
     return p
 def run(seed,n=4000):
     rng=np.random.default_rng(seed);cnt=collections.Counter();worst={}

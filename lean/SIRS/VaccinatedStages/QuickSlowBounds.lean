@@ -43,7 +43,9 @@ theorem face_one (he : 0 ≤ e) (hd : 0 ≤ d) :
     have h4 : d ^ 4 * (e ^ 3 + 3 * e ^ 2) - d ^ 3 * (2 * e ^ 4 + 3 * e ^ 3 + e ^ 2)
         + d ^ 2 * (e ^ 5 + e ^ 4 - 2 * e ^ 3 + 5 * e + 3)
         + d * (e ^ 5 + e ^ 4 - 2 * e ^ 3 - 2 * e ^ 2 + e + 1)
-        = d * (2 * e ^ 5 + e ^ 4 * s ^ 2 + 6 * e ^ 4 * s + 3 * e ^ 4 + e ^ 3 * s ^ 3 + 9 * e ^ 3 * s ^ 2 + 11 * e ^ 3 * s + e ^ 3 + 3 * e ^ 2 * s ^ 3 + 8 * e ^ 2 * s ^ 2 + 7 * e ^ 2 * s + 5 * e ^ 2 + 5 * e * s + 9 * e + 3 * s + 4) := by
+        = d * (2 * e ^ 5 + e ^ 4 * s ^ 2 + 6 * e ^ 4 * s + 3 * e ^ 4
+          + e ^ 3 * s ^ 3 + 9 * e ^ 3 * s ^ 2 + 11 * e ^ 3 * s + e ^ 3
+          + 3 * e ^ 2 * s ^ 3 + 8 * e ^ 2 * s ^ 2 + 7 * e ^ 2 * s + 5 * e ^ 2 + 5 * e * s + 9 * e + 3 * s + 4) := by
       rw [show d = s + (e + 1) by rw [hs]; ring]; ring
     rw [h4]; positivity
 

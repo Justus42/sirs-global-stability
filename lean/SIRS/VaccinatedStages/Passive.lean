@@ -80,7 +80,7 @@ theorem main_deriv (hR : R.Valid) (hr : (R.α + R.κ) * R.E = 1) (p s e v : ℝ)
   ring
 
 /-- `loss` in terms of the model. -/
-theorem loss_eq (hR : R.Valid) {s e v : ℝ} (hs : 0 ≤ s) (he : 0 < e) (hv : 0 < v)
+theorem loss_eq {s e v : ℝ} (hs : 0 ≤ s) (he : 0 < e) (hv : 0 < v)
     (c₁ c₂ c₃ d₁ d₂ d₃ : ℝ) :
     R.loss c₁ c₂ c₃ d₁ d₂ d₃ s e v = (1 - 1 / e) * (R.inc s e v - e) + R.q * ((1 - 1 / v) * (e - v))
         + psi R.δ √s * (R.δ * R.zh s e v - R.ν * (R.X * (s - 1)) - (R.inc s e v - 1))
@@ -480,7 +480,7 @@ theorem good_of_storage (hR : R.Valid) (hδ : 0 < R.δ) (hr : (R.α + R.κ) * R.
   · have key : R.rate (fun s => psi R.δ √s) (fun x z y => R.δ / R.X * (x *
         ((1 - R.q) * (c₁ * z + c₂ * y + c₃ * x) + R.q * (d₁ * z + d₂ * y + d₃ * x)))) s e v
         = R.loss c₁ c₂ c₃ d₁ d₂ d₃ s e v := by
-      rw [loss_eq hR hs he hv]
+      rw [loss_eq hs he hv]
       unfold rate out
       field_simp
     rw [key]

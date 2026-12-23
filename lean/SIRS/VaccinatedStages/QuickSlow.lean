@@ -131,8 +131,7 @@ theorem good_of_tilt_low (h : R.Normal) (hν : R.ν < 1) (hb : R.TiltBound 0) (h
       have hθ1 : θ ≤ 1 := by
         rw [hθ, div_mul_eq_mul_div, one_mul, div_le_one hP]; linarith
       have l1 := quick_low (a := 0) (w := 1) (n := M - 1) (y := v - 1) hδ le_rfl hδ.le zero_le_one
-        zero_le_one le_rfl h7 (by linarith) hθ0 hθ1 (by
-          rw [hθ]; exact le_mul_of_one_le_left h8.le hc1)
+        zero_le_one le_rfl h7 (by linarith) hθ0 hθ1
       rw [hs hθ0.ne', ← hD] at l1
       simp only [max_eq_left (by linarith : 1 ≤ g ^ 2)]
       exact gain_arc he hv (by field_simp) l1
