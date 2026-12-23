@@ -104,7 +104,7 @@ Erledigt:
 
 Offen:
 
-- [ ] Pull Request 126 (Bedingung (Z)) ist unabhängig geprüft und auf `main`, der Prüfbericht ist unter `review` in `formalization.yaml` nachgetragen.
+- [x] Pull Request 126 (Bedingung (Z)) ist unabhängig geprüft und auf `main`, der Prüfbericht ist unter `review` in `formalization.yaml` nachgetragen.
 - [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
 - [ ] Dieselbe Sitzung liest die Nacharbeit: die neue Aussage in `Challenge.lean` und alle geänderten Texte samt Abstract.
 - [ ] Ein Modell einer anderen Familie liest `threshold_any_deaths` und die geänderten Texte. Protokoll, Abschnitt 8, verlangt Aussage und Beweis; die bisherigen Gegenlesen decken diesen Satz nicht ab.

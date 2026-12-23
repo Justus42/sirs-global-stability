@@ -1,7 +1,7 @@
 # Schwellensatz ohne Ordnung der Sterberaten: Lean
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Kein Mathematiker hat das gelesen.
-Neu gegenüber der Fassung aus Pull Request 114: Die schwächere Bedingung **(Z)** steht im Satz an der Stelle von (K). Eine andere Sitzung (gleiches Modell) hat Aussage und Bau am Stand `a336116` geprüft und bestanden: `pruefungen/pr-126.md` (Pull Request 131). Danach sind nur Texte und ein Kommentar in `DoubleScalar.lean` geändert, nach ihren Befunden. „Geprüft“ gilt laut Protokoll erst, wenn auch die GitHub-Prüfungen grün sind.
+Stand 23.12.2026, Claude Opus 5.6. Status: **geprüft** (`pruefungen/pr-126.md`, beide GitHub-Prüfungen von Pull Request 126 grün). Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Kein Mathematiker hat das gelesen.
+Neu gegenüber der Fassung aus Pull Request 114: Die schwächere Bedingung **(Z)** steht im Satz an der Stelle von (K). Eine andere Sitzung (gleiches Modell) hat Aussage und Bau am Stand `a336116` geprüft und bestanden: `pruefungen/pr-126.md` (Pull Request 131). Danach sind nur Texte und ein Kommentar in `DoubleScalar.lean` geändert, nach ihren Befunden.
 Neuheit: **nicht belegt**. Zu den Sätzen 1 bis 3 steht eine Literatursuche in `literatur/2026-12-22_ohne-ordnung.md`. Zu Satz 4 und Bedingung (Z) auf Netzen steht eine Suche in `literatur/2026-12-23_netz-doppelt-und-impfung.md`: nicht gefunden, mit Lücken.
 
 Handbeweise: `SATZ.md` (Sätze 1 bis 3) und `DOPPELT.md` (Satz 4) in diesem Ordner. Modell und R0 sind die von `lean/SIRS/Unified/Statement.lean`, unverändert.
