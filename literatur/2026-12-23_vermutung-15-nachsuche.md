@@ -91,7 +91,19 @@ doi 10.1016/j.jmaa.2024.128564
 
 **Folge für unseren Text:** Beide Arbeiten zitieren, bei Li, Chen und Zhang offen sagen, dass nur Auszüge gelesen sind. Dieser Rest an Unsicherheit gehört zur Aussage „keine Lösung gefunden“ dazu.
 
-### 5.3 Weitere, nachrangig
+### 5.3 Cai, Sun 2024: nimmt die Vermutung nicht vorweg
+
+Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence“, Pure Mathematics (Hans) 14(5) (2024), 92–103, doi 10.12677/pm.2024.145165, chinesisch.
+
+**Lesestand:** Justus hat das PDF geliefert. Gelesen hat es eine andere Sitzung dieses Projekts, und zwar Modell, Gleichgewichte, Abschnitt 4.2 und Schluss. Dieser Eintrag beruht auf ihrem Bericht [Z].
+
+- **Modell:** das von Ottaviano u. a., die dort zitiert sind, mit Impfung ν und Immunitätsverlust γ. Die Ansteckung ist gesättigt: S(β_A A/(1 + cA) + β_I I/(1 + cI)) mit c > 0. R0 ist wie im Original.
+- **Satz 2:** Für R0 < 1 ist das krankheitsfreie Gleichgewicht global stabil.
+- **Satz 3:** Für R0 > 1 ist das endemische Gleichgewicht global stabil, **aber nur für γ = 0**. Für γ > 0 sagt die Arbeit nichts zur Stabilität. Die Vermutung erwähnt sie in den gelesenen Teilen nicht.
+- **Einordnung:** Der offene Fall γ > 0 bleibt unberührt. Mit c = 0 wäre Satz 3 das Theorem 11 von Ottaviano u. a.
+- **Zum Beweis von Satz 3 (S. 100–102) [E], ungeprüfte Lesart der anderen Sitzung:** Zwei Schritte wirken lückenhaft. Die Gewichte der Lyapunov-Funktion werden beim Ableiten als fest behandelt, danach aber abhängig von I/I* gewählt. Außerdem wird ein Term abgeschätzt, dessen Vorfaktor kein festes Vorzeichen hat. Für c = 0 entfallen beide Punkte. Widerlegt ist der Satz damit nicht, und wir benutzen ihn nicht.
+
+### 5.4 Weitere, nachrangig
 
 1. **Hoang 2024:** https://doi.org/10.1515/jaa-2024-0019. Zu klären: Welches SEIRS-Modell genau, und ohne Zusatzbedingung?
 2. **Kadyrov, Aitzhanov, Muminov 2025:** https://doi.org/10.1134/S199508022560027X. Zu klären: Gibt es Immunitätsverlust im Modell?
