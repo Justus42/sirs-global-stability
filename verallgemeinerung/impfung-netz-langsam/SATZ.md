@@ -1,13 +1,14 @@
 # Langsame Impfung und zwei Infektionsstadien auf mehreren Städten
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, noch von niemandem geprüft. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Eine zweite Sitzung desselben KI-Modells hat den Stand `30be0d6` geprüft und keine Beweislücke gefunden (`pruefungen/pr-153.md`, Pull Request 155). **Neu seitdem und ungeprüft ist die Erweiterung (e), Abschnitt 8a.** Alle Änderungen stehen in Abschnitt 13.
 Vorgänger: **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`. Was der Beweis daraus benutzt, steht mit Fundstelle dabei.
 
 ## 1. Antwort
 
 Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Stadien (SAIRS) bei R0 > 1 jeder Verlauf mit Infizierten ins Gleichgewicht, auch bei langsamer Impfung?
 
-**Ja, wenn man aus dem zweiten Stadium mindestens so schnell genest wie aus dem ersten (κ ≤ γ) und die Immunität nicht zu kurz ist. Dann für jede Impfrate, auch beliebig kleine. Für den Rest ist es offen, ein Gegenbeispiel wurde nicht gefunden.**
+**Ja, wenn man aus dem zweiten Stadium mindestens so schnell genest wie aus dem ersten (κ ≤ γ) und die Immunität nicht zu kurz ist. Dann für jede Impfrate, auch beliebig kleine. Bei langsamer Impfung (ν + μ ≤ Γ) darf die Immunität oft auch viel kürzer sein, siehe (e). Für den Rest ist es offen, ein Gegenbeispiel wurde nicht gefunden.**
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle. Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), 1/Γ ist die mittlere Dauer der Infektion.
 
@@ -21,15 +22,25 @@ und, wenn die Zeit der Ansteckbarkeit viel kürzer ist als die Latenzzeit, noch 
 | Latenz 5 Tage, ansteckend 7 Tage | 12 Tage | 12 Tage |
 | Latenz 5 Tage, ansteckend 1 Tag | 6 Tage | 30 Tage |
 
-[N] verlangte bei Latenz 5 Tage, ansteckend 7 Tage und Immunität 1 Jahr noch eine Impfung mindestens alle 2 Jahre. **Diese Bedingung entfällt.**
+**Erweiterung für langsame Impfung (Abschnitt 8a).** Sei ν + μ ≤ Γ, Λ = δ(γ − κ)/(Γ · min(α + κ + μ, γ + μ)) und x* der Anteil der Empfänglichen im Gleichgewicht, geteilt durch den Anteil X ohne Infektion. (d) heißt dann Λ ≤ 1. Es genügt auch κ ≤ γ und die schwächere, von x* abhängige Bedingung **(e)** aus Abschnitt 8a.
+(e) folgt insbesondere aus jeder der beiden Zeilen:
+
+> **(e')**  Λ ≤ 1 + δ/Γ  und  δ²(Γ + δ) ≤ 4Γ(ν + μ)(ν + μ + δ).
+>
+> **(e'')**  γ ≤ α + κ  und  x* ≤ 1/2.
+
+(e') hängt nur von den Raten ab. (e'') verlangt **nichts** über die Dauer der Immunität, wohl aber, dass die Infektion die Zahl der Empfänglichen im Gleichgewicht mindestens halbiert und das zweite Stadium im Mittel mindestens so lange dauert wie das erste (ohne Sterbefälle gerechnet).
+
+Zeile (b) aus [N] verlangte bei Latenz 5 Tage, ansteckend 7 Tage und Immunität 1 Jahr noch eine Impfung mindestens alle 2 Jahre. Mit (M), Zeile (c), reichten numerisch schon knapp 3 Jahre (`pruefungen/pr-123.md`, Abschnitt 5). **Diese Bedingungen entfallen.**
 Bei zufälligen Raten mit κ ≤ γ, deren Immunität länger hält als die Infektion, steigt der Anteil abgedeckter Städte von 96 bis 98 % (alte Zeilen und (b) aus [N], ohne (M)) auf 99,6 bis 99,9 % (`coverage.py`). Diese Anteile hängen von der Auswahl ab.
 Die alten Fälle deckten langsame Impfung mit κ < ν nur teilweise ab, das war die eigentliche Lücke. Bei kurzer Immunität deckt (d) dagegen viele Städte nicht ab, die [N] schon hatte.
 
-**Der Grund, in einem Satz:** Für jede Stadt gibt es eine einfache Speicherfunktion, die nur von der Zahl der Immunen abhängt. Sie nimmt den Schub auf, den nachlassende Immunität verspätet liefert.
+**Der Grund:** Für jede Stadt gibt es eine Hilfsfunktion aus zwei Teilen. Der eine hängt nur von der Zahl der Immunen ab und nimmt den Schub auf, den nachlassende Immunität verspätet liefert. Der andere hängt von beiden Infektionsstadien ab
+und gleicht aus, dass die Genesungen davon abhängen, wie sich die Infizierten auf die Stadien verteilen. Beide werden gebraucht.
 
 ## 2. Satz
 
-**Satz.** Seien in jeder Stadt α, δ, γ + μ > 0 und alle übrigen Raten ≥ 0, W^A + W^I irreduzibel (bei einer Stadt: positiv) und R0 > 1. Erfüllt jede Stadt (d) oder eine der Bedingungen aus der Tabelle in [N], Abschnitt 1, dann läuft jeder Verlauf,
+**Satz.** Seien in jeder Stadt α, δ, γ + μ > 0 und alle übrigen Raten ≥ 0, W^A + W^I irreduzibel (bei einer Stadt: positiv) und R0 > 1. Erfüllt jede Stadt (d) oder (e) oder eine der Bedingungen aus der Tabelle in [N], Abschnitt 1, dann läuft jeder Verlauf,
 der mit Infizierten startet, in das eine Gleichgewicht mit Infizierten. Es ist auch stabil gegen kleine Störungen.
 
 Verschiedene Städte dürfen verschiedene Bedingungen erfüllen. Das Modell ist (1) aus [N], Abschnitt 3. „Mit Infizierten“ heißt wie dort.
@@ -252,16 +263,65 @@ In beiden Unterfällen bleibt wegen t² < t(1 + δ) und Q > 0 ein Rest, also F >
 
 Damit ist die Behauptung aus Abschnitt 5 gezeigt. F = 0 kommt nur bei Q = 0 vor (bei Q ≥ 1 ist h(1/s) > 0), dort mit s = 1 und T = 0.
 
+## 8a. Erweiterung: ν ≤ 1 und 0 < Q < 1 unter einer schwächeren Bedingung
+
+(d) wurde bei ν ≤ 1 nur in Abschnitt 8 benutzt. Hier wird dieser Fall mit **derselben** Funktion, ρ = δ²P/((1 + δ)R), unter weniger Voraussetzungen gezeigt. Der Anstoß kam vom Prüfer (`pruefungen/pr-153.md`, Abschnitt 2). Setze
+
+```
+Λ = δ(γ − 1)/θ ,    B = bP/R = [PA + ν(1 + δ)]/(AR) ∈ (0, 1] ,    Ξ = Λ²P/((1 + δ)²R) ,
+
+(e)      κ ≤ γ ,   ν ≤ 1 ,   Ξ ≤ 2 − B    und    Λδ/(AR) ≤ δB + √( (1 + 2n)(1 − Ξ/2) ) .
+```
+
+**Lemma 5.** Unter (e) ist F > 0 für 0 < Q < 1.
+
+*Beweis.* Θ und K₁ wie in Abschnitt 8, Θ = 0 für T ≥ 0. Nach Definition von Λ ist jetzt δ(γ − 1)τ = ΛΘ, der Verlust ist also höchstens (ρ/δ)ΛQΘN. Es ist (ρ/δ)Λ = δ√(ΞP/R) und ρℓ/δ = δ/(AR). (8) gilt unverändert, denn dort kommt (d) nicht vor.
+
+- *u > 0:* Es ist 0 ≤ K₁ ≤ B. Wegen 2s(ψ + nu²) ≥ bu² und bP/R = B ist
+
+  ```
+  4 · (ψ + nu²)/s · (B/2)(δ²P/R)Q² ≥ 4 · bu²/(2s²) · (B/2)(δ²P/R)Q² = (δuQB/s)² ≥ (δuQK₁/s)² .
+  ```
+
+  Das gemischte Glied in (8) ist also durch h(1/s) + nu²/s und den Anteil B/2 des letzten Glieds gedeckt. Übrig ist (1 − B/2)(δ²P/R)Q² + Θ²/2. Wegen N ≤ 1 ist der Verlust höchstens δ√(ΞP/R)QΘ ≤ Θ²/2 + (Ξ/2)(δ²P/R)Q², und Ξ/2 ≤ 1 − B/2.
+- *u ≤ 0,* w = −u: Es ist s ≤ 1, also K₁/s = 1/s − (1 − ν)δ/(RA) ≥ K₁|_{s=1} = B. Mit h(1/s) ≥ w²/2 und nu²/s ≥ nw² stehen zur Verfügung
+
+  ```
+  (1/2 + n)w² + Θ²/2 + δBwQ + (δ²P/R)Q² .
+  ```
+
+  Wegen N ≤ 1 + ℓw ist der Verlust höchstens δ√(ΞP/R)QΘ + (Λδ/(AR))wΘQ. Teile Θ²/2 in die Anteile Ξ/2 und 1 − Ξ/2, beide sind ≥ 0 wegen Ξ ≤ 2 − B < 2. Der erste gibt (Ξ/4)Θ² + (δ²P/R)Q² ≥ δ√(ΞP/R)QΘ.
+  Der zweite gibt (1/2 + n)w² + (1/2)(1 − Ξ/2)Θ² ≥ wΘ√((1 + 2n)(1 − Ξ/2)). Wegen Q, Θ ≤ 1 ist wΘ ≥ wΘQ und wQ ≥ wΘQ, und die zweite Hälfte von (e) deckt den Rest.
+
+*Streng:* Für T < 0 ist h(1 − Θ) > Θ²/2. Für T ≥ 0 ist der Verlust ≤ 0, und (1 − B/2)(δ²P/R)Q² > 0 beziehungsweise (δ²P/R)Q² > 0 bleibt übrig. ∎
+
+**Folge.** Für ν ≤ 1 darf in der Behauptung aus Abschnitt 5 (d) durch (e) ersetzt werden. Alles andere (Q ≥ 1, Q = 0, Abschnitt 6 und 7) braucht dort nur κ ≤ γ. Abschnitt 9 gilt wörtlich.
+
+**Was (e) enthält** (jeweils κ ≤ γ und ν ≤ 1):
+
+- **(d), also Λ ≤ 1.** Es ist Ξ ≤ P/R ≤ 1 ≤ 2 − B, und Λδ/(AR) ≤ 1/R = 1 − P/R ≤ √(1 − P/(2R)) ≤ √(1 − Ξ/2).
+- **Die Bedingung des Prüfers,** Λ ≤ min((1 + δ)√(R/P), P(ν + δ) + ν(1 + δ)). Die erste Hälfte ist Ξ ≤ 1, die zweite ist Λδ/(AR) ≤ δB.
+- **(e'):** Λ ≤ 1 + δ und δ²(1 + δ) ≤ 4ν(ν + δ). Es ist Ξ ≤ P/R ≤ 1, also (1 + 2n)(1 − Ξ/2) ≥ 1/2 + n ≥ n = ν(1 + δ)/(AP). Und (Λδ/(AR))² ≤ δ²(1 + δ)²/(A²R²) ≤ ν(1 + δ)/(AP), denn das heißt δ²(1 + δ)P ≤ νAR², und es ist R² = (1 + P)² ≥ 4P.
+- **(e''):** γ ≤ r und P ≥ 1. Dann ist θ = γ/r, also Λ = δ(γ − κ)/γ ≤ δ. Damit ist Ξ < 1, und Λδ/(AR) ≤ δ²/(AR) ≤ δPA/(AR) ≤ δB wegen A ≥ δ.
+
+In Abschnitt 1 stehen (e') und (e'') in den ursprünglichen Raten: δ wird zu δ/Γ, ν zu (ν + μ)/Γ. P ≥ 1 heißt x* ≤ 1/2, r ≥ γ heißt α + κ ≥ γ (μ steht auf beiden Seiten).
+
 ## 9. Konvergenz
 
-Wie [N], Abschnitt 8, auf der ω-Limesmenge Ω eines Verlaufs mit Infizierten. V ist die Summe aus dem Infektionsteil und den mit c_iJ_i* gewichteten U_i, für Städte mit (d) ist U_i = (L + S(z)), in die alten Einheiten zurückgerechnet.
+Wie [N], Abschnitt 8, auf der ω-Limesmenge Ω eines Verlaufs mit Infizierten. Mit den Gewichten c_i > 0 des Infektionsteils ([N], Abschnitt 7, dort γ_i) und V_inf = Σ_i { c_i𝒢(x_i) + (v_a/F_a)𝒢(a_i) + (v_y/F_y)𝒢(y_i) } von dort ist, **in den alten Einheiten**,
+
+```
+V = V_inf + Σ_i c_i J_i* U_i ,        U_i = L_i + S_i/Γ_i    in Städten mit (d) oder (e) .
+```
+
+L_i ist die Formel aus Lemma 1 mit den alten Raten r_i, γ_i. S_i ist S aus Abschnitt 5, gebildet mit z_i/(a_i* + y_i*), δ_i/Γ_i, ν_i/Γ_i und P_i. Der Faktor 1/Γ_i kommt von der Zeiteinheit: In L steckt er schon in 1/r, S ist dagegen eine reine Zahl. Γ_i ist je Stadt verschieden. In Städten nach [N] ist U_i das von dort.
 
 1. Auf Ω ist x ≤ 1, also s ≤ R, und x ist nach unten beschränkt. Ω enthält einen Punkt mit Infizierten, und auf dem ganzen Verlauf (von −∞ bis ∞) durch ihn sind alle a_i, y_i, J_i > 0 ([N], Abschnitt 8, Punkt 1 und 2).
 2. Auf ihm ist auch z > 0: Ein beschränkter Verlauf für alle Zeiten erfüllt z(t) = ∫₀^∞ e^{−δτ}(κa + γy + νx)(t − τ)dτ. (Das ist der Grund, z so zu definieren. z enthält bei Geburten mehr als die Immunen, das stört nicht.)
 3. V ist dort endlich und ≥ 0. S(z(t)) ist lokal Lipschitz, seine Ableitung ist fast überall g(z)z': An einer Sprungstelle von g ist z' = 0 oder die Zeit ist isoliert. Also fällt V nach Abschnitt 4 bis 8.
    V hält alle a_i von 0 fern (Gewicht B > 0 vor dem Logarithmus), damit y_i, und dann auch z_i nach der Formel in 2 (für t ≥ 0 aus z' ≥ −δz + Zufluss).
 4. Verschiebt man den Verlauf um t_n → ∞, konvergiert eine Teilfolge auf beschränkten Zeiträumen gegen einen Verlauf in Ω, auf dem V konstant ist (V ist auf dem kompakten Bereich stetig, für Städte nach [N] wie dort).
-5. Dort ist in jeder Stadt mit (d) F = 0 für fast alle Zeiten, also z = z*, s = 1, T = 0, aus Stetigkeit immer. x und z sind konstant, also auch a + y = 1, und e = v gibt dann e = v = 1. Städte nach [N] sind dort ebenfalls im Gleichgewicht ([N], Abschnitt 8).
+5. Dort ist in jeder Stadt mit (d) oder (e) F = 0 für fast alle Zeiten, also z = z*, s = 1, T = 0, aus Stetigkeit immer. x und z sind konstant, also auch a + y = 1, und e = v gibt dann e = v = 1. Städte nach [N] sind dort ebenfalls im Gleichgewicht ([N], Abschnitt 8).
 6. Das Gleichgewicht liegt also in Ω. Es ist für alle Raten lokal asymptotisch stabil ([I], Teil D). Der Verlauf läuft hinein. ∎
 
 ## 10. Nachgerechnet, mit Kontrollen
@@ -272,10 +332,13 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa eine Minute
 |---|---|---|---|
 | `symbolic.py` | alle Identitäten aus Abschnitt 3 bis 8, exakt | stimmt | zwei absichtlich falsche fallen auf |
 | `inequality.py` | F ≥ 0 unter (d), 32 Millionen Zustände, Raten bis e^±8, viele Städte genau am Rand von (d) | nie verletzt | ohne U, halbe und doppelte Steigung g, (d) um Faktor 20 verletzt: jedes Mal verletzt |
-| `steps.py` | jede einzelne Abschätzung, je 3 Millionen Parametersätze | nie verletzt | vier absichtlich falsche: alle verletzt |
+| `steps.py` | die einzelnen Abschätzungen aus Abschnitt 4 bis 8a, auch Lemma 3 für u > 0, (7) und die Schlussabschätzungen für ν > 1, je 3 Millionen Parametersätze | nie verletzt | neun absichtlich falsche: alle verletzt |
+| `steps.py` | (e) folgt aus (d), aus der Bedingung des Prüfers und aus (e') | nie verletzt | eine der neun |
+| `inequality.py extended` | F ≥ 0 unter (e) in Städten, die (d) verletzen, 16 Millionen Zustände | nie verletzt | erste oder zweite Hälfte von (e) um mehr als Faktor 4 verletzt: 510 und 110 verletzte Zustände |
+| `network.py extended` | V auf 450 Netzen, in jedem mindestens eine Stadt mit (e), aber ohne (d) | steigt nie | ohne S und L: 110 von 450 steigen. Ohne L: 7, **schwache Kontrolle** |
 | `network.py` | V auf 450 Netzen, 1 bis 4 Städte, beliebige Starts mit x ≤ 1, z > 0 | steigt nie | ohne S und L: 107 von 450 steigen. Ohne L: 4 von 450, **schwache Kontrolle** |
 
-In `network.py` war ein Netz am Ende der Rechenzeit noch weit weg (Abstand 0,49 in x/x*). V fiel dort durchgehend, es ist also langsam und kein Widerspruch.
+In `network.py` waren einzelne Netze am Ende der Rechenzeit noch weit weg (Abstand bis 0,49 in x/x*). V fiel dort durchgehend, sie sind also langsam und kein Widerspruch.
 
 **Suche nach Gegenbeispielen außerhalb des Satzes** (`search.py`, `sh run_all.sh search`): Kann eine einzelne Stadt eine periodische Ansteckungswelle von außen verstärken? Gesucht wird über den Verlauf der Welle und die Raten zugleich.
 Positivkontrolle bestanden: Eine Kette mit 4 Immunstufen wird gefunden, eine mit 2 nicht.
@@ -284,7 +347,7 @@ Positivkontrolle bestanden: Eine Kette mit 4 Immunstufen wird gefunden, eine mit
 |---|---|---|---|
 | Kontrolle, 4 Immunstufen | 488 | **43** | −0,011 |
 | Kontrolle, 2 Immunstufen | 530 | 0 | +0,0014 |
-| κ < γ, (d) verletzt, 5δ > 6ν | 1.705 | 0 | +0,0028 |
+| κ < γ, (d) verletzt, 5δ > 6ν (enthält auch Städte mit (e)) | 1.705 | 0 | +0,0028 |
 | κ > γ, (a) aus [N] verletzt | 1.755 | 0 | +0,00012 |
 
 Die kleinsten Werte liegen am Rand der zugelassenen Raten (Faktor bis e^±5). Bei κ > γ ist der Abstand zu 0 klein, dort sagt die Suche am wenigsten. Netze mit κ ≤ γ und langer Immunität, die (d) erfüllen, sind durch den Satz erledigt.
@@ -295,15 +358,53 @@ Die kleinsten Werte liegen am Rand der zugelassenen Raten (Faktor bis e^±5). Be
 
 Für mehrere Städte:
 
-1. **κ ≤ γ mit sehr kurzer Immunität:** δ(γ − κ) > Γ·min(α + κ + μ, γ + μ), oder δ > Γ bei ν + μ > Γ, soweit [N] nicht greift. Gebraucht wird (d) nur im Bereich 0 < Q < 1. Für Q < 0 gilt der Beweis für alle Raten mit κ ≤ γ.
-   Mit diesem g ist (1) dort wirklich falsch, sobald (d) deutlich verletzt ist (Kontrolle in `inequality.py`). Man bräuchte eine Funktion, die auch y enthält.
+1. **κ ≤ γ mit sehr kurzer Immunität,** soweit keine Zeile aus [N] greift. Genau sind das zwei Bereiche, Λ wie in Abschnitt 1:
+   - **ν + μ ≤ Γ und (e) verletzt.** Dann ist immer Λ > 1, also δ(γ − κ) > Γ · min(α + κ + μ, γ + μ). Ist γ ≤ α + κ, dann ist außerdem x* > 1/2 und δ > Γ. Es geht also um kurze Immunität bei schwacher Durchseuchung, oder um ein erstes Stadium, das im Mittel länger dauert als das zweite.
+   - **ν + μ > Γ und (δ > Γ oder Λ > 1).** Hier ist nichts Neues dazugekommen.
+
+   Gebraucht werden die Bedingungen nur im Bereich 0 < Q < 1. Für Q < 0 gilt der Beweis für alle Raten mit κ ≤ γ.
+   Mit diesem g ist (1) außerhalb für **manche** Städte wirklich falsch (Kontrollen in `inequality.py`), für andere gilt sie trotzdem. Beispiel des Prüfers: α = γ = 1, κ = μ = 0, ν = 1/4, δ = 10, x* = 1/2 verletzt (d) um den Faktor 20, und (1) gilt. Diese Stadt fällt jetzt unter (e'').
+   Für die Städte, in denen (1) falsch ist, bräuchte man eine andere Funktion, vermutlich mit y.
 2. **κ > γ, wenn (a) aus [N] und die alte Bedingung verletzt sind.** Hier trägt die Funktion nicht (Lemma 2 braucht a* ≤ θ und κ ≤ 1).
 3. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
+
+**Wie viel (e) bringt** (`coverage.py`, zufällige Raten mit κ ≤ γ, ν ≤ Γ, Immunität kürzer als die Infektion, x* zwischen 0,05 und 0,95): Von den Städten, die [N] ohne (M) nicht abdeckt, erreicht (d) 5 bis 20 %, mit (e') und (e'') sind es 45 bis 51 %, mit (e) 80 bis 91 %. Die Anteile hängen von der Auswahl ab.
 
 Ein lineares Programm fand für alle rund 450 geprüften Raten in 1 und 2 eine passende Funktion aus einer größeren Familie, siehe `versuche/impfung-netz-langsam.md`. Das spricht dafür, dass die Aussage auch dort stimmt, ist aber kein Beleg.
 
 ## 12. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis gelesen.** Am heikelsten: Lemma 4 (ii a) mit den Schranken für d, Lemma 2, die Fälle in Abschnitt 8 und der Übergang von [N] zu (1) mit dem Glied h(j/e).
+1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft,** und zwar ohne Abschnitt 8a. Am heikelsten: Lemma 4 (ii a) mit den Schranken für d, Lemma 2, die Fälle in Abschnitt 8 und 8a und der Übergang von [N] zu (1) mit dem Glied h(j/e).
 2. Abschnitt 4 und 9 stützen sich auf [I], Formel (3), Schritt 4 und Teil D, und auf [N], Abschnitt 7 und 8. Diese Texte haben nur Sitzungen desselben KI-Modells geprüft.
 3. Ob das Ergebnis neu ist, wurde nicht gesucht.
+
+## 13. Änderungen gegenüber dem geprüften Stand `30be0d6`
+
+**Unverändert:** Abschnitt 3 bis 8 (der ganze Beweis für (d)) und die Konvergenz in Abschnitt 9, bis auf die Formel für V.
+
+| Wo | Was |
+|---|---|
+| Abschnitt 8a, neu | Lemma 5 mit Beweis, Bedingung (e), (e') und (e'') |
+| Abschnitt 1 und 2 | (e), (e') und (e'') in den ursprünglichen Raten, „oder (e)“ im Satz |
+| Abschnitt 1 | Befund 4: Der Grund nennt jetzt beide Teile der Funktion. Befund 5: „mindestens alle 2 Jahre“ gilt für Zeile (b), mit (M) knapp 3 Jahre |
+| Abschnitt 9 | Befund 3: V als Formel in den alten Einheiten, mit dem Faktor 1/Γ_i. In Punkt 5 „oder (e)“ |
+| Abschnitt 10 | Befund 2: Die fehlenden Abschätzungen sind in `steps.py` ergänzt. Neue Läufe zu (e) |
+| Abschnitt 11, Punkt 1 | Befund 1: „für manche Städte falsch“ statt „wirklich falsch“. Offener Rest genau angegeben |
+| Kopf, Abschnitt 12, 13, 14 | Prüfstand, diese Liste, Lean-Abschätzung |
+| Programme | `city.py`, `steps.py`, `inequality.py`, `network.py`, `coverage.py`, `run_all.sh` erweitert. Die alten Ausgaben kommen Zeichen für Zeichen wieder heraus, in `steps.txt` und `coverage.txt` mit neuen Zeilen dahinter oder dazwischen |
+
+## 14. Aufwand für einen Beweis in Lean
+
+**Schätzung, nicht erprobt:** etwa 2.500 bis 4.000 neue Zeilen. Zum Vergleich: `lean/SIRS/TwoStage/` (dasselbe Netz ohne Impfung) hat rund 2.700 Zeilen, `lean/SIRS/VaccinatedStages/` (eine Stadt mit Impfung) rund 6.500. Nur Dateinamen, Kopftexte und Aussagen angesehen, nichts gebaut.
+
+| Teil | Vorhanden | Neu |
+|---|---|---|
+| Modell, Lösungen, Positivität | `TwoStage/Statement`, `Dynamics`: Netz ohne Impfung. `VaccinatedStages/Dynamics`: Impfung, eine Stadt | beides zusammenführen, mittlerer Aufwand, wenig Risiko |
+| Gleichgewicht, R0 | `TwoStage/Reduction`, `Unified/Equilibrium`. `Unified` erlaubt schon Impfung im Netz, aber nur ein Stadium | Umrechnung für zwei Stadien mit Impfung |
+| Infektionsteil über das Netz | `TwoStage/LyapunovV`: `Vdot_eq`, `infectionLoss_add_mixLoss_ge` (das ist Lemma 1 mit anderem θ), `exists_weights` | θ austauschen, Fall θ = 1 ergänzen oder durch θ knapp unter 1 vermeiden |
+| Ungleichung (1) | nichts Passendes, `VaccinatedStages/Normal` hat ähnliche Einheiten | Lemma 2 bis 5, reine Ungleichungen in reellen Zahlen. **Hauptarbeit** |
+| Funktion S mit Knicken | nichts Passendes | S hat bis zu zwei Knicke (Q = 1 und Q = −1/δ). `tendsto_of_strictLyapunov` verlangt aber eine Ableitung und eine **stetige** Schranke dafür. Der Baustein muss verallgemeinert oder g geglättet werden. **Größtes technisches Risiko** |
+| x ≤ X | `VaccinatedStages/Dynamics`: `exists_x_lt`, `x_lt_of_lt` für eine Stadt | für alle Städte zugleich. (1) gilt nur für x ≤ X, das muss erst erreicht werden |
+| Konvergenz, Stabilität, R0 ≤ 1 | `Dynamics/Convergence` (`tendsto_of_strictLyapunov`), `Threshold/Stability` (`stable_of_antitone`), `TwoStage/Main` | V braucht keine Vorgeschichte, das passt zu diesen Bausteinen. Teil D aus [I] wird dann nicht gebraucht |
+
+**Empfehlung:** Zuerst Lemma 4 (ii a) und S mit den Knicken. Gelingen die beiden, ist der Rest Fleißarbeit. Nur Städte mit (d) und (e) nehmen: Die Zeilen (b) und (c) aus [N] brauchen die Vorgeschichte und wären deutlich teurer.

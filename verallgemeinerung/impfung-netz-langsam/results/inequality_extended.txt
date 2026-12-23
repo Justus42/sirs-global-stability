@@ -1,0 +1,6 @@
+(e) holds, (d) violated, rates up to e^1.5                         states   7442575  violated       0  min F/scale  3.82e-06  at Q=-0.217 s=6e-12
+(e) holds, (d) violated, rates up to e^4                           states   5099697  violated       0  min F/scale  6.45e-06  at Q=-0.231 s=7.48e-12
+(e) holds, (d) violated, rates up to e^8                           states   3919161  violated       0  min F/scale  9.87e-06  at Q=-0.226 s=7.66e-11
+controls (violations expected):
+first part of (e) weakened by a factor 4                           states    710125  violated     510  min F/scale -4.98e-01  at Q=0.996 s=0.282
+second part of (e) weakened by a factor 4                          states    278193  violated     110  min F/scale -3.19e-01  at Q=0.894 s=0.574

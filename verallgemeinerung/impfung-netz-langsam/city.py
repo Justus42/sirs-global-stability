@@ -57,3 +57,16 @@ def F(c, s, Q, share, g=None):
 def admissible(c, margin=1.0):
     """hypothesis (d): kappa <= gamma, delta (gamma - kappa) <= Gamma min(alpha + kappa, gamma), and delta <= Gamma if nu > Gamma"""
     return (c["ka"] <= c["ga"]) & (c["de"] * (c["ga"] - c["ka"]) <= margin * np.minimum(c["r"], c["ga"])) & ((c["nu"] <= 1) | (c["de"] <= margin))
+
+
+def load(c):
+    """Lambda = delta (gamma - kappa) / (Gamma min(alpha + kappa, gamma)), so (d) for nu <= Gamma is Lambda <= 1"""
+    return c["de"] * (c["ga"] - 1) / c["th"]
+
+
+def extended(c, m1=1.0, m2=1.0):
+    """condition (e) of section 8a (kappa <= gamma, nu <= Gamma); m1, m2 weaken its two parts"""
+    de, P, R, A, n, L = c["de"], c["P"], c["R"], c["A"], c["nu"] * c["l"], load(c)
+    X, B = L**2 * P / ((1 + de) ** 2 * R), c["b"] * P / R
+    return ((c["ka"] <= c["ga"]) & (c["nu"] <= 1) & (X <= m1 * (2 - B))
+            & (L * de / (A * R) <= m2 * (de * B + np.sqrt((1 + 2 * n) * np.maximum(1 - X / 2, 0)))))

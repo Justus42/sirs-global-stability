@@ -1,4 +1,4 @@
-"""Every single estimate of SATZ.md, sections 6 to 8, on random parameters.  A value below -1e-9 (relative) counts as violated."""
+"""Every single estimate of SATZ.md, sections 4 to 8a, on random parameters.  A value below -1e-9 (relative) counts as violated."""
 import numpy as np
 from city import city, h, h1
 
@@ -114,3 +114,60 @@ lhs = (psi + nf * lf * u * u) / s + tf * df**2 * (1 + df) * Q * Q / 2
 check("nu >= 1, u > 0: quadratic part", lhs, df * u * Q / s + tf * df**2 * (nf - 1) * lf * u * Q)
 check("    control: a tenth of the slope", (psi + nf * lf * u * u) / s + tf * df**2 * (1 + df) * Q * Q / 20,
       df * u * Q / s + tf * df**2 * (nf - 1) * lf * u * Q / 10, expect=False)
+
+# estimates that were missing in the first version (finding 2 of pruefungen/pr-153.md)
+q = unit()
+Z = 1 - q
+u = wide(6)
+lq = l * q * u
+M1 = np.maximum(Z, 1 - lq) + (1 - np.maximum(Z, 1 - lq)) * unit()         # anything allowed by M1 >= zeta, M1 >= 1 - l q u
+nuf = np.exp(rng.exponential(3, n))
+M2 = Z + nuf * l * (u + q) ** 2 / Z
+check("lemma 3, u > 0, nu >= 1: M1 M2 > zeta", M1 * M2, Z)
+check("    control: nu = 1/50 instead of nu >= 1", M1 * (Z + l * (u + q) ** 2 / Z / 50), Z, expect=False)
+ga1, tau, N = wide(5), unit(), wide(4)                                    # ga1 = gamma - 1
+thq = unit()
+La = de * ga1 / thq
+rho = wide(5)
+yv = N * unit()
+check("(7) with factor Lambda: g (gamma-1) y tau <= (rho/delta) Lambda Q Theta N", rho / de * La * Q * thq * tau * N, rho * Q * ga1 * yv * tau)
+T = unit()
+check("h(1 - Theta) >= Theta^2/2", h1(-T), T * T / 2)
+rf = tf * df**2 * (1 + df)
+check("nu >= 1, u > 0: loss", T * T / 2 + rf * Q * Q / 2, tf * df * Q * T)
+w_ = unit()
+check("nu >= 1, u < 0: loss", T * T / 2 + rf * Q * Q + df * w_ * Q, tf * df * Q * T * (1 + lf * w_))
+check("    control: without delta w Q", T * T / 2 + rf * Q * Q, tf * df * Q * T * (1 + 30 * lf * w_), expect=False)
+
+# section 8a: nu <= 1 under (e)
+BB = b * pp
+X8 = (2 - BB) * unit() ** .2                                              # X <= 2 - B
+s = 1 + P * unit()
+u = s - 1
+psi = s * h1(-u / s)
+K1 = 1 - s * (1 - nu) * de / (R * A)
+check("8a, u > 0: mixed term", (psi + nn * u * u) / s + BB / 2 * de**2 * pp * Q * Q, de * u * Q * K1 / s)
+check("8a, u > 0: loss", T * T / 2 + (1 - BB / 2) * de**2 * pp * Q * Q, de * np.sqrt(pp * X8) * Q * T)
+check("    control: X = 3 (2 - B)", T * T / 2 + (1 - BB / 2) * de**2 * pp * Q * Q, de * np.sqrt(3 * pp * (2 - BB)) * Q * T, expect=False)
+s = unit()
+w_ = 1 - s
+K1 = 1 - s * (1 - nu) * de / (R * A)
+check("8a, u < 0: K1/s >= B", K1 / s, BB)
+c2 = de * BB + np.sqrt((1 + 2 * nn) * (1 - X8 / 2))                       # largest value (e) allows
+have = h1(w_ / s) + nn * w_**2 / s + de * w_ * Q * K1 / s + de**2 * pp * Q * Q + T * T / 2
+check("8a, u < 0: loss", have, de * np.sqrt(pp * X8) * Q * T + c2 * w_ * T * Q)
+check("    control: loss with w four times as large", have, de * np.sqrt(pp * X8) * Q * T + 4 * c2 * w_ * T * Q, expect=False)
+
+
+def cond_e(La):
+    X = La**2 * P / ((1 + de) ** 2 * R)
+    return np.minimum(2 - BB - X, de * BB + np.sqrt((1 + 2 * nn) * np.maximum(1 - X / 2, 0)) - La * de / (A * R))
+
+
+one = np.ones(n)
+check("(d) implies (e)", 1 + cond_e(one * unit()), one)
+LP = np.minimum((1 + de) * np.sqrt(R / P), P * A + nu * (1 + de))
+check("the condition of the reviewer implies (e)", 1 + cond_e(LP * (1 - 1e-9)), one)
+sel = de**2 * (1 + de) <= 4 * nu * A
+check("(e') implies (e)", 1 + cond_e((1 + de) * (1 - 1e-9)), one, sel)
+check("    control: (e') without its second part", 1 + cond_e((1 + de) * (1 - 1e-9)), one, expect=False)

@@ -1,8 +1,19 @@
-"""Random test of F >= 0 over rates and states, with controls. Run: python3 inequality.py"""
+"""Random test of F >= 0 over rates and states, with controls. Run: python3 inequality.py [extended]"""
 import numpy as np
-from city import city, admissible, F, slope
+import sys
+from city import city, admissible, extended, F, slope
 
 rng = np.random.default_rng(1)
+
+
+def rates_e(n, L):
+    """kappa <= gamma, nu <= Gamma, (d) violated; Lambda spread evenly up to e^L times the bound of (d)"""
+    al, ga, P = (np.exp(rng.uniform(-L, L, n)) for _ in range(3))
+    ka = ga * rng.random(n) ** rng.choice([1, 4], n) * (rng.random(n) > .25)
+    G = (al + ka) * ga / (al + ga)
+    de = G * np.minimum(al + ka, ga) / np.maximum(ga - ka, 1e-12) * np.exp(rng.uniform(0, L, n))
+    nu = G * np.exp(-rng.exponential(L / 2, n)) * (rng.random(n) > .05)
+    return city(al, ka, ga, de, nu, P)
 
 
 def rates(n, L, fast):
@@ -45,7 +56,7 @@ def run(name, L, fast, select=None, g=None, n=2_000_000, reps=4):
     worst = np.inf
     where = None
     for _ in range(reps):
-        c = rates(n, L, fast)
+        c = rates_e(n, L) if fast is None else rates(n, L, fast)
         ok = admissible(c, 1 + 1e-6) if select is None else select(c)
         s, Q, sh = states(c, n)
         val, sc, N = F(c, s, Q, sh, None if g is None else g(c, Q))
@@ -59,7 +70,18 @@ def run(name, L, fast, select=None, g=None, n=2_000_000, reps=4):
     print(f"{name:66s} states {tested:9d}  violated {bad:7d}  min F/scale {worst: .2e}  at Q={where[0]:.3g} s={where[1]:.3g}")
 
 
-if __name__ == "__main__":
+def run_extended():
+    """section 8a: cities that violate (d)"""
+    for L in (1.5, 4, 8):
+        run(f"(e) holds, (d) violated, rates up to e^{L}", L, None, select=lambda c: extended(c) & ~admissible(c))
+    print("controls (violations expected):")
+    run("first part of (e) weakened by a factor 4", 4, None, select=lambda c: extended(c, 100, 1e9) & ~extended(c, 4, 1e9))
+    run("second part of (e) weakened by a factor 4", 4, None, select=lambda c: extended(c, 1, 1e9) & ~extended(c, 1, 4))
+
+
+if __name__ == "__main__" and "extended" in sys.argv:
+    run_extended()
+elif __name__ == "__main__":
     for L in (1.5, 4, 8):
         run(f"nu <= Gamma, rates up to e^{L}", L, False)
         run(f"nu >= Gamma, rates up to e^{L}", L, True)

@@ -21,5 +21,8 @@ $P steps.py > results/steps.txt &
 $P coverage.py > results/coverage.txt &
 $P inequality.py > results/inequality.txt &
 wait
+$P inequality.py extended > results/inequality_extended.txt &
 for s in 1 2 3; do $P network.py $s 150 > results/network_$s.txt & done
+wait
+for s in 1 2 3; do $P network.py $s 150 extended > results/network_extended_$s.txt & done
 wait

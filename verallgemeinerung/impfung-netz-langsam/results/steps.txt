@@ -26,3 +26,20 @@ nu <= 1, u < 0: loss                                                           t
 nu >= 1: t <= 1                                                                tested  3000000 violated       0  ok
 nu >= 1, u > 0: quadratic part                                                 tested  3000000 violated       0  ok
     control: a tenth of the slope                                              tested  3000000 violated  316243  ok
+lemma 3, u > 0, nu >= 1: M1 M2 > zeta                                          tested  3000000 violated       0  ok
+    control: nu = 1/50 instead of nu >= 1                                      tested  3000000 violated  336460  ok
+(7) with factor Lambda: g (gamma-1) y tau <= (rho/delta) Lambda Q Theta N      tested  3000000 violated       0  ok
+h(1 - Theta) >= Theta^2/2                                                      tested  3000000 violated       0  ok
+nu >= 1, u > 0: loss                                                           tested  3000000 violated       0  ok
+nu >= 1, u < 0: loss                                                           tested  3000000 violated       0  ok
+    control: without delta w Q                                                 tested  3000000 violated  550338  ok
+8a, u > 0: mixed term                                                          tested  3000000 violated       0  ok
+8a, u > 0: loss                                                                tested  3000000 violated       0  ok
+    control: X = 3 (2 - B)                                                     tested  3000000 violated  517939  ok
+8a, u < 0: K1/s >= B                                                           tested  3000000 violated       0  ok
+8a, u < 0: loss                                                                tested  3000000 violated       0  ok
+    control: loss with w four times as large                                   tested  3000000 violated  227690  ok
+(d) implies (e)                                                                tested  3000000 violated       0  ok
+the condition of the reviewer implies (e)                                      tested  3000000 violated       0  ok
+(e') implies (e)                                                               tested  1060666 violated       0  ok
+    control: (e') without its second part                                      tested  3000000 violated  588828  ok

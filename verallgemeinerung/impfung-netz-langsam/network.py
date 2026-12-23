@@ -1,9 +1,10 @@
 """V along simulated networks of 1 to 4 cities that all satisfy (d).  V needs no history, so any start with x <= 1 and z > 0 is allowed.
-Controls: V without the terms U_i, and V without the logarithmic terms.  Usage: network.py SEED COUNT"""
+Controls: V without the terms U_i, and V without the logarithmic terms.  Usage: network.py SEED COUNT [extended]
+extended: cities with (e) of section 8a that violate (d), mixed with cities that satisfy (d)."""
 import sys
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.integrate import cumulative_trapezoid
+from city import admissible, city, extended
 
 h = lambda q: q - 1 - np.log(q)
 
@@ -22,6 +23,20 @@ def draw(rng):
     return al, ka, ga, top * rng.choice([1, rng.random(), .05]), nu, G
 
 
+def draw_extended(rng):
+    """rates and x* of a city with (e) that violates (d)"""
+    while True:
+        al, ga = np.exp(rng.uniform(-2, 2, 2))
+        ka = ga * rng.choice([0, rng.random()])
+        G = (al + ka) * ga / (al + ga)
+        nu = G * rng.choice([0.003, 0.05, rng.random()])
+        de = G * min(al + ka, ga) / (ga - ka) * np.exp(rng.exponential(1.5))
+        xs = 1 / (1 + np.exp(rng.uniform(-3, 3)))
+        c = city(al, ka, ga, de, nu, 1 / xs - 1)
+        if extended(c) and not admissible(c):
+            return (al, ka, ga, de, nu, G), xs
+
+
 def slope_integral(z, zs, l, R, P, de, nu, G, M, Js):
     """U_i(z)/Js: integral of g from z* to z, in the units of the proof (time 1/Gamma, mass M = a*+y*)"""
     d, n = de / G, nu / G
@@ -38,11 +53,15 @@ def slope_integral(z, zs, l, R, P, de, nu, G, M, Js):
     return up + mid + low
 
 
-def network(rng):
+def network(rng, ext=False):
     n = rng.integers(1, 5)
     al, ka, ga, de, nu, G = np.array([draw(rng) for _ in range(n)]).T
-    A, r = nu + de, al + ka
     xs = 1 / (1 + np.exp(rng.uniform(-3, 3, n)))
+    if ext:
+        for i in range(n):
+            if i == 0 or rng.random() < .7:
+                (al[i], ka[i], ga[i], de[i], nu[i], G[i]), xs[i] = draw_extended(rng)
+    A, r = nu + de, al + ka
     P = 1 / xs - 1
     M = A * (1 - xs) / (G + de)
     Js = G * M
@@ -94,7 +113,7 @@ def network(rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(int(sys.argv[1]))
-    res = [q for q in (network(rng) for _ in range(int(sys.argv[2]))) if q]
+    res = [q for q in (network(rng, "extended" in sys.argv) for _ in range(int(sys.argv[2]))) if q]
     q = np.array(res)
     print(f"networks {len(q)}")
     for name, col in (("V of the proof", 0), ("control: without U_i", 1), ("control: without the logarithmic terms", 2)):

@@ -1,0 +1,5 @@
+networks 150
+V of the proof                             increases in    0, largest relative step up  2.6e-14
+control: without U_i                       increases in   40, largest relative step up  1.7e-04
+control: without the logarithmic terms     increases in    2, largest relative step up  8.9e-06
+distance to the equilibrium at the end: median 1.6e-13, largest 2.8e-01
