@@ -15,7 +15,7 @@ Die Formalisierung selbst ist **nicht** begonnen. In Lean bewiesen sind nur die 
 
 ## 2. Was die Lean-Aussage enthalten muss
 
-`Endgame.lean`, `Counterexample`: Es gibt eine Zahl von Städten und gültige Raten (`Unordered.Valid`, also irreduzibles Netz und beliebige positive Sterberaten), ohne Impfung und ohne Sättigung, mit R0 > 1. Dazu gibt es **einen** Verlauf mit zulässigem Start und Infektion, der gegen **keinen** Zustand konvergiert.
+`Endgame.lean.txt`, `Counterexample`: Es gibt eine Zahl von Städten und gültige Raten (`Unordered.Valid`, also irreduzibles Netz und beliebige positive Sterberaten), ohne Impfung und ohne Sättigung, mit R0 > 1. Dazu gibt es **einen** Verlauf mit zulässigem Start und Infektion, der gegen **keinen** Zustand konvergiert.
 
 - **Ein einziger Verlauf genügt.** Die offene Aussage lautet „jeder Verlauf mit Infektion läuft ins Gleichgewicht“. Dass der Verlauf periodisch ist, muss die Aussage nicht enthalten.
 - **Instabilität des Gleichgewichts scheidet aus.** Das Gleichgewicht ist für alle diese Raten stabil, das steht schon in Lean (`Unordered/Main.lean`, `stable_endemic`).
@@ -67,9 +67,9 @@ Vier Prozessorkerne, 15 GB Speicher, Lean 4.37.1 mit dem Mathlib des Repos. Ausg
 
 | Datei | Inhalt |
 |---|---|
-| `Endgame.lean` | die Aussage, und der letzte Schritt für das echte Modell: Ist ein Verlauf nach einer Zeit T > 0 seine eigene Drehung und kein Gleichgewicht, dann konvergiert er nicht, und R0 > 1 |
-| `MatrixSound.lean` | Die Matrixprüfung ist richtig: Was der Kern ausrechnet, beschränkt wirklich jeden Eintrag. Der Prüfer dort ist geringfügig anders geschrieben als in `gen_matrix.py` |
-| `FastVariable.lean` | die Schranke für schnelle Größen, dazu Gleichung (4) und die Gleichung für y aus `SATZ.md` als exakte Umformungen |
+| `Endgame.lean.txt` | die Aussage, und der letzte Schritt für das echte Modell: Ist ein Verlauf nach einer Zeit T > 0 seine eigene Drehung und kein Gleichgewicht, dann konvergiert er nicht, und R0 > 1 |
+| `MatrixSound.lean.txt` | Die Matrixprüfung ist richtig: Was der Kern ausrechnet, beschränkt wirklich jeden Eintrag. Der Prüfer dort ist geringfügig anders geschrieben als in `gen_matrix.py` |
+| `FastVariable.lean.txt` | die Schranke für schnelle Größen, dazu Gleichung (4) und die Gleichung für y aus `SATZ.md` als exakte Umformungen |
 
 **Nachgesehen:**
 
