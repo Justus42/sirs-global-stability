@@ -17,9 +17,11 @@ Alles gilt für beliebig viele Städte mit beliebigen, verschiedenen Raten.
 | Mehrere Infektionsstadien mit derselben direkten Genesungsrate, etwa SAIRS mit κ = γ | **Ja, für jede Impfrate** |
 | SAIRS mit ν ≤ κ ≤ γ und ν < γ | **Ja** (Teil B) |
 | SAIRS mit ν < γ < κ | **Ja**, falls δ(κ − ν) < (γ − ν)(α + κ − ν) (Teil B) |
-| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen**, auch für eine Stadt. Für eine Stadt mit β_A < γ behauptet es Theorem 14 in arXiv 2109.05122, dessen Beweis hat aber nach unserer Lesart eine Lücke (Abschnitt 2). Teilergebnis für eine Stadt in Pull Request 73 |
-| SEIRS (κ = 0) mit ν > 0 | **Offen**, auch für eine Stadt. Für eine Stadt behauptet es ebenfalls Theorem 14, mit derselben Lücke (Abschnitt 2). Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung (Abschnitt 7) |
+| SAIRS sonst, insbesondere ν > κ bei κ ≠ γ | **Offen** für mehrere Städte, für eine Stadt nur noch zum Teil (Nachtrag unter der Tabelle). Für eine Stadt mit β_A < γ behauptet es Theorem 14 in arXiv 2109.05122, dessen Beweis hat aber nach unserer Lesart eine Lücke (Abschnitt 2). Teilergebnis für eine Stadt in Pull Request 73 |
+| SEIRS (κ = 0) mit ν > 0 | **Offen** für mehrere Städte, für eine Stadt nur noch zum Teil (Nachtrag). Für eine Stadt behauptet es ebenfalls Theorem 14, mit derselben Lücke (Abschnitt 2). Für ν ≤ γ und ν(μ + δ + ν) ≤ α(μ + ν) fehlt nur eine Ungleichung (Abschnitt 7) |
 | Impfung nur bei der Geburt, **eine** Immunstufe | **Ja** in jedem Fall, der ohne Impfung mitsamt Stabilität bewiesen ist (Schritt 4, Ende) |
+
+**Nachtrag, nur für eine Stadt:** Für κ ≥ γ gilt das Ergebnis inzwischen bei allen Raten mit α, δ, γ + μ > 0, für κ < γ in weiteren Teilbereichen (behauptet). Was noch offen ist, steht in `verallgemeinerung/vermutung-15-schwelle/STAND.md`. Das geht den Angaben „offen“ in Abschnitt 2 und 7 vor.
 
 β_A ist die Ansteckungsrate des ersten Stadiums bei einer Stadt. Bei SEIRS ist sie 0, also immer kleiner als γ.
 
@@ -47,8 +49,8 @@ Weitere Voraussetzungen nennt sie nicht.
 | β_A < γ | behauptet, Theorem 14. **Der Beweis hat nach unserer Lesart eine Lücke**, siehe unten | **offen**, soweit weder die nächsten Zeilen noch der Teilsatz in Pull Request 73 zutreffen. SEIRS (β_A = κ = 0) gehört hierher, die Arbeit schließt beides nicht aus |
 | ν ≤ κ < γ | für β_A < γ nur behauptet (Zeile darüber), sonst nein | **ja** (Teil B) |
 | ν < γ < κ | ebenso | **ja unter der Bedingung in Abschnitt 1** (Teil B) |
-| κ < ν, κ ≠ γ | ebenso | **offen**, Teilsatz in Pull Request 73 |
-| übriger Bereich mit κ > γ | ebenso | **offen**, Teilsatz in Pull Request 73 |
+| κ < ν, κ ≠ γ | ebenso | hier **offen**, Teilsatz in Pull Request 73, Nachtrag in Abschnitt 1 |
+| übriger Bereich mit κ > γ | ebenso | hier **offen**, inzwischen behauptet (Nachtrag in Abschnitt 1) |
 | lokale Stabilität | ja, Theorem 10 | ja, auch für viele Städte |
 | R0 = 1 mit Impfung | nein, nur ν = 0 (Theorem 16) | **ja** |
 
@@ -232,7 +234,7 @@ Der Faktor links hat deshalb einen Betrag > r. Wegen |ŷ_j|/y_j* ≤ |â_j|/a_j*
 
 ## 7. Was bei SEIRS und schneller Impfung fehlt
 
-Der Fall ist auch für **eine** Stadt offen. Theorem 14 in arXiv 2109.05122 behauptet ihn dort für β_A < γ, SEIRS eingeschlossen, aber der Beweis hat nach unserer Lesart eine Lücke (Abschnitt 2).
+Der Fall ist auch für **eine** Stadt nicht ganz geklärt (Nachtrag in Abschnitt 1). Theorem 14 in arXiv 2109.05122 behauptet ihn dort für β_A < γ, SEIRS eingeschlossen, aber der Beweis hat nach unserer Lesart eine Lücke (Abschnitt 2).
 
 Bei zwei verschiedenen Genesungsraten und ν > κ wird z in (2) negativ, und Schritt 3 geht nicht, weil N keine geschlossene Gleichung mehr hat. Drei Anläufe, Einzelheiten in `versuche/impfung-latenzzeit.md`. Der dritte ist nicht widerlegt:
 

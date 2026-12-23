@@ -1,0 +1,23 @@
+C_gt_185_gives_nu_le_3_2                     PROVED (unsat)
+C_le_1_plus_x0                               PROVED (unsat)
+E1_delta_gt_8                                PROVED (unsat)
+E2_root_nu                                   PROVED (unsat)
+E3                                           PROVED (unsat)
+E4                                           PROVED (unsat)
+E4_C_bound                                   PROVED (unsat)
+L3_A_e_gt_1_gt_v                             PROVED (unsat)
+L3_B_loss                                    PROVED (unsat)
+L3_D_t_ge_07                                 PROVED (unsat)
+L3_D_t_lt_07                                 PROVED (unsat)
+control_C_gt_185_gives_nu_le_12              counterexample  [control, must be sat]
+control_L3_D_v0_too_small                    counterexample  [control, must be sat]
+control_seven_without_P1                     counterexample  [control, must be sat]
+lemma1_step                                  PROVED (unsat)
+lemma4_half                                  PROVED (unsat)
+nu_gt_4Sigma_C_gt_1_gives_delta_gt_10Sigma   PROVED (unsat)
+seven_T_3_4                                  PROVED (unsat)
+seven_T_gt_4_b_1                             PROVED (unsat)
+seven_T_gt_4_reduce                          PROVED (unsat)
+seven_T_le_3                                 PROVED (unsat)
+six_left_end                                 PROVED (unsat)
+six_right_end                                PROVED (unsat)

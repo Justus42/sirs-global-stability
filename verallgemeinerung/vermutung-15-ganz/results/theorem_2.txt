@@ -1,0 +1,16 @@
+I, disc: 4419 cases, V increases somewhere in 0
+I, psi = 0: 525 cases, V increases somewhere in 0
+II, beta: 726 cases, V increases somewhere in 0
+II, disc: 165 cases, V increases somewhere in 0
+II, old (b): 2274 drawn, NOT tested here
+III, beta: 759 cases, V increases somewhere in 0
+III, corner, beta: 861 cases, V increases somewhere in 0
+III, corner, small R0: 528 cases, V increases somewhere in 0
+III, old (a): 1554 drawn, NOT tested here
+control: I, disc with the function of I, psi = 0: 1473 cases, V increases somewhere in 188
+control: I, psi = 0 with the function of I, disc: 175 cases, V increases somewhere in 139
+control: II, disc with the function of II, beta: 55 cases, V increases somewhere in 4
+control: III, beta with the function of II, disc: 253 cases, V increases somewhere in 41
+control: III, corner, beta with the function of II, disc: 287 cases, V increases somewhere in 125
+control: III, corner, small R0 with the function of II, disc: 176 cases, V increases somewhere in 104
+tested: 7983 cases, V increases somewhere in 0

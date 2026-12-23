@@ -1,0 +1,1 @@
+40000 rate sets and states: formula exact in 40000, V' > 0 in 0; control without the y term: V' > 0 in 1018

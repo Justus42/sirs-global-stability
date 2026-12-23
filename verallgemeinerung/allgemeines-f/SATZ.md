@@ -14,8 +14,8 @@ Tang, Teng und Jiang (Taiwanese J. Math. 19, 2015, S. 1530, Remark 3) fragen, ob
 | **Gleiche Sterberaten** in jeder Stadt, jedes steigende f, jedes g, beliebig viele Städte | **Ja, ohne (H\*)** (Satz, Teil 1) |
 | Geschlossene Städte ohne Geburten und Todesfälle (Grundmodell von Gatti und Como mit f(S) statt S) | **Ja** (Teil 1). Bei Tang, Teng, Jiang nicht enthalten |
 | **Verschiedene Sterberaten** mit (6), jedes steigende f | **Ja, wenn die Raten (D) erfüllen** (Teil 2). **Sonst offen** |
-| Verschiedene Sterberaten mit (6), f(S) = S | Ja, wenn δ > 0 in jeder Stadt: schon in `hauptsatz/SATZ.md`, auch in Lean (`HAUPTSATZ_LEAN.md`, Status dort „behauptet“) |
-| Ohne (6) | Ja unter (A) und (D), **sonst offen**. Ausnahme: für eine Stadt mit f(S) = S schon bekannt (Abschnitt 6) |
+| Verschiedene Sterberaten mit (6), f(S) = S | Ja, wenn δ > 0 in jeder Stadt: schon in `hauptsatz/SATZ.md`, auch in Lean bewiesen und geprüft (`HAUPTSATZ_LEAN.md`) |
+| Ohne (6) | Ja unter (A) und (D), **sonst offen**. Ausnahmen bei f(S) = S: für eine Stadt schon bekannt (Abschnitt 6), für Netze auch unter Bedingung (B) aus `verallgemeinerung/ohne-ordnung/SATZ.md` (behauptet) |
 | Gegenbeispiel unter (H) | Keines gefunden (Abschnitt 5) |
 
 **Remark 3 ist damit für gleiche Sterberaten ganz bejaht, für verschiedene nur zum Teil.** (D) ist streng: Bei 80 Jahren Leben, einer Woche Krankheit und einem Jahr Immunität erlaubt (D) eine zusätzliche Sterblichkeit von etwa 0,016 % der Infizierten,
