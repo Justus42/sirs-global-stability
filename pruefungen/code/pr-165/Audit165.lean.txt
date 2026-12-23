@@ -1,0 +1,490 @@
+import Mathlib
+import SIRS.VaccinatedNetwork.ThresholdExample
+
+/-! Independent restatement of the two theorems of pull request 165. Everything between the two rulers
+uses Mathlib only. -/
+
+open Set Filter Topology
+
+namespace Audit165
+
+-- ===================== statement, Mathlib only =====================
+
+/-- `A i j`, `I i j`: infection rates from the first / second stage in city `j` to city `i`. -/
+structure Rates (n : ℕ) where
+  (A I : Matrix (Fin n) (Fin n) ℝ)
+  (α κ γ δ μ ν : Fin n → ℝ)
+
+variable {n : ℕ}
+
+structure Rates.Ok (R : Rates n) : Prop where
+  A0 : ∀ i j, 0 ≤ R.A i j
+  I0 : ∀ i j, 0 ≤ R.I i j
+  /-- a chain of infections leads from every city to every city -/
+  chain : ∀ i j, ∃ k > 0, 0 < ((R.A + R.I) ^ k) i j
+  α0 : ∀ i, 0 < R.α i
+  δ0 : ∀ i, 0 < R.δ i
+  κ0 : ∀ i, 0 ≤ R.κ i
+  γ0 : ∀ i, 0 ≤ R.γ i
+  μ0 : ∀ i, 0 ≤ R.μ i
+  ν0 : ∀ i, 0 ≤ R.ν i
+  leave : ∀ i, 0 < R.γ i + R.μ i
+
+namespace Rates
+variable (R : Rates n)
+
+/-- susceptible and immune fraction without infection: solve `μ + δ z = (μ + ν) x`, `x + z = 1` -/
+noncomputable def S (i : Fin n) : ℝ := (R.δ i + R.μ i) / (R.δ i + R.μ i + R.ν i)
+noncomputable def Z (i : Fin n) : ℝ := 1 - R.S i
+
+/-- mean time in stage 1, probability of reaching stage 2, mean time in stage 2 -/
+noncomputable def T1 (j : Fin n) : ℝ := 1 / (R.α j + R.κ j + R.μ j)
+noncomputable def pr (j : Fin n) : ℝ := R.α j * R.T1 j
+noncomputable def T2 (j : Fin n) : ℝ := 1 / (R.γ j + R.μ j)
+
+noncomputable def R0 : ENNReal :=
+  spectralRadius ℂ (Matrix.of fun i j =>
+    ((R.S i * (R.A i j * R.T1 j + R.pr j * (R.I i j * R.T2 j)) : ℝ) : ℂ))
+
+def f (a y : Fin n → ℝ) (i : Fin n) : ℝ := ∑ j, R.A i j * a j + ∑ j, R.I i j * y j
+
+/-- four fractions, nonnegative with sum 1 -/
+def Start (x a y z : Fin n → ℝ) : Prop :=
+  ∀ i, 0 ≤ x i ∧ 0 ≤ a i ∧ 0 ≤ y i ∧ 0 ≤ z i ∧ x i + a i + y i + z i = 1
+
+def X' (x a y z : Fin n → ℝ) (i : Fin n) : ℝ :=
+  R.μ i + R.δ i * z i - R.ν i * x i - R.μ i * x i - x i * R.f a y i
+def A' (x a y _z : Fin n → ℝ) (i : Fin n) : ℝ :=
+  x i * R.f a y i - R.α i * a i - R.κ i * a i - R.μ i * a i
+def Y' (_x a y _z : Fin n → ℝ) (i : Fin n) : ℝ := R.α i * a i - R.γ i * y i - R.μ i * y i
+def Z' (x a y z : Fin n → ℝ) (i : Fin n) : ℝ :=
+  R.κ i * a i + R.γ i * y i + R.ν i * x i - R.δ i * z i - R.μ i * z i
+
+/-- A course: an admissible start and the four equations. That the sum stays 1 is not demanded. -/
+structure Course (x a y z : ℝ → Fin n → ℝ) : Prop where
+  start : Start (x 0) (a 0) (y 0) (z 0)
+  dx : ∀ t ≥ 0, ∀ i, HasDerivWithinAt (x · i) (R.X' (x t) (a t) (y t) (z t) i) (Ici 0) t
+  da : ∀ t ≥ 0, ∀ i, HasDerivWithinAt (a · i) (R.A' (x t) (a t) (y t) (z t) i) (Ici 0) t
+  dy : ∀ t ≥ 0, ∀ i, HasDerivWithinAt (y · i) (R.Y' (x t) (a t) (y t) (z t) i) (Ici 0) t
+  dz : ∀ t ≥ 0, ∀ i, HasDerivWithinAt (z · i) (R.Z' (x t) (a t) (y t) (z t) i) (Ici 0) t
+
+/-- all four equations at rest, admissible, and somebody is infected (in either stage) -/
+def Endemic (x a y z : Fin n → ℝ) : Prop :=
+  Start x a y z ∧ (∃ i, 0 < a i ∨ 0 < y i) ∧
+    ∀ i, R.X' x a y z i = 0 ∧ R.A' x a y z i = 0 ∧ R.Y' x a y z i = 0 ∧ R.Z' x a y z i = 0
+
+/-- `ε`-close to the state `(p, q, r, s)` in every city and every compartment -/
+def Near (ε : ℝ) (x a y z p q r s : Fin n → ℝ) : Prop :=
+  ∀ i, |x i - p i| < ε ∧ |a i - q i| < ε ∧ |y i - r i| < ε ∧ |z i - s i| < ε
+
+def Stable (p q r s : Fin n → ℝ) : Prop :=
+  ∀ ε > 0, ∃ η > 0, ∀ x a y z, R.Course x a y z → Near η (x 0) (a 0) (y 0) (z 0) p q r s →
+    ∀ t ≥ 0, Near ε (x t) (a t) (y t) (z t) p q r s
+
+def GoesTo (x a y z : ℝ → Fin n → ℝ) (p q r s : Fin n → ℝ) : Prop :=
+  ∀ i, Tendsto (x · i) atTop (𝓝 (p i)) ∧ Tendsto (a · i) atTop (𝓝 (q i)) ∧
+    Tendsto (y · i) atTop (𝓝 (r i)) ∧ Tendsto (z · i) atTop (𝓝 (s i))
+
+end Rates
+
+def Low : Prop := ∀ (n : ℕ) (R : Rates n), R.Ok → R.R0 ≤ 1 →
+  (∀ x a y z, ¬ R.Endemic x a y z) ∧ R.Stable R.S 0 0 R.Z ∧
+    ∀ x a y z, R.Course x a y z → Rates.GoesTo x a y z R.S 0 0 R.Z
+
+def High : Prop := ∀ (n : ℕ) (R : Rates n), R.Ok → 1 < R.R0 →
+  ¬ R.Stable R.S 0 0 R.Z ∧
+  (∀ x a y z, R.Course x a y z → (∀ i, a 0 i = 0 ∧ y 0 i = 0) → Rates.GoesTo x a y z R.S 0 0 R.Z) ∧
+  ∃ x a y z, R.Endemic x a y z ∧
+    ∀ x' a' y' z', R.Endemic x' a' y' z' → x' = x ∧ a' = a ∧ y' = y ∧ z' = z
+
+def Courses : Prop := ∀ (n : ℕ) (R : Rates n), R.Ok → ∀ x₀ a₀ y₀ z₀, Rates.Start x₀ a₀ y₀ z₀ →
+  ∃ x a y z, R.Course x a y z ∧ x 0 = x₀ ∧ a 0 = a₀ ∧ y 0 = y₀ ∧ z 0 = z₀ ∧
+    ∀ t ≥ 0, Rates.Start (x t) (a t) (y t) (z t)
+
+def OneCourse : Prop := ∀ (n : ℕ) (R : Rates n), R.Ok → ∀ x a y z x' a' y' z',
+  R.Course x a y z → R.Course x' a' y' z' → x 0 = x' 0 → a 0 = a' 0 → y 0 = y' 0 → z 0 = z' 0 →
+    ∀ t ≥ 0, x t = x' t ∧ a t = a' t ∧ y t = y' t ∧ z t = z' t
+
+-- ===================== derivation from the pull request =====================
+
+open SIRS (Solves StableIn ThresholdLaw)
+open SIRS.VaccinatedNetwork
+
+namespace Rates
+variable {R : Rates n}
+
+def P (R : Rates n) : Params (Fin n) :=
+  { WA := R.A, WI := R.I, α := R.α, κ := R.κ, γ := R.γ, δ := R.δ, μ := R.μ, ν := R.ν }
+
+theorem Ok.valid (h : R.Ok) : R.P.Valid where
+  WA_nonneg := h.A0
+  WI_nonneg := h.I0
+  irreducible := (Matrix.isIrreducible_iff_exists_pow_pos
+    (fun i j => add_nonneg (h.A0 i j) (h.I0 i j))).2 h.chain
+  α_pos := h.α0
+  κ_nonneg := h.κ0
+  γ_nonneg := h.γ0
+  δ_pos := h.δ0
+  ν_nonneg := h.ν0
+  μ_nonneg := h.μ0
+  γμ_pos := h.leave
+
+theorem R0_eq (R : Rates n) : R.P.R0 = R.R0 := by
+  unfold Params.R0 R0
+  congr 1
+  ext i j
+  simp only [Matrix.map_apply, Params.nextGen, Matrix.of_apply, Complex.coe_algebraMap]
+  congr 1
+  simp only [Params.x₀, P, S, T1, pr, T2, one_div, div_eq_mul_inv, mul_inv]
+  ring
+
+theorem force_eq (a y z : Fin n → ℝ) (i) : R.P.toParams.force (a, y, z) i = R.f a y i := by
+  simp only [SIRS.TwoStage.Params.force, f, P, Finset.sum_add_distrib]; rfl
+
+theorem Z_eq (h : R.Ok) (i) : R.Z i = R.ν i / (R.δ i + R.μ i + R.ν i) := by
+  have : R.δ i + R.μ i + R.ν i ≠ 0 := by linarith [h.δ0 i, h.μ0 i, h.ν0 i]
+  unfold Z S; field_simp; ring
+
+theorem free_eq (h : R.Ok) : R.P.diseaseFree = (0, 0, R.Z) := by
+  unfold Params.diseaseFree; congr 2; funext i; exact (Z_eq h i).symm
+
+theorem xval {a y z : Fin n → ℝ} {x : Fin n → ℝ} {i} (h : x i + a i + y i + z i = 1) :
+    SIRS.Latency.State.x (a, y, z) i = x i := by
+  change 1 - a i - y i - z i = x i; linarith
+
+theorem field_apply {x a y z : Fin n → ℝ} (h : ∀ i, x i + a i + y i + z i = 1) :
+    R.P.field (a, y, z) = (R.A' x a y z, R.Y' x a y z, R.Z' x a y z) := by
+  unfold Params.field
+  refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_))
+  · change SIRS.Latency.State.x (a, y, z) i * R.P.toParams.force (a, y, z) i
+      - (R.α i + R.κ i + R.μ i) * a i = _
+    rw [xval (h i), force_eq]; unfold A'; ring
+  · change R.α i * a i - (R.γ i + R.μ i) * y i = _
+    unfold Y'; ring
+  · change R.κ i * a i + R.γ i * y i + R.ν i * SIRS.Latency.State.x (a, y, z) i
+      - (R.δ i + R.μ i) * z i = _
+    rw [xval (h i)]; unfold Z'; ring
+
+theorem Course.sum {x a y z : ℝ → Fin n → ℝ} (c : R.Course x a y z) {t : ℝ} (ht : 0 ≤ t) (i) :
+    x t i + a t i + y t i + z t i = 1 := by
+  let g : ℝ → ℝ := fun t => (x t i + a t i + y t i + z t i - 1) * Real.exp (R.μ i * t)
+  have hg : ∀ s ∈ Ici (0 : ℝ), HasDerivWithinAt g 0 (Ici 0) s := fun s hs => by
+    have h1 := ((((c.dx s hs i).add (c.da s hs i)).add (c.dy s hs i)).add (c.dz s hs i)).sub_const 1
+    have h2 : HasDerivWithinAt (fun t => Real.exp (R.μ i * t))
+        (Real.exp (R.μ i * s) * (R.μ i * 1)) (Ici 0) s :=
+      (((hasDerivAt_id s).const_mul (R.μ i)).exp).hasDerivWithinAt
+    refine (h1.mul h2).congr_deriv ?_
+    simp only [X', A', Y', Z', Pi.add_apply]
+    ring
+  have h3 := (convex_Ici (0 : ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le (C := 0) hg
+    (fun s _ => by simp) (mem_Ici.2 le_rfl) (mem_Ici.2 ht)
+  have h4 : g 0 = 0 := by
+    have := (c.start i).2.2.2.2
+    simp only [g]; rw [this]; simp
+  rw [h4, zero_mul, sub_zero] at h3
+  have h5 : g t = 0 := norm_le_zero_iff.1 h3
+  rcases mul_eq_zero.1 h5 with h | h
+  · linarith
+  · exact absurd h (Real.exp_pos _).ne'
+
+theorem Course.solves {x a y z : ℝ → Fin n → ℝ} (c : R.Course x a y z) :
+    Solves R.P.field fun t => (a t, y t, z t) := fun t ht => by
+  rw [field_apply fun i => c.sum ht i]
+  exact (hasDerivWithinAt_pi.2 (c.da t ht)).prodMk
+    ((hasDerivWithinAt_pi.2 (c.dy t ht)).prodMk (hasDerivWithinAt_pi.2 (c.dz t ht)))
+
+theorem Start.adm {x a y z : Fin n → ℝ} (h : Start x a y z) :
+    ((a, y, z) : State (Fin n)) ∈ SIRS.Latency.admissible (Fin n) := fun i => by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h i
+  exact ⟨by rw [xval h5]; exact h1, h2, h3, h4⟩
+
+theorem start_of_adm {s : State (Fin n)} (h : s ∈ SIRS.Latency.admissible (Fin n)) :
+    Start s.x s.a s.y s.z := fun i => by
+  obtain ⟨h1, h2, h3, h4⟩ := h i
+  exact ⟨h1, h2, h3, h4, by unfold SIRS.Latency.State.x; ring⟩
+
+theorem course_of {u : ℝ → State (Fin n)} (hu : Solves R.P.field u)
+    (h0 : u 0 ∈ SIRS.Latency.admissible (Fin n)) :
+    R.Course (fun t => (u t).x) (fun t => (u t).a) (fun t => (u t).y) (fun t => (u t).z) := by
+  have hs : ∀ t i, (u t).x i + (u t).a i + (u t).y i + (u t).z i = 1 := fun t i => by
+    unfold SIRS.Latency.State.x; ring
+  have key := fun t => field_apply (R := R) (hs t)
+  have hd : ∀ t ≥ 0, HasDerivWithinAt u (R.A' (u t).x (u t).a (u t).y (u t).z,
+      R.Y' (u t).x (u t).a (u t).y (u t).z, R.Z' (u t).x (u t).a (u t).y (u t).z) (Ici 0) t :=
+    fun t ht => (hu t ht).congr_deriv (key t)
+  refine ⟨start_of_adm h0, fun t ht i => ?_, fun t ht i => hasDerivWithinAt_pi.1 (hd t ht).fst i,
+    fun t ht i => hasDerivWithinAt_pi.1 (hd t ht).snd.fst i,
+    fun t ht i => hasDerivWithinAt_pi.1 (hd t ht).snd.snd i⟩
+  have h1 := hasDerivWithinAt_pi.1 (hd t ht).fst i
+  have h2 := hasDerivWithinAt_pi.1 (hd t ht).snd.fst i
+  have h3 := hasDerivWithinAt_pi.1 (hd t ht).snd.snd i
+  refine (((h1.const_sub 1).sub h2).sub h3).congr_deriv ?_
+  have := hs t i
+  simp only [X', A', Y', Z']
+  linear_combination R.μ i * this
+
+theorem near_iff {ε : ℝ} (hε : 0 < ε) (s : State (Fin n)) (r : Fin n → ℝ) :
+    dist s (0, 0, r) < ε ↔ ∀ i, |s.a i| < ε ∧ |s.y i| < ε ∧ |s.z i - r i| < ε := by
+  rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, dist_pi_lt_iff hε, dist_pi_lt_iff hε,
+    dist_pi_lt_iff hε, ← forall_and, ← forall_and]
+  refine forall_congr' fun i => ?_
+  simp only [Real.dist_eq, Pi.zero_apply, sub_zero]
+  rfl
+
+theorem near_of {ε : ℝ} {x a y z : Fin n → ℝ} (h : ∀ i, x i + a i + y i + z i = 1)
+    (hd : ∀ i, |a i| < ε / 4 ∧ |y i| < ε / 4 ∧ |z i - R.Z i| < ε / 4) :
+    Near ε x a y z R.S 0 0 R.Z := fun i => by
+  obtain ⟨h1, h2, h3⟩ := hd i
+  have := h i
+  have hz : R.Z i = 1 - R.S i := rfl
+  simp only [Pi.zero_apply, sub_zero]
+  rw [abs_lt] at *
+  simp only [abs_lt]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructor <;> linarith
+
+theorem stable_iff (h : R.Ok) :
+    StableIn R.P.field (SIRS.Latency.admissible (Fin n)) R.P.diseaseFree ↔ R.Stable R.S 0 0 R.Z := by
+  rw [free_eq h]
+  constructor
+  · intro H ε hε
+    obtain ⟨η, hη, H⟩ := H (ε / 4) (by positivity)
+    refine ⟨η, hη, fun x a y z c hn t ht => near_of (fun i => c.sum ht i) ?_⟩
+    refine (near_iff (by positivity) (a t, y t, z t) _).1 (H _ c.solves c.start.adm ?_ t ht)
+    refine (near_iff hη _ _).2 fun i => ?_
+    have := hn i
+    simp only [Pi.zero_apply, sub_zero] at this
+    exact this.2
+  · intro H ε hε
+    obtain ⟨η, hη, H⟩ := H ε hε
+    refine ⟨η / 4, by positivity, fun u hu h0 hd t ht => (near_iff hε _ _).2 fun i => ?_⟩
+    have := H _ _ _ _ (course_of hu h0)
+      (near_of (fun i => by unfold SIRS.Latency.State.x; ring) ((near_iff (by positivity) _ _).1 hd)) t ht i
+    simp only [Pi.zero_apply, sub_zero] at this
+    exact this.2
+
+theorem Course.goesTo (h : R.Ok) {x a y z : ℝ → Fin n → ℝ} (c : R.Course x a y z)
+    (H : Tendsto (fun t => ((a t, y t, z t) : State (Fin n))) atTop (𝓝 R.P.diseaseFree)) :
+    GoesTo x a y z R.S 0 0 R.Z := fun i => by
+  rw [free_eq h] at H
+  have ha := tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp H) i
+  have hy := tendsto_pi_nhds.1 (((continuous_fst.comp continuous_snd).tendsto _).comp H) i
+  have hz := tendsto_pi_nhds.1 (((continuous_snd.comp continuous_snd).tendsto _).comp H) i
+  refine ⟨?_, ha, hy, hz⟩
+  have h1 := ((tendsto_const_nhds (x := (1 : ℝ))).sub ha |>.sub hy).sub hz
+  have h2 : (1 : ℝ) - (0 : Fin n → ℝ) i - (0 : Fin n → ℝ) i - R.Z i = R.S i := by
+    simp [Z]
+  change Tendsto _ atTop (𝓝 ((1 : ℝ) - (0 : Fin n → ℝ) i - (0 : Fin n → ℝ) i - R.Z i)) at h1
+  rw [h2] at h1
+  refine h1.congr' ?_
+  filter_upwards [eventually_ge_atTop 0] with t ht
+  have := c.sum ht i
+  simp only [Function.comp]
+  linarith
+
+theorem Endemic.to (h : R.Ok) {x a y z : Fin n → ℝ} (e : R.Endemic x a y z) :
+    R.P.IsEndemic (a, y, z) := by
+  obtain ⟨h1, ⟨i, hi⟩, h3⟩ := e
+  refine ⟨h1.adm, ⟨i, Or.inl ?_⟩, ?_⟩
+  · rcases hi with hi | hi
+    · exact hi.ne'
+    · intro h0
+      have h4 := (h3 i).2.2.1
+      change a i = 0 at h0
+      simp only [Y', h0] at h4
+      have := mul_pos (h.leave i) hi
+      linarith
+  · rw [field_apply fun i => (h1 i).2.2.2.2]
+    exact Prod.ext (funext fun i => (h3 i).2.1)
+      (Prod.ext (funext fun i => (h3 i).2.2.1) (funext fun i => (h3 i).2.2.2))
+
+theorem Endemic.of {e : State (Fin n)} (he : R.P.IsEndemic e) : R.Endemic e.x e.a e.y e.z := by
+  obtain ⟨h1, ⟨i, hi⟩, h3⟩ := he
+  have hs := start_of_adm h1
+  refine ⟨hs, ⟨i, ?_⟩, fun j => ?_⟩
+  · rcases hi with hi | hi
+    · exact Or.inl ((h1 i).2.1.lt_of_ne' hi)
+    · exact Or.inr ((h1 i).2.2.1.lt_of_ne' hi.1)
+  · have h4 : R.P.field e = _ := field_apply (R := R) (x := e.x) fun i => (hs i).2.2.2.2
+    rw [h3] at h4
+    have b1 : R.A' e.x e.a e.y e.z j = 0 := (congrFun (congrArg Prod.fst h4) j).symm
+    have b2 : R.Y' e.x e.a e.y e.z j = 0 := (congrFun (congrArg (fun p => p.2.1) h4) j).symm
+    have b3 : R.Z' e.x e.a e.y e.z j = 0 := (congrFun (congrArg (fun p => p.2.2) h4) j).symm
+    refine ⟨?_, b1, b2, b3⟩
+    have := (hs j).2.2.2.2
+    simp only [X', A', Y', Z'] at *
+    linear_combination -b1 - b2 - b3 - R.μ j * this
+
+end Rates
+
+theorem low : Low := fun n R h hR => by
+  obtain ⟨h1, h2, h3⟩ := (unconditionalTheorem n R.P h.valid).2.1 (R.R0_eq ▸ hR)
+  exact ⟨fun x a y z e => h1 _ (e.to h), (Rates.stable_iff h).1 h2,
+    fun x a y z c => c.goesTo h (h3 _ c.solves c.start.adm)⟩
+
+theorem high : High := fun n R h hR => by
+  obtain ⟨h1, h2, e, he, hu⟩ := (unconditionalTheorem n R.P h.valid).2.2 (R.R0_eq ▸ hR)
+  refine ⟨fun H => h1 ((Rates.stable_iff h).2 H), fun x a y z c h0 => c.goesTo h
+    (h2 _ c.solves c.start.adm ?_), e.x, e.a, e.y, e.z, Rates.Endemic.of he,
+    fun x' a' y' z' e' => ?_⟩
+  · rintro ⟨i, hi | hi⟩
+    · exact hi (h0 i).1
+    · exact hi.1 (h0 i).2
+  · have h4 := hu _ (e'.to h)
+    subst h4
+    exact ⟨funext fun i => (Rates.xval (e'.1 i).2.2.2.2).symm, rfl, rfl, rfl⟩
+
+theorem courses : Courses := fun n R h x₀ a₀ y₀ z₀ hs => by
+  obtain ⟨u, hu0, hu, hadm, -⟩ := (unconditionalTheorem n R.P h.valid).1 _ hs.adm
+  refine ⟨_, _, _, _, Rates.course_of hu (hu0 ▸ hs.adm), ?_, ?_, ?_, ?_,
+    fun t ht => Rates.start_of_adm (hadm t ht)⟩
+  · change (u 0).x = _
+    rw [hu0]; exact funext fun i => Rates.xval (hs i).2.2.2.2
+  all_goals simp only [hu0]; rfl
+
+theorem oneCourse : OneCourse := fun n R h x a y z x' a' y' z' c c' _ ha hy hz t ht => by
+  obtain ⟨u, -, -, -, hu⟩ := (unconditionalTheorem n R.P h.valid).1 _ c.start.adm
+  have h1 := hu _ rfl c.solves t ht
+  have h2 := hu (fun t => (a' t, y' t, z' t)) (by simp only [ha, hy, hz]) c'.solves t ht
+  have h3 := h1.trans h2.symm
+  have e1 : a t = a' t := congrArg Prod.fst h3
+  have e2 : y t = y' t := congrArg (fun p => p.2.1) h3
+  have e3 : z t = z' t := congrArg (fun p => p.2.2) h3
+  refine ⟨funext fun i => ?_, e1, e2, e3⟩
+  have := c.sum ht i
+  have := c'.sum ht i
+  rw [← e1, ← e2, ← e3] at this
+  linarith
+
+/-! ### Boundary cases -/
+
+/-- One city whose second stage infects nobody. `R0 = 3/2`, condition (d) holds. -/
+noncomputable def one : Params (Fin 1) :=
+  { WA := Matrix.of fun _ _ => 3, WI := 0, α := fun _ => 1, κ := fun _ => 1, γ := fun _ => 1, δ := fun _ => 1,
+    μ := 0, ν := 0 }
+
+theorem one_valid : one.Valid where
+  WA_nonneg _ _ := by norm_num [one]
+  WI_nonneg _ _ := le_rfl
+  irreducible := (Matrix.isIrreducible_iff_exists_pow_pos
+    (fun i j => by norm_num [one])).2 fun i j => ⟨1, one_pos, by norm_num [one]⟩
+  α_pos _ := by norm_num [one]
+  κ_nonneg _ := by norm_num [one]
+  γ_nonneg _ := by norm_num [one]
+  δ_pos _ := by norm_num [one]
+  ν_nonneg _ := le_rfl
+  μ_nonneg _ := le_rfl
+  γμ_pos _ := by norm_num [one]
+
+theorem one_condD (i : Fin 1) : one.CondD i := by
+  refine ⟨?_, ?_, fun h => ?_⟩ <;> norm_num [one, Params.Γ] at *
+
+/-- the state "half of the city is in the second stage" -/
+noncomputable def half : State (Fin 1) := (0, fun _ => 1 / 2, 0)
+
+/-- **"Every course with infected people converges to the endemic equilibrium" fails literally**: here
+half of the city is infected, `1 < R0` (`one_R0`, the value is `3/2`), (d) holds, and the infection dies out. -/
+theorem half_dies_out : (∀ i, half.y i = 1 / 2) ∧ half ∈ SIRS.Latency.admissible (Fin 1) ∧
+    ∀ u, Solves one.field u → u 0 = half → Tendsto u atTop (𝓝 one.diseaseFree) := by
+  have ha : half ∈ SIRS.Latency.admissible (Fin 1) := fun i => by
+    refine ⟨?_, le_rfl, ?_, le_rfl⟩ <;>
+      norm_num [half, SIRS.Latency.State.x, SIRS.Latency.State.a, SIRS.Latency.State.y, SIRS.Latency.State.z]
+  refine ⟨fun _ => rfl, ha, fun u hu h0 => ?_⟩
+  refine one_valid.tendsto_of_not_infected hu (h0 ▸ ha) ?_
+  rw [h0]
+  rintro ⟨i, hi | hi⟩
+  · exact hi rfl
+  · obtain ⟨-, k, hk⟩ := hi
+    exact lt_irrefl _ hk
+
+theorem R0_one_city {P : Params (Fin 1)} {c : ℝ} (h : P.nextGen 0 0 = c) : P.R0 = ‖(c : ℂ)‖₊ := by
+  have h : P.nextGen.map (algebraMap ℝ ℂ) = algebraMap ℂ (Matrix (Fin 1) (Fin 1) ℂ) c := by
+    ext i j
+    fin_cases i; fin_cases j
+    simp [Matrix.algebraMap_matrix_apply, h]
+  rw [Params.R0, h, spectralRadius, quasispectrum_eq_spectrum_union_zero, spectrum.scalar_eq]
+  simp [iSup_or, iSup_sup_eq, enorm_eq_nnnorm]
+
+theorem one_R0 : 1 < one.R0 := by
+  rw [R0_one_city (c := 3 / 2) (by norm_num [Params.nextGen, Params.x₀, one])]
+  rw [← ENNReal.coe_one, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe]
+  simp only [coe_nnNorm, Complex.norm_real]
+  norm_num
+
+/-- One city exactly at `R0 = 1`, with `κ > γ`, births and vaccination. -/
+noncomputable def edge : Params (Fin 1) :=
+  { WA := Matrix.of fun _ _ => 6, WI := Matrix.of fun _ _ => 1, α := fun _ => 1, κ := fun _ => 2, γ := 0,
+    δ := fun _ => 1, μ := fun _ => 1, ν := fun _ => 3 / 2 }
+
+theorem edge_valid : edge.Valid where
+  WA_nonneg _ _ := by norm_num [edge]
+  WI_nonneg _ _ := by norm_num [edge]
+  irreducible := (Matrix.isIrreducible_iff_exists_pow_pos
+    (fun i j => by norm_num [edge])).2
+      fun i j => ⟨1, one_pos, by norm_num [edge]⟩
+  α_pos _ := by norm_num [edge]
+  κ_nonneg _ := by norm_num [edge]
+  γ_nonneg _ := by norm_num [edge]
+  δ_pos _ := by norm_num [edge]
+  ν_nonneg _ := by norm_num [edge]
+  μ_nonneg _ := by norm_num [edge]
+  γμ_pos _ := by norm_num [edge]
+
+/-- **Exactly at the threshold** the disease dies out, too. -/
+theorem edge_R0 : edge.R0 = 1 := by
+  rw [R0_one_city (c := 1) (by norm_num [Params.nextGen, Params.x₀, edge])]
+  simp
+
+theorem edge_dies_out {u : ℝ → State (Fin 1)} (hu : Solves edge.field u)
+    (h0 : u 0 ∈ SIRS.Latency.admissible (Fin 1)) : Tendsto u atTop (𝓝 edge.diseaseFree) :=
+  ((unconditionalTheorem 1 _ edge_valid).2.1 edge_R0.le).2.2 u hu h0
+
+/-- As `edge` with ten times the infections: `1 < R0`, and none of (d), (e), (e') holds. -/
+noncomputable def big : Params (Fin 1) := { edge with WA := Matrix.of fun _ _ => 60, WI := Matrix.of fun _ _ => 10 }
+
+theorem big_valid : big.Valid where
+  WA_nonneg _ _ := by norm_num [big]
+  WI_nonneg _ _ := by norm_num [big]
+  irreducible := (Matrix.isIrreducible_iff_exists_pow_pos
+    (fun i j => by norm_num [big])).2
+      fun i j => ⟨1, one_pos, by norm_num [big]⟩
+  α_pos := edge_valid.α_pos
+  κ_nonneg := edge_valid.κ_nonneg
+  γ_nonneg := edge_valid.γ_nonneg
+  δ_pos := edge_valid.δ_pos
+  ν_nonneg := edge_valid.ν_nonneg
+  μ_nonneg := edge_valid.μ_nonneg
+  γμ_pos := edge_valid.γμ_pos
+
+theorem big_R0 : 1 < big.R0 := by
+  rw [R0_one_city (c := 10) (by norm_num [Params.nextGen, Params.x₀, big, edge])]
+  rw [← ENNReal.coe_one, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe]
+  simp only [coe_nnNorm, Complex.norm_real]
+  norm_num
+
+theorem big_not_covered (i : Fin 1) (ξ : ℝ) :
+    ¬ big.CondD i ∧ ¬ big.CondE i ξ ∧ ¬ big.CondE' i := by
+  have h : ¬ big.κ i ≤ big.γ i := by norm_num [big, edge]
+  exact ⟨fun h1 => h h1.1, fun h1 => h h1.1, fun h1 => h h1.1⟩
+
+theorem big_unique : ∃! e, big.IsEndemic e :=
+  ((unconditionalTheorem 1 _ big_valid).2.2 big_R0).2.2
+
+end Audit165
+
+#print axioms Audit165.low
+#print axioms Audit165.high
+#print axioms Audit165.courses
+#print axioms Audit165.oneCourse
+#print axioms Audit165.one_R0
+#print axioms Audit165.one_condD
+#print axioms Audit165.big_not_covered
+#print axioms Audit165.half_dies_out
+#print axioms Audit165.edge_dies_out
+#print axioms Audit165.big_unique
+#print axioms SIRS.VaccinatedNetwork.unconditionalTheorem
+#print axioms SIRS.VaccinatedNetwork.thresholdTheorem
+#print axioms SIRS.VaccinatedNetwork.Examples.ringRare_extinction
+#print axioms SIRS.VaccinatedNetwork.Examples.ringRare_not_covered
+#print axioms SIRS.VaccinatedNetwork.Examples.ringSlow_thresholdLaw
+#check @SIRS.VaccinatedNetwork.unconditionalTheorem
+#check @SIRS.VaccinatedNetwork.thresholdTheorem
