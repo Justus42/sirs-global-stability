@@ -11,8 +11,8 @@ At an equilibrium `y` is a multiple of `a`, and `x i = x₀ i - T i * a i` with 
 `a` is the infected fraction at an endemic equilibrium of the model of `SIRS/Model.lean` with the
 infection rates `x₀ i * W i j` (`Params.reduced`), and conversely. Both models have the same `R0`.
 
-* `Params.Valid.exists_isEndemic`: if `1 < R0`, there is an equilibrium with infection.
-* `Params.Valid.x_lt_x₀`: there `x i < x₀ i`.
+* `Params.Basic.exists_isEndemic`: if `1 < R0`, there is an equilibrium with infection.
+* `Params.Basic.x_lt_x₀`: there `x i < x₀ i`.
 -/
 
 open Set Filter Topology
@@ -34,29 +34,27 @@ noncomputable def reduced (P : Params ι) : SIRS.Params ι :=
   ⟨Matrix.of fun i j => P.x₀ i * P.toParams.W i j, fun i => P.α i + P.κ i + P.μ i,
     fun i => (P.α i + P.κ i + P.μ i) / (P.drop i / P.x₀ i - 1)⟩
 
-namespace Valid
+namespace Basic
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
 theorem x₀_pos (i : ι) : 0 < P.x₀ i :=
-  div_pos (add_pos_of_pos_of_nonneg (hP.δ_pos i) (hP.μ_nonneg i))
-    (by linarith [hP.δ_pos i, hP.μ_nonneg i, hP.ν_nonneg i])
+  div_pos (hP.δμ_pos i) (hP.A_pos i)
 
 theorem x₀_eq (i : ι) : (P.δ i + P.μ i + P.ν i) * P.x₀ i = P.δ i + P.μ i := by
-  have : P.δ i + P.μ i + P.ν i ≠ 0 := by linarith [hP.δ_pos i, hP.μ_nonneg i, hP.ν_nonneg i]
+  have : P.δ i + P.μ i + P.ν i ≠ 0 := (hP.A_pos i).ne'
   rw [Params.x₀]; field_simp
 
 theorem quot_pos (i : ι) : 0 < P.α i / (P.γ i + P.μ i) := div_pos (hP.α_pos i) (hP.γμ_pos i)
 
 theorem drop_gt (i : ι) : 0 < P.drop i / P.x₀ i - 1 := by
-  have hA : 0 < P.δ i + P.μ i + P.ν i := by
-    linarith [hP.δ_pos i, hP.μ_nonneg i, hP.ν_nonneg i]
+  have hA := hP.A_pos i
   have hx := hP.x₀_pos i
   rw [sub_pos, one_lt_div hx, Params.drop, Params.x₀]
   refine div_lt_div_of_pos_right ?_ hA
-  have := mul_pos (hP.δ_pos i) (hP.quot_pos i)
+  have := mul_nonneg (hP.δ_nonneg i) (hP.quot_pos i).le
   linarith [hP.α_pos i, hP.κ_nonneg i]
 
 theorem W_isIrreducible : P.toParams.W.IsIrreducible :=
@@ -123,8 +121,7 @@ theorem exists_isEndemic [DecidableEq ι] (hR : 1 < P.R0) : ∃ e, P.IsEndemic e
   let y : ι → ℝ := fun i => P.α i / (P.γ i + P.μ i) * d.y i
   let z : ι → ℝ := fun i => (P.κ i * d.y i + P.γ i * y i + P.ν i * x i) / (P.δ i + P.μ i)
   let e : State ι := (d.y, y, z)
-  have hδμ : ∀ i, 0 < P.δ i + P.μ i := fun i =>
-    add_pos_of_pos_of_nonneg (hP.δ_pos i) (hP.μ_nonneg i)
+  have hδμ := hP.δμ_pos
   have hx0 : ∀ i, 0 ≤ x i := fun i => mul_nonneg (hP.x₀_pos i).le (hd.admissible.x_nonneg i)
   have hy0 : ∀ i, 0 ≤ y i := fun i => mul_nonneg (hP.quot_pos i).le (ha i)
   have hyi : ∀ i, (P.γ i + P.μ i) * y i = P.α i * d.y i := fun i => by
@@ -181,12 +178,12 @@ theorem x_lt_x₀ {e : State ι} (he : P.IsEndemic e) (i : ι) : e.x i < P.x₀ 
   obtain ⟨-, a0, y0, -⟩ := hP.endemic_mem_domain he i
   have h1 := balance he.2.2 i
   have h2 := hP.x₀_eq i
-  have h3 := mul_pos (hP.δ_pos i) (add_pos a0 y0)
+  have h3 := mul_nonneg (hP.δ_nonneg i) (add_pos a0 y0).le
   have h4 := mul_pos (hP.r_pos i) a0
   have h5 : 0 < (P.δ i + P.μ i + P.ν i) * (P.x₀ i - e.x i) := by linarith
   exact sub_pos.1 (pos_of_mul_pos_right h5 (hP.A_pos i).le)
 
-end Valid
+end Basic
 
 end Params
 

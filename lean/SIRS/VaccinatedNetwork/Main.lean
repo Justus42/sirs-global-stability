@@ -72,18 +72,23 @@ theorem Params.Valid.hasStore {P : Params ι} (hP : P.Valid) (i : ι) {ξ : ℝ}
 
 variable [Fintype ι] {P : Params ι} {S : Stores ι} {c : ι → ℝ} {e s : State ι}
 
-theorem Params.isEndemic_ratio (hP : P.Valid) (he : P.IsEndemic e) (i : ι) :
+theorem Params.isEndemic_ratio (hP : P.Basic) (he : P.IsEndemic e) (i : ι) :
     0 < e.x i / P.x₀ i ∧ e.x i / P.x₀ i < 1 :=
   ⟨div_pos (hP.endemic_mem_domain he i).1 (hP.x₀_pos i),
     (div_lt_one (hP.x₀_pos i)).2 (hP.x_lt_x₀ he i)⟩
 
-theorem Params.zt_pos (hP : P.Valid) (he : P.IsEndemic e) (hs : s ∈ P.domain) (i : ι) :
-    0 < P.zt e s i :=
-  div_pos (hs i).2.2.2 (Params.size_pos hP he i)
+theorem Params.zt_pos (hP : P.Basic) (he : P.IsEndemic e) {i : ι} (hδ : 0 < P.δ i)
+    (hs : s ∈ P.domain) :
+    0 < P.zt e s i := by
+  have h : s.z i + P.μ i / P.δ i = (P.δ i * s.z i + P.μ i) / P.δ i := by field_simp
+  unfold Params.zt
+  rw [h]
+  exact div_pos (div_pos (hs i).2.2.2 hδ) (Params.size_pos hP he i)
 
-theorem Params.zs_pos (hP : P.Valid) (he : P.IsEndemic e) (i : ι) : 0 < (P.unitsAt e i).zs := by
-  rw [Params.zs_units hP he i]
-  exact Params.zt_pos hP he (hP.endemic_mem_domain he) i
+theorem Params.zs_pos (hP : P.Basic) (he : P.IsEndemic e) {i : ι} (hδ : 0 < P.δ i) 
+    : 0 < (P.unitsAt e i).zs := by
+  rw [Params.zs_units hP he hδ]
+  exact Params.zt_pos hP he hδ (hP.endemic_mem_domain he)
 
 omit [Fintype ι] in
 theorem Params.θ_pos (hP : P.Valid) (i : ι) : 0 < (P.unitsAt e i).θ :=
@@ -92,7 +97,7 @@ theorem Params.θ_pos (hP : P.Valid) (i : ι) : 0 < (P.unitsAt e i).θ :=
 omit [Fintype ι] in
 theorem Params.θ_le_one (i : ι) : (P.unitsAt e i).θ ≤ 1 := min_le_left _ _
 
-theorem yWeight_nonneg (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (i : ι) :
+theorem yWeight_nonneg (hP : P.Basic) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (i : ι) :
     0 ≤ TwoStage.secondStage P.toParams c e i / (P.α i * e.a i) := by
   have hd := hP.endemic_mem_domain he
   exact div_nonneg (Finset.sum_nonneg fun j _ => mul_nonneg (hc j).le
@@ -119,11 +124,11 @@ theorem parts_le (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (hS :
     obtain ⟨x0, a0, y0, -⟩ := hs i
     obtain ⟨g0, g1, g2, g3, -⟩ := hS i
     exact ⟨mul_nonneg (hc i).le (goh_nonneg X0 x0), mul_nonneg (hc i).le (goh_nonneg A0 a0),
-      mul_nonneg (yWeight_nonneg hP he hc i) (goh_nonneg Y0 y0),
+      mul_nonneg (yWeight_nonneg hP.toBasic he hc i) (goh_nonneg Y0 y0),
       mul_nonneg (mul_pos (hc i) A0).le (mix_nonneg (Params.θ_pos hP i) (Params.θ_le_one i)
         (div_pos y0 Y0) (div_pos a0 A0)),
-      mul_nonneg (mul_pos (hc i) (Params.size_pos hP he i)).le (storage_nonneg (Params.zs_pos hP he i)
-        g3 g0.le g1 g2.le (Params.zt_pos hP he hs i))⟩
+      mul_nonneg (mul_pos (hc i) (Params.size_pos hP.toBasic he i)).le (storage_nonneg (Params.zs_pos hP.toBasic he (hP.δ_pos i))
+        g3 g0.le g1 g2.le (Params.zt_pos hP.toBasic he (hP.δ_pos i) hs))⟩
   have h1 := Finset.single_le_sum (f := fun i =>
       c i * ((s.x i - e.x i - e.x i * Real.log (s.x i / e.x i))
         + (s.a i - e.a i - e.a i * Real.log (s.a i / e.a i)))
@@ -144,7 +149,7 @@ theorem V_self (hP : P.Valid) (he : P.IsEndemic e) (hS : S.Good P e) : V P S c e
   refine Finset.sum_eq_zero fun i _ => ?_
   obtain ⟨X0, A0, Y0, -⟩ := hP.endemic_mem_domain he i
   obtain ⟨-, -, -, g3, g4, -⟩ := hS i
-  rw [← Params.zs_units hP he i, storage_self (Params.zs_pos hP he i) g3 g4]
+  rw [← Params.zs_units hP.toBasic he (hP.δ_pos i), storage_self (Params.zs_pos hP.toBasic he (hP.δ_pos i)) g3 g4]
   simp [div_self X0.ne', div_self A0.ne', div_self Y0.ne', mix_self]
 
 omit [Fintype ι] in
@@ -156,9 +161,9 @@ theorem state_ext {s s' : State ι} (h : ∀ i, s.x i = s'.x i ∧ s.a i = s'.a 
   change s.y i = s'.y i
   linarith [s.sum_eq_one i, s'.sum_eq_one i, (h i).1, (h i).2.1, (h i).2.2]
 
-theorem Params.zt_eq_iff (hP : P.Valid) (he : P.IsEndemic e) (i : ι) :
+theorem Params.zt_eq_iff (hP : P.Basic) (he : P.IsEndemic e) {i : ι} (hδ : 0 < P.δ i) :
     P.zt e s i = (P.unitsAt e i).zs ↔ s.z i = e.z i := by
-  rw [Params.zs_units hP he i, Params.zt, Params.zt, div_left_inj₀ (Params.size_pos hP he i).ne',
+  rw [Params.zs_units hP he hδ, Params.zt, Params.zt, div_left_inj₀ (Params.size_pos hP he i).ne',
     add_left_inj]
 
 theorem V_pos (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (hS : S.Good P e)
@@ -172,9 +177,9 @@ theorem V_pos (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (hS : S.
   obtain ⟨h1, h2, -, h4⟩ := parts_le hP he hc hS hs i
   by_cases hx : s.x i = e.x i
   · by_cases ha : s.a i = e.a i
-    · refine (mul_pos (mul_pos (hc i) (Params.size_pos hP he i)) (storage_pos (Params.zs_pos hP he i)
-        g3 g0 g1 g2 (Params.zt_pos hP he hs i) fun h => ?_)).trans_le h4
-      exact hi ⟨hx, ha, (Params.zt_eq_iff hP he i).1 h⟩
+    · refine (mul_pos (mul_pos (hc i) (Params.size_pos hP.toBasic he i)) (storage_pos (Params.zs_pos hP.toBasic he (hP.δ_pos i))
+        g3 g0 g1 g2 (Params.zt_pos hP.toBasic he (hP.δ_pos i) hs) fun h => ?_)).trans_le h4
+      exact hi ⟨hx, ha, (Params.zt_eq_iff hP.toBasic he (hP.δ_pos i)).1 h⟩
     · exact (mul_pos (hc i) (goh_pos A0 a0 ha)).trans_le h2
   · exact (mul_pos (hc i) (goh_pos X0 x0 hx)).trans_le h1
 
@@ -206,8 +211,8 @@ theorem continuousOn_V (hS : S.Good P e) : ContinuousOn (V P S c e) P.domain := 
     (continuousOn_mix (Params.θ_pos hP i) (Params.θ_le_one i) (hy.div_const _) (ha.div_const _)
       (fun s hs => div_pos (hs i).2.2.1 Y0) fun s hs => div_pos (hs i).2.1 A0))).add
     (continuousOn_const.mul ?_)
-  exact (continuousOn_storage (Params.zs_pos hP he i) g3).comp
-    (continuous_zt i).continuousOn fun s hs => Params.zt_pos hP he hs i
+  exact (continuousOn_storage (Params.zs_pos hP.toBasic he (hP.δ_pos i)) g3).comp
+    (continuous_zt i).continuousOn fun s hs => Params.zt_pos hP.toBasic he (hP.δ_pos i) hs
 
 theorem continuousOn_Vdot (hS : S.Good P e) : ContinuousOn (Vdot P S c e) P.domain := by
   refine continuousOn_finsetSum _ fun i _ => ?_
@@ -228,8 +233,8 @@ theorem continuousOn_Vdot (hS : S.Good P e) : ContinuousOn (Vdot P S c e) P.doma
   have hq : ContinuousOn (fun s : State ι => s.a i / e.a i / (s.y i / e.y i)) P.domain :=
     (ha.div_const _).div (hy.div_const _) fun s hs => (hry s hs).ne'
   have hslope : ContinuousOn (fun s => S.slopeAt P e s i) P.domain :=
-    (continuousOn_slope (Params.zs_pos hP he i) g3).comp (continuous_zt i).continuousOn
-      fun s hs => Params.zt_pos hP he hs i
+    (continuousOn_slope (Params.zs_pos hP.toBasic he (hP.δ_pos i)) g3).comp (continuous_zt i).continuousOn
+      fun s hs => Params.zt_pos hP.toBasic he (hP.δ_pos i) hs
   have hθ := Params.θ_pos (e := e) hP i
   have hθ1 := Params.θ_le_one (P := P) (e := e) i
   have hden : ContinuousOn (fun s : State ι =>
@@ -258,7 +263,7 @@ theorem hasDerivWithinAt_V (hS : S.Good P e) {u : ℝ → State ι} (hu : Solves
   obtain ⟨X0, A0, Y0, -⟩ := hP.endemic_mem_domain he i
   obtain ⟨x0, a0, y0, -⟩ := hut i
   obtain ⟨-, -, -, g3, -⟩ := hS i
-  have hM := Params.size_pos hP he i
+  have hM := Params.size_pos hP.toBasic he i
   have hx := Latency.State.hasDerivWithinAt_x (hu t ht) i
   have ha := Latency.State.hasDerivWithinAt_a (hu t ht) i
   have hy := Latency.State.hasDerivWithinAt_y (hu t ht) i
@@ -274,8 +279,8 @@ theorem hasDerivWithinAt_V (hS : S.Good P e) {u : ℝ → State ι} (hu : Solves
   have h2 := (hasDerivWithinAt_mix (Params.θ_pos (e := e) hP i) (Params.θ_le_one i)
     (hy.div_const (e.y i)) (ha.div_const (e.a i)) (div_pos y0 Y0) (div_pos a0 A0)).const_mul
     (c i * e.a i)
-  have h3 := ((hasDerivAt_storage (w₀ := S.w₀ i) (w₁ := S.w₁ i) (ρ := S.ρ i) (Params.zs_pos hP he i) g3
-    (Params.zt_pos hP he hut i)).comp_hasDerivWithinAt t hz).const_mul (c i * Params.size e i)
+  have h3 := ((hasDerivAt_storage (w₀ := S.w₀ i) (w₁ := S.w₁ i) (ρ := S.ρ i) (Params.zs_pos hP.toBasic he (hP.δ_pos i)) g3
+    (Params.zt_pos hP.toBasic he (hP.δ_pos i) hut)).comp_hasDerivWithinAt t hz).const_mul (c i * Params.size e i)
   refine ((h1.add h2).add h3).congr_deriv ?_
   unfold cityDot Stores.slopeAt
   have h4 : ∀ g d : ℝ, c i * Params.size e i * (g * (d / Params.size e i)) = c i * (g * d) :=
@@ -296,10 +301,10 @@ theorem exists_compact_sublevel (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i,
       η ≤ s.x i ∧ η ≤ s.a i ∧ η ≤ s.y i ∧ η ≤ P.zt e s i := fun i => by
     obtain ⟨X0, A0, Y0, -⟩ := hd i
     obtain ⟨g0, g1, g2, g3, -⟩ := hS i
-    have hM := Params.size_pos hP he i
+    have hM := Params.size_pos hP.toBasic he i
     have hca := mul_pos (hc i) A0
     have hcM := mul_pos (hc i) hM
-    obtain ⟨η₄, h₄, hz⟩ := storage_lower (Params.zs_pos hP he i) g3 g0 g1 g2.le
+    obtain ⟨η₄, h₄, hz⟩ := storage_lower (Params.zs_pos hP.toBasic he (hP.δ_pos i)) g3 g0 g1 g2.le
       (C / (c i * Params.size e i))
     obtain ⟨η₁, hη₁⟩ : ∃ η, η = e.x i * Real.exp (-(C / c i / e.x i + 1)) := ⟨_, rfl⟩
     obtain ⟨η₂, hη₂⟩ : ∃ η, η = e.a i * Real.exp (-(C / c i / e.a i + 1)) := ⟨_, rfl⟩
@@ -325,7 +330,7 @@ theorem exists_compact_sublevel (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i,
     · rw [← le_div_iff₀ Y0]
       exact hy _ (s.a i / e.a i) (div_pos y0 Y0) (div_le_div_of_nonneg_right ha A0.le)
         (div_le_div_of_nonneg_right ha1 A0.le) ((le_div_iff₀' hca).2 (k3.trans hV))
-    · exact hz _ (Params.zt_pos hP he hs i) ((le_div_iff₀' hcM).2 (k4.trans hV))
+    · exact hz _ (Params.zt_pos hP.toBasic he (hP.δ_pos i) hs) ((le_div_iff₀' hcM).2 (k4.trans hV))
   choose η hη hlow using key
   refine ⟨admissible ι ∩ ⋂ i, ({s | η i ≤ s.x i} ∩ ({s | η i ≤ s.a i} ∩ ({s | η i ≤ s.y i}
       ∩ ({s | η i ≤ P.zt e s i} ∩ {s | s.x i ≤ b i})))), ?_, ?_, ?_⟩
@@ -335,7 +340,10 @@ theorem exists_compact_sublevel (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i,
     obtain ⟨h1, h2, h3, h4, -⟩ := hs i
     refine ⟨(hη i).trans_le h1, (hη i).trans_le h2, (hη i).trans_le h3, ?_⟩
     have h5 : 0 < P.zt e s i := (hη i).trans_le h4
-    exact (div_pos_iff_of_pos_right (Params.size_pos hP he i)).1 h5
+    have h6 := (div_pos_iff_of_pos_right (Params.size_pos hP.toBasic he i)).1 h5
+    have h7 := hP.δ_pos i
+    calc 0 < P.δ i * (s.z i + P.μ i / P.δ i) := mul_pos h7 h6
+      _ = _ := by field_simp
   · exact Latency.isCompact_admissible.inter_right (isClosed_iInter fun i =>
       (isClosed_le continuous_const (Latency.State.continuous_x i)).inter
       ((isClosed_le continuous_const (Latency.State.continuous_a i)).inter
@@ -371,9 +379,9 @@ theorem Vdot_neg (hP : P.Valid) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
     obtain ⟨X0, A0, Y0, -⟩ := hd i
     obtain ⟨x0, a0, y0, -⟩ := hs i
     obtain ⟨-, -, -, -, -, h⟩ := hS i
-    have hξ := Params.isEndemic_ratio hP he i
-    refine h _ _ _ _ (div_pos x0 X0) (div_pos a0 A0) (div_pos y0 Y0) (Params.zt_pos hP he hs i) ?_
-      (Params.sum_units hP he i s) hi
+    have hξ := Params.isEndemic_ratio hP.toBasic he i
+    refine h _ _ _ _ (div_pos x0 X0) (div_pos a0 A0) (div_pos y0 Y0) (Params.zt_pos hP.toBasic he (hP.δ_pos i) hs) ?_
+      (Params.sum_units hP.toBasic he (hP.δ_pos i) s) hi
     have h1 : (P.unitsAt e i).R = P.x₀ i / e.x i := by
       rw [Params.unitsAt, Params.Valid.units_R i hξ.1, one_div_div]
     have h2 : 2 * (P.x₀ i / e.x i) - 1 = (2 * P.x₀ i - e.x i) / e.x i := by field_simp
@@ -386,7 +394,7 @@ theorem Vdot_neg (hP : P.Valid) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
     · obtain ⟨-, -, -, g3, g4, -⟩ := hS i
       have h1 : S.slopeAt P e s i = 0 := by
         rw [Stores.slopeAt, hi.2.2.2, slope, min_self, min_eq_right g4,
-          div_self (Params.zs_pos hP he i).ne', div_self g3.ne']
+          div_self (Params.zs_pos hP.toBasic he (hP.δ_pos i)).ne', div_self g3.ne']
         simp
       rw [h1, hi.1, hi.2.1, hi.2.2.1]
       simp [Units.lossW, hfun]
@@ -397,15 +405,15 @@ theorem Vdot_neg (hP : P.Valid) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
     refine hne (state_ext fun i => ?_)
     obtain ⟨h1, h2, -, h4⟩ := h i
     exact ⟨(div_eq_one_iff_eq (hd i).1.ne').1 h1, (div_eq_one_iff_eq (hd i).2.1.ne').1 h2,
-      (Params.zt_eq_iff hP he i).1 h4⟩
+      (Params.zt_eq_iff hP.toBasic he (hP.δ_pos i)).1 h4⟩
   have hw : ∀ i, 0 < P.Γ i * Params.size e i := fun i =>
-    mul_pos (hP.Γ_pos i) (Params.size_pos hP he i)
+    mul_pos (hP.Γ_pos i) (Params.size_pos hP.toBasic he i)
   refine (Vdot_le hP he hc0 hc hs).trans_lt (neg_neg_of_pos ?_)
   exact Finset.sum_pos' (fun i _ => mul_nonneg (hc0 i).le (mul_nonneg (hw i).le (hnn i)))
     ⟨i, Finset.mem_univ i, mul_pos (hc0 i) (mul_pos (hw i) (hcity i hi))⟩
 
 /-- The weights `c i` of `V`. -/
-theorem exists_weights (hP : P.Valid) (he : P.IsEndemic e) :
+theorem exists_weights (hP : P.Basic) (he : P.IsEndemic e) :
     ∃ c : ι → ℝ, (∀ i, 0 < c i) ∧
       ∀ i, ∑ j, c i * (e.x i * (P.WA i j * e.a j + P.WI i j * e.y j))
         = ∑ j, c j * (e.x j * (P.WA j i * e.a i + P.WI j i * e.y i)) := by
@@ -430,8 +438,8 @@ theorem globallyStable (hP : P.Valid) (he : P.IsEndemic e)
   have : Nonempty ι := ⟨he.2.1.choose⟩
   have hd := hP.endemic_mem_domain he
   obtain ⟨S, hS⟩ := exists_stores (P := P) (e := e) fun i =>
-    hP.hasStore i (Params.isEndemic_ratio hP he i).1 (Params.isEndemic_ratio hP he i).2 (hC i)
-  obtain ⟨c, hc0, hc⟩ := exists_weights hP he
+    hP.hasStore i (Params.isEndemic_ratio hP.toBasic he i).1 (Params.isEndemic_ratio hP.toBasic he i).2 (hC i)
+  obtain ⟨c, hc0, hc⟩ := exists_weights hP.toBasic he
   obtain ⟨b, hb⟩ : ∃ b : ι → ℝ, b = fun i => 2 * P.x₀ i - e.x i := ⟨_, rfl⟩
   have hbx : ∀ i, P.x₀ i < b i := fun i => by
     rw [hb]; linarith [hP.x_lt_x₀ he i]
@@ -495,7 +503,7 @@ theorem networkTheorem : NetworkTheorem := fun _ _ hP =>
 theorem ratesTheorem : RatesTheorem := fun _ P hP hC hR => by
   obtain ⟨e, he⟩ := hP.exists_isEndemic hR
   refine ⟨e, he, globallyStable hP he fun i => (hC i).imp_right fun h => ?_⟩
-  exact hP.condE_of_condE' i (Params.isEndemic_ratio hP he i).1 (Params.isEndemic_ratio hP he i).2 h
+  exact hP.condE_of_condE' i (Params.isEndemic_ratio hP.toBasic he i).1 (Params.isEndemic_ratio hP.toBasic he i).2 h
 
 /-- The hypotheses can be satisfied: the ring of three cities of `SIRS/VaccinatedNetwork/Example.lean`
 has a globally stable equilibrium with infection. -/

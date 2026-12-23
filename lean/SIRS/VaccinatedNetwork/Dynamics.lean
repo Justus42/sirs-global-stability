@@ -10,9 +10,9 @@ public import SIRS.VaccinatedStages.Time
 /-!
 # Cities with two infectious stages and vaccination: solutions, and distance from the boundary
 
-* `Params.Valid.hasSolutions`: every admissible start has exactly one solution, and it stays admissible.
+* `Params.Basic.hasSolutions`: every admissible start has exactly one solution, and it stays admissible.
 * `domain_of_infected`: if at time `0` somebody in a single city can still infect others, then for
-  `t > 0` the fractions `x i`, `a i`, `y i` are positive in every city, and so is `z i + μ i / δ i`. The
+  `t > 0` the fractions `x i`, `a i`, `y i` are positive in every city, and so is `δ i * z i + μ i`. The
   fraction `z i` itself may vanish if there are births.
 * `x_lt_of_lt`, `eventually_x_lt`: the susceptible fraction `x i` ends up below any number above its value
   `x₀ i` without infection, and it stays there.
@@ -28,27 +28,27 @@ variable {ι : Type*} [Fintype ι] {P : Params ι} {u : ℝ → State ι}
 
 /-- The states where the function `V` makes sense. -/
 def Params.domain (P : Params ι) : Set (State ι) :=
-  {s | ∀ i, 0 < s.x i ∧ 0 < s.a i ∧ 0 < s.y i ∧ 0 < s.z i + P.μ i / P.δ i}
+  {s | ∀ i, 0 < s.x i ∧ 0 < s.a i ∧ 0 < s.y i ∧ 0 < P.δ i * s.z i + P.μ i}
 
 theorem Params.isOpen_domain (P : Params ι) : IsOpen P.domain := by
   have : P.domain = ⋂ i, ({s | 0 < s.x i} ∩ ({s | 0 < s.a i} ∩ ({s | 0 < s.y i}
-      ∩ {s | 0 < s.z i + P.μ i / P.δ i}))) := by
+      ∩ {s | 0 < P.δ i * s.z i + P.μ i}))) := by
     ext s; simp [Params.domain]
   rw [this]
   exact isOpen_iInter_of_finite fun i =>
     (isOpen_lt continuous_const (Latency.State.continuous_x i)).inter
     ((isOpen_lt continuous_const (Latency.State.continuous_a i)).inter
     ((isOpen_lt continuous_const (Latency.State.continuous_y i)).inter
-    (isOpen_lt continuous_const ((Latency.State.continuous_z i).add continuous_const))))
+    (isOpen_lt continuous_const ((continuous_const.mul (Latency.State.continuous_z i)).add continuous_const))))
 
 theorem Params.contDiff_field (P : Params ι) : ContDiff ℝ 1 P.field := by
   unfold field TwoStage.Params.da TwoStage.Params.dy dz TwoStage.Params.force Latency.State.x
     Latency.State.a Latency.State.y Latency.State.z
   fun_prop
 
-namespace Params.Valid
+namespace Params.Basic
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
@@ -58,7 +58,7 @@ theorem force_nonneg {s : State ι} (hs : s ∈ admissible ι) (i : ι) : 0 ≤ 
 
 omit [Fintype ι] in
 theorem A_pos (i : ι) : 0 < P.δ i + P.μ i + P.ν i := by
-  linarith [hP.δ_pos i, hP.μ_nonneg i, hP.ν_nonneg i]
+  linarith [hP.δμ_pos i, hP.ν_nonneg i]
 
 /-- **Existence and uniqueness** of solutions for all times. -/
 theorem hasSolutions : P.HasSolutions := fun s hs => by
@@ -86,7 +86,7 @@ theorem hasSolutions : P.HasSolutions := fun s hs => by
             - (P.δ i + P.μ i) * p (i, 3)))
         have h1 := mul_nonneg (hP.μ_nonneg i) (hp (i, 1))
         have h2 := mul_nonneg (hP.μ_nonneg i) (hp (i, 2))
-        have h3 := mul_nonneg (add_nonneg (hP.δ_pos i).le (hP.μ_nonneg i)) (hp (i, 3))
+        have h3 := mul_nonneg ((hP.δμ_pos i).le) (hp (i, 3))
         rw [hk]
         linarith
       · replace hk : p (i, 1) = 0 := hk
@@ -140,10 +140,11 @@ theorem domain_of_infected (hu : Solves P.field u) (h0 : u 0 ∈ admissible ι)
     have h1 : -(P.toParams.da (u t) i + P.toParams.dy (u t) i + P.dz (u t) i) = 0 :=
       Fractions.dq_eq_zero (C := fractions ι) (k := (i, 0)) hu hadm ht hi
     rw [P.dx_eq, hi, zero_mul, mul_zero, sub_zero, sub_zero, sub_zero, mul_one] at h1
-    have h2 := mul_nonneg (hP.δ_pos i).le (hs i).2.2.2
+    have h2 := mul_nonneg (hP.δ_nonneg i) (hs i).2.2.2
     have h3 := hP.μ_nonneg i
+    have hδ : 0 < P.δ i := by linarith [hP.δμ_pos i]
     have h4 : (u t).z i = 0 :=
-      (mul_eq_zero.1 (by linarith : P.δ i * (u t).z i = 0)).resolve_left (hP.δ_pos i).ne'
+      (mul_eq_zero.1 (by linarith : P.δ i * (u t).z i = 0)).resolve_left hδ.ne'
     have h6 := hz i (by linarith) h4
     have h5 := (u t).sum_eq_one i
     rw [hi, h4, h6, hy i h6] at h5
@@ -194,9 +195,10 @@ theorem domain_of_infected (hu : Solves P.field u) (h0 : u 0 ∈ admissible ι)
   refine fun i => ⟨(hs i).1.lt_of_ne' (hx i), (hs i).2.1.lt_of_ne' (ha' i),
     (hs i).2.2.1.lt_of_ne' (hy' i), ?_⟩
   rcases (hP.μ_nonneg i).eq_or_lt with h | h
-  · rw [← h, zero_div, add_zero]
-    exact (hs i).2.2.2.lt_of_ne' fun h' => hy' i (hz i h.symm h')
-  · exact add_pos_of_nonneg_of_pos (hs i).2.2.2 (div_pos h (hP.δ_pos i))
+  · rw [← h, add_zero]
+    exact mul_pos (by linarith [hP.δμ_pos i])
+      ((hs i).2.2.2.lt_of_ne' fun h' => hy' i (hz i h.symm h'))
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (hP.δ_nonneg i) (hs i).2.2.2) h
 
 /-! ### The susceptible fraction -/
 
@@ -215,7 +217,7 @@ theorem hasDeriv_x (hu : Solves P.field u) (i : ι) {t : ℝ} (ht : 0 ≤ t) :
 theorem x_deriv_le {s : State ι} (hs : s ∈ admissible ι) (i : ι) :
     (P.δ i + P.μ i + P.ν i) * (P.x₀ i - s.x i) - P.δ i * (s.a i + s.y i)
       - s.x i * P.toParams.force s i ≤ (P.δ i + P.μ i + P.ν i) * (P.x₀ i - s.x i) := by
-  have h1 := mul_nonneg (hP.δ_pos i).le (add_nonneg (hs i).2.1 (hs i).2.2.1)
+  have h1 := mul_nonneg (hP.δ_nonneg i) (add_nonneg (hs i).2.1 (hs i).2.2.1)
   have h2 := mul_nonneg (hs i).1 (hP.force_nonneg hs i)
   linarith
 
@@ -247,6 +249,6 @@ theorem eventually_x_lt (hu : Solves P.field u) (h0 : u 0 ∈ admissible ι) {i 
   rw [sub_zero] at h5
   exact h5.trans_lt h3
 
-end Params.Valid
+end Params.Basic
 
 end SIRS.VaccinatedNetwork
