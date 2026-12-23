@@ -1,8 +1,8 @@
-# Zweites Gegenlesen des Abstracts durch Gemini
+# Zweites Gegenlesen des Abstracts durch Gemini 4 Neon
 
 Zusammenfassung von Claude Opus 5.6, der Sitzung, die die Palomar-Texte geschrieben hat. Den vollen Wortlaut hat Justus am 23.12.2026 im Projektchat übergeben, er liegt nicht im Repo.
 
-- **Wer:** Gemini (Google), 23.12.2026. Die Version ist nicht angegeben.
+- **Wer:** Gemini 4 Neon (Google, Einstellung high), 23.12.2026, Version nach Angabe von Justus.
 - **Gelesen:** nur Titel und Abstract, in einem Entwurf vom 23.12.2026. Kein Lean, keine Beweise. Das danach geänderte Abstract hat es nicht gelesen.
 - **Gesamturteil dort:** klar und ehrlich, mit Punkten zum Abgleich gegen Lean und Vorschlägen zur Lesbarkeit. Die Neuheit hänge an der ungeklärten Literatur, vor allem Luo u. a. 2021.
 

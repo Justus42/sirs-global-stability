@@ -106,8 +106,8 @@ Offen:
 
 - [x] Pull Request 126 (Bedingung (Z)) ist unabhängig geprüft und auf `main`, der Prüfbericht ist unter `review` in `formalization.yaml` nachgetragen.
 - [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
-- [ ] Dieselbe Sitzung liest die Nacharbeit: alle seitdem geänderten Texte samt Abstract und die Kommentare in `Challenge.lean`.
-- [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
+- [x] Dieselbe Sitzung hat die Nacharbeit am Stand `bea70f0` gelesen, bestanden (`pruefungen/pr-129.md`). Danach sind nur einzelne Textstellen geändert.
+- [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss

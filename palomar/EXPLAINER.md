@@ -344,7 +344,7 @@ The main work was done by AI models.
   could not run. It found no mathematical error and asked for more precise texts. In a second reading it covered the theorem `threshold_any_deaths`, which
   was added afterwards: its statement, its paper proof by its own calculation, the changed texts and the two papers by Tang and others. Of Luo and others it saw only the abstract and the preview. It found no error in the
   statement, and one step of the paper proof that lacked an explicit bound, which was then added. It did not run Lean, did not follow the Lean proof and did not read the other eight statements again.
-- **Gemini** (Google, model version not recorded): a second reading of the title and the abstract only, which were then revised.
+- **Gemini 4 Neon** (Google) again: a second reading of the title and the abstract only, which were then revised.
 - **Not read by any of the other models:** the changes made after these readings.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.

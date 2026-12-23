@@ -338,7 +338,7 @@ automation:
       models: ["Gemini 4 Neon (Google), setting high"]
       tool_setup: >-
         One of two literature reports, and comments on an earlier version of the short German summary
-        (palomar/KURZFASSUNG.md).
+        (palomar/KURZFASSUNG.md). Later the two readings listed under review.
     - method: other
       models: ["GPT 6.2 Sol (OpenAI)"]
       tool_setup: >-
@@ -371,7 +371,7 @@ review:
     - "ChatGPT (OpenAI, Dot; it could not name its model version reliably): read the eight statements, these texts, the metadata and part of the literature at commit 6432012, built Challenge, Solution and the library SIRS with Lean and printed the axioms of all eight theorems; its comparator run failed in its sandbox before the comparison, and it did not follow the proofs in full"
     - "Gemini 4 Neon (Google): read only the title and the abstract at commit 6432012; no Lean files, no proofs, no other texts"
     - "ChatGPT (OpenAI, Dot), in a second reading at commit 535578a: read SIRS.threshold_any_deaths with its definitions, recalculated its paper proof (verallgemeinerung/ohne-ordnung/DOPPELT.md, with SATZ.md as input) including three central identities by computer algebra, and read the changed texts, Tang, Teng and Abdurahman 2017, Tang, Teng and Jiang 2015, and the abstract and preview of Luo et al. 2021; no Lean run, no line-by-line check of the Lean proofs, and it did not read the other eight theorems in this version"
-    - "Gemini (Google; model version not recorded), in a second reading: read only the title and the abstract, in a draft of 23 December 2026"
+    - "Gemini 4 Neon (Google, setting high), in a second reading: read only the title and the abstract, in a draft of 23 December 2026"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -392,7 +392,7 @@ review:
     tests; it found no error in the statement and did not follow the proof line by line (pruefungen/pr-126.md, in German). A further
     session read these texts against the statements (pruefungen/pr-129.md, in German). ChatGPT (Dot) then found no error in the statement of this theorem and one step in
     its paper proof that needed an explicit bound; the bound was added (pruefungen/gegenlesen-dot-2.md). The Lean proof takes another way at that
-    step. Gemini asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
+    step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
 
 alignment:
   namespace: SIRS
