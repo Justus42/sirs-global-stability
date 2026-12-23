@@ -8,7 +8,7 @@ public import SIRS.Unordered.Scalar
 # Inequalities in one variable for condition (Z)
 
 Bounds for `h r = r - 1 - log r` and for the exponential function that are used in
-`SIRS/Unordered/DoubleInequality.lean`. There `q > 0`, `v = 1 / q` and `t = log q`, so that
+`DoubleCell.lean`, `DoubleLoss.lean` and `DoubleCases.lean`. There `q > 0`, `v = 1 / q` and `t = log q`, so that
 `h v = v - 1 + t`, `h (v ^ 2) = v ^ 2 - 1 + 2 * t` and `h (q ^ 2) = q ^ 2 - 1 - 2 * t`.
 -/
 
