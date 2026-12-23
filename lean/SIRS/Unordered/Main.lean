@@ -111,6 +111,60 @@ theorem thresholdTheorem : ThresholdTheorem := fun n P hP => by
       e, he, hI, hF, fun e' he' hI' hF' => equilibrium_unique hP he hI hF he' hI' hF',
       stable_endemic hP he hI hF, fun hKB u hu h0 h1 => tendsto_endemic hP he hI hF hKB hu h0 h1⟩
 
+/-! ### Condition (B) without vaccination -/
+
+/-- **Condition (B) without vaccination.** If `μS ≤ γ + μI + δ + μR`, it is enough that at the equilibrium
+fewer than twice as many people lose their immunity as susceptible people die. -/
+theorem conditionB_of_no_vaccination (hP : Valid P) (he : e ∈ P.admissible) (hI : e ∈ infected ι)
+    (hF : P.field e = 0) {i : ι} (h : 0 < P.μS i) (hν : P.ν i = 0)
+    (hS : P.μS i ≤ P.γ i + P.μI i + (P.δ i + P.μR i)) (hz : P.δ i * e.z i < 2 * (P.μS i * e.x i)) :
+    ConditionB P e i := by
+  have hin := inner_of_equilibrium hP he hI hF
+  have hX := (hin i).1
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  obtain ⟨mI, mR⟩ := hP.opened i h
+  obtain ⟨T, hT0, hT⟩ := x_of_equilibrium hP i
+  have hx1 : e.x i < 1 := by
+    have h1 : P.x₀ i = 1 := by
+      have := hP.waning_pos i
+      rw [Params.x₀, ite_eq_right h.ne', hν]
+      field_simp
+      ring
+    have h2 := mul_pos hT0 (hin i).2.1
+    rw [hT e he hF, h1]
+    linarith
+  obtain ⟨-, b2, b3⟩ := city_balance hF i
+  obtain ⟨F, hFd⟩ : ∃ F, F = ∑ j, P.W i j * P.g i j (e.y j) := ⟨_, rfl⟩
+  have b4 : e.x i * F = P.μS i + P.δ i * e.z i - (P.μS i + P.ν i) * e.x i := by
+    rw [hFd]; exact b3.trans b2.symm
+  have hm : margin (P.μS i + P.ν i) (P.γ i + P.μI i) (P.δ i + P.μR i) (P.γ i) (P.δ i) (P.ν i)
+      = P.μS i := by
+    have hL : 0 < (P.γ i + P.μI i) * (P.δ i + P.μR i) - P.γ i * P.δ i := by
+      have := mul_pos hγ mR
+      have := mul_pos mI hδ
+      have := mul_pos mI mR
+      linarith
+    unfold margin
+    rw [hν, add_zero, mul_zero, sub_zero]
+    refine min_eq_left (le_min ?_ ?_)
+    · rw [le_div_iff₀ hL]
+      linarith [mul_pos h (mul_pos hγ hδ)]
+    · rw [le_div_iff₀ (by positivity)]
+      linarith [mul_nonneg (mul_pos hγ hδ).le (sub_nonneg.2 hS)]
+  have hp : P.μS i / ((P.μS i + P.ν i) * e.x i) = 1 / e.x i := by
+    rw [hν, add_zero]; field_simp
+  have hp1 : 1 < 1 / e.x i := (one_lt_div hX).2 hx1
+  refine ⟨h, ?_⟩
+  rw [hm, hp, ← hFd]
+  rw [hν, add_zero] at b4 ⊢
+  have h1 : F < P.μS i * (1 + 1 / e.x i) := by
+    have h2 : P.μS i * (1 + 1 / e.x i) = P.μS i * (e.x i + 1) / e.x i := by field_simp
+    rw [h2, lt_div_iff₀ hX]
+    linarith
+  refine ⟨fun _ => ⟨h1, h1.trans_le ?_⟩, fun h2 => absurd h2 hp1.le.not_gt⟩
+  linarith [mul_le_mul_of_nonneg_left hp1.le h.le]
+
 /-! ### The theorem with the order is a special case -/
 
 omit [Fintype ι] in
@@ -149,6 +203,20 @@ theorem conditionK_of_valid (hP : P.Valid) (i : ι) : ConditionK P i := by
         linarith [mul_nonneg hδ.le (sub_nonneg.2 h1.le)]
       have h3 := le_of_mul_le_mul_right h2 hτ
       linarith [mul_nonneg (hP.ν_nonneg i) (sub_nonneg.2 h1.le)]
+
+omit [Fintype ι] in
+/-- Condition (K) holds in closed cities. -/
+theorem conditionK_of_closed (hP : Valid P) {i : ι} (h : P.μS i = 0) : ConditionK P i := by
+  intro τ hτ hroot
+  obtain ⟨hI, hR⟩ := hP.closed i h
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  rw [hI, hR] at hroot
+  have h1 : (P.γ i * τ + P.δ i) * (τ - 1) = 0 := by linear_combination hroot
+  have h2 : P.γ i * τ + P.δ i ≠ 0 := by positivity
+  have h3 : τ = 1 := by linarith [(mul_eq_zero.1 h1).resolve_left h2]
+  rw [h, hI, h3]
+  linarith
 
 /-- `Unified.ThresholdTheorem` follows from `ThresholdTheorem`. -/
 theorem unified_of_unordered (h : ThresholdTheorem) : Unified.ThresholdTheorem := fun n P hP => by
