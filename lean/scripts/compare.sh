@@ -12,12 +12,13 @@ command -v bwrap > /dev/null || fail "compare needs bubblewrap (bwrap) as a sand
 prefix=$(lean --print-prefix)
 echo "$(lake --version), $(bwrap --version)"
 
-# compare: judges the project in the current directory with its comparator.json, plus the two kernels.
+# compare [CONFIG]: judges the project in the current directory with CONFIG, by default its
+# comparator.json, plus the two kernels.
 compare() {
-  python3 -I - "$prefix" "$tmp/config.json" <<'PY' || return 1
+  python3 -I - "$prefix" "$tmp/config.json" "${1:-comparator.json}" <<'PY' || return 1
 import json, sys
-prefix, out = sys.argv[1:]
-config = json.load(open("comparator.json", encoding="utf-8"))
+prefix, out, source = sys.argv[1:]
+config = json.load(open(source, encoding="utf-8"))
 config["external_kernels"] = {"nanoda": [f"{prefix}/bin/nanoda_bin"], "con-ron": [f"{prefix}/bin/con-ron"]}
 json.dump(config, open(out, "w", encoding="utf-8"))
 PY
@@ -61,6 +62,14 @@ refused 'does not match between challenge' 's/^def two : Nat := 2/def two : Nat 
 refused 'Illegal axiom detected' 's/^@/import Extra.HiddenAxiom\n\n@/; s/^  rfl/  exact absurd Controls.byHiddenAxiom (by decide)/'
 refused 'kernel rejected the solution' 's/^@/import Extra.CycleBack\n\n@/; s/^  rfl/  exact Controls.cycle.elim/'
 
+# The second entry comes first, because it needs only a part of the library. The proof files that are built
+# for it could write into the build folder, so the next comparison starts without that folder.
+if [ -n "${sairs:-}" ]; then
+  echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
+  compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
+  rm -rf .lake/build
+  echo "COMPARISON OF THE SECOND ENTRY PASSED"
+fi
 if [ -n "${targets:-}" ]; then
   echo "== lake comparator: Solution.lean proves the statements in Challenge.lean"
   compare || fail "lake comparator rejects Solution.lean"

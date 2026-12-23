@@ -3,12 +3,14 @@
 
     source_check.py ROOT         check the tree of the Lean project at ROOT
     source_check.py --scan FILE  check the text of one file, as if it were a file below SIRS/
-    source_check.py --targets ROOT
-                                 print the theorems that comparator.json compares, one per line
+    source_check.py --targets ROOT [CONFIG]
+                                 print the theorems that CONFIG compares, one per line; CONFIG is
+                                 comparator.json (default) or comparator-sairs.json
 
 Tree: no symbolic links; every Lean file is one that the later steps look at. Challenge.lean (the
 statements, each with a gap), Solution.lean (the proofs) and comparator.json come together or not at all.
-Text: no gaps outside Challenge.lean, and nothing that runs code during the build or changes how a
+The same holds for the second entry: ChallengeSAIRS.lean, SolutionSAIRS.lean, comparator-sairs.json.
+Text: no gaps outside the two files with statements, and nothing that runs code during the build or changes how a
 statement reads. A file starts with its imports, or with exactly the header described at `HEADER`.
 The text rules are deliberately crude. They also match comments; reword the comment then.
 """
@@ -43,12 +45,16 @@ HEADER = re.compile(
 # What a file with a module header may import: a pattern, and the same in words.
 IMPORTS = {
     "Challenge.lean": ("Mathlib", "only `import Mathlib`"),
+    "ChallengeSAIRS.lean": ("Mathlib", "only `import Mathlib`"),
     "SIRS.lean": (r"SIRS(\.[A-Za-z0-9_]+)+", "only `import SIRS.…`"),
     "": (r"(Mathlib|SIRS)(\.[A-Za-z0-9_]+)*", "only `import Mathlib…` and `import SIRS…`"),
 }
 
-# The files that the comparison of statements and proofs needs.
-PALOMAR = ["Challenge.lean", "Solution.lean", "comparator.json"]
+# The files that the comparison of statements and proofs needs: statements, proofs, configuration.
+ENTRIES = [["Challenge.lean", "Solution.lean", "comparator.json"],
+           ["ChallengeSAIRS.lean", "SolutionSAIRS.lean", "comparator-sairs.json"]]
+STATEMENTS = [entry[0] for entry in ENTRIES]
+PAIRS = [name for entry in ENTRIES for name in entry[:2]]
 AXIOMS = ["Classical.choice", "Quot.sound", "propext"]
 
 
@@ -57,7 +63,7 @@ def without_header(path, text, rel):
     pattern, words = IMPORTS.get(rel, IMPORTS[""])
     bad = f"{path}:1: `{text[:40].splitlines()[0] if text else ''}`: "
     if not text.startswith("module\n"):
-        if rel in PALOMAR:
+        if rel in PAIRS:
             return [bad + "this file needs the module header"], text
         # A header behind a space or a comment would escape the rules below, whatever the comment says.
         # Lean reads `module` only before the first import, so nothing may come before that import.
@@ -80,9 +86,9 @@ def without_header(path, text, rel):
 def scan(path, rel="SIRS/File.lean"):
     """Problems in the text of one file; `rel` is its place in the project."""
     found, text = without_header(path, path.read_text(encoding="utf-8"), rel)
-    if rel == "Challenge.lean":
+    if rel in STATEMENTS:
         # The only admissible gap: the whole proof of a theorem. That it belongs to a theorem which is
-        # compared with Solution.lean is checked in the compiled file (AxiomAudit.lean --challenge).
+        # compared with its proof is checked in the compiled file (AxiomAudit.lean --challenge).
         text = re.sub(r"(?<= := by\n)  sorry(?=\n)", "", text)
     for pattern, why in RULES:
         for m in re.finditer(pattern, text, re.MULTILINE):
@@ -91,29 +97,30 @@ def scan(path, rel="SIRS/File.lean"):
     return found
 
 
-def targets(root):
-    """The compared theorems, and problems in comparator.json."""
+def targets(root, entry):
+    """The compared theorems of one entry, and problems in its configuration."""
+    challenge, solution, file = entry
     def once(pairs):
         if len({k for k, _ in pairs}) != len(pairs):
             raise ValueError("a key occurs twice")
         return dict(pairs)
 
     try:
-        config = json.loads((root / "comparator.json").read_text("utf-8"), object_pairs_hook=once)
+        config = json.loads((root / file).read_text("utf-8"), object_pairs_hook=once)
         names = config["theorem_names"]
         fixed = {k: v for k, v in config.items() if k != "theorem_names"}
         fixed["permitted_axioms"] = sorted(fixed["permitted_axioms"])
         fixed.setdefault("definition_names", [])
     except (ValueError, KeyError, TypeError, AttributeError) as e:
-        return [], [f"comparator.json: not readable: {e!r}"]
+        return [], [f"{file}: not readable: {e!r}"]
     found = []
-    if fixed != {"challenge_module": "Challenge", "solution_module": "Solution",
-                 "definition_names": [], "permitted_axioms": AXIOMS}:
-        found.append("comparator.json: must compare Challenge with Solution, with the three axioms, "
+    if fixed != {"challenge_module": challenge.removesuffix(".lean"),
+                 "solution_module": solution.removesuffix(".lean"), "definition_names": [], "permitted_axioms": AXIOMS}:
+        found.append(f"{file}: must compare {challenge} with {solution}, with the three axioms, "
                      "without open definitions and without other settings")
     if not (isinstance(names, list) and names and all(
             isinstance(n, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.']*", n) for n in names)):
-        return [], found + ["comparator.json: theorem_names must be a nonempty list of plain names"]
+        return [], found + [f"{file}: theorem_names must be a nonempty list of plain names"]
     return names, found
 
 
@@ -131,7 +138,7 @@ def check_tree(root):
                 found.append(f"{rel}: symbolic link")
             elif name in dirs:
                 continue
-            elif rel in ("SIRS.lean", "Challenge.lean", "Solution.lean") or re.fullmatch(
+            elif rel in ["SIRS.lean", *PAIRS] or re.fullmatch(
                 r"SIRS(/[A-Za-z0-9_]+)+\.lean", rel
             ):
                 proofs.append((path, rel))
@@ -142,11 +149,12 @@ def check_tree(root):
                 found.append(f"{rel}: not allowed here, no later step would check it")
     for path, rel in proofs:
         found += scan(path, rel)
-    present = [name for name in PALOMAR if (root / name).exists()]
-    if present and present != PALOMAR:
-        found.append(f"{', '.join(present)}: only complete with {', '.join(PALOMAR)}")
-    elif present:
-        found += targets(root)[1]
+    for entry in ENTRIES:
+        present = [name for name in entry if (root / name).exists()]
+        if present and present != entry:
+            found.append(f"{', '.join(present)}: only complete with {', '.join(entry)}")
+        elif present:
+            found += targets(root, entry)[1]
     root_file = root / "SIRS.lean"
     if not root_file.is_file():
         found.append("SIRS.lean: missing")
@@ -159,8 +167,11 @@ def check_tree(root):
 def main(args):
     if len(args) == 2 and args[0] == "--scan":
         found = scan(Path(args[1]))
-    elif len(args) == 2 and args[0] == "--targets":
-        names, found = targets(Path(args[1]))
+    elif len(args) in (2, 3) and args[0] == "--targets":
+        entry = [e for e in ENTRIES if e[2] == (args[2:] or ["comparator.json"])[0]]
+        if not entry:
+            sys.exit(__doc__)
+        names, found = targets(Path(args[1]), entry[0])
         if not found:
             print("\n".join(names))
     elif len(args) == 1:
