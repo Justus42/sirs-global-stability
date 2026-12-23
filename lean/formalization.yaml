@@ -421,9 +421,11 @@ review:
     its paper proof that needed an explicit bound; the bound was added (pruefungen/gegenlesen-dot-2.md). The Lean proof takes another way at that
     step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
     SIRS.not_every_solution_settles was added after all these readings, and no model of another family has read it. Separate sessions of Claude Opus 5.6 checked
-    a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md) and read the Lean statement and the
-    step from the limiting model to the full model (pruefungen/pr-140.md, all in German). The last part, the certified wave of the limiting model
-    (SIRS/Unordered/Counterexample/Certificate), is complete in Lean, but its reading by another session was not finished when this text was written.
+    a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md), restated the Lean statement independently and proved
+    the two versions equivalent (pruefungen/pr-140-lean.md), and recalculated the paper proof of the step from the limiting model to the full model (pruefungen/pr-140.md, all in German). Another
+    session examined the complete Lean proof (pruefungen/pr-146.md): it wrote the statement out without any definition of this repository and derived it from the theorem, computed the wave
+    again with another method, and saw all three kernels accept the proof and reject falsified numbers. It did not read the whole proof line by line. A further session read this
+    version of the entry (pruefungen/palomar-eintrag1-gegenbeispiel.md, both in German).
 
 alignment:
   namespace: SIRS

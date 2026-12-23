@@ -66,7 +66,7 @@ fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer V
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze sind in Lean vollständig ausgeführt. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Beim letzten Satz in der Tabelle steht das für den Zahlenteil noch aus.
+**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Den letzten Satz in der Tabelle hat noch kein Modell einer anderen Familie gelesen.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -75,7 +75,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
 | Beliebige Sterberaten | `pr-126` | auf `main` |
-| Nicht jeder Verlauf pendelt sich ein | `pr-140` für den Übergang zum echten Modell, **Zahlenteil in Prüfung** | noch nicht auf `main` |
+| Nicht jeder Verlauf pendelt sich ein | `pr-146` | auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich

@@ -107,7 +107,7 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 
 `check.sh` mit seinen Kontrollen lief lokal nicht, das macht GitHub.
 
-**Grenzen von Palomar mit dem Zahlenteil** (`CONTRIBUTING.md`, am 23.12.2026 gelesen): längste Lean-Datei 1.213 von 10.000 Zeilen, Repo rund 15 von 500 MiB, `Challenge.lean` 931 von 1.000 Zeilen und 45 von 100 KiB, Abstract unter 10.000 Zeichen. Feste Zahlen für Bauzeit und Speicher nennt Palomar dort nicht.
+**Grenzen von Palomar mit dem Zahlenteil** (`CONTRIBUTING.md`, am 23.12.2026 gelesen): längste Lean-Datei 1.213 von 10.000 Zeilen, Repo rund 15 von 500 MiB, `Challenge.lean` 931 von 1.000 Zeilen und 45 von 100 KiB, Abstract unter 10.000 Zeichen. Die Grenzen für Bauzeit und Speicher stehen in `PalomarSubmission` (nach `pruefungen/palomar-eintrag1-gegenbeispiel.md`): 16 Kerne, 32 GiB, 5,5 Stunden für alles zusammen, `con-ron` beim ersten Versuch höchstens eine Stunde, `nanoda` höchstens eine halbe Stunde und 60 % des Speichers.
 Kommt `con-ron` an eine Grenze, wiederholt Palomar den Lauf mit mehr Spielraum. Hier brauchte er das nicht.
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
