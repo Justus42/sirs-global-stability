@@ -1,0 +1,5 @@
+(e), mostly on its boundary      searches  317 points   21313106  below zero    0  smallest F/size  1.06e-03  60 digits F = 8.78e-17 at Lambda = 0.00162
+CONTROL first half of (e) x 2    searches   52 points    3445893  below zero    0  smallest F/size  1.20e-01  60 digits F = 1.35e-5 at Lambda = 1.8
+CONTROL first half of (e) x 5    searches   60 points    3969818  below zero   39  smallest F/size -3.63e-01  60 digits F = -3.78 at Lambda = 1.35e+3
+CONTROL second half of (e) x 2   searches   60 points    3934875  below zero    1  smallest F/size -1.02e-03  60 digits F = -0.00037 at Lambda = 6.85
+CONTROL second half of (e) x 5   searches   54 points    3543638  below zero   22  smallest F/size -4.05e-01  60 digits F = -31.9 at Lambda = 1.47e+3

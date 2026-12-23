@@ -1,0 +1,4 @@
+cities with (e), not (d)             networks   6592 (0 mixed, 0 skipped)  V' > 0:     0  largest V'/size    -0.0159  identity off by 4.6e-36  largest -F, -slack, -dropped 3.67e-40
+(e) mixed with (d) and the old rows  networks   7522 (3435 mixed, 169 skipped)  V' > 0:     0  largest V'/size    -0.0076  identity off by 1.0e-35  largest -F, -slack, -dropped 3.67e-40
+CONTROL without S                    networks   2189 (0 mixed, 0 skipped)  V' > 0:    85  largest V'/size      0.982  identity off by 2.6e-36  largest -F, -slack, -dropped 83.6
+CONTROL without L                    networks   2353 (0 mixed, 0 skipped)  V' > 0:     7  largest V'/size       0.97  identity off by 2.0e-36  largest -F, -slack, -dropped 5.31e+6

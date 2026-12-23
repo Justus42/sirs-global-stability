@@ -1,0 +1,10 @@
+raw rates with births = units for Lambda, (e'), (e''): mismatches 0; 64204 cities with alpha+kappa = gamma or x* = 1/2, 104858 with a zero rate
+(d)                                  cities  62638  implication fails in 0
+condition of finding 1               cities  90167  implication fails in 0
+(e')                                 cities  31899  implication fails in 0
+(e'')                                cities  63488  implication fails in 0
+CONTROL (e') without second part     cities  96614  implication fails in 2300
+CONTROL (e'') with x* <= 0.9         cities  80744  implication fails in 1552
+B in (0,1], xi < 2 - B under (d)     cities 116456  implication fails in 0
+quadratic part of F for Q > 0 in 34371 cities with (e) that violate (d): not positive definite in 0
+reviewer's city: Gamma = 1/2, nu <= Gamma True, (e'') True, (e) True

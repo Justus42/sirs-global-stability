@@ -1,0 +1,15 @@
+float against 60 digits: largest relative difference 2.7e-13
+        Q high nu slow (d) x 1                   searches  149 points   13410000  below zero    0  smallest F/size  6.44e-04  60 digits F = 1.0e-18
+        Q high nu fast (d) x 1                   searches  136 points   12240000  below zero    0  smallest F/size  1.44e-01  60 digits F = 3.82e-5
+        Q mid  nu slow (d) x 1                   searches  161 points   14490000  below zero    0  smallest F/size  4.35e-07  60 digits F = 7.21e-13
+        Q low  nu slow (d) x 1                   searches  198 points   17820000  below zero    0  smallest F/size  4.28e-07  60 digits F = 6.96e-13
+        Q low  nu fast (d) x 1                   searches  179 points   16110000  below zero    0  smallest F/size  6.36e-07  60 digits F = 4.56e+3
+CONTROL Q high nu slow (d) x 3                   searches   69 points    6210000  below zero    0  smallest F/size  2.97e-04  60 digits F = 2.57e-5
+CONTROL Q high nu slow (d) x 10                  searches   62 points    5580000  below zero    3  smallest F/size -3.21e-03  60 digits F = -0.000203
+CONTROL Q high nu fast (d) x 10                  searches   50 points    4500000  below zero   50  smallest F/size -6.86e-01  60 digits F = -1.2e-5
+CONTROL Q high nu slow (d) x 1    slope*2        searches   66 points    5940000  below zero   66  smallest F/size -3.33e-01  
+CONTROL Q mid  nu slow (d) x 1    slope*2        searches   72 points    6480000  below zero   72  smallest F/size -3.33e-01  
+CONTROL Q mid  nu slow (d) x 1    c=1            searches   52 points    4680000  below zero   52  smallest F/size -1.00e+00  
+CONTROL Q mid  nu slow (d) x 1    slope/2        searches   44 points    3960000  below zero   43  smallest F/size -3.32e-01  
+CONTROL Q high nu slow (d) x 1    reserve        searches   40 points    3600000  below zero    2  smallest F/size -1.53e-03  
+CONTROL Q mid  nu slow (d) x 1    reserve        searches   43 points    3870000  below zero    9  smallest F/size -3.49e-01  

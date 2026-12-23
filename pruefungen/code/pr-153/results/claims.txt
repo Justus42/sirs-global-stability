@@ -1,0 +1,16 @@
+nu <= Gamma, delta =      1 x bound of (d): F < 0 found in   0 of 120 cities
+nu <= Gamma, delta =    1.5 x bound of (d): F < 0 found in   0 of 120 cities
+nu <= Gamma, delta =      3 x bound of (d): F < 0 found in   0 of 120 cities
+nu <= Gamma, delta =     20 x bound of (d): F < 0 found in   1 of 120 cities
+nu <= Gamma, delta =   1000 x bound of (d): F < 0 found in  16 of 120 cities
+nu > Gamma, delta =      1 x bound of (d): F < 0 found in   0 of 120 cities
+nu > Gamma, delta =    1.5 x bound of (d): F < 0 found in   0 of 120 cities
+nu > Gamma, delta =      3 x bound of (d): F < 0 found in   0 of 120 cities
+nu > Gamma, delta =     20 x bound of (d): F < 0 found in  83 of 120 cities
+nu > Gamma, delta =   1000 x bound of (d): F < 0 found in 120 of 120 cities
+kappa < gamma, rates e^-1.5..e^1.5: old 0.643, (d) 0.451, together 0.672; immunity longer than infection: old 0.956, together 0.996
+kappa < gamma, rates e^-3..e^3: old 0.675, (d) 0.465, together 0.692; immunity longer than infection: old 0.970, together 0.998
+kappa < gamma, rates e^-5..e^5: old 0.701, (d) 0.472, together 0.710; immunity longer than infection: old 0.981, together 0.999
+kappa > gamma: a* <= theta in 0 of 1000000 cities (text: never), kappa <= Gamma in 0
+city alpha=gamma=1, kappa=0, nu=1/4, delta=10, x*=1/2: factor over (d) 20, smallest F/size in 14400000 states 3.15e-01
+weaker condition for nu <= Gamma: 200 cities that violate (d) (median factor 47.7), F < 0 found in 0
