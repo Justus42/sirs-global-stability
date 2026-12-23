@@ -1,6 +1,6 @@
 # Does an epidemic with two infectious stages and vaccination always settle?
 
-> **Draft, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). Lean checks the
+> **Version of 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). Lean checks the
 > proofs. No mathematician has read them. Other sessions of the same model have
 > reviewed the main theorem, and an earlier version of this text and of the statements submitted here.
 
@@ -103,9 +103,9 @@ in the sense above and *R₀ > 1*, *S*, *A* and *I* are positive afterwards. Fro
 the rates of recovery and vaccination, and all quantities are divided by their values at the equilibrium.
 
 **It is enough to follow *S*** (`Ratios.lean`). If *S* converges to its equilibrium value, *A* and *I* do as well. The same holds for
-staying close.
+stability.
 
-**Lifelong immunity, *γ = 0*** (`Lifelong.lean`). The immune do not act back on the others. A sum of terms *h(r) = r − 1 − ln r* in the ratios of *S*, *A*, *I*
+**Lifelong immunity, *γ = 0*** (`Lifelong.lean`). Immune people do not affect the other groups. A sum of terms *h(r) = r − 1 − ln r* in the ratios of *S*, *A*, *I*
 to the equilibrium decreases.
 
 **Fading immunity, *γ > 0*.** Now people who lose their immunity return to *S* with a delay, and this could keep a swing going. In most cases

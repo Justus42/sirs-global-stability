@@ -24,7 +24,8 @@ who are susceptible, in the first stage of the infection (in the paper: asymptom
 * `βA`, `βI`: infection rates from people in the first and in the second stage.
 * `α`: rate of the step from the first to the second stage.
 * `δA`, `δI`: recovery rates from the first and from the second stage.
-* `γ`: rate at which immunity is lost. Immunity from vaccination and from infection fade alike.
+* `γ`: rate at which immunity is lost. Immunity is lost at the same rate, whether it comes from
+  vaccination or from infection.
 * `ν`: vaccination rate of the susceptible. `μ`: birth rate, equal to the death rate.
 
 **The assumptions** (`Rates.Valid`): `0 < α`, `0 < δI + μ`, and no rate is negative. The paper does
@@ -48,7 +49,7 @@ all these starts are included in `conjecture15`. It says more in three ways:
 * Existence and uniqueness of the equilibrium are part of the statement (Lemma 9 of the paper).
 * `γ = 0` (lifelong immunity) is included, as in Theorem 11 of the paper.
 
-`S`, `A` and `I` are positive at the equilibrium, and `R` is if anybody ever becomes immune
+`S`, `A` and `I` are positive at the equilibrium, and so is `R` if anybody ever becomes immune
 (`0 < δA`, `0 < δI` or `0 < ν`). Otherwise `R = 0`, and the equilibrium lies on the boundary of `Γ̄`,
 unlike in Lemma 9 of the paper, which places it in the interior.
 
