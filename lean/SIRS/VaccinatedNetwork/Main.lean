@@ -1,5 +1,6 @@
 module
 
+public import SIRS.VaccinatedNetwork.Example
 public import SIRS.VaccinatedNetwork.LyapunovV
 
 @[expose] public section
@@ -495,5 +496,11 @@ theorem ratesTheorem : RatesTheorem := fun _ P hP hC hR => by
   obtain ⟨e, he⟩ := hP.exists_isEndemic hR
   refine ⟨e, he, globallyStable hP he fun i => (hC i).imp_right fun h => ?_⟩
   exact hP.condE_of_condE' i (Params.isEndemic_ratio hP he i).1 (Params.isEndemic_ratio hP he i).2 h
+
+/-- The hypotheses can be satisfied: the ring of three cities of `SIRS/VaccinatedNetwork/Example.lean`
+has a globally stable equilibrium with infection. -/
+theorem Examples.ringSlow_globallyStable :
+    ∃ e, ringSlow.IsEndemic e ∧ ringSlow.GloballyStable e :=
+  ratesTheorem 3 ringSlow ringSlow_valid (fun i => Or.inl (ringSlow_condD i)) ringSlow_R0
 
 end SIRS.VaccinatedNetwork

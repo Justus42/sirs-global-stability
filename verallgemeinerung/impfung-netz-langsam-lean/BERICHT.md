@@ -1,5 +1,7 @@
 # Vermutung 15 für Städtenetze in Lean: Probelauf
 
+> **Überholt am 23.12.2026:** Der volle Beweis steht inzwischen in Lean (`networkTheorem`, `ratesTheorem`), Beschreibung in `BEWEIS.md`. Dieser Bericht gibt den Stand des Probelaufs wieder. Berichtigt ist nur die Definition von q (−Q/z* statt −δQ).
+
 Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, der Satz über das Netz ist in Lean **nicht** bewiesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), Bezeichnungen und Abschnittsnummern von dort.
 
 ## Ergebnis
@@ -11,7 +13,7 @@ Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, der Satz über da
 
 ## Die Funktion ohne Knicke
 
-Einheiten wie im Handbeweis: Γ = 1, a* + y* = 1, Q = z − z*, q = −δQ, c₀ = b/(ℓR), g₀ = 1 − c₀, b = 1 + n = δz*. Die Funktion S(z) ist durch ihre Ableitung festgelegt:
+Einheiten wie im Handbeweis: Γ = 1, a* + y* = 1, Q = z − z*, q = −Q/z*, c₀ = b/(ℓR), g₀ = 1 − c₀, b = 1 + n = δz*. Die Funktion S(z) ist durch ihre Ableitung festgelegt:
 
 | Bereich | Handbeweis | hier |
 |---|---|---|
