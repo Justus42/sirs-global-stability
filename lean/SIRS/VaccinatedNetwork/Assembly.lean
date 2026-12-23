@@ -13,7 +13,7 @@ unique, stable, and attracts every solution with infection.
 The function of the network is defined on states with two additional variables per city, so the proof
 works with solutions of the enlarged model. They start with the value `1` of the additional variables. Along
 such a solution the function decreases, so every `a i` stays away from `0`. Then `y i` and
-`z i + μ i / δ i` do so too, `x i` does so by `Params.Valid.exists_x_lower`, and the solution stays in a
+`δ i * z i + μ i` do so too, `x i` does so by `Params.Basic.exists_x_lower`, and the solution stays in a
 compact set (`Clock.exists_compact`).
 -/
 
@@ -29,9 +29,9 @@ variable {ι : Type*} [Fintype ι] {P : Params ι} {K : Clock ι} {e : State ι}
 def Clock.Fits (K : Clock ι) (P : Params ι) (e : State ι) : Prop :=
   ∀ i, P.x₀ i < K.ρ i * e.x i ∨ P.x₀ i = 1 ∧ 1 ≤ K.ρ i * e.x i
 
-namespace Params.Valid
+namespace Params.Basic
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
@@ -56,18 +56,18 @@ theorem x_ge_exp {u : ℝ → State ι} (hu : Solves P.field u) (h0 : u 0 ∈ ad
   · have hs := hP.stays_admissible hu h0 ht
     have h2 := mul_le_mul_of_nonneg_left (hP.force_le hs i) (hs i).1
     have h3 := P.dx_eq (u t) i
-    have h4 := mul_nonneg (hP.δ_pos i).le (hs i).2.2.2
-    have h5 := mul_nonneg (hP.δ_pos i).le (hs i).1
+    have h4 := mul_nonneg (hP.δ_nonneg i) (hs i).2.2.2
+    have h5 := mul_nonneg (hP.δ_nonneg i) (hs i).1
     have h6 := hP.μ_nonneg i
     change -(-(P.toParams.da (u t) i + P.toParams.dy (u t) i + P.dz (u t) i)) ≤ _
     simp only [Pi.neg_apply]
     linarith
 
-end Params.Valid
+end Params.Basic
 
 section Along
 
-variable (hP : P.Valid) (he : P.IsEndemic e) (hK : K.Valid)
+variable (hP : P.Basic) (he : P.IsEndemic e) (hK : K.Valid)
 
 include hP he hK
 
@@ -97,7 +97,7 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
     (hx₀ : ∀ i, P.x₀ i < K.ρ i * e.x i → ∃ b < K.ρ i, ∀ t, 0 ≤ t → (v t).1.x i ≤ b * e.x i)
     {η : ι → ℝ} (hη : ∀ i, 0 < η i) (ha : ∀ t, 0 ≤ t → ∀ i, η i ≤ (v t).1.a i) :
     ∃ B ⊆ K.region P e ξ, IsCompact B ∧ ∀ t, 0 ≤ t → v t ∈ B := by
-  have key : ∀ i, ∃ m > 0, ∃ b < K.ρ i, ∀ t, 0 ≤ t → m ≤ (v t).1.y i ∧ m ≤ (v t).1.z i + P.μ i / P.δ i ∧
+  have key : ∀ i, ∃ m > 0, ∃ b < K.ρ i, ∀ t, 0 ≤ t → m ≤ (v t).1.y i ∧ m ≤ P.δ i * (v t).1.z i + P.μ i ∧
       (v t).1.x i ≤ b * e.x i ∧ ξ ≤ (v t).2.1 i ∧ (v t).2.1 i ≤ b ∧ ξ ≤ (v t).2.2 i ∧ (v t).2.2 i ≤ b ∧
       ξ ≤ K.mean i ((v t).2.1 i) ((v t).2.2 i) := fun i => by
     have hX := (hP.endemic_mem_domain he i).1
@@ -106,7 +106,8 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
       linarith [(he.1 i).2.1, (he.1 i).2.2.1, (he.1 i).2.2.2]
     have hα := hP.α_pos i
     have hg := hP.γμ_pos i
-    have hδ := hP.δ_pos i
+    have hδ := hP.δ_nonneg i
+    have hδμ := hP.δμ_pos i
     have hμ := hP.μ_nonneg i
     have hγ := hP.γ_nonneg i
     -- the second stage
@@ -124,29 +125,32 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
       change _ ≤ P.α i * (v t).1.a i - (P.γ i + P.μ i) * (v t).1.y i
       linarith
     -- the immune
-    have hk : 0 < P.γ i * m + (P.δ i + P.μ i) * (P.μ i / P.δ i) := by
+    have hk : 0 < P.δ i * (P.γ i * m) + (P.δ i + P.μ i) * P.μ i := by
       rcases hμ.eq_or_lt with h | h
-      · have : 0 < P.γ i := by linarith
-        rw [← h]; simp; positivity
+      · have h1 : 0 < P.γ i := by linarith
+        have h2 : 0 < P.δ i := by linarith
+        rw [← h, mul_zero, add_zero]; positivity
       · positivity
-    obtain ⟨n, hn0, hn1, hn2⟩ : ∃ n > 0, n < (v 0).1.z i + P.μ i / P.δ i ∧
-        (P.δ i + P.μ i) * n ≤ P.γ i * m + (P.δ i + P.μ i) * (P.μ i / P.δ i) := by
-      have hA : 0 < P.δ i + P.μ i := by linarith
+    obtain ⟨n, hn0, hn1, hn2⟩ : ∃ n > 0, n < P.δ i * (v 0).1.z i + P.μ i ∧
+        (P.δ i + P.μ i) * n ≤ P.δ i * (P.γ i * m) + (P.δ i + P.μ i) * P.μ i := by
+      have hA := hδμ
       have h1 := div_pos hk hA
       have h2 := (hdom i).2.2.2
-      refine ⟨min (((v 0).1.z i + P.μ i / P.δ i) / 2) _, lt_min (half_pos h2) h1,
+      refine ⟨min ((P.δ i * (v 0).1.z i + P.μ i) / 2) _, lt_min (half_pos h2) h1,
         (min_le_left _ _).trans_lt (half_lt_self h2), ?_⟩
       rw [← le_div_iff₀' hA]
       exact min_le_right _ _
-    have hz : ∀ t, 0 ≤ t → n < (v t).1.z i + P.μ i / P.δ i := fun t ht => by
+    have hz : ∀ t, 0 ≤ t → n < P.δ i * (v t).1.z i + P.μ i := fun t ht => by
       refine sub_pos.1 (VaccinatedStages.pos_of_deriv_ge (c := P.δ i + P.μ i)
-        (fun t ht => ((Latency.State.hasDerivWithinAt_z (Clock.hasDeriv_state hv ht) i).add_const
-          (P.μ i / P.δ i)).sub_const n) (fun t ht => ?_) (sub_pos.2 hn1) ht)
+        (fun t ht => (((Latency.State.hasDerivWithinAt_z (Clock.hasDeriv_state hv ht) i).const_mul
+          (P.δ i)).add_const (P.μ i)).sub_const n) (fun t ht => ?_) (sub_pos.2 hn1) ht)
       have h1 := mul_le_mul_of_nonneg_left (hy t ht).le hγ
       have h2 := mul_nonneg (hP.κ_nonneg i) (hadm t ht i).2.1
       have h3 := mul_nonneg (hP.ν_nonneg i) (hadm t ht i).1
-      change _ ≤ P.κ i * (v t).1.a i + P.γ i * (v t).1.y i + P.ν i * (v t).1.x i
-        - (P.δ i + P.μ i) * (v t).1.z i
+      change _ ≤ P.δ i * (P.κ i * (v t).1.a i + P.γ i * (v t).1.y i + P.ν i * (v t).1.x i
+        - (P.δ i + P.μ i) * (v t).1.z i)
+      have h4 := mul_le_mul_of_nonneg_left (by linarith : P.γ i * m ≤ P.κ i * (v t).1.a i
+        + P.γ i * (v t).1.y i + P.ν i * (v t).1.x i) hδ
       linarith
     -- the susceptible
     obtain ⟨b, hb1, hbρ, hb⟩ : ∃ b, 1 < b ∧ b < K.ρ i ∧ ∀ t, 0 ≤ t → (v t).1.x i ≤ b * e.x i := by
@@ -176,7 +180,7 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
   have hc₁ : ∀ i, Continuous fun q : Ext ι => q.2.1 i := fun i => by fun_prop
   have hc₂ : ∀ i, Continuous fun q : Ext ι => q.2.2 i := fun i => by fun_prop
   refine ⟨(admissible ι ×ˢ (Icc 0 K.ρ ×ˢ Icc 0 K.ρ)) ∩ ⋂ i, ({q | ξ ≤ q.1.x i} ∩ ({q | η i ≤ q.1.a i}
-      ∩ ({q | m i ≤ q.1.y i} ∩ ({q | m i ≤ q.1.z i + P.μ i / P.δ i} ∩ ({q | q.1.x i ≤ b i * e.x i}
+      ∩ ({q | m i ≤ q.1.y i} ∩ ({q | m i ≤ P.δ i * q.1.z i + P.μ i} ∩ ({q | q.1.x i ≤ b i * e.x i}
       ∩ ({q | ξ ≤ q.2.1 i} ∩ ({q | q.2.1 i ≤ b i} ∩ ({q | ξ ≤ q.2.2 i} ∩ ({q | q.2.2 i ≤ b i}
       ∩ {q | ξ ≤ K.mean i (q.2.1 i) (q.2.2 i)}))))))))), ?_, ?_, ?_⟩
   · rintro q ⟨-, hq⟩
@@ -195,7 +199,7 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
     have hz := (Latency.State.continuous_z (ι := ι) i).comp (continuous_fst (Y := (ι → ℝ) × (ι → ℝ)))
     exact (isClosed_le continuous_const hx).inter ((isClosed_le continuous_const ha).inter
       ((isClosed_le continuous_const hy).inter ((isClosed_le continuous_const
-        (hz.add continuous_const)).inter ((isClosed_le hx continuous_const).inter
+        ((continuous_const.mul hz).add continuous_const)).inter ((isClosed_le hx continuous_const).inter
       ((isClosed_le continuous_const (hc₁ i)).inter ((isClosed_le (hc₁ i) continuous_const).inter
       ((isClosed_le continuous_const (hc₂ i)).inter ((isClosed_le (hc₂ i) continuous_const).inter
       (isClosed_le continuous_const (K.continuous_mean i))))))))))
@@ -211,7 +215,7 @@ theorem Clock.exists_compact (hfit : K.Fits P e) (hξ0 : 0 < ξ) (hξ : ∀ i, �
 end Along
 
 /-- **One function per city is enough.** -/
-theorem globallyStable_of_cert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc0 : ∀ i, 0 < c i)
+theorem globallyStable_of_cert (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc0 : ∀ i, 0 < c i)
     (hc : ∀ i, ∑ j, c i * (e.x i * (P.WA i j * e.a j + P.WI i j * e.y j))
       = ∑ j, c j * (e.x j * (P.WA j i * e.a i + P.WI j i * e.y i))) (hK : K.Valid) (hfit : K.Fits P e)
     (h : ∀ ξ > 0, ∀ i, ∃ E D, Cert K P c e ξ i E D) : P.GloballyStable e := by

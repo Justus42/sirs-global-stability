@@ -23,7 +23,7 @@ namespace SIRS.VaccinatedNetwork
 variable {ι : Type*} [Fintype ι] {P : Params ι} {e : State ι}
 
 omit [Fintype ι] in
-theorem Params.Valid.units_late (hP : P.Valid) {i : ι} (hκ : P.κ i ≤ P.γ i) {ξ : ℝ} (h0 : 0 < ξ)
+theorem Params.Basic.units_late (hP : P.Basic) {i : ι} (hδ : 0 < P.δ i) (hκ : P.κ i ≤ P.γ i) {ξ : ℝ} (h0 : 0 < ξ)
     (h1 : ξ < 1) : (P.units i ξ).Late := by
   have hg := hP.γμ_pos i
   have hr := hP.r_pos i
@@ -31,7 +31,7 @@ theorem Params.Valid.units_late (hP : P.Valid) {i : ι} (hκ : P.κ i ≤ P.γ i
   have hΓ := hP.Γ_pos i
   have hα := hP.α_pos i
   have hμ := hP.μ_nonneg i
-  refine ⟨div_pos (hP.δ_pos i) hΓ, div_nonneg (add_nonneg (hP.ν_nonneg i) hμ) hΓ.le,
+  refine ⟨div_pos hδ hΓ, div_nonneg (add_nonneg (hP.ν_nonneg i) hμ) hΓ.le,
     div_nonneg (add_nonneg (hP.κ_nonneg i) hμ) hΓ.le, (div_le_one hΓ).2 ?_,
     div_pos hg hm, div_pos hα hm, div_pos (by linarith) h0, ?_, ?_⟩
   · unfold Params.Γ
@@ -42,7 +42,7 @@ theorem Params.Valid.units_late (hP : P.Valid) {i : ι} (hκ : P.κ i ≤ P.γ i
   · simp only [Params.units, Params.Γ]; field_simp; ring
 
 omit [Fintype ι] in
-theorem Params.Valid.units_ratio (hP : P.Valid) (i : ι) :
+theorem Params.Basic.units_ratio (hP : P.Basic) (i : ι) :
     (P.unitsAt e i).γ * (P.unitsAt e i).a * (P.α i + P.κ i + P.μ i) = P.γ i + P.μ i := by
   have hg := hP.γμ_pos i
   have hr := hP.r_pos i
@@ -51,8 +51,8 @@ theorem Params.Valid.units_ratio (hP : P.Valid) (i : ι) :
   field_simp
 
 /-- **One city.** `w` is the derivative of the logarithmic term, `g` the slope of the storage function. -/
-theorem late_le (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
-    (hs : s ∈ P.domain) (i : ι) (hε : 0 < (P.unitsAt e i).ε) {w g : ℝ}
+theorem late_le (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
+    (hs : s ∈ P.domain) {i : ι} (hδ : 0 < P.δ i) (hε : 0 < (P.unitsAt e i).ε) {w g : ℝ}
     (hw : w = cut (P.unitsAt e i).ε ((P.unitsAt e i).γ * (P.unitsAt e i).a
       * (s.a i / e.a i / (s.y i / e.y i) - 1))) :
     base P c e s i + c i * e.a i * (w * (P.toParams.da s i / e.a i / (s.a i / e.a i)
@@ -62,10 +62,10 @@ theorem late_le (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i
   have hd := hP.endemic_mem_domain he
   obtain ⟨X0, A0, Y0, -⟩ := hd i
   obtain ⟨x0, a0, y0, -⟩ := hs i
-  obtain ⟨hda, hdy, -⟩ := Params.Valid.field_eq_zero_iff.1 he.2.2 i
+  obtain ⟨hda, hdy, -⟩ := Params.Basic.field_eq_zero_iff.1 he.2.2 i
   have hflow := Params.flow_units hP he i
-  have hdrift := Params.drift_units hP he i s
-  have hdz := Params.dz_units hP he i s
+  have hdrift := Params.drift_units hP he hδ s
+  have hdz := Params.dz_units hP he hδ s
   have hθ := hP.units_ratio (e := e) i
   have hα := hP.α_pos i
   have hw1 : w < 1 := by rw [hw]; exact sub_pos.1 (cut_lt_one hε)
@@ -111,12 +111,12 @@ theorem late_le (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i
   linear_combination h1 + c i * w * h4
 
 /-- **The function of a city with `κ i ≤ γ i`.** -/
-theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {i : ι}
-    (hκ : P.κ i ≤ P.γ i) : ∃ ρ : ℝ, 1 < ρ ∧ P.x₀ i < ρ * e.x i ∧
+theorem exists_lateCert (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {i : ι}
+    (hδ : 0 < P.δ i) (hκ : P.κ i ≤ P.γ i) : ∃ ρ : ℝ, 1 < ρ ∧ P.x₀ i < ρ * e.x i ∧
       ∀ K : Clock ι, K.Valid → K.σ i = 0 → K.ρ i = ρ → ∀ ξ > 0, ∃ E D, Cert K P c e ξ i E D := by
   obtain ⟨X0, A0, Y0, -⟩ := hP.endemic_mem_domain he i
   have hratio := Params.isEndemic_ratio hP he i
-  have hU : (P.unitsAt e i).Late := hP.units_late hκ hratio.1 hratio.2
+  have hU : (P.unitsAt e i).Late := hP.units_late hδ hκ hratio.1 hratio.2
   have hR : (P.unitsAt e i).R = P.x₀ i / e.x i := by
     rw [Params.unitsAt, Params.Valid.units_R i hratio.1, one_div_div]
   obtain ⟨ρ, hρ, g, hg, hg0, hgn, hgp, hloss⟩ := hU.exists_slope
@@ -156,7 +156,7 @@ theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc
   obtain ⟨T, hT⟩ : ∃ T : State ι → ℝ, T = fun s => s.a i / e.a i / (s.y i / e.y i) := ⟨_, rfl⟩
   have hT0 : ∀ s ∈ P.domain, 0 < T s := fun s hs => by
     rw [hT]; exact div_pos (div_pos (hs i).2.1 A0) (div_pos (hs i).2.2.1 Y0)
-  have hz : ∀ s ∈ P.domain, 0 < P.zt e s i := fun s hs => Params.zt_pos hP he hs i
+  have hz : ∀ s ∈ P.domain, 0 < P.zt e s i := fun s hs => Params.zt_pos hP he hδ hs
   have hdom : ∀ q ∈ K.region P e ξ, q.1 ∈ P.domain := fun q hq => hq.1
   have ca : Continuous fun s : State ι => s.a i / e.a i :=
     (Latency.State.continuous_a i).div_const _
@@ -177,11 +177,11 @@ theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc
             - P.toParams.dy q.1 i / e.y i / (q.1.y i / e.y i))) + c i * (g (P.zt e q.1 i) * P.dz q.1 i))
       = flow P c e q.1 i → q.1.x i = e.x i ∧ q.1.a i = e.a i ∧ q.1.z i = e.z i) := fun q hq => by
     obtain ⟨x0, a0, y0, -⟩ := hq.1 i
-    have h1 := late_le hP he hc hq.1 i hε0 (g := g (P.zt e q.1 i)) (w := w (T q.1)) (by rw [hw, hT, hθ])
+    have h1 := late_le hP he hc hq.1 hδ hε0 (g := g (P.zt e q.1 i)) (w := w (T q.1)) (by rw [hw, hT, hθ])
     by_cases hr : q.1.x i / e.x i = 1 ∧ q.1.a i / e.a i = 1 ∧ q.1.y i / e.y i = 1 ∧
         P.zt e q.1 i = (P.unitsAt e i).zs
     · refine ⟨?_, fun _ => ⟨(div_eq_one_iff_eq X0.ne').1 hr.1, (div_eq_one_iff_eq A0.ne').1 hr.2.1,
-        (Params.zt_eq_iff hP he i).1 hr.2.2.2⟩⟩
+        (Params.zt_eq_iff hP he hδ).1 hr.2.2.2⟩⟩
       have h2 : (P.unitsAt e i).lateLoss (g (P.zt e q.1 i)) (q.1.x i / e.x i) (q.1.a i / e.a i)
           (q.1.y i / e.y i) (P.zt e q.1 i) = 0 := by
         rw [hr.1, hr.2.1, hr.2.2.1, hr.2.2.2, hg0]
@@ -193,7 +193,7 @@ theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc
         rw [hKρ] at this
         exact (div_le_iff₀ X0).2 this
       have h2 := hloss _ _ _ _ (div_pos x0 X0) hsρ (div_pos a0 A0) (div_pos y0 Y0) (hz _ hq.1)
-        (Params.sum_units hP he i q.1) hr
+        (Params.sum_units hP he hδ q.1) hr
       have h3 := mul_pos hw0 h2
       exact ⟨by linarith, fun h => by linarith⟩
   refine ⟨fun q => c i * e.a i * G (T q.1) + c i * Params.size e i * S (P.zt e q.1 i)
@@ -265,7 +265,7 @@ theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc
     have h2 := mul_nonneg hcS.le (hS0 _ (hz _ hq.1))
     positivity
   · have h1 : T e = 1 := by rw [hT]; simp [div_self A0.ne', div_self Y0.ne']
-    have h2 : P.zt e e i = (P.unitsAt e i).zs := (Params.zs_units hP he i).symm
+    have h2 : P.zt e e i = (P.unitsAt e i).zs := (Params.zs_units hP he hδ).symm
     simp only [Clock.rest, Pi.one_apply]
     rw [h1, h2, hG1, hS1]; ring
   · have h1 := mul_nonneg hcA.le (hG0 _ (hT0 _ hq.1))
@@ -278,7 +278,7 @@ theorem exists_lateCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc
       exact (mul_pos hcS (hSp _ (hz _ hq.1) h)).ne' h5
     have h7 : (q.2.1 i - 1) ^ 2 = 0 := by linarith
     have h8 : (q.2.2 i - 1) ^ 2 = 0 := by linarith
-    exact ⟨hx, ha, (Params.zt_eq_iff hP he i).1 h6, sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h7),
+    exact ⟨hx, ha, (Params.zt_eq_iff hP he hδ).1 h6, sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h7),
       sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h8)⟩
   · have h1 := (key q hq).1
     have h3 : 0 ≤ 2 * K.p₁ i * (q.2.1 i - 1) ^ 2 := by positivity

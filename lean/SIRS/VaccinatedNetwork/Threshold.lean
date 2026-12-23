@@ -27,9 +27,9 @@ open Latency (admissible)
 
 variable {ι : Type*} [Fintype ι] {P : Params ι} {e : State ι}
 
-namespace Params.Valid
+namespace Params.Basic
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
@@ -276,7 +276,7 @@ theorem thresholdLaw [DecidableEq ι] (h : ∀ e, P.IsEndemic e → P.GloballySt
   exact ⟨hP.not_stable_diseaseFree he, fun u hu h0 hI => hP.tendsto_of_not_infected hu h0 hI,
     e, he.1, he.2.1, he.2.2, fun e' ha hI hF => h1 e' ⟨ha, hI, hF⟩, h2, h3⟩
 
-end Params.Valid
+end Params.Basic
 
 /-- **The theorem for all rates**, exactly as stated in `SIRS/VaccinatedNetwork/ThresholdStatement.lean`.
 -/
@@ -290,6 +290,6 @@ theorem unconditionalTheorem : UnconditionalTheorem := fun _ _ hP =>
 `SIRS/VaccinatedNetwork/ThresholdStatement.lean`. -/
 theorem thresholdTheorem : ThresholdTheorem := fun _ _ hP hC =>
   hP.thresholdLaw fun _ he => globallyStable hP he fun i => (hC i).imp_right fun h =>
-    hP.condE_of_condE' i (Params.isEndemic_ratio hP he i).1 (Params.isEndemic_ratio hP he i).2 h
+    hP.condE_of_condE' i (Params.isEndemic_ratio hP.toBasic he i).1 (Params.isEndemic_ratio hP.toBasic he i).2 h
 
 end SIRS.VaccinatedNetwork

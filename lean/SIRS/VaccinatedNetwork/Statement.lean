@@ -46,19 +46,28 @@ variable {ι : Type*}
 
 namespace Params
 
-/-- The standing assumptions: `α i`, `δ i` and `γ i + μ i` are positive, all other rates nonnegative, and
-the network is irreducible. For one city, irreducible means that `WA + WI` is positive. -/
-structure Valid (P : Params ι) : Prop where
+/-- The basic assumptions: `α i`, `γ i + μ i` and `δ i + μ i` are positive, all other rates nonnegative, and the
+network is irreducible. For one city, irreducible means that `WA + WI` is positive. Lifelong immunity,
+`δ i = 0`, is allowed if there are births. -/
+structure Basic (P : Params ι) : Prop where
   WA_nonneg : ∀ i j, 0 ≤ P.WA i j
   WI_nonneg : ∀ i j, 0 ≤ P.WI i j
   irreducible : (P.WA + P.WI).IsIrreducible
   α_pos : ∀ i, 0 < P.α i
   κ_nonneg : ∀ i, 0 ≤ P.κ i
   γ_nonneg : ∀ i, 0 ≤ P.γ i
-  δ_pos : ∀ i, 0 < P.δ i
+  δ_nonneg : ∀ i, 0 ≤ P.δ i
   ν_nonneg : ∀ i, 0 ≤ P.ν i
   μ_nonneg : ∀ i, 0 ≤ P.μ i
   γμ_pos : ∀ i, 0 < P.γ i + P.μ i
+  δμ_pos : ∀ i, 0 < P.δ i + P.μ i
+
+/-- The standing assumptions of the first theorems: in addition, `δ i` is positive, so immunity does not last
+for life. -/
+structure Valid (P : Params ι) : Prop extends Basic P where
+  δ_pos : ∀ i, 0 < P.δ i
+  δ_nonneg := fun i => (δ_pos i).le
+  δμ_pos := fun i => add_pos_of_pos_of_nonneg (δ_pos i) (μ_nonneg i)
 
 /-- The fraction of susceptible people in city `i` without infection. -/
 noncomputable def x₀ (P : Params ι) (i : ι) : ℝ := (P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i)

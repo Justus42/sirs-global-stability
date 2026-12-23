@@ -22,7 +22,7 @@ With vaccination the state without infection is not "everybody susceptible": the
 `ν i / (δ i + μ i + ν i)` is immune (`Params.diseaseFree`).
 
 The hand proof for `R0 ≤ 1` is part C of `verallgemeinerung/impfung/SATZ.md`. Newborns are not vaccinated in
-this model, and `δ i > 0` is assumed.
+this model. Here `δ i > 0` is assumed; `SIRS/VaccinatedNetwork/PermanentStatement.lean` also admits `δ i = 0`.
 -/
 
 open Set Filter Topology
@@ -33,7 +33,7 @@ open Latency (admissible)
 
 variable {ι : Type*}
 
-/-- The state without infection. Its susceptible fraction is `x₀ i` (`Params.Valid.diseaseFree_x`). -/
+/-- The state without infection. Its susceptible fraction is `x₀ i` (`Params.Basic.diseaseFree_x`). -/
 noncomputable def Params.diseaseFree (P : Params ι) : State ι :=
   (0, 0, fun i => P.ν i / (P.δ i + P.μ i + P.ν i))
 

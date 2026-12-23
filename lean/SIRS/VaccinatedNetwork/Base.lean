@@ -26,7 +26,7 @@ theorem tangent_le {w u : ℝ} (hw : w < 1) (hu : 0 < u) :
 /-- **The usual function of one city.** `x* i * force e i` are the new infections at the equilibrium. The number
 `w` may be chosen for every state. It is the derivative of a logarithmic term, see
 `SIRS/VaccinatedNetwork/Reserve.lean`. -/
-theorem base_le_cut (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
+theorem base_le_cut (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
     (hs : s ∈ P.domain) (i : ι) {w : ℝ} (hw : w < 1) : base P c e s i ≤ flow P c e s i
       - c i * (e.x i * P.toParams.force e i * hfun (1 / (s.x i / e.x i)) + (1 - 1 / (s.x i / e.x i))
         * ((P.ν i + P.μ i) * (s.x i - e.x i) - P.δ i * (s.z i - e.z i)))
@@ -35,7 +35,7 @@ theorem base_le_cut (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : �
   have hd := hP.endemic_mem_domain he
   obtain ⟨X0, A0, Y0, -⟩ := hd i
   obtain ⟨x0, a0, y0, -⟩ := hs i
-  obtain ⟨hda, hdy, -⟩ := Params.Valid.field_eq_zero_iff.1 he.2.2 i
+  obtain ⟨hda, hdy, -⟩ := Params.Basic.field_eq_zero_iff.1 he.2.2 i
   have hα := hP.α_pos i
   have hq : 0 ≤ TwoStage.secondStage P.toParams c e i :=
     Finset.sum_nonneg fun j _ => mul_nonneg (hc j).le
@@ -130,7 +130,7 @@ theorem base_le_cut (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : �
   linear_combination h5 + h8 + c i * h4
 
 /-- The same without a logarithmic term. -/
-theorem base_le (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
+theorem base_le (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {s : State ι}
     (hs : s ∈ P.domain) (i : ι) : base P c e s i ≤ flow P c e s i
       - c i * (e.x i * P.toParams.force e i * hfun (1 / (s.x i / e.x i)) + (1 - 1 / (s.x i / e.x i))
         * ((P.ν i + P.μ i) * (s.x i - e.x i) - P.δ i * (s.z i - e.z i))) := by

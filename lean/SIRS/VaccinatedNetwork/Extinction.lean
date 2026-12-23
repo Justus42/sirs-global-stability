@@ -13,7 +13,8 @@ If `R0 ≤ 1`, there are `v i > 0` that the infection does not enlarge. Let `w i
 
   `a i * (1 + c i * a i) / v i`, `y i / w i`, `K i * (X i + η i * a i)`, `-k i * X i`
 
-decreases as long as it is positive. The general theorem `extinction` of
+decreases as long as it is positive (`exists_barrier`, and `exists_barrier_zero` for lifelong immunity,
+`δ i = 0`, where `η i = 1`). The general theorem `extinction` of
 `SIRS/Demography/Fractions.lean` does the rest. All rates are admitted. This differs from the hand proof
 (`verallgemeinerung/impfung/SATZ.md`, part C), which works on the limit set.
 -/
@@ -107,13 +108,117 @@ theorem exists_barrier {A δ r g α x₀ v w : ℝ} (hδ : 0 < δ) (hA : δ ≤ 
     have h10 := lt_of_mul_lt_mul_left h9 hk0.le
     linarith
 
+/-- **The weights of one city with lifelong immunity**, `δ = 0`. Now `X + a` satisfies
+`(X + a)' = -A * (X + a) + (A - r) * a`, so it stays below a fixed fraction of the largest `a`. -/
+theorem exists_barrier_zero {A r g α x₀ v w : ℝ} (hA0 : 0 < A) (hr : 0 < r) (hα : 0 < α)
+    (hx₀ : 0 < x₀) (hx₁ : x₀ ≤ 1) (hv : 0 < v) (_hw : 0 < w) (hgw : g * w = α * v) :
+    ∃ c η K k : ℝ, 0 < c ∧ 0 < η ∧ 0 < K ∧ 0 < k ∧
+      ∀ m X a y f : ℝ, 0 < m → 0 ≤ x₀ + X → 0 ≤ a → a ≤ 1 → 0 ≤ y → 0 ≤ f → x₀ * f ≤ r * v * m →
+        a * (1 + c * a) ≤ v * m → y ≤ w * m → K * (X + η * a) ≤ m → -(k * X) ≤ m →
+        (a * (1 + c * a) = v * m → (x₀ + X) * f - r * a < 0) ∧
+        (y = w * m → α * a - g * y < 0) ∧
+        (K * (X + η * a) = m →
+          -A * X - 0 * (a + y) - (x₀ + X) * f + η * ((x₀ + X) * f - r * a) < 0) ∧
+        (-(k * X) = m → 0 < -A * X - 0 * (a + y) - (x₀ + X) * f) := by
+  obtain ⟨p, hp0, hp1, hp⟩ : ∃ p, 0 < p ∧ p < 1 ∧ A - r < A * p := by
+    refine ⟨A / (A + r), by positivity, (div_lt_one (by positivity)).2 (by linarith), ?_⟩
+    rw [mul_div_assoc', lt_div_iff₀ (by positivity)]
+    have := mul_pos hr hr
+    linarith
+  obtain ⟨c, hc0, hc⟩ : ∃ c, 0 < c ∧ p + 2 * c < 1 := ⟨(1 - p) / 3, by linarith, by linarith⟩
+  obtain ⟨K, hK0, hK⟩ : ∃ K, 0 < K ∧ K * (p * v) = 1 :=
+    ⟨1 / (p * v), by positivity, div_mul_cancel₀ _ (by positivity)⟩
+  obtain ⟨k, hk0, hk⟩ : ∃ k, 0 < k ∧ k * (r * v) < A := by
+    refine ⟨A / (r * v + 1), by positivity, ?_⟩
+    rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+    linarith
+  refine ⟨c, 1, K, k, hc0, one_pos, hK0, hk0,
+    fun m X a y f hm hx ha ha1 hy hf hxf h1 h2 h3 h4 => ⟨fun h => ?_, fun h => ?_, fun h => ?_,
+      fun h => ?_⟩⟩
+  · -- the first stage
+    have ha0 : 0 < a := ha.lt_of_ne' fun h0 => by
+      rw [h0, zero_mul] at h
+      exact (mul_pos hv hm).ne h
+    have hX : X < -(c * a) := by
+      have h5 : K * (X + 1 * a) ≤ K * (p * v * m) := by
+        calc _ ≤ m := h3
+          _ = K * (p * v) * m := by rw [hK, one_mul]
+          _ = _ := by ring
+      have h6 := le_of_mul_le_mul_left h5 hK0
+      have h7 : p * v * m = p * (a * (1 + c * a)) := by rw [h]; ring
+      have h8 : p * (c * a * a) ≤ 1 * (c * a * a) :=
+        mul_le_mul_of_nonneg_right hp1.le (by positivity)
+      have h9 : c * a * a ≤ c * a * 1 := mul_le_mul_of_nonneg_left ha1 (by positivity)
+      have h10 := mul_pos ha0 (sub_pos.2 hc)
+      linarith
+    have h5 : x₀ * f ≤ r * (a * (1 + c * a)) := by rw [h]; linarith
+    have h6 := mul_le_mul_of_nonneg_left h5 hx
+    have h7 : (x₀ + X) * (r * (a * (1 + c * a))) ≤ (x₀ - c * a) * (r * (a * (1 + c * a))) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    have h8 : 0 ≤ r * a * (c * a) * (1 - x₀) := mul_nonneg (by positivity) (sub_nonneg.2 hx₁)
+    have h9 : 0 < r * a * (c * a) ^ 2 := by positivity
+    have h10 : x₀ * ((x₀ + X) * f - r * a) < 0 := by linarith
+    exact neg_of_mul_neg_right h10 hx₀.le
+  · -- the second stage
+    have h5 := mul_le_mul_of_nonneg_left h1 hα.le
+    have h6 : g * y = α * v * m := by rw [h, ← mul_assoc, hgw]
+    rcases ha.eq_or_lt with h0 | h0
+    · rw [h6, ← h0, mul_zero, zero_sub]
+      exact neg_neg_of_pos (by positivity)
+    · have h7 : 0 < α * a * (c * a) := by positivity
+      linarith
+  · -- the upper bound for `X`
+    have h5 : X + a = p * v * m := by
+      refine mul_left_cancel₀ hK0.ne' ?_
+      calc K * (X + a) = m := by rw [← h, one_mul]
+        _ = K * (p * v) * m := by rw [hK, one_mul]
+        _ = _ := by ring
+    have h6 : a ≤ v * m := by
+      have : 0 ≤ a * (c * a) := by positivity
+      linarith
+    have h7 : A * (X + a) = A * p * (v * m) := by rw [h5]; ring
+    have h8 := mul_lt_mul_of_pos_right hp (mul_pos hv hm)
+    rcases le_total r A with h9 | h9
+    · have := mul_le_mul_of_nonneg_left h6 (sub_nonneg.2 h9)
+      linarith
+    · have h10 := mul_nonneg (sub_nonneg.2 h9) ha
+      have h11 : 0 < A * p * (v * m) := by positivity
+      linarith
+  · -- the lower bound for `X`
+    have hX : X < 0 := by
+      have : k * X < 0 := by linarith
+      exact neg_of_mul_neg_right this hk0.le
+    have h5 := mul_nonpos_of_nonpos_of_nonneg hX.le hf
+    have h8 := mul_lt_mul_of_pos_right hk hm
+    have h9 : k * (r * v * m) < k * (-A * X) := by
+      have e1 : k * (-A * X) = A * m := by rw [← h]; ring
+      rw [e1]; linarith
+    have h10 := lt_of_mul_lt_mul_left h9 hk0.le
+    linarith
+
+/-- The two cases `0 < δ` and `δ = 0` in one statement. -/
+theorem exists_barrier_nonneg {A δ r g α x₀ v w : ℝ} (hδ : 0 ≤ δ) (hA0 : 0 < A) (hA : δ ≤ A)
+    (hr : 0 < r) (hα : 0 < α) (hx₀ : 0 < x₀) (hx₁ : x₀ ≤ 1) (hv : 0 < v) (hw : 0 < w)
+    (hgw : g * w = α * v) :
+    ∃ c η K k : ℝ, 0 < c ∧ 0 < η ∧ 0 < K ∧ 0 < k ∧
+      ∀ m X a y f : ℝ, 0 < m → 0 ≤ x₀ + X → 0 ≤ a → a ≤ 1 → 0 ≤ y → 0 ≤ f → x₀ * f ≤ r * v * m →
+        a * (1 + c * a) ≤ v * m → y ≤ w * m → K * (X + η * a) ≤ m → -(k * X) ≤ m →
+        (a * (1 + c * a) = v * m → (x₀ + X) * f - r * a < 0) ∧
+        (y = w * m → α * a - g * y < 0) ∧
+        (K * (X + η * a) = m →
+          -A * X - δ * (a + y) - (x₀ + X) * f + η * ((x₀ + X) * f - r * a) < 0) ∧
+        (-(k * X) = m → 0 < -A * X - δ * (a + y) - (x₀ + X) * f) := by
+  rcases hδ.eq_or_lt with rfl | h
+  · exact exists_barrier_zero hA0 hr hα hx₀ hx₁ hv hw hgw
+  · exact exists_barrier h hA hr hα hx₀ hx₁ hv hw hgw
+
 variable {ι : Type*} {P : Params ι}
 
-namespace Params.Valid
+namespace Params.Basic
 
 section
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
@@ -157,7 +262,7 @@ theorem extinction_on {K : Set (State ι)} (hK : IsCompact K) (hKA : K ⊆ admis
       ∀ u, Solves P.field u → u 0 ∈ K → Tendsto u atTop (𝓝 P.diseaseFree) := by
   let w : ι → ℝ := fun i => P.α i / (P.γ i + P.μ i) * v i
   have hw : ∀ i, 0 < w i := fun i => mul_pos (hP.quot_pos i) (hv i)
-  choose c η B k hc hη hB hk hb using fun i => exists_barrier (hP.δ_pos i)
+  choose c η B k hc hη hB hk hb using fun i => exists_barrier_nonneg (hP.δ_nonneg i) (hP.A_pos i)
     (by linarith [hP.μ_nonneg i, hP.ν_nonneg i] : P.δ i ≤ P.δ i + P.μ i + P.ν i) (hP.r_pos i)
     (hP.α_pos i) (hP.x₀_pos i) (hP.x₀_le_one i) (hv i) (hw i)
     (g := P.γ i + P.μ i) (by have := (hP.γμ_pos i).ne'; simp only [w]; field_simp)
@@ -399,6 +504,6 @@ theorem tendsto_of_not_infected {u : ℝ → State ι} (hu : Solves P.field u) (
 
 end
 
-end Params.Valid
+end Params.Basic
 
 end SIRS.VaccinatedNetwork

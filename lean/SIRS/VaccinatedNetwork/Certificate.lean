@@ -92,7 +92,7 @@ theorem eq_rest_of_atRest {q : Ext ι} (h : ∀ i, AtRest e q i) : q = Clock.res
 
 section Goh
 
-variable (hP : P.Valid) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
+variable (hP : P.Basic) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
 
 include hP he hc0
 
@@ -174,7 +174,7 @@ noncomputable def totalDot (P : Params ι) (c : ι → ℝ) (e : State ι) (D : 
 
 section Total
 
-variable {E D : ι → Ext ι → ℝ} (hP : P.Valid) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
+variable {E D : ι → Ext ι → ℝ} (hP : P.Basic) (he : P.IsEndemic e) (hc0 : ∀ i, 0 < c i)
   (hE : ∀ i, Cert K P c e ξ i (E i) (D i))
 
 include hP he hE

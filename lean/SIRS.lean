@@ -30,3 +30,4 @@ public import SIRS.VaccinatedNetwork.Main
 public import SIRS.VaccinatedNetwork.Mixed
 public import SIRS.VaccinatedNetwork.ThresholdExample
 public import SIRS.VaccinatedNetwork.CoveredExample
+public import SIRS.VaccinatedNetwork.PermanentExample

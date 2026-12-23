@@ -7,7 +7,7 @@ Vorgänger: `impfung-netz-langsam-lean/BEWEIS.md` (Netzsatz unter (d) oder (e)) 
 
 Aussagen: `lean/SIRS/VaccinatedNetwork/CoveredStatement.lean`. Beweise: `CoveredMain.lean` im selben Ordner.
 
-Voraussetzungen (`Params.Valid`): endlich viele Städte, alle Raten je Stadt verschieden, α, δ, γ + μ > 0, alle übrigen Raten ≥ 0, Netz unzerlegbar. Neugeborene werden nicht geimpft. Lebenslange Immunität (δ = 0) ist also **nicht** enthalten.
+Voraussetzungen (`Params.Valid`): endlich viele Städte, alle Raten je Stadt verschieden, α, δ, γ + μ > 0, alle übrigen Raten ≥ 0, Netz unzerlegbar. Neugeborene werden nicht geimpft. Lebenslange Immunität (δ = 0) ist also **nicht** enthalten, dafür gibt es `impfung-netz-lebenslang-lean/BEWEIS.md`.
 
 > **`simpleThresholdTheorem`.** In jeder Stadt gelte **κ ≤ γ oder δ + ν ≤ γ**. Dann:
 > - Ist R0 ≤ 1, dann stirbt die Infektion aus: Der Zustand ohne Infektion ist stabil, und jeder Verlauf läuft dorthin.
@@ -23,7 +23,7 @@ Bedingung 1 ist (a) aus `impfung-netz/SATZ.md`, Bedingung 2 die dritte der dort 
 
 **Verhältnis zum alten Netzsatz:** (d), (e) und (e') verlangen alle κ ≤ γ und noch mehr. Der neue Satz enthält also `networkTheorem`, `ratesTheorem` und `thresholdTheorem`.
 
-**Offen bleibt:** κ > γ mit so kurzer Immunität, dass weder 1 noch 2 gilt (dann ist insbesondere δ + ν > γ), und δ = 0.
+**Offen bleibt:** κ > γ mit so kurzer Immunität, dass weder 1 noch 2 gilt (dann ist insbesondere δ + ν > γ).
 
 **Beispiel in Lean** (`CoveredExample.lean`): `ringMixed`, ein Ring aus drei verschiedenen Städten mit R0 > 1. Zwei davon erfüllen weder (d) noch (e'), eine wegen κ > γ, eine wegen einer Immunität von nur 10 Tagen bei schneller Impfung.
 

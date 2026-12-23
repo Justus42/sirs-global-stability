@@ -25,20 +25,19 @@ def Params.early (P : Params ι) (i : ι) : Early :=
   ⟨P.α i, P.δ i, P.κ i + P.μ i, P.γ i + P.μ i, P.ν i + P.μ i⟩
 
 omit [Fintype ι] in
-theorem Params.Valid.early_valid (hP : P.Valid) {i : ι} (h : P.γ i < P.κ i) : (P.early i).Valid :=
-  ⟨hP.α_pos i, hP.δ_pos i, hP.γμ_pos i, by simp only [early]; linarith,
+theorem Params.Basic.early_valid (hP : P.Basic) {i : ι} (hδ : 0 < P.δ i) (h : P.γ i < P.κ i) : (P.early i).Valid :=
+  ⟨hP.α_pos i, hδ, hP.γμ_pos i, by simp only [early]; linarith,
     add_nonneg (hP.ν_nonneg i) (hP.μ_nonneg i)⟩
 
 /-- New infections at the equilibrium. -/
-theorem early_flow (hP : P.Valid) (he : P.IsEndemic e) (i : ι) :
+theorem early_flow (hP : P.Basic) (he : P.IsEndemic e) {i : ι} (hδ : 0 < P.δ i) :
     (P.early i).H * (P.x₀ i / e.x i - 1) * e.x i = e.x i * P.toParams.force e i := by
   have hX := (hP.endemic_mem_domain he i).1
-  have h1 := Params.Valid.balance he.2.2 i
+  have h1 := Params.Basic.balance he.2.2 i
   have h2 := hP.x₀_eq i
   have h3 := Params.flow_units hP he i
-  have hda := (Params.Valid.field_eq_zero_iff.1 he.2.2 i).1
+  have hda := (Params.Basic.field_eq_zero_iff.1 he.2.2 i).1
   have hΓ := hP.Γ_pos i
-  have hδ := hP.δ_pos i
   have h4 : (P.Γ i + P.δ i) * Params.size e i = (P.ν i + P.μ i + P.δ i) * (P.x₀ i - e.x i) := by
     simp only [Params.size] at h3 ⊢
     linear_combination h3 - h1 - h2
@@ -52,15 +51,15 @@ theorem early_flow (hP : P.Valid) (he : P.IsEndemic e) (i : ι) :
   linear_combination -h4
 
 /-- **The function of a city with condition (a).** -/
-theorem exists_earlyCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {i : ι}
-    (hA : P.CondA i) : ∃ L : Lag, L.Valid ∧ (P.x₀ i < L.ρ * e.x i ∨ P.x₀ i = 1 ∧ 1 ≤ L.ρ * e.x i) ∧
+theorem exists_earlyCert (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {i : ι}
+    (hδ : 0 < P.δ i) (hA : P.CondA i) : ∃ L : Lag, L.Valid ∧ (P.x₀ i < L.ρ * e.x i ∨ P.x₀ i = 1 ∧ 1 ≤ L.ρ * e.x i) ∧
       ∀ K : Clock ι, K.p₁ i = L.p₁ → K.p₂ i = L.p₂ → K.σ i = 1 → K.ρ i = L.ρ → ∀ ξ > 0,
         ∃ E D, Cert K P c e ξ i E D := by
   obtain ⟨X0, A0, Y0, -⟩ := hP.endemic_mem_domain he i
   have hX1 : e.x i ≤ 1 := by
     have := e.sum_eq_one i
     linarith [(he.1 i).2.1, (he.1 i).2.2.1, (he.1 i).2.2.2]
-  have hC := hP.early_valid hA.1
+  have hC := hP.early_valid hδ hA.1
   have hR : 1 < P.x₀ i / e.x i := (one_lt_div X0).2 (hP.x_lt_x₀ he i)
   have hΓ : (P.early i).Γ = P.Γ i := by
     simp only [Early.Γ, Params.early, Params.Γ]; ring
@@ -78,7 +77,7 @@ theorem exists_earlyCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (h
       have hν0 : P.ν i = 0 := by linarith [hP.ν_nonneg i, hP.μ_nonneg i]
       have hx₀ : P.x₀ i = 1 := by
         rw [Params.x₀, hν0, add_zero, div_self]
-        linarith [hP.δ_pos i, hP.μ_nonneg i]
+        linarith [hP.μ_nonneg i]
       refine Or.inr ⟨hx₀, ?_⟩
       rw [← hx₀]
       exact (div_le_iff₀ X0).1 hρ
@@ -86,7 +85,7 @@ theorem exists_earlyCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (h
   subst hSL
   obtain ⟨B, hB⟩ : ∃ B, B = e.x i * P.toParams.force e i := ⟨_, rfl⟩
   have hB0 : 0 < B := by
-    rw [hB, (Params.Valid.field_eq_zero_iff.1 he.2.2 i).1]
+    rw [hB, (Params.Basic.field_eq_zero_iff.1 he.2.2 i).1]
     exact mul_pos (hP.r_pos i) A0
   have hw : 0 < c i * B := mul_pos (hc i) hB0
   have hok : ∀ q ∈ K.region P e ξ, S.L.Ok (q.2.1 i) (q.2.2 i) := fun q hq => by
@@ -138,7 +137,7 @@ theorem exists_earlyCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (h
     have h4 : B * (((P.early i).ν * (q.1.x i / e.x i - 1) - (P.early i).δ
         * ((q.1.z i - e.z i) / e.x i)) / ((P.early i).H * (P.x₀ i / e.x i - 1)))
         = (P.ν i + P.μ i) * (q.1.x i - e.x i) - P.δ i * (q.1.z i - e.z i) := by
-      have k1 := early_flow hP he i
+      have k1 := early_flow hP he hδ
       rw [← hB] at k1
       have k2 : (P.early i).H * (P.x₀ i / e.x i - 1) ≠ 0 := by
         intro h; rw [h, zero_mul] at k1; exact hB0.ne k1
@@ -199,7 +198,7 @@ theorem exists_earlyCert (hP : P.Valid) (he : P.IsEndemic e) {c : ι → ℝ} (h
     have d₂ := Clock.hasDeriv₂ hv ht i
     rw [hin, hp₁] at d₁
     rw [hin, hp₂] at d₂
-    obtain ⟨-, hdy, hdz⟩ := Params.Valid.field_eq_zero_iff.1 he.2.2 i
+    obtain ⟨-, hdy, hdz⟩ := Params.Basic.field_eq_zero_iff.1 he.2.2 i
     have r1 := (v t).1.sum_eq_one i
     have r2 := e.sum_eq_one i
     have hY := ((Latency.State.hasDerivWithinAt_y (Clock.hasDeriv_state hv ht) i).sub_const

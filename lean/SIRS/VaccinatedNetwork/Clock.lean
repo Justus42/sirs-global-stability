@@ -7,7 +7,7 @@ public import SIRS.VaccinatedNetwork.Extinction
 /-!
 # Lagging averages as additional variables, and a uniform lower bound for the susceptible
 
-* `Params.Valid.exists_x_lower`: there is `ξ > 0` such that from time `1` on every solution with an admissible
+* `Params.Basic.exists_x_lower`: there is `ξ > 0` such that from time `1` on every solution with an admissible
   start satisfies `ξ ≤ x i` in every city. The bound does not depend on the start.
 * `Clock`: two additional variables per city, `t₁ i` and `t₂ i`, which follow `1 + σ i * (x i / x* i - 1)` with
   the rates `p₁ i < p₂ i`. For `σ i = 1` they are lagging averages of `x i / x* i`, for `σ i = 0` they just tend
@@ -34,9 +34,9 @@ theorem solves_translate {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 
 /-! ### A uniform lower bound for the susceptible -/
 
-namespace Params.Valid
+namespace Params.Basic
 
-variable (hP : P.Valid)
+variable (hP : P.Basic)
 
 include hP
 
@@ -50,10 +50,11 @@ theorem x_pos {u : ℝ → State ι} (hu : Solves P.field u) (h0 : u 0 ∈ admis
   have h1 : -(P.toParams.da (u t) i + P.toParams.dy (u t) i + P.dz (u t) i) = 0 :=
     Fractions.dq_eq_zero (C := fractions ι) (k := (i, 0)) hu hadm ht hi
   rw [P.dx_eq, hi, zero_mul, mul_zero, sub_zero, sub_zero, sub_zero, mul_one] at h1
-  have h2 := mul_nonneg (hP.δ_pos i).le (hs i).2.2.2
+  have h2 := mul_nonneg (hP.δ_nonneg i) (hs i).2.2.2
   have h3 := hP.μ_nonneg i
   have h4 : (u t).z i = 0 :=
-    (mul_eq_zero.1 (by linarith : P.δ i * (u t).z i = 0)).resolve_left (hP.δ_pos i).ne'
+    (mul_eq_zero.1 (by linarith : P.δ i * (u t).z i = 0)).resolve_left
+      (by linarith [hP.δμ_pos i] : 0 < P.δ i).ne'
   have hμ : P.μ i = 0 := by linarith
   have h5 : P.dz (u t) i = 0 := Fractions.dq_eq_zero (C := fractions ι) (k := (i, 3)) hu hadm ht h4
   have hγ : 0 < P.γ i := by linarith [hP.γμ_pos i]
@@ -116,7 +117,7 @@ theorem exists_x_lower : ∃ ξ > 0, ∀ u : ℝ → State ι, Solves P.field u 
   refine (hξ₀ i).trans (h4.trans (le_of_eq ?_))
   simp
 
-end Params.Valid
+end Params.Basic
 
 /-! ### The additional variables -/
 
