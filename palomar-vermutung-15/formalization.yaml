@@ -5,39 +5,23 @@ version: "v0.4"
 
 project:
   name: "Global stability of the SAIRS epidemic model with vaccination: Conjecture 15 of Ottaviano, Sensi and Sottile"
-  description: >-
-    Does an epidemic always settle at one level if the infection has two infectious stages, people may be vaccinated, and
-    immunity may fade? Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured that it does in
-    their SAIRS model of one population with vaccination, whenever the basic reproduction number R0 exceeds 1 (Conjecture 15). We
-    prove this in Lean 4 with Mathlib, for alpha > 0, delta_I + mu > 0 and all other rates nonnegative. The paper does not state the
-    signs of the rates explicitly.
+  description: |-
+    Does an epidemic always settle at a steady level if the infection has two infectious stages, people may be vaccinated, and immunity may fade? For the SAIRS model of one population, Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured that it does whenever the basic reproduction number R0 exceeds 1 (Conjecture 15). We prove this in Lean 4 with Mathlib.
 
-    Let S, A, I, R be the fractions of susceptible people, of people in the first (asymptomatic) and in the second
-    (symptomatic) stage of the infection, and of immune people, with S + A + I + R = 1. The equations are
+    Let S, A, I, R be the fractions of people who are susceptible, in the first (asymptomatic) stage of the infection, in the second (symptomatic) stage, and immune, with S + A + I + R = 1. The equations are
     S' = mu - (beta_A A + beta_I I) S - (mu + nu) S + gamma R,
     A' = (beta_A A + beta_I I) S - (alpha + delta_A + mu) A,
     I' = alpha A - (delta_I + mu) I,
     R' = delta_A A + delta_I I + nu S - (gamma + mu) R.
-    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. The basic reproduction number of the paper, which takes vaccination into account, is
+    Here beta_A and beta_I are the infection rates of the two stages, alpha is the rate of the step from the first to the second stage, delta_A and delta_I are the recovery rates, gamma is the rate at which immunity is lost, nu is the vaccination rate, and mu is the birth and death rate. We assume alpha > 0, delta_I + mu > 0 and all other rates nonnegative; the paper does not state the signs of the rates explicitly. The basic reproduction number of the paper, which takes vaccination into account, is
     R0 = (beta_A + alpha beta_I / (delta_I + mu)) (gamma + mu) / ((alpha + delta_A + mu) (nu + gamma + mu)).
-    For alpha = 0 and delta_I + mu > 0 there is no equilibrium with I > 0. For delta_I + mu = 0, and for nu = gamma = mu = 0, this formula divides by
-    zero. So the theorem covers all nonnegative rates for which the formula is defined and exceeds 1 and an equilibrium with both
-    stages of the infection can exist.
+    It is undefined for nu = gamma = mu = 0, and the convergence result says nothing about that case.
 
-    Every initial state with nonnegative fractions that sum to 1 has a unique solution for all t >= 0, and its fractions stay
-    nonnegative with sum 1. If R0 > 1, there is exactly one equilibrium with infection among these states. Immune people are
-    present in it, unless delta_A = delta_I = nu = 0. It is Lyapunov stable, and every solution that starts with
-    somebody who can still infect others converges to it: somebody in the first stage, or somebody in the second stage if
-    beta_I > 0. This includes all initial states in the interior, to which the conjecture refers.
+    Every initial state with nonnegative fractions that sum to 1 has a unique solution for all t >= 0, and its fractions stay nonnegative with sum 1. If R0 > 1, exactly one of these states is an equilibrium with infection. It is Lyapunov stable, and every solution that starts with A > 0, or with I > 0 if beta_I > 0, converges to it. This includes all initial states in which all four fractions are positive, to which the conjecture refers.
 
-    The paper treats three cases: gamma = 0 (Theorem 11), beta_A = beta_I with delta_A = delta_I (Theorem 12), and
-    beta_A < delta_I (Theorem 14). Our proof needs none of these conditions. It uses Lyapunov functions with logarithmic terms and,
-    in most cases, a quadratic storage function for the delayed response of the immune group.
+    The paper treats three cases: gamma = 0 (Theorem 11), beta_A = beta_I with delta_A = delta_I (Theorem 12), and beta_A < delta_I (Theorem 14). Our proof needs none of these conditions. It uses Lyapunov functions with logarithmic terms and, in most cases, a quadratic storage function for the delayed effect of fading immunity.
 
-    We found no earlier solution in a search up to 23 December 2026, and a paper from December 2026 (El Bechir, Mohamed and Didi)
-    calls the general case open. The search had gaps, and two papers that may matter (Essak and Boukanjime 2023; Li, Chen and
-    Zhang 2024) are known to us only from excerpts, so novelty is unknown. Definitions, statements and proofs were written by an AI
-    model. Lean checked the proofs; no mathematician has read any of this.
+    Novelty is unknown. We found no earlier solution in a search up to 23 December 2026, and a paper of December 2026 (El Bechir, Mohamed and Didi) calls the general case open. But the search had gaps, and two papers that may matter (Essak and Boukanjime 2023; Li, Chen and Zhang 2024) are known to us only from excerpts. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
