@@ -1,0 +1,75 @@
+kappa = 1e-16
+  ok  L2 phi low: 0.067 < 0.0675  (slack 0.7%)
+  ok  L2 phi high: 1.76 < 1.77  (slack 0.6%)
+  ok  L2 p: 23.8806 < 24  (slack 0.5%)
+  ok  L2 p > 0: 2e-31 < 0.075  (slack 100.0%)
+  ok  L2 y up: 6.7e+30 < 3.358396e+32  (slack 98.0%)
+  ok  L2 y down: 1.541e+32 < 3.358396e+32  (slack 54.1%)
+  ok  L2 w: 20 < 30  (slack 33.3%)
+  ok  L2 Pv: 1.76 < 2  (slack 12.0%)
+  ok  L2 g: 38.50456 < 50  (slack 23.0%)
+  ok  L2 k: 50 < 60  (slack 16.7%)
+  ok  L3 dv: 1 < 1.001  (slack 0.1%)
+  ok  L3 dV: 2.7 < 2.8  (slack 3.6%)
+  ok  L3 dp: 1017.91 < 1100  (slack 7.5%)
+  ok  L3 y: 2.446973e+34 < 3.358396e+34  (slack 27.1%)
+  ok  L3 w: 2055.556 < 2200  (slack 6.6%)
+  ok  L3 g: 3543.354 < 3700  (slack 4.2%)
+  ok  L3 k: 3822.222 < 4000  (slack 4.4%)
+  ok  L4 zeta-u, zeta-v: 12.288 < 13  (slack 5.5%)
+  ok  L4 d(zeta-u), d(zeta-v): 769.45 < 800  (slack 3.8%)
+  ok  L4 D0: 0.067 < 0.0675  (slack 0.7%)
+  ok  L4 rho zeta: 4693.511 < 5000  (slack 6.1%)
+  ok  L4 d rho zeta: 736305.6 < 800000  (slack 8.0%)
+  ok  L4 rho P: 0.1407121 < 1  (slack 85.9%)
+  ok  L4 d rho P: 3.542371 < 4  (slack 11.4%)
+  ok  7.1 u low: 0.075 < 0.07999996  (slack 6.2%)
+  ok  7.1 u high: 1.550001 < 1.6  (slack 3.1%)
+  ok  7.1 P low: 0.9 < 0.9199995  (slack 2.2%)
+  ok  7.1 P high: 1.080001 < 1.1  (slack 1.8%)
+  ok  7.2 a: 5.482188 < 6  (slack 8.6%)
+  ok  7.2 b: 0.08841177 < 6  (slack 98.5%)
+  ok  7.2 Dh: 5.100002 < 5.2  (slack 1.9%)
+  ok  r: 6.250003e-28 < 7e-28  (slack 10.7%)
+  ok  ln zeta - ln u: 173.3333 < 180  (slack 3.7%)
+  ok  (27183/10000)^8 < 5^5: 2981.117 < 3125  (slack 4.6%)
+  ok  step 1 tube: 2.050065e-07 < 2.5e-07  (slack 18.0%)
+  ok  step 1 start in tube: 5e-08 < 2.5e-07  (slack 80.0%)
+  ok  step 1 ball: 3.253779e-08 < 5e-08  (slack 34.9%)
+  ok  step 2 start: 1 < 5  (slack 80.0%)
+  ok  step 2 dX: 4.100056 < 5  (slack 18.0%)
+  ok  step 2 du: 6.355089 < 10  (slack 36.4%)
+  ok  step 2 dP: 0.2700001 < 10  (slack 97.3%)
+  ok  step 2 slow: 0.3665868 < 0.4  (slack 8.4%)
+  ok  step 2 fast: 1e-15 < 0.4  (slack 100.0%)
+  ok  not an equilibrium: 1e-07 < 0.001  (slack 100.0%)
+kappa = 1e-17: failures []
+kappa = 1e-20: failures []
+kappa = 1e-40: failures []
+kappa = 1e-100: failures []
+how large may kappa be? {'1e-15': [], '1e-14': [], '1e-13': ['step 2 slow'], '1e-12': ['step 2 slow'], '1e-11': ['step 2 slow'], '1e-10': ['step 2 slow'], '1e-9': ['step 2 slow'], '1e-8': ['step 1 ball', 'step 2 dX', 'step 2 du', 'step 2 slow']}
+revised version (commit dba96ec): |A| <= 3600, factor 0.5
+  kappa = 1e-16: failures []
+  kappa = 1e-17: failures []
+  kappa = 1e-20: failures []
+  kappa = 1e-40: failures []
+  kappa = 1e-100: failures []
+  7.2 Dh: 5.100002 < 5.2
+  step 1 start in tube: 5e-08 < 2.5e-07
+  step 1 ball: 3.704534e-08 < 5e-08
+  step 2 slow: 0.3999041 < 0.5
+  step 2 fast: 1e-15 < 0.5
+  not an equilibrium: 1e-07 < 0.001
+  control, |A| <= 5500 must fail: ['step 1 ball', 'step 2 slow']
+controls (each must fail):
+   {'y': 8.0} -> ['L2 y down']
+   {'w': 9.0} -> ['L2 w']
+   {'g': 38.0} -> ['L2 g']
+   {'Bk': 3800.0} -> ['L3 k']
+   {'Bg': 3500.0} -> ['L3 g']
+   {'Bw': 1020.0} -> ['L3 w']
+   {'By': 1400.0} -> ['L3 y']
+   {'rho': 2e-07} -> ['step 2 slow']
+   {'nA': 7000.0} -> ['step 1 ball', 'step 2 slow']
+   {'defect': 3e-12} -> ['step 1 ball']
+   {'defV': 1e-05} -> ['step 2 slow']

@@ -1,0 +1,134 @@
+import SIRS.Unordered.Counterexample.Main
+
+/-! Eigene Fassung des Prüfers zu Pull Request 140. Gehört nicht zum Projekt. -/
+
+open Set Filter Topology
+namespace SIRS.Pruefung140
+open SIRS.Unified SIRS.Unified.Unordered SIRS.Unified.Unordered.Counterexample
+
+/-- Das Modell je Stadt ausgeschrieben, ohne Impfung, Ansteckung x * y, ohne Wörter des Projekts. -/
+def Sol {n : ℕ} (W : Fin n → Fin n → ℝ) (γ δ μS μI μR : Fin n → ℝ) (x y z : ℝ → Fin n → ℝ) : Prop :=
+  ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (fun t => x t i) (μS i - μS i * x t i + δ i * z t i - x t i * ∑ j, W i j * y t j) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => y t i) (x t i * (∑ j, W i j * y t j) - γ i * y t i - μI i * y t i) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => z t i) (γ i * y t i - δ i * z t i - μR i * z t i) (Ici 0) t
+
+/-- Der Klartext. Die letzte Zeile: Mindestens eine der 3 n Größen hat keinen Grenzwert. -/
+def Klartext : Prop :=
+  ∃ (n : ℕ) (W : Matrix (Fin n) (Fin n) ℝ) (γ δ μS μI μR : Fin n → ℝ) (x y z : ℝ → Fin n → ℝ),
+    W.IsIrreducible ∧ (∀ i, 0 < γ i ∧ 0 < δ i ∧ 0 < μS i ∧ 0 < μI i ∧ 0 < μR i) ∧
+    1 < spectralRadius ℂ (Matrix.of fun i j => ((W i j / (γ j + μI j) : ℝ) : ℂ)) ∧
+    Sol W γ δ μS μI μR x y z ∧ (∀ i, 0 ≤ x 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i) ∧ (∃ i, 0 < y 0 i) ∧
+    ∃ i, (¬ ∃ L, Tendsto (fun t => x t i) atTop (𝓝 L)) ∨ (¬ ∃ L, Tendsto (fun t => y t i) atTop (𝓝 L)) ∨
+      ¬ ∃ L, Tendsto (fun t => z t i) atTop (𝓝 L)
+
+theorem sol_iff {n : ℕ} (P : Unified.Params (Fin n)) (hν : ∀ i, P.ν i = 0) (hg : ∀ i j y, P.g i j y = y)
+    (u : ℝ → Unified.State (Fin n)) :
+    Solves P.field u ↔ Sol P.W P.γ P.δ P.μS P.μI P.μR (fun t => (u t).x) (fun t => (u t).y) fun t => (u t).z := by
+  unfold Solves Sol
+  refine forall₂_congr fun t _ => ⟨fun h i => ⟨?_, ?_, ?_⟩, fun h => ?_⟩
+  · exact (Unified.State.hasDerivWithinAt_x h i).congr_deriv (by
+      simp only [Unified.Params.field, Unified.Params.newInfections, Unified.State.x, Unified.State.y, Unified.State.z, hν, hg]; ring)
+  · exact (Unified.State.hasDerivWithinAt_y h i).congr_deriv (by
+      simp only [Unified.Params.field, Unified.Params.newInfections, Unified.State.x, Unified.State.y, Unified.State.z, hg]; ring)
+  · exact (Unified.State.hasDerivWithinAt_z h i).congr_deriv (by
+      simp only [Unified.Params.field, Unified.State.x, Unified.State.y, Unified.State.z, hν]; ring)
+  · refine HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ((h i).1).congr_deriv ?_)
+      (HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ((h i).2.1).congr_deriv ?_)
+        (hasDerivWithinAt_pi.2 fun i => ((h i).2.2).congr_deriv ?_)) <;>
+      simp only [Unified.Params.newInfections, Unified.State.x, Unified.State.y, Unified.State.z, hν, hg] <;> ring
+
+theorem R0_eq {n : ℕ} (P : Unified.Params (Fin n)) (hν : ∀ i, P.ν i = 0) (hS : ∀ i, 0 < P.μS i)
+    (h : ∀ i, 0 < P.δ i + P.μR i) :
+    P.R0 = spectralRadius ℂ (Matrix.of fun i j => ((P.W i j / (P.γ j + P.μI j) : ℝ) : ℂ)) := by
+  unfold Unified.Params.R0; congr 1
+  ext i j
+  have h1 := (mul_pos (hS i) (h i)).ne'
+  simp [Unified.Params.nextGen, Unified.Params.x₀, (hS i).ne', hν, div_self h1]
+
+theorem lim_iff {n : ℕ} (u : ℝ → Unified.State (Fin n)) : (∀ e, ¬ Tendsto u atTop (𝓝 e)) ↔
+    ∃ i, (¬ ∃ L, Tendsto (fun t => (u t).x i) atTop (𝓝 L)) ∨ (¬ ∃ L, Tendsto (fun t => (u t).y i) atTop (𝓝 L)) ∨
+      ¬ ∃ L, Tendsto (fun t => (u t).z i) atTop (𝓝 L) := by
+  rw [← not_iff_not]; push Not
+  constructor
+  · rintro ⟨e, he⟩ i
+    have h1 := (continuous_fst.tendsto e).comp he
+    have h2 := (continuous_snd.tendsto e).comp he
+    exact ⟨⟨_, tendsto_pi_nhds.1 h1 i⟩, ⟨_, tendsto_pi_nhds.1 ((continuous_fst.tendsto e.2).comp h2) i⟩,
+      ⟨_, tendsto_pi_nhds.1 ((continuous_snd.tendsto e.2).comp h2) i⟩⟩
+  · intro h
+    choose a ha using fun i => (h i).1
+    choose b hb using fun i => (h i).2.1
+    choose c hc using fun i => (h i).2.2
+    exact ⟨(a, b, c), (tendsto_pi_nhds.2 ha).prodMk_nhds ((tendsto_pi_nhds.2 hb).prodMk_nhds (tendsto_pi_nhds.2 hc))⟩
+
+/-- **Die Aussage im Repo ist gleichwertig zum Klartext.** -/
+theorem gleichwertig : CounterexampleStatement ↔ Klartext := by
+  constructor
+  · rintro ⟨n, P, hP, hS, hν, hg, hR, u, hu, h0, ⟨i, hi⟩, hl⟩
+    have hd : ∀ i, 0 < P.μS i ∧ 0 < P.μI i ∧ 0 < P.μR i := fun i =>
+      (hP.deaths i).resolve_right fun h => (hS i).ne' h.1
+    refine ⟨n, P.W, P.γ, P.δ, P.μS, P.μI, P.μR, fun t => (u t).x, fun t => (u t).y, fun t => (u t).z,
+      hP.irreducible, fun i => ⟨hP.γ_pos i, hP.δ_pos i, hd i⟩, ?_, (sol_iff P hν hg u).1 hu,
+      fun i => ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2.1⟩, ⟨i, (h0 i).2.1.lt_of_ne' hi⟩, (lim_iff u).1 hl⟩
+    rwa [← R0_eq P hν hS fun i => add_pos (hP.δ_pos i) (hd i).2.2]
+  · rintro ⟨n, W, γ, δ, μS, μI, μR, x, y, z, hW, hr, hR, hu, h0, ⟨i, hi⟩, hl⟩
+    let P : Unified.Params (Fin n) := ⟨W, fun _ _ y => y, γ, δ, fun _ => 0, μS, μI, μR⟩
+    refine ⟨n, P, ⟨hW, fun _ _ => isSaturating_id, fun i => (hr i).1, fun i => (hr i).2.1, fun _ => le_rfl,
+      fun i => Or.inl (hr i).2.2⟩, fun i => (hr i).2.2.1, fun _ => rfl, fun _ _ _ => rfl, ?_,
+      fun t => (x t, y t, z t), (sol_iff P (fun _ => rfl) (fun _ _ _ => rfl) _).2 hu,
+      fun i => ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2, fun h => absurd h (hr i).2.2.1.ne'⟩, ⟨i, hi.ne'⟩,
+      (lim_iff fun t => (x t, y t, z t)).2 hl⟩
+    rwa [R0_eq P (fun _ => rfl) (fun i => (hr i).2.2.1) fun i => add_pos (hr i).2.1 (hr i).2.2.2.2]
+
+/-- Verträglich mit `threshold_any_deaths`: In dem Netz verletzt mindestens eine Stadt (Z) und (B). -/
+theorem vertraeglich (h : CounterexampleStatement) : ∃ (n : ℕ) (P : Unified.Params (Fin n)), Valid P ∧ 1 < P.R0 ∧
+    ∃ e ∈ P.admissible, e ∈ infected (Fin n) ∧ P.field e = 0 ∧ StableIn P.field P.admissible e ∧
+      ∃ i, ¬ ConditionZ P i ∧ ¬ ConditionB P e i := by
+  obtain ⟨n, P, hP, -, -, -, hR, u, hu, h0, hi, hl⟩ := h
+  obtain ⟨-, -, e, he, hI, hF, -, hst, hc⟩ := (thresholdTheorem n P hP).2.2 hR
+  refine ⟨n, P, hP, hR, e, he, hI, hF, hst, ?_⟩
+  by_contra! hn
+  exact hl e (hc (fun i => or_iff_not_imp_left.2 (hn i)) u hu h0 hi)
+
+/-- Städte `M` im Netz des Pull Requests verletzen (Z), für jedes K ab 10³². -/
+theorem M_not_Z {ι α : Type*} [DecidableEq ι] {K : ℝ} {pr : ι → ι} {e : α ≃ ι ⊕ ι} (hK : 10 ^ 32 ≤ K) (j : ι) :
+    ¬ ConditionZ (net K pr e) (e.symm (.inl j)) := by
+  intro h
+  obtain ⟨h1, h2, h3, -⟩ := K_facts hK
+  have hm : m = 399 / 2000 := rfl
+  have hK1 : (1000 : ℝ) ≤ K := by linarith [show (1000 : ℝ) ≤ 10 ^ 32 by norm_num]
+  simp only [ConditionZ, net, Equiv.apply_symm_apply, Sum.elim_inl, zero_mul, sub_zero, add_zero] at h
+  set g := K - m / K with hg
+  set d := K * (K ^ 2 - 2 * m) / (K ^ 2 - m) with hd
+  have e1 : d + K * m / (K ^ 2 - m) = K := by rw [hd]; field_simp; ring
+  have g0 : K - 1 ≤ g := by
+    have : m / K ≤ 1 := by rw [div_le_one h1, hm]; linarith
+    linarith
+  have d0 : K - 1 ≤ d := by
+    have : K * m / (K ^ 2 - m) ≤ 1 := by rw [div_le_one h2, hm]; nlinarith
+    linarith
+  have hg0 : 0 < g := by linarith
+  have h5 := h (Real.sqrt (d / g)) (Real.sqrt_pos.2 (div_pos (by linarith) hg0)) (by
+    rw [Real.sq_sqrt (div_pos (by linarith) hg0).le, e1, show g + m / K = K by rw [hg]; ring]
+    field_simp; ring)
+  rw [show g + m / K = K by rw [hg]; ring] at h5
+  have h6 : (g * Real.sqrt (d / g)) ^ 2 = g * d := by
+    rw [mul_pow, Real.sq_sqrt (div_pos (by linarith) hg0).le]; field_simp
+  have h7 : 0 ≤ g * Real.sqrt (d / g) := by positivity
+  nlinarith [mul_le_mul g0 d0 (by linarith) hg0.le]
+
+example : prev 0 = 199 ∧ prev 1 = 0 ∧ prev 199 = 198 := by decide
+
+/-- Der bewiesene Teil, auf den Klartext übertragen. -/
+theorem ergebnis (C : Certificate (Fin 200) prev) : Klartext :=
+  gleichwertig.1 (counterexample_of_certificate_200 C)
+
+#print axioms ergebnis
+#print axioms counterexample_of_certificate_200
+#print axioms counterexample_of_certificate
+#print axioms gleichwertig
+#print axioms vertraeglich
+#print axioms M_not_Z
+
+end SIRS.Pruefung140

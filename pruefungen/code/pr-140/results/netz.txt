@@ -1,0 +1,10 @@
+alle Raten > 0: True
+Gleichgewicht: Feld M True  Feld C True
+R0^2 = (cK+1)(K+1)/K exakt: True  R0 = 5.336e+14
+Stadt M: muS/muI = 5.01e+64, muS/muR = 5.01e+64, r=e: True, F* = 2.51e+64, eps = 1e+32, (Z): False, (B): False
+Stadt C: muS/muI = 2e-64, muS/muR = 1e-64, r=e: True, F* = 0.00285, eps = 1e-32, (Z): True, (B): True
+K=1e+03: True, Abweichung von der um ein Paar gedrehten Lage (log, alle 6 Groessen) 8.653e-03, von der ungedrehten 1.217  [71 Schritte, 0 s]
+K=1e+04: True, Abweichung von der um ein Paar gedrehten Lage (log, alle 6 Groessen) 8.733e-04, von der ungedrehten 1.223  [59 Schritte, 0 s]
+K=1e+05: True, Abweichung von der um ein Paar gedrehten Lage (log, alle 6 Groessen) 8.741e-05, von der ungedrehten 1.223  [46 Schritte, 0 s]
+K=1e+06: True, Abweichung von der um ein Paar gedrehten Lage (log, alle 6 Groessen) 8.741e-06, von der ungedrehten 1.223  [43 Schritte, 0 s]
+Gleichgewicht im Grenzmodell: groesster Realteil -1.181e-03 (Mode 4)

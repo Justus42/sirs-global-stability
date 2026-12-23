@@ -1,0 +1,4 @@
+K = 1e+32: all rates positive: True; irreducible: True; equilibrium: True; R0^2 = 1/(x*_M x*_C) > 1: True; M violates (Z): True; M violates (B): True; (2.1): True; (2.2): True; (2.3): True; (2.4): True; (2.5): True; (2.6): True; (2.7): True; (2.8): True; (2.9): True;
+K = 1e+40: all rates positive: True; irreducible: True; equilibrium: True; R0^2 = 1/(x*_M x*_C) > 1: True; M violates (Z): True; M violates (B): True; (2.1): True; (2.2): True; (2.3): True; (2.4): True; (2.5): True; (2.6): True; (2.7): True; (2.8): True; (2.9): True;
+K = 2.33e+32: all rates positive: True; irreducible: True; equilibrium: True; R0^2 = 1/(x*_M x*_C) > 1: True; M violates (Z): True; M violates (B): True; (2.1): True; (2.2): True; (2.3): True; (2.4): True; (2.5): True; (2.6): True; (2.7): True; (2.8): True; (2.9): True;
+control, delta of C doubled, equilibrium still a zero (must be False): False

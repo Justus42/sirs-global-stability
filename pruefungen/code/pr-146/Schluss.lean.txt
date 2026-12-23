@@ -1,0 +1,79 @@
+import SIRS.Unordered.Counterexample.Main
+import SIRS.Unordered.Counterexample.CertificateData.Main
+import SIRS.Unordered.Counterexample.Final
+
+/-! Written by the reviewer. Nothing here is part of the proof under review. -/
+
+open Set Filter Topology
+
+namespace SIRS.Unified.Unordered.Reviewer
+
+open Counterexample
+
+/-- The two halves joined once more, without `Final.lean`. -/
+theorem joined : CounterexampleStatement := by
+  obtain ⟨C⟩ := exists_certificate
+  exact counterexample_of_certificate_200 C
+
+/-- The statement without any definition of the repository: everything is written out, for `Fin n` cities.
+`x, y, z : ℝ → Fin n → ℝ` are the susceptible, infected and immune. Only the spectral radius is Mathlib's. -/
+theorem written_out :
+    ∃ (n : ℕ) (W : Fin n → Fin n → ℝ) (γ δ μS μI μR : Fin n → ℝ),
+      (Matrix.of W).IsIrreducible ∧ (∀ i j, 0 ≤ W i j) ∧
+      (∀ i, 0 < γ i ∧ 0 < δ i ∧ 0 < μS i ∧ 0 < μI i ∧ 0 < μR i) ∧
+      1 < spectralRadius ℂ (Matrix.of fun i j => ((W i j / (γ j + μI j) : ℝ) : ℂ)) ∧
+      ∃ x y z : ℝ → Fin n → ℝ,
+        (∀ t, 0 ≤ t → ∀ i,
+          HasDerivWithinAt (fun t => x t i) (μS i * (1 - x t i) + δ i * z t i - x t i * ∑ j, W i j * y t j) (Ici 0) t ∧
+          HasDerivWithinAt (fun t => y t i) (x t i * ∑ j, W i j * y t j - (γ i + μI i) * y t i) (Ici 0) t ∧
+          HasDerivWithinAt (fun t => z t i) (γ i * y t i - (δ i + μR i) * z t i) (Ici 0) t) ∧
+        (∀ i, 0 ≤ x 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i) ∧ (∃ i, 0 < y 0 i) ∧
+        ¬ ∃ a b c : Fin n → ℝ, (∀ i, Tendsto (fun t => x t i) atTop (𝓝 (a i))) ∧
+          (∀ i, Tendsto (fun t => y t i) atTop (𝓝 (b i))) ∧ (∀ i, Tendsto (fun t => z t i) atTop (𝓝 (c i))) := by
+  obtain ⟨n, P, hP, hS, hν, hg, hR, u, hu, h0, hI, hlim⟩ := counterexample
+  have hd : ∀ i, 0 < P.μS i ∧ 0 < P.μI i ∧ 0 < P.μR i := fun i => by
+    rcases hP.deaths i with h | h
+    · exact h
+    · exact absurd h.1 (hS i).ne'
+  have hx0 : ∀ i, P.x₀ i = 1 := fun i => by
+    have h1 := hd i; have h2 := hP.δ_pos i
+    have h3 : 0 < P.μS i * (P.δ i + P.μR i) := mul_pos h1.1 (by linarith [h1.2.2])
+    simp only [Params.x₀, h1.1.ne', ite_false, hν i, zero_mul, add_zero]
+    exact div_self h3.ne'
+  refine ⟨n, P.W, P.γ, P.δ, P.μS, P.μI, P.μR, hP.irreducible, hP.irreducible.nonneg,
+    fun i => ⟨hP.γ_pos i, hP.δ_pos i, hd i⟩, ?_, fun t => (u t).1, fun t => (u t).2.1, fun t => (u t).2.2, ?_, ?_, ?_, ?_⟩
+  · refine lt_of_lt_of_eq hR (congrArg (spectralRadius ℂ) (Matrix.ext fun i j => ?_))
+    simp [Params.nextGen, hx0]
+  · intro t ht i
+    have h := hu t ht
+    have hx := (hasDerivWithinAt_pi.1 (hasFDerivWithinAt_fst.comp_hasDerivWithinAt (s := Ici 0) (t := univ) t h (fun _ _ => mem_univ _))) i
+    have hyz := hasFDerivWithinAt_snd.comp_hasDerivWithinAt (s := Ici 0) (t := univ) t h (fun _ _ => mem_univ _)
+    have hy := (hasDerivWithinAt_pi.1 (hasFDerivWithinAt_fst.comp_hasDerivWithinAt (s := Ici 0) (t := univ) t hyz (fun _ _ => mem_univ _))) i
+    have hz := (hasDerivWithinAt_pi.1 (hasFDerivWithinAt_snd.comp_hasDerivWithinAt (s := Ici 0) (t := univ) t hyz (fun _ _ => mem_univ _))) i
+    refine ⟨hx.congr_deriv ?_, hy.congr_deriv ?_, hz.congr_deriv ?_⟩ <;>
+      simp [Params.field, Params.newInfections, State.x, State.y, State.z, hν, hg]
+  · exact fun i => ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2.1⟩
+  · obtain ⟨i, hi⟩ := hI
+    exact ⟨i, lt_of_le_of_ne (h0 i).2.1 (Ne.symm hi)⟩
+  · rintro ⟨a, b, c, ha, hb, hc⟩
+    exact hlim (a, b, c) ((tendsto_pi_nhds.2 ha).prodMk_nhds ((tendsto_pi_nhds.2 hb).prodMk_nhds (tendsto_pi_nhds.2 hc)))
+
+/-- Consistency with the threshold theorem of the repository: some city violates both conditions. -/
+theorem both_conditions_fail : ∃ (n : ℕ) (P : Params (Fin n)), Valid P ∧
+    ∃ e, P.field e = 0 ∧ e ∈ infected (Fin n) ∧ ¬ ∀ i, ConditionZ P i ∨ ConditionB P e i := by
+  obtain ⟨n, P, hP, -, -, -, hR, u, hu, h0, hI, hlim⟩ := counterexample
+  obtain ⟨-, -, h⟩ := thresholdTheorem n P hP
+  have h := h hR
+  obtain ⟨-, -, e, he, hei, hf, -, -, hc⟩ := h
+  exact ⟨n, P, hP, e, hf, hei, fun hZ => hlim e (hc hZ u hu h0 hI)⟩
+
+end SIRS.Unified.Unordered.Reviewer
+
+open SIRS.Unified.Unordered.Reviewer
+
+#print axioms SIRS.Unified.Unordered.Counterexample.counterexample
+#print axioms joined
+#print axioms written_out
+#print axioms both_conditions_fail
+#check @SIRS.Unified.Unordered.Counterexample.counterexample
+#print SIRS.Unified.Unordered.CounterexampleStatement
