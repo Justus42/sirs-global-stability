@@ -135,7 +135,9 @@ Offen:
 - [x] 140 bis 142 und 145 bis 149 sind auf `main` und in diesen Zweig übernommen. Alle Prüfberichte, die die Texte nennen, liegen damit im selben Commit.
 - [x] ChatGPT (Dot) hat am Stand `e7f6a3d` `not_every_solution_settles` geprüft (Protokoll, Abschnitt 8): Aussage, Handbeweis des Übergangs und die gespeicherten Zahlen mit einem eigenen Programm. Kein mathematischer Fehler. Kein Lean-Lauf, die neun älteren Sätze nicht neu geprüft (`pruefungen/gegenlesen-dot-3.md`). Befunde K1 bis K6 eingearbeitet, diese Änderungen hat es nicht gelesen.
 - [x] Eine andere Sitzung hat den Unterschied von `e7f6a3d` zu `eaec0f5` gelesen, bestanden. Danach ist nur ein Satz der KURZFASSUNG nach ihrem Vorschlag geändert und diese Liste ergänzt.
-- [ ] Justus sieht die geänderte Stelle im Abstract vor dem Merge.
+- [x] Justus hat am 23.12.2026 ein kürzeres Abstract geschickt, es ist wörtlich übernommen. Was dort wegfällt (Tang, Teng und Abdurahman 2017, Scarabel u. a. 2025, Li u. a. 2026, die genauen Voraussetzungen der Stufenmodelle), steht weiter unter `sources` in `formalization.yaml` oder in `Challenge.lean`.
+- [ ] Eine andere Sitzung prüft jeden Satz des neuen Abstracts gegen `Challenge.lean`.
+- [ ] Erst einreichen, wenn Eintrag 2 registriert ist (Entscheidung von Justus).
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss
