@@ -1,0 +1,2 @@
+tau - 1 = 4.678610e-05, largest entry of A 23.14, sum of column bounds 2802.2 (allowed 3600)
+largest entry of 1 - A M: 1.23e-04 (allowed 2.49e-04), last column 1.39e-04 (allowed 0.02)
