@@ -32,3 +32,4 @@ Ein mögliches Gegenbeispiel steht in `verallgemeinerung/ohne-ordnung/gegenbeisp
 
 10. **Freie Optimierung über Raten, Netz und Wellenform** (Ringe mit bis zu 20 Städten): fand nichts Haltbares. Ein scheinbarer Treffer verschwand auf feinerem Gitter. Wellen mit steiler Front brauchen ein Gitter, das an der Front dicht ist.
 11. **Weniger Städte:** Mit dem Wechsel aus zwei Stadttypen endete die Schar der Wellen im Grenzmodell bei etwa 176 Paaren, mit freien Raten bei etwa 170 Paaren. Ein kleineres Beispiel braucht wohl eine andere Bauart.
+    Weitere vergebliche Versuche zur Vereinfachung: `gegenbeispiel-einfacher.md`.
