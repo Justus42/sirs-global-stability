@@ -30,13 +30,13 @@ R₀ = (β_A + α β_I / (δ_I + μ)) · (γ + μ) / ((α + δ_A + μ)(ν + γ +
 ```
 
 **Conjecture 15** of the paper: if *R₀ > 1*, the equilibrium with infection is globally asymptotically stable in the
-interior of the set of admissible states. No further condition is named, and no signs for the rates.
+interior of the set of admissible states. No further condition is named, and the signs of the rates are not stated explicitly.
 
 ## What is proved
 
-Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper names no signs. The first two
+Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper does not state the signs explicitly. The first two
 take nothing away from the conjecture: for *α = 0* there is no equilibrium with *I > 0*, and for *δ_I + μ = 0* the formula for *R₀* divides by
-zero. Admissible states have nonnegative fractions with sum 1.
+zero. It also does so for *ν = γ = μ = 0*. Lean then sets *R₀* to 0, and the second result says nothing about that case. Admissible states have nonnegative fractions with sum 1.
 
 1. `SAIRS.solutions`: every admissible start has exactly one solution for *t ≥ 0*, and it stays admissible.
 2. `SAIRS.conjecture15`: if *R₀ > 1*, there is exactly one admissible equilibrium with infection. It is stable: solutions that
@@ -59,18 +59,18 @@ The statements use four functions of time and the letters of the paper. They are
 |---|---|
 | *γ = 0*, lifelong immunity | Theorem 11 of the paper; for a larger class of models also Earn and McCluskey 2025; stated with saturated infection rates by Cai and Sun 2024 |
 | *β_A = β_I* and *δ_A = δ_I* | Theorem 12 of the paper |
-| *β_A < δ_I* | Theorem 14 of the paper; we have an unconfirmed objection to its proof, see below |
+| *β_A < δ_I* | Theorem 14 of the paper; we could not verify one step of its proof, see below |
 | *β_A = δ_A = ν = 0*, a latent period instead of a first infectious stage | Lu and Lu 2017, according to the abstract; the full text was not available to us |
-| *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; their printed hypotheses do not cover infection proportional to *SA* and *SI* |
+| *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; in our reading their printed hypotheses do not cover infection proportional to *SA* and *SI* |
 | deaths from the disease and treatment in addition | Essak and Boukanjime 2023, "under certain conditions" that we do not know |
 | *α > 0*, *δ_I + μ > 0*, all others *≥ 0* | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
 
-**Our objection to the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). In the form
-quoted there, it asks that certain time averages are negative for each row of a matrix separately. In our reading this is not enough,
-because different rows can be decisive at different times. We have an example that satisfies the criterion as quoted, but is not globally
-stable, and in the proof of Theorem 14 the rows do contain different terms. Details, in German: [`pruefungen/pr-073.md`](../pruefungen/pr-073.md), section 3.
-This objection is our own. It comes from an AI model, nobody outside this project has confirmed it, and we have not contacted the authors.
-We read the arXiv version, not the printed one, and could not read Lu and Lu, where a further assumption may be stated. The objection concerns
+**What we could not verify in the proof of Theorem 14.** The proof uses a criterion that the paper attributes to Lu and Lu (2017). In the form
+quoted there, it asks that certain time averages are negative for each row of a matrix separately. We could not verify that
+this is enough, because different rows can be decisive at different times. By our own calculation there is an example that satisfies the
+criterion as quoted but is not globally stable, and in the proof of Theorem 14 the rows do contain different terms. Details, in German: [`pruefungen/pr-073.md`](../pruefungen/pr-073.md), section 3.
+This remark is our own. It comes from an AI model, it has not been independently confirmed, and we have not contacted the authors.
+We read the arXiv version, not the printed one, and could not read Lu and Lu, where a further assumption may be stated. The remark concerns
 the proof, not the statement: for the rates allowed here, the statement of Theorem 14 is a special case of `SAIRS.conjecture15`, which does not use the criterion.
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
@@ -150,7 +150,7 @@ The main work was done by an AI model.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 
-No model of another family has read this entry so far.
+Gemini (Google, version not stated) has read the metadata of this entry, but neither the Lean files nor the proofs nor the cited papers.
 
 ## References
 
