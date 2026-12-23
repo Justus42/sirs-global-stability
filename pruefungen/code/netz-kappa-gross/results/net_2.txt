@@ -1,0 +1,2 @@
+new only: 1500 networks, 41492 states, networks with V'>0: 0, smallest -V'/scale 5.60e-03; mixed-run city kinds {'new': 3782}
+mixed: 1500 networks, 38709 states, networks with V'>0: 0, smallest -V'/scale 2.55e-03; mixed-run city kinds {'new': 5516, 'd0': 626, 'A': 670, 'B': 735}

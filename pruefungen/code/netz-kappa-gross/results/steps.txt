@@ -1,0 +1,14 @@
+step 2, interval lower bound of ln(2+z)-Y on (0,1]: [0.0081138343256894282789862645290585193, 0.0081138343256894282789862645290585193] > 0: True
+step 2, beta<1: min f/beta(1-z)^2 0.0374398389288023
+step 3, t(1+d eta) < 1 where R>=t: 0.9999999999382098  count 786751 ; without R>=t max: 1.9989941870008634
+   d^2 eta^2 - b - 2 b d eta max (must be <0), relative: -0.0016308926523281074
+step 3, t>=1: max (t^2+t)/(q(t+2b+1+2R)) where (9): 0.9103385701246742
+step 4, t>=1: max (t^2+t)/(q(t+2b+1+2R)) where (9): 0.9103385701246742
+step 4, t<1: max t(1+d eta/b)/(1-eta): 0.9999995555555554
+step 5 concave in beta on [0,1], min midpoint excess/scale: -1.518649927265634e-16
+step 5 concave in 1/beta on (0,1], min: -1.0551178490907746e-16
+step 5: (9) holds at smaller beta but not at larger beta<=1: 0
+step 6: s>1 with (9) at beta=0: 0  min K-(1-Y(s)): 5.551115123125783e-16  states 1099527
+step 7: min K at beta=1 where (9): 1.2800352444664043e-08  min K/(1-z)^2 0.3340001717389183 states 1472560
+step 7(ii): w<=1 iff s1>=1: True  min J(right end)/w w<=1: 0.0002467891501647195  w>1: 0.5947653517354228
+step 7(iii): K' changes from - to +: 0 ; zeta<=5/8 where K'(1)<0: 0.458183133259022 ; K''(1) max there: -0.4311945235458347 ; min K/w: 0.0002467891537632116 ; K at s1 min: 0.053038696893595194

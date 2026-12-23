@@ -1,0 +1,10 @@
+kernel, variant chi: 4800000 states, violations 899727, worst relative value and (ln beta, ln zeta, ln s): (-0.3078253311397495, 8.58954728901692, -24.87589331384918, -24.546953451328605)
+kernel, variant q: 4800000 states, violations 9860, worst relative value and (ln beta, ln zeta, ln s): (-0.9994519698973716, 23.303623729494802, -0.8786510280290258, 24.922879702231455)
+kernel, variant None: 36000000 states, violations 0, worst relative value and (ln beta, ln zeta, ln s): (5.644349796889888e-17, -22.553806997433913, 9.748355629902328, -1.3898689005751035e-06)
+(extended precision; tiny negative values are rounding, see recheck.txt)  400 descents of kernel/dist^2, five lowest (value, ln beta, ln zeta, ln s):
+   -0.00053272 -29.369 -1.2198e-08 6.4102e-11
+   -3.4595e-07 -22.04 29.73 -4.5884e-06
+   -1.5642e-07 -23.575 27.746 -0.00010777
+   -1.5369e-07 -24.166 28.002 0.00017475
+   -8.6121e-08 -29.998 27.177 -1.058e-07
+closed-form minimum over M is the minimum, smallest difference: 0.0
