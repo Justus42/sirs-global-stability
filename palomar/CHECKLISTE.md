@@ -4,7 +4,8 @@ Stand 23.12.2026, Claude Opus 5.6, vierte Fassung: die acht bisherigen Sätze, i
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
 
-Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026,
+Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026.
+Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Eintrag ohne Unterschied. Außerdem gelesen:
 [How to submit](https://palomar-registry.org/how-to-submit), [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate), die Versionslisten in PalomarSubmission.
 **Nichts wurde eingereicht, auch kein Testlauf.** Nicht gelesen: das Protokoll für Agenten auf `submit.palomar-registry.org`, die Seite ist von hier gesperrt.
 
@@ -104,7 +105,8 @@ Erledigt:
 Offen:
 
 - [ ] Pull Request 126 (Bedingung (Z)) ist unabhängig geprüft und auf `main`, der Prüfbericht ist unter `review` in `formalization.yaml` nachgetragen.
-- [ ] Eine frische Sitzung liest die neue Aussage in `Challenge.lean` und alle geänderten Texte samt Abstract.
+- [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
+- [ ] Dieselbe Sitzung liest die Nacharbeit: die neue Aussage in `Challenge.lean` und alle geänderten Texte samt Abstract.
 - [ ] Ein Modell einer anderen Familie liest `threshold_any_deaths` und die geänderten Texte. Protokoll, Abschnitt 8, verlangt Aussage und Beweis; die bisherigen Gegenlesen decken diesen Satz nicht ab.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 

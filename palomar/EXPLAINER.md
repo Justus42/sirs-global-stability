@@ -196,8 +196,9 @@ vaccination is faster than recovery, and this is where assumption 3 is used. Thi
 **Death rates in any order.** Near the equilibrium and under (B), the three terms for *x*, *x + y + t z* and *z* are replaced by a quadratic
 function of the deviations from the equilibrium, under (B) with one more term in *x* alone. The reason why this works without any order: if more people
 than at the equilibrium are infected per day, the number of susceptible people responds, on balance over time, by falling. Control
-theory calls such a response *passive*. Under (Z) the function of the main model is changed in one place: the immune are compared not with the
-fixed value *z\**, but with a value that moves with the other numbers. One also has to show that every solution
+theory calls such a response *passive*. Under (Z) two terms of the function of the main model
+change: the term for *x + y + t z* becomes a square, and the immune are compared not with the fixed value *z\**, but with a value
+that moves with the other numbers. One also has to show that every solution
 reaches a region in which this function works, and stays there.
 
 **Any number of stages.** Each stage gets as its weight the number of infections that a person in this stage will
@@ -255,13 +256,13 @@ statement with its plain-language form.
 
 **Is any of this new? Unknown.** For one population, corresponding theorems are known. For several cities (in the literature: *groups*) we know proofs only
 under additional conditions. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
-1993, for a model with births that contains the basic one. A search on 22 December 2026 found no earlier proof that we
+1993, for a model with births that contains the basic one. A search on 22 and 23 December 2026 found no earlier proof that we
 could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:
 
 - **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
   According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
   further condition. We could not obtain the full text and do not know the exact hypotheses. The paper may therefore
-  anticipate our main theorem, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw model equations
+  anticipate our main theorem and `threshold_any_deaths`, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw model equations
   in the publisher's preview. It reports that newly infected people pass through a latent stage there and that vaccination does not appear. We could not check this.
 - **Lahrouz, Omari, Kiouach and Belmaâti (2012)** prove global stability for one population with vaccination. We know only the abstract.
   The same outside reading reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at

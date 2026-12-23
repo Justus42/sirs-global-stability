@@ -82,8 +82,8 @@ others. Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) stud
 groups, diffusion, nonlinear incidence and temporary immunity. According to the abstract, the endemic steady
 state is globally asymptotically stable when `1 < R0`; the abstract states no further condition. We could
 not obtain the full text and do not know the exact hypotheses. The paper may therefore anticipate
-`threshold`, in whole or in part. The stability in `threshold_any_deaths` may be contained in Thieme (1985,
-Lect. Notes Biomath. 57, 185-189), which we could not read. For one city and a special case of two stages of
+`threshold` and `threshold_any_deaths`, in whole or in part. The stability in `threshold_any_deaths` may be
+contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we could not read. For one city and a special case of two stages of
 infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and Ahmad (2026, doi
 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection proportional to `x * y`, and
 convergence is taken over from a paper on a different model.

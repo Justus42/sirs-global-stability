@@ -1,6 +1,6 @@
 # Empfängliche dürfen doppelt so schnell sterben
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Satz 4 und die Folgerung stehen auch in Lean (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Satz 4 und die Folgerung stehen auch in Lean (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**. Eine Suche mit Lücken fand für Netze keinen solchen Satz (`literatur/2026-12-23_netz-doppelt-und-impfung.md`).
 Fortsetzung von `SATZ.md` (hier **[O]**, Sätze 1 bis 3) und `../hauptsatz/SATZ.md` (**[H]**). Modell und Bezeichnungen wie dort.
 
 ## 1. Ergebnis

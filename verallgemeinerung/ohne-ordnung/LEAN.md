@@ -2,7 +2,7 @@
 
 Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Kein Mathematiker hat das gelesen.
 Neu gegenüber der Fassung aus Pull Request 114: Die schwächere Bedingung **(Z)** steht im Satz an der Stelle von (K). Eine andere Sitzung (gleiches Modell) hat Aussage und Bau am Stand `a336116` geprüft und bestanden: `pruefungen/pr-126.md` (Pull Request 131). Danach sind nur Texte und ein Kommentar in `DoubleScalar.lean` geändert, nach ihren Befunden. „Geprüft“ gilt laut Protokoll erst, wenn auch die GitHub-Prüfungen grün sind.
-Neuheit: **nicht belegt**. Zu den Sätzen 1 bis 3 steht eine Literatursuche in `literatur/2026-12-22_ohne-ordnung.md`. Nach Bedingung (Z) wurde noch nicht gesucht.
+Neuheit: **nicht belegt**. Zu den Sätzen 1 bis 3 steht eine Literatursuche in `literatur/2026-12-22_ohne-ordnung.md`. Zu Satz 4 und Bedingung (Z) auf Netzen steht eine Suche in `literatur/2026-12-23_netz-doppelt-und-impfung.md`: nicht gefunden, mit Lücken.
 
 Handbeweise: `SATZ.md` (Sätze 1 bis 3) und `DOPPELT.md` (Satz 4) in diesem Ordner. Modell und R0 sind die von `lean/SIRS/Unified/Statement.lean`, unverändert.
 
@@ -50,7 +50,7 @@ Ebenfalls in Lean:
 
 ## Platz in `lean/Challenge.lean`
 
-Die Datei hat 823 Zeilen, die Grenze ist 1000. Dazu kämen etwa 65 bis 80: vier Definitionen und eine Struktur mit Erklärung (rund 35), der Satz mit Erklärung (rund 30), einige Zeilen im Kopf. Es bliebe also Platz. Das ist aus `Statement.lean` abgezählt, nicht ausprobiert. `Challenge.lean` ist nicht geändert.
+Der Satz steht dort als `SIRS.threshold_any_deaths`, mit denselben Definitionen wie in `Statement.lean`. Die Datei hat damit 904 Zeilen, die Grenze ist 1000.
 
 ## Dateien in `lean/SIRS/Unordered/`
 

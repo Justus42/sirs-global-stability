@@ -46,8 +46,9 @@ project:
     from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
     since Hethcote, Stech and van den Driessche (1981); we prove this for a one-city example.
 
-    Novelty is unknown. For one population, theorems corresponding to the main one are known. For several, we know of proofs only under
-    additional conditions, but the search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of which we had only
+    Novelty is unknown. For one population, theorems corresponding to the main one are known, and Tang, Teng and Abdurahman (2017)
+    cover arbitrary positive death rates without our two conditions, if vaccination is below a bound and incidence is differentiable.
+    For several, we know of proofs only under additional conditions, but the search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of which we had only
     the abstract, may anticipate these results in whole or in part. Definitions, statements and proofs were written by an
     AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
@@ -181,7 +182,7 @@ sources:
       Only the abstract was available. It states global asymptotic stability of the endemic steady state for R0 > 1 and
       no further condition. The exact hypotheses are not known to us. An outside reading by ChatGPT (Dot) saw model equations in the
       publisher's preview and reports a latent compartment and no vaccination there; we could not check this. The paper may
-      anticipate SIRS.threshold in whole or in part.
+      anticipate SIRS.threshold and SIRS.threshold_any_deaths in whole or in part.
   - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
     authors: ["Nemat Nyamoradi", "Karam Allali", "Bashir Ahmad"]
     id: "doi:10.22034/cmde.2025.64267.2901"
