@@ -95,13 +95,21 @@ doi 10.1016/j.jmaa.2024.128564
 
 Cai Junru, Sun Fuqin, „Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence“, Pure Mathematics (Hans) 14(5) (2024), 92–103, doi 10.12677/pm.2024.145165, chinesisch.
 
-**Lesestand:** Justus hat das PDF geliefert. Gelesen hat es eine andere Sitzung dieses Projekts, und zwar Modell, Gleichgewichte, Abschnitt 4.2 und Schluss. Dieser Eintrag beruht auf ihrem Bericht [Z].
+**Lesestand [V]:** Justus hat das PDF geliefert. Zwei Sitzungen haben es gelesen, diese hier alle zwölf Seiten im chinesischen Original. Der Beweis von Satz 3 ist verfolgt, aber nicht Zeile für Zeile nachgerechnet.
 
-- **Modell:** das von Ottaviano u. a., die dort zitiert sind, mit Impfung ν und Immunitätsverlust γ. Die Ansteckung ist gesättigt: S(β_A A/(1 + cA) + β_I I/(1 + cI)) mit c > 0. R0 ist wie im Original.
-- **Satz 2:** Für R0 < 1 ist das krankheitsfreie Gleichgewicht global stabil.
-- **Satz 3:** Für R0 > 1 ist das endemische Gleichgewicht global stabil, **aber nur für γ = 0**. Für γ > 0 sagt die Arbeit nichts zur Stabilität. Die Vermutung erwähnt sie in den gelesenen Teilen nicht.
-- **Einordnung:** Der offene Fall γ > 0 bleibt unberührt. Mit c = 0 wäre Satz 3 das Theorem 11 von Ottaviano u. a.
-- **Zum Beweis von Satz 3 (S. 100–102) [E], ungeprüfte Lesart der anderen Sitzung:** Zwei Schritte wirken lückenhaft. Die Gewichte der Lyapunov-Funktion werden beim Ableiten als fest behandelt, danach aber abhängig von I/I* gewählt. Außerdem wird ein Term abgeschätzt, dessen Vorfaktor kein festes Vorzeichen hat. Für c = 0 entfallen beide Punkte. Widerlegt ist der Satz damit nicht, und wir benutzen ihn nicht.
+- **Modell (2):** das von Ottaviano u. a., mit Impfung ν und Immunitätsverlust γ. Die Ansteckung ist gesättigt: S(β_A A/(1 + cA) + β_I I/(1 + cI)) mit c > 0. Die Schwelle R0 für dieses Modell ist wie im Original.
+- **Satz 2:** Für R0 < 1 ist das krankheitsfreie Gleichgewicht global stabil, auch mit γ > 0.
+- **Satz 3:** Für R0 > 1 ist das endemische Gleichgewicht global stabil. **Behandelt wird nur γ = 0** (Abschnitt 4.2: zur Vereinfachung, lebenslange Immunität, System (7)).
+- **Gibt es irgendwo eine Aussage zur globalen Stabilität des endemischen Gleichgewichts für γ > 0? Keine begründete, aber der Wortlaut ist an drei Stellen missverständlich:**
+  - Satz 3 spricht von „Modell (3)“. Die Nummer (3) tragen im Text die rechten Seiten des Modells **mit** γ. Wörtlich genommen wäre das eine Behauptung für γ > 0. Wir lesen es als falsche Nummer [E]: Der Satz steht direkt hinter System (7), der Beweis benutzt nur (7), und der Schluss des Beweises nennt wieder eine andere Nummer, (8), unter der gar kein Modell steht.
+  - Abstract und Einleitung von Abschnitt 4 kündigen die Stabilität beider Gleichgewichte an, ohne γ = 0 zu nennen.
+  - Das Schlusswort (Abschnitt 5) stellt es klar: Global stabil sei das endemische Gleichgewicht „für das vereinfachte Modell“ (übersetzt).
+- **Für γ > 0 und R0 > 1** steht dort nur, dass ein endemisches Gleichgewicht existiert (Lemma 2 in Abschnitt 3). Eigene Bemerkungen dazu, offene Fragen oder Numerik enthält die Arbeit nicht. Ottaviano u. a. zitiert sie nur für die Vektorschreibweise des Modells, die Vermutung erwähnt sie nicht.
+- **Einordnung:** Der offene Fall γ > 0 bleibt unberührt. Mit c = 0 hätte Satz 3 die Aussage von Theorem 11 bei Ottaviano u. a.
+- **Zum Beweis von Satz 3 (S. 100–103) [E], ungeprüfte Lesart zweier Sitzungen:** Zwei Schritte wirken lückenhaft. Die Gewichte der Lyapunov-Funktion werden beim Ableiten als fest behandelt, danach aber abhängig von I/I* gewählt. Außerdem wird im Nenner y durch g(y) = y − 1 − ln y ersetzt, obwohl g(y) ≤ y für kleine y nicht gilt und der Vorfaktor kein festes Vorzeichen hat. Für c = 0 entfallen beide Punkte.
+  Die lokale Stabilität, auf die sich der Schluss beruft, wird nicht gezeigt. In der Formel für R0 bei γ = 0 fehlt für ν > 0 der Faktor μ/(μ + ν). Widerlegt ist der Satz damit nicht, und wir benutzen ihn nicht.
+
+**Folge für unseren Text:** Zitieren und dazusagen, dass Satz 3 nur für γ = 0 bewiesen wird. Nicht schreiben, die Arbeit enthalte „keine Aussage“ für γ > 0, ohne die falsche Modellnummer zu erwähnen.
 
 ### 5.4 Weitere, nachrangig
 
