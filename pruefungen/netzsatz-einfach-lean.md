@@ -76,7 +76,7 @@ Alles auf einem frischen Container, ohne alte Bauergebnisse, nur Mathlib aus dem
 
 | Schritt | Ergebnis |
 |---|---|
-| `check.sh build` | alles gebaut, keine Warnung, kein Fehler |
+| `check.sh build` | alles gebaut, kein Fehler. 18 Warnungen, keine aus den neuen Dateien: `sorry` in den Aufgabenblättern `Challenge…` und den Negativkontrollen (dort gewollt) und ein Hinweis zu einem großen Exponenten |
 | Axiome der neuen Sätze (`#print axioms`) | nur `propext`, `Classical.choice`, `Quot.sound` |
 | `check.sh verify` | `ALL CHECKS PASSED`: Quelltextprüfung, Axiome aller Module, Kernprüfung (227 Module), alle Negativkontrollen abgelehnt |
 | Kopfzeile `module` | in allen 253 `.lean`-Dateien des Repos |
@@ -93,4 +93,11 @@ Zwei Abweichungen vom normalen Ablauf: Die Kernprüfung lief mit drei Modulen gl
 - Die Fallunterscheidung in Abschnitt 4 (p₁ ≥ ν + δ oder nicht, Gewicht unter 1 oder ν = 0) steht so in `exists_lag`.
 - Die drei genannten Abweichungen vom Handbeweis in Abschnitt 3 stimmen. Die Zerlegung in Schritt 3 (ii) gilt für ϑp > y, das ist genau dieser Fall.
 
-**Numerik, nur ein Hinweis:** eigenes Programm direkt aus dem Klartext, 12.300 zufällige Netze mit 1 bis 4 Städten und R0 zwischen 1,1 und 50 unter den Bedingungen (2.974 davon nur unter den allgemeineren). Kein Gleichgewicht war lokal instabil. 1.230 Verläufe liefen alle ins berechnete Gleichgewicht (Start zufällig, nur in der ersten Stadt sehr wenige Infizierte). Eine Positivkontrolle gab es nicht, als Suche nach Gegenbeispielen zählt das deshalb nicht.
+**Numerik, nur ein Hinweis:** eigenes Programm direkt aus dem Klartext, 12.300 zufällige Netze mit 1 bis 4 Städten und R0 zwischen 1,1 und 50 unter den Bedingungen (2.974 davon nur unter den allgemeineren). Kein Gleichgewicht war lokal instabil. 1.230 Verläufe liefen alle ins berechnete Gleichgewicht (Start zufällig, nur in der ersten Stadt sehr wenige Infizierte). Bei einem davon brach das Rechenverfahren zuerst ab, siehe Nachtrag. Eine Positivkontrolle gab es nicht, als Suche nach Gegenbeispielen zählt das deshalb nicht.
+
+## 7. Nachtrag, 24.12.2026
+
+Zwei Angaben der ersten Fassung waren ungenau. Das Urteil ändert sich nicht.
+
+- In Abschnitt 5 stand „keine Warnung“. Es sind 18, jetzt dort aufgeführt.
+- **Numerik:** Mein Programm hatte einen Abbruch des Rechenverfahrens nicht gemeldet. Betroffen war einer der 1.230 Verläufe: Zwischen zwei Wellen fällt die Infektion auf etwa 10⁻¹⁹, das Verfahren rutscht unter null und läuft davon. Mit logarithmischen Größen neu gerechnet, läuft auch dieser ins Gleichgewicht (Endabstand 2·10⁻⁹). Das Programm im Repo prüft das jetzt mit.

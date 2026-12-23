@@ -1,5 +1,4 @@
-# Unabhaengige Numerik zum Netzsatz mit einfachen Bedingungen: Modell direkt aus dem Klartext.
-# Aufruf: python3 modell_numerik.py SEED ANZAHL   (braucht numpy, scipy). Hinweis, kein Beleg.
+# Unabhaengige Numerik: Modell direkt aus dem Klartext, lokale Stabilitaet und Langzeitverlauf.
 import numpy as np, sys
 from scipy.integrate import solve_ivp
 rng=np.random.default_rng(int(sys.argv[1])); N=int(sys.argv[2])
@@ -15,6 +14,20 @@ def draw(n,which):
         p['m']=np.where(rng.random(n)<.5,0,p['m']*.1); p['v']=np.where(rng.random(n)<.2,0,p['v'])
         p['k']=np.where(rng.random(n)<.15,0,p['k'])
         if cond(p,which).all(): return p
+redo=0
+def solve(f,span,u0,**kw):
+    # In tiefen Taelern zwischen zwei Wellen fallen a, y unter die Toleranz und werden rechnerisch negativ,
+    # dann laeuft die Loesung davon. In diesem Fall mit log a, log y neu rechnen.
+    global redo
+    so=solve_ivp(f,span,u0,**kw)
+    if so.status==0 and np.isfinite(so.y).all() and so.y.min()>-1e-9: return so
+    redo+=1; n=len(u0)//4; print('Taltiefe: neu mit log a, log y')
+    lift=lambda w: np.concatenate([w[:n],np.exp(w[n:3*n]),w[3*n:]])
+    def g(t,w):
+        u=lift(w); d=f(t,u); d[n:3*n]/=u[n:3*n]; return d
+    w0=np.array(u0,float); w0[n:3*n]=np.log(np.maximum(w0[n:3*n],1e-12))
+    so=solve_ivp(g,span,w0,method='LSODA',rtol=1e-9,atol=1e-11)
+    so.y=np.apply_along_axis(lift,0,so.y); print('  kleinstes a+y:',(so.y[n:2*n]+so.y[2*n:3*n]).min(),'Status',so.status); return so
 def rhs(p,A,B):
     a,k,g,d,v,m=(p[c] for c in 'akgdvm')
     def f(t,u):
@@ -22,7 +35,7 @@ def rhs(p,A,B):
         return np.concatenate([m*(1-x)+d*z-v*x-x*F, x*F-(a+k+m)*aa, a*aa-(g+m)*y, k*aa+g*y+v*x-(d+m)*z])
     return f
 bad=0; mx=-9; nt=0; dist=0; imp=0
-for it in range(N):
+for it in range(N if len(sys.argv)<4 else int(sys.argv[3])):
     n=int(rng.integers(1,5)); which='simple' if it%2 else 'cov'; p=draw(n,which)
     s=cond(p,'simple'); c=cond(p,'cov'); assert (c|~s).all(); imp+=(c&~s).any()
     a,k,g,d,v,m=(p[q] for q in 'akgdvm')
@@ -47,7 +60,7 @@ for it in range(N):
     if it<N//10:
         u0=rng.dirichlet(np.ones(4)*.5,n).T.copy(); eps=1e-6
         u0[:,0]=[1-eps,eps,0,0]; T=60/abs(max(ev.real))
-        so=solve_ivp(f,(0,T),u0.ravel(),method='LSODA',rtol=1e-9,atol=1e-13); nt+=1
+        so=solve(f,(0,T),u0.ravel(),method='LSODA',rtol=1e-9,atol=1e-13); nt+=1
         dd=np.max(abs(so.y[:,-1]-e)); dist=max(dist,dd)
-        if dd>1e-5: bad+=1; print('NOCONV',dd,T)
-print('N',N,'nur zweite Fassung',imp,'max Re/|ev|',mx,'Verlaeufe',nt,'groesster Endabstand',dist,'Verstoesse',bad)
+        if not dd<=1e-5 or so.status!=0: bad+=1; print('NOCONV',dd,T)
+print('neu gerechnet',redo,'N',N,'nur zweite Fassung',imp,'max Re/|ev|',mx,'Verlaeufe',nt,'groesster Endabstand',dist,'Verstoesse',bad)

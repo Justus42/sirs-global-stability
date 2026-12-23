@@ -1,0 +1,284 @@
+import SIRS.VaccinatedNetwork.PermanentExample
+import SIRS.VaccinatedNetwork.Mixed
+import SIRS.TwoStage.Statement
+import SIRS.TwoStage.Reduction
+
+open Set Filter Topology
+
+namespace SIRS.VaccinatedNetwork.Probe2
+
+open Latency (admissible)
+
+/-! 1. `Params.Valid` means the same as before. `OldValid` is copied from commit `5ff6f8e`. -/
+
+structure OldValid {ι : Type*} (P : Params ι) : Prop where
+  WA_nonneg : ∀ i j, 0 ≤ P.WA i j
+  WI_nonneg : ∀ i j, 0 ≤ P.WI i j
+  irreducible : (P.WA + P.WI).IsIrreducible
+  α_pos : ∀ i, 0 < P.α i
+  κ_nonneg : ∀ i, 0 ≤ P.κ i
+  γ_nonneg : ∀ i, 0 ≤ P.γ i
+  δ_pos : ∀ i, 0 < P.δ i
+  ν_nonneg : ∀ i, 0 ≤ P.ν i
+  μ_nonneg : ∀ i, 0 ≤ P.μ i
+  γμ_pos : ∀ i, 0 < P.γ i + P.μ i
+
+theorem oldValid_iff {ι : Type*} (P : Params ι) : OldValid P ↔ P.Valid :=
+  ⟨fun h => { WA_nonneg := h.WA_nonneg, WI_nonneg := h.WI_nonneg, irreducible := h.irreducible,
+              α_pos := h.α_pos, κ_nonneg := h.κ_nonneg, γ_nonneg := h.γ_nonneg, δ_pos := h.δ_pos,
+              ν_nonneg := h.ν_nonneg, μ_nonneg := h.μ_nonneg, γμ_pos := h.γμ_pos },
+   fun h => ⟨h.WA_nonneg, h.WI_nonneg, h.irreducible, h.α_pos, h.κ_nonneg, h.γ_nonneg, h.δ_pos,
+              h.ν_nonneg, h.μ_nonneg, h.γμ_pos⟩⟩
+
+theorem oldValid_eq {ι : Type*} : (OldValid : Params ι → Prop) = Params.Valid :=
+  funext fun P => propext (oldValid_iff P)
+
+theorem basic_iff {ι : Type*} (P : Params ι) : P.Valid ↔ P.Basic ∧ ∀ i, 0 < P.δ i :=
+  ⟨fun h => ⟨h.toBasic, h.δ_pos⟩, fun h => { toBasic := h.1, δ_pos := h.2 }⟩
+
+/-- The region of the proof, before and after. -/
+theorem domain_iff (δ μ z : ℝ) (h : 0 < δ) : 0 < z + μ / δ ↔ 0 < δ * z + μ := by
+  have : δ * z + μ = δ * (z + μ / δ) := by field_simp
+  rw [this]; exact (mul_pos_iff_of_pos_left h).symm
+
+/-! 2. The new statements, used as black boxes, contain the older ones. -/
+
+theorem simple_of_lifelong (H : LifelongThresholdTheorem) : SimpleThresholdTheorem := fun n P hP hC =>
+  H n P hP.toBasic fun i => (hC i).imp_right Or.inl
+
+theorem covered_of_lifelong (H : CoveredLifelongTheorem) : CoveredThresholdTheorem := fun n P hP hC =>
+  H n P hP.toBasic hC
+
+theorem unconditional_of_lifelong (H : LifelongUnconditionalTheorem) : UnconditionalTheorem :=
+  fun n P hP => H n P hP.toBasic
+
+theorem lifelong_of_covered (H : CoveredLifelongTheorem) : LifelongThresholdTheorem := fun n P hP hC =>
+  H n P hP fun i => (le_or_gt (P.κ i) (P.γ i)).imp id fun h =>
+    ((hC i).resolve_left (not_le.2 h)).elim (hP.condA_of_le h) (hP.condA_of_zero h)
+
+/-! 3. The meaning, written out for functions of time, without the vocabulary of the project. -/
+
+/-- The model in components, all four equations, one-sided derivative at `0`. -/
+def IsRun {n : ℕ} (WA WI : Fin n → Fin n → ℝ) (α κ γ δ ν μ : Fin n → ℝ) (x a y z : ℝ → Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ x 0 i ∧ 0 ≤ a 0 i ∧ 0 ≤ y 0 i ∧ 0 ≤ z 0 i ∧ x 0 i + a 0 i + y 0 i + z 0 i = 1) ∧
+  ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (x · i) (μ i * (1 - x t i) + δ i * z t i - ν i * x t i
+      - x t i * ∑ j, (WA i j * a t j + WI i j * y t j)) (Ici 0) t ∧
+    HasDerivWithinAt (a · i) (x t i * (∑ j, (WA i j * a t j + WI i j * y t j)) - (α i + κ i + μ i) * a t i)
+      (Ici 0) t ∧
+    HasDerivWithinAt (y · i) (α i * a t i - (γ i + μ i) * y t i) (Ici 0) t ∧
+    HasDerivWithinAt (z · i) (κ i * a t i + γ i * y t i + ν i * x t i - (δ i + μ i) * z t i) (Ici 0) t
+
+theorem sum_one {n : ℕ} {WA WI : Fin n → Fin n → ℝ} {α κ γ δ ν μ : Fin n → ℝ} {x a y z : ℝ → Fin n → ℝ}
+    (h : IsRun WA WI α κ γ δ ν μ x a y z) {t : ℝ} (ht : 0 ≤ t) (i : Fin n) :
+    x t i = 1 - a t i - y t i - z t i := by
+  -- the sum `S` satisfies `S' = μ (1 - S)`
+  have hd : ∀ t, 0 ≤ t → HasDerivWithinAt
+      (fun t => (x t i + a t i + y t i + z t i - 1) * Real.exp (μ i * t)) 0 (Ici 0) t := fun t ht => by
+    obtain ⟨h1, h2, h3, h4⟩ := h.2 t ht i
+    have he : HasDerivWithinAt (fun t => Real.exp (μ i * t)) (Real.exp (μ i * t) * (μ i * 1)) (Ici 0) t :=
+      (((hasDerivAt_id t).const_mul (μ i)).exp).hasDerivWithinAt
+    refine ((((h1.add h2).add h3).add h4).sub_const 1 |>.mul he).congr_deriv ?_
+    simp only [Pi.add_apply]; ring
+  have hc := (convex_Ici (0 : ℝ)).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ)
+    (f := fun t => (x t i + a t i + y t i + z t i - 1) * Real.exp (μ i * t))
+    (fun t ht => (hd t ht).differentiableWithinAt) (fun t ht => by
+      have := (hd t ht).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici 0 t ht)
+      rw [this]; ext; simp) ht (self_mem_Ici (a := (0 : ℝ)))
+  have h0 := (h.1 i).2.2.2.2
+  simp only [h0, sub_self, zero_mul] at hc
+  have := (mul_eq_zero.1 hc).resolve_right (Real.exp_pos _).ne'
+  linarith
+
+theorem plain (H : LifelongThresholdTheorem) {n : ℕ} (WA WI : Matrix (Fin n) (Fin n) ℝ)
+    (α κ γ δ ν μ : Fin n → ℝ) (hA : ∀ i j, 0 ≤ WA i j) (hI : ∀ i j, 0 ≤ WI i j)
+    (hirr : (WA + WI).IsIrreducible) (hα : ∀ i, 0 < α i) (hκ : ∀ i, 0 ≤ κ i) (hγ : ∀ i, 0 ≤ γ i)
+    (hδ : ∀ i, 0 ≤ δ i) (hν : ∀ i, 0 ≤ ν i) (hμ : ∀ i, 0 ≤ μ i) (hg : ∀ i, 0 < γ i + μ i) (hδμ : ∀ i, 0 < δ i + μ i)
+    (hC : ∀ i, κ i ≤ γ i ∨ δ i + ν i ≤ γ i ∨ δ i = 0) :
+    let R0 := spectralRadius ℂ ((Matrix.of fun i j => (δ i + μ i) / (δ i + μ i + ν i) *
+      (WA i j / (α j + κ j + μ j) + WI i j * α j / ((α j + κ j + μ j) * (γ j + μ j)))).map
+        (algebraMap ℝ ℂ))
+    (R0 ≤ 1 → ∀ x a y z, IsRun WA WI α κ γ δ ν μ x a y z → ∀ i,
+      Tendsto (x · i) atTop (𝓝 ((δ i + μ i) / (δ i + μ i + ν i))) ∧ Tendsto (a · i) atTop (𝓝 0) ∧
+      Tendsto (y · i) atTop (𝓝 0) ∧ Tendsto (z · i) atTop (𝓝 (ν i / (δ i + μ i + ν i)))) ∧
+    (1 < R0 → ∃ X A Y Z : Fin n → ℝ, (∃ i, A i ≠ 0 ∨ Y i ≠ 0) ∧ ∀ x a y z,
+      IsRun WA WI α κ γ δ ν μ x a y z → (∃ i, a 0 i ≠ 0 ∨ y 0 i ≠ 0 ∧ ∃ k, 0 < WI k i) → ∀ i,
+      Tendsto (x · i) atTop (𝓝 (X i)) ∧ Tendsto (a · i) atTop (𝓝 (A i)) ∧
+      Tendsto (y · i) atTop (𝓝 (Y i)) ∧ Tendsto (z · i) atTop (𝓝 (Z i))) := by
+  intro R0
+  let P : Params (Fin n) := ⟨⟨WA, WI, α, κ, γ, δ, μ⟩, ν⟩
+  have hP : P.Basic := ⟨hA, hI, hirr, hα, hκ, hγ, hδ, hν, hμ, hg, hδμ⟩
+  have key : ∀ x a y z, IsRun WA WI α κ γ δ ν μ x a y z →
+      Solves P.field (fun t => (a t, y t, z t)) ∧ (a 0, y 0, z 0) ∈ admissible (Fin n) := by
+    intro x a y z h
+    refine ⟨fun t ht => ?_, fun i => ?_⟩
+    · refine (hasDerivWithinAt_pi.2 fun i => ?_).prodMk ((hasDerivWithinAt_pi.2 fun i => ?_).prodMk
+        (hasDerivWithinAt_pi.2 fun i => ?_))
+      · refine (h.2 t ht i).2.1.congr_deriv ?_
+        rw [sum_one h ht i]; rfl
+      · exact (h.2 t ht i).2.2.1
+      · refine (h.2 t ht i).2.2.2.congr_deriv ?_
+        rw [sum_one h ht i]; rfl
+    · obtain ⟨h1, h2, h3, h4, h5⟩ := h.1 i
+      refine ⟨?_, h2, h3, h4⟩
+      change 0 ≤ 1 - a 0 i - y 0 i - z 0 i
+      linarith
+  have lim : ∀ x a y z, IsRun WA WI α κ γ δ ν μ x a y z → ∀ e : State (Fin n),
+      Tendsto (fun t => ((a t, y t, z t) : State (Fin n))) atTop (𝓝 e) → ∀ i,
+      Tendsto (x · i) atTop (𝓝 (e.x i)) ∧ Tendsto (a · i) atTop (𝓝 (e.a i)) ∧
+      Tendsto (y · i) atTop (𝓝 (e.y i)) ∧ Tendsto (z · i) atTop (𝓝 (e.z i)) := by
+    intro x a y z h e he i
+    refine ⟨?_, ((Latency.State.continuous_a i).tendsto e).comp he,
+      ((Latency.State.continuous_y i).tendsto e).comp he, ((Latency.State.continuous_z i).tendsto e).comp he⟩
+    refine (((Latency.State.continuous_x i).tendsto e).comp he).congr' ?_
+    filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+    exact (sum_one h ht i).symm
+  obtain ⟨-, h1, h2⟩ := H n P hP hC
+  refine ⟨fun hR x a y z h i => ?_, fun hR => ?_⟩
+  · have := lim x a y z h _ ((h1 hR).2.2 _ (key x a y z h).1 (key x a y z h).2) i
+    have hx : P.diseaseFree.x i = (δ i + μ i) / (δ i + μ i + ν i) := by
+      have : δ i + μ i + ν i ≠ 0 := by linarith [hδμ i, hν i]
+      change 1 - 0 - 0 - ν i / (δ i + μ i + ν i) = _
+      field_simp; ring
+    rw [hx] at this
+    exact this
+  · obtain ⟨-, -, e, -, he, -, -, -, h3⟩ := h2 hR
+    refine ⟨e.x, e.a, e.y, e.z, ?_, fun x a y z h hI =>
+      lim x a y z h e (h3 _ (key x a y z h).1 (key x a y z h).2 hI)⟩
+    obtain ⟨i, hi⟩ := he
+    exact ⟨i, hi.imp_right (·.1)⟩
+
+/-- Runs exist from every start with nonnegative fractions that add up to `1`, so `plain` is not empty. -/
+theorem runs_exist (H : LifelongThresholdTheorem) {n : ℕ} (P : Params (Fin n)) (hP : P.Basic)
+    (hC : ∀ i, P.κ i ≤ P.γ i ∨ P.δ i + P.ν i ≤ P.γ i ∨ P.δ i = 0) (x₀ a₀ y₀ z₀ : Fin n → ℝ)
+    (h0 : ∀ i, 0 ≤ x₀ i ∧ 0 ≤ a₀ i ∧ 0 ≤ y₀ i ∧ 0 ≤ z₀ i ∧ x₀ i + a₀ i + y₀ i + z₀ i = 1) :
+    ∃ x a y z, IsRun P.WA P.WI P.α P.κ P.γ P.δ P.ν P.μ x a y z ∧ x 0 = x₀ ∧ a 0 = a₀ ∧ y 0 = y₀ ∧
+      z 0 = z₀ := by
+  have hx : ∀ i, Latency.State.x ((a₀, y₀, z₀) : State (Fin n)) i = x₀ i := fun i => by
+    obtain ⟨-, -, -, -, h⟩ := h0 i
+    change 1 - a₀ i - y₀ i - z₀ i = x₀ i
+    linarith
+  obtain ⟨u, hu0, hu, -, -⟩ := (H n P hP hC).1 (a₀, y₀, z₀) fun i => by
+    rw [hx]; exact ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2.1, (h0 i).2.2.2.1⟩
+  refine ⟨fun t => (u t).x, fun t => (u t).a, fun t => (u t).y, fun t => (u t).z, ⟨fun i => ?_, fun t ht i =>
+    ⟨?_, ?_, ?_, ?_⟩⟩, ?_, ?_, ?_, ?_⟩
+  · simp only [hu0, hx]; exact h0 i
+  · refine (Latency.State.hasDerivWithinAt_x (hu t ht) i).congr_deriv ?_
+    exact P.dx_eq (u t) i
+  · exact Latency.State.hasDerivWithinAt_a (hu t ht) i
+  · exact Latency.State.hasDerivWithinAt_y (hu t ht) i
+  · exact Latency.State.hasDerivWithinAt_z (hu t ht) i
+  · funext i; simp only [hu0, hx]
+  all_goals simp only [hu0]; rfl
+
+/-- Stability of the limit for `1 < R0`, in single numbers. -/
+theorem plain_stable (H : LifelongThresholdTheorem) {n : ℕ} (P : Params (Fin n)) (hP : P.Basic)
+    (hC : ∀ i, P.κ i ≤ P.γ i ∨ P.δ i + P.ν i ≤ P.γ i ∨ P.δ i = 0) (hR : 1 < P.R0) :
+    ∃ A Y Z : Fin n → ℝ, (∃ i, A i ≠ 0 ∨ Y i ≠ 0) ∧ ∀ ε > 0, ∃ η > 0, ∀ x a y z,
+      IsRun P.WA P.WI P.α P.κ P.γ P.δ P.ν P.μ x a y z →
+      (∀ i, |a 0 i - A i| < η ∧ |y 0 i - Y i| < η ∧ |z 0 i - Z i| < η) →
+      ∀ t, 0 ≤ t → ∀ i, |a t i - A i| < ε ∧ |y t i - Y i| < ε ∧ |z t i - Z i| < ε := by
+  obtain ⟨-, -, h⟩ := H n P hP hC
+  obtain ⟨-, -, e, -, he, -, -, hs, -⟩ := h hR
+  obtain ⟨i, hi⟩ := he
+  refine ⟨e.a, e.y, e.z, ⟨i, hi.imp_right (·.1)⟩, fun ε hε => ?_⟩
+  obtain ⟨η, hη, k⟩ := hs ε hε
+  have hd : ∀ (s : State (Fin n)) (r : ℝ), 0 < r → (dist s e < r ↔
+      ∀ i, |s.a i - e.a i| < r ∧ |s.y i - e.y i| < r ∧ |s.z i - e.z i| < r) := fun s r hr => by
+    rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, dist_pi_lt_iff hr, dist_pi_lt_iff hr,
+      dist_pi_lt_iff hr]
+    exact ⟨fun h i => ⟨h.1 i, h.2.1 i, h.2.2 i⟩, fun h => ⟨fun i => (h i).1, fun i => (h i).2.1,
+      fun i => (h i).2.2⟩⟩
+  refine ⟨η, hη, fun x a y z hr h0 t ht => ?_⟩
+  have h1 := (hd (a t, y t, z t) ε hε).1 (k (fun t => (a t, y t, z t)) (fun t ht => ?_) (fun i => ?_)
+    ((hd (a 0, y 0, z 0) η hη).2 h0) t ht)
+  · exact h1
+  · refine (hasDerivWithinAt_pi.2 fun i => ?_).prodMk ((hasDerivWithinAt_pi.2 fun i => ?_).prodMk
+        (hasDerivWithinAt_pi.2 fun i => ?_))
+    · refine (hr.2 t ht i).2.1.congr_deriv ?_
+      rw [sum_one hr ht i]; rfl
+    · exact (hr.2 t ht i).2.2.1
+    · refine (hr.2 t ht i).2.2.2.congr_deriv ?_
+      rw [sum_one hr ht i]; rfl
+  · obtain ⟨h1, h2, h3, h4, h5⟩ := hr.1 i
+    refine ⟨?_, h2, h3, h4⟩
+    change 0 ≤ 1 - a 0 i - y 0 i - z 0 i
+    linarith
+
+/-! 4. The third alternative is needed: `δ = 0`, `κ > γ` and `ν > γ`, with `R0` on both sides of `1`. -/
+
+noncomputable def life (β : ℝ) : Params (Fin 1) :=
+  { WA := fun _ _ => β, WI := 0, α := fun _ => 1, κ := fun _ => 2, γ := fun _ => 1, δ := fun _ => 0,
+    μ := fun _ => 1, ν := fun _ => 3 }
+
+theorem life_basic {β : ℝ} (h : 0 < β) : (life β).Basic where
+  WA_nonneg _ _ := h.le
+  WI_nonneg _ _ := le_rfl
+  irreducible := SIRS.Examples.isIrreducible_of_pos fun _ _ => by
+    change 0 < β + 0; linarith
+  α_pos _ := one_pos
+  κ_nonneg _ := by norm_num [life]
+  γ_nonneg _ := by norm_num [life]
+  δ_nonneg _ := le_rfl
+  ν_nonneg _ := by norm_num [life]
+  μ_nonneg _ := by norm_num [life]
+  γμ_pos _ := by norm_num [life]
+  δμ_pos _ := by norm_num [life]
+
+theorem life_only_third {β : ℝ} : ¬ (life β).κ 0 ≤ (life β).γ 0 ∧
+    ¬ (life β).δ 0 + (life β).ν 0 ≤ (life β).γ 0 ∧ (life β).δ 0 = 0 := by norm_num [life]
+
+theorem life_R0 {β : ℝ} (h : 0 < β) : 1 < (life β).R0 ↔ 16 < β := by
+  have hP := life_basic h
+  rw [← not_iff_not, not_lt, not_lt, hP.R0_eq, R0_le_one_iff hP.reduced_valid]
+  constructor
+  · rintro ⟨v, hv, k⟩
+    have k0 := k 0
+    have hv0 := hv 0
+    norm_num [Params.reduced, TwoStage.Params.W, Params.x₀, life] at k0
+    nlinarith
+  · intro hβ
+    refine ⟨fun _ => 1, fun _ => one_pos, fun i => ?_⟩
+    fin_cases i
+    norm_num [Params.reduced, TwoStage.Params.W, Params.x₀, life]
+    linarith
+
+theorem life_stable : ∃ e, (life 100).IsEndemic e ∧ StableIn (life 100).field (admissible (Fin 1)) e := by
+  obtain ⟨-, -, h⟩ := lifelongThresholdTheorem 1 (life 100) (life_basic (by norm_num)) fun i =>
+    Or.inr (Or.inr rfl)
+  obtain ⟨-, -, e, h1, h2, h3, -, h4, -⟩ := h ((life_R0 (by norm_num)).2 (by norm_num))
+  exact ⟨e, ⟨h1, h2, h3⟩, h4⟩
+
+/-- City `0` of `ringLifelong` satisfies the second alternative already. -/
+theorem ringLifelong_second : Examples.ringLifelong.δ 0 + Examples.ringLifelong.ν 0
+    ≤ Examples.ringLifelong.γ 0 := by norm_num [Examples.ringLifelong]
+
+/-! 5. The statements are the ones proved. -/
+example : LifelongUnconditionalTheorem := lifelongUnconditionalTheorem
+example : CoveredLifelongTheorem := coveredLifelongTheorem
+example : LifelongThresholdTheorem := lifelongThresholdTheorem
+example : NetworkTheorem ∧ RatesTheorem ∧ UnconditionalTheorem ∧ ThresholdTheorem ∧ CoveredTheorem ∧
+    CoveredThresholdTheorem ∧ SimpleThresholdTheorem := ⟨networkTheorem, ratesTheorem, unconditionalTheorem,
+  thresholdTheorem, coveredTheorem, coveredThresholdTheorem, simpleThresholdTheorem⟩
+
+end SIRS.VaccinatedNetwork.Probe2
+
+#print axioms SIRS.VaccinatedNetwork.lifelongUnconditionalTheorem
+#print axioms SIRS.VaccinatedNetwork.coveredLifelongTheorem
+#print axioms SIRS.VaccinatedNetwork.lifelongThresholdTheorem
+#print axioms SIRS.VaccinatedNetwork.networkTheorem
+#print axioms SIRS.VaccinatedNetwork.ratesTheorem
+#print axioms SIRS.VaccinatedNetwork.unconditionalTheorem
+#print axioms SIRS.VaccinatedNetwork.thresholdTheorem
+#print axioms SIRS.VaccinatedNetwork.coveredTheorem
+#print axioms SIRS.VaccinatedNetwork.coveredThresholdTheorem
+#print axioms SIRS.VaccinatedNetwork.simpleThresholdTheorem
+#print axioms SIRS.VaccinatedNetwork.Examples.ringLifelong_thresholdLaw
+#print axioms SIRS.VaccinatedNetwork.Examples.ringLifelong_isEndemic
+#print axioms SIRS.VaccinatedNetwork.Probe2.oldValid_eq
+#print axioms SIRS.VaccinatedNetwork.Probe2.simple_of_lifelong
+#print axioms SIRS.VaccinatedNetwork.Probe2.unconditional_of_lifelong
+#print axioms SIRS.VaccinatedNetwork.Probe2.plain
+#print axioms SIRS.VaccinatedNetwork.Probe2.plain_stable
+#print axioms SIRS.VaccinatedNetwork.Probe2.runs_exist
+#print axioms SIRS.VaccinatedNetwork.Probe2.life_stable
