@@ -1,0 +1,242 @@
+import SIRS
+
+/-!
+Independent restatement for the review of pull request 113. The statement `Klartext` uses nothing from
+`SIRS/`: four real functions, the four equations of system (1) in arXiv 2109.05122 in the paper's own
+letters (`dA` = δ_A, `dI` = δ_I, `γ` = loss of immunity), R0 as in its Lemma 2.
+That the sum of the fractions is `1` is only assumed at time `0`.
+-/
+
+open Set Filter Topology
+
+/-- `S A I R` solve system (1) for `t ≥ 0`. -/
+def Sys (βA βI α dA dI γ ν μ : ℝ) (S A I R : ℝ → ℝ) : Prop :=
+  ∀ t, 0 ≤ t →
+    HasDerivWithinAt S (μ - (βA * A t + βI * I t) * S t - (μ + ν) * S t + γ * R t) (Ici 0) t ∧
+    HasDerivWithinAt A ((βA * A t + βI * I t) * S t - (α + dA + μ) * A t) (Ici 0) t ∧
+    HasDerivWithinAt I (α * A t - (dI + μ) * I t) (Ici 0) t ∧
+    HasDerivWithinAt R (dA * A t + dI * I t + ν * S t - (γ + μ) * R t) (Ici 0) t
+
+/-- The set Γ̄ of the paper. -/
+def Gam (S A I R : ℝ) : Prop := 0 ≤ S ∧ 0 ≤ A ∧ 0 ≤ I ∧ 0 ≤ R ∧ S + A + I + R = 1
+
+def Klartext : Prop :=
+  ∀ βA βI α dA dI γ ν μ : ℝ, 0 ≤ βA → 0 ≤ βI → 0 < α → 0 ≤ dA → 0 ≤ dI → 0 < γ → 0 ≤ ν → 0 ≤ μ →
+    0 < dI + μ → dI ≤ dA →
+  -- existence, uniqueness (among all solutions of the four equations), invariance of Γ̄
+  (∀ s a i r, Gam s a i r → ∃ S A I R : ℝ → ℝ, (S 0 = s ∧ A 0 = a ∧ I 0 = i ∧ R 0 = r) ∧
+    Sys βA βI α dA dI γ ν μ S A I R ∧ (∀ t, 0 ≤ t → Gam (S t) (A t) (I t) (R t)) ∧
+    ∀ S' A' I' R' : ℝ → ℝ, S' 0 = s ∧ A' 0 = a ∧ I' 0 = i ∧ R' 0 = r →
+      Sys βA βI α dA dI γ ν μ S' A' I' R' →
+      ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t) ∧
+  (1 < (βA + α * βI / (dI + μ)) * ((γ + μ) / ((α + dA + μ) * (ν + γ + μ))) →
+    ∃ s a i r, Gam s a i r ∧ 0 < s ∧ 0 < a ∧ 0 < i ∧ (0 < dA ∨ 0 < ν → 0 < r) ∧
+      -- equilibrium
+      (μ - (βA * a + βI * i) * s - (μ + ν) * s + γ * r = 0 ∧
+        (βA * a + βI * i) * s - (α + dA + μ) * a = 0 ∧ α * a - (dI + μ) * i = 0 ∧
+        dA * a + dI * i + ν * s - (γ + μ) * r = 0) ∧
+      -- the only one in Γ̄ with `a ≠ 0` or `i ≠ 0`
+      (∀ s' a' i' r', Gam s' a' i' r' → (a' ≠ 0 ∨ i' ≠ 0) →
+        (μ - (βA * a' + βI * i') * s' - (μ + ν) * s' + γ * r' = 0 ∧
+        (βA * a' + βI * i') * s' - (α + dA + μ) * a' = 0 ∧ α * a' - (dI + μ) * i' = 0 ∧
+        dA * a' + dI * i' + ν * s' - (γ + μ) * r' = 0) → s' = s ∧ a' = a ∧ i' = i ∧ r' = r) ∧
+      -- stable
+      (∀ ε > 0, ∃ η > 0, ∀ S A I R : ℝ → ℝ, Sys βA βI α dA dI γ ν μ S A I R →
+        Gam (S 0) (A 0) (I 0) (R 0) →
+        |S 0 - s| < η → |A 0 - a| < η → |I 0 - i| < η → |R 0 - r| < η → ∀ t, 0 ≤ t →
+          |S t - s| < ε ∧ |A t - a| < ε ∧ |I t - i| < ε ∧ |R t - r| < ε) ∧
+      -- attracts every solution that starts in Γ̄ with infection, in particular every one that
+      -- starts in the interior
+      ∀ S A I R : ℝ → ℝ, Sys βA βI α dA dI γ ν μ S A I R → Gam (S 0) (A 0) (I 0) (R 0) →
+        (0 < A 0 ∨ (0 < I 0 ∧ 0 < βI)) →
+        Tendsto S atTop (𝓝 s) ∧ Tendsto A atTop (𝓝 a) ∧ Tendsto I atTop (𝓝 i) ∧
+          Tendsto R atTop (𝓝 r))
+
+open SIRS.VaccinatedStages
+
+section
+variable {βA βI α dA dI γ ν μ : ℝ} {S A I R : ℝ → ℝ}
+
+/-- The sum of the fractions stays `1`. -/
+theorem sum_one (h : Sys βA βI α dA dI γ ν μ S A I R) (h0 : S 0 + A 0 + I 0 + R 0 = 1) :
+    ∀ t, 0 ≤ t → S t + A t + I t + R t = 1 := by
+  intro t ht
+  let g : ℝ → ℝ := fun t => (S t + A t + I t + R t - 1) * Real.exp (μ * t)
+  have hg : ∀ x ∈ Ici (0 : ℝ), HasDerivWithinAt g 0 (Ici 0) x := fun x hx => by
+    obtain ⟨h1, h2, h3, h4⟩ := h x hx
+    have he : HasDerivWithinAt (fun t => Real.exp (μ * t)) (Real.exp (μ * x) * μ) (Ici 0) x := by
+      simpa using ((hasDerivAt_id x).const_mul μ).exp.hasDerivWithinAt
+    exact ((((h1.add h2).add h3).add h4).sub_const 1 |>.mul he).congr_deriv (by
+      simp only [Pi.add_apply]; ring)
+  have h1 := (convex_Ici (0 : ℝ)).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (f := g)
+    (fun x hx => (hg x hx).differentiableWithinAt)
+    (fun x hx => by
+      have := (hg x hx).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici 0 x hx)
+      rw [this]; ext; simp)
+    (show (0 : ℝ) ∈ Ici 0 from le_refl (0 : ℝ)) (show t ∈ Ici 0 from ht)
+  have h2 : g 0 = 0 := by simp [g, h0]
+  rw [h2] at h1
+  have h3 := (mul_eq_zero.1 h1.symm).resolve_right (Real.exp_pos _).ne'
+  linarith
+
+/-- Translation of a solution of the four equations. -/
+theorem toSolves (h : Sys βA βI α dA dI γ ν μ S A I R) (h0 : S 0 + A 0 + I 0 + R 0 = 1) :
+    SIRS.Solves (Params.field ⟨βA, βI, α, dA, dI, γ, ν, μ⟩) fun t => (A t, I t, R t) := by
+  intro t ht
+  obtain ⟨-, h2, h3, h4⟩ := h t ht
+  have hs : S t = 1 - A t - I t - R t := by linarith [sum_one h h0 t ht]
+  refine (h2.prodMk (h3.prodMk h4)).congr_deriv ?_
+  simp only [Params.field, Params.newInfections, State.x, State.a, State.y, State.z, hs]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> ring
+
+theorem ofSolves {u : ℝ → State} (h : SIRS.Solves (Params.field ⟨βA, βI, α, dA, dI, γ, ν, μ⟩) u) :
+    Sys βA βI α dA dI γ ν μ (fun t => (u t).x) (fun t => (u t).a) (fun t => (u t).y)
+      fun t => (u t).z := by
+  intro t ht
+  have h1 := h t ht
+  obtain ⟨f, hf⟩ : ∃ f, f = Params.field ⟨βA, βI, α, dA, dI, γ, ν, μ⟩ (u t) := ⟨_, rfl⟩
+  rw [← hf] at h1
+  have ha : HasDerivWithinAt (fun t => (u t).1) f.1 (Ici 0) t := h1.fst
+  have hy : HasDerivWithinAt (fun t => (u t).2.1) f.2.1 (Ici 0) t := h1.snd.fst
+  have hz : HasDerivWithinAt (fun t => (u t).2.2) f.2.2 (Ici 0) t := h1.snd.snd
+  refine ⟨(((ha.const_sub 1).sub hy).sub hz).congr_deriv ?_, ha.congr_deriv ?_, hy.congr_deriv ?_,
+    hz.congr_deriv ?_⟩ <;>
+  simp only [hf, Params.field, Params.newInfections, State.x, State.a, State.y, State.z] <;> ring
+end
+
+theorem klartext : Klartext := by
+  intro βA βI α dA dI γ ν μ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  obtain ⟨P, hPdef⟩ : ∃ P : Params, P = ⟨βA, βI, α, dA, dI, γ, ν, μ⟩ := ⟨_, rfl⟩
+  have hP : P.Valid := by subst hPdef; exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  obtain ⟨hsol, hend⟩ := conjectureOfSlowSecondStage P hP (by subst hPdef; exact h10)
+  refine ⟨fun s a i r hG => ?_, fun hR => ?_⟩
+  · obtain ⟨g1, g2, g3, g4, g5⟩ := hG
+    have hx : State.x (a, i, r) = s := by simp only [State.x, State.a, State.y, State.z]; linarith
+    obtain ⟨u, hu0, hu, hadm, huni⟩ := hsol (a, i, r) ⟨by rw [hx]; exact g1, g2, g3, g4⟩
+    subst hPdef
+    refine ⟨fun t => (u t).x, fun t => (u t).a, fun t => (u t).y, fun t => (u t).z,
+      ⟨by simp only [hu0, hx], by simp only [hu0]; rfl, by simp only [hu0]; rfl,
+        by simp only [hu0]; rfl⟩, ofSolves hu, fun t ht => ?_, ?_⟩
+    · obtain ⟨a1, a2, a3, a4⟩ := hadm t ht
+      exact ⟨a1, a2, a3, a4, by simp only [State.x]; ring⟩
+    · rintro S' A' I' R' ⟨b1, b2, b3, b4⟩ hS t ht
+      have hsum : S' 0 + A' 0 + I' 0 + R' 0 = 1 := by rw [b1, b2, b3, b4]; exact g5
+      have h := huni _ (by simp only [b2, b3, b4]) (toSolves hS hsum) t ht
+      have hs := sum_one hS hsum t ht
+      simp only [← h, State.x, State.a, State.y, State.z]
+      exact ⟨by linarith, trivial, trivial, trivial⟩
+  · have hR' : 1 < P.R0 := by
+      refine hR.trans_eq ?_
+      subst hPdef
+      have e1 : dI + μ ≠ 0 := h9.ne'
+      have e2 : α + dA + μ ≠ 0 := by positivity
+      have e3 : ν + γ + μ ≠ 0 := by positivity
+      have e4 : γ + μ + ν ≠ 0 := by positivity
+      simp only [Params.R0, Params.x₀]
+      field_simp
+      ring
+    obtain ⟨e, he, hinf, hfe, huni, hst, hconv⟩ := hend hR'
+    subst hPdef
+    -- equilibrium equations
+    have E1 : (e.x * (βA * e.a + βI * e.y)) - (α + dA + μ) * e.a = 0 :=
+      congrArg (fun s : State => s.1) hfe
+    have E2 : α * e.a - (dI + μ) * e.y = 0 := congrArg (fun s : State => s.2.1) hfe
+    have E3 : dA * e.a + dI * e.y + ν * e.x - (γ + μ) * e.z = 0 :=
+      congrArg (fun s : State => s.2.2) hfe
+    have Es : e.x = 1 - e.a - e.y - e.z := rfl
+    obtain ⟨p1, p2, p3, p4⟩ := he
+    have pa : 0 < e.a := by
+      refine lt_of_le_of_ne p2 fun h => ?_
+      rcases hinf with h' | ⟨h', -⟩
+      · exact h' h.symm
+      · rw [← h] at E2
+        exact h' ((mul_eq_zero.1 (by linarith : (dI + μ) * e.y = 0)).resolve_left h9.ne')
+    have py : 0 < e.y := by
+      refine lt_of_le_of_ne p3 fun h => ?_
+      rw [← h] at E2
+      linarith [mul_pos h3 pa]
+    have px : 0 < e.x := by
+      refine lt_of_le_of_ne p1 fun h => ?_
+      rw [← h] at E1
+      have : 0 < (α + dA + μ) * e.a := by positivity
+      linarith
+    refine ⟨e.x, e.a, e.y, e.z, ⟨p1, p2, p3, p4, by rw [Es]; ring⟩, px, pa, py, ?_,
+      ⟨?_, by linarith, E2, E3⟩, ?_, ?_, ?_⟩
+    · intro h
+      refine lt_of_le_of_ne p4 fun hz => ?_
+      rw [← hz] at E3
+      have q1 := mul_nonneg h4 p2
+      have q2 := mul_nonneg h5 p3
+      have q3 := mul_nonneg h7 p1
+      rcases h with h | h
+      · linarith [mul_pos h pa]
+      · linarith [mul_pos h px]
+    · rw [Es] at E1 E3 ⊢
+      linear_combination -E1 - E2 - E3
+    · rintro s a i r ⟨g1, g2, g3, g4, g5⟩ hne ⟨-, f2, f3, f4⟩
+      have hs : s = 1 - a - i - r := by linarith
+      have ha : a ≠ 0 := by
+        rintro rfl
+        rcases hne with h | h
+        · exact h rfl
+        · exact h ((mul_eq_zero.1 (by linarith : (dI + μ) * i = 0)).resolve_left h9.ne')
+      have h := huni (a, i, r) ⟨by simpa only [State.x, State.a, State.y, State.z, ← hs] using g1,
+        g2, g3, g4⟩ (Or.inl ha) (by
+          subst hs
+          simp only [Params.field, Params.newInfections, State.x, State.a, State.y, State.z]
+          refine Prod.ext ?_ (Prod.ext ?_ ?_)
+          · change _ = (0 : ℝ); linarith
+          · change _ = (0 : ℝ); linarith
+          · change _ = (0 : ℝ); linarith)
+      rw [← h]
+      exact ⟨hs, rfl, rfl, rfl⟩
+    · intro ε hε
+      obtain ⟨η, hη, H⟩ := hst (ε / 3) (by positivity)
+      refine ⟨η, hη, fun S A I R hS hG d1 d2 d3 d4 t ht => ?_⟩
+      obtain ⟨g1, g2, g3, g4, g5⟩ := hG
+      have hd := H _ (toSolves hS g5) ⟨by
+          simp only [State.x, State.a, State.y, State.z]; linarith, g2, g3, g4⟩ (by
+        rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, Real.dist_eq, Real.dist_eq,
+          Real.dist_eq]
+        exact ⟨d2, d3, d4⟩) t ht
+      rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, Real.dist_eq, Real.dist_eq,
+        Real.dist_eq] at hd
+      obtain ⟨k1, k2, k3⟩ := hd
+      change |A t - e.a| < ε / 3 at k1
+      change |I t - e.y| < ε / 3 at k2
+      change |R t - e.z| < ε / 3 at k3
+      refine ⟨?_, by linarith, by linarith, by linarith⟩
+      have hs := sum_one hS g5 t ht
+      have : S t - e.x = -((A t - e.a) + (I t - e.y) + (R t - e.z)) := by rw [Es]; linarith
+      rw [this, abs_neg]
+      linarith [abs_add_three (A t - e.a) (I t - e.y) (R t - e.z)]
+    · intro S A I R hS hG hI
+      obtain ⟨g1, g2, g3, g4, g5⟩ := hG
+      have h := hconv _ (toSolves hS g5) ⟨by
+          simp only [State.x, State.a, State.y, State.z]; linarith, g2, g3, g4⟩ (by
+        rcases hI with h | ⟨h, hβ⟩
+        · exact Or.inl h.ne'
+        · exact Or.inr ⟨h.ne', hβ⟩)
+      have t1 : Tendsto A atTop (𝓝 e.a) := (continuous_fst.tendsto e).comp h
+      have t2 : Tendsto I atTop (𝓝 e.y) := ((continuous_fst.comp continuous_snd).tendsto e).comp h
+      have t3 : Tendsto R atTop (𝓝 e.z) := ((continuous_snd.comp continuous_snd).tendsto e).comp h
+      refine ⟨?_, t1, t2, t3⟩
+      have t0 := ((t1.const_sub 1).sub t2).sub t3
+      rw [← Es] at t0
+      refine t0.congr' ?_
+      filter_upwards [eventually_ge_atTop 0] with t ht
+      linarith [sum_one hS g5 t ht]
+
+/-- The hypotheses can be satisfied outside Theorem 12 (`βA = βI`, `dA = dI`) and Theorem 14
+(`βA < dI`) of the paper: `βA = 3`, `βI = 5`, `α = 1`, `dA = 2`, `dI = 1`, `γ = 1/10`, `ν = 1/10`,
+`μ = 1/50`. -/
+theorem satisfiable : ∃ βA βI α dA dI γ ν μ : ℝ, 0 ≤ βA ∧ 0 ≤ βI ∧ 0 < α ∧ 0 ≤ dA ∧ 0 ≤ dI ∧ 0 < γ ∧
+    0 ≤ ν ∧ 0 ≤ μ ∧ 0 < dI + μ ∧ dI ≤ dA ∧ ¬ βA < dI ∧ βA ≠ βI ∧ dA ≠ dI ∧
+    1 < (βA + α * βI / (dI + μ)) * ((γ + μ) / ((α + dA + μ) * (ν + γ + μ))) :=
+  ⟨3, 5, 1, 2, 1, 1 / 10, 1 / 10, 1 / 50, by norm_num⟩
+
+#print axioms satisfiable
+#print axioms klartext
+#print axioms SIRS.VaccinatedStages.conjectureOfSlowSecondStage
+#print axioms SIRS.VaccinatedStages.slowVaccination_stable
+#print axioms SIRS.VaccinatedStages.fastVaccination_stable
