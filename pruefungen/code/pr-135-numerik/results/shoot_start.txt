@@ -1,0 +1,30 @@
+largest entry at the edge of the influence window: 1.16e-57
+ 0 double residual  2.303e-13  step   1.122e-9  damping 1.0  period 1.000000000003617840625701618
+ 1 quad   residual  6.793e-15  step  1.385e-10  damping 1.0  period 1.000000000004051038649383041
+ 2 quad   residual  2.338e-19  step  5.035e-19  damping 1.0  period 1.000000000004051038651248784
+ 3 quad   residual   1.35e-27  step  1.182e-26  damping 1.0  period 1.000000000004051038651248784
+ 4 quad   residual  4.487e-33  step  1.449e-28  damping 1.0  period 1.000000000004051038651248784
+residual with finer steps and higher order: 7.294e-33
+1-norm bound of the inverse Newton matrix (max row sum): 1.511e+07
+x_M/equilibrium: min 0.97473540213933564791  max 2.3882480644028599443
+y_M/equilibrium: min 0.10255244915806795521  max 1.5033414865124562075
+z_M/equilibrium: min 0.10251794177891144035  max 1.5033400191460577132
+x_C/equilibrium: min 0.98333333355376014775  max 1.0185145169553308219
+y_C/equilibrium: min 0.10094155595792180046  max 1.5044552352531847293
+z_C/equilibrium: min 0.1436495667284867928  max 1.5037901969294180315
+largest difference to the given start values (relative to equilibrium): 1.261e-9
+largest entry at the edge of the influence window: 1.16e-57
+Floquet multipliers over one period, sorted by size:
+   |mu| = 1.1779628870   mu = -0.41706837 -1.10165809i   rate per period +0.163787
+   |mu| = 1.1779628870   mu = -0.41706837 +1.10165809i   rate per period +0.163787
+   |mu| = 1.0000000000   mu = +1.00000000 +0.00000000i   rate per period -0.000000
+   |mu| = 0.9131891621   mu = +0.91318916 +0.00000000i   rate per period -0.090812
+   |mu| = 0.9131891560   mu = +0.91318893 -0.00064874i   rate per period -0.090812
+   |mu| = 0.9131891560   mu = +0.91318893 +0.00064874i   rate per period -0.090812
+   |mu| = 0.9131891378   mu = +0.91318822 -0.00129757i   rate per period -0.090812
+   |mu| = 0.9131891378   mu = +0.91318822 +0.00129757i   rate per period -0.090812
+   |mu| = 0.9131891074   mu = +0.91318703 +0.00194655i   rate per period -0.090812
+   |mu| = 0.9131891074   mu = +0.91318703 -0.00194655i   rate per period -0.090812
+   |mu| = 0.9131890649   mu = +0.91318538 -0.00259577i   rate per period -0.090812
+   |mu| = 0.9131890649   mu = +0.91318538 +0.00259577i   rate per period -0.090812
+multipliers with |mu| > 1 + 1e-6: 2

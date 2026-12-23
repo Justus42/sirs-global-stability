@@ -1,0 +1,12 @@
+all rates positive: True
+R0 = 29.726730043878653  stated 29.726730043878653
+1/(x_M* x_C*) - R0^2 = 7.9655e-59
+M: x*, y*, z* = 0.99995487955377606 53.85042075836728 50.02381061778019  F* = 562205.52991441903
+   largest residual 3.54e-52  relative difference to the stated values 1.67e-15
+   left/right side: {'K': '2.30215e+6', 'Z': '1.15108e+6', 'B': '22.5607'}  satisfied: []
+C: x*, y*, z* = 0.0011316843695218571 4.9198203020231874e-8 1.0270296869406725e-6  F* = 0.18150461641077515
+   largest residual 1.29e-61  relative difference to the stated values 1.66e-15
+   left/right side: {'K': '2.05642e-6', 'Z': '1.02821e-6', 'B': '0.998442'}  satisfied: ['K', 'Z', 'B']
+start: rows 400  smallest value 4.96614e-9  largest total population M 157.15826
+equilibrium: largest real parts (mode k): [('-0.076745083', 2), ('-0.076954761', 3), ('-0.078584064', 4), ('-0.080427784', 1)]
+equilibrium linearly stable: True
