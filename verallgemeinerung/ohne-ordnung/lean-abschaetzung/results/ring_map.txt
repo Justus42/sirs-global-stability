@@ -1,0 +1,6 @@
+residual of the fixed point equation  7.4e-12
+growth per period (Floquet), absolute values: [4.494 1.257 1.257 1.   ]
+norm of the inverse                   2980
+entries of V above 1e-9 per column    25
+Gronwall factor over one step         4.6
+change of V per unit distance: sampled 2.3, crude bound 150

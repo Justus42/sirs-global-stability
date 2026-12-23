@@ -1,0 +1,3 @@
+N 251  residual 7.5e-14  period 1.000000000000  max|ln phi - stored| 0.0e+00  ln phi in [-2.2937, 0.4084]
+N 351  residual 1.6e-13  period 1.000000000000  max|ln phi - stored| 0.0e+00  ln phi in [-2.2937, 0.4084]
+N 501  residual 2.4e-13  period 1.000000000000  max|ln phi - stored| 0.0e+00  ln phi in [-2.2937, 0.4084]

@@ -1,0 +1,11 @@
+n 176.17 m 22.515 c 0.9986 lnphi -3.21..0.44
+sing [0.10451312 0.08314104 0.00035113]
+best dn/dw (w = share of input):
+M from M min 116.4 at shift 0.9 pairs; max 87875.0 at 115.8
+M from C min -15.9 at shift 0.9 pairs; max 89875.9 at 105.7
+C from M min -0.0 at shift 0.0 pairs; max 84145.7 at 114.1
+C from C min -12.9 at shift 175.7 pairs; max 86166.1 at 103.9
+input of M [1526.  1696.  1656.6 1696.4 1409.4 1077.3  753.3  445.5  311.8  259.4
+  214.2  201.4  135.9   83.4   48.5   14.5    7.   269.8 1546.6] sum of negatives 0.0
+input of C [ 802.1 2015.3 1644.4 1590.7 1530.1 1415.6  737.   426.2  321.5  267.6
+  270.9  204.9  144.8  110.    68.    15.8    4.3  305.1 1538.8] sum of negatives 0.0

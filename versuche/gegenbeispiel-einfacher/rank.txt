@@ -1,0 +1,11 @@
+n 200 m 39.9 c 0.569 ln phi -2.55..0.42 |inverse|_inf 564
+  w 0.5 q 61 defect 1.63e+02 rho 0.04 interp.err of solution 3.2e-03
+  w 0.5 q 121 defect 8.53e+01 rho 0.04 interp.err of solution 1.4e-05
+  w 0.5 q 241 defect 2.14e+00 rho 0.02 interp.err of solution 3.0e-13
+  w 0.5 q 301 defect 1.38e+00 rho 0.02 interp.err of solution 1.7e-13
+  w 0.5 q 351 defect 1.21e+00 rho 0.02 interp.err of solution 2.4e-13
+  w 0.8 q 61 defect 1.79e+02 rho 0.04 interp.err of solution 1.3e-04
+  w 0.8 q 121 defect 7.77e+01 rho 0.04 interp.err of solution 2.3e-08
+  w 0.8 q 241 defect 2.30e+01 rho 0.04 interp.err of solution 2.2e-13
+  w 0.8 q 301 defect 1.41e+01 rho 0.04 interp.err of solution 2.8e-13
+  w 0.8 q 351 defect 7.16e+00 rho 0.04 interp.err of solution 2.2e-13

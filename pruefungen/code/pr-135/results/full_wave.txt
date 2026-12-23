@@ -1,0 +1,3 @@
+eps 1e-05: 5 steps, last step 4.3e-10, residual before it 4.3e-11, period 0.992619602, max|phi-phi0| 4.592e-02 (= 4.59e+03 eps), phi in [0.0756, 1.5192], all positive True
+eps 1e-06: 4 steps, last step 1.4e-11, residual before it 2.3e-15, period 0.999464514, max|phi-phi0| 3.784e-03 (= 3.78e+03 eps), phi in [0.0781, 1.5170], all positive True
+eps 1e-07: 3 steps, last step 9.0e-12, residual before it 6.8e-13, period 0.999989588, max|phi-phi0| 3.733e-04 (= 3.73e+03 eps), phi in [0.0783, 1.5168], all positive True

@@ -1,0 +1,5 @@
+given_1024: shift -5.088e-07, period difference 1.7e-10, largest differences x_M y_M z_M x_C y_C z_C: 1.1e-04 4.2e-06 3.9e-06 2.5e-09 2.8e-06 7.5e-07
+given_2048: shift -4.949e-07, period difference 3.8e-17, largest differences x_M y_M z_M x_C y_C z_C: 1.4e-09 3.3e-11 3.0e-11 6.2e-15 1.7e-11 2.1e-12
+given_4096: shift -4.949e-07, period difference 1.0e-16, largest differences x_M y_M z_M x_C y_C z_C: 2.7e-15 7.4e-16 7.5e-16 2.0e-17 7.3e-16 3.2e-16
+cosine_1024: shift +3.547e-01, period difference 1.1e-09, largest differences x_M y_M z_M x_C y_C z_C: 1.4e-04 4.9e-06 4.4e-06 4.9e-10 4.8e-06 1.7e-07
+cosine_2048: shift +3.547e-01, period difference 2.9e-17, largest differences x_M y_M z_M x_C y_C z_C: 2.4e-09 5.6e-11 3.2e-11 4.8e-15 1.3e-11 1.8e-12

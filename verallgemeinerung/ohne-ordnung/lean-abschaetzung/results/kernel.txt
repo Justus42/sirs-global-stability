@@ -1,0 +1,74 @@
+row sums of |1 - A D|: true 0.016, certified 0.196
+row sums of |1 - A D|: true 0.016, certified 0.196
+checks 5586
+checks 6414
+checks 7170
+checks 7508
+checks 7508
+== Matrix: 2171731 bytes
+lean:
+'ok0' depends on axioms: [propext, Classical.choice]
+exit code 0, 8.3 s, 655 MB
+nanoda:
+Checked 695 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+exit code 0, 0.7 s, 45 MB
+con-ron:
+con-ron: accepted 577 declarations (--verified)
+exit code 0, 0.6 s, 84 MB
+== Var0: 794195 bytes
+lean:
+'okV' depends on axioms: [propext, Classical.choice]
+exit code 0, 9.7 s, 1642 MB
+nanoda:
+Checked 487 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+exit code 0, 11.3 s, 1107 MB
+con-ron:
+con-ron: accepted 397 declarations (--verified)
+exit code 0, 6.4 s, 844 MB
+== Var1: 917567 bytes
+lean:
+'okV' depends on axioms: [propext, Classical.choice]
+exit code 0, 11.4 s, 1820 MB
+nanoda:
+Checked 487 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+exit code 0, 12.6 s, 1163 MB
+con-ron:
+con-ron: accepted 397 declarations (--verified)
+exit code 0, 7.2 s, 1010 MB
+== Var2: 1030211 bytes
+lean:
+'okV' depends on axioms: [propext, Classical.choice]
+exit code 0, 12.5 s, 1991 MB
+nanoda:
+Checked 487 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+exit code 0, 13.8 s, 1274 MB
+con-ron:
+con-ron: accepted 397 declarations (--verified)
+exit code 0, 7.9 s, 1185 MB
+== Var3: 1080573 bytes
+lean:
+'okV' depends on axioms: [propext, Classical.choice]
+exit code 0, 13.6 s, 2083 MB
+nanoda:
+Checked 487 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+exit code 0, 14.4 s, 1325 MB
+con-ron:
+con-ron: accepted 397 declarations (--verified)
+exit code 0, 8.5 s, 1211 MB
+== MatrixBad: 2171731 bytes
+lean:
+MatrixBad.lean:871:40: error: Tactic `decide` proved that the proposition
+MatrixBad.lean:881:42: error: Tactic `decide` proved that the proposition
+MatrixBad.lean:884:42: error: Tactic `decide` proved that the proposition
+'ok0' depends on axioms: [propext, Classical.choice]
+exit code 1, 8.5 s, 676 MB
+== VarBad: 1080573 bytes
+lean:
+VarBad.lean:675:44: error: Tactic `decide` proved that the proposition
+'okV' depends on axioms: [propext, sorryAx, Classical.choice]
+exit code 1, 3.1 s, 480 MB

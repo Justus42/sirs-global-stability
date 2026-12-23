@@ -1,0 +1,29 @@
+{'muS': 12459.5, 'muI': 0.00521983, 'muR': 0.00561912, 'gamma': 10439.7, 'delta': 11238.2, 'xs': 0.999955, 'ys': 53.8504, 'zs': 50.0238, 'F': 562206.0}
+{'muS': 0.000205494, 'muI': 2087.53, 'muR': 99.8593, 'gamma': 2087.53, 'delta': 0.140734, 'xs': 0.00113168, 'ys': 4.91982e-08, 'zs': 1.02703e-06, 'F': 0.181505}
+R0 = 29.726730043878653
+initial rhs vs travelling: max |dy2/dt|/y2 392.14877200560517
+t 0.0000  ln(y/y*) min -2.2703 max 0.4043  H 0.17848 phase -0.3761 min(x,y,z)/eq 0.1033  0s
+t 0.1667  ln(y/y*) min -2.2655 max 0.4048  H 0.17717 phase 0.4583 min(x,y,z)/eq 0.1038  24s
+t 0.3333  ln(y/y*) min -2.2548 max 0.4052  H 0.17555 phase 0.2927 min(x,y,z)/eq 0.1049  50s
+t 0.5000  ln(y/y*) min -2.2443 max 0.4059  H 0.17442 phase 0.1275 min(x,y,z)/eq 0.1060  68s
+t 0.6666  ln(y/y*) min -2.2443 max 0.4082  H 0.17393 phase -0.0373 min(x,y,z)/eq 0.1060  84s
+t 0.8333  ln(y/y*) min -2.2406 max 0.4070  H 0.17372 phase -0.2020 min(x,y,z)/eq 0.1064  105s
+t 0.9999  ln(y/y*) min -2.2402 max 0.4064  H 0.17381 phase -0.3670 min(x,y,z)/eq 0.1064  133s
+t 1.1665  ln(y/y*) min -2.2556 max 0.4056  H 0.17531 phase 0.4676 min(x,y,z)/eq 0.1048  169s
+t 1.3332  ln(y/y*) min -2.2564 max 0.4054  H 0.17634 phase 0.3022 min(x,y,z)/eq 0.1047  193s
+t 1.4999  ln(y/y*) min -2.2569 max 0.4056  H 0.17622 phase 0.1367 min(x,y,z)/eq 0.1047  219s
+t 1.6665  ln(y/y*) min -2.2532 max 0.4055  H 0.17551 phase -0.0289 min(x,y,z)/eq 0.1051  247s
+t 1.8332  ln(y/y*) min -2.2485 max 0.4072  H 0.17482 phase -0.1942 min(x,y,z)/eq 0.1056  279s
+t 1.9998  ln(y/y*) min -2.2452 max 0.4079  H 0.17444 phase -0.3591 min(x,y,z)/eq 0.1059  305s
+t 2.1665  ln(y/y*) min -2.2383 max 0.4079  H 0.17385 phase 0.4761 min(x,y,z)/eq 0.1066  335s
+t 2.3331  ln(y/y*) min -2.2440 max 0.4073  H 0.17425 phase 0.3110 min(x,y,z)/eq 0.1060  366s
+t 2.4998  ln(y/y*) min -2.2563 max 0.4063  H 0.17577 phase 0.1457 min(x,y,z)/eq 0.1047  396s
+t 2.6664  ln(y/y*) min -2.2640 max 0.4060  H 0.17705 phase -0.0198 min(x,y,z)/eq 0.1039  428s
+t 2.8331  ln(y/y*) min -2.2675 max 0.4051  H 0.17754 phase -0.1857 min(x,y,z)/eq 0.1036  456s
+t 2.9997  ln(y/y*) min -2.2614 max 0.4054  H 0.17721 phase -0.3516 min(x,y,z)/eq 0.1042  483s
+t 3.1663  ln(y/y*) min -2.2582 max 0.4068  H 0.17672 phase 0.4826 min(x,y,z)/eq 0.1045  504s
+t 3.3330  ln(y/y*) min -2.2503 max 0.4078  H 0.17576 phase 0.3174 min(x,y,z)/eq 0.1054  524s
+t 3.4997  ln(y/y*) min -2.2430 max 0.4084  H 0.17463 phase 0.1523 min(x,y,z)/eq 0.1061  541s
+t 3.6663  ln(y/y*) min -2.2493 max 0.4080  H 0.17477 phase -0.0128 min(x,y,z)/eq 0.1055  558s
+t 3.8330  ln(y/y*) min -2.2565 max 0.4075  H 0.17595 phase -0.1781 min(x,y,z)/eq 0.1047  580s
+t 3.9996  ln(y/y*) min -2.2687 max 0.4067  H 0.17746 phase -0.3437 min(x,y,z)/eq 0.1034  597s
