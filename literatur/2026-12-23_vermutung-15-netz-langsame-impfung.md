@@ -109,7 +109,8 @@ Verglichen mit `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, Commit `ab6
 | Teile davon | **Bekannt:** ohne Immunitätsverlust bei gleichen Raten in allen Gruppen, und κ = γ unter zwei Bedingungen (Ottaviano, Sensi, Sottile 2023, Theorem 14 und 15) |
 | SEIRS in Gruppen (κ = 0, erstes Stadium nicht ansteckend) | **Weiter nicht entscheidbar.** Unser Satz enthält diesen Fall jetzt für alle Raten. Er überschneidet sich also mit Fan u. a. 2018 (mit Impfung) und Thieme 1983 (ohne), deren Bedingungen ich nicht kenne |
 | Ein allgemeinerer Satz, der unseren enthält | **Nicht gefunden.** Die allgemeinen Sätze in 8.2 schließen die Rückkehr der Genesenen zu den Empfänglichen aus oder stellen Bedingungen |
-| Arbeitet jemand daran? | **An einer Stadt (Vermutung 15): ja, erkennbar**, siehe 8.3. **An vielen Städten: niemand gefunden** |
+| Vermutung 15 für eine Stadt | **Andere haben sie öffentlich vor uns bewiesen**, nach eigener Angabe vollständig in Lean, ab 15.12.2026, siehe 8.3. Unabhängig geprüft ist das nicht |
+| Arbeitet jemand an vielen Städten? | **Niemand gefunden** |
 
 ### 8.2 Allgemeinere Modelle
 
@@ -125,44 +126,55 @@ Eine Grenze für noch allgemeinere Sätze: Hängt der Verlust der Immunität von
 
 Ohne Bezug zum Hauptfall: Akuno u. a. 2023, SEIRS in mehreren Orten [A, Suchauszug]. Das gelesene Stück nennt globale Stabilität nur ohne Infizierte (R0 ≤ 1), der Rest war abgeschnitten.
 
-### 8.3 Andere arbeiten an Vermutung 15 für eine Stadt
+### 8.3 Vermutung 15 für eine Stadt: frühere Beweise von anderen
 
-Im öffentlichen GitHub-Repo `lefttosolve-bio/left-to-solve-biology` steht Vermutung 15 als Aufgabe `sairs-global-stability-conjecture`. **Alles hier stammt aus Suchauszügen vom 23.12.2026.** Die Seiten selbst habe ich nicht gelesen, die Aussagen dort nicht geprüft.
+Im öffentlichen GitHub-Repo [`lefttosolve-bio/left-to-solve-biology`](https://github.com/lefttosolve-bio/left-to-solve-biology) steht Vermutung 15 als Aufgabe `sairs-global-stability-conjecture`. Drei Konten legen dort oder in ihren Forks je einen **vollständigen Lean-Beweis für alle Raten** vor. Quelltexte per git gelesen, nur lesend, in der Nacht zum 24.12.2026 [T].
 
-| Pull Request | Konto | Inhalt laut Auszug |
-|---|---|---|
-| 200 | bigdegenenergy | Lyapunov-Nachweis, offenbar auf einem Parameterkasten mit β_A > δ_I und R0 > 1. Stand „needs_review“ |
-| 201 | LostBee, 11.12.2026 | Nachweis auf 584 Parameterkästen |
-| 813 | keiichisince1986-bot | Beweis für zwei Teilbereiche, t ≤ 1 und R0 ≤ 7/4 (t ist dort definiert, mir nicht bekannt) |
-| 989 | unbekannt | nur die Aussage in Lean |
-| 1133 | 0thomas | nur die Aussage in Lean, mit einem `sorry`. **Der volle Beweis ist laut Auszug für später geplant** |
-| 1179 | 0thomas | Nachweis auf drei Parameterkästen, als Teilfortschritt bezeichnet |
+| Konto | Datum (Commit, deutsche Zeit) | Voraussetzungen, dazu R0 > 1 | Fundstelle |
+|---|---|---|---|
+| CaseyRDolan, allgemeiner Beweis von Hand | 15.12., 4:55 Uhr | μ, α, β_I > 0, übrige Raten ≥ 0 | [Pull Request 769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769), Commit `66df8ee` |
+| 0thomas, Lean | 15.12., 16:19 Uhr | alle Raten ≥ 0, α > 0, δ_I + μ > 0, γ + μ > 0, β_A + β_I > 0, δ_A + δ_I + ν > 0 | Commit `51fa2e1` im Fork, Aussage in [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
+| bigdog69-lab, Lean | 16.12., 0:12 Uhr | μ, α > 0, übrige Raten ≥ 0 | Commit `59e1e76` im Fork, Aussage in [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
+| CaseyRDolan, Lean | 16.12., 5:55 Uhr, erweitert am 16.12., 23:25 Uhr | alle Raten ≥ 0, α > 0, δ_I + μ > 0 | 769, Commits `1efa156` und `e24d06d`, Endsatz `SAIRS.global_result` |
 
-Einen beanspruchten vollständigen Beweis kenne ich dort nicht. Ausschließen kann ich ihn nicht: Suchauszüge sind unvollständig und können veraltet sein. Von mehreren Städten ist in keinem Auszug die Rede.
+**Aussage** jeweils: ein eindeutiges Gleichgewicht mit Infizierten, es gibt zu jedem Start einen Verlauf, jeder läuft dorthin, und das Gleichgewicht ist stabil gegen kleine Störungen. 0thomas und bigdog69-lab starten im Inneren (alle vier Anteile positiv). CaseyRDolan erlaubt auch den Rand mit A + I > 0, bei β_I = 0 mit A > 0. Eine Bedingung zwischen β_A und δ_I gibt es nirgends.
 
-Außerdem, ebenfalls nur aus Auszügen:
+**Was ich geprüft habe:** Die Beweisdateien (3143, 3835 und 4591 Zeilen) enthalten kein `sorry`, kein `axiom` und kein `native_decide`. Die `sorry` in 989 und 1133 stehen nur in den Dateien mit der Aussage, das verlangt das Repo so.
+**Was ich nicht geprüft habe:** Ich habe nichts übersetzt und keinen Beweis nachgerechnet. Dass Lean die Dateien annimmt, steht in den mitgelieferten Protokollen von CaseyRDolan und bigdog69-lab und im Begleittext von 0thomas. Eine Entscheidung der Betreiber habe ich nicht gesehen. Commit-Daten setzen die Autoren selbst.
 
-- `facebookresearch/atlas-lean`, Pull Requests 33137 (eine Bevölkerung) und 41738 (mehrere Gruppen): formulieren die veröffentlichten Sätze, ohne Beweis.
-- `sntntHb/hlth-20760-sir-ph-epidemic-lean4`: beansprucht in Lean die **lokale** Stabilität für ein verwandtes Modell (Avram, Adenane, Halanay 2022). Das ist weniger als globale Stabilität.
+**Verhältnis der drei:** 0thomas und bigdog69-lab schreiben, dass sie auf dem Beweis in 769 aufbauen. 769 stützt sich auf Teilergebnisse in 389, 442, 563 und Notizen von keiichisince1986-bot (813 bis 815). Weitere Pull Requests dort decken nur Parameterkästen oder Teilbereiche ab, etwa 200, 201, 1179 und 1222.
+
+**Beweisidee:** vier Fälle nach den Raten, je eine eigene Speicherfunktion. Benutzt wird die augenblickliche Wachstumsrate I'/I als Koordinate und ein Logarithmus, dessen Maßstab von ihr abhängt. Für mehrere Städte ist das nicht formuliert. Ob es sich übertragen ließe, habe ich nicht untersucht.
+
+**Vergleich mit uns:** Die ersten Lean-Commits zu Vermutung 15 in unserem Repo tragen den 23.12.2026 (`9d35adb`). Die fremden Beweise sind also etwa eine Woche älter.
+
+**Keine Netzfassung gefunden:** Durchgesehen sind die Dateinamen in allen 1260 Pull Requests des Repos, dazu im Text alle `.md`- und `.lean`-Dateien der Epidemie-Aufgaben und der hier genannten Forks, nach Stichworten für mehrere Gruppen, Orte und Netze. Eine Aufgabe zu mehreren Gruppen gibt es dort nach den Dateinamen nicht.
+
+Anderswo:
+
+- `facebookresearch/atlas-lean`, Pull Request 41738 (mehrere Gruppen, Datei `MultiGroupSAIRSGlobalStabilityWanted.lean`, Stand 12.12.2026) [T]: formuliert genau die veröffentlichten Sätze, bei Immunitätsverlust also nur κ = γ mit beiden Zusatzbedingungen, und **ohne Beweis**. Die offene Frage steht dort nicht.
+- `facebookresearch/atlas-lean`, Pull Request 33137 (eine Bevölkerung) [A, Suchauszug]: ebenfalls nur Aussagen.
+- `sntntHb/hlth-20760-sir-ph-epidemic-lean4` [A, Suchauszug]: beansprucht in Lean die **lokale** Stabilität für ein verwandtes Modell (Avram, Adenane, Halanay 2022). Das ist weniger als globale Stabilität.
 
 ### 8.4 Vorschlag für den Text
 
 - „In einer begrenzten Suche bis zum 23.12.2026 haben wir keinen solchen Satz für SAIRS mit Impfung und Immunitätsverlust auf Netzen gefunden.“ Nicht „erste Lösung“, nicht „neu“.
 - SEIRS nicht als eigenes neues Ergebnis nennen. Fan u. a. 2018 und Thieme 1983 anführen, mit dem Zusatz, dass ihre Bedingungen nicht nachgelesen sind.
-- Bei Vermutung 15 für eine Stadt offenlegen, dass öffentlich auch andere daran arbeiten.
+- Vermutung 15 für eine Stadt **nicht als Erstes und nicht als offen bis zu uns** darstellen. Die Beweise aus 8.3 nennen, mit Daten und dem Zusatz „von uns nicht geprüft“.
+- Beim Netzsatz sagen, dass der Fall einer Stadt schon anderswo öffentlich bewiesen vorliegt. Neu wäre höchstens die Kopplung mehrerer Städte.
 - Verwandte Arbeiten: zusätzlich Somnic u. a. 2026 und Avram u. a. 2026.
 
 ### 8.5 Suchwege
 
 - **Semantic Scholar:** alle hinterlegten Zitate, nach Titel durchgesehen: arXiv 2109.05122 (69), 2202.02993 (14), Thieme 1983 (32), Earn und McCluskey 2025 (9), Essak und Boukanjime 2023 (7), Fan u. a. 2018 (2), Somnic u. a. 2026 (0). Gegenüber der letzten Suche keine neue Arbeit zu den beiden SAIRS-Arbeiten.
 - **zbMATH:** SAIRS (7 Treffer), SEIAR mit globaler Stabilität (3), Mehrgruppen-SEIRS (1), Infektionsalter mit vorübergehender Immunität (3). Eine fünfte Abfrage zu mehrstufigem SIRS lieferte nichts Verwertbares.
-- **alphaXiv:** 3 Suchen, eine nur ab Juni 2026. **PubMed:** eine Suche ab 2024 ohne Treffer, ein Eintrag abgerufen. **Web:** 23 Suchen, die meisten erweitert.
+- **alphaXiv:** 3 Suchen, eine nur ab Juni 2026. **PubMed:** eine Suche ab 2024 ohne Treffer, ein Eintrag abgerufen. **Web:** 26 Suchen, die meisten erweitert.
 - Unser Satz kam in keiner Anfrage als Behauptung vor.
 
 ### 8.6 Lücken
 
 - **Fan u. a. 2018 und Thieme 1983** weiter nur Abstract und Referat. Durch den stärkeren Satz wiegt diese Lücke schwerer, denn SEIRS ist jetzt ganz enthalten.
 - **Somnic u. a. 2026:** laut Semantic Scholar frei zugänglich, der Abruf wurde in dieser Sitzung aber gesperrt. Im Browser: [tandfonline.com](https://www.tandfonline.com/doi/pdf/10.1080/17513758.2026.2728357).
-- **Das fremde GitHub-Repo** aus 8.3 darf diese Sitzung nicht lesen.
+- **Fremdes GitHub-Repo** aus 8.3: Kommentare und Entscheidungen auf den Seiten der Pull Requests habe ich nicht gelesen, nur die Dateien. Forks anderer Konten sind nicht durchsucht.
 - Die Sperren aus Abschnitt 7 bestehen weiter (Doktorarbeit Trient). MathSciNet, Google Scholar, IEEE Xplore und chinesische Datenbanken wurden wieder nicht durchsucht.
 - Treffer sind meist nur nach Titel und Abstract beurteilt.
