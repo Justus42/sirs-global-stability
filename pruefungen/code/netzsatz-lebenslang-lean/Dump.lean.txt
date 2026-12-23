@@ -1,0 +1,22 @@
+import SIRS
+open Lean Meta
+/-- One line per constant of the project: name, kind, type hash with all bound names erased, and for definitions the value. -/
+def main' : MetaM Unit := do
+  let env ← getEnv
+  let mut out : Array String := #[]
+  for (n, c) in env.constants.toList do
+    unless (`SIRS).isPrefixOf n do continue
+    if n.isInternal then continue
+    let _ := 0
+    let (k, v) := match c with
+      | .thmInfo _ => ("thm", "")
+      | .defnInfo d => ("def", toString d.value.hash)
+      | .inductInfo d => ("ind", toString d.ctors)
+      | .ctorInfo _ => ("ctor", "")
+      | .axiomInfo _ => ("axiom", "")
+      | .opaqueInfo _ => ("opaque", "")
+      | .recInfo _ => ("rec", "")
+      | .quotInfo _ => ("quot", "")
+    out := out.push s!"{k}\t{n}\t{c.type.hash}\t{v}"
+  IO.println (String.intercalate "\n" (out.qsort (· < ·)).toList)
+run_meta main'
