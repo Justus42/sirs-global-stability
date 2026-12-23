@@ -9,5 +9,5 @@
 5. **Weitere Stadttypen im Block.** Das Programm verlor jede Welle, vermutlich durch einen Programmfehler. Gelöscht, **keine Aussage**.
 6. **Beispiel mit 730 Paaren runden.** Die Rechnung landete auf der instabilen Schwesterwelle. Nach jedem Runden muss man die Exponenten neu rechnen.
 7. **Stabilität mit Im σ modulo 2π suchen.** Falsch: Die Imaginärteile zählen bis πn. So waren zuerst instabile Paare übersehen worden.
-8. **Die Welle aus groben Starts treffen.** Gelang nie: Alle 44 Starts, die der Prüfer ohne Kenntnis der Welle wählte, liefen ins Gleichgewicht, ebenso zwei Ausbrüche aus fast gesunder Bevölkerung. Schon nach 30 % Störung der Welle kam sie nur in 2 von 11 Läufen zurück. Wer eine solche Welle sucht, sollte sie als periodische Lösung rechnen statt durch Simulieren.
+8. **Die Welle aus groben Starts treffen.** Gelang nie: Alle 44 Starts, die der Prüfer ohne die genaue Welle wählte, liefen ins Gleichgewicht, ebenso zwei Ausbrüche aus fast gesunder Bevölkerung. Schon nach 30 % Störung der Welle kam sie nur in 2 von 11 Läufen zurück. Wer eine solche Welle sucht, sollte sie als periodische Lösung rechnen statt durch Simulieren.
 9. **Kontrolle mit (Z) mit festem Zeitschritt.** Unbrauchbar, weil die Infektion auf e⁻³⁷¹ einbricht. Mit log y, log z und angepasster Schrittweite läuft sie in unter einer Minute (`pruefungen/code/pr-154/simlog.cpp`).

@@ -14,7 +14,7 @@ Trifft das zu, dann läuft eine offene Menge von Starts gegen die Welle statt in
 **Der Einzugsbereich der Welle ist aber klein.** Das Gleichgewicht ist im selben Netz ebenfalls stabil, und die meisten gerechneten groben Starts laufen dorthin:
 
 - Wird die Welle in allen 1.800 Größen zufällig gestört, kam sie in [P] nach 10 % Störung in allen 11 Läufen zurück, nach 20 % in 4 von 8, nach **30 % nur in 2 von 11**. Sonst lief alles ins Gleichgewicht.
-- Alle 44 groben Starts, die [P] ohne Kenntnis der Welle gewählt hat, liefen ins Gleichgewicht. Dasselbe gilt für beide gerechneten Ausbrüche mit wenigen Infizierten in einer gesunden Bevölkerung.
+- Alle 44 groben Starts, die [P] ohne die genaue Welle gewählt hat, liefen ins Gleichgewicht. Dasselbe gilt für beide gerechneten Ausbrüche mit wenigen Infizierten in einer gesunden Bevölkerung.
 
 Für „fast jeder ist falsch“ genügt eine offene Menge, egal wie klein. In die Welle liefen in den gerechneten Läufen aber nur Starts, die schon bei ihr lagen.
 
