@@ -1,0 +1,6 @@
+'SIRS.VaccinatedNetwork.Review158.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.condE_of_condE''' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.short_not_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.mixed_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.mixed_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.mixed_R0' depends on axioms: [propext, Classical.choice, Quot.sound]

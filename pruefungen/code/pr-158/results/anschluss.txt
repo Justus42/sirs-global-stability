@@ -1,0 +1,5 @@
+'SIRS.VaccinatedNetwork.Review158.no_vaccination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.one_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.endemic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.rates_of_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Review158.one_R0' depends on axioms: [propext, Classical.choice, Quot.sound]

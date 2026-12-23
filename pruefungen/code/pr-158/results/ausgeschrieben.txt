@@ -1,0 +1,1 @@
+'SIRS.VaccinatedNetwork.Review158.written_out' depends on axioms: [propext, Classical.choice, Quot.sound]
