@@ -1,0 +1,13 @@
+accepted Statement 13s
+accepted Mix 7s
+accepted Storage 8s
+accepted Deficit 11s
+accepted City 9s
+accepted Conditions 7s
+accepted Fast 9s
+accepted Dynamics 7s
+accepted Equilibrium 8s
+accepted LyapunovV 7s
+accepted Main 9s
+accepted Mixed 11s
+accepted Example 6s

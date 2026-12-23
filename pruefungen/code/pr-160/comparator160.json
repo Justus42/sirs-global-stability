@@ -1,0 +1,23 @@
+{
+ "challenge_module": "Challenge160",
+ "solution_module": "Solution160",
+ "theorem_names": [
+  "Review160.courses",
+  "Review160.network",
+  "Review160.rates"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "TOOLCHAIN/bin/nanoda_bin"
+  ],
+  "con-ron": [
+   "TOOLCHAIN/bin/con-ron"
+  ]
+ }
+}

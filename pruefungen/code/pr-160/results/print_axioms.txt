@@ -1,0 +1,7 @@
+'Review160.courses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review160.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review160.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.networkTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.ratesTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.VaccinatedNetwork.Examples.ringSlow_globallyStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.VaccinatedNetwork.networkTheorem : SIRS.VaccinatedNetwork.NetworkTheorem

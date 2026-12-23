@@ -1,0 +1,429 @@
+module
+
+public import SIRS.VaccinatedNetwork.Main
+
+@[expose] public section
+
+/-! Reviewer's statement for pull request 160, derived from its theorems. The conditions follow `verallgemeinerung/impfung-netz-langsam/SATZ.md`, section 1. -/
+
+open Set Filter Topology
+
+namespace Review160
+
+/-- Data of `n` cities: infection rates of the two stages and seven rates per city. -/
+structure Rates (n : ℕ) where
+  WA : Matrix (Fin n) (Fin n) ℝ
+  WI : Matrix (Fin n) (Fin n) ℝ
+  α : Fin n → ℝ
+  κ : Fin n → ℝ
+  γ : Fin n → ℝ
+  δ : Fin n → ℝ
+  μ : Fin n → ℝ
+  ν : Fin n → ℝ
+
+/-- Four functions of time per city: susceptible, first stage, second stage, immune. -/
+structure Course (n : ℕ) where
+  x : ℝ → Fin n → ℝ
+  a : ℝ → Fin n → ℝ
+  y : ℝ → Fin n → ℝ
+  z : ℝ → Fin n → ℝ
+
+variable {n : ℕ}
+
+def Rates.Admissible (P : Rates n) : Prop :=
+  (∀ i j, 0 ≤ P.WA i j ∧ 0 ≤ P.WI i j) ∧ (P.WA + P.WI).IsIrreducible ∧
+  ∀ i, 0 < P.α i ∧ 0 ≤ P.κ i ∧ 0 ≤ P.γ i ∧ 0 < P.δ i ∧ 0 ≤ P.μ i ∧ 0 ≤ P.ν i ∧ 0 < P.γ i + P.μ i
+
+/-- The four differential equations for `t ≥ 0`, each written out, and a start with nonnegative
+fractions of sum one. -/
+def Course.Solves (u : Course n) (P : Rates n) : Prop :=
+  (∀ i, 0 ≤ u.x 0 i ∧ 0 ≤ u.a 0 i ∧ 0 ≤ u.y 0 i ∧ 0 ≤ u.z 0 i ∧
+    u.x 0 i + u.a 0 i + u.y 0 i + u.z 0 i = 1) ∧
+  ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (fun t => u.x t i) (P.μ i - P.μ i * u.x t i + P.δ i * u.z t i - P.ν i * u.x t i
+      - u.x t i * ∑ j, (P.WA i j * u.a t j + P.WI i j * u.y t j)) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.a t i) (u.x t i * ∑ j, (P.WA i j * u.a t j + P.WI i j * u.y t j)
+      - P.α i * u.a t i - P.κ i * u.a t i - P.μ i * u.a t i) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.y t i) (P.α i * u.a t i - P.γ i * u.y t i - P.μ i * u.y t i)
+      (Ici 0) t ∧
+    HasDerivWithinAt (fun t => u.z t i) (P.κ i * u.a t i + P.γ i * u.y t i + P.ν i * u.x t i
+      - P.δ i * u.z t i - P.μ i * u.z t i) (Ici 0) t
+
+/-- Four nonnegative numbers per city with sum one, somebody infected, and all four rates of change
+vanish. -/
+def Rates.Endemic (P : Rates n) (X A Y Z : Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ X i ∧ 0 ≤ A i ∧ 0 ≤ Y i ∧ 0 ≤ Z i ∧ X i + A i + Y i + Z i = 1) ∧
+  (∃ i, 0 < A i ∨ 0 < Y i) ∧
+  ∀ i, P.μ i - P.μ i * X i + P.δ i * Z i - P.ν i * X i
+      - X i * ∑ j, (P.WA i j * A j + P.WI i j * Y j) = 0 ∧
+    X i * ∑ j, (P.WA i j * A j + P.WI i j * Y j) - P.α i * A i - P.κ i * A i - P.μ i * A i = 0 ∧
+    P.α i * A i - P.γ i * Y i - P.μ i * Y i = 0 ∧
+    P.κ i * A i + P.γ i * Y i + P.ν i * X i - P.δ i * Z i - P.μ i * Z i = 0
+
+/-- Unique, stable, and the limit of every course that starts with somebody in the first stage, or with
+somebody in the second stage of a city whose second stage infects some city. -/
+def Rates.Attracting (P : Rates n) (X A Y Z : Fin n → ℝ) : Prop :=
+  (∀ X' A' Y' Z', P.Endemic X' A' Y' Z' → X' = X ∧ A' = A ∧ Y' = Y ∧ Z' = Z) ∧
+  (∀ ε > 0, ∃ η > 0, ∀ u : Course n, u.Solves P →
+    (∀ i, |u.x 0 i - X i| < η ∧ |u.a 0 i - A i| < η ∧ |u.y 0 i - Y i| < η ∧ |u.z 0 i - Z i| < η) →
+    ∀ t, 0 ≤ t → ∀ i,
+      |u.x t i - X i| < ε ∧ |u.a t i - A i| < ε ∧ |u.y t i - Y i| < ε ∧ |u.z t i - Z i| < ε) ∧
+  ∀ u : Course n, u.Solves P → (∃ i, 0 < u.a 0 i ∨ (0 < u.y 0 i ∧ ∃ k, 0 < P.WI k i)) → ∀ i,
+    Tendsto (fun t => u.x t i) atTop (𝓝 (X i)) ∧ Tendsto (fun t => u.a t i) atTop (𝓝 (A i)) ∧
+    Tendsto (fun t => u.y t i) atTop (𝓝 (Y i)) ∧ Tendsto (fun t => u.z t i) atTop (𝓝 (Z i))
+
+/-- Expected infections in city `i` by one newly infected person of city `j`: a mean time
+`1 / (α + κ + μ)` in the first stage, then with probability `α / (α + κ + μ)` a mean time `1 / (γ + μ)`
+in the second one. Without infection the fraction `(δ + μ) / (δ + μ + ν)` is susceptible. -/
+noncomputable def Rates.reproduction (P : Rates n) : ENNReal :=
+  spectralRadius ℂ (Matrix.of fun i j => (((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i) *
+    (P.WA i j * (1 / (P.α j + P.κ j + P.μ j))
+      + P.WI i j * (P.α j / (P.α j + P.κ j + P.μ j) * (1 / (P.γ j + P.μ j)))) : ℝ) : ℂ))
+
+/-- `1 / (mean duration of an infection)`; the mean duration is
+`1 / (α + κ + μ) + α / (α + κ + μ) * 1 / (γ + μ)`. -/
+noncomputable def Rates.Γ (P : Rates n) (i : Fin n) : ℝ :=
+  1 / (1 / (P.α i + P.κ i + P.μ i) + P.α i / (P.α i + P.κ i + P.μ i) * (1 / (P.γ i + P.μ i)))
+
+noncomputable def Rates.Λ (P : Rates n) (i : Fin n) : ℝ :=
+  P.δ i * (P.γ i - P.κ i) / (P.Γ i * min (P.α i + P.κ i + P.μ i) (P.γ i + P.μ i))
+
+/-- (d) -/
+def Rates.D (P : Rates n) (i : Fin n) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.Λ i ≤ 1 ∧ (P.Γ i < P.ν i + P.μ i → P.δ i ≤ P.Γ i)
+
+/-- (e) in the units of the hand proof, section 2: time in units of `1 / Γ`, `ξ = x* / X`. -/
+def Rates.E (P : Rates n) (i : Fin n) (ξ : ℝ) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.ν i + P.μ i ≤ P.Γ i ∧
+  ∀ d v p R l m B Ξ : ℝ, d = P.δ i / P.Γ i → v = (P.ν i + P.μ i) / P.Γ i → R = 1 / ξ → p = R - 1 →
+    l = (1 + d) / ((v + d) * p) → m = v * l → B = (1 + m) * p / R →
+    Ξ = P.Λ i ^ 2 * p / ((1 + d) ^ 2 * R) →
+    Ξ ≤ 2 - B ∧ P.Λ i * d / ((v + d) * R) ≤ d * B + √((1 + 2 * m) * (1 - Ξ / 2))
+
+/-- (e') in the same units. -/
+def Rates.E' (P : Rates n) (i : Fin n) : Prop :=
+  P.κ i ≤ P.γ i ∧ P.ν i + P.μ i ≤ P.Γ i ∧
+  ∀ d v : ℝ, d = P.δ i / P.Γ i → v = (P.ν i + P.μ i) / P.Γ i →
+    P.Λ i ≤ 1 + d ∧ d ^ 2 * (1 + d) ≤ 4 * v * (v + d)
+
+/-! ### Translation to the definitions of the repository -/
+
+open SIRS.VaccinatedNetwork
+open SIRS (Solves)
+open SIRS.Latency (admissible)
+
+def tr (P : Rates n) : Params (Fin n) := ⟨⟨P.WA, P.WI, P.α, P.κ, P.γ, P.δ, P.μ⟩, P.ν⟩
+
+def path (u : Course n) (t : ℝ) : State (Fin n) := (u.a t, u.y t, u.z t)
+
+theorem tr_valid {P : Rates n} (h : P.Admissible) : (tr P).Valid :=
+  ⟨fun i j => (h.1 i j).1, fun i j => (h.1 i j).2, h.2.1, fun i => (h.2.2 i).1,
+    fun i => (h.2.2 i).2.1, fun i => (h.2.2 i).2.2.1, fun i => (h.2.2 i).2.2.2.1,
+    fun i => (h.2.2 i).2.2.2.2.2.1, fun i => (h.2.2 i).2.2.2.2.1, fun i => (h.2.2 i).2.2.2.2.2.2⟩
+
+theorem sum_one {P : Rates n} {u : Course n} (h : u.Solves P) {t : ℝ} (ht : 0 ≤ t) (i : Fin n) :
+    u.x t i + u.a t i + u.y t i + u.z t i = 1 := by
+  have hd : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt (fun t => (u.x t i + u.a t i + u.y t i + u.z t i - 1)
+      * Real.exp (P.μ i * t)) 0 (Ici 0) t := fun t ht => by
+    obtain ⟨h1, h2, h3, h4⟩ := h.2 t ht i
+    have h5 := (((h1.add h2).add h3).add h4).sub_const 1
+    have h6 : HasDerivWithinAt (fun t => Real.exp (P.μ i * t))
+        (Real.exp (P.μ i * t) * (P.μ i * 1)) (Ici 0) t :=
+      (((hasDerivAt_id t).const_mul (P.μ i)).exp).hasDerivWithinAt
+    refine (h5.mul h6).congr_deriv ?_
+    simp only [Pi.add_apply]
+    ring
+  have h1 := (convex_Ici (0 : ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le (C := 0) hd
+    (fun _ _ => by simp) (mem_Ici.2 le_rfl) (mem_Ici.2 ht)
+  rw [zero_mul, norm_le_zero_iff, (h.1 i).2.2.2.2, sub_self, zero_mul, sub_zero] at h1
+  have := (mul_eq_zero.1 h1).resolve_right (Real.exp_pos _).ne'
+  linarith
+
+theorem path_x {P : Rates n} {u : Course n} (h : u.Solves P) {t : ℝ} (ht : 0 ≤ t) (i : Fin n) :
+    (path u t).x i = u.x t i := by
+  change 1 - u.a t i - u.y t i - u.z t i = _
+  linarith [sum_one h ht i]
+
+theorem path_solves {P : Rates n} {u : Course n} (h : u.Solves P) : Solves (tr P).field (path u) := by
+  intro t ht
+  have hx := path_x h ht
+  refine (HasDerivWithinAt.prodMk (hasDerivWithinAt_pi.2 fun i => ?_)
+    ((hasDerivWithinAt_pi.2 fun i => ?_).prodMk (hasDerivWithinAt_pi.2 fun i => ?_)))
+  · refine (h.2 t ht i).2.1.congr_deriv ?_
+    change _ = (path u t).x i * ∑ j, (P.WA i j * u.a t j + P.WI i j * u.y t j)
+      - (P.α i + P.κ i + P.μ i) * u.a t i
+    rw [hx]; ring
+  · refine (h.2 t ht i).2.2.1.congr_deriv ?_
+    change _ = P.α i * u.a t i - (P.γ i + P.μ i) * u.y t i
+    ring
+  · refine (h.2 t ht i).2.2.2.congr_deriv ?_
+    change _ = P.κ i * u.a t i + P.γ i * u.y t i + P.ν i * (path u t).x i
+      - (P.δ i + P.μ i) * u.z t i
+    rw [hx]; ring
+
+theorem path_adm {P : Rates n} {u : Course n} (h : u.Solves P) : path u 0 ∈ admissible (Fin n) :=
+  fun i => ⟨(path_x h le_rfl i).symm ▸ (h.1 i).1, (h.1 i).2.1, (h.1 i).2.2.1, (h.1 i).2.2.2.1⟩
+
+/-- The course that belongs to a solution of the repository's model. -/
+def back (u : ℝ → State (Fin n)) : Course n :=
+  ⟨fun t => (u t).x, fun t => (u t).a, fun t => (u t).y, fun t => (u t).z⟩
+
+theorem back_solves {P : Rates n} {u : ℝ → State (Fin n)} (h : Solves (tr P).field u)
+    (h0 : u 0 ∈ admissible (Fin n)) : (back u).Solves P := by
+  refine ⟨fun i => ⟨(h0 i).1, (h0 i).2.1, (h0 i).2.2.1, (h0 i).2.2.2, ?_⟩, fun t ht i => ?_⟩
+  · change 1 - (u 0).a i - (u 0).y i - (u 0).z i + (u 0).a i + (u 0).y i + (u 0).z i = 1
+    ring
+  have ha : HasDerivWithinAt (fun t => (u t).a i) ((tr P).toParams.da (u t) i) (Ici 0) t :=
+    SIRS.Latency.State.hasDerivWithinAt_a (h t ht) i
+  have hy : HasDerivWithinAt (fun t => (u t).y i) ((tr P).toParams.dy (u t) i) (Ici 0) t :=
+    SIRS.Latency.State.hasDerivWithinAt_y (h t ht) i
+  have hz : HasDerivWithinAt (fun t => (u t).z i) ((tr P).dz (u t) i) (Ici 0) t :=
+    SIRS.Latency.State.hasDerivWithinAt_z (h t ht) i
+  have hx : HasDerivWithinAt (fun t => (u t).x i) (-((tr P).toParams.da (u t) i
+      + (tr P).toParams.dy (u t) i + (tr P).dz (u t) i)) (Ici 0) t :=
+    SIRS.Latency.State.hasDerivWithinAt_x (h t ht) i
+  rw [Params.dx_eq] at hx
+  refine ⟨hx.congr_deriv ?_, ha.congr_deriv ?_, hy.congr_deriv ?_, hz.congr_deriv ?_⟩
+  · change P.μ i * (1 - (u t).x i) + P.δ i * (u t).z i - P.ν i * (u t).x i
+      - (u t).x i * ∑ j, (P.WA i j * (u t).a j + P.WI i j * (u t).y j) = P.μ i - P.μ i * (u t).x i
+        + P.δ i * (u t).z i - P.ν i * (u t).x i
+        - (u t).x i * ∑ j, (P.WA i j * (u t).a j + P.WI i j * (u t).y j)
+    ring
+  · change (u t).x i * ∑ j, (P.WA i j * (u t).a j + P.WI i j * (u t).y j)
+      - (P.α i + P.κ i + P.μ i) * (u t).a i = (u t).x i * ∑ j, (P.WA i j * (u t).a j
+        + P.WI i j * (u t).y j) - P.α i * (u t).a i - P.κ i * (u t).a i - P.μ i * (u t).a i
+    ring
+  · change P.α i * (u t).a i - (P.γ i + P.μ i) * (u t).y i
+      = P.α i * (u t).a i - P.γ i * (u t).y i - P.μ i * (u t).y i
+    ring
+  · change P.κ i * (u t).a i + P.γ i * (u t).y i + P.ν i * (u t).x i - (P.δ i + P.μ i) * (u t).z i
+      = P.κ i * (u t).a i + P.γ i * (u t).y i + P.ν i * (u t).x i - P.δ i * (u t).z i
+        - P.μ i * (u t).z i
+    ring
+
+theorem endemic_tr {P : Rates n} (hP : P.Admissible) {X A Y Z : Fin n → ℝ}
+    (h : P.Endemic X A Y Z) :
+    (tr P).IsEndemic (A, Y, Z) ∧ ∀ i, SIRS.Latency.State.x (A, Y, Z) i = X i := by
+  obtain ⟨h1, ⟨i₀, h2⟩, h3⟩ := h
+  have hx : ∀ i, SIRS.Latency.State.x (A, Y, Z) i = X i := fun i => by
+    change 1 - A i - Y i - Z i = X i
+    linarith [(h1 i).2.2.2.2]
+  refine ⟨⟨fun i => ⟨(hx i).symm ▸ (h1 i).1, (h1 i).2.1, (h1 i).2.2.1, (h1 i).2.2.2.1⟩,
+    ⟨i₀, Or.inl fun h4 => ?_⟩, ?_⟩, hx⟩
+  · change A i₀ = 0 at h4
+    rcases h2 with h2 | h2
+    · exact h2.ne' h4
+    · have h5 := (h3 i₀).2.2.1
+      have h6 := mul_pos (hP.2.2 i₀).2.2.2.2.2.2 h2
+      rw [h4] at h5
+      linarith
+  · refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_))
+    · change SIRS.Latency.State.x (A, Y, Z) i * ∑ j, (P.WA i j * A j + P.WI i j * Y j)
+        - (P.α i + P.κ i + P.μ i) * A i = 0
+      rw [hx]; linarith [(h3 i).2.1]
+    · change P.α i * A i - (P.γ i + P.μ i) * Y i = 0
+      linarith [(h3 i).2.2.1]
+    · change P.κ i * A i + P.γ i * Y i + P.ν i * SIRS.Latency.State.x (A, Y, Z) i
+        - (P.δ i + P.μ i) * Z i = 0
+      rw [hx]; linarith [(h3 i).2.2.2]
+
+theorem endemic_back {P : Rates n} {e : State (Fin n)} (h : (tr P).IsEndemic e) :
+    P.Endemic e.x e.a e.y e.z := by
+  obtain ⟨h1, ⟨i₀, h2⟩, h3⟩ := h
+  have ha : ∀ i, (tr P).toParams.da e i = 0 := fun i => congrFun (congrArg Prod.fst h3) i
+  have hy : ∀ i, (tr P).toParams.dy e i = 0 := fun i => congrFun (congrArg (fun p => p.2.1) h3) i
+  have hz : ∀ i, (tr P).dz e i = 0 := fun i => congrFun (congrArg (fun p => p.2.2) h3) i
+  refine ⟨fun i => ⟨(h1 i).1, (h1 i).2.1, (h1 i).2.2.1, (h1 i).2.2.2, ?_⟩, ⟨i₀, ?_⟩, fun i => ?_⟩
+  · change 1 - e.a i - e.y i - e.z i + e.a i + e.y i + e.z i = 1
+    ring
+  · exact h2.imp (fun h => (h1 i₀).2.1.lt_of_ne' h) fun h => (h1 i₀).2.2.1.lt_of_ne' h.1
+  · have hx := Params.dx_eq (tr P) e i
+    rw [ha, hy, hz] at hx
+    have h4 := ha i
+    have h5 := hy i
+    have h6 := hz i
+    change _ = P.μ i * (1 - e.x i) + P.δ i * e.z i - P.ν i * e.x i
+      - e.x i * ∑ j, (P.WA i j * e.a j + P.WI i j * e.y j) at hx
+    change e.x i * ∑ j, (P.WA i j * e.a j + P.WI i j * e.y j)
+      - (P.α i + P.κ i + P.μ i) * e.a i = 0 at h4
+    change P.α i * e.a i - (P.γ i + P.μ i) * e.y i = 0 at h5
+    change P.κ i * e.a i + P.γ i * e.y i + P.ν i * e.x i - (P.δ i + P.μ i) * e.z i = 0 at h6
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+theorem dist_lt {s e : State (Fin n)} {η : ℝ} (hη : 0 < η) : dist s e < η ↔
+    (∀ i, |s.a i - e.a i| < η) ∧ (∀ i, |s.y i - e.y i| < η) ∧ ∀ i, |s.z i - e.z i| < η := by
+  rw [Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff, dist_pi_lt_iff hη, dist_pi_lt_iff hη,
+    dist_pi_lt_iff hη]
+  rfl
+
+theorem attracting {P : Rates n} (hP : P.Admissible) {X A Y Z : Fin n → ℝ} (he : P.Endemic X A Y Z)
+    (h : (tr P).GloballyStable (A, Y, Z)) : P.Attracting X A Y Z := by
+  obtain ⟨h1, h2, h3⟩ := h
+  have hx := (endemic_tr hP he).2
+  have hX : ∀ i, X i = 1 - A i - Y i - Z i := fun i => (hx i).symm
+  refine ⟨fun X' A' Y' Z' he' => ?_, fun ε hε => ?_, fun u hu hI i => ?_⟩
+  · have h4 := h1 _ (endemic_tr hP he').1
+    have h5 := (endemic_tr hP he').2
+    have h6 : X' = X := funext fun i => by rw [← h5, ← hx, h4]
+    simp only [Prod.mk.injEq] at h4
+    exact ⟨h6, h4⟩
+  · obtain ⟨η, hη, h4⟩ := h2 (ε / 3) (by positivity)
+    refine ⟨η, hη, fun u hu h0 t ht i => ?_⟩
+    have h5 := (dist_lt (by positivity)).1 (h4 (path u) (path_solves hu) (path_adm hu)
+      ((dist_lt hη).2 ⟨fun i => (h0 i).2.1, fun i => (h0 i).2.2.1, fun i => (h0 i).2.2.2⟩) t ht)
+    have a1 : |u.a t i - A i| < ε / 3 := h5.1 i
+    have a2 : |u.y t i - Y i| < ε / 3 := h5.2.1 i
+    have a3 : |u.z t i - Z i| < ε / 3 := h5.2.2 i
+    refine ⟨?_, by linarith, by linarith, by linarith⟩
+    have a4 := sum_one hu ht i
+    have a5 := hX i
+    rw [abs_lt] at a1 a2 a3 ⊢
+    constructor <;> linarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2]
+  · have h4 := h3 (path u) (path_solves hu) (path_adm hu)
+      (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩)
+    have b1 : Tendsto (fun t => u.a t i) atTop (𝓝 (A i)) :=
+      (((continuous_apply i).comp continuous_fst).tendsto _).comp h4
+    have b2 : Tendsto (fun t => u.y t i) atTop (𝓝 (Y i)) :=
+      (((continuous_apply i).comp (continuous_fst.comp continuous_snd)).tendsto _).comp h4
+    have b3 : Tendsto (fun t => u.z t i) atTop (𝓝 (Z i)) :=
+      (((continuous_apply i).comp (continuous_snd.comp continuous_snd)).tendsto _).comp h4
+    refine ⟨?_, b1, b2, b3⟩
+    rw [hX i]
+    refine ((((tendsto_const_nhds (x := (1 : ℝ))).sub b1).sub b2).sub b3).congr' ?_
+    filter_upwards [eventually_ge_atTop 0] with t ht
+    linarith [sum_one hu ht i]
+
+theorem R0_tr {P : Rates n} : (tr P).R0 = P.reproduction := by
+  have : (tr P).nextGen.map (algebraMap ℝ ℂ) = Matrix.of fun i j =>
+      (((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i) * (P.WA i j * (1 / (P.α j + P.κ j + P.μ j))
+        + P.WI i j * (P.α j / (P.α j + P.κ j + P.μ j) * (1 / (P.γ j + P.μ j)))) : ℝ) : ℂ) := by
+    ext i j
+    change (((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i) * (P.WA i j / (P.α j + P.κ j + P.μ j)
+      + P.WI i j * P.α j / ((P.α j + P.κ j + P.μ j) * (P.γ j + P.μ j))) : ℝ) : ℂ) = _
+    simp only [Matrix.of_apply]
+    congr 1
+    rw [mul_one_div, div_mul_div_comm, mul_one, mul_div_assoc]
+  rw [Params.R0, this, Rates.reproduction]
+
+theorem Γ_tr {P : Rates n} (hP : P.Admissible) (i : Fin n) : (tr P).Γ i = P.Γ i := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hP.2.2 i
+  have k1 : P.α i + P.κ i + P.μ i ≠ 0 := by linarith
+  have k3 : P.α i + P.γ i + P.μ i ≠ 0 := by linarith
+  have k4 : P.γ i + P.μ i + P.α i ≠ 0 := by linarith
+  change (P.γ i + P.μ i) * (P.α i + P.κ i + P.μ i) / (P.α i + P.γ i + P.μ i) = _
+  have h8 : 1 / (P.α i + P.κ i + P.μ i)
+      + P.α i / (P.α i + P.κ i + P.μ i) * (1 / (P.γ i + P.μ i))
+      = (P.α i + P.γ i + P.μ i) / ((P.γ i + P.μ i) * (P.α i + P.κ i + P.μ i)) := by
+    have := h7.ne'
+    field_simp
+    ring
+  rw [Rates.Γ, h8, one_div_div]
+
+theorem Λ_tr {P : Rates n} (hP : P.Admissible) (i : Fin n) : (tr P).Λ i = P.Λ i := by
+  change P.δ i * (P.γ i - P.κ i) / ((tr P).Γ i * min (P.α i + P.κ i + P.μ i) (P.γ i + P.μ i)) = _
+  rw [Γ_tr hP]; rfl
+
+theorem Γ_pos {P : Rates n} (hP : P.Admissible) (i : Fin n) : 0 < P.Γ i := by
+  rw [← Γ_tr hP]; exact (tr_valid hP).Γ_pos i
+
+theorem D_tr {P : Rates n} (hP : P.Admissible) {i : Fin n} (h : P.D i) : (tr P).CondD i := by
+  obtain ⟨h1, h2, h3⟩ := h
+  have hm : 0 < min (P.α i + P.κ i + P.μ i) (P.γ i + P.μ i) :=
+    lt_min ((tr_valid hP).r_pos i) ((tr_valid hP).γμ_pos i)
+  refine ⟨h1, ?_, ?_⟩
+  · rw [Γ_tr hP]
+    exact (div_le_one (mul_pos (Γ_pos hP i) hm)).1 h2
+  · rw [Γ_tr hP]; exact h3
+
+theorem E_tr {P : Rates n} (hP : P.Admissible) {i : Fin n} {ξ : ℝ} (h0 : 0 < ξ) (h1 : ξ < 1)
+    (h : P.E i ξ) : (tr P).CondE i ξ := by
+  obtain ⟨h2, h3, h4⟩ := h
+  have hΓ := Γ_pos hP i
+  obtain ⟨g1, g2, g3, g4, g5, g6, g7⟩ := hP.2.2 i
+  have hA : 0 < P.ν i + P.μ i + P.δ i := by linarith
+  have hξ : 0 < 1 - ξ := by linarith
+  have hn : (tr P).nE i ξ = (P.ν i + P.μ i) / P.Γ i * ((1 + P.δ i / P.Γ i)
+      / (((P.ν i + P.μ i) / P.Γ i + P.δ i / P.Γ i) * (1 / ξ - 1))) := by
+    change (P.ν i + P.μ i) * ((tr P).Γ i + P.δ i) * ξ
+      / ((tr P).Γ i * (P.ν i + P.μ i + P.δ i) * (1 - ξ)) = _
+    rw [Γ_tr hP]
+    have : 1 / ξ - 1 = (1 - ξ) / ξ := by field_simp
+    rw [this]
+    field_simp
+  have hB : (1 + (tr P).nE i ξ) * (1 / ξ - 1) / (1 / ξ) = (1 + (tr P).nE i ξ) * (1 - ξ) := by
+    field_simp
+  have hΞ : P.Λ i ^ 2 * (1 / ξ - 1) / ((1 + P.δ i / P.Γ i) ^ 2 * (1 / ξ)) = (tr P).ΞE i ξ := by
+    change _ = (tr P).Λ i ^ 2 * (1 - ξ) / (1 + P.δ i / (tr P).Γ i) ^ 2
+    rw [Γ_tr hP, Λ_tr hP]
+    field_simp
+  obtain ⟨k1, k2⟩ := h4 _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl
+  rw [← hn, hB, hΞ] at k1 k2
+  refine ⟨h2, by rw [Γ_tr hP]; exact h3, k1, ?_⟩
+  rw [Λ_tr hP, Γ_tr hP]
+  refine le_trans (le_of_eq ?_) k2
+  change P.Λ i * P.δ i * ξ / (P.ν i + P.μ i + P.δ i) = _
+  field_simp
+
+theorem E'_tr {P : Rates n} (hP : P.Admissible) {i : Fin n} (h : P.E' i) : (tr P).CondE' i := by
+  obtain ⟨h2, h3, h4⟩ := h
+  have hΓ := Γ_pos hP i
+  obtain ⟨k1, k2⟩ := h4 _ _ rfl rfl
+  refine ⟨h2, by rw [Γ_tr hP]; exact h3, by rw [Λ_tr hP, Γ_tr hP]; exact k1, ?_⟩
+  rw [Γ_tr hP]
+  change P.δ i ^ 2 * (P.Γ i + P.δ i) ≤ 4 * P.Γ i * (P.ν i + P.μ i) * (P.ν i + P.μ i + P.δ i)
+  have e1 : (P.δ i / P.Γ i) ^ 2 * (1 + P.δ i / P.Γ i)
+      = P.δ i ^ 2 * (P.Γ i + P.δ i) / P.Γ i ^ 3 := by field_simp
+  have e2 : 4 * ((P.ν i + P.μ i) / P.Γ i) * ((P.ν i + P.μ i) / P.Γ i + P.δ i / P.Γ i)
+      = 4 * P.Γ i * (P.ν i + P.μ i) * (P.ν i + P.μ i + P.δ i) / P.Γ i ^ 3 := by field_simp
+  rw [e1, e2] at k2
+  exact (div_le_div_iff_of_pos_right (by positivity)).1 k2
+
+/-! ### The theorems -/
+
+theorem courses (P : Rates n) (hP : P.Admissible) (X A Y Z : Fin n → ℝ)
+    (h0 : ∀ i, 0 ≤ X i ∧ 0 ≤ A i ∧ 0 ≤ Y i ∧ 0 ≤ Z i ∧ X i + A i + Y i + Z i = 1) :
+    ∃ u : Course n, u.Solves P ∧ u.x 0 = X ∧ u.a 0 = A ∧ u.y 0 = Y ∧ u.z 0 = Z ∧
+      (∀ t, 0 ≤ t → ∀ i, 0 ≤ u.x t i ∧ 0 ≤ u.a t i ∧ 0 ≤ u.y t i ∧ 0 ≤ u.z t i ∧
+        u.x t i + u.a t i + u.y t i + u.z t i = 1) ∧
+      ∀ v : Course n, v.Solves P → v.x 0 = X → v.a 0 = A → v.y 0 = Y → v.z 0 = Z →
+        ∀ t, 0 ≤ t → v.x t = u.x t ∧ v.a t = u.a t ∧ v.y t = u.y t ∧ v.z t = u.z t := by
+  have hadm : (A, Y, Z) ∈ admissible (Fin n) := fun i => by
+    refine ⟨?_, (h0 i).2.1, (h0 i).2.2.1, (h0 i).2.2.2.1⟩
+    change 0 ≤ 1 - A i - Y i - Z i
+    linarith [(h0 i).1, (h0 i).2.2.2.2]
+  obtain ⟨u, hu0, hu, hu1, hu2⟩ := (networkTheorem n (tr P) (tr_valid hP)).1 _ hadm
+  have hx0 : (u 0).x = X := funext fun i => by
+    rw [hu0]
+    change 1 - A i - Y i - Z i = X i
+    linarith [(h0 i).2.2.2.2]
+  have hs := back_solves hu (hu0.symm ▸ hadm)
+  refine ⟨back u, hs, hx0, congrArg Prod.fst hu0, congrArg (fun p => p.2.1) hu0,
+    congrArg (fun p => p.2.2) hu0, fun t ht i => ⟨(hu1 t ht i).1, (hu1 t ht i).2.1,
+      (hu1 t ht i).2.2.1, (hu1 t ht i).2.2.2, sum_one hs ht i⟩, fun v hv _ v2 v3 v4 t ht => ?_⟩
+  have h5 : path v 0 = (A, Y, Z) := by rw [path, v2, v3, v4]
+  have h6 := hu2 (path v) h5 (path_solves hv) t ht
+  refine ⟨funext fun i => ?_, congrArg Prod.fst h6, congrArg (fun p => p.2.1) h6,
+    congrArg (fun p => p.2.2) h6⟩
+  rw [← path_x hv ht i, h6]; rfl
+
+theorem network (P : Rates n) (hP : P.Admissible) (hR : 1 < P.reproduction) :
+    (∃ X A Y Z, P.Endemic X A Y Z) ∧
+    ∀ X A Y Z, P.Endemic X A Y Z →
+      (∀ i, P.D i ∨ P.E i (X i / ((P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i)))) →
+      P.Attracting X A Y Z := by
+  obtain ⟨-, h⟩ := networkTheorem n (tr P) (tr_valid hP)
+  obtain ⟨⟨e, he⟩, h2⟩ := h (R0_tr ▸ hR)
+  refine ⟨⟨_, _, _, _, endemic_back he⟩, fun X A Y Z hE hC => attracting hP hE ?_⟩
+  obtain ⟨h3, h4⟩ := endemic_tr hP hE
+  refine h2 _ h3 fun i => ?_
+  have h5 := Params.isEndemic_ratio (tr_valid hP) h3 i
+  rw [h4] at h5 ⊢
+  exact (hC i).imp (D_tr hP) (E_tr hP h5.1 h5.2)
+
+theorem rates (P : Rates n) (hP : P.Admissible) (hC : ∀ i, P.D i ∨ P.E' i)
+    (hR : 1 < P.reproduction) : ∃ X A Y Z, P.Endemic X A Y Z ∧ P.Attracting X A Y Z := by
+  obtain ⟨e, he, h⟩ := ratesTheorem n (tr P) (tr_valid hP)
+    (fun i => (hC i).imp (D_tr hP) (E'_tr hP)) (R0_tr ▸ hR)
+  exact ⟨_, _, _, _, endemic_back he, attracting hP (endemic_back he) h⟩
+
+end Review160
