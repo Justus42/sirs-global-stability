@@ -15,7 +15,7 @@ Voraussetzungen für beides (`Params.Valid`): endlich viele Städte, alle Raten 
 
 > **`thresholdTheorem`.** Erfüllt jede Stadt (d) oder (e'), dann gilt das ganze Schwellenverhalten (`ThresholdLaw`): zusätzlich ist bei R0 > 1 das Gleichgewicht mit Infizierten stabil, und jeder Verlauf läuft hinein, bei dem am Anfang noch jemand andere anstecken kann (`TwoStage.Params.infected`).
 
-**Nicht enthalten:** Ob bei R0 > 1 auch ohne (d), (e) oder (e') jeder solche Verlauf ins Gleichgewicht läuft. Das sagt `unconditionalTheorem` ausdrücklich nicht.
+**Nicht enthalten:** Ob bei R0 > 1 auch ohne (d), (e) oder (e') jeder solche Verlauf ins Gleichgewicht läuft. Das sagt `unconditionalTheorem` ausdrücklich nicht. Es steht inzwischen in `everyNetworkTheorem`, siehe `impfung-netz-alle-raten-lean/BEWEIS.md`.
 
 Zustand ohne Infektion heißt hier: a = y = 0, und wegen der Impfung ist der Anteil ν/(δ + μ + ν) immun (`Params.diseaseFree`).
 

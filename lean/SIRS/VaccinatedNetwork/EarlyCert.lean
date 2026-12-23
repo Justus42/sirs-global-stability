@@ -50,7 +50,7 @@ theorem early_flow (hP : P.Basic) (he : P.IsEndemic e) {i : ι} (hδ : 0 < P.δ 
   field_simp
   linear_combination -h4
 
-/-- **The function of a city with condition (a).** -/
+/-- **The function of a city with `Params.CondA`.** -/
 theorem exists_earlyCert (hP : P.Basic) (he : P.IsEndemic e) {c : ι → ℝ} (hc : ∀ i, 0 < c i) {i : ι}
     (hδ : 0 < P.δ i) (hA : P.CondA i) : ∃ L : Lag, L.Valid ∧ (P.x₀ i < L.ρ * e.x i ∨ P.x₀ i = 1 ∧ 1 ≤ L.ρ * e.x i) ∧
       ∀ K : Clock ι, K.p₁ i = L.p₁ → K.p₂ i = L.p₂ → K.σ i = 1 → K.ρ i = L.ρ → ∀ ξ > 0,
