@@ -1,0 +1,1 @@
+control, V without omega^2 term: 8789 networks, 26367000 states, V' > 0 in 598 networks, largest V'/scale 1.0e+00, median gradient error 1.3e-08

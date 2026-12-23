@@ -1,0 +1,1 @@
+V: 7425 networks, 22275000 states, V' > 0 in 0 networks, largest V'/scale -1.1e-04, median gradient error 1.4e-08

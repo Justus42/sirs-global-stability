@@ -73,7 +73,7 @@ theorem Rates.good_of_lt {R : Rates} (hR : R.Valid) (hδ : 0 < R.δ) (hκ : R.κ
   · exact Rates.good_of_quick_fast h h1
   · exact Rates.good_of_quick_slow h h1
 
-/-- **`Good` holds for all rates.** -/
+/-- **`Good` holds for all rates with `Rates.Valid`.** -/
 theorem Rates.good {R : Rates} (hR : R.Valid) : R.Good := by
   rcases hR.δ_nonneg.eq_or_lt with hδ | hδ
   · exact Rates.good_of_lifelong hR hδ.symm
@@ -389,7 +389,8 @@ theorem endemicGloballyStable : P.EndemicGloballyStable := by
 
 end
 
-/-- **The main theorem**: Conjecture 15 of arXiv 2109.05122 for all rates. -/
+/-- **The main theorem**: Conjecture 15 of arXiv 2109.05122 for `0 < α`, `0 < γ + μ` and all
+other rates `≥ 0`. -/
 theorem conjecture15 : Conjecture15 := fun P hP => ⟨P.hasSolutions hP, endemicGloballyStable hP⟩
 
 end SIRS.VaccinatedStages

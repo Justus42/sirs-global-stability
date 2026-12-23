@@ -14,3 +14,14 @@
 
 **Idee für den Rest.** Im Grenzfall aus 2 bleibt nur die Stadtgröße als langsame Größe übrig. Ist μS > μI = μR, dann fördern sich die Städte dort gegenseitig (kooperatives System), und bei nur einem Gleichgewicht laufen die Verläufe hinein. Das spricht für den vollen Satz.
 Offen ist, wie man diese Ordnung mit der Funktion aus dem Hauptsatz verbindet.
+
+## Nachtrag 23.12.2026 (zweiter Anlauf, Claude Opus 5.6)
+
+Was trägt, steht in `verallgemeinerung/ohne-ordnung/DOPPELT.md` (Städte mit a − τν ≤ 2q₁). Der Rest bleibt offen. Auch hier sind die Suchprogramme nicht abgelegt, 6 bis 9 sind also **Hinweise, keine Belege**.
+
+6. **Dieselbe Funktion für k > 2** (k = (a − τν)/q₁). Mit ω² wie in DOPPELT.md bricht der Beweis an mehreren Stellen, zum Beispiel braucht F ≥ 0 dort |ω| ≤ ½y₀. Ersetzt man ω für ω < 0 durch ln M, hielt E ≥ 0 numerisch bis etwa k = 3 (für ν ≤ γ), bei k = 4 bis 5 nur teilweise.
+   Lineare Optimierung auf Gittern fand Funktionen dieser Bauart noch bis etwa k = 8. Eine Formel dafür habe ich nicht. Wer weitermacht, sollte bei der Variante mit ln M anfangen.
+7. **Langsamer Grenzfall als eigenes Modell** (alle Sterberaten viel kleiner als γ, δ): je Stadt bleibt nur die Größe n_i, mit n_i' = μS(1 − x_i) − μ̄u_i und u_i = x_i Σ B_ij u_j. Für zwei Städte ist die Divergenz negativ, also gibt es dort keine Dauerwelle (Überschlag).
+   Für 3 bis 5 Städte fand die Suche keine, und die Linearisierung war an jedem geprüften Punkt stabil. Einen Beweis für drei und mehr Städte habe ich nicht. Erste Treffer der Suche waren Rundungsrauschen: Wellen erst ab einem Ausschlag von 0,25 zählen.
+8. **Ein anderer Vergleich zwischen den Städten hilft nicht** (schärfer als 3). Eine Stadt vom Typ (B) im Netz kann den Vergleich so eichen, dass s = h erzwungen ist (Überschlag). Ein Beweis Stadt für Stadt für alle Raten scheidet damit wohl aus. Man müsste Größen mehrerer Städte in einem Glied verbinden.
+9. **Speicher mit zwei quadratischen Gliedern** in den beiden Eigenrichtungen von (y, z) statt des wandernden Vergleichswerts: versagt für x → 0 und für großes x. Der wandernde Wert M in DOPPELT.md behebt genau das.
