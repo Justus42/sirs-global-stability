@@ -1,9 +1,12 @@
 """The proof scheme of BEWEIS.md for kappa < gamma, delta > 0, in convenient units (r*ga = m, 1-ka = B > 0).
 
 Random check, not a proof: E0 <= 0 and E1 <= 0 for random rates and states (floating point).
-Usage: python3 scheme.py SEED
+Usage: python3 scheme.py SEED [control]
+With "control", psi = 0 is used for every R0 where the scheme allows it only for small R0. The check
+has to report violations then.
 """
 import numpy as np, sys, collections
+CONTROL='control' in sys.argv[2:]
 def ph(g): return (2*g+1)/(g+1)**2
 def pick(m,ka,de,nu,ga,P):
     al=m-ga;r=al+ka;A=nu+de;B=1-ka;h=A/(1+de);ell=1/(h*P);D1=m+ka+de;D0=m*(1+de);f=m-B
@@ -16,7 +19,7 @@ def pick(m,ka,de,nu,ga,P):
         return 'high',dict(e=e,y=y,C=0.,a=a,b=b,Lam=2/(1+a))
     x=m*(1-nu);b2=de*(x+A*B)**2/(A*(x*f+A*B*D1));d=max(0,b2-1);T=r*(1+de)/A
     if d==0: return ('nlow' if P<=1 else 'nhigh'),dict(d=0.,a=1/P,b=0.,Lam=P if P<=1 else 2/(1+1/P))
-    if P<=1 or (P<=7/6 and T<=12) or (P<=4/3 and T<=6): return 'zero',dict(d=d)
+    if CONTROL or P<=1 or (P<=7/6 and T<=12) or (P<=4/3 and T<=6): return 'zero',dict(d=d)
     dd=.5 if P>4/3 else 4/9 if P>7/6 else 7/18
     assert d<=dd+1e-9,(d,dd,T,P)
     d=dd
@@ -77,4 +80,6 @@ if __name__=='__main__':
     from multiprocessing import Pool
     with Pool(4) as po: R=po.map(run,range(int(sys.argv[1]),int(sys.argv[1])+8))
     cnt=sum((r[0] for r in R),collections.Counter());print(cnt)
-    for k in cnt: print(k,max((r[1][k] for r in R if k in r[1]),key=lambda t:t[0]))
+    top=max(r[1][k][0] for r in R for k in r[1])
+    for k in sorted(cnt): print(k,'largest value %.1e'%max(r[1][k][0] for r in R if k in r[1]))
+    print('VIOLATED' if top>1e-9 else 'no violation')

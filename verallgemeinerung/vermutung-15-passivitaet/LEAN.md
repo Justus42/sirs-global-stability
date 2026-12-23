@@ -6,7 +6,7 @@ In Lean steht die „Folgerung“ aus `SATZ.md`, Abschnitt 1, samt allem, was si
 
 ## Satz
 
-**Überholt:** Seit `verallgemeinerung/vermutung-15-ganz-lean/LEAN.md` steht an dieser Stelle `conjecture15` für alle Raten. Der Rest dieses Textes beschreibt den Stand aus Pull Request 113.
+**Überholt:** Seit `verallgemeinerung/vermutung-15-ganz-lean/LEAN.md` steht an dieser Stelle `conjecture15` für α > 0, γ + μ > 0 und alle übrigen Raten ≥ 0. Der Rest dieses Textes beschreibt den Stand aus Pull Request 113.
 
 `SIRS.VaccinatedStages.conjectureOfSlowSecondStage` in `lean/SIRS/VaccinatedStages/Main.lean`, Wortlaut in `Statement.lean`.
 

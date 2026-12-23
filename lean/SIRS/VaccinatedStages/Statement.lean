@@ -17,8 +17,13 @@ Only definitions and one statement. The model is the system (1) of S. Ottaviano,
   `z' = κ * a + γ * y + ν * x - (δ + μ) * z`
 
 Their Conjecture 15 says: if `1 < R0`, the equilibrium with infection is globally asymptotically
-stable. `Conjecture15` is this statement for all rates, including lifelong immunity (`δ = 0`). (There
-`γ` is called `δ_I`, `κ` is called `δ_A`, and `δ` is called `γ`.)
+stable. `Conjecture15` is this statement for `0 < α`, `0 < γ + μ` and all other rates `≥ 0`, including
+lifelong immunity (`δ = 0`). (There `γ` is called `δ_I`, `κ` is called `δ_A`, and `δ` is called `γ`.)
+
+The paper does not state the signs of the rates; nonnegative rates are our reading. The two strict
+inequalities exclude nothing the conjecture is about: for `α = 0` nobody reaches the second stage,
+while the paper requires infected people in both stages at the equilibrium, and for `γ + μ = 0` the
+formula for `R0` divides by zero.
 
 `Solves` and `StableIn` are defined in `SIRS/Demography/Statement.lean`. The proof is
 `VaccinatedStages.conjecture15` in `SIRS/VaccinatedStages/Main.lean`.
@@ -125,8 +130,8 @@ def HasSolutions (P : Params) : Prop :=
 
 end Params
 
-/-- **Conjecture 15 of arXiv 2109.05122**, for all rates and every `R0 > 1`. (Without births and
-without loss of immunity, `δ = μ = 0`, there is `R0 = 0`.) -/
+/-- **Conjecture 15 of arXiv 2109.05122**, for `0 < α`, `0 < γ + μ`, all other rates `≥ 0` and every
+`R0 > 1`. (Without births and without loss of immunity, `δ = μ = 0`, there is `R0 = 0`.) -/
 def Conjecture15 : Prop :=
   ∀ P : Params, P.Valid → P.HasSolutions ∧ (1 < P.R0 → P.EndemicGloballyStable)
 

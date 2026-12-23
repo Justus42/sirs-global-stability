@@ -23,7 +23,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/Stages/` | the same with any number of infection stages and one recovery rate per city |
 | `SIRS/ImmuneStages/` | the same with two stages of immunity; `ThreeStages.lean`: a counterexample with three |
 | `SIRS/Unified/` | **the main theorem** `Unified.thresholdTheorem`: births, three death rates, vaccination and saturation at once |
-| `SIRS/VaccinatedStages/` | one city, two infectious stages with vaccination: Conjecture 15 of arXiv 2109.05122 for all rates and every `R0 > 1`, including lifelong immunity |
+| `SIRS/VaccinatedStages/` | one city, two infectious stages with vaccination: Conjecture 15 of arXiv 2109.05122 for `α > 0`, `γ + μ > 0`, all other rates `≥ 0` and every `R0 > 1`, including lifelong immunity |
 | `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
 | `Solution.lean` | the same statements, proved from `SIRS/` |
 | `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
