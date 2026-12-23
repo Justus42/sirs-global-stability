@@ -275,7 +275,7 @@ Für mehrere Städte, in den Raten aus Abschnitt 1:
 
 1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
    Mit (M) kommt man numerisch noch etwas weiter, bei langer Immunität und gleich langen Stadien bis etwa ν = 0,36 δ, aber nicht bis 0. Für den Rest fehlt weiter die „Offene Ungleichung“ aus [I], Abschnitt 7.
-2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (a) kann nur verletzt sein, wenn κ > ν + Γ ist, man also aus dem ersten Stadium viel schneller genest als aus dem zweiten. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
+2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (a) kann nur verletzt sein, wenn κ > ν + Γ ist. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
    Beispiel des Prüfers: α = 10, κ = 100, γ = ν = 1, δ = 0,12, μ = 0 verletzt beide Bedingungen, obwohl die Immunität 83-mal so lange hält wie die Infektion. (M) ist dort numerisch erfüllt.
 3. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
 
