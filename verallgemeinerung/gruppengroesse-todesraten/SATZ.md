@@ -18,10 +18,10 @@ X = (α/γ) · (1 + ξ/d)          α/γ: Tote je Genesenem ,   1 + ξ/d: grob d
 | Dieselbe Krankheit in allen Gruppen (gleiche d, γ, ξ, α, nur Kontakte, Übertragung und Größe verschieden)? | **Bei jeder Todesrate** eindeutig und stabil gegen kleine Störungen, keine Rückwärtsverzweigung | Satz 6 |
 | Wann verschwindet die Infektion bei R0 < 1 sicher? | Wenn **R0 · (1 + X) < 1** ist, mit dem größten X aller Gruppen | Satz 7 |
 | Wann läuft bei R0 > 1 jeder Verlauf in ein Gleichgewicht? | Wenn α_j ≤ d_j/(10 B̂) ist, mit einer ausrechenbaren Zahl B̂. **Für menschliche Lebensdauern ist das viel zu streng, um nützlich zu sein** | Satz 8 |
-| Ab welchem Anteil tödlicher Verläufe gibt es mehrere Gleichgewichte oder Wellen? | Nur Numerik, Abschnitt 6 | Hinweis |
+| Ab welchem Anteil tödlicher Verläufe gibt es bei zwei Gruppen mehrere Gleichgewichte (nur bei R0 < 1 möglich) oder Wellen (bei R0 > 1)? | Nur Numerik, Abschnitt 6 | Hinweis |
 
 **Was das heißt:** Die Regel „R0 > 1, dann genau ein Dauerzustand“ gilt sicher, solange der Anteil tödlicher Verläufe **mal der Zahl der Ansteckungen, die in ein Leben passen**, klein genug ist.
-Das ist nur eine hinreichende Bedingung. Dass es wirklich auf dieses Produkt ankommt, legt die Numerik nahe, bewiesen ist es nicht.
+Das ist nur eine hinreichende Bedingung. Ob oberhalb davon bei R0 > 1 wirklich mehrere Dauerzustände auftreten, sagt sie nicht. Die Numerik in Abschnitt 6 betrifft bei mehreren Gleichgewichten nur R0 < 1.
 Beispiel mit gewählten Zahlen, keine bestimmte Krankheit: Lebensdauer 70 Jahre, Genesung im Mittel nach 30 Tagen (1/γ), in allen Gruppen gleich. Mehrere Gleichgewichte sind dann sicher ausgeschlossen, solange der Anteil tödlicher Verläufe in jeder Gruppe höchstens so groß ist:
 
 | Immunität hält im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
@@ -214,15 +214,17 @@ Der Grund: Die Gruppengröße kehrt nur mit der natürlichen Sterberate d zurüc
 Gewählt sind die Raten, nicht einer Krankheit entnommen. R_1 liegt in [1, 20], R_2 in [0,05, 1], die Gruppengrößen sind frei. „30 Tage“ heißt hier und in Abschnitt 1 und 5 immer **1/γ = 30 Tage**, also die mittlere Zeit bis zur Genesung ohne Todesfälle.
 Bei hoher Sterblichkeit ist die mittlere ansteckende Zeit 1/r kürzer. Hielte man stattdessen 1/r fest, kämen andere Zahlen heraus.
 
+**Mehrere Gleichgewichte heißt hier: bleibende Infektion bei R0 < 1.** Bei zwei Gruppen und R0 > 1 ist das endemische Gleichgewicht immer eindeutig (`gruppengroesse/SATZ.md`, Satz 2). Mehrere bei R0 > 1 brauchen mindestens drei Gruppen (Beispiel T dort), das ist hier nicht gerechnet.
+
 *Annahme A:* beide Gruppen mit Lebensdauer 70 Jahre und gleichen γ und ξ, nur Sterblichkeit, Kontakte und Größe verschieden. *Annahme B:* Lebensdauern 20 bis 80 Jahre, 1/γ und Immunität je Gruppe bis Faktor 3 um den angegebenen Wert.
 
 *1/γ = 30 Tage:*
 
 | Immunität im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
 |---|---|---|---|---|
-| **Mehrere Gleichgewichte,** Annahme A | 6,2 % | 19 % | 50 % | 77 % |
+| **Mehrere Gleichgewichte (R0 < 1),** Annahme A | 6,2 % | 19 % | 50 % | 77 % |
 | – ausgeschlossen nach Satz 5 unterhalb von | 0,8 % | 2,8 % | 11 % | 29 % |
-| **Mehrere Gleichgewichte,** Annahme B | 0,7 % | 1,8 % | 6,6 % | 20 % |
+| **Mehrere Gleichgewichte (R0 < 1),** Annahme B | 0,7 % | 1,8 % | 6,6 % | 20 % |
 | **Wellen** (instabiles Gleichgewicht bei R0 > 1), Annahme A | 98 % | 97 % | 96 % | 94 % |
 | **Wellen,** Annahme B | 3,4 % | 8,4 % | 26 % | 58 % |
 | – nur mit R0 > 1,05 | 5,6 % | 13 % | 38 % | 58 % |
@@ -231,18 +233,19 @@ Bei hoher Sterblichkeit ist die mittlere ansteckende Zeit 1/r kürzer. Hielte ma
 
 | Immunität im Mittel | 6 Monate | 2 Jahre | 10 Jahre | 50 Jahre |
 |---|---|---|---|---|
-| Mehrere Gleichgewichte, 1/γ = 7 Tage | 0,5 % | 1,5 % | 6,3 % | 19 % |
+| Mehrere Gleichgewichte (R0 < 1), 1/γ = 7 Tage | 0,5 % | 1,5 % | 6,3 % | 19 % |
 | Wellen, 1/γ = 7 Tage | 2,0 % | 6,5 % | 24 % | 55 % |
-| Mehrere Gleichgewichte, 1/γ = 365 Tage | 3,8 % | 4,9 % | 9,8 % | 22 % |
+| Mehrere Gleichgewichte (R0 < 1), 1/γ = 365 Tage | 3,8 % | 4,9 % | 9,8 % | 22 % |
 | Wellen, 1/γ = 365 Tage | 21 % | 28 % | 45 % | 69 % |
 
 - **Gleiche Raten in beiden Gruppen, auch gleiche Sterblichkeit:** weder das eine noch das andere, bei jeder Todesrate (Satz 6, behauptet). Unter Annahme B ändert gleiche Sterblichkeit in beiden Gruppen dagegen wenig (Ausgaben in `results/`).
 - **Beispiel mit Wellen bei 6 %** (gefunden vom Prüfer und nach seiner Angabe exakt bestätigt, hier in Gleitkomma nachgerechnet, `check.py waves`): Lebensdauer 80 und 27 Jahre, 1/γ 90 und 10 Tage, Immunität zwei Monate, tödliche Verläufe 3,5 % und 6 %,
   R = (2,5, 0,46), Φ = 0,012. R0 ≈ 1,047, ein endemisches Gleichgewicht, zwei Eigenwerte mit positivem Realteil. Der Abstand der Wellen ist laut Prüfer rund 280 Jahre, viel länger als ein Menschenleben. Als wiederkehrende Ausbrüche wäre das kaum zu erkennen.
-- **Berichtigt:** Die erste Fassung (`f879657`) nannte für Wellen unter Annahme B 25 bis 96 %, und erst ab etwa 80 % bei 365 Tagen. Das war falsch, das Suchverfahren blieb hängen. Die Zahlen oben stimmen mit der getrennt programmierten Suche des Prüfers überein.
+- **Berichtigt:** Die erste Fassung (`f879657`) nannte für Wellen unter Annahme B 25 bis 96 %, und erst ab etwa 80 % bei 365 Tagen. Das war falsch, das Suchverfahren blieb hängen. Die Zahlen oben stimmen mit der getrennt programmierten Suche des Prüfers auf etwa einen Prozentpunkt überein.
   Das zeigt auch, wie wenig ein „nicht gefunden“ hier bedeutet.
 
-**In Worten:** Unterscheiden sich die Gruppen deutlich in Lebensdauer, Krankheitsverlauf und Immunität und ist die Immunität kurz, dann reichen in dieser Suche **rund 1 % tödliche Verläufe für mehrere Gleichgewichte und einige Prozent für Wellen**. Je länger die Immunität hält, desto höher liegen beide Werte.
+**In Worten:** Unterscheiden sich die Gruppen deutlich in Lebensdauer, Krankheitsverlauf und Immunität und ist die Immunität kurz, dann reichen in dieser Suche bei 1/γ von 7 und 30 Tagen
+**rund 1 % tödliche Verläufe, damit die Infektion auch bei R0 < 1 bleiben kann, und einige Prozent für Wellen bei R0 > 1**. Bei 1/γ = 365 Tagen sind es rund 4 % und 21 %. Je länger die Immunität hält, desto höher liegen beide Werte.
 Unterscheiden sich nur Sterblichkeit und Kontakte, braucht es viel mehr.
 Ob das für eine bestimmte Krankheit zutrifft, ist hier nicht untersucht. Altersaufbau, bevorzugte Kontakte (Δ > 0), Latenzzeit und Todesfälle nach der ansteckenden Zeit fehlen im Modell.
 
