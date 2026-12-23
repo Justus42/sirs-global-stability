@@ -6,7 +6,7 @@ Stand 23.12.2026, Claude Opus 5.6 (KI). Status der beiden Hauptsätze: **geprüf
 
 `networkTheorem` und `ratesTheorem` in `lean/SIRS/VaccinatedNetwork/Main.lean` beweisen die beiden Zielaussagen aus `Statement.lean`. Die Aussagen und Definitionen in `Statement.lean` sind seit dem Probelauf (Pull Request 158) unverändert, nur der Kopfkommentar ist ergänzt.
 
-> Endlich viele Städte, alle Raten je Stadt verschieden, α, δ, γ + μ > 0, alle übrigen Raten ≥ 0, Netz unzerlegbar, R0 > 1. Dann gibt es ein Gleichgewicht mit Infizierten. Erfüllt jede Stadt dort (d) oder (e), dann ist es das einzige, es ist stabil, und jeder Verlauf mit Infizierten läuft hinein.
+> Endlich viele Städte, alle Raten je Stadt verschieden, α, δ, γ + μ > 0, alle übrigen Raten ≥ 0, Netz unzerlegbar, R0 > 1. Dann gibt es ein Gleichgewicht mit Infizierten. Erfüllt jede Stadt dort (d) oder (e), dann ist es das einzige, es ist stabil, und jeder Verlauf läuft hinein, bei dem am Anfang noch jemand andere anstecken kann (`TwoStage.Params.infected`).
 >
 > `ratesTheorem`: Dasselbe, wenn jede Stadt (d) oder (e') erfüllt. Diese Bedingungen hängen nur von den Raten ab.
 
@@ -18,6 +18,8 @@ Außerdem (`HasSolutions`): Zu jedem erlaubten Start gibt es genau einen Verlauf
 - `Examples.mixed_globallyStable`: zwei verschiedene Städte. Die eine erfüllt (e), aber weder (d) noch (e'). Die andere hat Geburten, schnelle Impfung und (d).
 
 (e'') aus [S] ist ein Sonderfall von (e) (`condE_of_condE''`).
+
+**Seitdem gibt es einen stärkeren Satz mit einfacheren Bedingungen**, der diesen enthält: `impfung-netz-einfach-lean/BEWEIS.md`.
 
 **Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, und geimpfte Neugeborene.
 

@@ -1,6 +1,6 @@
 # Städtenetze mit Impfung und zwei Stadien: die Schwelle R0 = 1, wie sie in Lean steht
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt die Beweise an, aber noch keine andere Sitzung hat Aussage und Klartext verglichen. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Lean nimmt die Beweise an. Eine zweite Sitzung desselben KI-Modells hat den Stand `8406a56` mit Aussage und Klartext verglichen und nur kleine Textbefunde gefunden (`pruefungen/pr-165.md`), sie sind hier eingearbeitet. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht.
 Ergänzt den Netzsatz (`verallgemeinerung/impfung-netz-langsam-lean/BEWEIS.md`), der nur R0 > 1 behandelt. Modell und Bezeichnungen von dort.
 
 ## 1. Was bewiesen ist
@@ -13,9 +13,9 @@ Voraussetzungen für beides (`Params.Valid`): endlich viele Städte, alle Raten 
 > - Ist **R0 ≤ 1**, dann gibt es kein Gleichgewicht mit Infizierten, der Zustand ohne Infektion ist stabil, und **jeder** Verlauf läuft dorthin.
 > - Ist **R0 > 1**, dann ist der Zustand ohne Infektion nicht stabil, Verläufe ohne Infizierte laufen dorthin, und es gibt **genau ein** Gleichgewicht mit Infizierten.
 
-> **`thresholdTheorem`.** Erfüllt jede Stadt (d) oder (e'), dann gilt das ganze Schwellenverhalten (`ThresholdLaw`): zusätzlich ist bei R0 > 1 das Gleichgewicht mit Infizierten stabil, und jeder Verlauf mit Infizierten läuft hinein.
+> **`thresholdTheorem`.** Erfüllt jede Stadt (d) oder (e'), dann gilt das ganze Schwellenverhalten (`ThresholdLaw`): zusätzlich ist bei R0 > 1 das Gleichgewicht mit Infizierten stabil, und jeder Verlauf läuft hinein, bei dem am Anfang noch jemand andere anstecken kann (`TwoStage.Params.infected`).
 
-**Nicht enthalten:** Ob bei R0 > 1 auch ohne (d), (e) oder (e') jeder Verlauf mit Infizierten ins Gleichgewicht läuft. Das sagt `unconditionalTheorem` ausdrücklich nicht.
+**Nicht enthalten:** Ob bei R0 > 1 auch ohne (d), (e) oder (e') jeder solche Verlauf ins Gleichgewicht läuft. Das sagt `unconditionalTheorem` ausdrücklich nicht.
 
 Zustand ohne Infektion heißt hier: a = y = 0, und wegen der Impfung ist der Anteil ν/(δ + μ + ν) immun (`Params.diseaseFree`).
 
@@ -23,7 +23,7 @@ Zustand ohne Infektion heißt hier: a = y = 0, und wegen der Impfung ist der Ant
 
 ## 2. Der Handbeweis für R0 ≤ 1
 
-`verallgemeinerung/impfung/SATZ.md`, Teil C (Schritt 5), kritisch gelesen: **keine Lücke gefunden.** Er behauptet aber nur, dass die Infektion ausstirbt. Dass der Zustand ohne Infektion auch stabil ist, steht dort nur als Bemerkung ohne ausgeführten Beweis. Lean beweist beides, auf einem anderen Weg.
+`verallgemeinerung/impfung/SATZ.md`, Teil C (Schritt 5), kritisch gelesen: **keine Lücke gefunden.** Er zeigt, dass die Infektion ausstirbt und die Empfänglichen gegen X gehen, also die ganze Konvergenz. Dass der Zustand ohne Infektion auch stabil ist, steht dort nur als Bemerkung ohne ausgeführten Beweis. Neu gegenüber dem Handbeweis ist in Lean also nur die Stabilität. Lean beweist beides, auf einem anderen Weg.
 
 ## 3. Der Beweis in Lean für R0 ≤ 1 (`Extinction.lean`)
 
