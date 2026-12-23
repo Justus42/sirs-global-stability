@@ -1,0 +1,10 @@
+item 2, exact: al, ka, ga, nu, de = 10, 100, 1, 1, 0.12:  row (a) False, (b) False, old None
+   mean immunity 8.33, mean infection 1/Gamma = 0.10, ratio 83;  vaccination 8.3 times as fast as loss of immunity
+   best c + 2 d in (M): 0.098
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 2.0 y: best c + 2 d = 0.891
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 2.5 y: best c + 2 d = 0.957
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 3.0 y: best c + 2 d = 1.007
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 5.0 y: best c + 2 d = 1.123
+alpha = 1 gamma, de = gamma/1000: (M) reachable down to nu = 0.358 de
+alpha = 10 gamma, de = gamma/1000: (M) reachable down to nu = 0.110 de
+al, ka, ga, nu, de = 0.01, 0.99, 1, 1, 0.0201: 50 de <= al + ga: True, de <= 2 nu: True, ka + de <= al + ga: False, row (b): False, old: None
