@@ -1,6 +1,6 @@
 # Wann entstehen Epidemiewellen von selbst, und was macht Impfen damit?
 
-Stand 23.12.2026, Claude Opus 5.6. Literatur und Rechnung, **kein Beweis, kein Prüfurteil**. Kein Mathematiker hat das geprüft.
+Stand 23.12.2026, Claude Opus 5.6. Literatur und Rechnung, **kein Prüfurteil**. Der Handbeweis zur Regel steht in `SATZ.md`. Kein Mathematiker hat das geprüft.
 Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [E] eigene, ungeprüfte Überlegung, [N] eigene Rechnung (Numerik ist ein Hinweis, kein Beleg).
 
 ## 1. Antwort
@@ -10,14 +10,14 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [E] eigene, 
 2. **Impfen kann beides [N].** Bei festem R0 löscht starkes Impfen Wellen aus, bevor die Infektion verschwindet. Mittleres Impfen kann aber Wellen **einschalten**, wo vorher keine waren.
    Die Zahl der Infizierten sinkt dabei im Mittel, nur der Gipfel steigt.
 3. **Wann das nicht passieren kann [E, N].** Ist der Schutz nach Infektion so breit gestreut, dass er bei keinem R0 Wellen macht, dann macht auch Impfen der Empfänglichen in einer Stadt keine
-   (Abschnitt 4, Beweisskizze).
+   (Abschnitt 4, Handbeweis in `SATZ.md`, ungeprüft).
 4. **Mehrere Städte [N].** In 52 gerechneten Paaren, in denen jede Stadt für sich ruhig ist, hat die Kopplung allein keine Wellen erzeugt. Dass sie es kann, ist bekannt (Brauer u. a. 2008; eigenes Beispiel in `../immunstufen/SATZ.md`).
    Impfen in nur einer Stadt schaltete in 2 dieser 52 Paare Wellen ein, Impfen in beiden in 14.
 5. **Echte Krankheiten.** Für Covid mit R0 um 8 müsste die Streuung unter etwa 9 % liegen, das ist unplausibel. Für Grippe hängt das Ergebnis stark von Einzelheiten ab. Für RSV fehlt uns eine
    belegte Zahl für R0. Die Winterwellen erklärt das Modell nicht, denn Jahreszeiten und neue Varianten fehlen darin.
 
-**Empfehlung:** Weitermachen, aber klein. Es gibt eine klare, vermutlich neue und leicht beweisbare Regel (Punkt 3) und ein Gegenstück (Punkt 2), das sich als exaktes Zahlenbeispiel streng nachweisen lässt.
-Vorgeschlagen ist eine Runde mit Handbeweis und Prüfer, ohne Lean. Der praktische Wert ist begrenzt: Die Regel sagt, welche Größe man messen müsste, nicht, wie man impfen soll.
+**Empfehlung und Stand:** Die empfohlene kleine Beweisrunde ist gemacht: Handbeweis der Regel und ein exaktes Beispiel in `SATZ.md`. Als Nächstes muss eine andere Sitzung prüfen.
+Der Beweis ist kurz, die Regel kann Fachleuten bekannt sein. Der praktische Wert ist begrenzt: Sie sagt, welche Größe man messen müsste, nicht, wie man impfen soll.
 
 ![Wellen und Impfung](results/wellen.png)
 
@@ -66,23 +66,15 @@ z (1 + p P̂_v(z)) + F (1 + P̂(z)) = 0
 **Warum Impfen beides kann [E].** Kleine Schwankungen haben eine Eigenperiode von etwa 2π/√F. Wellen halten sich, wenn die Menschen, die ihren Schutz verlieren, gebündelt und im richtigen Takt zurückkommen. Impfen dämpft direkt, senkt aber F und verlängert die Periode. Dadurch kann das System in den passenden Takt hineinrutschen und bei mehr Impfung wieder heraus.
 Als Faustregel für kleines F: Wellen, wenn −√F·E[sin(√F·T)] > F + p(1 − E[cos(√F·T_v)]), T und T_v als zufällige Schutzdauern. Im Zufallstest (9.000 Fälle, `results/rule.txt`) war sie bei 7 von 1.565 Wellenmeldungen falsch, übersah aber 1.001 von 2.559 Wellenfällen. Sie taugt zum Verstehen, nicht als Grenze.
 
-## 4. Vermutete Regel mit Beweisskizze [E], Status vermutet
+## 4. Die Regel
 
-**Aussage.** Eine Stadt, Impfart A, R0 > 1 + pT_v, exponentielle Ansteckungsdauer (Mittel 1), endliche Mittelwerte. Gilt 1 + Re P̂(iω) > 0 für alle ω > 0, so ist das Gleichgewicht mit Infektion lokal stabil, für jedes p ≥ 0 und jede Schutzkurve P_v.
+Aussage, Voraussetzungen und Handbeweis stehen in `SATZ.md`, **Status behauptet, nicht geprüft**.
 
-**Skizze.** Bei einer Nullstelle z = iω wäre F = −N/D mit N = iω(1 + pP̂_v(iω)) und D = 1 + P̂(iω).
-1. Re N = p(1 − E cos ωT_v) ≥ 0. N ist nicht 0, denn iω + p = p·E e^(−iωT_v) ginge nur mit |iω + p| ≤ p.
-2. Re D > 0 nach Voraussetzung, und Im D = −(1 − E cos ωT)/ω ≤ 0.
-3. Also liegt arg N in [−90°, 90°] und arg D in (−90°, 0°]. arg(N/D) liegt in [−90°, 180°), N/D ist nie negativ reell, und −N/D nie positiv. Es gibt keine Nullstelle auf der imaginären Achse.
-4. Für kleines F > 0 liegen alle Nullstellen links: nahe 0 bei z ≈ −F(1 + T)/(1 + pT_v), die übrigen nahe den Nullstellen von z(1 + pP̂_v), die nach 1. links liegen. Beim Vergrößern von F kommt keine über die Achse.
-
-Offen für einen Beweis: Schritt 4 sauber (Nullstellen aus dem Unendlichen, Verhalten bei allgemeinen Verteilungen) und der Schluss von der Linearisierung auf das nichtlineare Modell.
-
-- **Test [N]:** 10.268 Zufallsfälle mit Voraussetzung, keine Welle. Ohne Voraussetzung 1.182 Wellen in 9.732 Fällen, die Suche findet also welche (`results/theorem_check.txt`).
-- **Wann die Voraussetzung gilt:** bei Gamma-Verteilung mit Streuung ab 71 % immer, denn dann ist Re P̂(iω) ≥ 0. Bei fester Dauer nur bis T ≈ 4,6 Ansteckungsdauern, also bei keiner der drei Krankheiten.
-- **Netz, vermutet:** Stabil, wenn in jeder Stadt zusätzlich 1 + p_i Re P̂_v,i(iω) > 0 gilt. 483 Zufallsfälle mit Voraussetzung, keine Welle, ohne Voraussetzung 32 in 1.299. Das ist ein schwächerer Test. Für eine Stadt braucht es die Zusatzbedingung nicht, für Netze ist das offen.
-
-**Gegenstück:** In der Zeile „33 %, 2, 15 Dosen“ hat das Modell neun Immunstufen und rationale Zahlen. Die Instabilität ließe sich mit dem Routh-Schema in exakten Brüchen zeigen, wie in `../immunstufen/two_cities.py`.
+- **Eine Stadt:** Macht der Schutz nach Infektion allein bei keinem R0 Wellen (Bedingung (B) dort), dann auch nicht zusammen mit Impfung der Empfänglichen, bei jeder Impfrate und jeder Schutzkurve der Impfung.
+- **Mehrere Städte:** Dasselbe, wenn auch die Schutzkurve der Impfung in jeder Stadt ihre Bedingung erfüllt.
+- **Gegenstück:** ein exaktes Beispiel, in dem mittleres Impfen das Gleichgewicht instabil macht.
+- **Wann die Bedingung gilt:** bei Gamma-Verteilung mit Streuung ab 71 % immer. Bei fester Dauer nur bis T ≈ 4,6 Ansteckungsdauern, also bei keiner der drei Krankheiten.
+- **Test [N]:** 10.268 Zufallsfälle mit Voraussetzung, keine Welle, ohne sie 1.182 Wellen in 9.732 Fällen. Städte: 483 Fälle, keine Welle, ohne Voraussetzung 32 in 1.299 (`results/theorem_check.txt`).
 
 ## 5. Abstand zu echten Krankheiten
 

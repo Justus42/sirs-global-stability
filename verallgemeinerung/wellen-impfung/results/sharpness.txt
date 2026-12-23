@@ -1,0 +1,4 @@
+condition fails: unstable R0 found 300 not found 0
+p=0: equilibrium 0.980 % | late mean 0.980 peak 0.980 trough 0.98039 | window before: peak 0.980 trough 0.98039 | period nan
+p=0.005: equilibrium 0.735 % | late mean 0.734 peak 6.286 trough 0.00025 | window before: peak 6.286 trough 0.00025 | period 72.2
+p=0.018: equilibrium 0.098 % | late mean 0.098 peak 0.098 trough 0.09804 | window before: peak 0.098 trough 0.09804 | period nan
