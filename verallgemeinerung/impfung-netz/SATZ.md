@@ -1,6 +1,6 @@
 # Impfung und zwei Infektionsstadien auf mehreren Städten
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von niemandem gegengelesen, auch nicht von einem Mathematiker. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Eine zweite Sitzung desselben KI-Modells hat den Stand `0835909` geprüft und keine Beweislücke gefunden (`pruefungen/pr-123.md`, Pull Request 127). Danach sind nur ihre vier Textbefunde eingearbeitet, der Beweis ist unverändert. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Vorgänger, hier **[I]**: `verallgemeinerung/impfung/SATZ.md` (Modell in Abschnitt 3 und 4, Schritt 1 und 4, Teil D). Alles, was der Beweis daraus benutzt, steht in Abschnitt 6 bis 8 mit Fundstelle.
 
 ## 1. Antwort
@@ -20,10 +20,11 @@ Jede Stadt muss **eine** der Zeilen erfüllen, verschiedene Städte dürfen vers
 | **(b)** | κ < γ, κ ≤ ν, κ + δ ≤ α + γ, dazu **entweder** 5δ ≤ 6(ν + μ) **oder** (δ ≤ 2(ν + μ) und 50δ ≤ α + γ + μ) | **neu hier** |
 | (c) | Bedingung (M) aus Abschnitt 4, für gegebene Raten numerisch prüfbar | **neu hier** |
 
-R0 darf beliebig groß sein, die Ansteckung beliebig auf die beiden Stadien und die Städte verteilt. SEIRS (κ = 0, erstes Stadium nicht ansteckend) gehört zu (b), die Bedingungen κ ≤ ν und κ < γ gelten dort von selbst.
+R0 darf beliebig groß sein, die Ansteckung beliebig auf die beiden Stadien und die Städte verteilt. SEIRS (κ = 0, erstes Stadium nicht ansteckend) fällt bei γ > 0 unter (b), **wenn auch die übrigen Bedingungen von (b) gelten**. Von selbst gelten dort nur κ ≤ ν und κ < γ. SEIRS ist damit also nicht ganz erledigt. (Bei γ = 0 < μ gehört es zu (a).)
 
-**Medizinisch gelesen:** (b) ist der übliche Fall, dass man eher aus dem zweiten Stadium genest. Hält die Immunität deutlich länger als die Infektion, wird nur noch verlangt, dass **mindestens halb so schnell geimpft wird, wie die Immunität verloren geht**
-(Geburten zählen mit). Beispiel: Latenz 5 Tage, ansteckend 7 Tage, Immunität im Mittel 1 Jahr, Impfung im Mittel alle 2 Jahre. Das ist noch abgedeckt, Impfung alle 5 Jahre nicht mehr.
+**Medizinisch gelesen:** (b) ist der übliche Fall, dass man eher aus dem zweiten Stadium genest. Hält die Immunität deutlich länger als die Infektion, wird im Wesentlichen nur noch verlangt, dass **mindestens halb so schnell geimpft wird, wie die Immunität verloren geht**
+(Geburten zählen mit). Dazu kommt κ + δ ≤ α + γ. Das schließt bei langer Immunität nur Raten aus, bei denen κ fast so groß wie γ und α sehr klein ist, oder extrem viele Geburten.
+Beispiel: Latenz 5 Tage, ansteckend 7 Tage, Immunität im Mittel 1 Jahr, Impfung im Mittel alle 2 Jahre. Das ist gerade noch abgedeckt, **es liegt ohne Geburten genau auf der Grenze** δ = 2ν von (b). Impfung alle 5 Jahre ist nicht mehr abgedeckt. Das heißt nicht, dass die Aussage dort falsch ist.
 
 **Der Grund:** Die Infektionen lassen sich mit der bekannten Funktion über alle Städte bilanzieren. Übrig bleibt je Stadt eine Aussage, in der nur der Verlauf der Empfänglichen dieser Stadt vorkommt. Der Rückfluss aus der Immunität ist ein gewichtetes Mittel
 ihrer Vergangenheit. Unter (M) dämpft er stark genug.
@@ -247,7 +248,8 @@ U = (1/(HP)) ∫₀^∞Q(τ)∫_{t−τ}^t h(s) + Σ_i (c_i/(P p_i)) Θ(t_i) + (
 
 **Gemischt mit den alten Fällen.** V ist eine Summe über Städte, in einer Stadt der zweiten oder dritten Zeile der Tabelle nimmt man als U_i die Funktion aus [I], Teil B. Sie braucht z = 1 − x − a − y > 0 (bei der dritten Zeile stattdessen ℓ_l > 0).
 Auf Ω gilt z ≥ 0 wie in [I], Schritt 4. Auf einem Verlauf mit Infizierten für alle Zeiten ist z sogar positiv, denn z' = (κ − ν)a + (g − ν)y − Az hat einen positiven Zufluss, ebenso ℓ_l. Diese Funktionen halten z oder ℓ_l
-in Punkt 3 von 0 fern, und V' = 0 gibt dort wieder s = 1 und Gleichgewicht der Stadt. ∎
+in Punkt 3 von 0 fern. Bei ν ≤ κ < γ reicht das Kriterium „je Stadt ≤ 0“ aus Abschnitt 7 allein nicht: Die Funktion aus [I], Teil B, braucht dort zusätzlich das Glied −B h(j/e) aus dem Infektionsteil (`infektionsverlauf/SATZ.md`, Schritt 3).
+Es steht in [I], Formel (3), zur Verfügung, denn N ist dort eine Summe über Städte aus Gliedern ≥ 0, und jede Stadt verbraucht nur ihre eigenen. Auch V' = 0 gibt dort wieder s = 1 und Gleichgewicht der Stadt. ∎
 
 ## 9. Nachgerechnet, mit Kontrollen
 
@@ -273,14 +275,15 @@ Für mehrere Städte, in den Raten aus Abschnitt 1:
 
 1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
    Mit (M) kommt man numerisch noch etwas weiter, bei langer Immunität und gleich langen Stadien bis etwa ν = 0,36 δ, aber nicht bis 0. Für den Rest fehlt weiter die „Offene Ungleichung“ aus [I], Abschnitt 7.
-2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind.** Dann ist die Immunität kurz im Vergleich zur Infektion und die Impfung langsam.
+2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (a) kann nur verletzt sein, wenn κ > ν + Γ ist, man also aus dem ersten Stadium viel schneller genest als aus dem zweiten. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
+   Beispiel des Prüfers: α = 10, κ = 100, γ = ν = 1, δ = 0,12, μ = 0 verletzt beide Bedingungen, obwohl die Immunität 83-mal so lange hält wie die Infektion. (M) ist dort numerisch erfüllt.
 3. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
 
 δ = 0 ist hier ausgelassen, dafür gibt es Theorem 14 der Originalarbeit bei gleichen Raten. Ansätze für den Rest stehen in `versuche/impfung-netz.md`.
 
 ## 11. Schwache Stellen
 
-1. **Niemand hat den Beweis gegengelesen.** Zuerst prüfen: Lemma 1 (Affinität in β und die Enden), die Zerlegung (5) mit den Anteilen von h(1/s) und u²/s, in Abschnitt 5 der Fall komplexer Nullstellen mit seinen Konstanten.
+1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft**, kein Mathematiker. Am heikelsten: Lemma 1 (Affinität in β und die Enden), die Zerlegung (5) mit den Anteilen von h(1/s) und u²/s, in Abschnitt 5 der Fall komplexer Nullstellen mit seinen Konstanten.
 2. Abschnitt 8 stützt sich auf [I], Schritt 1, Schritt 4 und Teil D, bei gemischten Netzen auch auf Teil B und damit auf `infektionsverlauf/SATZ.md`. Diese Texte haben nur Sitzungen desselben KI-Modells geprüft.
 3. (M) wird für andere Raten als (a) und (b) nur numerisch geprüft. Ein solcher Befund ist für sich kein Beweis.
 4. Ob das Ergebnis neu ist, wurde nicht gesucht. Fan, Hao, Sun, Wei 2018 (SEIRS mit Impfung in mehreren Gruppen, [I], Abschnitt 9) konnte in diesem Projekt noch niemand lesen.
