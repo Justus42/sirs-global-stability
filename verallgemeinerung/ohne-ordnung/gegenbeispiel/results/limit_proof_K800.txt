@@ -1,0 +1,13 @@
+Ks 700 K 800 dim 4804
+build 2s res [np.float64(0.07210542260851388), np.float64(0.005382235324141296), np.float64(4.503508025185369e-05)]
+inv 26s
+  newton 0 step 4.29e-04 res ['2.37e-06', '1.29e-07', '8.21e-10']
+  newton 1 step 3.99e-07 res ['4.97e-08', '3.77e-09', '7.47e-13']
+  newton 2 step 3.19e-10 res ['4.77e-08', '3.61e-09', '4.42e-15']
+  newton 3 step 1.09e-11 res ['4.77e-08', '3.61e-09', '4.03e-15']
+  newton 4 step 1.06e-11 res ['4.77e-08', '3.61e-09', '4.03e-15']
+B 61s
+tail 113s
+weights (1.0, 1.0, 0.3, 10.0) Y=1.025e-11 Z1=0.3398 parts [0.139, 0.34, 0.309, 0.309] |A| cols [np.float64(146.0560536400609), np.float64(11.179652211567566), np.float64(771.2680136099232)]
+PROVED: unique zero within r=1.585e-11 of the approximation (contraction 0.3398)
+a(0)=1.165052 v(0)=0.858331 P(0)=1.050189 (errors < r), lam=1.000046786097704  |a_1|=0.9806 -> nonconstant 113s

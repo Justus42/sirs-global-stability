@@ -1,0 +1,12 @@
+Ks 700 K 700 dim 4204
+build 2s res [np.float64(0.07210542260851388), np.float64(0.005382235324141296), np.float64(4.503508025185369e-05)]
+inv 20s
+  newton 0 step 4.29e-04 res ['2.37e-06', '1.28e-07', '8.21e-10']
+  newton 1 step 3.99e-07 res ['4.72e-08', '3.61e-09', '7.46e-13']
+  newton 2 step 3.09e-10 res ['4.51e-08', '3.45e-09', '3.40e-15']
+  newton 3 step 2.16e-13 res ['4.51e-08', '3.45e-09', '3.02e-15']
+CONTROL: L shifted by 1e-06
+B 45s
+tail 84s
+weights (1.0, 1.0, 0.3, 10.0) Y=1.024e-06 Z1=0.5074 parts [0.159, 0.507, 0.353, 0.353] |A| cols [np.float64(146.0560536386446), np.float64(11.179652211457329), np.float64(771.2680136023279)]
+no radius works

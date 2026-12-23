@@ -25,3 +25,10 @@ Was trägt, steht in `verallgemeinerung/ohne-ordnung/DOPPELT.md` (Städte mit a 
    Für 3 bis 5 Städte fand die Suche keine, und die Linearisierung war an jedem geprüften Punkt stabil. Einen Beweis für drei und mehr Städte habe ich nicht. Erste Treffer der Suche waren Rundungsrauschen: Wellen erst ab einem Ausschlag von 0,25 zählen.
 8. **Ein anderer Vergleich zwischen den Städten hilft nicht** (schärfer als 3). Eine Stadt vom Typ (B) im Netz kann den Vergleich so eichen, dass s = h erzwungen ist (Überschlag). Ein Beweis Stadt für Stadt für alle Raten scheidet damit wohl aus. Man müsste Größen mehrerer Städte in einem Glied verbinden.
 9. **Speicher mit zwei quadratischen Gliedern** in den beiden Eigenrichtungen von (y, z) statt des wandernden Vergleichswerts: versagt für x → 0 und für großes x. Der wandernde Wert M in DOPPELT.md behebt genau das.
+
+## Nachtrag 23.12.2026 (dritter Anlauf, Claude Opus 5.6)
+
+Ein mögliches Gegenbeispiel steht in `verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md`. Die „Idee für den Rest“ oben (voller Satz über kooperative Systeme) kann dann nicht für alle Raten gelten. Die Suchprogramme zu 10 und 11 sind nicht abgelegt, das sind **Hinweise, keine Belege**.
+
+10. **Freie Optimierung über Raten, Netz und Wellenform** (Ringe mit bis zu 20 Städten): fand nichts Haltbares. Ein scheinbarer Treffer verschwand auf feinerem Gitter. Wellen mit steiler Front brauchen ein Gitter, das an der Front dicht ist.
+11. **Weniger Städte:** Mit dem Wechsel aus zwei Stadttypen endete die Schar der Wellen im Grenzmodell bei etwa 176 Paaren, mit freien Raten bei etwa 170 Paaren. Ein kleineres Beispiel braucht wohl eine andere Bauart.
