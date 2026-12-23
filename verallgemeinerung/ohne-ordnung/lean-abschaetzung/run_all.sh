@@ -25,4 +25,4 @@ prefix=$(cd "$lean" && lean --print-prefix); export PATH="$prefix/bin:$PATH" LEA
     echo "{\"export_file_path\":\"$x.ndjson\",\"use_stdin\":false,\"num_threads\":1,\"stack_size_bytes\":1073741824,\"permitted_axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"unpermitted_axiom_hard_error\":true,\"nat_extension\":true,\"string_extension\":true,\"pp_to_stdout\":false,\"print_success_message\":true}" > $x.json
     echo "nanoda:"; timed nanoda_bin $x.json; echo "con-ron:"; timed con-ron --jobs=1 $x.ndjson
   done; } 2>&1 | tee "$out/kernel.txt"
-{ for x in Endgame MatrixSound FastVariable; do echo "== $x"; (cd "$lean" && lake env lean "$here/$x.lean"); done; } 2>&1 | tee "$out/proofs.txt"
+{ for x in Endgame MatrixSound FastVariable; do echo "== $x"; (cd "$lean" && lake env lean "$here/$x.lean.txt"); done; } 2>&1 | tee "$out/proofs.txt"
