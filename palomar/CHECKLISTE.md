@@ -1,10 +1,10 @@
 # Checkliste für Palomar
 
-Stand 23.12.2026, Claude Opus 5.6, vierte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
+Stand 23.12.2026, Claude Opus 5.6, fünfte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
 Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bedingung an die Sterberaten).
 
-**ENTWURF, nicht mergen und nicht einreichen.** Der Zahlenteil des Gegenbeispiels ist in Lean noch nicht bewiesen, deshalb baut `Solution.lean` auf diesem Zweig nicht. Die Ersatzfassung mit neun Sätzen und einem bloßen Hinweis ist der Commit `913ab45` in der Geschichte dieses Zweigs.
-Was vor der Übernahme zu tun ist, steht unter „Offen“.
+**Noch nicht einreichen.** Alle zehn Sätze bauen in Lean und bestehen den Vergleich. Der Zahlenteil des Gegenbeispiels (Pull Requests 145 und 146) wird noch von einer anderen Sitzung geprüft. Was fehlt, steht unter „Offen“.
+Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
@@ -30,15 +30,15 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | vorhanden |
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
-| Kopfzeile `module` in jeder Lean-Datei | erfüllt |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | Entwurf `Challenge.lean`, nur Mathlib, 931 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
-| Beweisdatei mit denselben Aussagen | Entwurf `Solution.lean` |
-| `comparator.json` | Entwurf |
+| Kopfzeile `module` in jeder Lean-Datei | **drei Dateien fehlen noch**, siehe „Offen“ |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 931 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
+| Beweisdatei mit denselben Aussagen | `Solution.lean` |
+| `comparator.json` | vorhanden |
 | `formalization.yaml` | ausgefüllt, keine offene Stelle |
 | Nur die drei Standardaxiome | erfüllt |
-| Klartext zu jeder Aussage, Grenzen, Verhältnis zu den Quellen | Entwurf in `Challenge.lean` und `EXPLAINER.md` |
-| Beweisidee, falls angegeben, muss zum Lean-Beweis passen | Entwurf, von einer anderen Sitzung gelesen (`pr-036`) |
-| Ehrliche Angaben zu KI und Prüfung | Entwurf |
+| Klartext zu jeder Aussage, Grenzen, Verhältnis zu den Quellen | in `Challenge.lean` und `EXPLAINER.md` |
+| Beweisidee, falls angegeben, muss zum Lean-Beweis passen | vorhanden, von einer anderen Sitzung gelesen (`pr-036`) |
+| Ehrliche Angaben zu KI und Prüfung | vorhanden |
 | Autor und Verantwortlicher sind Menschen | erfüllt, Justus mit ORCID in einem eigenen Feld. KI-Beiträge stehen unter `automation` und `review` |
 | Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. Luo u. a. 2021 steht als möglicherweise vorwegnehmend und ungelesen darin. MathSciNet und Google Scholar fehlen, ebenso die Volltexte von Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017 |
 
@@ -49,7 +49,7 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | `threshold` | 293 | **Hauptsatz** | `Unified/` |
 | `lyapunov` | 301 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
 | `threshold_any_deaths` | 363 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
-| `not_every_solution_settles` | 387 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/`, Zahlenteil fehlt noch |
+| `not_every_solution_settles` | 387 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/` |
 | `threshold_basic` | 479 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
 | `lyapunov_basic` | 486 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
 | `threshold_stages` | 631 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
@@ -96,8 +96,19 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 **Fassung mit neun Sätzen, 23.12.2026, lokal:** Quelltextprüfung und Bau von `SIRS`, `Challenge` und `Solution` bestanden. `lake comparator` direkt aufgerufen: Lean, `con-ron` und `nanoda` nehmen alle neun Sätze an, nur mit den drei Standardaxiomen.
 `check.sh compare` und `check.sh verify` mit ihren Kontrollen liefen lokal nicht, sie laufen auf GitHub.
 
-**Entwurf mit zehn Sätzen, 23.12.2026, lokal:** `Challenge.lean` baut. `Solution.lean` baut nur in einer Probekopie, in der der Zahlenteil als unbewiesener Platzhalter steht (Stand 140, `ae859a3`). Damit ist geprüft, dass der neue Satz dasselbe sagt wie `CounterexampleStatement` und aus 140 folgt, sobald das Zertifikat da ist. **Bewiesen ist er damit nicht.**
-In der Probekopie lehnt `con-ron` den Platzhalter ab, wie es sein soll. Der echte Vergleich steht aus.
+**Fassung mit zehn Sätzen, 23.12.2026, lokal**, mit dem Stand `9ad4d42` aus Pull Request 146:
+
+| Prüfung | Ergebnis | Zeit | Speicher, größter einzelner Prozess |
+|---|---|---|---|
+| Quelltextprüfung | bestanden | | |
+| Bau von `Challenge` und `Solution`, eigene Dateien neu, Mathlib aus dem Speicher, vier Kerne | bestanden | rund 4 Minuten | 2,7 GiB, alles zusammen 10,4 GiB |
+| `lake comparator` direkt aufgerufen: Lean, `con-ron` und `nanoda` | nehmen alle zehn Sätze an | rund 8 Minuten | 7,0 GiB (Ausgabe der Beweise) |
+| Axiome von `not_every_solution_settles` | nur die drei üblichen | | |
+
+`check.sh` mit seinen Kontrollen lief lokal nicht, das macht GitHub.
+
+**Grenzen von Palomar mit dem Zahlenteil** (`CONTRIBUTING.md`, am 23.12.2026 gelesen): längste Lean-Datei 1.213 von 10.000 Zeilen, Repo rund 15 von 500 MiB, `Challenge.lean` 931 von 1.000 Zeilen und 45 von 100 KiB, Abstract unter 10.000 Zeichen. Feste Zahlen für Bauzeit und Speicher nennt Palomar dort nicht.
+Kommt `con-ron` an eine Grenze, wiederholt Palomar den Lauf mit mehr Spielraum. Hier brauchte er das nicht.
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
 
@@ -117,10 +128,10 @@ Offen:
 - [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
 - [x] Dieselbe Sitzung hat die Nacharbeit am Stand `bea70f0` gelesen, bestanden (`pruefungen/pr-129.md`). Danach sind nur einzelne Textstellen geändert.
 - [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
-- [ ] **Zahlenteil in Lean fertig und gelesen.** `Solution.lean` erwartet `Counterexample.exists_certificate : Nonempty (Certificate (Fin 200) prev)` im Modul `SIRS.Unordered.Counterexample.Certificate.Main`. Den Satz nennt der Auftrag in Pull Request 140 so, der Modulname ist **geraten** und muss angepasst werden.
-- [ ] Vorher auf `main`: 135 bis 138, 140 bis 142 und der Pull Request mit dem Zahlenteil.
-- [ ] Danach stimmen diese Stellen erst und sind anzupassen: Entwurfshinweise oben in `EXPLAINER.md` und `formalization.yaml`, der Satz „Everything in the right column is accepted by Lean and was reviewed“ in `EXPLAINER.md`, die Zeile in der Tabelle „Stand“ und der Satz davor in `KURZFASSUNG.md`, der Prüfbericht zum Zahlenteil unter `review`, `lean/README.md` (Zeile zum Ordner `Counterexample`).
-- [ ] Mit zehn Sätzen neu laufen lassen: Bau, Vergleich mit allen drei Kernen, beide GitHub-Prüfungen. Bauzeit und Speicher mit dem Zahlenteil beachten.
+- [x] Zahlenteil in Lean fertig, `Solution.lean` benutzt `Counterexample.counterexample` aus Pull Request 146.
+- [ ] **Zahlenteil von einer anderen Sitzung geprüft.** Danach anpassen: der letzte Absatz unter `review` in `formalization.yaml` und in `KURZFASSUNG.md` der Satz und die Zeile unter „Stand“. Erst dann stimmt auch „Everything in the right column is accepted by Lean and was reviewed“ in `EXPLAINER.md`.
+- [ ] 140 bis 142, 145 und 146 auf `main`.
+- [ ] **Drei Lean-Dateien ohne Kopfzeile `module`** in `verallgemeinerung/ohne-ordnung/lean-abschaetzung/` (seit Pull Request 139 auf `main`). Palomar würde das Repo deshalb ablehnen. Abhilfe: in `.lean.txt` umbenennen. Dem Koordinator gemeldet.
 - [ ] Ein Modell einer anderen Familie liest den neuen Satz (Protokoll, Abschnitt 8), Justus bekommt das geänderte Abstract im Wortlaut.
 - [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen.
   Die Folgerung zu Tang, Teng, Jiang 2015 (Abschnitt 5) hat eine andere Sitzung vorab am Original bestätigt, mit dem Vorbehalt zu g(I) = I. Er steht jetzt in den Texten.

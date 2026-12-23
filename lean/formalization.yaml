@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # Metadata of 23 December 2026 for the Palomar registry.
-# NOT FINAL: the Lean proof of SIRS.not_every_solution_settles is not complete yet. Do not submit this version.
 version: "v0.4"
 
 project:
@@ -423,7 +422,8 @@ review:
     step. Gemini 4 Neon asked for a clearer abstract, which was revised (pruefungen/gegenlesen-gemini-2.md, in German). Neither has read these last changes.
     SIRS.not_every_solution_settles was added after all these readings, and no model of another family has read it. Separate sessions of Claude Opus 5.6 checked
     a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md) and read the Lean statement and the
-    step from the limiting model to the full model (pruefungen/pr-140.md, all in German).
+    step from the limiting model to the full model (pruefungen/pr-140.md, all in German). The last part, the certified wave of the limiting model
+    (SIRS/Unordered/Counterexample/Certificate), is complete in Lean, but its reading by another session was not finished when this text was written.
 
 alignment:
   namespace: SIRS

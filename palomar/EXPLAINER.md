@@ -1,8 +1,6 @@
 # When does an epidemic with fading immunity settle?
 
-> **Not final: the Lean proof of `not_every_solution_settles` is not complete yet.** This text describes the state after its completion.
->
-> **Draft, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
+> **Version of 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). The proofs
 > are checked by Lean and were reviewed by separate sessions of the same AI model. No mathematician has read them.
 > Who did what is listed [below](#who-did-what).
 

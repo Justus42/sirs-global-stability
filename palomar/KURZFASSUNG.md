@@ -1,6 +1,6 @@
 # Kurzfassung für Justus
 
-Entwurf vom 23.12.2026, Claude Opus 5.6, vierte Fassung mit beliebigen Sterberaten. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
+Fassung vom 23.12.2026, Claude Opus 5.6, die fünfte: mit beliebigen Sterberaten und dem Gegenbeispiel dazu. Kein Mathematiker hat das gelesen. Langfassung auf Englisch, auch mit der Liste der Beiträge: [`EXPLAINER.md`](EXPLAINER.md).
 
 **Frage.** Bei manchen Infektionen lässt die Immunität nach. Menschen durchlaufen einen Kreis: empfänglich, infiziert, immun, wieder empfänglich.
 Mehrere Städte stecken sich gegenseitig an, jede mit eigenen Raten. Stadt A darf B stärker anstecken als umgekehrt. Pendelt sich die Zahl der Infizierten ein,
@@ -66,7 +66,7 @@ fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer V
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze bis auf den letzten in der Tabelle sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt.
+**Stand.** Alle Sätze sind in Lean vollständig ausgeführt. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Beim letzten Satz in der Tabelle steht das für den Zahlenteil noch aus.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -75,7 +75,7 @@ Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gi
 | Zwei Immunstufen, Beispiel mit drei | `pr-062` | auf `main` |
 | Beliebig viele Stadien | `pr-054` | auf `main` |
 | Beliebige Sterberaten | `pr-126` | auf `main` |
-| Nicht jeder Verlauf pendelt sich ein | `pr-140` nur zum Teil, **der Zahlenteil fehlt noch** | noch nicht fertig |
+| Nicht jeder Verlauf pendelt sich ein | `pr-140` für den Übergang zum echten Modell, **Zahlenteil in Prüfung** | noch nicht auf `main` |
 
 **Was bekannt war.** Für das einfache Modell haben Gatti und Como (2026) fast alles schon von Hand bewiesen. Offen war bei ihnen, ob wirklich jeder Start mit Infizierten auf dem festen Niveau endet.
 **Für eine Stadt sind entsprechende Sätze bekannt**, auch die Grenze zwischen zwei und drei Immunstufen: Bei einer oder zwei Stufen ist das Gleichgewicht global stabil, ab drei sind Schwingungen möglich
