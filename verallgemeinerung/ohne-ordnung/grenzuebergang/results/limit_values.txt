@@ -1,0 +1,5 @@
+tau 1.0000467861   zeta 0.0817 .. 1.5072   P 0.9515 .. 1.0653
+gap |X(1) - R X(0)| 1.8e-15   speed 1.4282   rate 1.5365
+|V| 2.4977   |Dh| 5.0302
+phase row: unit vector at pair 199   |A| 2749.2   |1 - A M| 1.3e-02 (A rounded to 4 digits)
+spread of log zeta at time 0: 2.91

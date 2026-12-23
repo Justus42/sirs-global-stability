@@ -69,6 +69,9 @@ structure Certificate (ι : Type*) [Fintype ι] [DecidableEq ι] (pr : Equiv.Per
   /-- The wave is not constant. -/
   not_const : ∃ i j, z 0 i * (101 / 100) ≤ z 0 j
 
+/-- The ring of the counterexample: `200` pairs, and `prev j = j - 1` is the preceding one. -/
+def prev : Equiv.Perm (Fin 200) := Equiv.subRight 1
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {pr : Equiv.Perm ι}
 
 omit [DecidableEq ι] in
