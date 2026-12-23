@@ -1,7 +1,8 @@
 """V' in the original model (shares of the population, births kept apart, every city with its own time scale), term by term:
   V' = - sum_i c_i J_i* { F_i + dropped terms }     (transition from the city to the network)
 and V' <= 0.  Cities of kind D use (d) and U = L + S; kinds K (kappa = gamma) and O (nu <= kappa < gamma) use the functions of
-impfung/SATZ.md, steps 2, 3 and infektionsverlauf/SATZ.md, step 3.  All with 40 digits.  Usage: networks.py SEED SECONDS"""
+impfung/SATZ.md, steps 2, 3 and infektionsverlauf/SATZ.md, step 3.  All with 40 digits.  Usage: networks.py SEED SECONDS [extended]
+extended: cities with (e) of section 8a that violate (d)"""
 import sys
 import time
 
@@ -10,6 +11,7 @@ import numpy as np
 
 mp.mp.dps = 40
 rng = np.random.default_rng(int(sys.argv[1]))
+EXT = "extended" in sys.argv
 f = lambda t: mp.mpf(float(t))
 h = lambda q: q - 1 - mp.log(q)
 ln = mp.log
@@ -40,17 +42,38 @@ def rates(kind):
     return [f(q * scale) for q in (al, ka, ga, de, nu, mu)] + [f(p)]
 
 
+def rates_e():
+    """city with (e) of section 8a that violates (d); returns the rates and P = X/x* - 1"""
+    while True:
+        q = rates("D")
+        al, ka, ga, de, nu, mu = (float(t) for t in q[:6])
+        r, g = al + ka + mu, ga + mu
+        G = r * g / (al + g)
+        nu = max(0, G * rng.choice([0, 1e-3, rng.random(), 1]) * (1 - 1e-12) - mu)
+        d, m, P = np.exp(rng.uniform(-3, 5)), (nu + mu) / G, np.exp(rng.uniform(-4, 4))
+        La, R, A = d * (ga - ka) / min(r, g), 1 + P, m + d
+        if m > 1 or La <= 1:
+            continue
+        n = m * (1 + d) / (A * P)
+        B, X = (1 + n) * P / R, La ** 2 * P / ((1 + d) ** 2 * R)
+        if X <= 2 - B and La * d / (A * R) <= d * B + np.sqrt((1 + 2 * n) * (1 - X / 2)):
+            q[3], q[4] = f(d * G), f(nu)
+            return q, f(P)
+
+
 def run(weak=None, only=None):
     n = int(rng.integers(1, 5))
     kinds = [only or rng.choice(["D", "D", "K", "O"]) for _ in range(n)]
     if not only and "D" not in kinds:
         kinds[0] = "D"
+    if EXT:
+        kinds = [k if i and (rng.random() < .4 and not only) else "E" for i, k in enumerate(kinds)]
     C = []
     for k in kinds:
-        al, ka, ga, de, nu, mu, p = rates(k)
+        (al, ka, ga, de, nu, mu, p), P = rates_e() if k == "E" else (rates(k), None)
         A = mu + nu + de
         X = (mu * (1 - p) + de) / A
-        xs = X / (1 + f(np.exp(rng.uniform(-4, 4))))
+        xs = X / (1 + (P or f(np.exp(rng.uniform(-4, 4)))))
         r, g = al + ka + mu, ga + mu
         G = r * g / (al + g)
         Js = A * (X - xs) / (1 + de / G)                             # from x' = 0 and a* + y* = J*/Gamma
@@ -108,7 +131,7 @@ def run(weak=None, only=None):
         th = min(mp.mpf(1), g / r)
         T = e / v - 1
         M = q["a"] + q["y"]
-        if q["kind"] == "D":
+        if q["kind"] in "DE":
             mix = (1 - th) * v + th * e
             dL = th * (e - v) / (r * mix) * (da / (q["a"] * e) - dy / (q["y"] * v)) if th < 1 else (v / e - 1) / r * (dy / y - da / a)
             ze, zes = A / de * q["X"] - x - a - y, A / de * q["X"] - q["xs"] - M
@@ -179,7 +202,7 @@ def batch(name, sec, **kw):
 
 
 sec = float(sys.argv[2])
-batch("cities with (d) only", sec * .4, only="D")
-batch("(d) mixed with the old rows", sec * .4)
+batch("cities with (e), not (d)" if EXT else "cities with (d) only", sec * .4, only="D")
+batch("(e) mixed with (d) and the old rows" if EXT else "(d) mixed with the old rows", sec * .4)
 batch("CONTROL without S", sec * .1, only="D", weak="no S")
 batch("CONTROL without L", sec * .1, only="D", weak="no L")

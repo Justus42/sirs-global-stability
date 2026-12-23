@@ -1,0 +1,3 @@
+networks 1732 (integration failed 0), several cities 1373, mixed rows 935, with a city vaccinating at < 2 % of Gamma 1119
+not at the equilibrium at the end: 0, largest distance 8.4e-06;  eigenvalue with real part >= 0: 0, slowest rate 3.5e-03
+CONTROL three stages: x between 0.907 and 0.963 for t in 1300..1500 (keeps oscillating)
