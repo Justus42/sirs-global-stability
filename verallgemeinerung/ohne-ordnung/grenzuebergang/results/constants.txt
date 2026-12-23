@@ -1,0 +1,56 @@
+# Section 3, values
+ok  phi from below: 0.067 < 0.0675
+ok  phi from above: 1.76 < 1.77
+ok  p: 23.8806 < 24
+ok  0 < p: 0 < 0.075
+ok  y at +20 eps: 1 < 50.1253
+ok  y at -20 eps: 23 < 50.1253
+ok  w: 20 < 30
+ok  Pv <= 2, so |1-Pv| <= 1: 1.76 < 2
+ok  |f_P|: 0.002847 < 0.003
+ok  g: 38.5048 < 50
+ok  k: 50 < 60
+# Section 4, differences, in units of Delta; q >= eps, q <= q0
+ok  dv: 1 < 1.001
+ok  dV, dphi: 2.7011 < 2.8
+ok  dp: 1017.91 < 1100
+   parts {'phi-y-u': 3.8000000000002, 'F y dphi': 140.35087719298247, 'phi(1-u)': 4.57e-32, 'dtau': 100.54644945697578, 'slope': 2.2222222222222222e-45}
+ok  y, terms proportional to q: 89900 < 3.3584e+31
+ok  y: 244.697 < 335.504
+ok  w: 2055.56 < 2200
+ok  d f_P: 0.0079716 < 0.009
+ok  g: 3543.36 < 3700
+ok  k: 3822.22 < 4000
+# Section 5, remainder; values in units of eps, differences in units of q Delta (eps <= q)
+ok  zeta - u: 12.288 < 13
+ok  zeta - v: 12.288 < 13
+ok  d(zeta - u), d(zeta - v): 769.45 < 800
+ok  P_ zeta_ from below: 0.067 < 0.0675
+ok  N: 1576.2 < 1580
+ok  rho^zeta: 4704.83 < 5000
+ok  d(P_ zeta_): 2.7 < 2.8
+ok  d rho^zeta: 743783 < 800000
+ok  rho^P: 0.240712 < 1
+ok  d rho^P: 3.54237 < 4
+# Section 6, assembly
+ok  exp(1.6) <= 5, i.e. e^8 <= 5^5: 2980.96 < 3125
+ok  u range below: 0.075 < 0.08
+ok  u range above: 1.55 < 1.6
+ok  P range below: 0.9 < 0.92
+ok  P range above: 1.08 < 1.1
+ok  second derivative of h: 5.48219 < 6
+ok  |r|: 6.25e-28 < 7e-28
+ok  d zeta <= 7.8 D: 7.75 < 7.8
+ok  d u < 10 D: 7.75 < 10
+ok  d P < 10 D: 0.27 < 10
+ok  d r: 1.00313e+08 < 1.1e+08
+ok  ln zeta - ln u: 175.067 < 180
+ok  d(ln zeta - ln u): 131076 < 140000
+ok  one solution, source term: 1.30269e-12 < 1.4e-12
+ok  one solution, tube: 2.05007e-07 < 2.5e-07
+ok  one solution, back into the ball: 3.4e-08 < 5e-08
+ok  two solutions, source term: 1.11185e-05 < 1.2e-05
+ok  two solutions, |dX| < 5 D: 4.10006 < 5
+ok  contraction, slow part: 0.38 < 0.4
+ok  contraction, fast part: 1e-15 < 0.4
+all inequalities hold
