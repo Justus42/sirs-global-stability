@@ -1,0 +1,23 @@
+muS/(2 min(muI, muR)) = 7e+06 at f = 1. (Z) in its simple form needs this <= 1
+start with f rising
+  f = 1.4265      muS/(2 min) = 4.907e+06  period 0.9861  amplitude H 0.4997  ln phi -5.78..0.49
+  f = 5.4338      muS/(2 min) = 1.288e+06  period 0.9880  amplitude H 0.4965  ln phi -5.75..0.49
+  f = 40.053      muS/(2 min) = 1.748e+05  period 1.0094  amplitude H 0.4650  ln phi -5.53..0.48
+  f = 23.61       muS/(2 min) = 2.965e+05  period 1.1040  amplitude H 0.3768  ln phi -4.93..0.48
+  f = 3.1965      muS/(2 min) = 2.19e+06   period 1.1168  amplitude H 0.3682  ln phi -4.87..0.48
+  f = 0.4326      muS/(2 min) = 1.618e+07  period 1.1184  amplitude H 0.3673  ln phi -4.87..0.48
+  f = 0.058545    muS/(2 min) = 1.196e+08  period 1.1186  amplitude H 0.3671  ln phi -4.86..0.48
+  f = 0.0079233   muS/(2 min) = 8.835e+08  period 1.1186  amplitude H 0.3671  ln phi -4.86..0.48
+  f = 0.0010723   muS/(2 min) = 6.528e+09  period 1.1186  amplitude H 0.3671  ln phi -4.86..0.48
+  f = 0.00014512  muS/(2 min) = 4.824e+10  period 1.1186  amplitude H 0.3671  ln phi -4.86..0.48
+  f = 1.964e-05   muS/(2 min) = 3.564e+11  period 1.1186  amplitude H 0.3671  ln phi -4.86..0.48
+  largest f on this side 62.576, needed for (Z) 7e+06
+start with f falling
+  f = 0.70103     muS/(2 min) = 9.985e+06  period 0.9858  amplitude H 0.5003  ln phi -5.78..0.49
+  f = 0.18403     muS/(2 min) = 3.804e+07  period 0.9856  amplitude H 0.5007  ln phi -5.78..0.49
+  f = 0.024905    muS/(2 min) = 2.811e+08  period 0.9855  amplitude H 0.5008  ln phi -5.78..0.49
+  f = 0.0033706   muS/(2 min) = 2.077e+09  period 0.9855  amplitude H 0.5008  ln phi -5.79..0.49
+  f = 0.00045616  muS/(2 min) = 1.535e+10  period 0.9855  amplitude H 0.5008  ln phi -5.79..0.49
+  f = 6.1734e-05  muS/(2 min) = 1.134e+11  period 0.9855  amplitude H 0.5008  ln phi -5.79..0.49
+  f = 8.3549e-06  muS/(2 min) = 8.378e+11  period 0.9855  amplitude H 0.5008  ln phi -5.79..0.49
+  largest f on this side 1, needed for (Z) 7e+06

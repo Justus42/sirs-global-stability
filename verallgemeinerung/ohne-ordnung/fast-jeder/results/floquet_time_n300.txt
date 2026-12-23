@@ -1,0 +1,17 @@
+steps 9000: after tau the ring is the old one, rotated by one block, up to a relative error of 6.79e-10
+the direction of time is mapped to itself up to 4.7e-07 (tests the matrix)
+Floquet exponents per revolution (sigma; |mu| = exp Re sigma):
+  +0.000000 +0.000000i   |mu| 1.000000
+  -0.656166 +942.477796i   |mu| 0.518837
+  -0.656167 +936.201142i   |mu| 0.518836
+  -0.656167 -936.201142i   |mu| 0.518836
+  -0.656172 +929.924489i   |mu| 0.518834
+  -0.656172 -929.924489i   |mu| 0.518834
+  -0.656179 -923.647838i   |mu| 0.518830
+  -0.656179 +923.647838i   |mu| 0.518830
+  -0.656190 -917.371192i   |mu| 0.518824
+  -0.656190 +917.371192i   |mu| 0.518824
+  -0.656204 -911.094550i   |mu| 0.518817
+  -0.656204 +911.094550i   |mu| 0.518817
+  -0.656221 -904.817916i   |mu| 0.518808
+  -0.656221 +904.817916i   |mu| 0.518808
