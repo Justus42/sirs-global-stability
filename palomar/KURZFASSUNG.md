@@ -34,7 +34,7 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
 Für die übrigen Fälle sagt der Satz das nicht.
 
-**Ohne eine solche Zusatzbedingung endet nicht jeder Verlauf dort**, auch nicht ohne Impfung und Sättigung. Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
+**Ohne eine solche Zusatzbedingung kann es Verläufe geben, die nicht dort enden**, selbst wenn niemand geimpft wird und die Ansteckung nicht gesättigt ist. Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
 Widerlegt ist damit, dass jeder Verlauf mit Infizierten dort endet. Ob es fast jeder tut, bleibt offen. Bewiesen ist auch nicht, dass die Welle stabil ist oder dass Starts in ihrer Nähe ebenfalls nicht zur Ruhe kommen. In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
 Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der Städte sterben Empfängliche rund 5·10⁶⁴-mal so schnell wie die anderen. Eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 

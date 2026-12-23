@@ -134,7 +134,7 @@ Offen:
 - [x] Drei Lean-Dateien außerhalb von `lean/` ohne Kopfzeile `module` heißen jetzt `.lean.txt` (Pull Request 147).
 - [x] 140 bis 142 und 145 bis 149 sind auf `main` und in diesen Zweig übernommen. Alle Prüfberichte, die die Texte nennen, liegen damit im selben Commit.
 - [x] ChatGPT (Dot) hat am Stand `e7f6a3d` `not_every_solution_settles` geprüft (Protokoll, Abschnitt 8): Aussage, Handbeweis des Übergangs und die gespeicherten Zahlen mit einem eigenen Programm. Kein mathematischer Fehler. Kein Lean-Lauf, die neun älteren Sätze nicht neu geprüft (`pruefungen/gegenlesen-dot-3.md`). Befunde K1 bis K6 eingearbeitet, diese Änderungen hat es nicht gelesen.
-- [ ] Eine andere Sitzung liest den Unterschied zu `e7f6a3d`.
+- [x] Eine andere Sitzung hat den Unterschied von `e7f6a3d` zu `eaec0f5` gelesen, bestanden. Danach ist nur ein Satz der KURZFASSUNG nach ihrem Vorschlag geändert und diese Liste ergänzt.
 - [ ] Justus sieht die geänderte Stelle im Abstract vor dem Merge.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
