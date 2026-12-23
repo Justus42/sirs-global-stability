@@ -1,0 +1,29 @@
+form (*) in its domain: 489
+form (0) in its domain: 2670
+form (delta/A) in its domain: 4341
+form (mu1) in its domain: 465
+form (muhat) in its domain: 687
+rates: 1500
+ok    (6) E0: 0 failures
+ok    (6) E1: 0 failures
+ok    (7): 0 failures
+ok    (8): 0 failures
+ok    Q >= 0 in the claimed domain, form (*): 0 failures
+ok    Q >= 0 in the claimed domain, form (0): 0 failures
+ok    Q >= 0 in the claimed domain, form (delta/A): 0 failures
+ok    Q >= 0 in the claimed domain, form (mu1): 0 failures
+ok    Q >= 0 in the claimed domain, form (muhat): 0 failures
+ok    R0 - 1 = 1/(h l), a* + y* = 1, total: 0 failures
+ok    R0 of the paper: 0 failures
+ok    T = (1+delta) X/delta: 0 failures
+ok    T N >= X (g+1)^2 (for X >= 0): 0 failures
+ok    V' = E - Q + omega terms, form (*): 0 failures
+ok    V' = E - Q + omega terms, form (0): 0 failures
+ok    V' = E - Q + omega terms, form (delta/A): 0 failures
+ok    V' = E - Q + omega terms, form (mu1): 0 failures
+ok    V' = E - Q + omega terms, form (muhat): 0 failures
+ok    affine in M: 0 failures
+ok    equilibrium: 0 failures
+control, cases: 19410
+control, wrong beta found: 2998
+control, wrong sign of zeta found: 19397

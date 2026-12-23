@@ -1,0 +1,1 @@
+max a = 9800 <= min(1+q) = 9996, R0 = 1.556, endemic equilibria 1, phi = 1.875e-05, eigenvalues with positive real part: [92.94162235+55.57460457j 92.94162235-55.57460457j]

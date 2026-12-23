@@ -1,0 +1,6 @@
+L = 1, nu >= Gamma: open before 58% of draws, of these now covered 87%
+L = 1, kappa < nu < Gamma: open before 56% of draws, of these now covered 41%
+L = 2, nu >= Gamma: open before 68% of draws, of these now covered 89%
+L = 2, kappa < nu < Gamma: open before 50% of draws, of these now covered 29%
+L = 3, nu >= Gamma: open before 73% of draws, of these now covered 90%
+L = 3, kappa < nu < Gamma: open before 42% of draws, of these now covered 19%

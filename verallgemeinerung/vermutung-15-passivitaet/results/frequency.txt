@@ -1,0 +1,5 @@
+exact: numerator = nu w^4 + [nu (r^2+gamma^2) + delta (kappa (r+nu+delta) - alpha gamma)] w^2 + positive
+nu > 0, kappa > 0: passive in 98.9% of rates, in 100.0% of those with nu >= Gamma
+nu = 0: passive in 70.0% of rates
+nu = 0, kappa = 0: passive in 0.0% of rates
+kappa = 0: passive in 96.4% of rates, in 100.0% of those with nu >= Gamma

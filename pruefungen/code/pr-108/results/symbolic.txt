@@ -1,0 +1,6 @@
+thm 6: m-summand of H: True | of c Phi^2 H': True
+  value at the mean: True
+  (4): True
+  (6): True
+thm 7: P': True
+thm 5: Phi H' : True

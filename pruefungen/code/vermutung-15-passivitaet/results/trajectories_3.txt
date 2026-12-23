@@ -1,0 +1,4 @@
+control, three stages settle: False (must be False)
+control, three equal stages settle: True (must be True)
+k<g settled 219
+k>=g settled 588

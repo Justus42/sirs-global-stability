@@ -1,0 +1,15 @@
+several 30 d, same, immunity 0.5 y: ['6.54%', '6.54%', '6.54%', '6.54%']
+     best: life [70. 70.] 1/gamma days [30.  32.1] immune years [0.5 0.5] fatality [0.0001  0.06541] R [1.994 0.674] Phi 1e-07 R0 - 1 = -1.94e-12
+several 30 d, same, immunity 2 y: ['21.88%', '21.88%', '21.88%', '21.88%']
+     best: life [70. 70.] 1/gamma days [30.  38.5] immune years [2. 2.] fatality [1.0000e-04 2.1876e-01] R [1.998 0.693] Phi 1e-07 R0 - 1 = -2.16e-11
+several 30 d, same, immunity 10 y: ['75.63%', '75.63%', '75.63%', '75.63%']
+     best: life [70. 70.] 1/gamma days [ 30.  123.7] immune years [10. 10.] fatality [1.0000e-04 7.5631e-01] R [2.  0.8] Phi 1e-07 R0 - 1 = -2.31e-10
+several 30 d, same, immunity 50 y: ['none', 'none', 'none', 'none']
+several 30 d, differ, immunity 0.5 y: ['0.70%', '0.70%', '0.70%', '0.70%']
+     best: life [20. 80.] 1/gamma days [91.1 10.1] immune years [0.17 0.17] fatality [0.0001  0.00697] R [1.998 0.493] Phi 1e-07 R0 - 1 = -2.28e-13
+several 30 d, differ, immunity 2 y: ['1.78%', '1.78%', '1.78%', '1.78%']
+     best: life [20. 80.] 1/gamma days [91.1 10.2] immune years [0.67 0.67] fatality [0.0001  0.01781] R [1.999 0.433] Phi 1e-07 R0 - 1 = -1.35e-12
+several 30 d, differ, immunity 10 y: ['6.77%', '6.77%', '6.77%', '6.77%']
+     best: life [20. 80.] 1/gamma days [91.1 10.7] immune years [3.33 3.33] fatality [0.0001 0.0677] R [2.    0.402] Phi 1e-07 R0 - 1 = -1.84e-11
+several 30 d, differ, immunity 50 y: ['21.77%', '21.77%', '21.77%', '21.77%']
+     best: life [20. 80.] 1/gamma days [91.1 12.8] immune years [16.67 16.67] fatality [1.0000e-04 2.1772e-01] R [2.    0.381] Phi 1e-07 R0 - 1 = -1.82e-10

@@ -1,0 +1,6 @@
+[differ] 1/gamma = 30 days
+  immunity: several equilibria; instability at R0 > 1; instability at R0 > 1.05; each: free / equal fatality
+  0.5 years: 0.699% [4 of 4 starts, worst 0.699%] / 0.782% [4 of 4 starts, worst 0.782%];  3.43% [4 of 4 starts, worst 3.45%] / 3.71% [4 of 4 starts, worst 3.76%];  5.63% [4 of 4 starts, worst 5.7%] / 5.94% [4 of 4 starts, worst 6.04%]
+  2 years: 1.8% [4 of 4 starts, worst 1.8%] / 2.02% [4 of 4 starts, worst 2.02%];  8.41% [4 of 4 starts, worst 8.46%] / 9.37% [4 of 4 starts, worst 9.48%];  13.4% [4 of 4 starts, worst 13.5%] / 14.6% [4 of 4 starts, worst 14.6%]
+  10 years: 6.56% [4 of 4 starts, worst 6.56%] / 7.54% [4 of 4 starts, worst 7.54%];  26.3% [4 of 4 starts, worst 26.6%] / 28.9% [4 of 4 starts, worst 28.9%];  38.3% [4 of 4 starts, worst 69.5%] / 41.6% [4 of 4 starts, worst 70.3%]
+  50 years: 19.6% [4 of 4 starts, worst 19.6%] / 22.1% [4 of 4 starts, worst 22.1%];  57.9% [4 of 4 starts, worst 58.4%] / 62% [4 of 4 starts, worst 62.4%];  57.9% [4 of 4 starts, worst 58.4%] / 62% [4 of 4 starts, worst 62.8%]

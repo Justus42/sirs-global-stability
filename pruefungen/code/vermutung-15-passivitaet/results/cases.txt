@@ -1,0 +1,37 @@
+proved   kappa >= gamma: theorem 1 or the exact conditions of pull request 56, A and B  [0.0 s]
+control ok   without kappa >= gamma something is left
+control ok   theorem 1 alone does not cover kappa >= gamma
+control ok   pull request 56 alone does not cover kappa >= gamma
+proved   kappa >= gamma iff kappa >= 1  [0.0 s]
+proved   Lemma 1 (i): c1 <= 0 for kappa >= 1, nu >= 1  [0.0 s]
+proved   Lemma 1 (i): c1 <= 0 is condition (c)  [0.0 s]
+proved   Lemma 1 (ii): e0 (kappa - nu) >= m (1 - nu)  [0.0 s]
+proved   Lemma 1 (iii): b2 <= 0 is (gamma-nu)(alpha+kappa-nu) <= delta(kappa-nu)  [0.0 s]
+proved   m >= 1 and m >= 4 (1 - kappa) for kappa < 1  [0.0 s]
+proved   Lemma 1 (iv): mu1 <= delta (1 - kappa)/e0  [0.0 s]
+proved   (N) for 0.3 <= nu <= 4 (m + kappa), kappa < 1  [0.0 s]
+proved   (5) row 2: mu = delta (1-nu)/A  [0.0 s]
+proved   (5) row 3: P >= 4 theta  [0.0 s]
+proved   (5) row 4 (a)  [0.0 s]
+proved   (5) row 4 (b), nu >= m + kappa  [0.0 s]
+proved   (5) row 5 (b), 1 <= nu < m + kappa  [0.0 s]
+proved   (6) E1 <= 0  [0.0 s]
+proved   (6) E0 <= 0  [0.0 s]
+proved   (7) E0 <= 0: 1 - mu0 >= theta  [0.0 s]
+proved   Lemma 2, g > 1  [0.0 s]
+proved   Lemma 2, g < 1  [0.0 s]
+control ok   Lemma 2 fails for mu = 1, g > 1
+proved   g < 1: beta >= 0  [0.0 s]
+proved   K > 0: g > 1, rho >= 1  [0.0 s]
+proved   K > 0: g < 1, rho >= 1  [0.0 s]
+proved   K > 0: g < 1, rho < 1  [0.0 s]
+proved   X (g-1)^2 < (g-1)^2 + 1 for g > 1  [0.0 s]
+proved   K > 0: g > 1, rho < 1  [0.0 s]
+control ok   K > 0 needs the bound on X
+proved   type (*): X <= 5/4 for g > 1  [0.0 s]
+proved   L increases in rho for g rho >= 1  [0.0 s]
+proved   type (*): g > 1, rho > 1  [0.0 s]
+control ok   type (*): g > 1, rho > 1 needs a bound on X
+proved   type (*): g < 1, rho < 1  [0.0 s]
+control ok   type (*): g < 1, rho < 1 needs P >= 4 theta
+ALL PROVED

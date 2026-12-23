@@ -1,0 +1,4 @@
+Theorem 8, alpha up to 1 times the bound: V' > 0 in 0 of 15000 states; inequality (8) violated 0, control (damping times 30) 165
+Theorem 8, alpha up to 100 times the bound: V' > 0 in 0 of 15000 states; inequality (8) violated 0, control (damping times 30) 159
+Theorem 8, alpha up to 10000 times the bound: V' > 0 in 3 of 15000 states; inequality (8) violated 0, control (damping times 30) 39
+Theorem 8, alpha up to 1e+06 times the bound: V' > 0 in 19 of 15000 states; inequality (8) violated 0, control (damping times 30) 44

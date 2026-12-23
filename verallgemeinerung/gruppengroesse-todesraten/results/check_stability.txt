@@ -1,0 +1,2 @@
+Theorem 6, same rates: 6000 networks with R0 > 1, unstable 0
+control, different rates: 6000 networks with R0 > 1, unstable 27

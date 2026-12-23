@@ -1,0 +1,5 @@
+Thm 6, summand of H linear in X: True True
+Thm 6, summand of H': True
+Thm 6, mean value of X: True | bound: True
+Thm 6, identity for the stability inequality: True
+Thm 7, S~' : True
