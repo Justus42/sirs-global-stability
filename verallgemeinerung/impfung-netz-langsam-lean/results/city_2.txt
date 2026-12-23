@@ -1,0 +1,6 @@
+nu <= 1, (e): 2575756 states, violated 0; control, (e) violated: 892333 states, violated 2096
+  control, slope 0: 643412 states, violated 95747
+  control, slope times 40 above z*: 643311 states, violated 9999
+nu > 1, (d): 3480296 states, violated 0
+  control, slope 0: 870464 states, violated 112113
+  control, slope times 40 above z*: 870218 states, violated 9620
