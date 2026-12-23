@@ -28,6 +28,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
 | `Solution.lean` | the same statements, proved from `SIRS/` |
 | `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
+| `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for a second, separate entry: Conjecture 15 of arXiv 2109.05122. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
@@ -48,10 +49,11 @@ A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.
 - Every Lean file has a module header: `module`, then only `public import …` lines, then `@[expose] public section`,
   with at most one comment `/-! … -/` in between. `SIRS.lean` has no section.
 - The words `public`, `expose`, `meta` and `import` may not occur elsewhere, not even in comments.
-- `Challenge.lean` may only import Mathlib. It is the only file with gaps, each as the whole proof of a theorem that
-  is listed in `comparator.json`. Nothing may import it.
-- `scripts/check.sh compare` checks that `Solution.lean` proves exactly these statements, with the Lean kernel and two
-  independent ones. It needs `bwrap` and a checkout in which nothing was built.
+- `Challenge.lean` and `ChallengeSAIRS.lean` may only import Mathlib. They are the only files with gaps, each as the
+  whole proof of a theorem that is listed in `comparator.json` or `comparator-sairs.json`. Nothing may import them.
+- `scripts/check.sh compare` checks that the two solution files prove exactly these statements, with the Lean kernel and two
+  independent ones. It needs `bwrap` and a checkout in which nothing was built. Each entry gets its own fresh `.lake`:
+  between the two comparisons the script deletes that folder and downloads Mathlib's files again.
 
 ## What a green check means
 

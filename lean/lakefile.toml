@@ -25,3 +25,10 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# The same for a second, separate entry: one city, two infectious stages and vaccination.
+[[lean_lib]]
+name = "ChallengeSAIRS"
+
+[[lean_lib]]
+name = "SolutionSAIRS"

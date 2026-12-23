@@ -15,8 +15,8 @@ Eine Speicherfunktion für alle R0, S = ẑ²/2 + bẑv̂ + b(ν − κ)v̂²/(2
 Sei a = δ(ν − 1)/A.
 
 1. **G ≤ a + ½:** ψ = u (`quick_neg`, `quick_pos`).
-2. **R0 ≤ 2:** ψ = u/max(s, 1) (`quick_neg`, `quick_low`).
-3. **sonst:** ψ = max(u/s, Λ((a' + b')u − 2)) mit a' = (1 + a)/P ≤ 2, einem b' zwischen 0 und a', Λ = 2/(1 + a') (`gain_disc`).
+2. **Sonst, und R0 ≤ 2:** ψ = u/max(s, 1) (`quick_neg`, `quick_low`).
+3. **In allen übrigen Fällen:** ψ = max(u/s, Λ((a' + b')u − 2)), nahe s = 0 passend fortgesetzt (`cap`), mit a' = (1 + a)/P ≤ 2, einem b' zwischen 0 und a', Λ = 2/(1 + a') (`gain_disc`).
 
 ## ν < 1 (`QuickSlow.lean`)
 
@@ -29,6 +29,6 @@ Mit T = r(1 + δ)/A gilt diese Bedingung für d = ½ und für d = ⅓ + 2/(3T) (
 1. **Bedingung gilt für d = 0, P ≤ 1:** wie oben Fall 2, mit a = 0 und w = 1.
 2. **Bedingung gilt für d = 0, P ≥ 1:** `gain_disc` mit a' = 1/P, b' = 0.
 3. **Sonst, und P ≤ 1, oder P ≤ 7/6 und T ≤ 12, oder P ≤ 4/3 und T ≤ 6:** ψ = 0. Der Ansatz ist Abschnitt 5.2 in `SATZ.md`, die Ungleichungen (6) und (7) sind anders bewiesen (`QuickSlowSmall.lean`). Dass dort X ≥ 1 ist, folgt daraus, dass die Bedingung für d = 0 verletzt ist (`le_of_not_tiltBound`).
-4. **Sonst:** (D − θ)(D + dθ) mit Λ = P²/((1 + P)(P − d)) und d = ½ für P > 4/3, d = 4/9 für 7/6 < P ≤ 4/3, d = 7/18 für 1 < P ≤ 7/6 (`gain_tilt` in `QuickSlowDisc.lean`). Für s < 1 kommt wie in Abschnitt 5.1 das Glied v(u − sψ) dazu.
+4. **In allen übrigen Fällen** (Bedingung für d = 0 verletzt und keiner der Bereiche aus 3): (D − θ)(D + dθ) mit Λ = P²/((1 + P)(P − d)) und d = ½ für P > 4/3, d = 4/9 für 7/6 < P ≤ 4/3, d = 7/18 für 1 < P ≤ 7/6 (`gain_tilt` in `QuickSlowDisc.lean`). Für s < 1 kommt wie in Abschnitt 5.1 das Glied v(u − sψ) dazu.
 
 Die drei festen Werte von d statt des genauen machen aus vier Unbekannten drei (P, d, g). Danach haben die Polynome in passenden Variablen nur noch positive Koeffizienten.

@@ -2,9 +2,11 @@
 # Acceptance check for the Lean part. Run from anywhere; needs `lake` and the Mathlib cache.
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
-#                     Solution.lean prove the statements in Challenge.lean? Needs `bwrap`, and a
-#                     machine on which no proof file was built before
-#   check.sh build    source check, then build SIRS/, the controls, Challenge.lean and Solution.lean
+#                     Solution.lean prove the statements in Challenge.lean? The same for the second
+#                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean. Needs `bwrap`, and a
+#                     machine on which no proof file was built before. Between the two entries it
+#                     deletes lean/.lake and downloads Mathlib's files again
+#   check.sh build    source check, then build SIRS/, the controls, and both pairs of statements and proofs
 #   check.sh verify   source check and its controls, axiom audit, kernel replay, negative controls
 #   check.sh          build and verify
 #
@@ -46,11 +48,22 @@ else
   echo "NOT RUN: $text"
   [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=lake comparator did not run::$text"
 fi
+sairs=()
+if [ -e ChallengeSAIRS.lean ]; then
+  modules+=(SolutionSAIRS)
+  names=$(python3 -I scripts/source_check.py --targets . comparator-sairs.json)
+  mapfile -t sairs <<<"$names"
+  echo "Compared theorems, second entry: ${sairs[*]}"
+else
+  text="lean/ has no ChallengeSAIRS.lean, so the second entry was not checked"
+  echo "NOT RUN: $text"
+  [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the second entry was not checked::$text"
+fi
 echo "Modules: ${modules[*]}"
 
 if [ "$mode" = build ] || [ "$mode" = all ]; then
   echo "== build"
-  lake build SIRS Controls ${targets:+Challenge Solution}
+  lake build SIRS Controls ${targets:+Challenge Solution} ${sairs:+ChallengeSAIRS SolutionSAIRS}
   [ "$mode" = all ] || exit 0
   [ -z "${targets:-}" ] || echo "NOT RUN: lake comparator, this takes a separate call: check.sh compare"
 fi
@@ -73,7 +86,7 @@ if [ "$mode" = compare ]; then
 fi
 
 # The compiled files may only hold our own modules. A forged `Mathlib/Extra.olean` would be trusted.
-own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}"
+own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}"
 alien=$(find .lake/build/lib/lean -mindepth 1 | { grep -vE "^\.lake/build/lib/lean/($own)" || true; })
 [ -z "$alien" ] || fail "unexpected compiled files: $alien"
 
@@ -171,11 +184,45 @@ broken 'without other settings' comparator.json 's/"Solution"/"Challenge"/'
 broken 'nonempty list' comparator.json 's/"SIRS.main"//'
 broken 'a key occurs twice' comparator.json 's/^{/{"theorem_names": ["SIRS.other"],/'
 
+echo "== the same controls for the second entry"
+small_sairs() {
+  small
+  local statement='theorem SAIRS.main : 1 + 1 = 2 := by'
+  sed "s/^theorem.*/$statement/" "$tmp/t/Challenge.lean" > "$tmp/t/ChallengeSAIRS.lean"
+  sed "s/^theorem.*/$statement/" "$tmp/t/Solution.lean" > "$tmp/t/SolutionSAIRS.lean"
+  sed 's/"Challenge"/"ChallengeSAIRS"/; s/"Solution"/"SolutionSAIRS"/; s/SIRS\.main/SAIRS.main/' \
+    "$tmp/t/comparator.json" > "$tmp/t/comparator-sairs.json"
+}
+# broken_sairs <text that must appear> <file> <sed script that breaks the file>
+broken_sairs() {
+  small_sairs
+  cp "$tmp/t/$2" "$tmp/before"
+  sed -i "$3" "$tmp/t/$2"
+  if cmp -s "$tmp/before" "$tmp/t/$2"; then fail "control changes nothing: $2: $3"; fi
+  expect_rejection "$1" small_check "$2: $3"
+}
+small_sairs; source_check "$tmp/t" || fail "the small project with two entries is rejected"
+broken_sairs 'not an admissible import' ChallengeSAIRS.lean '3a public import SIRS.Model'
+broken_sairs 'not an admissible import' SolutionSAIRS.lean '3a public import ChallengeSAIRS'
+broken_sairs 'not an admissible import' SolutionSAIRS.lean '3a public import Solution'
+broken_sairs 'not an admissible import' SIRS/Model.lean '3a public import ChallengeSAIRS'
+broken_sairs 'needs the module header' ChallengeSAIRS.lean '1,2d; s/^public import/import/; /^@/d'
+broken_sairs 'SolutionSAIRS.lean:8: `sorry`: gap in a proof' SolutionSAIRS.lean 's/^  rfl/  sorry/'
+broken_sairs 'ChallengeSAIRS.lean:9: `sorry`: gap in a proof' ChallengeSAIRS.lean '$a def SAIRS.gap : Nat := sorry'
+broken_sairs 'without other settings' comparator-sairs.json 's/"propext"/"propext", "sorryAx"/'
+broken_sairs 'without other settings' comparator-sairs.json 's/"SolutionSAIRS"/"Solution"/'
+small_sairs; rm "$tmp/t/SolutionSAIRS.lean"
+expect_rejection 'ChallengeSAIRS.lean, comparator-sairs.json: only complete with' source_check "$tmp/t"
+
 echo "== axiom and import audit"
 audit "${modules[@]}"
 if [ -n "${targets:-}" ]; then
   echo "== statements in Challenge.lean: gaps only in the compared theorems"
   audit --challenge Challenge "${targets[@]}"
+fi
+if [ -n "${sairs:-}" ]; then
+  echo "== statements in ChallengeSAIRS.lean: gaps only in the compared theorems"
+  audit --challenge ChallengeSAIRS "${sairs[@]}"
 fi
 
 echo "== kernel replay"

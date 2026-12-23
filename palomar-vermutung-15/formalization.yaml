@@ -1,0 +1,253 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata of 23 December 2026 for an entry of its own in the Palomar registry.
+# Comparator configuration: lean/comparator-sairs.json. The work on several cities in this repository has its own file.
+version: "v0.4"
+
+project:
+  name: "Global stability of the SAIRS epidemic model with vaccination: Conjecture 15 of Ottaviano, Sensi and Sottile"
+  description: >-
+    Does an epidemic always settle at one level if the infection has two infectious stages, people may be vaccinated, and
+    immunity may fade? Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured that it does in
+    their SAIRS model of one population with vaccination, whenever the basic reproduction number R0 exceeds 1 (Conjecture 15). We
+    prove this in Lean 4 with Mathlib, for alpha > 0, delta_I + mu > 0 and all other rates nonnegative. The paper does not state the
+    signs of the rates explicitly.
+
+    Let S, A, I, R be the fractions of susceptible people, of people in the first (asymptomatic) and in the second
+    (symptomatic) stage of the infection, and of immune people, with S + A + I + R = 1. The equations are
+    S' = mu - (beta_A A + beta_I I) S - (mu + nu) S + gamma R,
+    A' = (beta_A A + beta_I I) S - (alpha + delta_A + mu) A,
+    I' = alpha A - (delta_I + mu) I,
+    R' = delta_A A + delta_I I + nu S - (gamma + mu) R.
+    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. The basic reproduction number of the paper, which takes vaccination into account, is
+    R0 = (beta_A + alpha beta_I / (delta_I + mu)) (gamma + mu) / ((alpha + delta_A + mu) (nu + gamma + mu)).
+    For alpha = 0 and delta_I + mu > 0 there is no equilibrium with I > 0. For delta_I + mu = 0, and for nu = gamma = mu = 0, this formula divides by
+    zero. So the theorem covers all nonnegative rates for which the formula is defined and exceeds 1 and an equilibrium with both
+    stages of the infection can exist.
+
+    Every initial state with nonnegative fractions that sum to 1 has a unique solution for all t >= 0, and its fractions stay
+    nonnegative with sum 1. If R0 > 1, there is exactly one equilibrium with infection among these states. Immune people are
+    present in it, unless delta_A = delta_I = nu = 0. It is Lyapunov stable, and every solution that starts with
+    somebody who can still infect others converges to it: somebody in the first stage, or somebody in the second stage if
+    beta_I > 0. This includes all initial states in the interior, to which the conjecture refers.
+
+    The paper treats three cases: gamma = 0 (Theorem 11), beta_A = beta_I with delta_A = delta_I (Theorem 12), and
+    beta_A < delta_I (Theorem 14). Our proof needs none of these conditions. It uses Lyapunov functions with logarithmic terms and,
+    in most cases, a quadratic storage function for the delayed response of the immune group.
+
+    We found no earlier solution in a search up to 23 December 2026, and a paper from December 2026 (El Bechir, Mohamed and Didi)
+    calls the general case open. The search had gaps, and two papers that may matter (Essak and Boukanjime 2023; Li, Chen and
+    Zhang 2024) are known to us only from excerpts, so novelty is unknown. Definitions, statements and proofs were written by an AI
+    model. Lean checked the proofs; no mathematician has read any of this.
+  authors:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+
+classification:
+  arxiv: [math.DS, q-bio.PE]
+  msc2020: [34D23, 92D30, 37N25]
+
+# Source-based, not "original-proof": the statement is a conjecture of the paper and contains theorems of it.
+sources:
+  - title: "Global stability of SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "arXiv:2109.05122v1"
+    type: paper
+    location: "https://arxiv.org/abs/2109.05122v1; Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501"
+    relationship: adapts
+    note: >-
+      Source of the model (system (1)), of R0 (Lemma 2, formula (5)) and of the statement (Conjecture 15). The statement was compared in full with
+      the arXiv version; in the published article the conjecture has the same wording. The existence and uniqueness of the equilibrium with infection (Lemma 9) and the
+      convergence and stability in Theorems 11, 12 and 14 are contained in SAIRS.conjecture15; the proofs here do not follow the paper.
+      Theorem 14 rests there on a criterion attributed to Lu and Lu (2017), and we could not verify how it is applied. Its condition (H4),
+      as quoted in the paper, asks for one matrix C(t) that serves all starting points at once. The proof bounds each matrix row by a
+      function that depends on the solution, and shows that each of these functions has a negative time average. We do not see a common bound
+      for all starting points there, and separate negative row averages do not ensure decay for linear systems that depend on time. This
+      concerns the proof, not the theorem, which follows from SAIRS.conjecture15 for the rates allowed here. We do not use the criterion. We
+      found the same step in the arXiv version and in the published article. We could not read Lu and Lu; only ChatGPT (Dot) read the parts on the criterion, for its review. No human has checked this remark, and the authors were not contacted
+      (pruefungen/gegenlesen-dot-vermutung-15.md, in German). Not
+      contained: the results on R0 <= 1, the local analysis, and uniform persistence as a statement of its own.
+    author_endorsement: not-contacted
+  - title: "Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment"
+    authors: ["Asif Ahmed Essak", "Brahim Boukanjime"]
+    id: "doi:10.1016/j.nonrwa.2023.103887"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications (2023), 103887"
+    relationship: background
+    note: >-
+      Known to us only from the abstract and short excerpts on the publisher's page. A more general model with deaths from the disease and
+      treatment. For R0 > 1 and loss of immunity the abstract announces global stability "under certain conditions", which we do not
+      know. The paper may therefore prove a part of SAIRS.conjecture15.
+  - title: "An improved algebraic approach to proving global stability of autonomous polynomial differential systems with applications to epidemic models"
+    authors: ["Jianquan Li", "Yuming Chen", "Fengqin Zhang"]
+    id: "doi:10.1016/j.jmaa.2024.128564"
+    type: paper
+    location: "Journal of Mathematical Analysis and Applications (2024), 128564"
+    relationship: background
+    note: >-
+      Known to us only from the abstract and excerpts. A method for finding Lyapunov functions with logarithmic terms. It cites
+      Ottaviano, Sensi and Sottile and treats two epidemic models that the excerpts do not name. We found no sign of a solution of
+      the conjecture there, but cannot exclude one.
+  - title: "Qualitative Analysis of the SAIRS Infectious Disease Model with Saturated Incidence"
+    authors: ["Junru Cai", "Fuqin Sun"]
+    id: "doi:10.12677/pm.2024.145165"
+    type: paper
+    location: "Pure Mathematics 14 (2024), no. 5, 92-103 (in Chinese)"
+    relationship: background
+    note: >-
+      Read in Chinese. The model of Ottaviano, Sensi and Sottile with infection rates beta A / (1 + c A) and beta I / (1 + c I), where c is
+      positive. For R0 > 1 a global stability result is stated (Theorem 3). In our reading it concerns only lifelong immunity, gamma = 0:
+      it refers to "model (3)", the equations with loss of immunity, but its section, its proof and the conclusion treat the simplified
+      model. We could not verify the proof: a weight of the Lyapunov function depends on I but is differentiated like a constant. The
+      formula for R0 printed there for gamma = 0 lacks the factor mu / (mu + nu), which the general formula in their Lemma 1
+      contains. We do not use this result. For c = 0 and gamma = 0 the model is that of Theorem 11 of Ottaviano, Sensi and Sottile.
+  - title: "Stability and Bifurcation of a SAIR Model with Case-Driven Behavior"
+    authors: ["Ahmed Jidou El Bechir", "Yahya Mohamed", "Sultana Didi"]
+    id: "doi:10.3390/math14234516"
+    type: paper
+    location: "Mathematics 14 (2026), 4516"
+    relationship: background
+    note: >-
+      Read in parts. Published on 7 December 2026. Says that for the model of Ottaviano, Sensi and Sottile special cases are proved and
+      the question is "open in full generality".
+  - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
+    authors: ["Nemat Nyamoradi", "Karam Allali", "Bashir Ahmad"]
+    id: "doi:10.22034/cmde.2025.64267.2901"
+    type: paper
+    location: "Comput. Methods Differ. Equ. 14 (2026), 908-918"
+    relationship: background
+    note: >-
+      Read in full. States global stability without vaccination and without direct recovery from the first stage (nu = delta_A = 0). In our
+      reading, which nobody has confirmed independently, the printed hypotheses do not cover infection proportional to S A and S I, and the convergence of solutions is taken over from a paper on a
+      different model.
+  - title: "Global stability of epidemic models with uniform susceptibility"
+    authors: ["David J. D. Earn", "C. Connell McCluskey"]
+    id: "doi:10.1073/pnas.2510156122"
+    type: paper
+    location: "Proc. Natl. Acad. Sci. USA 122 (2025), e2510156122, arXiv:2512.11003"
+    relationship: background
+    note: >-
+      Read in parts. Global stability for models with one susceptible class and any number of infected classes, without loss of immunity after
+      infection. For the model here this concerns gamma = 0.
+  - title: "Global stability of multi-group SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "doi:10.1002/mma.9303"
+    type: paper
+    location: "Math. Methods Appl. Sci. (2023), arXiv:2202.02993"
+    relationship: background
+    note: "Read in parts. Several groups, sufficient conditions for global stability. Several groups are not treated in this entry."
+  - title: "Geometric approach to global asymptotic stability for the SEIRS models in epidemiology"
+    authors: ["Guichen Lu", "Zhengyi Lu"]
+    id: "doi:10.1016/j.nonrwa.2016.12.005"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 36 (2017), 20-43"
+    relationship: background
+    note: "Only the abstract was available to us; ChatGPT (Dot) read the parts on the criterion in a full-text copy for its review. Global stability with a latent period; a criterion from it is used for Theorem 14 of the source."
+  - title: "Global stability in many-species systems"
+    authors: ["B. S. Goh"]
+    id: "doi:10.1086/283144"
+    type: paper
+    location: "American Naturalist 111 (1977), 135-143"
+    relationship: background
+    note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra. They are one part of the functions used here."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/33137"
+    relationship: independent
+    note: >-
+      An open pull request by another author, seen on 23 December 2026 at commit c21397f and not used here. It formalizes the same model
+      with vaccination in Lean: existence of solutions, invariance, the reproduction number, and existence and uniqueness of an interior
+      equilibrium above the threshold. It lists Theorems 11, 12 and 14 of the source as goals without proof and says that
+      Conjecture 15 is not one of them. We looked at the declarations and comments, not at the proofs.
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
+    relationship: independent
+    note: >-
+      An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. A statement without proof about the model with several
+      groups (arXiv:2202.02993).
+
+status:
+  scope: >-
+    The two theorems of ChallengeSAIRS.lean, for one population, under the conditions stated there. Not included: several populations,
+    the long-term behaviour for R0 <= 1, deaths from the disease, speed of convergence, rates that change with time, stochastic versions. The count of 0 below refers to the
+    proofs, that is, to SolutionSAIRS.lean and the modules of the library SIRS that it imports. ChallengeSAIRS.lean contains two deliberate
+    gaps, one for each statement, as the format requires. Challenge.lean, Solution.lean and comparator.json were prepared separately, for
+    multi-city models, and are not part of this entry. The folder controls contains deliberately invalid files, which test that the checks reject them. No proof imports them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments
+        and web search. The Lyapunov functions, the paper proofs, the Lean proofs, the literature search, the
+        reviews of statements and proofs and all texts of this entry were produced by the model.
+      cost:
+        wall_time: "22 and 23 December 2026, alongside other work in the same project. Computing time was not recorded."
+        spend_usd: "not recorded"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+    - method: other
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude app"
+      tool_setup: >-
+        A separate chat with the maintainer, before and during the project. It drafted the rules of the project and made
+        proposals on goals, among them to submit this result as an entry of its own.
+  notes: >-
+    The main work was done by the AI model listed above: the mathematics, the Lean proofs, the literature search, the
+    reviews and the texts. The human maintainer, a physician and not a mathematician,
+    started the project, supplied several papers, decided on goals and decides on
+    publication. No idea for a proof
+    came from the maintainer.
+
+fidelity:
+  divergences: >-
+    Rates use the same symbols as the source. The source does not state their signs explicitly; here alpha > 0, delta_I + mu > 0 and all
+    others >= 0. For alpha = 0 and delta_I + mu > 0 there is no equilibrium with I > 0; for delta_I + mu = 0 and for
+    gamma = nu = mu = 0 the formula for R0 is undefined. Division by zero is 0
+    in Lean; under these assumptions it occurs in R0 only for gamma = nu = mu = 0, where R0 is then 0 and SAIRS.conjecture15 says nothing.
+    The source asks for global asymptotic stability in the interior of the set of admissible states. The statement here covers more starts, all with
+    A > 0, or with I > 0 if beta_I > 0. If nobody ever becomes immune (delta_A = delta_I = nu = 0), the equilibrium has R = 0 and is not
+    in the interior, unlike in Lemma 9 of the source; Lemma 7 there allows no equilibrium with infection on the boundary. Solutions are four functions on the real line whose equations are required for t >= 0, with a one-sided derivative at 0.
+    Stability is stated in epsilon-delta form for each fraction, for admissible starts. None of these is known to weaken the conjecture.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Separate sessions of Claude Opus 5.6, the model that wrote the proofs"
+    - "Gemini 4 Neon (Google, setting high): read only this metadata file, in a draft of 23 December 2026; no Lean files, no proofs, no cited papers"
+    - "ChatGPT (OpenAI, Dot; model version not verified): at commit b92cf2b read ChallengeSAIRS.lean, SolutionSAIRS.lean, the paper proof and the route of the Lean proof, these texts, both versions of the source, the relevant parts of Lu and Lu 2017 and of Cai and Sun 2024, recalculated central identities, and ran numerical tests; it could not run Lean and did not re-derive all steps"
+  notes: >-
+    No human mathematician has reviewed the statements or the proofs, and no model of another family has run Lean on this entry or
+    re-derived the whole proof. ChatGPT (Dot) found no error in the statements and no gap in the steps it recalculated (pruefungen/gegenlesen-dot-vermutung-15.md).
+    Separate sessions of the same model reviewed a first version of the Lean theorem, for delta_A >= delta_I and gamma > 0
+    (pruefungen/pr-113.md), and a paper proof of the full statement (pruefungen/pr-117.md; for delta_A < delta_I the Lean proof takes
+    a shorter way than that paper proof). A further session reviewed the full Lean theorem in the library,
+    SIRS.VaccinatedStages.conjecture15, against arXiv:2109.05122v1 and found no error (pruefungen/pr-125.md). It did not follow the proof
+    line by line. All reports are in German. The statements in ChallengeSAIRS.lean, which are derived from that theorem, these texts and the check scripts
+    were reviewed by yet another session, in an earlier version (pruefungen/pr-128.md). It found the statements correct; its remarks on texts and scripts
+    have been worked in.
+
+alignment:
+  namespace: SAIRS
+  statements:
+    - source: "Ottaviano, Sensi and Sottile, invariance of the set of admissible states (their Theorem 1); existence and uniqueness of solutions is standard"
+      lean: SAIRS.solutions
+      module: ChallengeSAIRS
+      status: proved
+      note: "For every value of R0. Uniqueness is among all solutions of the four equations with the same initial state."
+    - source: "Ottaviano, Sensi and Sottile, Conjecture 15, with Lemma 9 and, as special cases, the statements of Theorems 11, 12 and 14"
+      lean: SAIRS.conjecture15
+      module: ChallengeSAIRS
+      status: proved
+      note: "Existence, uniqueness, position and Lyapunov stability of the equilibrium with infection, and convergence to it, if R0 > 1. No condition on the rates besides those of Rates.Valid."
+
+acknowledgements: "Lean 4, Mathlib and their contributors."

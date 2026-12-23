@@ -12,12 +12,13 @@ command -v bwrap > /dev/null || fail "compare needs bubblewrap (bwrap) as a sand
 prefix=$(lean --print-prefix)
 echo "$(lake --version), $(bwrap --version)"
 
-# compare: judges the project in the current directory with its comparator.json, plus the two kernels.
+# compare [CONFIG]: judges the project in the current directory with CONFIG, by default its
+# comparator.json, plus the two kernels.
 compare() {
-  python3 -I - "$prefix" "$tmp/config.json" <<'PY' || return 1
+  python3 -I - "$prefix" "$tmp/config.json" "${1:-comparator.json}" <<'PY' || return 1
 import json, sys
-prefix, out = sys.argv[1:]
-config = json.load(open("comparator.json", encoding="utf-8"))
+prefix, out, source = sys.argv[1:]
+config = json.load(open(source, encoding="utf-8"))
 config["external_kernels"] = {"nanoda": [f"{prefix}/bin/nanoda_bin"], "con-ron": [f"{prefix}/bin/con-ron"]}
 json.dump(config, open(out, "w", encoding="utf-8"))
 PY
@@ -61,10 +62,29 @@ refused 'does not match between challenge' 's/^def two : Nat := 2/def two : Nat 
 refused 'Illegal axiom detected' 's/^@/import Extra.HiddenAxiom\n\n@/; s/^  rfl/  exact absurd Controls.byHiddenAxiom (by decide)/'
 refused 'kernel rejected the solution' 's/^@/import Extra.CycleBack\n\n@/; s/^  rfl/  exact Controls.cycle.elim/'
 
+# The entry of Challenge.lean comes first: no proof file has run here before, not even in the sandbox.
 if [ -n "${targets:-}" ]; then
   echo "== lake comparator: Solution.lean proves the statements in Challenge.lean"
   compare || fail "lake comparator rejects Solution.lean"
   echo "COMPARISON PASSED"
 else
   echo "NOT RUN: lake comparator on this project (see above). Only its controls ran."
+fi
+
+# Proof files may write to all of .lake while the sandbox runs them, and that includes Mathlib's compiled
+# files. So the second entry starts with a new .lake. Mathlib's files come from its cache in the home folder,
+# which the sandbox hides, or from the network.
+if [ -n "${sairs:-}" ]; then
+  if [ -n "${targets:-}" ]; then
+    echo "== new .lake for the second entry"
+    rm -rf .lake
+    lake exe cache get
+    git diff --exit-code -- lake-manifest.json lean-toolchain || fail "the download changed the pinned versions"
+    [ ! -e .lake/build ] || fail "the new .lake already contains built files"
+  fi
+  echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
+  compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
+  echo "COMPARISON OF THE SECOND ENTRY PASSED"
+else
+  echo "NOT RUN: lake comparator on the second entry (see above)."
 fi

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeSAIRS",
+  "solution_module": "SolutionSAIRS",
+  "theorem_names": [
+    "SAIRS.solutions",
+    "SAIRS.conjecture15"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

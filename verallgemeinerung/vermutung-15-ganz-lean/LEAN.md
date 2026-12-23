@@ -25,7 +25,7 @@ z' = κa + γy + νx − (δ + μ)z
 R0 = x₀ · (β_A/(α + κ + μ) + αβ_I/((α + κ + μ)(γ + μ))) mit x₀ = (δ + μ)/(δ + μ + ν). Das ist die Formel aus dem Original.
 Lean setzt x/0 = 0. Bei δ = μ = ν = 0 ist R0 dort also 0, und der Satz sagt nur etwas über Existenz und Eindeutigkeit der Lösungen.
 
-„Zulässig“ heißt x, a, y, z ≥ 0. „Mit Infektion“ heißt a ≠ 0, oder y ≠ 0 und β_I > 0. (Bei β_I = 0 steckt das zweite Stadium niemanden an.)
+„Zulässig“ heißt x, a, y, z ≥ 0 und x + a + y + z = 1. „Mit Infektion“ heißt a ≠ 0, oder y ≠ 0 und β_I > 0. (Bei β_I = 0 steckt das zweite Stadium niemanden an.)
 
 **Folgerungen:**
 
@@ -36,7 +36,7 @@ Das Original vermutet die globale Stabilität für Starts im Inneren des zuläss
 
 **Randfall, in dem das Original ungenau ist:** Bei κ = γ = ν = 0 und μ > 0 wird niemand immun, also ist z* = 0. Das Gleichgewicht liegt dann auf dem Rand und nicht im Inneren, anders als Lemma 7 und 9 des Originals sagen. Der Satz hier gilt auch dort. Dass das Gleichgewicht sonst (κ + γ + ν > 0) im Inneren liegt, sagt `conjecture15` nicht. Es ist in der eigenen Fassung des Prüfers mitbewiesen (`pruefungen/code/pr-125/eigene_fassung.lean.txt`).
 
-**Nicht enthalten:** mehrere Städte, und R0 ≤ 1 (dazu sagt die Vermutung nichts).
+**Nicht enthalten:** mehrere Städte, und das Langzeitverhalten bei R0 ≤ 1 (dazu sagt die Vermutung nichts). Existenz und Eindeutigkeit der Lösungen gelten für jedes R0.
 
 ## Beispiele
 
