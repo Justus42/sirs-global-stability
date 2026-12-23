@@ -19,9 +19,10 @@ Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht, Umfang der Aus
 
 ## Offen
 
-- [ ] **Umfang**, Stand 23.12.2026, 22:08 UTC laut Koordinator: R0 ≤ 1 ist in Lean geprüft (Pull Request 165, Bericht 167). Für δ_A ≤ δ_I (dort κ ≤ γ) gibt es einen Handbeweis ohne Bedingung an die Immunität (166), seine Prüfung läuft. δ_A > δ_I ist offen. Danach Aussagen, Kopf der Aussagedatei, Metadaten, Texte und `KRANKHEITEN.md` anpassen.
+- [ ] **Umfang**, Stand 23.12.2026, 22:23 UTC laut Koordinator, endgültig erst, wenn Lean steht: je Stadt δ_A ≤ δ_I **oder** γ + ν ≤ δ_I **oder** γ = 0 (Bibliothek: κ ≤ γ, δ + ν ≤ γ, δ = 0), dazu R0 ≤ 1 für alle Raten. Bisher nur von Hand (166, Prüfung 169). Danach Aussagen, Kopf der Aussagedatei, Metadaten und Texte anpassen; `KRANKHEITEN.md` ist schon umgestellt.
+- [ ] **Nicht als neu darstellen:** lebenslange Immunität bei gleichen Raten ist Theorem 14 in arXiv 2202.02993.
 - [ ] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen (bei R0 ≤ 1: α, δ, γ + μ > 0 in den Buchstaben der Bibliothek, und ein zusammenhängendes Netz).
-- [ ] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Vorher rund 28 Minuten.
+- [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [ ] Andere Sitzung liest Aussagen gegen das Original, Übersetzung, Texte und Skripte.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
 - [ ] Abstract Justus im Wortlaut zeigen, erst wenn der Umfang feststeht.

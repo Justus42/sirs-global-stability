@@ -5,9 +5,50 @@ Literaturangaben laut PubMed. Mit [E] markiert: eigene Überlegung oder Umrechnu
 
 ## Ergebnis
 
-1. **Liest man das erste Stadium als Latenzzeit** (angesteckt, noch nicht ansteckend), gelten die Bedingungen für Covid-19, Influenza, RSV und Keuchhusten in den ganzen gefundenen Bereichen, für jede Impfrate. Die Immunität müsste dafür nur etwa drei Wochen halten.
-2. **Liest man es als „ansteckend ohne Symptome“**, wie in der Originalarbeit, hängt es an einer einzigen Frage: Wie viele bleiben ganz ohne Symptome, und wie viel kürzer sind diese ansteckend? Bei Covid-19 gelten die Bedingungen in den meisten, aber nicht in allen Bereichen, bei **RSV nach den gefundenen Zahlen wahrscheinlich nicht**, bei Influenza ist es nicht zu entscheiden, bei Keuchhusten gelten sie nur unter einer Annahme.
-3. **Wo die Bedingungen nicht gelten, sagt der Satz nichts.** Das heißt nicht, dass es dort Wellen ohne Ende gibt. Für eine einzelne Stadt pendelt sich das Modell für R0 > 1 auch dort ein (`lean/ChallengeSAIRS.lean`). Offen ist nur das Netz. Bedingung (e) hilft hier nicht, denn auch sie verlangt δ_A ≤ δ_I.
+Zugrunde liegt die **voraussichtliche** Bedingung der Endfassung, Stand 23.12.2026, 22:23 UTC. Je Stadt genügt eine von dreien:
+
+1. **δ_A ≤ δ_I**: Aus dem zweiten Stadium genest man mindestens so schnell wie aus dem ersten.
+2. **γ + ν ≤ δ_I**: Verlust der Immunität und Impfung zusammen sind nicht schneller als die Genesung im zweiten Stadium.
+3. **γ = 0**: Die Immunität hält lebenslang. Bei gleichen Raten ist das **schon bekannt** (Theorem 14 in arXiv 2202.02993), also nichts Neues.
+
+**Status: Diese Fassung ist nur von Hand bewiesen (behauptet), noch nicht in Lean.** Für 1 und 3 siehe Pull Request 166, geprüft in 169. 2 folgt für δ_A > δ_I aus der dritten Zeile „SAIRS mit ν < γ < κ“ in `verallgemeinerung/impfung/SATZ.md`, Teil B, denn dort ist δ(κ − ν) ≤ (γ − ν)(κ − ν) < (γ − ν)(α + κ − ν) (Buchstaben der Bibliothek).
+
+| Krankheit | erstes Stadium = Latenzzeit | erstes Stadium = ansteckend ohne Symptome |
+|---|---|---|
+| Covid-19, Influenza, RSV, Keuchhusten | **gilt immer** (1), denn aus der Latenzzeit genest niemand | **gilt in allen gefundenen Bereichen, solange pro Tag weniger als rund 4 % der noch Empfänglichen geimpft werden** (2) |
+
+„Überall“ stimmt also nur mit dieser Grenze für die Impfrate. Der Anteil der Symptomlosen und die Dauer ihrer Ansteckung spielen dann keine Rolle mehr.
+
+## Wie schnell darf geimpft werden?
+
+Nur nötig, wenn δ_A > δ_I ist. Größte erlaubte Impfrate ist 1/T − 1/D, mit T ansteckende Zeit ab Symptombeginn und D Dauer der Immunität, jeweils im Mittel.
+
+| Krankheit | T höchstens (Tage) | D mindestens | erlaubt, Anteil der Empfänglichen pro Tag | ebenso, falls D nur 60 Tage ist [E] |
+|---|---|---|---|---|
+| Covid-19, anzüchtbares Virus | 9 [14] | 7,7 Monate [4, E] | 10,7 % | 9,4 % |
+| Covid-19, nach PCR | 15,8 [3] | 7,7 Monate [4, E] | 5,9 % | 4,7 % |
+| RSV, alle Altersgruppen | 13,5 [8] | 87 Tage [9, E] | 6,3 % | 5,7 % |
+| RSV, nur Säuglinge | 18 [8] | 87 Tage [9, E] | 4,4 % | **3,9 %** |
+| Influenza | 5,3 [5] | 5 Jahre [6, E] | 18,8 % | 17,2 % |
+| Keuchhusten | 15 [10] | 4 Jahre [12] | 6,6 % | 5,0 % |
+
+T ist bei RSV und Influenza die ganze Ausscheidung, also vorsichtig zu lang.
+
+**Wie schnell wird wirklich geimpft?** Eine besonders schnelle Kampagne war Israel im Dezember 2020: am 29.12. über 150 000 Menschen bei 9,3 Millionen Einwohnern, also 1,6 % der **Bevölkerung** pro Tag, in den ersten knapp zwei Wochen im Mittel rund 1 % der Ungeimpften pro Tag [17, E]. Das liegt unter allen Grenzen der Tabelle.
+
+**Wo es knapp werden kann [E]:**
+
+- Die Grenze zählt Impfungen je **Empfänglichem**. Ist nur noch ein kleiner Teil empfänglich und geht der ganze Impfstoff dorthin, steigt die Rate: 1,6 % der Bevölkerung pro Tag überschreiten 3,9 %, sobald weniger als etwa 41 % empfänglich sind.
+- Impfaktionen, die die Hälfte der Empfänglichen in rund zwei Wochen erreichen, liegen bei etwa 5 % pro Tag. Das reißt die Grenze bei Säuglingen mit RSV, und bei nur 60 Tagen Immunität auch die für Covid-19 nach PCR.
+- Für Influenza, RSV und Keuchhusten habe ich **keine gemessenen Impfraten** gesucht oder belegt. Dass sie unter der Grenze liegen, ist eine Annahme.
+
+Jenseits der Grenze sagt der Satz nichts, falls zugleich δ_A > δ_I ist. Das heißt nicht, dass die Wellen dort nie aufhören. Für eine einzelne Stadt pendelt sich das Modell für R0 > 1 immer ein (`lean/ChallengeSAIRS.lean`).
+
+---
+
+# Zum Vergleich: die jetzige Fassung in Lean, Bedingung (d)
+
+Alles ab hier bis zu „Was das Modell weglässt“ gilt für die engere Bedingung in `lean/ChallengeNetworkSAIRS.lean`. **Es entfällt, wenn die neue Fassung in Lean steht.** Kurz: Mit der Latenzzeit gilt (d) überall, die Immunität müsste nur etwa drei Wochen halten. Mit „ansteckend ohne Symptome“ gilt sie bei Covid-19 meist, bei RSV wahrscheinlich nicht, bei Influenza ist es offen, bei Keuchhusten nur unter einer Annahme. (e) hilft nicht, denn auch sie verlangt δ_A ≤ δ_I.
 
 ## Die Bedingung in Worten
 
@@ -53,7 +94,7 @@ Die Aussage „gilt“ heißt: an allen gerechneten Punkten des Bereichs, auch a
 - **Impfung:** Geimpft werden nur Empfängliche, mit fester Rate und voller Wirkung. Impfkalender für Säuglinge, Auffrischungen und Impfungen, die nur vor Krankheit schützen (vermutet für azelluläre Keuchhustenimpfstoffe [11]), kommen nicht vor.
 - **Jahreszeiten, Schulferien, Altersgruppen, neue Virusvarianten, Verhalten, Tod durch die Krankheit, Zufall.** Gerade bei Influenza und RSV machen die Jahreszeiten die Wellen. Der Satz sagt nur, dass sich das Modell **ohne** sie einpendelt.
 - **Verteilung der Dauern:** Das Modell nimmt exponentiell verteilte Zeiten an. Wirkliche Dauern streuen weniger.
-- **R0 > 1 mit Impfung** ist vorausgesetzt. Wird so viel geimpft, dass R0 ≤ 1 ist, sagt dieser Satz nichts.
+- **R0 enthält die Impfung.** Wird so viel geimpft, dass R0 ≤ 1 ist, stirbt die Infektion im Modell aus. Das ist ein eigener Satz (Pull Request 165) und in der jetzigen Lean-Fassung dieses Eintrags noch nicht enthalten.
 - **Ausscheidung ist nicht Ansteckung.** Die meisten Zahlen messen Virusnachweis.
 
 Die Tabelle ist keine Empfehlung zu Impfungen oder anderen Maßnahmen.
@@ -86,5 +127,6 @@ Gelesen: V Volltext, A Abstract.
 14. Cevik u. a. 2021, Übersicht [A]; kein anzüchtbares Virus nach Krankheitstag 9. [doi 10.1016/S2666-5247(20)30172-5](https://doi.org/10.1016/S2666-5247(20)30172-5)
 15. Cohen u. a., PHIRST-C, Südafrika [A]. Vorabdruck [doi 10.1101/2021.07.20.21260855](https://doi.org/10.1101/2021.07.20.21260855), Zeitschrift [doi 10.1016/S1473-3099(22)00069-X](https://doi.org/10.1016/S1473-3099(22)00069-X)
 16. Ip u. a. 2017, Hongkong [A]; dazu 13 % mit nur einem Symptom. [doi 10.1093/cid/ciw841](https://doi.org/10.1093/cid/ciw841)
+17. Rosen u. a. 2021, Israel [V in Teilen]. [doi 10.1186/s13584-021-00440-6](https://doi.org/10.1186/s13584-021-00440-6)
 
 Keine systematische Übersicht. Die Quellen wurden gezielt je Rate gesucht, andere Arbeiten können andere Zahlen nennen.

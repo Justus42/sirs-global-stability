@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Checks condition (d) of the network theorem for published ranges of disease rates.
+"""Checks conditions of the network theorem for published ranges of disease rates.
+
+Part A: the condition planned for the final version, "dA <= dI or g + nu <= dI" (nu: vaccination rate).
+Part B: condition (d) of the present version.
 
 Standard library only. All durations are in days. Sources: see KRANKHEITEN.md.
 Condition (d) in one city, with w = 1 / (mean duration of an infection):
@@ -9,6 +12,7 @@ Condition (d) in one city, with w = 1 / (mean duration of an infection):
 We always ask for 3, so that the result holds for every vaccination rate.
 """
 from itertools import product
+from math import log
 
 YEAR = 365.25
 MONTH = YEAR / 12
@@ -62,6 +66,26 @@ def early(name, asym, pre, dur_a, after, immunity_d):
           f"largest share without symptoms allowed: {limit[0]:.0%} (worst case) to {limit[1]:.0%} (best case)")
 
 
+def vaccination_limit(name, after, immunity):
+    """Fastest vaccination with g + nu <= dI, where dI = 1 / after. Then the size of dA does not matter."""
+    nu = 1 / after - 1 / immunity
+    print(f"{name:34s} after onset <= {after:4.1f} d, immunity >= {immunity:5.0f} d: nu <= {nu:.1%} of the "
+          f"susceptible per day, i.e. half of them in >= {log(2) / nu:4.1f} d")
+
+
+print("Part A. Reading 1 (latent period): dA = 0 <= dI, so the condition always holds.")
+print("Reading 2, if dA > dI:")
+for days in (None, 60):  # published immunity, and a pessimistic value for all
+    vaccination_limit("Covid-19, culture", 9, days or 7.7 * MONTH)
+    vaccination_limit("Covid-19, PCR", 15.8, days or 7.7 * MONTH)
+    vaccination_limit("RSV, all ages", 13.5, days or 87)
+    vaccination_limit("RSV, infants", 18, days or 87)
+    vaccination_limit("Influenza", 5.29, days or 5 * YEAR)
+    vaccination_limit("Pertussis", 15, days or 4 * YEAR)
+print(f"Israel, 29 December 2020: {150_000 / 9.3e6:.1%} of the population per day")
+print(f"Israel, first 12 days: {-log(1 - .11) / 12:.1%} of the unvaccinated per day on average")
+
+print("\nPart B.")
 print("Reading 1: stage A = latent period")
 latent("Covid-19 (Omicron, Delta)", (2.65, 6.0), (6.5, 15.8), (7.7 * MONTH, 9.3 * MONTH))
 latent("Influenza", (0.5, 1.0), (4.31, 5.29), (5 * YEAR, 10 * YEAR))
