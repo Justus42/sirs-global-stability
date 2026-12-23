@@ -1,0 +1,2 @@
+Theorem 7: 40 runs with R0 < min l_j, 80 % infected at the start, largest infected fraction at the end 1.3e-18
+Lemma for Theorem 7: 40 runs with R0 = 50, smallest N_j / (l_j N_j0) at the end 1.000

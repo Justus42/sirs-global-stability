@@ -1,0 +1,2 @@
+case fatality 3.5 % and 6 %, m = (1, 2.4725), R0 = 1.0475, two groups, so exactly one endemic equilibrium;
+eigenvalues with positive real part (per year): [0.0019949+0.02585549j 0.0019949-0.02585549j]

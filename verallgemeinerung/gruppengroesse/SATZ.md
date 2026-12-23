@@ -2,6 +2,7 @@
 
 Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Neuheit: **unbekannt** (Abschnitt 8). Beweise von Hand, nicht in Lean. Kein Mathematiker hat das gelesen.
 Ein Prüfer (Claude Opus 5.6 in anderer Sitzung) hat den Stand `b777a0c` gelesen und Satz 2 mit eigenem Programm nachgerechnet: alle vier Sätze bestanden (`pruefungen/pr-099.md`). Seine sechs Hinweise zum Text sind danach eingearbeitet.
+Später geändert: ältere Quellen in Abschnitt 8 und Verweise auf `verallgemeinerung/gruppengroesse-todesraten/SATZ.md`, keine Aussage und kein Beweis.
 Die Gegenbeispiele sind exakt gerechnet, von zwei Programmen des Verfassers mit getrennten Formeln und einem dritten des Prüfers. Gleitkomma-Rechnungen sind Hinweise, keine Belege.
 
 Arbeit: S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao, J. Appl. Math. Comput. 72 (2026), Art. 212, doi 10.1007/s12190-026-02864-2, im Volltext gelesen. Seitenzahlen von dort.
@@ -17,7 +18,7 @@ Arbeit: S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao, J. Appl. Math. Comput. 72 (2026
 | (b) mit Todesfällen, allgemein | **Nein.** Schon bei zwei Gruppen gibt es R0 > 1 mit genau einem endemischen Gleichgewicht, das instabil ist. Fast kein Verlauf läuft in ein Gleichgewicht | Satz 2 |
 | (b) eindeutig bei R0 > 1? | **Nein.** Drei Gruppen mit drei endemischen Gleichgewichten, zwei davon stabil. Bei zwei Gruppen ohne bevorzugte Kontakte ist es eindeutig | Satz 2 |
 | R0 < 1 mit Todesfällen | Die Infektion kann bleiben. **Theorem 2 der Arbeit ist in dieser Allgemeinheit falsch.** Die Arbeit berichtet solche Gleichgewichte an anderer Stelle selbst, ihre Zahlenbeispiele dafür tragen aber nicht (Abschnitt 4) | Satz 2 |
-| (b) mit genügend kleinen Todesraten | **Ja**, eindeutig und global stabil. Wie klein, ist nicht beziffert | Satz 3 |
+| (b) mit genügend kleinen Todesraten | **Ja**, eindeutig und global stabil. Wie klein, ist hier nicht beziffert, ausdrückliche Bedingungen für Δ = 0 stehen in `gruppengroesse-todesraten` (behauptet, ungeprüft) | Satz 3 |
 | (b) ohne bevorzugte Kontakte, wenn jede Gruppe für sich die Infektion fast halten kann | Eindeutig und stabil gegen kleine Störungen. Global offen | Satz 4 |
 
 **Warum die Todesfälle alles ändern:** Stirbt eine wenig ansteckende Gruppe durch die Krankheit weg, treffen sich die übrigen Menschen häufiger untereinander. Die Krankheit verstärkt sich so selbst. Bei festen Kontakten (`todesfaelle-anteil`) fehlt dieser Weg, dort gilt der Satz ohne Bedingung.
@@ -208,7 +209,7 @@ Sei Y < 0, h = Kak₁x − y_a = KR D k₁ x, z = y_q − ω. Dann ist Y(Y + Kak
 
 Zusammen ist (8) positiv. ∎
 
-**Offen:** ob unter (6) auch jeder Verlauf ins Gleichgewicht läuft, und was für Δ > 0 an die Stelle von (6) tritt.
+**Offen:** ob unter (6) auch jeder Verlauf ins Gleichgewicht läuft, und was für Δ > 0 an die Stelle von (6) tritt. Eine andere Bedingung für die Eindeutigkeit, nur an die Todesraten und nicht an R_j, steht in `gruppengroesse-todesraten/SATZ.md`, Satz 5.
 
 ## 6. Satz 3: kleine Todesraten
 
@@ -262,12 +263,22 @@ Nur von Hand: die Schlüsse in Abschnitt 3, 5 und 6. Für Satz 3 ist V' nicht ei
 
 ## 8. Was bekannt ist
 
-Kurze Suche am 22.12.2026, keine Literaturwache. Kein MathSciNet, kein Google Scholar. „Nicht gefunden“ heißt nicht „neu“.
+Ergänzt am 22.12.2026 aus `literatur/2026-12-22_gruppengroesse.md`, dort stehen Suchweg und Lücken. Kein MathSciNet, kein Google Scholar. „Nicht gefunden“ heißt nicht „neu“.
+Lesestand: [V] Volltext, [A] nur Abstract, Referat oder Suchauszug, [Z] aus zweiter Hand. **Die zwei wichtigsten Arbeiten (Huang u. a. 1992, Dushoff u. a. 1998) sind nicht im Volltext gelesen.**
 
-- **Mehrere endemische Gleichgewichte durch Todesfälle bei Kontakten nach Gruppengröße sind im Grundsatz bekannt:** Huang, Cooke, Castillo-Chavez (Technischer Bericht Cornell BU-1071-M, 1990, Zeitschriftenfassung 1992), HIV-Modell mit mehreren Gruppen, nur Abstract gelesen. Li u. a. zitieren das selbst (S. 3).
-- **Rückwärtsverzweigung durch Todesfälle, auch der Mechanismus aus Abschnitt 1:** Dushoff, Huang, Castillo-Chavez, J. Math. Biol. 36 (1998), 227–248, doi 10.1007/s002850050099, nach der Zusammenfassung bei Li (S. 3), Volltext nicht gelesen. **Beispiel B ist also im Kern nicht neu.** Auch Li u. a. behaupten den Effekt für ihr Modell schon. Neu gegenüber ihrer Arbeit ist nur, dass das Beispiel zulässig ist.
-- **Instabiles einziges Gleichgewicht und Wellen (W) in einem solchen Modell:** in dieser Suche nicht gefunden. Beide genannten Arbeiten könnten es enthalten.
-- **Satz 1:** Für das vereinfachte Modell nennt Li u. a. die Frage im Juli 2026 ungelöst. Der Übergang vom Grenzsystem zum vollen Modell ist Standard (Thieme 1992), hier ist er direkt bewiesen.
+**B und T sind kein neuer Effekt.** Sie sind zulässige, exakt nachrechenbare Beispiele in diesem Modell für etwas, das im Grundsatz bekannt ist, mehrere Gleichgewichte seit 1989, die bleibende Infektion bei R0 < 1 seit 1998:
+
+- **Mehrere endemische Gleichgewichte durch Todesfälle bei mehreren Gruppen:** Castillo-Chavez, Cooke, Huang, Levin 1989 (Lect. Notes Biomath. 83, 200–217, doi 10.1007/978-3-642-93454-4_9) [A], HIV-Modelle, ein Beispiel mit zwei Gruppen und bevorzugten Kontakten und eines mit N Gruppen und Kontakten nur nach Gruppengröße.
+  Huang, Cooke, Castillo-Chavez 1992 (SIAM J. Appl. Math. 52, 835–854, doi 10.1137/0152047, zuvor Cornell-Bericht BU-1071-M) [A], globale Verzweigungsanalyse, mehrere Gleichgewichte auch bei Kontakten nur nach Gruppengröße. Li u. a. zitieren diese Arbeit (S. 3).
+  Bei welchem R0 und wie viele, steht im Referat nicht. Ob drei Gleichgewichte bei R0 > 1 (T) dort vorkommen, ist also unklar. Doyle, Greenhalgh 1999 (doi 10.1016/S0895-7177(99)00029-1): nur der Titel, mehrere Gleichgewichte in einem HIV-Modell.
+- **Bleibende Infektion bei R0 < 1, samt dem Mechanismus aus Abschnitt 1:** Dushoff, Huang, Castillo-Chavez 1998 (J. Math. Biol. 36, 227–248, doi 10.1007/s002850050099) [A], [Z]. Auch Li u. a. behaupten den Effekt für ihr Modell schon [V]. Neu gegenüber ihrer Arbeit ist nur, dass das Beispiel zulässig ist.
+- **Bedingungen für Eindeutigkeit (zu Satz 3 und 4):** Lin 1991 (J. Math. Biol., doi 10.1007/BF00160192) [A], n Gruppen, Kontakte nur nach Gruppengröße, zwei Sätze mit Bedingungen für ein eindeutiges Gleichgewicht und ein Gegenbeispiel zu einer früheren Vermutung.
+  Wie sich das zu Satz 3 und 4 verhält, ist offen, bis der Volltext vorliegt.
+- **Einziges, instabiles Gleichgewicht und Wellen (W):** für dieses Modell nicht gefunden. Das ist keine Aussage über Neuheit, denn Huang u. a. 1992 könnte es enthalten: Razvan 2001 (arXiv math/0101051) [V] zitiert die Arbeit für mehrere Gleichgewichte **oder** Grenzzyklen, unter anderem in Modellen mit mehreren Gruppen.
+  Wellen durch Todesfälle ohne Zeitverzögerung sind in anderen Modellen bekannt: Wang, Huang, Lu, Wang 2026 (Math. Biosci. 401, 109797, doi 10.1016/j.mbs.2026.109797) [A], Sterblichkeit nach der Infektion. Ebenso laut Titel doi 10.3934/dcdsb.2025115, und für Malaria doi 10.1007/s00285-014-0804-9 [A].
+  Busenberg, van den Driessche 1991, „Nonexistence of periodic solutions for a class of epidemiological models“ [A], geben Bedingungen gegen Wellen bei veränderlicher Bevölkerung. Ein Widerspruch zu W ist nicht erkennbar, verglichen ist es nicht.
+- **Satz 1:** für diese Aussage nicht gefunden. Li u. a. nennen die Frage für das vereinfachte Modell im Juli 2026 ungelöst (S. 37) [V]. Der Übergang vom Grenzsystem zum vollen Modell ist Standard (Thieme 1992 [Z]), hier ist er direkt bewiesen.
+  Verwandt: Muroya, Enatsu, Kuniya 2013 (doi 10.1016/j.nonrwa.2012.11.005), SIRS mit veränderlichen Gruppengrößen, bei Immunitätsverlust nur hinreichende Bedingungen [A]. Kuniya, Muroya 2015 (doi 10.1016/j.amc.2015.05.124), SIS mit voller Schwelle [A]. Guo, Li, Shuai 2006, SIR ohne Immunitätsverlust [A].
 
 ## 9. Schwache Stellen
 
