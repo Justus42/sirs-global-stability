@@ -103,7 +103,8 @@ that every solution with an infection converges to it.
 rates, without vaccination and saturation (*ν = 0*, *g(y) = y*) and with *R₀ > 1*, in which some solution with an infection approaches no state at all.
 In the proof this is a wave that runs forever round a ring of 400 cities. Four points limit the result:
 
-- It concerns *every* start, not *almost every* start. It gives one precisely chosen solution and says nothing about starts nearby.
+- It refutes the assertion that *every* start with an infection converges. Whether *almost every* such start converges remains open. The proof gives one precisely chosen
+  solution. It does not show that the wave is stable, or that starts near it also fail to converge.
   In a milder example with 800 cities and *R₀* about 30, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
 - The rates in the proof are extreme. In half of the cities susceptible people die about 5·10⁶⁴ times as fast as the others, at the endemic equilibrium these
   cities are about 5·10³² times as large as without the infection, and *R₀* is about 5·10¹⁴. No real disease is like that.
@@ -294,8 +295,9 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. In their conclusion they ask whether the results still
   hold without both this condition and their assumption (6), that susceptible people do not die faster than the others. `threshold_any_deaths` gives a partial positive
   answer: they do if every city satisfies (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
-  recovery. In general the answer is no: the network in the proof of `not_every_solution_settles` violates both. Infection there is proportional to *x y*, a case
-  they name as an example, although their printed hypotheses, read strictly, exclude it. If only one of the two is dropped, this network says nothing. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
+  recovery. For infection proportional to *x y*, a case they name as an example, dropping both can destroy convergence from some infected starts: the network
+  in the proof of `not_every_solution_settles` violates both. Strictly speaking, this does not settle their question as printed. Their hypothesis (H)
+  requires *I/g(I)* to be strictly increasing, which excludes *g(I) = I*. Nor does it say what happens if only one of the two is dropped. `threshold_any_deaths` also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group
@@ -375,7 +377,11 @@ The main work was done by AI models.
   was added afterwards: its statement, its paper proof by its own calculation, the changed texts and the two papers by Tang and others. Of Luo and others it saw only the abstract and the preview. It found no error in the
   statement, and one step of the paper proof that lacked an explicit bound, which was then added. It did not run Lean, did not follow the Lean proof and did not read the other eight statements again.
 - **Gemini 4 Neon** (Google) again: a second reading of the title and the abstract only, which were then revised.
-- **Not read by any of the other models:** the changes made after these readings, among them the whole theorem `not_every_solution_settles`.
+- **ChatGPT (Dot)**, third reading: the theorem `not_every_solution_settles`, added after the readings above. It checked the statement and that it is compatible with
+  `threshold_any_deaths`, recalculated the paper proof of the step from the limiting model to the full model, checked the numbers stored in the Lean proof with a program
+  of its own, and read the changed texts and three cited papers. It found no mathematical error and asked for more precise texts. It followed
+  the chain of Lean files but did not run Lean, and it did not check the nine earlier theorems again.
+- **Not read by any of the other models:** the changes made after these readings.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 

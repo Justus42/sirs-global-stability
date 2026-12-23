@@ -39,7 +39,7 @@ dv = 1 + W*q0; ok('dv', dv, Q(1001, 1000)); dv = Q(1001, 1000)
 dV = Phi*dv + vhi + G*q0; ok('dV, dphi', dV, Q(28, 10)); df = Q(28, 10)
 dp = (1 + Y*q0 + p*df)/flo; ok('dp', dp, 1100); dp = Q(1100)
 # y: all terms divided by K, right-hand side is the damping F phi Y q / K at q = eps
-rhsy = F*fhi*y + K*fhi + p*K*g + K*w + fhi            # |right-hand side of y|, |phi-y-u| <= phi
+rhsy = F*fhi*y + K*fhi + p*K*g + K*w + fhi            # |right-hand side of y|, |phi-y-u| <= max(phi, y+u) <= fhi
 part = [('phi-y-u', df + 1 + Y*q0), ('F y dphi', F*y*df/K), ('phi(1-u)', (fhi + df*1)/K),
         ('dtau', rhsy/K/tlo), ('slope', Y*kap/tlo/K)]
 print('   parts', {a: float(b) for a, b in part})

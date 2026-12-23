@@ -34,8 +34,8 @@ Im einfachen Modell bleiben davon nur die ersten beiden übrig.
 Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt eine von zwei Bedingungen erfüllt. Es genügt zum Beispiel, dass Empfängliche höchstens doppelt so schnell sterben wie die anderen und höchstens doppelt so schnell geimpft wie genesen wird.
 Für die übrigen Fälle sagt der Satz das nicht.
 
-**Ganz ohne Bedingung endet nicht jeder Verlauf dort.** Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
-Widerlegt ist damit nur „jeder Verlauf“. Ob es „fast jeder“ tut, bleibt offen: In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
+**Ohne eine solche Zusatzbedingung endet nicht jeder Verlauf dort**, auch nicht ohne Impfung und Sättigung. Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
+Widerlegt ist damit, dass jeder Verlauf mit Infizierten dort endet. Ob es fast jeder tut, bleibt offen. Bewiesen ist auch nicht, dass die Welle stabil ist oder dass Starts in ihrer Nähe ebenfalls nicht zur Ruhe kommen. In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
 Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der Städte sterben Empfängliche rund 5·10⁶⁴-mal so schnell wie die anderen. Eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
@@ -66,7 +66,7 @@ fehlt: Jahreszeit, Verhalten, neue Varianten, Zufall oder ein regelmäßigerer V
 **Was der Satz nicht sagt:** wie lange das Einpendeln dauert, wie hoch die erste Welle wird und was für eine bestimmte Krankheit gilt. Er begründet keine Maßnahme, auch keine Aussage zur Impfung.
 Niemand zieht im Modell um, die Raten ändern sich nicht mit der Zeit, und es gibt keinen Zufall.
 
-**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Den letzten Satz in der Tabelle hat noch kein Modell einer anderen Familie gelesen.
+**Stand.** Alle Sätze sind in Lean bewiesen. Getrennte Sitzungen desselben KI-Modells haben sie gelesen und als bestanden beurteilt. Den letzten Satz in der Tabelle hat auch ChatGPT (Dot) geprüft, samt den gespeicherten Zahlen, aber ohne Lean laufen zu lassen (`gegenlesen-dot-3`). Einen mathematischen Fehler fand es nicht.
 
 | Satz | Bericht | Stand am 23.12. |
 |---|---|---|
@@ -88,7 +88,7 @@ Ansteckung, die proportional zur Zahl der Empfänglichen ist, sofern die Immunit
 **Neu? Unbekannt.** Für Netze haben wir weder den Hauptsatz ohne weitere Bedingungen an das Gleichgewicht oder die Raten, wie frühere Arbeiten sie brauchen, noch den Satz mit zwei Immunstufen noch die Konvergenz bei beliebigen Sterberaten gefunden. Nicht gefunden heißt nicht neu, denn die Suche hat Lücken.
 
 - **Eine Arbeit von Luo, Zhang, Teng und Zheng (2021) könnte unseren Hauptsatz und den Satz zu beliebigen Sterberaten ganz oder teilweise vorwegnehmen.** Wir kennen nur die Zusammenfassung, nicht den Volltext und nicht die genauen Voraussetzungen. ChatGPT (Dot) hat zusätzlich die Modellgleichungen in der Verlagsvorschau gesehen: Das Modell hat eine Latenzzeit und räumliche Ausbreitung, aber keine Impfung. Unser Modell ist dort nicht direkt als Sonderfall zu erkennen, ausgeschlossen ist es nicht.
-- Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch geht, wenn man die Ordnung der Sterberaten und zugleich ihre Zusatzbedingung weglässt. Unter unseren Bedingungen ja, ganz ohne Bedingung nicht für jeden Verlauf: Im Netz mit der umlaufenden Welle ist beides verletzt. Fällt nur eines davon weg, sagt unser Beispiel nichts. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
+- Tang, Teng und Jiang (2015) fragen, ob es auf Netzen auch geht, wenn man die Ordnung der Sterberaten und zugleich ihre Zusatzbedingung weglässt. Unter unseren Bedingungen ja. Bei der einfachen Ansteckung g(I) = I, die sie selbst als Beispiel nennen, kann es sonst scheitern: Im Netz mit der umlaufenden Welle ist beides verletzt. Ihre gedruckte Voraussetzung (H) verlangt aber, dass I/g(I) streng wächst, und schließt diesen Fall wörtlich aus. Ihre Frage in dieser strengen Form bleibt damit offen. Fällt nur eines von beiden weg, sagt unser Beispiel nichts. Für eine Stadt ist hier schon mehr bekannt als wir zeigen, solange nicht zu schnell geimpft wird (Tang, Teng, Abdurahman 2017).
 - Ein früheres Beispiel wie die umlaufende Welle oben haben wir in einer begrenzten Suche nicht gefunden. Das Phänomen selbst ist bekannt: Scarabel, Coldwell und Cassidy (2025) zeigen es numerisch für eine Bevölkerung, Li, Song, Zhang und Zhou (2026) beweisen dauerhafte Schwingungen in einem anderen Modell ohne Immunität.
 - Nyamoradi, Allali und Ahmad (2026) geben das Ergebnis für eine Stadt mit zwei Infektionsstadien ohne direkte Genesung aus dem ersten an. Ihre gedruckten Voraussetzungen erfassen die einfache Ansteckung nicht.
 - Nicht gelesen haben wir außerdem Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017.

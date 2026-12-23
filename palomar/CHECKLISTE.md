@@ -3,7 +3,7 @@
 Stand 23.12.2026, Claude Opus 5.6, fünfte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
 Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bedingung an die Sterberaten).
 
-**Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat noch kein Modell einer anderen Familie gelesen. Was fehlt, steht unter „Offen“.
+**Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat auch ChatGPT (Dot) geprüft, ohne Lean-Lauf. Was fehlt, steht unter „Offen“.
 Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
@@ -132,8 +132,10 @@ Offen:
 - [x] Der vollständige Lean-Beweis des Gegenbeispiels ist von einer anderen Sitzung geprüft, bestanden (`pruefungen/pr-146.md`). Danach wurden dort nur ein Ordner umbenannt und Kommentare berichtigt.
 - [x] Eine andere Sitzung hat den Stand `1ad3717` dieses Eintrags gelesen, bestanden (`pruefungen/palomar-eintrag1-gegenbeispiel.md`). Die Befunde K1 bis K3 sind eingearbeitet. Die Folgerung zu Tang, Teng, Jiang 2015 hat sie am Original bestätigt.
 - [x] Drei Lean-Dateien außerhalb von `lean/` ohne Kopfzeile `module` heißen jetzt `.lean.txt` (Pull Request 147).
-- [ ] 140 bis 142 und 145 bis 149 auf `main`, vorher dieser Pull Request nicht.
-- [ ] **Noch kein Modell einer anderen Familie hat `not_every_solution_settles` gelesen** (Protokoll, Abschnitt 8). Danach `review` in `formalization.yaml`, „Who did what“ in `EXPLAINER.md` und „Stand“ in `KURZFASSUNG.md` ergänzen.
+- [x] 140 bis 142 und 145 bis 149 sind auf `main` und in diesen Zweig übernommen. Alle Prüfberichte, die die Texte nennen, liegen damit im selben Commit.
+- [x] ChatGPT (Dot) hat am Stand `e7f6a3d` `not_every_solution_settles` geprüft (Protokoll, Abschnitt 8): Aussage, Handbeweis des Übergangs und die gespeicherten Zahlen mit einem eigenen Programm. Kein mathematischer Fehler. Kein Lean-Lauf, die neun älteren Sätze nicht neu geprüft (`pruefungen/gegenlesen-dot-3.md`). Befunde K1 bis K6 eingearbeitet, diese Änderungen hat es nicht gelesen.
+- [ ] Eine andere Sitzung liest den Unterschied zu `e7f6a3d`.
+- [ ] Justus sieht die geänderte Stelle im Abstract vor dem Merge.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss
