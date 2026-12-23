@@ -15,7 +15,7 @@ Zeichen: [V] Volltext gelesen, [T] Teile gelesen, [A] nur Abstract oder Suchausz
 | Ergebnis | Vorweggenommen? | Größte Lücke |
 |---|---|---|
 | **[D] Satz 4**, SIRS auf Netzen | **Nicht gefunden.** Alle im Wortlaut bekannten Netz-Sätze mit getrennten Sterberaten verlangen μS ≤ μI und μS ≤ μR, also ohne den Faktor 2 | Luo u. a. 2021 [A], Volltext nicht erreichbar |
-| **[N] (a) bis (c)**, SAIRS mit Impfung auf Netzen | **Nicht gefunden.** | Fan, Hao, Sun, Wei 2018 [A]: SEIRS mit Impfung in mehreren Gruppen. Könnte einen Teil von Zeile (b) enthalten |
+| **[N] (a) bis (c)**, SAIRS mit Impfung auf Netzen | **Nicht gefunden.** | Fan, Hao, Sun, Wei 2018 [A], **nur Abstract**: SEIRS mit Impfung in mehreren Gruppen. Könnte einen Teil von Zeile (b) enthalten |
 | **Offene Frage aus arXiv 2202.02993** | **Keine spätere Arbeit gefunden, die sie beantwortet** | Zitate nur zum Teil mit Textstelle hinterlegt |
 
 **Vorschlag für den Text:** „Wir haben bis zum 23.12.2026 keinen solchen Satz gefunden.“ Nicht „neu“ und nicht „erstmals“.
@@ -44,9 +44,11 @@ Der Fall verschiedener Genesungsraten mit Impfung heißt dort offen. arXiv führ
 
 **Zitierende Arbeiten:** 14 bei Semantic Scholar, nach Titel und hinterlegter Textstelle durchgesehen. Keine beantwortet die Frage. Die zwei nächsten:
 
-- **Liu, Jiang 2025**, „Dynamical analysis of a multi-group SAIRS epidemic model with log-normal standard Ornstein-Uhlenbeck process and vaccination“, Adv. Contin. Discrete Models, doi 10.1186/s13662-025-04042-3 [A].
-  Dasselbe Modell mit Zufallsstörung. Der Abstract nennt für das Modell ohne Zufall nur **lokale** Stabilität, gezeigt über das linearisierte System. Für die Existenz des Gleichgewichts verweist die Arbeit auf Ottaviano u. a.
-  Ein Suchauszug spricht von einem Abschnitt zur globalen Stabilität des Modells ohne Zufall. Ob dort ein globaler Satz steht und unter welchen Bedingungen, ist **nicht geklärt**. Die Arbeit ist frei, von hier aber nicht abrufbar.
+- **Liu, Jiang**, „Dynamical analysis of a multi-group SAIRS epidemic model with log-normal standard Ornstein-Uhlenbeck process and vaccination“, Adv. Contin. Discrete Models 2026:3, doi 10.1186/s13662-025-04042-3 [T: Einleitung, Abschnitt 2, Schluss, PDF von Justus].
+  Ohne Zufall ist es genau das Modell aus 2202.02993, mit α, δ_A, δ_I und r (Immunitätsverlust) in allen Gruppen gleich.
+  **Kein globaler Satz für R0 > 1.** Abschnitt 2 heißt zwar „Global stability of deterministic multi-group SAIRS models“, sein Theorem 2 sagt aber nur: Das endemische Gleichgewicht ist **lokal** asymptotisch stabil, wenn R0 > 1 und in jeder Gruppe r < 4(u_i + v_i + r)(δ_I + u_i)/α ist. „Global“ meint dort das linearisierte System.
+  Für die Zeilen (a) bis (c) aus [N] nimmt die Arbeit also nichts vorweg. Die offene Frage aus 2202.02993 erwähnt sie in den gelesenen Teilen nicht. Der Rest behandelt das Modell mit Zufall.
+  **Für einen anderen Teil unseres Repos zählt sie:** Lokale Stabilität auf Netzen bei δ_A ≠ δ_I mit Impfung ist damit unter dieser Bedingung veröffentlicht. `verallgemeinerung/impfung/SATZ.md`, Teil D, behauptet sie für alle Raten. Wo Teil D vorkommt, gehört die Arbeit zitiert.
 - **Li u. a. 2026** (Tabelle oben) [V]: nur eine Klasse Infizierter, keine Impfung.
 
 **SEIRS mit Impfung in mehreren Gruppen: Fan, Hao, Sun, Wei 2018**, doi 10.1142/S1793524518500067 [A].
@@ -58,12 +60,12 @@ Der Fall verschiedener Genesungsraten mit Impfung heißt dort offen. arXiv führ
 
 **Fremdes Lean-Projekt:** Pull Request 41738 in `facebookresearch/atlas-lean` formuliert Sätze aus 2202.02993 nur als Aussagen, ohne Beweis (Suchauszug und automatische Zusammenfassung, nicht am Original gelesen). Ein Beweis der offenen Frage war über die Websuche nicht zu finden.
 
-## 4. Volltexte, die weiterhelfen würden
+## 4. Was ungelesen bleibt
 
-1. **Fan, Hao, Sun, Wei 2018:** https://www.worldscientific.com/doi/abs/10.1142/S1793524518500067. Zu klären: Bedingungen im Satz über das endemische Gleichgewicht, vor allem an Impfung und Immunitätsverlust. Wichtig für [N].
-2. **Liu, Jiang 2025, frei zugänglich:** https://link.springer.com/article/10.1186/s13662-025-04042-3. Zu klären: Abschnitt 2, lokal oder global, und mit welchen Bedingungen. Wichtig für [N].
+- **Fan, Hao, Sun, Wei 2018, nur Abstract.** Der Volltext liegt hinter einer Bezahlschranke, Justus hat keinen Zugang (23.12.2026). **Der Vorbehalt bei Zeile (b) bleibt deshalb stehen.** Offen sind die Bedingungen im Satz über das endemische Gleichgewicht.
+- **Luo u. a. 2021, nur Abstract.** Das ist die Lücke für [D]. Justus hat den Volltext am 22.12.2026 nicht gefunden.
 
-Luo u. a. 2021 bleibt die Lücke für [D]. Justus hat den Volltext am 22.12.2026 nicht gefunden, bitte nicht erneut darum bitten.
+Bitte um beide nicht erneut bitten.
 
 ## 5. Suchweg und Lücken
 
