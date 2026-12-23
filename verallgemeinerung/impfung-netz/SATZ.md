@@ -273,13 +273,13 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 25 Sekunden
 
 Für mehrere Städte, in den Raten aus Abschnitt 1:
 
-1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
+1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. (Nachtrag 23.12.2026: Für κ ≤ γ erledigt durch `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet).) Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
    Mit (M) kommt man numerisch noch etwas weiter, bei langer Immunität und gleich langen Stadien bis etwa ν = 0,36 δ, aber nicht bis 0. Für den Rest fehlt weiter die „Offene Ungleichung“ aus [I], Abschnitt 7.
 2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (a) kann nur verletzt sein, wenn κ > ν + Γ ist. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
    Beispiel des Prüfers: α = 10, κ = 100, γ = ν = 1, δ = 0,12, μ = 0 verletzt beide Bedingungen, obwohl die Immunität 83-mal so lange hält wie die Infektion. (M) ist dort numerisch erfüllt.
 3. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
 
-δ = 0 ist hier ausgelassen, dafür gibt es Theorem 14 der Originalarbeit bei gleichen Raten. Ansätze für den Rest stehen in `versuche/impfung-netz.md`.
+δ = 0 ist hier ausgelassen, dafür gibt es Theorem 14 der Originalarbeit bei gleichen Raten (Nachtrag: bei verschiedenen Raten `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet)). Ansätze für den Rest stehen in `versuche/impfung-netz.md`.
 
 ## 11. Schwache Stellen
 
