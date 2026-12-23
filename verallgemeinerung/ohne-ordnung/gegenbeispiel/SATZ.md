@@ -34,11 +34,13 @@ Abschnitt 4 des Protokolls verlangt exakte Parameter, einen strengen Nachweis un
 
 Die Raten sind medizinisch sinnlos. Eine Stadt ohne Infektion hat hier 1 Einwohner (Normierung). Im Gleichgewicht aus Satz G hat M etwa 1,3·10¹⁸ Infizierte und C etwa 10⁻⁶⁰, das Gewicht W(M von C) ist etwa 10⁹⁸. In den mildesten gerechneten Beispielen sterben Empfängliche in M über zwei Millionen Mal so schnell wie Infizierte und Immune, in Satz G noch viel schneller. Der Satz sagt nur: Für beliebige positive Raten konvergiert nicht jeder Verlauf. Wo zwischen den bewiesenen Bedingungen und solchen Raten die Grenze liegt, bleibt offen.
 
-**Verwandte Arbeiten** (nach der Literaturnotiz aus Pull Request 137).
-- Li, Song, Zhang und Zhou, „Time-periodic solutions of an SIS epidemic model“, [arXiv 2610.29062](https://arxiv.org/abs/2610.29062), Oktober 2026, Vorabdruck. Dort schwingt ein SIS-Modell mit ortsabhängigen, zeitlich konstanten Raten. Dass Unterschiede zwischen Orten allein das Einpendeln verhindern können, ist als Gedanke also nicht neu.
-  Die Unterschiede: Dort wandern Menschen, es gibt keine Immunität, keine Geburten und Todesfälle und eine andere Ansteckungsformel. Die Schwingung entsteht dort klein am instabil werdenden Gleichgewicht. Hier bleibt das Gleichgewicht stabil, und die Welle ist groß. Keine der beiden Aussagen folgt erkennbar aus der anderen.
+**Verwandte Arbeiten** (nach der Literaturnotiz aus Pull Request 137 und deren Prüfung in `pruefungen/pr-137.md`, Pull Request 133).
+- Scarabel, Coldwell und Cassidy, „Genuine and spurious bistability in a simple epidemic model with waning immunity“, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196), November 2025. In **einer** Bevölkerung mit zeitlich konstanten Raten gibt es dort numerisch ein stabiles Gleichgewicht mit Infektion und daneben eine stabile Schwingung. „Lokal stabil, aber nicht jeder Verlauf läuft hinein“ ist als Phänomen also **nicht neu**.
+  Die Ursache ist dort eine andere: Ansteckungskraft und Verlust der Immunität hängen von der Zeit seit der Ansteckung ab. Hier hat jede Stadt nur die einfachen Gruppen S, I und R.
+- Li, Song, Zhang und Zhou, „Time-periodic solutions of an SIS epidemic model“, [arXiv 2610.29062](https://arxiv.org/abs/2610.29062), Oktober 2026, Vorabdruck. Dort schwingt ein SIS-Modell mit ortsabhängigen, zeitlich konstanten Raten. Dass Unterschiede zwischen Orten bei festen Raten das Einpendeln verhindern können, ist als Gedanke also ebenfalls nicht neu. Dort müssen Infizierte aber zusätzlich schneller wandern als Empfängliche.
+  Weitere Unterschiede: Es gibt dort keine Immunität, keine Geburten und Todesfälle und eine andere Ansteckungsformel. Die Schwingung ist klein (Hopf-Verzweigung), hier ist die Welle groß. Instabil ist das Gleichgewicht dort im Beispiel mit vier Orten. Ob es neben der periodischen Lösung stabil ist, sagt die Arbeit nicht. Hier ist es stabil. Keine der beiden Aussagen folgt erkennbar aus der anderen.
 - Schwingungen durch Verzögerung, etwa durch eine feste Immunitätsdauer, sind seit Jahrzehnten bekannt (Hethcote, Stech, van den Driessche 1981). Hier gibt es keine Verzögerung.
-- Die offene Frage von Lin und So (1990, 1993) wird **nicht** beantwortet. Dort hat jede Gruppe nur eine Sterberate.
+- Lin und So (1990, 1993) nennen die globale Stabilität bei **einer** Sterberate je Gruppe ein offenes Problem. Das Gegenbeispiel sagt dazu nichts: Bei einer Sterberate je Stadt gilt (K), und der Hauptsatz greift (γ, δ > 0, irreduzibles Netz). Dort kann es kein solches Beispiel geben.
 
 ## 2. Umrechnung
 
