@@ -23,7 +23,7 @@ def mul(a, b):
     return [[sum(x * b[k][j] for k, x in enumerate(row)) for j in range(3)] for row in a]
 
 
-means, largest = [0.0] * 3, 0.0
+means, largest, top = [0.0] * 3, 0.0, -math.inf
 for n in range(N):
     t = (n + 0.5) * 2 * math.pi / N
     u, v = math.cos(t), math.sin(t)
@@ -37,4 +37,6 @@ for n in range(N):
     rows = [B[i][i] + sum(abs(B[i][j]) for j in range(3) if j != i) for i in range(3)]
     means = [m + r / N for m, r in zip(means, rows)]
     largest += max(rows) / N
-print("row means:", [round(m, 2) for m in means], " mean of the largest row:", round(largest, 2))
+    top = max(top, max(rows))
+print("row means:", [round(m, 2) for m in means], " mean of the largest row:", round(largest, 2),
+      " largest value of a row:", round(top, 2))
