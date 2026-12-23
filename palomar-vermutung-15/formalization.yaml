@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Metadata of 23 December 2026 for a second, separate entry in the Palomar registry.
-# Comparator configuration: lean/comparator-sairs.json. The first entry of this repository has its own file.
+# Metadata of 23 December 2026 for an entry of its own in the Palomar registry.
+# Comparator configuration: lean/comparator-sairs.json. The work on several cities in this repository has its own file.
 version: "v0.4"
 
 project:
@@ -168,8 +168,8 @@ status:
     The two theorems of ChallengeSAIRS.lean, for one population, under the conditions stated there. Not included: several populations,
     R0 <= 1, deaths from the disease, speed of convergence, rates that change with time, stochastic versions. The count of 0 below refers to the
     proofs, that is to SolutionSAIRS.lean and the modules of the library SIRS that it imports. ChallengeSAIRS.lean contains two deliberate
-    gaps, one for each statement, as the format requires. Challenge.lean, Solution.lean and comparator.json belong to a different entry on
-    models for several cities. The folder controls contains deliberately invalid files, which test that the checks reject them. No proof imports them.
+    gaps, one for each statement, as the format requires. Challenge.lean, Solution.lean and comparator.json were prepared separately, for
+    models for several cities, and are not part of this entry. The folder controls contains deliberately invalid files, which test that the checks reject them. No proof imports them.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

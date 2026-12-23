@@ -10,7 +10,7 @@ Gelesen am 23.12.2026: [CONTRIBUTING.md](https://github.com/PalomarRegistry/Palo
 - Aussage- und Lösungsdatei dürfen anders heißen. Die Vergleichsdatei muss im Lean-Projekt liegen und auf `.json` enden.
 - Die Metadaten dürfen überall im Repo liegen, müssen aber genau `formalization.yaml` heißen. Deshalb der eigene Ordner.
 - Eine spätere Fassung eines Eintrags muss Repo, Projektpfad und Vergleichspfad behalten. **Die Pfade unten also nach der Einreichung nicht mehr ändern.**
-- Dass der erste Eintrag vorher registriert sein muss, steht in den Regeln **nicht**. Das ist unsere eigene Reihenfolge.
+- Dass der erste Eintrag vorher registriert sein muss, steht in den Regeln **nicht**. Nach Entscheidung vom 23.12.2026 darf dieser Eintrag auch zuerst eingereicht werden. Die Texte setzen Eintrag 1 nicht voraus.
 
 ## Angaben im Formular
 
@@ -67,7 +67,6 @@ Beide stehen unter `related_formalizations`. **Vor der Einreichung noch einmal a
 - [ ] Am Ende noch einmal: `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8).
 - [ ] GitHub-Prüfungen grün am Stand, der eingereicht wird.
-- [ ] Eintrag 1 registriert (eigene Reihenfolge). Danach dessen ID in `EXPLAINER.md` nennen.
 - [ ] Lean-Fenster von Palomar noch einmal nachsehen, am 23.12.: v4.37.0, v4.37.1, v4.38.0-rc2. Wir haben v4.37.1.
 
 Einreichen und registrieren kann nur Justus.

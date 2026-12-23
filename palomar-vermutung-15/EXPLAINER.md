@@ -4,7 +4,7 @@
 > proofs. No mathematician has read them. Other sessions of the same model have
 > reviewed the main theorem, and an earlier version of this text and of the statements submitted here.
 
-This is the background text of a separate entry. The entry on models for several cities is described in
+This text stands on its own. The same repository also contains work on models for several cities, which is not needed here. It is described in
 [`palomar/EXPLAINER.md`](../palomar/EXPLAINER.md).
 
 ## The question
