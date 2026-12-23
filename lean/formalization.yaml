@@ -7,7 +7,8 @@ project:
   description: >-
     Does an epidemic with fading immunity on a network of finitely many cities always settle at an equilibrium? For multi-group
     models this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
-    SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model.
+    SIRS model without migration between the cities. We prove it in Lean 4 with Mathlib for a more general model, under
+    conditions on the death rates that always hold in their model.
 
     Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of the equilibrium size of the city without
     infection and vaccination. With the new infections J_i = x_i sum_j W_ij g_ij(y_j), the equations are
@@ -35,8 +36,9 @@ project:
     Lyapunov stable. Convergence to it from every admissible start with infection is proved if each city satisfies one of two explicit
     conditions, one on its rates and one on the equilibrium. The first holds, for example, if muS_i <= 2 min(muI_i, muR_i)
     and nu_i <= 2 gamma_i. If some city violates both, the
-    theorem claims no convergence. Not every infected start converges then: the repository contains a computer-assisted proof on paper of a
-    counterexample with extreme rates (400 cities). Lean has not checked it, and it is not a theorem of this entry.
+    theorem claims no convergence. Convergence can then fail: for one network of 400 cities with extreme rates, the repository contains a computer-assisted
+    proof on paper that some infected start does not converge. Whether almost every one does is open. Lean has not checked this proof in full, and it
+    is not a theorem of this entry.
 
     For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
     R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
@@ -166,11 +168,11 @@ sources:
       Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
       asks whether it is needed. If infection is proportional to the number of susceptible people, their condition is
       muS_i S_i* >= delta_i R_i* in every group (Corollary 2). SIRS.threshold shows that this is not needed, if immunity is lost at a positive
-      rate and under its own assumptions on death rates and saturation. They also ask whether their assumption (6), that susceptible people do
-      not die faster than the others, can be dropped. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
+      rate and under its own assumptions on death rates and saturation. They also ask whether the results extend to the model without both
+      this condition and their assumption (6), that susceptible people do not die faster than the others. SIRS.threshold_any_deaths answers this in part: convergence is proved if every city
       satisfies condition (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
       recovery. A counterexample outside this entry (computer-assisted proof on paper, not checked by Lean) indicates that convergence does not hold in
-      general without both (6) and their additional condition. Incidence nonlinear in the susceptible is not covered.
+      general without both (6) and their additional condition, for g(I) = I, which they name as an example although their printed hypothesis (H), read strictly, excludes it. Incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -238,7 +240,7 @@ sources:
     location: "https://arxiv.org/abs/2511.09196"
     relationship: background
     note: >-
-      Read in parts. One population with constant rates: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
+      Read in parts. One population with rates that do not change with calendar time: numerically, a stable endemic equilibrium next to a stable oscillation. Infectiousness and
       immunity depend there on the time since infection.
   - title: "Time-periodic solutions of an SIS epidemic model"
     authors: ["Fang Li", "Pengfei Song", "Kexin Zhang", "Maolin Zhou"]

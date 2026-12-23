@@ -284,10 +284,11 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   global stability of the endemic equilibrium under an additional condition and pose as an open problem whether such a condition
   is needed. Our main theorem shows that it is not needed for infection proportional to the number of susceptible
   people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. In that case their condition is
-  *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others.
-  `threshold_any_deaths` answers this in part: yes, if every city satisfies (Z) or (B), for example if susceptible people die at most
-  twice as fast and vaccination is at most twice as fast as recovery. The example outside this entry described [above](#death-rates-in-any-order) indicates that
-  it does not hold in general if both this assumption and their additional condition are dropped. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
+  *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. In their conclusion they ask whether the results still
+  hold without both this condition and their assumption (6), that susceptible people do not die faster than the others. `threshold_any_deaths` gives a partial positive
+  answer: they do if every city satisfies (Z) or (B), for example if susceptible people die at most twice as fast and vaccination is at most twice as fast as
+  recovery. The example outside this entry described [above](#death-rates-in-any-order) indicates that in general the answer is no: its network violates both. Infection there is
+  proportional to *x y*, a case they name as an example, although their printed hypotheses, read strictly, exclude it. If only one of the two is dropped, this network says nothing. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group

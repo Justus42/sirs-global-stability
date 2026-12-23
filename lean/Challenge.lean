@@ -6,7 +6,7 @@ public import Mathlib
 # When does an epidemic with fading immunity settle?
 
 **The question.** An infection leaves immunity that fades. In several cities that infect each other, does
-the number of infected people settle, or can it swing forever? For the models below it settles, and one
+the number of infected people settle, or can it swing forever? Under the conditions stated below it settles, and one
 number, the basic reproduction number `R0`, decides where. The last theorem shows that this can fail, and
 `threshold_any_deaths` leaves one case open. In that case it can fail too, by a proof outside this entry.
 

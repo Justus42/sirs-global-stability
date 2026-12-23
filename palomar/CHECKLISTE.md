@@ -110,8 +110,7 @@ Offen:
 - [x] Eine frische Sitzung hat den Stand `b912d9d` gelesen (`pruefungen/pr-129.md`), die Befunde sind eingearbeitet.
 - [x] Dieselbe Sitzung hat die Nacharbeit am Stand `bea70f0` gelesen, bestanden (`pruefungen/pr-129.md`). Danach sind nur einzelne Textstellen geändert.
 - [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
-- [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen. Dabei besonders: „ohne (6) und ohne deren Zusatzbedingung gilt es nicht allgemein“ (Tang, Teng, Jiang 2015, Abschnitt 5) ist **meine Folgerung**.
-  Grund: Ihr Modell (4) enthält mit f(S) = S und g(I) = I unser Netz, und dort sind beide Bedingungen verletzt. Streng gedruckt ist g(I) = I bei ihnen ausgeschlossen, sie nennen es aber selbst als Beispiel (`literatur/2026-12-22_tang-teng-jiang.md`).
+- [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen. Eine Vorab-Gegenlese einer anderen Sitzung ist eingearbeitet, auch zu Tang, Teng, Jiang 2015 (am Original).
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss
