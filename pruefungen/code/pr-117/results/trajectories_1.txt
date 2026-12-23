@@ -1,0 +1,8 @@
+control not at equilibrium 10700
+control runs 10700
+delta = 0 not at equilibrium 0
+delta = 0 runs 3541
+kappa < nu, nu + mu < Gamma not at equilibrium 0
+kappa < nu, nu + mu < Gamma runs 3600
+nu + mu >= Gamma not at equilibrium 0
+nu + mu >= Gamma runs 3559

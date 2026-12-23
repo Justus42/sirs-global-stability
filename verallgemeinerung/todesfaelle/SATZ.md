@@ -9,11 +9,11 @@ Infizierte sterben zusätzlich mit Rate d_i ≥ 0, die Stadtgröße N_i = x_i + 
 
 | Modell, beliebig viele Städte | Ansteckung nach Anzahl, x_i Σ W_ij y_j | Ansteckung nach Anteil, x_i Σ W_ij y_j/N_j |
 |---|---|---|
-| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** **Ja, ohne Zusatzbedingung.** Lokal hier (Abschnitt 5), global in `verallgemeinerung/todesfaelle-anteil/SATZ.md` |
-| **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), nach `todesfaelle-anteil/SATZ.md`, Abschnitt 6, schon falls d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)). Sonst offen |
+| **Konstanter Zustrom Λ_i** | **Modell I. Ja, ohne Zusatzbedingung** (Satz 1), wenn Empfängliche nicht häufiger sterben als Infizierte oder Immune | **Modell C.** **Ja, ohne Zusatzbedingung,** bei gleicher natürlicher Sterberate für alle drei Gruppen einer Stadt. Lokal hier (Abschnitt 5), global in `verallgemeinerung/todesfaelle-anteil/SATZ.md` |
+| **Geburten b_i N_i** | **Modell D. Nein:** Bei b_i > μ_i kann das einzige Gleichgewicht mit Infizierten instabil sein. Exaktes Beispiel mit zwei Städten. R0 ist hier nicht definiert (Abschnitt 6) | **Modell B, Anteile.** Genau ein Gleichgewicht, stabil gegen kleine Störungen, ohne Bedingung. **Global ja, falls d_i ≤ b_i** (Satz 2), nach `todesfaelle-anteil/SATZ.md`, Abschnitt 6, schon falls d_i i_i* ≤ b_i + min(b_i, δ_i(1 − i_i*)). Sonst für Netze offen, für eine Stadt nach der Literatur ohne Zusatzbedingung bekannt |
 
 - Satz 1 erlaubt beliebig große d_i und **drei verschiedene Sterberaten** für Empfängliche, Infizierte und Immune, μ_1, μ_2, μ_3. Ist μ_1 ≤ min(μ_2, μ_3), gilt er ohne weitere Bedingung. Sonst
-  verlangt er Bedingung (A) aus Abschnitt 2. Außerhalb von (A) ist das Gleichgewicht eindeutig und lokal stabil, global ist die Frage offen.
+  verlangt er Bedingung (A) aus Abschnitt 2. Außerhalb von (A) ist das Gleichgewicht eindeutig und lokal stabil. Global ist die Frage für **eine** Stadt mit δ > 0 nach der Literatur bejaht (Tang, Teng, Abdurahman 2017, `literatur/2026-12-22_volltexte-li-tang.md`), für Netze nur unter Bedingung (B) aus `verallgemeinerung/ohne-ordnung/SATZ.md` (behauptet), sonst offen.
 - **Warum Modell D scheitert:** Gibt es mehr Geburten als natürliche Todesfälle (b_i > μ_i), dann wächst dort jede Stadt ohne Infektion unbegrenzt, nur die Krankheit begrenzt sie. Stecken sich Menschen mehr bei der anderen Stadt an als in der eigenen, dann
   drückt die Stadt mit mehr Infizierten die andere immer weiter herunter und wächst selbst davon.
 - **Nachtrag vom selben Tag:** Die Verweise auf `todesfaelle-anteil` in der Tabelle sind später dazugekommen. Status auch dort: behauptet, Prüfung in `pruefungen/pr-090.md`.
@@ -314,5 +314,5 @@ Vor dem Beweis habe ich in Modell I nach Gegenbeispielen gesucht. Instabile Glei
 1. Gelesen hat die Beweise nur ein Prüfer desselben Modells, das kann dieselben blinden Flecken haben. Beim nächsten Lesen zuerst angreifen: Schritt 2 (Ende 1/D = 1/X), Schritt 4 und in Schritt 7 den Knick und Punkt 3.
 2. Dass Satz 1 ohne die Bedingung von 2013 auskommt, ist ein Grund, besonders misstrauisch zu prüfen.
 3. Existenz und Eindeutigkeit der Lösungen, Perron-Frobenius, Eigenschaften der ω-Grenzmenge, der Satz über hintereinandergeschaltete Systeme und die stabile Mannigfaltigkeit sind benutzt, nicht bewiesen.
-4. Offen: Modell B außerhalb der Bedingung in der Tabelle in Abschnitt 1, Modell I außerhalb von (A) global, nichtlineare Ansteckung. Wanderung zwischen Städten, Latenzzeit und μ = 0 sind nicht behandelt.
+4. Offen: für Netze Modell B außerhalb der Bedingung in der Tabelle in Abschnitt 1 und Modell I global, soweit weder (A) noch (B) gilt (Abschnitt 1), nichtlineare Ansteckung. Wanderung zwischen Städten, Latenzzeit und μ = 0 sind nicht behandelt.
 5. Nicht untersucht ist, wie schnell sich das Gleichgewicht einstellt.
