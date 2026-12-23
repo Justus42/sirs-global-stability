@@ -1,0 +1,10 @@
+Lemma 1: smallest left side / size 5.00e-10   control (half theta): violated for 65 of 65 values of P
+Lemma 2: smallest left side / size 2.18e-03   control (1.5 instead of 2): violated for 49 of 65
+case (a): largest sum c_i + 2 int D over 2100 cities: 0.99998 at al, ka, g, nu, de = 0.776 2.41 0.399 0.817 1.74
+case (b): largest sum c_i + 2 int D over 2100 cities: 0.88519 at al, ka, g, nu, de = 1.73 0 1.68 1.8 2.13
+case (b), T >= 1.732: rho <= 1.6389, term with phi <= 0.2290
+case (b), T >= 5.000: rho <= 1.4912, term with phi <= 0.0039
+case (b), real poles: rho <= 1.4715, 4/e = 1.4715
+case (b), corner 5 de = 6 nu: largest value 0.89393 in 3000 cities, smallest T^2 / max(3, de, m/(2 de)) 1.0000
+case (b), corner de = 2 nu, 50 de <= m: largest value 0.99349 in 3000 cities, smallest T^2 / max(3, de, m/(2 de)) 1.0003
+control, cities outside (a) and (b): 460 of 740 exceed 1

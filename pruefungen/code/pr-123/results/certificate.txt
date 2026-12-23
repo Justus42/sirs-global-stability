@@ -1,0 +1,3 @@
+600 cities: largest c + 2 d  (a) 0.941847  (b) 0.964960,  smallest relative margin of C + D >= -de K/H: -1.6e-13
+necessary condition nu >= de Re K^(iw): smallest value/H 2.9e-05 over 2290862 cities in (a), (b).  Control outside: 2959 of 77559 negative
+climbing along the edges of (b): largest c + 2 d  0.94940 (5 de = 6 nu)  0.99320 (de = 2 nu, 50 de <= al + ga)

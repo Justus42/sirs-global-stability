@@ -1,0 +1,7 @@
+58 networks, 2 to 4 cities, all rows different within a network; cities per row: {'I': 29, 'II': 27, 'M': 38, 'a': 28, 'b': 25, 'equal': 27}
+  z^ = K * x^: largest relative error 1.3e-05;  smallest z or l_l in older cities 5.5e-04;  time span * slowest rate, median 10.5
+  V' = -(N terms) + (city terms): largest relative error 3.0e-07
+  V'/size of its terms: largest -3.8e-01  (above 1e-5: 0)
+  city by city, inequality (Z) or its older version: largest 5.4e-09  (above 1e-5: 0)
+  type I cities without the term -B h(j/e) of the infection part: violated in 10 of 29
+  control, weakened U: violated in 36 of 174 cities

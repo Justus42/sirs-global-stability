@@ -1,0 +1,171 @@
+import SIRS
+
+/-!
+Independent restatement for the review of pull request 125, written from the paper (arXiv 2109.05122),
+without definitions from `SIRS/`: the three-dimensional system (3) in the paper's letters
+(`dA` = δ_A, `dI` = δ_I, `γ` = loss of immunity), R0 as in its Lemma 2, starts in the interior of Γ
+as in Conjecture 15. `Paper15` is derived from `conjecture15` alone.
+-/
+
+open Set Filter Topology
+
+namespace Review125
+
+/-- `S A I` solve system (3) for `t ≥ 0`. -/
+def Sys3 (βA βI α dA dI γ ν μ : ℝ) (S A I : ℝ → ℝ) : Prop :=
+  ∀ t, 0 ≤ t →
+    HasDerivWithinAt S (μ - (βA * A t + βI * I t) * S t - (μ + ν + γ) * S t + γ * (1 - A t - I t))
+      (Ici 0) t ∧
+    HasDerivWithinAt A ((βA * A t + βI * I t) * S t - (α + dA + μ) * A t) (Ici 0) t ∧
+    HasDerivWithinAt I (α * A t - (dI + μ) * I t) (Ici 0) t
+
+/-- The interior of Γ. -/
+def Inner (s a i : ℝ) : Prop := 0 < s ∧ 0 < a ∧ 0 < i ∧ s + a + i < 1
+
+/-- Zero of the right-hand side of (3). -/
+def Eq3 (βA βI α dA dI γ ν μ s a i : ℝ) : Prop :=
+  μ - (βA * a + βI * i) * s - (μ + ν + γ) * s + γ * (1 - a - i) = 0 ∧
+    (βA * a + βI * i) * s - (α + dA + μ) * a = 0 ∧ α * a - (dI + μ) * i = 0
+
+/-- Conjecture 15 as in the paper, for all nonnegative rates with `α > 0` and `dI + μ > 0`. The
+equilibrium is the only one in the interior if somebody becomes immune (`0 < dA + dI + ν`); otherwise
+nobody is immune at the equilibrium, and it lies on the boundary. -/
+def Paper15 : Prop :=
+  ∀ βA βI α dA dI γ ν μ : ℝ, 0 ≤ βA → 0 ≤ βI → 0 < α → 0 ≤ dA → 0 ≤ dI → 0 ≤ γ → 0 ≤ ν → 0 ≤ μ →
+    0 < dI + μ → 1 < (βA + α * βI / (dI + μ)) * ((γ + μ) / ((α + dA + μ) * (ν + γ + μ))) →
+    ∃ s a i, (0 < s ∧ 0 < a ∧ 0 < i ∧ s + a + i ≤ 1) ∧ (0 < dA + dI + ν → Inner s a i) ∧
+      Eq3 βA βI α dA dI γ ν μ s a i ∧
+      (∀ s' a' i', Inner s' a' i' → Eq3 βA βI α dA dI γ ν μ s' a' i' → s' = s ∧ a' = a ∧ i' = i) ∧
+      (∀ ε > 0, ∃ η > 0, ∀ S A I : ℝ → ℝ, Sys3 βA βI α dA dI γ ν μ S A I →
+        Inner (S 0) (A 0) (I 0) → |S 0 - s| < η → |A 0 - a| < η → |I 0 - i| < η →
+        ∀ t, 0 ≤ t → |S t - s| < ε ∧ |A t - a| < ε ∧ |I t - i| < ε) ∧
+      (∀ S A I : ℝ → ℝ, Sys3 βA βI α dA dI γ ν μ S A I → Inner (S 0) (A 0) (I 0) →
+        Tendsto S atTop (𝓝 s) ∧ Tendsto A atTop (𝓝 a) ∧ Tendsto I atTop (𝓝 i)) ∧
+      -- not an empty statement: every start in the interior has a solution
+      ∀ s₀ a₀ i₀, Inner s₀ a₀ i₀ → ∃ S A I : ℝ → ℝ, S 0 = s₀ ∧ A 0 = a₀ ∧ I 0 = i₀ ∧
+        Sys3 βA βI α dA dI γ ν μ S A I
+
+open SIRS.VaccinatedStages
+
+variable {βA βI α dA dI γ ν μ : ℝ}
+
+theorem toSolves {S A I : ℝ → ℝ} (h : Sys3 βA βI α dA dI γ ν μ S A I) :
+    SIRS.Solves (Params.field ⟨βA, βI, α, dA, dI, γ, ν, μ⟩)
+      fun t => (A t, I t, 1 - S t - A t - I t) := by
+  intro t ht
+  obtain ⟨h1, h2, h3⟩ := h t ht
+  refine (h2.prodMk (h3.prodMk (((h1.const_sub 1).sub h2).sub h3))).congr_deriv ?_
+  simp only [Params.field, Params.newInfections, State.x, State.a, State.y, State.z]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> ring
+
+theorem ofSolves {u : ℝ → State} (h : SIRS.Solves (Params.field ⟨βA, βI, α, dA, dI, γ, ν, μ⟩) u) :
+    Sys3 βA βI α dA dI γ ν μ (fun t => (u t).x) (fun t => (u t).a) fun t => (u t).y := by
+  intro t ht
+  have h1 := h t ht
+  have ha : HasDerivWithinAt (fun t => (u t).1) _ (Ici 0) t := h1.fst
+  have hy : HasDerivWithinAt (fun t => (u t).2.1) _ (Ici 0) t := h1.snd.fst
+  have hz : HasDerivWithinAt (fun t => (u t).2.2) _ (Ici 0) t := h1.snd.snd
+  refine ⟨(((ha.const_sub 1).sub hy).sub hz).congr_deriv ?_, ha.congr_deriv ?_, hy.congr_deriv ?_⟩ <;>
+  simp only [Params.field, Params.newInfections, State.x, State.a, State.y, State.z] <;> ring
+
+theorem paper15 : Paper15 := by
+  intro βA βI α dA dI γ ν μ h1 h2 h3 h4 h5 h6 h7 h8 h9 hR
+  have hc := conjecture15 ⟨βA, βI, α, dA, dI, γ, ν, μ⟩ ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  have hr : 0 < α + dA + μ := by positivity
+  have hA : 0 < γ + μ := by
+    refine lt_of_le_of_ne (by positivity) fun h => ?_
+    rw [← h] at hR
+    norm_num at hR
+  have hA' : 0 < ν + γ + μ := by linarith
+  have hA'' : 0 < γ + μ + ν := by linarith
+  obtain ⟨e, he, hinf, hfe, huni, hst, hconv⟩ := hc.2 (by
+    refine hR.trans_eq ?_
+    simp only [Params.R0, Params.x₀]
+    field_simp
+    ring)
+  have E1 : e.x * (βA * e.a + βI * e.y) - (α + dA + μ) * e.a = 0 := congrArg (fun s : State => s.1) hfe
+  have E2 : α * e.a - (dI + μ) * e.y = 0 := congrArg (fun s : State => s.2.1) hfe
+  have E3 : dA * e.a + dI * e.y + ν * e.x - (γ + μ) * e.z = 0 :=
+    congrArg (fun s : State => s.2.2) hfe
+  have Es : e.x = 1 - e.a - e.y - e.z := rfl
+  obtain ⟨p1, p2, p3, p4⟩ := he
+  have pa : 0 < e.a := by
+    refine lt_of_le_of_ne p2 fun h => ?_
+    rcases hinf with h' | ⟨h', -⟩
+    · exact h' h.symm
+    · rw [← h, mul_zero, zero_sub, neg_eq_zero] at E2
+      exact h' ((mul_eq_zero.1 E2).resolve_left h9.ne')
+  have py : 0 < e.y := by
+    have : 0 < (dI + μ) * e.y := by linarith [mul_pos h3 pa]
+    exact pos_of_mul_pos_right this h9.le
+  have px : 0 < e.x := by
+    refine lt_of_le_of_ne p1 fun h => ?_
+    rw [← h, zero_mul, zero_sub, neg_eq_zero] at E1
+    exact (mul_pos hr pa).ne' E1
+  have inner : ∀ {s a i : ℝ}, Inner s a i →
+      ((a, i, 1 - s - a - i) : State) ∈ admissible ∧
+        ((a, i, 1 - s - a - i) : State) ∈ Params.infected ⟨βA, βI, α, dA, dI, γ, ν, μ⟩ := by
+    rintro s a i ⟨q1, q2, q3, q4⟩
+    refine ⟨⟨?_, q2.le, q3.le, ?_⟩, Or.inl q2.ne'⟩ <;> simp only [State.x, State.a, State.y, State.z] <;>
+      linarith
+  refine ⟨e.x, e.a, e.y, ⟨px, pa, py, by linarith⟩, fun h => ⟨px, pa, py, ?_⟩, ⟨?_, by linarith, E2⟩,
+    fun s' a' i' hI hE => ?_, fun ε hε => ?_, fun S A I hS hI => ?_, fun s₀ a₀ i₀ hI => ?_⟩
+  · have hz : 0 < (γ + μ) * e.z := by
+      have q1 := mul_nonneg h4 pa.le
+      have q2 := mul_nonneg h5 py.le
+      have q3 := mul_nonneg h7 px.le
+      rcases h4.eq_or_lt with r1 | r1
+      · rcases h5.eq_or_lt with r2 | r2
+        · have := mul_pos (by linarith : 0 < ν) px; linarith
+        · have := mul_pos r2 py; linarith
+      · have := mul_pos r1 pa; linarith
+    have := pos_of_mul_pos_right hz hA.le
+    linarith
+  · linear_combination -E1 - E2 - E3 + (-(γ + μ)) * Es
+  · obtain ⟨i1, i2⟩ := inner hI
+    obtain ⟨k1, k2, k3⟩ := hE
+    have h := huni _ i1 i2 (by
+      simp only [Params.field, Params.newInfections, State.x, State.a, State.y, State.z]
+      refine Prod.ext ?_ (Prod.ext ?_ ?_)
+      · change _ = (0 : ℝ); linear_combination k2
+      · change _ = (0 : ℝ); linear_combination k3
+      · change _ = (0 : ℝ); linear_combination -k1 - k2 - k3)
+    rw [← h]
+    exact ⟨by simp only [State.x, State.a, State.y, State.z]; ring, rfl, rfl⟩
+  · obtain ⟨η, hη, H⟩ := hst (ε / 3) (by positivity)
+    refine ⟨η / 3, by positivity, fun S A I hS hI d1 d2 d3 t ht => ?_⟩
+    have h := H _ (toSolves hS) (inner hI).1 (by
+      rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, Real.dist_eq, Real.dist_eq, Real.dist_eq]
+      change |A 0 - e.a| < η ∧ |I 0 - e.y| < η ∧ |1 - S 0 - A 0 - I 0 - e.z| < η
+      rw [abs_lt] at d1 d2 d3
+      refine ⟨abs_lt.2 ?_, abs_lt.2 ?_, abs_lt.2 ?_⟩ <;> constructor <;> linarith) t ht
+    rw [Prod.dist_eq, Prod.dist_eq, max_lt_iff, max_lt_iff, Real.dist_eq, Real.dist_eq, Real.dist_eq] at h
+    change |A t - e.a| < ε / 3 ∧ |I t - e.y| < ε / 3 ∧ |1 - S t - A t - I t - e.z| < ε / 3 at h
+    obtain ⟨g1, g2, g3⟩ := h
+    rw [abs_lt] at g1 g2 g3
+    refine ⟨abs_lt.2 ?_, abs_lt.2 ?_, abs_lt.2 ?_⟩ <;> constructor <;> linarith
+  · have h := hconv _ (toSolves hS) (inner hI).1 (inner hI).2
+    have ha : Tendsto A atTop (𝓝 e.a) := h.fst_nhds
+    have hi : Tendsto I atTop (𝓝 e.y) := h.snd_nhds.fst_nhds
+    have hz : Tendsto (fun t => 1 - S t - A t - I t) atTop (𝓝 e.z) := h.snd_nhds.snd_nhds
+    refine ⟨?_, ha, hi⟩
+    rw [Es]
+    refine (((ha.const_sub 1).sub hi).sub hz).congr fun t => ?_
+    ring
+  · obtain ⟨u, hu0, hu, -⟩ := hc.1 _ (inner hI).1
+    exact ⟨_, _, _, by simp only [hu0, State.x, State.a, State.y, State.z]; ring, by simp only [hu0]; rfl,
+      by simp only [hu0]; rfl, ofSolves hu⟩
+
+/-- The theorem of pull request 113 is a special case. -/
+theorem old (P : Params) (hP : P.Valid) (_ : 0 < P.δ) (_ : P.γ ≤ P.κ) :
+    P.HasSolutions ∧ (1 < P.R0 → P.EndemicGloballyStable) := conjecture15 P hP
+
+/-- Without `α > 0` the paper's equilibrium (`A, I > 0`) does not exist: nobody reaches the second stage. -/
+theorem no_alpha {dI μ i : ℝ} (h : 0 < dI + μ) (h0 : (0 : ℝ) * 1 - (dI + μ) * i = 0) : i = 0 := by
+  have : (dI + μ) * i = 0 := by linarith
+  exact (mul_eq_zero.1 this).resolve_left h.ne'
+
+end Review125
+
+#print axioms SIRS.VaccinatedStages.conjecture15
+#print axioms Review125.paper15

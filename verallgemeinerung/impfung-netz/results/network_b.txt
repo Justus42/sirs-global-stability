@@ -1,0 +1,10 @@
+cases b, 250 arbitrary courses of x
+  largest U' - bound, relative                     3.6e-09   (above 1e-4: 0)
+  control without U                                3.3e+00   (above 1e-4: 226)
+25 forced cities, two extreme values of q each
+  representation by K, largest relative error      1.1e-06
+  largest excess over the supply                   -1.2e-08   (above 1e-6: 0)
+  control without U                                -1.3e-08   (above 1e-6: 0)
+25 networks, 1 to 3 cities
+  largest increase rate of V / (V * fastest rate)  2.1e-12   (above 1e-7: 0)
+  control with equal c_i                           3.9e-06   (above 1e-7: 1)

@@ -1,6 +1,6 @@
 # Schwellensatz ohne Ordnung der Sterberaten
 
-Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 22.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand. Die Sätze 1 bis 3 stehen auch in Lean, Satz 1 dort nur für sättigende g_ij (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Eine andere Sitzung (gleiches Modell) hat den Stand `015cd53` geprüft: Bericht `pruefungen/pr-102.md` (Pull Request 103), hier **[P]**. Deren sechs Befunde sind danach eingearbeitet.
 Baut auf `verallgemeinerung/hauptsatz/SATZ.md` auf, hier **[H]**, Stand `ff419f6` (Pull Request 93, dort bis `6432012` unverändert). Modell, Bezeichnungen und „zulässig“, „stabil“, „mit Infektion“ wie dort.
 

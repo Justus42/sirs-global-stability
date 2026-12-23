@@ -1,0 +1,8 @@
+births: raw and converted conditions agree on 200000 rate sets, 148225 of them in (a) or (b)
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 2 y, births 0: (a) False, (b) True
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 2 y, births 1/29200: (a) False, (b) True
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 5 y, births 0: (a) False, (b) False
+latent 5 d, infectious 7 d, immunity 1 y, vaccination every 5 y, births 1/29200: (a) False, (b) False
+kernel K, H and J* = H P x* follow from the model (exact)
+constants of (b) enclosed: rho(sqrt 3) = 1.63888, rho(5) = 1.49119, eps(sqrt 3) = 0.22903, eps(5) = 0.00388, both final inequalities hold
+Lemma 1: left minus right side = P Phi, Phi affine in 1/R.  Lemma 2: last step (exact)

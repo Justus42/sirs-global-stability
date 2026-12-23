@@ -1,0 +1,5 @@
+240 networks, 2 to 5 cities, always (a) and (b) mixed: 0 of the runs did not reach the equilibrium, 0 skipped (too slow), 0 solver changes, 0 without result
+deepest trough: the largest infected share of all cities fell to 1e-18
+largest real part of an eigenvalue / slowest rate: -1.16e-02
+control, chain of three stages: largest real part 0.0140
+control, late range of the susceptible share: 0.907 to 0.963, equilibrium 0.935

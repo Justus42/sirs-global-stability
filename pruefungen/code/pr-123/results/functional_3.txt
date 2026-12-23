@@ -1,0 +1,2 @@
+rows (a), (b): 1044 minimisations (0 collapsed to s = 1), 0 negative, smallest value / mean h(1/s) = 0.02693
+   there al, ka, ga, nu, de, mu = [1.001e+00 2.155e+00 2.109e+00 7.969e-04 1.224e-01 0.000e+00], P = 8.1e+03

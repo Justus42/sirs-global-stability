@@ -232,6 +232,9 @@ Sei λ mit Re λ ≥ 0 ein Eigenwert, (x̂, â, ŷ) die Abweichung, r = α + κ 
 Auf der imaginären Achse ist Re H · |A + iω|² = A(r + δ) + ω² + δα(Ag − ω²)/(g² + ω²) ≥ A(r + δ) + ω² − δα > 0, denn A ≥ δ und r ≥ α. H ist rechts davon beschränkt und analytisch und geht im Unendlichen gegen 1, also ist dort überall Re H > 0.
 Der Faktor links hat deshalb einen Betrag > r. Wegen |ŷ_j|/y_j* ≤ |â_j|/a_j* steht rechts für die Stadt mit dem größten |â_i|/a_i* höchstens r|â_i|. Also ist â = 0, dann ŷ = 0 und x̂ = 0. ∎
 
+**Schon veröffentlicht unter einer Bedingung** (Hinweis vom 23.12.2026, Satz und Beweis sind unverändert): Liu und Jiang, Adv. Contin. Discrete Models 2026:3, doi 10.1186/s13662-025-04042-3, Theorem 2. Dort haben alle Gruppen dieselben α, δ, κ, γ.
+In unseren Bezeichnungen ist das endemische Gleichgewicht nach diesem Satz lokal asymptotisch stabil, wenn R0 > 1 und in jeder Gruppe δ < 4(μ_i + ν_i + δ)(γ + μ_i)/α ist. Den Beweis dort haben wir nicht vollständig nachgerechnet. Teil D braucht die Bedingung nicht.
+
 ## 7. Was bei SEIRS und schneller Impfung fehlt
 
 Der Fall ist auch für **eine** Stadt nicht ganz geklärt (Nachtrag in Abschnitt 1). Theorem 14 in arXiv 2109.05122 behauptet ihn dort für β_A < γ, SEIRS eingeschlossen, aber der Beweis hat nach unserer Lesart eine Lücke (Abschnitt 2).
