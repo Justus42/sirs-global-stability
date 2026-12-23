@@ -1,6 +1,6 @@
 # Empfängliche dürfen doppelt so schnell sterben
 
-Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, nicht in Lean, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Beweis von Hand, **von einer anderen Sitzung nachgerechnet** (`pruefungen/pr-121.md`). Satz 4 und die Folgerung stehen auch in Lean (`LEAN.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
 Fortsetzung von `SATZ.md` (hier **[O]**, Sätze 1 bis 3) und `../hauptsatz/SATZ.md` (**[H]**). Modell und Bezeichnungen wie dort.
 
 ## 1. Ergebnis

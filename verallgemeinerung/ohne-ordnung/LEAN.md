@@ -1,7 +1,7 @@
 # Schwellensatz ohne Ordnung der Sterberaten: Lean
 
 Stand 23.12.2026, Claude Opus 5.6. Status: **behauptet**. Lean nimmt den Beweis ohne Lücke an (nur `propext`, `Classical.choice`, `Quot.sound`). Kein Mathematiker hat das gelesen.
-Neu gegenüber der Fassung aus Pull Request 114: Die schwächere Bedingung **(Z)** steht im Satz an der Stelle von (K). Die alte Fassung hat eine andere Sitzung geprüft (`pruefungen/pr-114.md`), **die neue noch niemand**.
+Neu gegenüber der Fassung aus Pull Request 114: Die schwächere Bedingung **(Z)** steht im Satz an der Stelle von (K). Eine andere Sitzung (gleiches Modell) hat Aussage und Bau am Stand `a336116` geprüft und bestanden: `pruefungen/pr-126.md` (Pull Request 131). Danach sind nur Texte und ein Kommentar in `DoubleScalar.lean` geändert, nach ihren Befunden. „Geprüft“ gilt laut Protokoll erst, wenn auch die GitHub-Prüfungen grün sind.
 Neuheit: **nicht belegt**. Zu den Sätzen 1 bis 3 steht eine Literatursuche in `literatur/2026-12-22_ohne-ordnung.md`. Nach Bedingung (Z) wurde noch nicht gesucht.
 
 Handbeweise: `SATZ.md` (Sätze 1 bis 3) und `DOPPELT.md` (Satz 4) in diesem Ordner. Modell und R0 sind die von `lean/SIRS/Unified/Statement.lean`, unverändert.
@@ -41,7 +41,7 @@ Ebenfalls in Lean:
 - Der Handbeweis führt Hilfsgrößen ξ und einen abklingenden Rest ω ein. Lean benutzt stattdessen eine quadratische Funktion von x, x + y und z selbst (`Quadratic.lean`), und zwar für jedes E echt kleiner als das ε des Handbeweises. Das genügt, weil (B) aus strengen Ungleichungen besteht (`BoundB.exists_lt`). In der Aussage steht ε selbst. Damit ist V eine Funktion des Zustands, und ω, θ(t) und die Aussage (L) entfallen.
 - Das Glied U(x) für (B) ist etwas geglättet, damit es keinen Knick hat.
 - Satz 4, Eintritt in den Bereich (3): Der Handbeweis geht zu Grenzwerten über. Lean zeigt stattdessen: Bliebe P immer unter der Schranke, hätte y in dieser Stadt ein endliches Integral, dann in allen Städten, und der Verlauf liefe zum Zustand ohne Infektion (`Persistence.lean`, `DoubleRegion.lean`). Das geht bei R0 > 1 nicht.
-- Satz 4, Schluss: Statt des Integrals von h(1/p) benutzt Lean den allgemeinen Netzsatz aus `Network.lean`. Er verlangt jetzt nur noch, dass Verläufe in den Bereich jeder Stadt kommen und dort bleiben.
+- Satz 4, Schluss: Statt des Integrals von h(1/p) benutzt Lean den allgemeinen Netzsatz aus `Network.lean`. Er verlangt für jede Stadt weiterhin eine Funktion, die auf dem Bereich der Stadt ≥ 0 ist, deren Bilanz stimmt und deren Teilmengen {V ≤ b} kompakt sind. Gelockert ist nur die Forderung an den Bereich: Er muss nicht mehr alle Zustände mit positiven Zahlen enthalten. Es genügt, dass Verläufe hineinkommen und dort bleiben.
 - Satz 4, Abschnitt 5: gleiche Fälle, einzelne Zahlenschranken sind anders gewählt.
 - Satz 1 steht in Lean nur für sättigende g_ij. Der Handbeweis braucht dafür nur 0 ≤ g(y) ≤ y.
 - Eindeutigkeit und Instabilität sind direkt bewiesen, ohne (K) (`Threshold.lean`).
