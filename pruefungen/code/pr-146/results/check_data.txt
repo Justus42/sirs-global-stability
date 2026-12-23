@@ -1,0 +1,16 @@
+tau - 1 = 4.6786097704345044e-05
+defect z 1.68e-16, q 3.73e-16 (allowed 1e-13)
+close 7.12e-20 (allowed 4e-15)
+sampled range z 0.0817 1.5072, q 0.9515 1.0653
+s=1/8: wave in Lean data against own integration 2.8e-12, derivative 1.5e-08
+s=2/8: wave in Lean data against own integration 4.6e-12, derivative 1.7e-08
+s=3/8: wave in Lean data against own integration 7.9e-12, derivative 1.9e-08
+s=4/8: wave in Lean data against own integration 1.6e-12, derivative 1.2e-08
+s=5/8: wave in Lean data against own integration 5.0e-11, derivative 9.7e-09
+s=6/8: wave in Lean data against own integration 4.9e-11, derivative 8.4e-09
+s=7/8: wave in Lean data against own integration 3.8e-11, derivative 8.5e-09
+s=8/8: wave in Lean data against own integration 1.4e-10, derivative 1.2e-08
+at the ends of the pieces: max row sum of V 2.498 (2.6), speed 1.428 (1.5), rate 1.536 (1.6)
+data: |A| 2749.8 (3600), |1 - A M| 0.0165 (0.2)
+own derivative: |A| 2749.8 (3600), |1 - A M| 0.0165 (0.2)
+not_const: max z/min z = 18.365 at 64 197

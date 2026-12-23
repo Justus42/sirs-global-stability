@@ -1,0 +1,18 @@
+Resolving dependencies
+Building ChallengeCE
+warning: ChallengeCE.lean:13:8: declaration uses `sorry`
+Build completed successfully (18449 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SIRS.Unified.Unordered.Reviewer.written_out, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Ch
+Building SolutionCE
+warning: SIRS/Unordered/Counterexample/Certificate/Variation.lean:230:14: exponent 3328 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Build completed successfully (18684 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SIRS.Unified.Unordered.Reviewer.written_out, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from So
+Running con-ron kernel on solution
+con-ron: accepted 56445 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+[t] exit 0, 667.0 s, peak 11.05 GiB (process tree)

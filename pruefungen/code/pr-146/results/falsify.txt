@@ -1,0 +1,11 @@
+ok, accepted: nothing changed
+ok, accepted: nothing changed
+ok, accepted: nothing changed
+ok, rejected: piece 0: z of pair 13, constant term, by 2^-45
+ok, rejected: piece 4: q of pair 199, coefficient of t^2, by 2^-45
+ok, rejected: piece 7: coefficient 1/(qz) of pair 0 by 2^-26
+ok, rejected: piece 2: z of pairs 50 and 51 exchanged
+ok, rejected: piece 6: derivative at the end, pair 150, by 2^-36 (last digit)
+ok, rejected: last column of the inverse, entry 200, by 2^4
+ok, rejected: last column of the inverse replaced by 0
+ok, rejected: inverse: two columns exchanged

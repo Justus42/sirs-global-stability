@@ -1,0 +1,21 @@
+{
+ "challenge_module": "ChallengeCE",
+ "solution_module": "SolutionCE",
+ "theorem_names": [
+  "SIRS.Unified.Unordered.Reviewer.written_out"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "TOOLCHAIN/bin/nanoda_bin"
+  ],
+  "con-ron": [
+   "TOOLCHAIN/bin/con-ron"
+  ]
+ }
+}
