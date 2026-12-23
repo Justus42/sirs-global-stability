@@ -48,7 +48,7 @@ Der Fall verschiedener Genesungsraten mit Impfung heißt dort offen. arXiv führ
   Ohne Zufall ist es genau das Modell aus 2202.02993, mit α, δ_A, δ_I und r (Immunitätsverlust) in allen Gruppen gleich.
   **Kein globaler Satz für R0 > 1.** Abschnitt 2 heißt zwar „Global stability of deterministic multi-group SAIRS models“, sein Theorem 2 sagt aber nur: Das endemische Gleichgewicht ist **lokal** asymptotisch stabil, wenn R0 > 1 und in jeder Gruppe r < 4(u_i + v_i + r)(δ_I + u_i)/α ist. „Global“ meint dort das linearisierte System.
   Für die Zeilen (a) bis (c) aus [N] nimmt die Arbeit also nichts vorweg. Die offene Frage aus 2202.02993 erwähnt sie in den gelesenen Teilen nicht. Der Rest behandelt das Modell mit Zufall.
-  **Für einen anderen Teil unseres Repos zählt sie:** Lokale Stabilität auf Netzen bei δ_A ≠ δ_I mit Impfung ist damit unter dieser Bedingung veröffentlicht. `verallgemeinerung/impfung/SATZ.md`, Teil D, behauptet sie für alle Raten. Wo Teil D vorkommt, gehört die Arbeit zitiert.
+  **Für einen anderen Teil unseres Repos zählt sie:** Lokale Stabilität auf Netzen bei δ_A ≠ δ_I mit Impfung ist damit unter dieser Bedingung veröffentlicht. `verallgemeinerung/impfung/SATZ.md`, Teil D, behauptet sie für alle Raten. Die Arbeit ist dort jetzt zitiert.
 - **Li u. a. 2026** (Tabelle oben) [V]: nur eine Klasse Infizierter, keine Impfung.
 
 **SEIRS mit Impfung in mehreren Gruppen: Fan, Hao, Sun, Wei 2018**, doi 10.1142/S1793524518500067 [A].
