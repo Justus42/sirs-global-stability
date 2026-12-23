@@ -1,0 +1,24 @@
+ok   X' = -nu X + delta Z - J
+ok   Z' contains no J
+ok   y' contains no J
+ok   transform of K
+ok   m (Gamma - kappa) = alpha (g - kappa)
+ok   H = nu - delta K^(0)
+ok   discriminant
+ok   poles against m
+ok   total mass in (a)
+ok   Lemma 1, b = 0
+ok   Lemma 1, b = 1/s
+ok   Lemma 1, b = 1, minimum over rho at rho = s
+ok   Lemma 1 is P * phi
+ok   Theta' = theta
+ok   Lemma 2, f(q)
+ok   Lemma 2, critical q
+ok   Lemma 2, minimum over q
+ok   Lemma 2, last step
+ok   (b), real poles: a1 a2 = p'^2
+ok   (b), complex poles: a^2 + omega^2 = p'^2
+ok   (b), slope of ln rho
+ok   (b), real poles, slope of the bound
+ok   (b), bound of 1/(1 + T^2)
+ok   control: wrong sign is noticed
