@@ -1,14 +1,14 @@
 # Das Zertifikat im Grenzmodell: Zahlenteil des Gegenbeispiels
 
-23.12.2026, Claude Opus 5.6. **Status: behauptet, nicht geprüft.** Keine andere Sitzung hat das gelesen.
+23.12.2026, Claude Opus 5.6. **Status: behauptet.** Eine andere Sitzung hat den Stand `9ad4d42` geprüft und nur kleine Befunde und einen zum Speicherbedarf gefunden (`pruefungen/pr-146.md`, Pull Request 148). Ob der Satz als geprüft gilt, steht in `STATUS.md`.
 
-**Aussage** (`lean/SIRS/Unordered/Counterexample/Certificate/Main.lean`):
+**Aussage** (`lean/SIRS/Unordered/Counterexample/CertificateData/Main.lean`):
 
 ```lean
 theorem exists_certificate : Nonempty (Certificate (Fin 200) prev)
 ```
 
-Ohne `sorry`, ohne `native_decide`, Axiome `propext`, `Classical.choice`, `Quot.sound`. Die Schnittstelle `Certificate.lean` ist unverändert. Der Satz sagt nur etwas über das Grenzmodell. Dass daraus das Gegenbeispiel im echten Modell folgt, ist der Satz `counterexample_of_certificate` aus Pull Request 140.
+Ohne `sorry`, ohne `native_decide`, Axiome `propext`, `Classical.choice`, `Quot.sound`. Die Schnittstelle `Certificate.lean` ist unverändert. Der Satz sagt nur etwas über das Grenzmodell. Dass daraus das Gegenbeispiel im echten Modell folgt, ist der Satz `counterexample_of_certificate` aus Pull Request 140. Beides zusammen ergibt den Endsatz `counterexample : CounterexampleStatement` in `lean/SIRS/Unordered/Counterexample/Final.lean`.
 
 ## Aufbau
 
@@ -56,4 +56,4 @@ Die Spalte „gefunden“ ist in Python gerechnet und nicht Teil des Beweises. D
 ## Was nicht geprüft ist
 
 - Ob `Certificate` das Richtige verlangt, ist Sache der Prüfung von Pull Request 140, nicht dieses Teils.
-- Eine zweite, unabhängige Rechnung der Zahlen gibt es hier nicht. Für den Beweis ist sie nicht nötig, weil der Kern die Zahlen prüft.
+- Eine zweite, unabhängige Rechnung der Zahlen gibt es in diesem Ordner nicht. Der Prüfer hat eine gemacht (`pruefungen/pr-146.md`, Abschnitt 5). Für den Beweis ist sie nicht nötig, weil der Kern die Zahlen prüft.

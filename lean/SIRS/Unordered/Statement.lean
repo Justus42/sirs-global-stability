@@ -14,7 +14,7 @@ Here the three death rates of a city are arbitrary positive numbers (`Valid`).
 * `R0 ≤ 1`: the disease dies out from every start, as before.
 * `1 < R0`: there is exactly one equilibrium with infection, and it is stable, as before.
 * That every solution with infection converges to it is shown if every city satisfies one of two
-  conditions, `ConditionZ` or `ConditionB`. Without them the question is open.
+  conditions, `ConditionZ` or `ConditionB`. Without them it can fail: see `Counterexample/Final.lean`.
 
 `ConditionZ` allows the susceptible to die up to twice as fast as the infected and the immune, if `ν ≤ 2 γ`
 or `μR ≤ μI` (`conditionZ_of_double` in `SIRS/Unordered/Main.lean`). It follows from the order that

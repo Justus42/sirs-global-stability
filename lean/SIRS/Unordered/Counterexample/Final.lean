@@ -1,7 +1,7 @@
 module
 
 public import SIRS.Unordered.Counterexample.Main
-public import SIRS.Unordered.Counterexample.Certificate.Main
+public import SIRS.Unordered.Counterexample.CertificateData.Main
 
 /-!
 # An infection that never settles
