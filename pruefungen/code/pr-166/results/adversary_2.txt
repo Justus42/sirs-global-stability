@@ -1,0 +1,11 @@
+claim (violations are not expected)
+  F     Q > 0: states  21059936  below -1e-9: 0  smallest ratio 1.1e-05  worst 300 with 60 digits: smallest 1.08e-5, negative 0 of 300
+  F     Q < 0: states  21033286  below -1e-9: 0  smallest ratio 1.3e-09  worst 300 with 60 digits: smallest 1.25e-9, negative 0 of 300
+  bound Q > 0: states  21054656  below -1e-9: 0  smallest ratio 5.2e-06  worst 300 with 60 digits: smallest 5.23e-6, negative 0 of 300
+  bound Q < 0: states  21049695  below -1e-9: 0  smallest ratio 1.1e-12  worst 300 with 60 digits: smallest 1.07e-12, negative 0 of 300
+controls (violations expected)
+  kappa <= gamma  half g           states  21059876  violated 4355660  final chains violated 23523 of 60000
+  kappa <= gamma  double g         states  21059898  violated 2675690  final chains violated 18400 of 60000
+  kappa <= gamma  old theta        states  21059878  violated 3051056  final chains violated 14371 of 60000
+  kappa <= gamma  c = 1 for Q < 0  states  21018422  violated 277144  final chains violated 1504 of 60000
+  kappa > gamma   same function    states  21043039  violated 5347708  final chains violated 25185 of 60000

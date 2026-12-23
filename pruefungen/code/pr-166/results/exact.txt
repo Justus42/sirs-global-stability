@@ -1,0 +1,41 @@
+equilibrium: x' = 0                                                            ok
+equilibrium: a' = 0                                                            ok
+equilibrium: y' = 0                                                            ok
+l = x*/I = 1/(H P)                                                             ok
+z* = b/delta                                                                   ok
+(x' + J)/J* = 1 - D                                                            ok
+N = 1 - l u - Q                                                                ok
+a* = 1/r                                                                       ok
+N = v (1 + a* T)                                                               ok
+z' = N - 1 + D - (1 - kappa) a* v T                                            ok
+theta = gamma/r = gamma a*                                                     ok
+gamma - 1 = (gamma - kappa)/r                                                  ok
+gamma - 1 + kappa - gamma/r = kappa (1 - 1/r)                                  ok
+control, wrong sign                                                            ok
+(ln e)'/G = r (j/e - 1)                                                        ok
+(ln v)'/G = gamma T                                                            ok
+[L] (3): h(1/s) + (u/s) D = (w/s)(1-D) + ln s                                  ok
+[L] (4), c = 1                                                                 ok
+[L] (5): E - ln X + 1 - 1/X = (M2 - zeta/M1)/s                                 ok
+[L] M1 for c = 1                                                               ok
+[L] M2 for c = 1                                                               ok
+[L] 1 - c = g0                                                                 ok
+[L] K = (1 + nu/delta) k                                                       ok
+[L] (6), the terms outside the logarithm                                       ok
+[L] (6), the logarithm                                                         ok
+[L] (ii) M1                                                                    ok
+[L] (ii) M2                                                                    ok
+[L] (ii a) q d                                                                 ok
+[L] (ii b) bracket                                                             ok
+(6)                                                                            ok
+g l = (1 - p) theta                                                            ok
+(7)                                                                            ok
+1/P - n = (1 - nu) delta/((nu + delta) P)                                      ok
+slopes of g at Q = 0 agree for nu <= 1                                         ok
+(i) p = 1, derivative                                                          ok
+(i) p = 1, value at y = theta                                                  ok
+(ii) with n = (1-p)/p                                                          ok
+(ii) p K                                                                       ok
+(ii) K = 0 at p = 1, xi = theta                                                ok
+[I] D: Re H |A + i omega|^2                                                    ok
+failed: 0
