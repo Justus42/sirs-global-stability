@@ -1,2 +1,19 @@
 Schur backward error 5.628153362472393e-12
 eigenvalues outside the circle: 1  gap to circle -0.0011816480721068556 0.0010031801206571433
+  angles up to 0.00018: lower bound 1.703e-07, evaluations 448
+  angles up to 0.00035: lower bound 1.631e-07, evaluations 832
+  angles up to 0.00067: lower bound 1.631e-07, evaluations 1520
+  angles up to 0.00129: lower bound 1.631e-07, evaluations 2528
+  angles up to 0.00247: lower bound 1.631e-07, evaluations 3676
+  angles up to 0.00474: lower bound 1.631e-07, evaluations 5708
+  angles up to 0.00907: lower bound 1.631e-07, evaluations 7740
+  angles up to 0.01737: lower bound 1.631e-07, evaluations 13674
+  angles up to 0.03326: lower bound 1.631e-07, evaluations 16762
+  angles up to 0.06369: lower bound 1.631e-07, evaluations 19474
+  angles up to 0.12198: lower bound 1.631e-07, evaluations 21372
+  angles up to 0.23359: lower bound 1.631e-07, evaluations 22662
+  angles up to 0.44733: lower bound 1.631e-07, evaluations 23868
+  angles up to 0.85665: lower bound 1.631e-07, evaluations 25080
+  angles up to 1.64050: lower bound 1.631e-07, evaluations 26386
+  angles up to 3.14159: lower bound 1.631e-07, evaluations 27974
+rho 0.74: lower bound for sigma_min on the circle 1.631e-07; smallest sampled (np.float64(7.501114131736782e-07), np.float64(3.90625e-07)); evaluations 27974
