@@ -1,0 +1,150 @@
+import Challenge
+import Mathlib
+/-! Own checks by the reviewer of pull request 129. Imports only `Challenge.lean`, so the definitions are
+those of the registry file. `threshold_any_deaths` itself is not used except in `special`. -/
+open Set Filter Topology SIRS SIRS.Unified SIRS.Unified.Unordered
+
+/-- `Solves P.field` is the system of the abstract, written out city by city. -/
+theorem field_iff {n : ℕ} (P : Unified.Params (Fin n)) (x y z : Fin n → ℝ) (i : Fin n) :
+    (P.field (x, y, z)).1 i = P.μS i * (1 - x i) - P.ν i * x i + P.δ i * z i
+        - x i * ∑ j, P.W i j * P.g i j (y j) ∧
+    (P.field (x, y, z)).2.1 i = x i * ∑ j, P.W i j * P.g i j (y j) - (P.γ i + P.μI i) * y i ∧
+    (P.field (x, y, z)).2.2 i = P.γ i * y i + P.ν i * x i - (P.δ i + P.μR i) * z i :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- The positive root in condition (Z), as a formula. -/
+noncomputable def root (γ δ r e : ℝ) : ℝ := ((r - e) + √((r - e) ^ 2 + 4 * γ * δ)) / (2 * γ)
+
+theorem root_spec {γ δ r e : ℝ} (hγ : 0 < γ) (hδ : 0 < δ) (τ : ℝ) :
+    (0 < τ ∧ γ * τ ^ 2 - (r - e) * τ - δ = 0) ↔ τ = root γ δ r e := by
+  have hs : √((r - e) ^ 2 + 4 * γ * δ) ^ 2 = (r - e) ^ 2 + 4 * γ * δ := Real.sq_sqrt (by positivity)
+  have hs0 : |r - e| < √((r - e) ^ 2 + 4 * γ * δ) := by
+    rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) (by nlinarith [mul_pos hγ hδ])
+  have hr : 0 < root γ δ r e := div_pos (by linarith [neg_abs_le (r - e)]) (by positivity)
+  have hr' : γ * root γ δ r e ^ 2 - (r - e) * root γ δ r e - δ = 0 := by
+    unfold root
+    generalize √((r - e) ^ 2 + 4 * γ * δ) = s at hs
+    field_simp
+    linear_combination hs
+  constructor
+  · rintro ⟨h0, h⟩
+    by_contra hne
+    have h1 : (τ - root γ δ r e) * (γ * (τ + root γ δ r e) - (r - e)) = 0 := by linear_combination h - hr'
+    have h2 := (mul_eq_zero.1 h1).resolve_left (sub_ne_zero.2 hne)
+    have h3 : γ * (τ * root γ δ r e) = -δ := by linear_combination τ * h2 - h
+    nlinarith [mul_pos hγ (mul_pos h0 hr)]
+  · rintro rfl; exact ⟨hr, hr'⟩
+
+/-- Condition (Z) is one inequality at this root. It is never empty. -/
+theorem Z_iff {n : ℕ} {P : Unified.Params (Fin n)} (hP : Unordered.Valid P) (i : Fin n) :
+    ConditionZ P i ↔ P.μS i + P.ν i - P.ν i * root (P.γ i) (P.δ i) (P.γ i + P.μI i) (P.δ i + P.μR i)
+      ≤ 2 * (P.γ i + P.μI i - P.γ i * root (P.γ i) (P.δ i) (P.γ i + P.μI i) (P.δ i + P.μR i)) := by
+  have h := @root_spec (P.γ i) (P.δ i) (P.γ i + P.μI i) (P.δ i + P.μR i) (hP.γ_pos i) (hP.δ_pos i)
+  constructor
+  · intro hZ; obtain ⟨h1, h2⟩ := (h _).2 rfl; exact hZ _ h1 h2
+  · intro hZ τ h1 h2; rw [(h τ).1 ⟨h1, h2⟩]; exact hZ
+
+/-- The example in the abstract: twice as fast, `ν ≤ 2 γ`. -/
+theorem Z_of_abstract {n : ℕ} {P : Unified.Params (Fin n)} (hP : Unordered.Valid P) (i : Fin n)
+    (h1 : P.μS i ≤ 2 * P.μI i) (h2 : P.μS i ≤ 2 * P.μR i) (h3 : P.ν i ≤ 2 * P.γ i) : ConditionZ P i := by
+  intro τ h0 h
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hν := hP.ν_nonneg i
+  rcases le_total 1 τ with ht | ht
+  · have e : (P.γ i + P.μI i - P.γ i * τ - P.μR i) * τ = P.δ i * (τ - 1) := by linear_combination -h
+    have : 0 ≤ P.γ i + P.μI i - P.γ i * τ - P.μR i := by
+      by_contra hc; push Not at hc
+      nlinarith [mul_neg_of_neg_of_pos hc h0, mul_nonneg hδ.le (sub_nonneg.2 ht)]
+    nlinarith [mul_nonneg hν (sub_nonneg.2 ht)]
+  · nlinarith [mul_nonneg (sub_nonneg.2 h3) (sub_nonneg.2 ht)]
+
+/-- The other alternative in the docstring and in `EXPLAINER.md`: `μR ≤ μI` in place of `ν ≤ 2 γ`. This
+contains the closed cities. -/
+theorem Z_of_order_RI {n : ℕ} {P : Unified.Params (Fin n)} (hP : Unordered.Valid P) (i : Fin n)
+    (_h1 : P.μS i ≤ 2 * P.μI i) (h2 : P.μS i ≤ 2 * P.μR i) (h3 : P.μR i ≤ P.μI i) : ConditionZ P i := by
+  intro τ h0 h
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hν := hP.ν_nonneg i
+  have ht : 1 ≤ τ := by
+    by_contra hc; push Not at hc
+    have : (P.γ i * τ + P.δ i) * (τ - 1) = (P.μI i - P.μR i) * τ := by linear_combination h
+    nlinarith [mul_pos (show 0 < P.γ i * τ + P.δ i by positivity) (sub_pos.2 hc),
+      mul_nonneg (sub_nonneg.2 h3) h0.le]
+  have e : (P.γ i + P.μI i - P.γ i * τ - P.μR i) * τ = P.δ i * (τ - 1) := by linear_combination -h
+  have : 0 ≤ P.γ i + P.μI i - P.γ i * τ - P.μR i := by
+    by_contra hc; push Not at hc
+    nlinarith [mul_neg_of_neg_of_pos hc h0, mul_nonneg hδ.le (sub_nonneg.2 ht)]
+  nlinarith [mul_nonneg hν (sub_nonneg.2 ht)]
+
+/-- (Z) is a real restriction: with `γ = δ = μI = μR = 1`, `ν = 0` it says `μS ≤ 2`. -/
+theorem Z_sharp {n : ℕ} {P : Unified.Params (Fin n)} (i : Fin n) (a : P.γ i = 1) (b : P.δ i = 1)
+    (c : P.μI i = 1) (d : P.μR i = 1) (e : P.ν i = 0) : ConditionZ P i ↔ P.μS i ≤ 2 := by
+  unfold ConditionZ; rw [a, b, c, d, e]
+  constructor
+  · intro h; have := h 1 one_pos (by norm_num); linarith
+  · intro h τ h0 h1
+    have : (τ - 1) * (τ + 1) = 0 := by linear_combination h1
+    have : τ = 1 := by linarith [(mul_eq_zero.1 this).resolve_right (by linarith)]
+    rw [this]; linarith
+
+/-- If (Z) holds in every city, `threshold_any_deaths` gives the conclusion of `threshold`. The `sorryAx` below
+comes from `Challenge.lean`, whose theorems are stated without proof on purpose. -/
+theorem special (n : ℕ) (P : Unified.Params (Fin n)) (hZ : ∀ i, ConditionZ P i) (hV : Unordered.Valid P) :
+    ThresholdLaw P.field P.admissible (Unified.infected (Fin n)) P.diseaseFree P.R0 := by
+  obtain ⟨h1, h2, h3⟩ := threshold_any_deaths n P hV
+  refine ⟨h1, h2, fun hR => ?_⟩
+  obtain ⟨a, b, e, he, hI, hF, hu, hs, hc⟩ := h3 hR
+  exact ⟨a, b, e, he, hI, hF, hu, hs, hc fun i => Or.inl (hZ i)⟩
+
+/-- The order of the main theorem implies (Z). -/
+theorem Z_of_order {n : ℕ} {P : Unified.Params (Fin n)} (hP : P.Valid) (i : Fin n) : ConditionZ P i := by
+  intro τ h0 h
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hν := hP.ν_nonneg i
+  have hI := hP.μS_le_μI i
+  have hR := hP.μS_le_μR i
+  have hS := hP.μS_nonneg i
+  have e : (P.γ i + P.μI i - P.γ i * τ - P.μR i) * τ = P.δ i * (τ - 1) := by linear_combination -h
+  rcases le_total 1 τ with ht | ht
+  · have : 0 ≤ P.γ i + P.μI i - P.γ i * τ - P.μR i := by
+      by_contra hc; push Not at hc
+      nlinarith [mul_neg_of_neg_of_pos hc h0, mul_nonneg hδ.le (sub_nonneg.2 ht)]
+    nlinarith [mul_nonneg hν (sub_nonneg.2 ht)]
+  · rcases le_or_gt (P.ν i) (P.γ i) with hg | hg
+    · nlinarith [mul_nonneg (sub_nonneg.2 hg) (sub_nonneg.2 ht), mul_nonneg hγ.le (sub_nonneg.2 ht)]
+    · have hRI := hP.μR_le_μI i hg
+      have ht1 : τ = 1 := by
+        by_contra hne
+        have hlt : τ < 1 := lt_of_le_of_ne ht hne
+        have : (P.γ i * τ + P.δ i) * (τ - 1) = (P.μI i - P.μR i) * τ := by linear_combination h
+        nlinarith [mul_pos (show 0 < P.γ i * τ + P.δ i by positivity) (sub_pos.2 hlt),
+          mul_nonneg (sub_nonneg.2 hRI) h0.le]
+      rw [ht1]; linarith
+
+/-- In an open city the number `margin` in condition (B) is positive, so (B) does not divide by zero and is
+not empty. -/
+theorem margin_pos {n : ℕ} {P : Unified.Params (Fin n)} (hP : Unordered.Valid P) (i : Fin n) (h : 0 < P.μS i) :
+    0 < margin (P.μS i + P.ν i) (P.γ i + P.μI i) (P.δ i + P.μR i) (P.γ i) (P.δ i) (P.ν i) := by
+  have hγ := hP.γ_pos i
+  have hδ := hP.δ_pos i
+  have hν := hP.ν_nonneg i
+  obtain ⟨-, hI, hR⟩ := (hP.deaths i).resolve_right (fun h' => h.ne' h'.1)
+  have h1 : 0 < (P.γ i + P.μI i) * (P.δ i + P.μR i) - P.γ i * P.δ i := by
+    have : 0 < P.γ i * P.μR i + P.μI i * P.δ i + P.μI i * P.μR i := by positivity
+    linarith
+  have h2 : 0 < (P.μS i + P.ν i) * (P.δ i + P.μR i) - P.δ i * P.ν i := by
+    have : 0 < P.μS i * P.δ i + P.μS i * P.μR i + P.ν i * P.μR i := by positivity
+    linarith
+  unfold margin; positivity
+
+#print axioms margin_pos
+#print axioms root_spec
+#print axioms Z_iff
+#print axioms Z_of_abstract
+#print axioms Z_of_order_RI
+#print axioms Z_sharp
+#print axioms Z_of_order
+#print axioms special
