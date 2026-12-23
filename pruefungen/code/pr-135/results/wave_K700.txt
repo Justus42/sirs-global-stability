@@ -1,0 +1,44 @@
+newton step 8.66e-08
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+data 28s
+largest entry radius of W: 1.82e-12
+kernel 55s
+K 700 Ks 600 weights [1.0, 1.0, 0.1, 6.0] Y <= 5.046e-10 Z1 <= 0.3851
+  column maxima: lambda 0.000 | a v P, |k|<=K: 0.153 0.069 0.130 | K<|k|<=K+band: 0.385 0.174 0.311 | beyond: 0.349 0.165 0.280
+  PROVED: exactly one zero within 1.000e-09, contraction <= 0.3858
+  unique in the ball of radius 7.94e-07
+K 700 Ks 600 weights [1.0, 1.0, 0.3, 10.0] Y <= 5.125e-10 Z1 <= 0.3908
+  column maxima: lambda 0.000 | a v P, |k|<=K: 0.154 0.069 0.078 | K<|k|<=K+band: 0.391 0.170 0.188 | beyond: 0.353 0.161 0.169
+  PROVED: exactly one zero within 1.000e-09, contraction <= 0.3914
+  unique in the ball of radius 1.00e-06
+lambda = 1.000046786097704, a(0) = [1.165051883 +/- 4.79e-10], v(0) = [0.8583308729 +/- 2.22e-11], P(0) = [1.050188859 +/- 3.88e-10], |a_1| = [0.9806464053 +/- 2.45e-11], eta(abar) = [1.82e-16 +/- 4.28e-19]
+norms of a, v, P: [16.7284 +/- 4.20e-5], [2.64213 +/- 3.13e-6], [1.06309 +/- 4.97e-6], time 55s
+constants C_a, C_v, C_P: 221.6, 15.74, 1.079e+3; ranges a [0.65168, 12.251], v [0.080820, 1.5081], P [0.93867, 1.0510], S(Pa) [0.64694, 12.778]
+eps = 1e-20: chain of section 5 HOLDS, radii 1e-7, 2e-7
+  v <= 1.547, p <= 19.79, |rho1| <= 4.303e-14, |rho2| <= 2.031e-16, |theta| <= 2.135e-14, |theta'| <= 1.441e+6
+  self map: Y + forcing + contraction*R < R        7.7595e-8 < 1.0000e-7    ok
+  contraction < 1                                    0.45844 < 1.0000       ok
+  |period - 1| < 0.01                              4.6886e-5 < 0.010000     ok
+  c1 < phi                                          0.078179 < 0.078258     ok
+  phi < c2                                            1.5457 < 1.5473       ok
+  |phi'| (scaled time) < 10^9                      2.2530e+6 < 1.0000e+9    ok
+eps = 1e-19: chain of section 5 fails for all radii tried
+  v <= 1.547, p <= 19.79, |rho1| <= 4.303e-13, |rho2| <= 2.031e-15, |theta| <= 2.135e-13, |theta'| <= 1.441e+6
+  self map: Y + forcing + contraction*R < R        3.5880e-7 < 1.0000e-7    FAILS
+  contraction < 1                                    0.45845 < 1.0000       ok
+  |period - 1| < 0.01                              4.6886e-5 < 0.010000     ok
+  c1 < phi                                          0.078179 < 0.078258     ok
+  phi < c2                                            1.5457 < 1.5473       ok
+  |phi'| (scaled time) < 10^9                      2.2530e+6 < 1.0000e+9    ok
+eps = 1e-18: chain of section 5 fails for all radii tried
+  v <= 1.547, p <= 19.79, |rho1| <= 4.303e-12, |rho2| <= 2.031e-14, |theta| <= 2.135e-12, |theta'| <= 1.441e+6
+  self map: Y + forcing + contraction*R < R        3.1709e-6 < 1.0000e-7    FAILS
+  contraction < 1                                    0.45845 < 1.0000       ok
+  |period - 1| < 0.01                              4.6886e-5 < 0.010000     ok
+  c1 < phi                                          0.078179 < 0.078258     ok
+  phi < c2                                            1.5457 < 1.5473       ok
+  |phi'| (scaled time) < 10^9                      2.2530e+6 < 1.0000e+9    ok

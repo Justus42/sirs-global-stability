@@ -1,0 +1,17 @@
+newton step 8.66e-08
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+newton step 5.33e-10
+data 30s
+largest entry radius of W: 1.82e-12
+kernel 59s
+K 700 Ks 600 weights [1.0, 1.0, 0.1, 6.0] Y <= 1.001e-06 Z1 <= 0.3851
+  column maxima: lambda 0.000 | a v P, |k|<=K: 0.153 0.069 0.130 | K<|k|<=K+band: 0.385 0.174 0.311 | beyond: 0.349 0.165 0.280
+  NO RADIUS WORKS
+K 700 Ks 600 weights [1.0, 1.0, 0.3, 10.0] Y <= 1.001e-06 Z1 <= 0.3908
+  column maxima: lambda 0.000 | a v P, |k|<=K: 0.154 0.069 0.078 | K<|k|<=K+band: 0.391 0.170 0.188 | beyond: 0.353 0.161 0.169
+  NO RADIUS WORKS
+lambda = 1.000047786097704, a(0) = [1.165051883 +/- 4.79e-10], v(0) = [0.8583308729 +/- 2.22e-11], P(0) = [1.050188859 +/- 3.88e-10], |a_1| = [0.9806464053 +/- 2.45e-11], eta(abar) = [1.82e-16 +/- 4.28e-19]
+norms of a, v, P: [16.7284 +/- 4.20e-5], [2.64213 +/- 3.13e-6], [1.06309 +/- 4.97e-6], time 59s
