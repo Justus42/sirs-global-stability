@@ -1,7 +1,8 @@
 # Does an epidemic with two infectious stages and vaccination always settle?
 
 > **Draft, 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). Lean checks the
-> proofs. No mathematician has read them. The review by another session is not finished.
+> proofs. No mathematician has read them. Another session of the same model has reviewed
+> the main theorem, but not yet this text and the form of the statements submitted here.
 
 This is the background text of a separate entry. The entry on models for several cities is described in
 [`palomar/EXPLAINER.md`](../palomar/EXPLAINER.md).
@@ -29,11 +30,13 @@ R₀ = (β_A + α β_I / (δ_I + μ)) · (γ + μ) / ((α + δ_A + μ)(ν + γ +
 ```
 
 **Conjecture 15** of the paper: if *R₀ > 1*, the equilibrium with infection is globally asymptotically stable in the
-interior of the set of admissible states. No further condition is named.
+interior of the set of admissible states. No further condition is named, and no signs for the rates.
 
 ## What is proved
 
-Assumptions: *α > 0*, *δ_I + μ > 0*, no rate is negative. Admissible states have nonnegative fractions with sum 1.
+Assumptions: *α > 0*, *δ_I + μ > 0*, no other rate is negative. This is our reading, because the paper names no signs. The first two
+take nothing away from the conjecture: for *α = 0* there is no equilibrium with *I > 0*, and for *δ_I + μ = 0* the formula for *R₀* divides by
+zero. Admissible states have nonnegative fractions with sum 1.
 
 1. `SAIRS.solutions`: every admissible start has exactly one solution for *t ≥ 0*, and it stays admissible.
 2. `SAIRS.conjecture15`: if *R₀ > 1*, there is exactly one admissible equilibrium with infection. It is stable: solutions that
@@ -42,6 +45,9 @@ Assumptions: *α > 0*, *δ_I + μ > 0*, no rate is negative. Admissible states h
 
 "Can still infect others" means *A > 0*, or *I > 0* if *β_I > 0*. Every start in the interior is of this kind. If *β_I = 0*, people
 in the second stage infect nobody, and a start with *A = 0* leads to no new infection.
+
+If nobody ever becomes immune (*δ_A = δ_I = ν = 0*), the equilibrium has *R = 0*. It then lies on the boundary of the set of admissible states and not in
+the interior. The theorem holds there too.
 
 The statements use four functions of time and the letters of the paper. They are in
 [`ChallengeSAIRS.lean`](../lean/ChallengeSAIRS.lean).
@@ -55,7 +61,7 @@ The statements use four functions of time and the letters of the paper. They are
 | *β_A < δ_I* | Theorem 14 of the paper |
 | *ν = 0* and *δ_A = 0* | stated by Nyamoradi, Allali and Ahmad 2026; their printed hypotheses do not cover infection proportional to *SA* and *SI* |
 | deaths from the disease and treatment in addition | Essak and Boukanjime 2023, "under certain conditions" that we do not know |
-| all rates | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
+| *α > 0*, *δ_I + μ > 0*, all others *≥ 0* | **no proof and no counterexample found**; here `SAIRS.conjecture15` |
 
 **Is it new? Unknown.** El Bechir, Mohamed and Didi call the general case open in a paper of 7 December 2026. This shows that these
 authors know no solution, not that there is none. Our search ended on 23 December 2026. It did not cover MathSciNet and Google
@@ -103,7 +109,7 @@ is enough that both are negative for the same function of *S*. This leaves inequ
 | *δ_A ≥ δ_I*, vaccination at least as fast as the average recovery, or a further inequality between the rates | `Inequality.lean`, `EndInequality.lean`, `Fast.lean` |
 | *δ_A ≥ δ_I*, otherwise. The model is rewritten as one without vaccination, and a sum of terms *h* suffices | `Slow.lean` |
 | *δ_A < δ_I*, vaccination at least as fast as the average recovery. One quadratic form serves for all *R₀* | `Quick.lean`, `Disc.lean`, `QuickFast.lean` |
-| *δ_A < δ_I*, vaccination slower than the average recovery. Several quadratic forms, depending on *R₀* and the rates | `QuickSlow*.lean` |
+| *δ_A < δ_I*, vaccination slower than the average recovery. Several quadratic forms, depending on *R₀* and the rates | `QuickSlow*.lean`, `Quick.lean`, `Disc.lean` |
 
 Some of the inequalities say that a polynomial is positive. There the proof contains the polynomial in variables in which all its
 coefficients are positive, and Lean checks this. A program helped to find these forms. It is not part of the proof.

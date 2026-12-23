@@ -60,7 +60,8 @@ Beide stehen unter `related_formalizations`. **Vor der Einreichung noch einmal a
 
 ## Offen vor der Einreichung
 
-- [ ] Prüfung von Pull Request 125 bestanden und gemergt.
+- [x] Prüfung von Pull Request 125: bestanden (`pruefungen/pr-125.md`, Pull Request 130). Die Hinweise zu Voraussetzungen und Randfall sind hier eingearbeitet.
+- [ ] Pull Requests 125 und 130 gemergt.
 - [ ] Andere Sitzung liest `ChallengeSAIRS.lean` gegen das Original, dazu Texte und Prüfskripte.
 - [ ] Danach `review` in `formalization.yaml`, Kopf und „Who did what“ in `EXPLAINER.md` und der Schluss von `ChallengeSAIRS.lean` auf den dann wahren Stand bringen.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8).

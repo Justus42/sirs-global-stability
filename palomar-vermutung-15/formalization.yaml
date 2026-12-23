@@ -8,7 +8,8 @@ project:
   description: >-
     Does an epidemic always settle at one level if infected people pass through two infectious stages, are vaccinated or
     recover, and can lose their immunity again? Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured this for
-    their SAIRS model of one population with vaccination (Conjecture 15). We prove the conjecture in Lean 4 with Mathlib, for all rates.
+    their SAIRS model of one population with vaccination (Conjecture 15). We prove it in Lean 4 with Mathlib, for
+    alpha > 0, delta_I + mu > 0 and all other rates nonnegative. The paper names no signs for the rates.
 
     Let S, A, I, R be the fractions of susceptible people, of people in the first (asymptomatic) and in the second
     (symptomatic) stage of the infection, and of immune people, with S + A + I + R = 1. The equations are
@@ -16,8 +17,8 @@ project:
     A' = (beta_A A + beta_I I) S - (alpha + delta_A + mu) A,
     I' = alpha A - (delta_I + mu) I,
     R' = delta_A A + delta_I I + nu S - (gamma + mu) R.
-    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. We assume
-    alpha > 0, delta_I + mu > 0 and that no rate is negative. The basic reproduction number is
+    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. For alpha = 0
+    there is no equilibrium with I > 0, and for delta_I + mu = 0 the formula for R0 divides by zero. The basic reproduction number is
     R0 = (beta_A + alpha beta_I / (delta_I + mu)) (gamma + mu) / ((alpha + delta_A + mu) (nu + gamma + mu)).
 
     Every start with nonnegative fractions has a unique solution for all t >= 0, and its fractions stay nonnegative. If
@@ -26,7 +27,7 @@ project:
     beta_I > 0. This includes all starts in the interior, to which the conjecture refers.
 
     The paper treats three cases: gamma = 0 (Theorem 11), beta_A = beta_I with delta_A = delta_I (Theorem 12), and
-    beta_A < delta_I (Theorem 14). Our proof needs no such condition. It uses Lyapunov functions with logarithmic terms and,
+    beta_A < delta_I (Theorem 14). Our proof needs none of these conditions. It uses Lyapunov functions with logarithmic terms and,
     in most cases, a quadratic storage function for the delayed response of the immune group.
 
     We found no earlier solution in a search up to 23 December 2026, and a paper of December 2026 calls the general case
@@ -202,8 +203,10 @@ review:
     No human mathematician has reviewed the statements or the proofs, and no model of another family has read this entry.
     Separate sessions of the same model reviewed a first version of the Lean theorem, for delta_A >= delta_I and gamma > 0
     (pruefungen/pr-113.md), and a paper proof of the full statement (pruefungen/pr-117.md; for delta_A < delta_I the Lean proof takes
-    a shorter way than that paper proof). Both reports are in German. The review of the full Lean theorem and of the statements in
-    ChallengeSAIRS.lean is not finished.
+    a shorter way than that paper proof). A further session reviewed the full Lean theorem in the library,
+    SIRS.VaccinatedStages.conjecture15, against the arXiv version of the source and found no error (pruefungen/pr-125.md). It did not follow the proof
+    line by line. All reports are in German. The statements in ChallengeSAIRS.lean, which are derived from that theorem, and these texts have not
+    been read by another session yet.
 
 alignment:
   namespace: SAIRS

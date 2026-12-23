@@ -9,7 +9,8 @@ public import Mathlib
 from recovery or from vaccination, and it may fade. Does such an epidemic always settle at one level, or can
 it swing forever? S. Ottaviano, M. Sensi and S. Sottile, *Global stability of SAIRS epidemic models*
 (Nonlinear Anal. Real World Appl. 65 (2022) 103501, arXiv:2109.05122), conjectured that it settles. This is
-their Conjecture 15. It is proved here for all rates.
+their Conjecture 15. It is proved here for `0 < α`, `0 < δI + μ` and all other rates
+nonnegative.
 
 **The model** is system (1) of the paper, for one population. `S`, `A`, `I`, `R` are the fractions of people
 who are susceptible, in the first stage of the infection (in the paper: asymptomatic), in the second stage
@@ -26,8 +27,8 @@ who are susceptible, in the first stage of the infection (in the paper: asymptom
 * `γ`: rate at which immunity is lost. Immunity from vaccination and from infection fade alike.
 * `ν`: vaccination rate of the susceptible. `μ`: birth rate, equal to the death rate.
 
-**The assumptions** (`Rates.Valid`): `0 < α`, `0 < δI + μ`, and no rate is negative. The paper does not list
-signs. These two conditions exclude nothing that the conjecture is about: for `α = 0` there is no equilibrium
+**The assumptions** (`Rates.Valid`): `0 < α`, `0 < δI + μ`, and no rate is negative. The paper names
+no signs for the rates; this is our reading. The first two conditions exclude nothing that the conjecture is about: for `α = 0` there is no equilibrium
 with `0 < I`, and for `δI + μ = 0` the formula for `R0` divides by zero.
 
 **The results.**
@@ -183,8 +184,8 @@ theorem solutions (r : Rates) (hr : r.Valid) (s a i q : ℝ) (h : Admissible s a
         ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
   sorry
 
-/-- **Conjecture 15** of Ottaviano, Sensi and Sottile, for all rates. If `1 < R0`, there is a state
-`(Sₑ, Aₑ, Iₑ, Rₑ)` in `Γ̄` such that
+/-- **Conjecture 15** of Ottaviano, Sensi and Sottile, under the assumptions `Rates.Valid`. If `1 < R0`, there
+is a state `(Sₑ, Aₑ, Iₑ, Rₑ)` in `Γ̄` such that
 
 * it is an equilibrium;
 * somebody is susceptible, in stage `A` and in stage `I`, and somebody is immune if people ever become immune;
