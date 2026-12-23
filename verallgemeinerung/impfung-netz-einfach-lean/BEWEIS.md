@@ -1,6 +1,6 @@
 # Städtenetze mit Impfung und zwei Stadien: der Netzsatz mit einfachen Bedingungen, wie er in Lean steht
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt die Beweise an, aber noch keine andere Sitzung hat Aussage und Klartext verglichen. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt die Beweise an. Eine zweite Sitzung desselben KI-Modells hat den Stand `5ff6f8e` mit Aussage und Klartext verglichen und nur kleine Textbefunde gefunden (`pruefungen/netzsatz-einfach-lean.md`), sie sind hier eingearbeitet. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht.
 Vorgänger: `impfung-netz-langsam-lean/BEWEIS.md` (Netzsatz unter (d) oder (e)) und `impfung-netz-schwelle-lean/BEWEIS.md` (R0 ≤ 1 und Eindeutigkeit für alle Raten). Modell und Bezeichnungen von dort: α Übergang ins zweite Stadium, κ und γ Genesung aus dem ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle.
 
 ## 1. Was bewiesen ist
@@ -19,11 +19,13 @@ In Worten: Man genest aus dem ersten Stadium nicht schneller als aus dem zweiten
 > 1. δ(κ − ν) ≤ Γ(ν + μ + δ),
 > 2. ν ≤ γ und δ(κ − ν) ≤ (γ − ν)(α + κ − ν).
 
+Dabei ist Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), und 1/Γ ist die mittlere Dauer der Infektion. κ, γ und ν sind in diesem Abschnitt **ohne** Geburten und Sterbefälle gemeint. Abschnitt 4 rechnet μ ein.
+
 Bedingung 1 ist (a) aus `impfung-netz/SATZ.md`, Bedingung 2 die dritte der dort „alt“ genannten Zeilen, hier auch mit Gleichheit. Aus κ > γ und δ + ν ≤ γ folgt Bedingung 2, denn dann ist δ(κ − ν) ≤ (γ − ν)(κ − ν).
 
-**Verhältnis zum alten Netzsatz:** (d), (e) und (e') verlangen alle κ ≤ γ und noch mehr. Der neue Satz enthält also `networkTheorem`, `ratesTheorem` und `thresholdTheorem`.
+**Verhältnis zum alten Netzsatz:** (d), (e) und (e') verlangen alle κ ≤ γ und noch mehr. Der neue Satz enthält also `ratesTheorem` und `thresholdTheorem`, und von `networkTheorem` den Teil mit Bedingungen. Dessen Teil ohne Bedingungen (genau ein Verlauf zu jedem Start, bei R0 > 1 ein Gleichgewicht mit Infizierten) steht in `unconditionalTheorem`. Enthalten ist auch der ältere Satz für Netze ohne Impfung, `TwoStage.thresholdTheorem`. Das hat die Prüfung in Lean nachgewiesen.
 
-**Offen bleibt:** κ > γ mit so kurzer Immunität, dass weder 1 noch 2 gilt (dann ist insbesondere δ + ν > γ).
+**Nicht enthalten:** κ > γ mit so kurzer Immunität, dass weder 1 noch 2 gilt (dann ist insbesondere δ + ν > γ). Den Satz für alle Raten beschreibt `impfung-netz-alle-raten-lean/BEWEIS.md`. Für eine einzelne Stadt gab es ihn schon (`VaccinatedStages.conjecture15`).
 
 **Beispiel in Lean** (`CoveredExample.lean`): `ringMixed`, ein Ring aus drei verschiedenen Städten mit R0 > 1. Zwei davon erfüllen weder (d) noch (e'), eine wegen κ > γ, eine wegen einer Immunität von nur 10 Tagen bei schneller Impfung.
 

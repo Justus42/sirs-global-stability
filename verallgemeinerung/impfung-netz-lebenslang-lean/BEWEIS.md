@@ -1,6 +1,6 @@
 # Städtenetze mit Impfung und zwei Stadien: lebenslange Immunität, wie sie in Lean steht
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt die Beweise an, aber noch keine andere Sitzung hat Aussage und Klartext verglichen. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht, siehe Abschnitt 2.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt die Beweise an. Eine zweite Sitzung desselben KI-Modells hat den Stand `1a5b763` mit Aussage und Klartext verglichen und nur kleine Textbefunde gefunden (`pruefungen/netzsatz-lebenslang-lean.md`). Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neuheit: nicht gesucht, siehe Abschnitt 2.
 Baut auf `impfung-netz-einfach-lean/BEWEIS.md` und `impfung-netz-schwelle-lean/BEWEIS.md` auf. Modell und Bezeichnungen von dort.
 
 ## 1. Was bewiesen ist
@@ -23,7 +23,7 @@ Diese drei Sätze enthalten `simpleThresholdTheorem`, `coveredThresholdTheorem` 
 
 **Was der dritte Fall bringt:** Für δ = 0 und ν ≤ γ gilt δ + ν ≤ γ ohnehin. Eigens gebraucht wird „oder δ = 0“ also nur, wenn man aus dem ersten Stadium schneller genest als aus dem zweiten **und** schneller geimpft wird, als man aus dem zweiten Stadium genest. Der eigentliche Gewinn ist, dass δ = 0 überhaupt erlaubt ist.
 
-**Offen bleibt:** κ > γ mit so kurzer Immunität, dass `Params.CondA` nicht gilt (dann ist insbesondere δ + ν > γ).
+**Nicht enthalten:** κ > γ mit so kurzer Immunität, dass `Params.CondA` nicht gilt (dann ist insbesondere δ + ν > γ). Den Satz für alle Raten beschreibt `impfung-netz-alle-raten-lean/BEWEIS.md`.
 
 **Beispiel in Lean** (`PermanentExample.lean`): `ringLifelong`, ein Ring aus drei verschiedenen Städten mit R0 > 1. In einer hält die Immunität lebenslang, in einer ein Jahr, in einer zehn Tage.
 
@@ -67,5 +67,5 @@ Damit beide Fälle dieselben Beweise benutzen, wurde `Params.Valid` in `Params.B
 
 ## 6. Schwache Stellen
 
-1. Ob Lean dasselbe sagt wie Abschnitt 1, hat noch keine andere Sitzung geprüft.
-2. Abschnitt 2 stützt sich auf frühere Berichte im Repo (`literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md`, `pruefungen/pr-123.md`), das Original wurde für diesen Text nicht noch einmal gelesen.
+1. Abschnitt 2 stützte sich auf frühere Berichte im Repo (`literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md`, `pruefungen/pr-123.md`). Die Prüfung hat das Original (Abschnitt 5.1, Theorem 14) nachgelesen und die Wiedergabe bestätigt.
+2. Das Beispiel `ringLifelong` braucht den dritten Fall „δ = 0“ nicht, siehe Abschnitt 1. Ein Beispiel, das ihn braucht, steht im Prüfbericht.

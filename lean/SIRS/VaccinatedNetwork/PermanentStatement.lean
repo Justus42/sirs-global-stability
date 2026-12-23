@@ -14,7 +14,8 @@ births, `μ i > 0`. The simplest form is `LifelongThresholdTheorem`: every city 
   `κ i ≤ γ i`  or  `δ i + ν i ≤ γ i`  or  `δ i = 0`.
 
 Different cities may satisfy different conditions. `CoveredLifelongTheorem` has the weaker condition
-`Params.CondA`, which holds automatically if `δ i = 0` and `γ i < κ i` (`Params.Basic.condA_of_zero`).
+`Params.CondA`, which holds automatically if `δ i = 0` and `γ i < κ i` (`Params.Basic.condA_of_zero`). The
+theorem without any of these conditions is stated in `SIRS/VaccinatedNetwork/GeneralStatement.lean`.
 
 All statements are proved in `SIRS/VaccinatedNetwork/PermanentMain.lean`.
 -/

@@ -18,8 +18,8 @@ The simplest form is `SimpleThresholdTheorem`: every city satisfies
 
 that is, the first stage does not recover faster than the second one, or loss of immunity and vaccination
 together are not faster than recovery from the second stage. Different cities may satisfy different
-conditions. Each city may have its own rates. For `γ i < κ i` and `γ i < δ i + ν i` outside
-`Params.CondA` the question stays open.
+conditions. Each city may have its own rates. The theorem for all rates is stated in
+`SIRS/VaccinatedNetwork/GeneralStatement.lean`.
 
 All statements are proved in `SIRS/VaccinatedNetwork/CoveredMain.lean`.
 -/

@@ -155,7 +155,7 @@ theorem exists_modes : ∃ p₁ p₂ k₁ k₂ j₁ j₂, C.Modes p₁ p₂ k₁
     ring
 
 /-- **The weights.** `R` stands for `x₀ / x*`; the function `Lag.store` is used with a bound `ρ` for
-`x / x*` that is larger than `R`, except for `ν = 0`, where `ρ = R`. The hypothesis `h` is condition (a). -/
+`x / x*` that is larger than `R`, except for `ν = 0`, where `ρ = R`. The hypothesis `h` is `Params.CondA`. -/
 theorem exists_lag {R : ℝ} (hR : 1 < R)
     (h : C.δ * (C.κ - C.ν) ≤ C.Γ * (C.ν + C.δ) ∨
       C.ν ≤ C.g ∧ C.δ * (C.κ - C.ν) ≤ (C.g - C.ν) * (C.α + C.κ - C.ν)) :

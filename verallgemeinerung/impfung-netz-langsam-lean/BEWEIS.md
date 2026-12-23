@@ -19,7 +19,7 @@ Außerdem (`HasSolutions`): Zu jedem erlaubten Start gibt es genau einen Verlauf
 
 (e'') aus [S] ist ein Sonderfall von (e) (`condE_of_condE''`).
 
-**Seitdem gibt es einen stärkeren Satz mit einfacheren Bedingungen**, der diesen enthält: `impfung-netz-einfach-lean/BEWEIS.md`.
+**Seitdem gibt es stärkere Sätze:** mit einfacheren Bedingungen `impfung-netz-einfach-lean/BEWEIS.md`, ganz ohne Bedingung an die Raten `impfung-netz-alle-raten-lean/BEWEIS.md`.
 
 **Nicht enthalten:** R0 ≤ 1, die älteren Bedingungen aus `impfung-netz/SATZ.md`, die [S] ebenfalls zulässt, und geimpfte Neugeborene.
 
