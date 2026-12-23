@@ -1,0 +1,19 @@
+cities with mu_S <= 2 min(mu_I, mu_R) but nu > 2 gamma and mu_R > mu_I that violate (Z): 12078
+example: tau = 1, (a - tau nu)/q1 = 2 ; W = 101/20 ; (B) means delta z* < 2 muS x*: False 0.7960199004975125 0.008
+identity / fact: random rational points, all true?
+tau solves the quadratic                                            1500  True
+q1 = muI + gamma(1-tau) = muR + delta(1-1/tau); q1+q2, q1 q2        1500  True
+(K) <=> k <= 1 (the two differences are equal)                      1500  True
+sign of tau-1 is the sign of muI-muR                                1500  True
+Y = P*/T, y0 = 1-(nu/gamma)g_x in (0,1]                             1500  True
+muS/q1 = T(Y+kappa); lower end is -(1-1/k)y0                        1500  True
+theta >= 4 eps/(1-eps)^2                                            1500  True
+a x*/D as in (4)                                                    1500  True
+omega and u equations (1)                                           1500  True
+(4) = loss computed from the model                                  1500  True
+control: 1 % error in D noticed                                     1500  True
+(6),(7)                                                             1000  True
+control for (7) noticed                                             1000  True
+3(a): reduction to g = 0                                             500  True
+3(a): new city in range (3)                                          500  True
+corollary: simple version implies (Z)                              19933  True
