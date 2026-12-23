@@ -3,6 +3,8 @@
 Stand 23.12.2026, Claude Opus 5.6. Kein Prüfurteil. „Nicht gefunden“ heißt nicht „neu“.
 Beantwortet die Fragen aus `2026-12-22_gruppengroesse.md`, Abschnitt 6, Nummer 1, und aus `2026-12-22_ohne-ordnung.md` (Pull Request 104), Abschnitt 5, Nummer 1. Wo diese Notizen abweichen, gilt für die beiden Arbeiten der Text hier.
 Verglichen mit `verallgemeinerung/gruppengroesse/SATZ.md` (auf `main`) und `verallgemeinerung/ohne-ordnung/SATZ.md` im Stand `633bc68` (Pull Request 102). Status beider Texte: behauptet.
+**Gegenlese:** Eine andere Sitzung (gleiches Modell) hat den Stand `8ae0ba9` geprüft und bestanden, Bericht `pruefungen/pr-111.md` (Pull Request 112). Die fünf kleinen Befunde sind danach eingearbeitet.
+`ohne-ordnung/SATZ.md` und `2026-12-22_ohne-ordnung.md` liegen erst nach dem Merge von Pull Request 102 und 104 auf `main`.
 
 Zeichen: [V] Volltext gelesen, [Z] nur aus anderen Arbeiten bekannt, [E] eigene, ungeprüfte Überlegung oder Rechnung. Beide PDFs hat Justus beigesteuert, sie liegen nicht im Repo. Die Beweise dort habe ich gelesen, aber nicht nachgerechnet.
 
@@ -19,7 +21,7 @@ Zeichen: [V] Volltext gelesen, [Z] nur aus anderen Arbeiten bekannt, [E] eigene,
 | Ohne Ordnung, Satz 1 bis 3 auf Netzen | **Nein.** Thieme und van den Driessche behandeln eine Bevölkerung und setzen die Ordnung μS ≤ μI, μS ≤ μR voraus |
 | Methode dort (Passivität) | **Der Kern ist bekannt.** Theorem 3.1 bei Thieme und van den Driessche ist dieselbe Art Bedingung, für eine Bevölkerung |
 
-**Nebenbei gefunden [E], wichtig für Pull Request 102:** Mit der älteren Methode scheint für **eine** Stadt bei R0 > 1 die volle Aussage ohne (K), ohne (B) und ohne Schranke an die Impfung zu folgen. Der kurze Beweis steht in Abschnitt 4 und ist von niemandem geprüft.
+**Nebenbei gefunden [E], wichtig für Pull Request 102:** Mit der älteren Methode scheint für **eine** Stadt bei R0 > 1 die volle Aussage ohne (K), ohne (B) und ohne Schranke an die Impfung zu folgen. Der kurze Beweis steht in Abschnitt 4. Status: **behauptet**, von einer anderen Sitzung geprüft.
 
 ## 2. Huang, Cooke, Castillo-Chavez [V]
 
@@ -85,11 +87,18 @@ Nicht enthalten ist in der Arbeit also alles, was mehrere Städte, Sättigung, I
 
 Die Angaben zu dieser Arbeit in `immunstufen/SATZ.md`, `todesfaelle-anteil/SATZ.md` und `palomar/EXPLAINER.md` (Theorem 5.1 und 6.1, eine Bevölkerung, mit Geburten) passen zum Text.
 
-## 4. Eine Stadt ohne jede Ordnung [E], ungeprüft
+## 4. Eine Stadt ohne jede Ordnung
 
-Bezeichnungen aus Pull Request 102: a = μS + ν, r = γ + μI, e = δ + μR, L = re − γδ > 0, M = ae − δν > 0. Eine offene Stadt, alle Sterberaten beliebig positiv, ν ≥ 0, F = W g(y). Von g wird gebraucht: positiv für y > 0, lokal Lipschitz, g(y) ≤ y, und q(y) = y/g(y) fällt nicht. Es sei R0 > 1 und (x\*, y\*, z\*) das endemische Gleichgewicht.
+Status: **behauptet**. Beweis von Hand, nicht in Lean, von einer anderen Sitzung des gleichen Modells am Stand `8ae0ba9` geprüft und bestanden (`pruefungen/pr-111.md`). Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
+
+Bezeichnungen aus Pull Request 102: a = μS + ν, r = γ + μI, e = δ + μR, L = re − γδ > 0, M = ae − δν > 0. Eine offene Stadt, alle Sterberaten beliebig positiv, ν ≥ 0, F = W g(y). Von g wird gebraucht: positiv für y > 0, lokal Lipschitz, g(y) ≤ y, q(y) = y/g(y) fällt nicht, und **g(y)/y geht für y → 0 gegen 1**. Es sei R0 = W x0/r > 1 mit x0 = μS e/M.
+
+**Gleichgewicht.** Es gibt genau ein endemisches Gleichgewicht (x\*, y\*, z\*). Denn im Gleichgewicht ist x = x0 − (L/M)y und W(x0 − (L/M)y) = r q(y). Links fällt die Seite bis 0, rechts fällt sie nicht und beginnt bei r. Für y → 0 ist links größer, genau weil R0 > 1 ist.
+Ohne „g(y)/y gegen 1“ stimmt das nicht: Bei g(y) = y/2, allen Raten 1, ν = 0 und W = 3 wäre W x0/r = 3/2, ein Gleichgewicht bräuchte aber x = 4/3 > x0 = 1.
 
 **Behauptung.** Jede Lösung mit y(0) > 0 läuft ins endemische Gleichgewicht, und dieses ist stabil. (K) und (B) werden nicht gebraucht.
+
+**Vorab.** Die Lösungen sind beschränkt: Für N = x + y + z ist N' = μS − μS x − μI y − μR z ≤ μS − min(μS, μI, μR) N. Und y(t) > 0 für alle t, weil y' ≥ −r y ist.
 
 **Schritt 1, Filter von y nach −x.** Addiert man die Gleichungen für x und y, fällt die Ansteckung heraus:
 
@@ -125,22 +134,25 @@ Integriert und mit ỹθ ≤ (c/2)ỹ² + θ²/(2c):
 V(y(T)) + (Wc/2) ∫₀ᵀ ỹ² dt ≤ V(y(0)) + (W/2c) ∫₀^∞ θ² dt .
 ```
 
-**Schluss.** Die Lösungen sind beschränkt, also ist ỹ gleichmäßig stetig. Das Integral von ỹ² ist endlich, also geht ỹ → 0, und mit dem Filter aus Schritt 1 gehen auch x̃ und z̃ → 0. Für die Stabilität: Die rechte Seite ist klein, wenn der Start nahe am Gleichgewicht liegt. ∎
+**Schluss.** Die Lösungen sind beschränkt, also ist auch y' beschränkt und ỹ gleichmäßig stetig. Das Integral von ỹ² ist endlich, also geht ỹ → 0, und mit dem Filter aus Schritt 1 gehen auch x̃ und z̃ → 0. 
+**Stabilität.** Liegt der Start nahe am Gleichgewicht, ist die rechte Seite klein, also bleibt V(y(t)) klein. V fällt links von y\* und steigt rechts davon, also bleibt auch ỹ klein. Nach Schritt 1 sind x̃ + ỹ und z̃ die Antwort eines stabilen linearen Systems auf ỹ und den Start, also bleiben auch x̃ und z̃ klein. ∎
 
-**Numerische Kontrolle.** 300 zufällige Sätze von Raten, jede zwischen 0,01 und 10, ohne Ordnung, zur Hälfte mit Impfung und mit g(y) = y/(1 + sy), R0 zwischen 1,1 und 51: alle Verläufe endeten im endemischen Gleichgewicht (größte relative Abweichung 3·10⁻¹⁰). Das ist ein Hinweis, kein Beleg. Das Programm liegt nicht im Repo.
+**Numerische Kontrolle.** 300 zufällige Sätze von Raten, jede zwischen 0,01 und 10, ohne Ordnung, zur Hälfte mit Impfung und mit g(y) = y/(1 + sy), R0 zwischen 1,1 und 51: alle Verläufe endeten im endemischen Gleichgewicht (größte relative Abweichung 3·10⁻¹⁰). Das Programm liegt nicht im Repo. Die Gegenlese hat mit eigenen Programmen 4500 weitere Städte gerechnet (`pruefungen/code/pr-111/`), auch mit Knicken in g, ohne Abweichung. Das sind Hinweise, keine Belege.
 
 **Was das bedeuten würde.**
 
-- Für eine Stadt wäre die in Pull Request 102 offene Zeile „R0 > 1, (K) und (B) verletzt“ mit Ja beantwortet. Tang, Teng, Abdurahman 2017 brauchen für die Impfung noch eine Schranke.
+- Für eine Stadt wäre die in Pull Request 102 offene Zeile „R0 > 1, (K) und (B) verletzt“ mit Ja beantwortet.
+- **Ein Teil davon ist schon bekannt.** Tang, Teng, Abdurahman 2017 verlangen ebenfalls **keine Ordnung der Sterberaten** (Corollary 3.1, siehe `2026-12-22_volltexte-li-tang.md`). Für stetig differenzierbares, steigendes g und Impfung unter ihrer Schranke, also immer bei ν = 0, steht die Aussage dort.
+  Darüber hinaus gehen hier nur Impfung oberhalb der Schranke, Knicke in g und fallendes g. Den Fall jeder Impfrate könnte Lahrouz u. a. 2012 enthalten [Z].
 - **Für Netze folgt nichts.** Schritt 3 braucht, dass y' durch die eigene Zahl y getrieben wird. Bei mehreren Städten kommt der Druck von außen dazu, und dann hilft der Filter von y nach −x nicht direkt.
-- Neu wäre daran wenig: Es ist das Verfahren von Stech, Williams, Thieme und van den Driessche, angewandt auf Raten ohne Ordnung und mit Sättigung. Ob das schon jemand aufgeschrieben hat, ist nicht gesucht.
+- Auch die Methode ist nicht neu: Es ist das Verfahren von Stech, Williams, Thieme und van den Driessche, angewandt auf Raten ohne Ordnung und mit Sättigung. Ob das schon jemand aufgeschrieben hat, ist nicht gesucht.
 
 ## 5. Vorschläge für die Texte
 
 Nicht ausgeführt, weil diese Dateien nicht zu meinem Auftrag gehören.
 
 1. **`gruppengroesse/SATZ.md`, Abschnitt 8:** Huang u. a. von [A] auf [V] setzen, „nicht im Volltext gelesen“ gilt nur noch für Dushoff u. a. 1998. Einfügen: Sie zeigen zwei Gleichgewichte knapp unter R0 = 1, bei R0 > 1 nur die Existenz, und keine Wellen in ihrem Mehrgruppenmodell. Der Vorbehalt, W könne dort stehen, entfällt.
-2. **`ohne-ordnung/SATZ.md` (Pull Request 102):** Beim „Trick“ Thieme und van den Driessche 1999 als Vorläufer für eine Bevölkerung nennen. Abschnitt 4 hier unabhängig prüfen lassen und danach dort als Satz für eine Stadt aufnehmen.
+2. **`ohne-ordnung/SATZ.md` (Pull Request 102):** Beim „Trick“ Thieme und van den Driessche 1999 als Vorläufer für eine Bevölkerung nennen. Abschnitt 4 hier dort als Satz für eine Stadt aufnehmen, mit Tang u. a. 2017 als Vorläufer.
 3. **Pull Request 104** kann bleiben, wie er ist. Die Zeilen zu Thieme und van den Driessche ([Z]) sind durch Abschnitt 3 hier überholt.
 
 ## 6. Was weiter offen ist

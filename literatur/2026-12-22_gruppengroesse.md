@@ -15,8 +15,8 @@ Zeichen: [V] Volltext gelesen, [T] Teile gelesen, [A] nur Abstract, Referat oder
 |---|---|---|
 | Mehrere endemische Gleichgewichte durch Todesfälle, Mischung nur nach Gruppengröße (Beispiele B und T) | **Ja, im Grundsatz seit 1989**, für HIV-Modelle mit mehreren Gruppen | [A] |
 | Bleiben der Krankheit bei R0 < 1, samt Mechanismus (Beispiel B) | **Ja, im Grundsatz**, Dushoff u. a. 1998 | [A], [Z] |
-| Drei endemische Gleichgewichte bei R0 > 1, zwei stabil (Beispiel T) | **Nicht gefunden.** Huang u. a. zeigen zwei Gleichgewichte knapp unter R0 = 1, für R0 > 1 nur mindestens eines | [V] |
-| R0 > 1, ein **einziges** endemisches Gleichgewicht, und das ist instabil (Beispiel W) | **Nicht gefunden.** Steht nicht in Huang u. a. | [V] |
+| Drei endemische Gleichgewichte bei R0 > 1, zwei stabil (Beispiel T) | **Nicht gefunden.** Der Bericht von Huang u. a. zeigt zwei Gleichgewichte knapp unter R0 = 1, für R0 > 1 nur mindestens eines | [V] für den Bericht |
+| R0 > 1, ein **einziges** endemisches Gleichgewicht, und das ist instabil (Beispiel W) | **Nicht gefunden.** Steht nicht im Bericht von Huang u. a., die Druckfassung von 1992 ist nicht gelesen | [V] für den Bericht |
 | Dauerhafte Wellen durch Todesfälle, mehrere Gruppen, ohne Verzögerung (Beispiel W, Hopf) | **Für dieses Modell nicht gefunden.** Dass Todesfälle ohne Zeitverzögerung Wellen erzeugen können, ist in einem Modell mit einer Gruppe bekannt | [A] |
 | Ohne Todesfälle volle Schwelle, auch wenn die Gruppengrößen erst gegen ihren Grenzwert laufen (Satz 1) | **Nicht gefunden.** Der Schritt vom Grenzsystem zum vollen Modell ist ein Standardverfahren | Abschnitt 4 |
 | Kleine Todesraten (Satz 3), Bedingung je Gruppe (Satz 4) | Nicht gefunden, aber auch nicht eigens gesucht | Lücke |
