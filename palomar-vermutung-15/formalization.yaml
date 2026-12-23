@@ -6,8 +6,8 @@ version: "v0.4"
 project:
   name: "Global stability of the SAIRS epidemic model with vaccination: Conjecture 15 of Ottaviano, Sensi and Sottile"
   description: >-
-    Does an epidemic always settle at one level if infected people pass through two infectious stages, are vaccinated or
-    recover, and can lose their immunity again? Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured this for
+    Does an epidemic always settle at one level if the infection has two infectious stages, people may be vaccinated, and
+    immunity may fade? Ottaviano, Sensi and Sottile (arXiv:2109.05122, 2021) conjectured this for
     their SAIRS model of one population with vaccination (Conjecture 15). We prove it in Lean 4 with Mathlib, for
     alpha > 0, delta_I + mu > 0 and all other rates nonnegative. The paper names no signs for the rates.
 
@@ -17,9 +17,10 @@ project:
     A' = (beta_A A + beta_I I) S - (alpha + delta_A + mu) A,
     I' = alpha A - (delta_I + mu) I,
     R' = delta_A A + delta_I I + nu S - (gamma + mu) R.
-    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. For alpha = 0
-    there is no equilibrium with I > 0, and for delta_I + mu = 0 the formula for R0 divides by zero. The basic reproduction number is
+    Here gamma is the rate at which immunity is lost, nu the vaccination rate and mu the birth and death rate. The basic reproduction number is
     R0 = (beta_A + alpha beta_I / (delta_I + mu)) (gamma + mu) / ((alpha + delta_A + mu) (nu + gamma + mu)).
+    For alpha = 0 there is no equilibrium with I > 0, and for delta_I + mu = 0 this formula divides by zero, so these two
+    assumptions exclude nothing that the conjecture is about.
 
     Every start with nonnegative fractions has a unique solution for all t >= 0, and its fractions stay nonnegative. If
     R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution that starts with
