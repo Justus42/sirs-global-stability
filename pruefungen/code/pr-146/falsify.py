@@ -8,8 +8,8 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-lean = Path(sys.argv[1]).resolve(); F = lean/'SIRS/Unordered/Counterexample/Certificate'; HEX = re.compile(r'0x[0-9a-f]+')
-P = 'public import SIRS.Unordered.Counterexample.Certificate.'
+lean = Path(sys.argv[1]).resolve(); F = lean/'SIRS/Unordered/Counterexample/CertificateData'; HEX = re.compile(r'0x[0-9a-f]+')
+P = 'public import SIRS.Unordered.Counterexample.CertificateData.'
 
 
 def body(name): t = (F/f'{name}.lean').read_text(); return t[t.index('@[expose] public section')+len('@[expose] public section'):]

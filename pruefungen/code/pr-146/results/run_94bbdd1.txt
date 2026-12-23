@@ -1,0 +1,59 @@
+'SIRS.Unified.Unordered.Counterexample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.written_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.Unified.Unordered.Reviewer.both_conditions_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.Unified.Unordered.Counterexample.counterexample : SIRS.Unified.Unordered.CounterexampleStatement
+def SIRS.Unified.Unordered.CounterexampleStatement : Prop :=
+∃ n P,
+  SIRS.Unified.Unordered.Valid P ∧
+    (∀ (i : Fin n), 0 < P.μS i) ∧
+      (∀ (i : Fin n), P.ν i = 0) ∧
+        (∀ (i j : Fin n) (y : ℝ), P.g i j y = y) ∧
+          1 < P.R0 ∧
+            ∃ u,
+              SIRS.Solves P.field u ∧
+                u 0 ∈ P.admissible ∧
+                  u 0 ∈ SIRS.Unified.infected (Fin n) ∧ ∀ (e : SIRS.Unified.State (Fin n)), ¬Tendsto u atTop (𝓝 e)
+tau - 1 = 4.6786097704345044e-05
+defect z 1.68e-16, q 3.73e-16 (allowed 1e-13)
+close 7.12e-20 (allowed 4e-15)
+sampled range z 0.0817 1.5072, q 0.9515 1.0653
+s=1/8: wave in Lean data against own integration 2.8e-12, derivative 1.5e-08
+s=2/8: wave in Lean data against own integration 4.6e-12, derivative 1.7e-08
+s=3/8: wave in Lean data against own integration 7.9e-12, derivative 1.9e-08
+s=4/8: wave in Lean data against own integration 1.6e-12, derivative 1.2e-08
+s=5/8: wave in Lean data against own integration 5.0e-11, derivative 9.7e-09
+s=6/8: wave in Lean data against own integration 4.9e-11, derivative 8.4e-09
+s=7/8: wave in Lean data against own integration 3.8e-11, derivative 8.5e-09
+s=8/8: wave in Lean data against own integration 1.4e-10, derivative 1.2e-08
+at the ends of the pieces: max row sum of V 2.498 (2.6), speed 1.428 (1.5), rate 1.536 (1.6)
+data: |A| 2749.8 (3600), |1 - A M| 0.0165 (0.2)
+own derivative: |A| 2749.8 (3600), |1 - A M| 0.0165 (0.2)
+not_const: max z/min z = 18.365 at 64 197
+start 1: on 200 points a solution with tau - 1 = -4.518340e-02, range of log z 3.0667
+start 35: on 200 points a solution with tau - 1 = 1.033998e-03, range of log z 2.9108
+start 47: on 200 points a solution with tau - 1 = -4.816187e-02, range of log z 3.0802
+start 55: on 200 points a solution with tau - 1 = -4.966045e-02, range of log z 3.0768
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 1.4e-12, step 9.3e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558135e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01
+  N=1600 Newton 0: residual 7.8e-11, step 9.4e-07, tau - 1 = 4.6786097795e-05
+  N=1600 Newton 1: residual 1.6e-12, step 9.4e-13, tau - 1 = 4.6786097799e-05
+tau - 1 own 4.678609779862e-05, Lean 4.678609770425e-05 | tail of the Fourier series 6e-17 | largest distance of log z, log q to the Lean start after the best shift: 4.6e-11
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 2.1e-12, step 8.2e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558124e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01
+  N=1600 Newton 0: residual 2.5e-09, step 5.2e-06, tau - 1 = -4.4169655581e-02
+  N=1600 Newton 1: residual 1.6e-12, step 7.9e-12, tau - 1 = -4.4169655581e-02
+tau - 1 own -4.416965558126e-02, Lean 4.678609770425e-05 | tail of the Fourier series 3e-16 | largest distance of log z, log q to the Lean start after the best shift: 1.4e-01
+ok, accepted: nothing changed
+ok, accepted: nothing changed
+ok, accepted: nothing changed
+ok, rejected: piece 0: z of pair 13, constant term, by 2^-45
+ok, rejected: piece 4: q of pair 199, coefficient of t^2, by 2^-45
+ok, rejected: piece 7: coefficient 1/(qz) of pair 0 by 2^-26
+ok, rejected: piece 2: z of pairs 50 and 51 exchanged
+ok, rejected: piece 6: derivative at the end, pair 150, by 2^-36 (last digit)
+ok, rejected: last column of the inverse, entry 200, by 2^4
+ok, rejected: last column of the inverse replaced by 0
+ok, rejected: inverse: two columns exchanged
