@@ -1,0 +1,28 @@
+(2) h(j/e) - w(j/e-1) + (g/r) w T >= h(1+theta T)                              tested  3000000 violated       0  ok
+    control: g/r = theta/2                                                     tested  3000000 violated  506425  ok
+(3) beta f + h(1+theta t) >= ln(1 + beta N)                                    tested  3000000 violated       0  ok
+    control: theta = a*/2                                                      tested  3000000 violated   96603  ok
+c = 1, u <= 0: zeta/s - 1 + ln s >= ln zeta                                    tested  3000000 violated       0  ok
+n q <= zeta                                                                    tested  3000000 violated       0  ok
+K >= k >= g                                                                    tested  3000000 violated       0  ok
+k >= 1/R                                                                       tested  3000000 violated       0  ok
+lemma 4, case -u >= q:  E >= 0                                                 tested  3000000 violated       0  ok
+    (1-c)q + ln(1 - (1-c)q + b K q^2) >= 0                                     tested  3000000 violated       0  ok
+lemma 4, case 0 <= -u <= q:  G B >= zeta                                       tested  3000000 violated       0  ok
+    G >= 1 - X + n g q w                                                       tested  3000000 violated       0  ok
+    B >= zeta + X + n e (e - g q)                                              tested  3000000 violated       0  ok
+    q - X >= g q w                                                             tested  3000000 violated       0  ok
+    result: (1-X+ngqw)(zeta+X+ne(e-gq)) >= zeta                                tested  3000000 violated       0  ok
+    d <= q(1-w)                                                                tested  1675473 violated       0  ok
+    d <= w(2 - 1/q)                                                            tested  1675473 violated       0  ok
+    control: K = 0                                                             tested  3000000 violated 2116467  ok
+lemma 4, case u > 0:  G B > zeta                                               tested  2554642 violated       0  ok
+    g q s + n u e >= g q + b q u/R                                             tested  3000000 violated       0  ok
+s^2 h(1/s) >= u^2/2 for s >= 1                                                 tested  3000000 violated       0  ok
+0 <= K1                                                                        tested  3000000 violated       0  ok
+K1 <= b P/R                                                                    tested  3000000 violated       0  ok
+nu <= 1, u > 0: quadratic part                                                 tested  3000000 violated       0  ok
+nu <= 1, u < 0: loss                                                           tested  3000000 violated       0  ok
+nu >= 1: t <= 1                                                                tested  3000000 violated       0  ok
+nu >= 1, u > 0: quadratic part                                                 tested  3000000 violated       0  ok
+    control: a tenth of the slope                                              tested  3000000 violated  316243  ok

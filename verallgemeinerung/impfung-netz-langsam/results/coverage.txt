@@ -1,0 +1,6 @@
+rates e^-1.5..e^1.5: known before 0.642, (d) 0.450, together 0.671;  immunity longer than infection: before 0.956, together 0.996
+rates e^-3..e^3: known before 0.676, (d) 0.464, together 0.692;  immunity longer than infection: before 0.970, together 0.998
+rates e^-5..e^5: known before 0.700, (d) 0.471, together 0.710;  immunity longer than infection: before 0.981, together 0.999
+example: latency 5 d, infectious 7 d, immunity 365 d
+  1/Gamma = 12.0 d; (d) for every nu needs immunity >= 12.0 d
+example: latency 5 d, infectious 1 d: 1/Gamma = 6.0 d; needs immunity >= 30.0 d
