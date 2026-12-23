@@ -1,0 +1,6 @@
+K 12 Ks 5: 166 columns, largest ratio true column / bound = 1.000000000000 (must be <= 1), smallest on the rows |i| <= K 0.000000000 (must be about 1); relative slack of the residual column ['2.7e-13', '5.2e-14', '6.7e-14', '5.4e-14']
+Traceback (most recent call last):
+  File "/home/user/sirs-global-stability/pruefungen/code/pr-135/test_kernel.py", line 103, in <module>
+    assert worst <= 1 and low > 1-1e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

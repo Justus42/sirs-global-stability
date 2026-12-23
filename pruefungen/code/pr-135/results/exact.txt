@@ -1,0 +1,4 @@
+all rates positive, equilibrium exact, one cycle through 400 cities, R0^2 = 5.6940e+39
+M muS 1.0e+20, q1 3.99e-19: (K) False, (Z) False, (B) False   [F* 1.253e+38 against muS(1+1/x*) 2.0e+20]
+C muS 1.0e-40, q1 1.0: (K) True, (Z) True, (B) False   [F* 0.5694 against muS(1+1/x*) 0.5694]
+identities (4), u - zeta, y, rho2, forcing G and a v = 1: exact
