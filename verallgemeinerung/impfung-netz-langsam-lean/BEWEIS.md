@@ -1,6 +1,6 @@
 # Vermutung 15 für Städtenetze unter Bedingungen: der Beweis, wie er in Lean steht
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an, eine zweite Sitzung hat bisher nur die Zielaussage geprüft, nicht den Beweis, kein Mathematiker hat ihn gelesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), hier **[S]**. Bezeichnungen von dort. Der Probelauf davor: `BERICHT.md`.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status der beiden Hauptsätze: **geprüft** nach Abschnitt 4 des Protokolls, am Stand `66c0c87` (`pruefungen/pr-160.md`, Zielaussage `pruefungen/pr-158.md`). Der Prüfer war eine andere Sitzung desselben KI-Modells. Kein Mathematiker hat den Beweis gelesen. Grundlage ist der Handbeweis `verallgemeinerung/impfung-netz-langsam/SATZ.md` (Pull Request 153, Stand `2d18d75`), hier **[S]**. Bezeichnungen von dort. Der Probelauf davor: `BERICHT.md`.
 
 ## 1. Was bewiesen ist
 
@@ -127,5 +127,6 @@ Aus dem Probelauf, unverändert: `Statement`, `Storage`, `Deficit`, `City`, `Con
 ## 10. Geprüft und nicht geprüft
 
 - `lake build SIRS` läuft durch. Quelltextprüfung bestanden. `AxiomAudit.lean` über alle Module von `SIRS`: nur propext, Classical.choice, Quot.sound. `leanchecker` nimmt alle dreizehn Dateien dieses Ordners an. Kein `sorry`.
-- Ob die Zielaussage dem Handbeweis entspricht, prüft Lean nicht. Eine andere Sitzung hat sie am Stand `226adb1` verglichen (`pruefungen/pr-158.md`). Der Beweis selbst (die sechs neuen Dateien ohne `Mixed.lean`) und dieser Text sind noch von niemand anderem gelesen.
-- Neuheit: hier nicht untersucht, siehe den Literaturbericht in Pull Request 157.
+- Ob die Zielaussage dem Handbeweis entspricht, prüft Lean nicht. Eine andere Sitzung hat sie am Stand `226adb1` verglichen (`pruefungen/pr-158.md`) und am Stand `66c0c87` den Beweis und diesen Text geprüft: bestanden, nur kleine Textbefunde (`pruefungen/pr-160.md`). Beide GitHub-Prüfungen sind an diesem Stand grün.
+- **`Mixed.lean` ist nicht unabhängig gelesen.** Die Datei stammt bis auf Namen, Kommentare und den Schlusssatz vom Prüfer selbst. Lean nimmt sie an. Die beiden Hauptsätze benutzen sie nicht.
+- Neuheit: hier nicht untersucht, siehe `literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md`.
