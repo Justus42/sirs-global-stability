@@ -1,5 +1,5 @@
 """V' <= 0 on whole networks in the original rates (births included), all cities with kappa > gamma, delta > 0,
-nu <= Gamma and delta(kappa-nu) > (gamma-nu)(alpha+kappa-nu), and simulations.
+nu < kappa and delta(kappa-nu) > (gamma-nu)(alpha+kappa-nu), and simulations.
 
 V' is computed from the gradient of V and the model, not from the proof.  Usage: network.py SEED
 """
@@ -17,7 +17,7 @@ def rates(rng, n, L):
         al, ga, de = np.exp(rng.uniform(-L, L, 3))
         ka = ga * (1 + np.exp(rng.uniform(-L, L)))
         G = (al + ka) * ga / (al + ga)
-        nu = G * rng.choice([0, 1, rng.random(), np.exp(-rng.uniform(0, L))], p=[0.1, 0.1, 0.4, 0.4])
+        nu = rng.choice([0, G, G * rng.random(), G + (ka - G) * rng.random(), ka * (1 - np.exp(-rng.uniform(0, L)))], p=[0.05, 0.05, 0.3, 0.4, 0.2])
         if de * (ka - nu) > (1 + 1e-6) * (ga - nu) * (al + ka - nu):
             out.append((al, ga, de, ka, nu, G))
     return np.array(out).T
@@ -48,7 +48,7 @@ def storage(c):
     H, P = (nu + de) / (1 + de), 1 / c["x"] - 1
     l = 1 / (H * P)
     b, Del = 1 + nu * l, ka - nu
-    c0 = (ka - 1) / (Del * l)
+    c0, th = (ka - 1) / (Del * l), nu * l / b
     lo, hi = np.zeros(c["n"]), m / (de * Del)
 
     def at(eta):
@@ -58,10 +58,10 @@ def storage(c):
     for _ in range(100):
         mid = (lo + hi) / 2
         g, be, _E = at(mid)
-        big = g * np.maximum(1, be) > 1
+        big = np.where(be >= 1, g * be, g * (1 + th * be) / (1 + th)) > 1
         lo, hi = np.where(big, mid, lo), np.where(big, hi, mid)
     g, be, E0 = at(lo)
-    return dict(l=l, b=b, eta=lo, beta=be, c0=c0, k1=b * b / (de * Del * l), k2=de * Del / (m * E0), dd=de)
+    return dict(l=l, b=b, eta=lo, beta=be, c0=c0, k1=b * b / (de * Del * l), k2=(1 + th * be) * de * Del / (m * E0), dd=de, th=th)
 
 
 def weights(c):
@@ -97,8 +97,10 @@ def vdot(c, w, X, change=None):
     M = d - c["c0"] * (v - 1 - c["eta"] * de * Q)
     dZ = dy / c["y"] - c["eta"] * de * dQ
     chi2 = np.where(zeta >= 1, 1 / zeta, (1 - 0.5 * np.log(zeta)) ** 2)
-    dS1 = c["k1"] * (1 - chi2) / q * dzeta
+    dS1 = c["k1"] * (c["th"] * (1 - 1 / zeta) + (1 - c["th"]) * (1 - chi2)) / q * dzeta
     dS2 = c["k2"] * (d / M - 1) * dZ
+    if change == "without 1 + theta beta":
+        dS2 = dS2 / (1 + c["th"] * c["beta"])
     if change == "without S1":
         dS1 = 0 * dS1
     if change == "without S2":
@@ -109,7 +111,7 @@ def vdot(c, w, X, change=None):
 
 seed = int(sys.argv[1])
 rng = np.random.default_rng(seed)
-for change in (None, "without S1", "without S2"):
+for change in (None, "without S1", "without S2", "without 1 + theta beta"):
     tested = bad = nets = 0
     worst, gap = 1, 9
     for k in range(400):
@@ -127,7 +129,7 @@ for change in (None, "without S1", "without S2"):
                 worst = min(worst, -f / scale)
                 hit |= f > 1e-9 * scale
         nets += hit
-    print(f"V' on 400 networks {change or 'as in SATZ.md':14s} states {tested}  networks with V' > 0: {nets}  min -V'/scale {worst:.1e}  min(M - s) {gap:.1e}", flush=True)
+    print(f"V' on 400 networks {change or 'as in SATZ.md':24s} states {tested}  networks with V' > 0: {nets}  min -V'/scale {worst:.1e}  min(M - s) {gap:.1e}", flush=True)
 far = 0
 for k in range(60):
     c = network(rng, rng.integers(1, 5), 1.5)

@@ -11,6 +11,7 @@ G beta at eta = 0 is (ka+de)/(nu+de): True
 Del E0(eta1) = de(ka-nu) - (ga-nu)(r-nu): True
 Z' at eta1 is -m(1-nu)/Del Z if E0(eta1) = 0: True
 h(1/s) + (u/s) D = b[h(zeta/s) - h(zeta)] + n h(s): True
+theta - (1 + theta beta) g1 = ell (nu+de) Del/(lambda b E0): True
 beta <= 1 form in M: True
 beta <= 1 value at M = s: True
 beta >= 1 form in M: True
@@ -22,3 +23,8 @@ beta = 0 square: True
 antiderivative of 1 - chi^2: True True
 antiderivative of (d/M - 1)/c0 is -(d/c0) h(M/d): True
 tangent at 0.54, values at 0.54 and 1: 0.0081660424 0.0038817763 slope -0.0093136219
+beta <= 1 split of the bracket of W: True
+  Phi: True True
+beta >= 1 split of the bracket of W: True
+  Phi: True
+  (y-1)^2 (2y+1-k)/(y^2+k): True

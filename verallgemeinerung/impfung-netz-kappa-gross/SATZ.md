@@ -1,48 +1,44 @@
-# Zwei Infektionsstadien mit Impfung auf mehreren Städten: κ > γ, solange nicht schneller geimpft wird, als die Infektion abläuft
+# Zwei Infektionsstadien mit Impfung auf mehreren Städten: der Fall κ > γ, und damit alle Raten
 
 Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von niemandem sonst gelesen. Neuheit: **unbekannt**, nicht neu gesucht.
 Vorgänger: **[A]** = `verallgemeinerung/impfung-netz-alle-raten/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`.
 
 ## 1. Antwort
 
-Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Stadien (SAIRS) bei R0 > 1 jeder Verlauf mit Infizierten ins Gleichgewicht, für alle Raten? [A] beweist das für κ ≤ γ und für δ = 0. Offen war κ > γ (man genest eher aus dem ersten Stadium) mit nachlassender Immunität.
+Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Stadien (SAIRS) bei R0 > 1 jeder Verlauf mit Infizierten ins Gleichgewicht, für alle Raten?
 
-**Ja, auch für κ > γ, solange ν + μ ≤ Γ ist.** 1/Γ ist die mittlere Dauer der Infektion. Die Bedingung heißt also: Bis zur Impfung (oder zum Tod aus anderer Ursache) vergeht im Mittel mindestens so viel Zeit, wie eine Infektion dauert.
-δ, R0 und die übrigen Raten sind beliebig.
+**Ja, ohne Bedingung an die Raten.** [A] beweist das für κ ≤ γ und für δ = 0. Hier kommt der Rest dazu: κ > γ (man genest eher aus dem ersten Stadium) mit nachlassender Immunität. Je Stadt gilt immer einer dieser Fälle:
 
-Zusammen mit den früheren Sätzen genügt damit je Stadt **eine** dieser Bedingungen:
-
-| Bedingung | Beweis |
+| Fall | Beweis |
 |---|---|
 | κ ≤ γ | [A] |
 | δ = 0 | [A] |
-| **ν + μ ≤ Γ** | κ ≤ γ: [A]. **κ > γ: neu hier**, zum Teil schon in [I], Teil B |
-| κ ≥ γ und δ(κ − ν) ≤ Γ(ν + μ + δ), enthält ν ≥ κ | [N], Zeile (a) |
+| κ > γ, δ > 0, ν ≥ κ | [N], Zeile (a) |
+| κ > γ, δ > 0, ν < κ und δ(κ − ν) < (γ − ν)(α + κ − ν) (dann ist ν < γ) | [I], Teil B |
+| **κ > γ, δ > 0, ν < κ, sonst** | **neu hier** |
 
-**Offen bleibt nur:** κ > γ, Γ < ν + μ und δ(κ − ν) > Γ(ν + μ + δ). Dort müsste schneller geimpft werden, als die Infektion abläuft.
+α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle, Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), 1/Γ ist die mittlere Dauer der Infektion.
 
-α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle, Γ = (γ + μ)(α + κ + μ)/(α + γ + μ).
-
-**Idee.** Nach [I] bleibt je Stadt eine Ungleichung für die Empfänglichen, die Immunen und das zweite Stadium. In passenden Koordinaten hängt sie nur noch von einer Zahl β ab, alle Raten stecken in β. Die Speicherfunktion ist eine Summe von zwei Gliedern vom Typ q − 1 − ln q,
-eines für die Immunen, eines für eine Mischung aus Immunen und zweitem Stadium. In β ist die schlimmste Stelle konkav, also genügen die Enden β = 0, 1, ∞.
+**Idee.** Nach [I] bleibt je Stadt eine Ungleichung für die Empfänglichen, die Immunen und das zweite Stadium. Die Speicherfunktion ist eine Summe von zwei Gliedern, im Wesentlichen vom Typ q − 1 − ln q, eines für die Immunen, eines für eine Mischung aus Immunen und zweitem Stadium.
+In passenden Koordinaten zerfällt die Ungleichung in ein gewichtetes Mittel aus zwei Ungleichungen, die beide nur noch von einer Zahl β abhängen. Die eine (𝒦, Abschnitt 5) gehört zur Stadt ohne Impfung, die andere (Φ, Abschnitt 6) zum Rückfluss durch die Impfung und folgt aus dem Mittelwertsatz.
 
 ## 2. Satz
 
-Modell und Voraussetzungen wie [A], Abschnitt 2 (jede Stadt mit eigenen Raten, α > 0, γ + μ > 0, W^A + W^I irreduzibel, X > 0).
+Modell und Voraussetzungen wie [A], Abschnitt 2: jede Stadt mit eigenen Raten, α > 0, γ + μ > 0, alle übrigen Raten ≥ 0, W^A + W^I irreduzibel, und ohne Infektion gibt es Empfängliche (X > 0).
 
-> **Satz.** Sei R0 > 1, und in jeder Stadt gelte **κ ≤ γ oder δ = 0 oder ν + μ ≤ Γ oder [N], Zeile (a)**. Dann läuft jeder Verlauf, der mit Infizierten startet, in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
+> **Satz.** Sei R0 > 1. Dann läuft jeder Verlauf, der mit Infizierten startet, in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
 
-Verschiedene Städte dürfen verschiedene Fälle erfüllen.
+R0 ≤ 1 ist [I], Teil C (dort für δ > 0 formuliert).
 
-**Aufteilung.** Neu zu zeigen ist nur κ > γ, δ > 0, ν + μ ≤ Γ. Ist dabei ν < γ und δ(κ − ν) < (γ − ν)(α + κ − ν), dann steht die Stadt schon in [I], Teil B. Ab hier gilt also
+**Neu zu zeigen** ist nach der Tabelle nur der Fall (Geburten hier und ab jetzt in κ, γ, ν eingerechnet, das ändert nichts an diesen Ungleichungen)
 
 ```
-κ > γ ,   δ > 0 ,   ν + μ ≤ Γ ,   δ(κ − ν) ≥ (γ − ν)(α + κ − ν) .                                            (0)
+κ > γ ,   δ > 0 ,   ν < κ ,   δ(κ − ν) ≥ (γ − ν)(α + κ − ν) .                                                (0)
 ```
 
 ## 3. Bezeichnungen
 
-Wie [A], Abschnitt 3: Geburten sind in κ, γ, ν eingerechnet. In (0) ändert das nur die dritte Bedingung, sie heißt jetzt ν ≤ Γ. Zeit so, dass Γ = 1, Menge so, dass a* + y* = 1. Dann ist
+Wie [A], Abschnitt 3, mit eingerechneten Geburten. Zeit so, dass Γ = 1, Menge so, dass a* + y* = 1. Dann ist
 
 ```
 r = α + κ ,  m = α + γ = rγ ,  a* = 1/r ,  y* = α/m ,  κa* + γy* = 1 ,   H = (ν+δ)/(1+δ) ,  P = 1/x* − 1 in alten Einheiten ,  ℓ = x* = 1/(HP)
@@ -50,7 +46,7 @@ n = νℓ ,  b = 1 + n ,  s = x/x* ,  u = s − 1 ,  v = y/y* ,  N = a + y = 1 �
 z' = κa + γy + νx − δz = N − 1 + D + λ(N − v) ,       v' = m(N − v) ,        λ := κ − 1 = (κ − γ)y* .              (1)
 ```
 
-Aus κ > γ und κa* + γy* = 1 folgt **γ < 1 < κ**, also λ > 0. Wegen ν ≤ 1 ist auch Δ := κ − ν > 0. Benutzt werden nur Zustände mit a, y ≥ 0, a + y > 0, s > 0 und z > 0.
+Aus κ > γ und κa* + γy* = 1 folgt **γ < 1 < κ**, also λ > 0. Sei Δ := κ − ν > 0. Benutzt werden nur Zustände mit a, y ≥ 0, a + y > 0, s > 0 und z > 0.
 
 **Je Stadt zu zeigen** ist ([A], (2), ohne die Reserve h(j/e) ≥ 0): Es gibt S ≥ 0, Funktion von z und y, mit
 
@@ -60,55 +56,72 @@ F := h(1/s) + (u/s) D − S' ≥ 0 .                                            
 
 ## 4. Koordinaten und Speicherfunktion
 
-Sei ζ = z/z* > 0. Sei zuerst in (0) ganz rechts „>“ (Gleichheit: Abschnitt 6). Setze c₀ = λ/(Δℓ) > 0 und für 0 ≤ η < η₁ := m/(δΔ)
+Sei ζ = z/z* > 0 und θ = n/b ∈ [0, 1). Sei zuerst in (0) ganz rechts „>“ (Gleichheit: Abschnitt 7). Setze c₀ = λ/(Δℓ) > 0 und für 0 ≤ η ≤ η₁ := m/(δΔ)
 
 ```
-E(η) = ν + δ − (1 − ν)ηδ ,     G(η) = ℓδΔ(m − ηδΔ)/(m b E) ,     β(η) = b[ (κ + δ)/(δΔℓ) + c₀η ] .              (3)
+E(η) = ν + δ + (ν − 1)ηδ ,     G(η) = ℓδΔ(m − ηδΔ)/(m b E) ,     β(η) = b[ (κ + δ)/(δΔℓ) + c₀η ] .              (3)
 ```
 
-E ist affin, E(0) > 0 und ΔE(η₁) = δΔ − (γ − ν)(r − ν) > 0. Also ist E > 0 auf [0, η₁], und G ist stetig, positiv und bei η₁ null. Bei η = 0 ist Gβ = (κ + δ)/(ν + δ) > 1. **Wähle η in (0, η₁) mit G·q = 1, q := max(1, β).** Ab hier ist η fest. Setze
+E ist affin, E(0) > 0 und ΔE(η₁) = δΔ − (γ − ν)(r − ν) > 0. Also ist E > 0 auf [0, η₁], und G ist stetig, positiv für η < η₁ und bei η₁ null.
+
+**Wahl von η.** Sei g(η) = Gβ für β ≥ 1 und g(η) = G(1 + θβ)/(1 + θ) für β ≤ 1. Das ist stetig (bei β = 1 ist beides G) und bei η₁ null. Bei η = 0 ist Gβ = (κ + δ)/(ν + δ) > 1, und für β ≤ 1 auch G ≥ Gβ > 1, also g(0) > 1. **Wähle η in (0, η₁) mit g(η) = 1.** Ab hier ist η fest. Mit q := max(1, β) heißt das
 
 ```
-Z = v − 1 − ηδQ ,     M = 1 + β − c₀Z ,     B = s − M + βζ .
+β ≥ 1:   G = 1/β ,          β ≤ 1:   G = (1 + θ)/(1 + θβ) .
 ```
 
-Einsetzen von (1) gibt (`identities.py`)
+Setze Z = v − 1 − ηδQ, d = 1 + β, M = d − c₀Z, B = s − M + βζ. Einsetzen von (1) gibt (`identities.py`)
 
 ```
-ζ' = −(δΔℓ/b) B ,          Z' = −(mE/(δΔ)) [ b( B/q − ζ + 1 ) + (1 − ν)(δ/E) Z ] ,                             (4)
-h(1/s) + (u/s)D = b[ h(ζ/s) − h(ζ) ] + n h(s) .                                                                 (5)
+ζ' = −(δΔℓ/b) B ,          Z' = −(mE/(δΔ)) [ b( GB − ζ + 1 ) − (ν − 1)(δ/E) Z ] ,                              (4)
+h(1/s) + (u/s)D = b[ h(ζ/s) − h(ζ) ] + n h(s) = b{ (1 − θ)[ h(ζ/s) − h(ζ) ] + θ[ ζ/s − ζ + s − 1 ] } .           (5)
 ```
+
+(Im letzten Schritt heben sich die Logarithmen weg: h(ζ/s) − h(ζ) + h(s) = ζ/s − ζ + s − 1.)
 
 **M ≥ s > 0.** Es ist (bζ − ns)/(Δℓ) − B = (κa + γy)/(Δℓ) ≥ 0 und β ≥ b(κ + δ)/(δΔℓ) > b/(Δℓ). Also ist B < βζ, das heißt s < M.
 
 **Speicherfunktion.** Sei χ(ζ) = ζ^(−1/2) für ζ ≥ 1 und χ(ζ) = 1 − ½ ln ζ für ζ ≤ 1. Setze
 
 ```
-σ(ζ) = (1 − χ²)/q ,      W(M) = (1 + β)/M − 1 ,
-S = (b²/(δΔℓ)) ∫₁^ζ σ  +  (δΔ/(mE)) ∫₀^Z W dZ .                                                               (6)
+σ_K = (1 − χ²)/q ,   σ_Φ = (1 − 1/ζ)/q ,   σ = (1 − θ)σ_K + θσ_Φ ,   W = d/M − 1 ,
+S = (b²/(δΔℓ)) ∫₁^ζ σ  +  (1 + θβ)(δΔ/(mE)) ∫₀^Z W dZ .                                                      (6)
 ```
 
-Ausgerechnet: ∫₁^ζ qσ ist h(ζ) für ζ ≥ 1 und (3/2)(ζ ln ζ − ζ + 1) − ¼ζ ln²ζ für ζ ≤ 1, und ∫₀^Z W dZ = ((1+β)/c₀) h(M/(1+β)). σ hat das Vorzeichen von ζ − 1 (denn χ ist fallend, χ(1) = 1) und W das von Z.
+Ausgerechnet: ∫₁^ζ qσ_Φ = h(ζ), ∫₁^ζ qσ_K ist h(ζ) für ζ ≥ 1 und (3/2)(ζ ln ζ − ζ + 1) − ¼ζ ln²ζ für ζ ≤ 1, und ∫₀^Z W dZ = (d/c₀) h(M/d). σ hat das Vorzeichen von ζ − 1 (denn χ ist fallend, χ(1) = 1) und W das von Z.
 Also ist S stetig differenzierbar, S ≥ 0, und S = 0 nur für ζ = 1, Z = 0, das heißt z = z*, y = y*.
 
-Aus (4), (5) und (6) wird
+**Zerlegung.** Setze
 
 ```
-F = b·𝒦 + n h(s) + (1 − ν)(δ/E) Z W ,      𝒦 := h(ζ/s) − h(ζ) + σ(ζ) B + W(M)[ B/q − (ζ − 1) ] .                (7)
+𝒦 = h(ζ/s) − h(ζ) + σ_K B + W[ B/q − (ζ − 1) ] ,
+Φ = ζ/s − ζ + s − 1 + σ_Φ B + W T ,       T = 2s − (1 − β)ζ − M  (β ≤ 1) ,     T = (1 + 1/β)s − M/β  (β ≥ 1) .
 ```
 
-Die letzten beiden Glieder sind ≥ 0, das dritte wegen ν ≤ 1. In 𝒦 kommen nur noch s, ζ, M und β vor.
+Dann ist
 
-> **Kern.** Für alle β > 0, ζ > 0 und 0 < s ≤ M ist 𝒦 ≥ 0, mit q = max(1, β) und B = s − M + βζ. Gleichheit gilt nur für s = ζ = 1, M = 1 + β.
+```
+F/b = (1 − θ)𝒦 + θΦ + ρ (d − M)²/M ,        ρ = ℓ(ν + δ)Δ/(λbE) > 0 .                                          (7)
+```
 
-Damit ist F ≥ 0, und F = 0 nur für s = 1, z = z*, y = y*, also (N = 1) auch a = a*.
+*Beweis.* Sei g₁ = (ν − 1)δ/(E b c₀) (darf negativ sein). Wegen c₀Z = d − M trägt das zweite Glied von S zu F/b nach (4) genau (1 + θβ)W[ GB − (ζ − 1) − g₁(d − M) ] bei. Mit der Wahl von G ist, in beiden Fällen,
 
-## 5. Beweis des Kerns
+```
+(1 + θβ)[ GB − (ζ − 1) − g₁(d − M) ] = θT + (1 − θ)[ B/q − (ζ − 1) ] + ( θ − (1 + θβ)g₁ )(d − M) ,
+```
 
-Sei d = 1 + β, Y = χ²ζ, und es sei e = s + 1 − (1 − β)ζ für β ≤ 1, e = s + β für β ≥ 1. (Bei β = 1 ist beides gleich. e ist hier nicht a/a*.) Ferner sei t = s/ζ. Es ist h(1/t) = ln t + 1/t − 1. Für ζ ≥ 1 ist Y = 1.
+und θ − (1 + θβ)g₁ = ρ. Beides ist Ausmultiplizieren (`identities.py`). Es bleibt W(d − M) = (d − M)²/M. ∎
+
+> **Kern.** Für alle β > 0, ζ > 0 und 0 < s ≤ M gilt: **𝒦 ≥ 0**, mit Gleichheit nur für s = ζ = 1, M = d, und **Φ ≥ 0**.
+
+Wegen θ < 1 ist damit F ≥ 0, und F = 0 nur für s = 1, z = z*, y = y*, also (N = 1) auch a = a*.
+
+## 5. Der Kern, erster Teil: 𝒦 ≥ 0
+
+Sei Y = χ²ζ, und es sei e = s + 1 − (1 − β)ζ für β ≤ 1, e = s + β für β ≥ 1. (Bei β = 1 ist beides gleich. e ist hier nicht a/a*.) Ferner sei t = s/ζ. Es ist h(1/t) = ln t + 1/t − 1. Für ζ ≥ 1 ist Y = 1.
 Für ζ < 1 ist dY/dζ = χ² − χ > 0, also Y < 1.
 
-**Schritt 1: M weg.** Ausmultipliziert ist
+**Schritt 1: M weg.** σ_K = (1 − χ²)/q eingesetzt und ausmultipliziert ist
 
 ```
 𝒦 = ln s + ζ/s − 1 − (1/q)[ d + χ²(s + βζ) ] + (1/q)[ χ²M + d e/M ] .                                          (8)
@@ -210,38 +223,56 @@ Ist K'(1) = 1 − ζ − w − w² < 0, dann ist ζ ≤ 5/8. (Sonst wäre w < ½
 
 *Gleichheit.* Nach Schritt 2 bis 7 ist 𝒦 = 0 nur für ζ = 1, t = 1 und M = √(de)/χ = d.
 
-## 6. Gleichheit in (0)
+## 6. Der Kern, zweiter Teil: Φ ≥ 0
 
-Sei δΔ = (γ − ν)(r − ν). (Dann ist ν < γ < 1.) Nimm η = η₁. Dann ist E(η₁) = 0, und aus (1) folgt Z' = −(m(1 − ν)/Δ) Z, ohne weitere Glieder. Auf einem beschränkten Verlauf, der für alle Zeiten von −∞ bis ∞ besteht, ist also **Z = 0**, das heißt M = 1 + β mit β = β(η₁).
-Mit S = (b²/(δΔℓ)) ∫₁^ζ σ gilt auf solchen Verläufen F = b·𝒦 + n h(s) ≥ 0, denn W(1 + β) = 0, und M ≥ s gilt wie in Abschnitt 4. F = 0 nur für s = 1, z = z* und dann (Z = 0) y = y*.
+*β ≥ 1.* Sei k = 1/β ≤ 1, p = ds/M ∈ (0, d] und ϱ = M/(dζ) > 0. Ausmultipliziert ist, mit kd = 1 + k,
 
-## 7. Konvergenz
+```
+Φ = 1/(pϱ) + k(d − p)ϱ + (1 + k)p − 3 − k ≥ 2y₂ + (1 + k)p − 3 − k ,       y₂ := √( k(d − p)/p ) ≥ 0 ,
+```
+
+nach der Ungleichung zwischen arithmetischem und geometrischem Mittel in ϱ. Aus y₂² = (1 + k)/p − k folgt p = (1 + k)/(y₂² + k). Die rechte Seite ist also (y₂ − 1)²(2y₂ + 1 − k)/(y₂² + k) ≥ 0, weil k ≤ 1 ist.
+
+*β ≤ 1.* Sei p = s/M ∈ (0, 1] und ϱ = M/ζ > 0. Ausmultipliziert ist
+
+```
+Φ = (1 − p)ϱ + (1/p − 1 + β²)/ϱ − 2d(1 − p) ≥ 2√( (1 − p)(1/p − 1 + β²) ) − 2d(1 − p) .
+```
+
+Das ist ≥ 0, denn 1/p − 1 + β² − d²(1 − p) = 1/p − 2d + d²p = (1 − dp)²/p ≥ 0. ∎
+
+## 7. Gleichheit in (0)
+
+Sei δΔ = (γ − ν)(r − ν) > 0. Dann ist ν < γ < 1. Nimm η = η₁. Dann ist E(η₁) = 0, und aus (1) folgt Z' = −(m(1 − ν)/Δ) Z, ohne weitere Glieder. Auf einem beschränkten Verlauf, der für alle Zeiten von −∞ bis ∞ besteht, ist also **Z = 0**, das heißt M = d mit β = β(η₁).
+Mit S = (b²/(δΔℓ)) ∫₁^ζ σ gilt auf solchen Verläufen F/b = (1 − θ)𝒦 + θΦ ≥ 0, denn W = 0 für M = d, und M ≥ s gilt wie in Abschnitt 4. F = 0 nur für s = 1, z = z* und dann (Z = 0) y = y*.
+
+## 8. Konvergenz
 
 Wie [A], Abschnitt 8, auf der ω-Limesmenge Ω. V ist dieselbe Funktion, für Städte mit (0) mit **U_i = S_i/Γ_i**, wobei S_i mit z_i/(a_i* + y_i*), y_i/y_i* und den durch Γ_i geteilten Raten gebildet ist. Für die übrigen Städte ist U_i das aus [A], [N] oder [I]. Zu prüfen ist nur, was sich ändert:
 
 1. Punkt 1 und 2 dort gelten wörtlich: Durch einen Punkt von Ω mit Infizierten läuft ein Verlauf von −∞ bis ∞ mit a, y, J > 0 und z > 0, auf dem x nach unten durch eine positive Zahl beschränkt ist.
-2. S ist dort stetig differenzierbar, ≥ 0 und beschränkt: Das erste Glied in (6) ist auch für ζ → 0 beschränkt. Das zweite ist beschränkt, weil M ≥ s nach unten beschränkt ist und M nach oben.
-3. V fällt nach (2) und Abschnitt 4 bis 6 und hält a_i von 0 fern (Glied 𝒢(a_i)), damit y_i und z_i. Punkt 3 und 4 dort gelten also.
+2. S ist dort endlich, stetig differenzierbar und ≥ 0, denn z > 0 und M ≥ s > 0.
+3. V fällt nach (2) und Abschnitt 4 bis 7 und hält a_i von 0 fern (Glied 𝒢(a_i)), damit y_i und z_i. Punkt 3 und 4 dort gelten also.
 4. Auf dem Grenzverlauf ist in jeder Stadt mit (0) immer F = 0, also s = 1, z = z*, y = y*, a = a*. Die übrigen Städte sind nach [A], Punkt 5, im Gleichgewicht. Also liegt das Gleichgewicht in Ω.
 5. **Stabil** nach [I], Teil D (dort für alle Raten von SAIRS; für δ = 0 siehe [A], Punkt 6). Der Verlauf kommt dem Gleichgewicht beliebig nahe und bleibt dann dort. ∎
 
-## 8. Nachgerechnet, mit Kontrollen
+## 9. Nachgerechnet, mit Kontrollen
 
 Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 30 Sekunden, Ausgaben in `results/`. Bis auf `identities.py` Gleitkommarechnung, also Prüfung und kein Beweis.
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
-| `identities.py` | (1), (3), (4), (5), M ≥ s, (8), (11), die kritischen Punkte in Schritt 3 und 4, Schritt 6, die Stammfunktionen, Abschnitt 6, exakt. Die Tangente in Schritt 2 mit 8 Stellen | stimmt | falsches Vorzeichen bei (1 − ν) fällt auf |
-| `kernel.py` | 𝒦 ≥ 0 in 24 Millionen Zuständen, β bis e^±8, ζ von e^(−14) bis e^10 | nie verletzt | anderes χ, q = 1, ohne W, ohne σ, M < s erlaubt: jedes Mal verletzt |
-| `network.py` | V' ≤ 0, aus dem Modell und den Ableitungen von V in den alten Raten, 800 Netze, 1 bis 4 Städte, alle mit (0) | nie positiv | ohne das erste Glied von S: 261 von 800 Netzen positiv. Ohne das zweite: 32 von 800 |
+| `identities.py` | (1), (3), (4), (5), (7), M ≥ s, (8), (11), die kritischen Punkte in Schritt 3 und 4, Schritt 6, die Stammfunktionen, Abschnitt 6 und 7, exakt. Die Tangente in Schritt 2 mit 8 Stellen | stimmt | falsches Vorzeichen bei (ν − 1) fällt auf |
+| `kernel.py` | 𝒦 ≥ 0 und Φ ≥ 0 in je 24 Millionen Zuständen, β bis e^±8, ζ von e^(−14) bis e^10 | nie verletzt | je Ungleichung drei bis fünf falsche Fassungen (unter anderem q = 1 und M < s erlaubt): jedes Mal verletzt |
+| `network.py` | V' ≤ 0, aus dem Modell und den Ableitungen von V in den alten Raten, 800 Netze, 1 bis 4 Städte, alle mit (0), ν von 0 bis fast κ | nie positiv | ohne das erste Glied von S: 184 von 800 Netzen positiv. Ohne das zweite: 32. Ohne den Faktor 1 + θβ: 19 |
 | `network.py` | 120 simulierte Netze | alle am Ende im Gleichgewicht | keine |
 
-## 9. Was offen bleibt
+## 10. Was offen bleibt
 
-**κ > γ, Γ < ν + μ und δ(κ − ν) > Γ(ν + μ + δ).** Dort ist das dritte Glied in (7) negativ, der Beweis endet. Eine Funktion ähnlicher Bauart mit angepassten Zahlen besteht in Zufallstests meist, eine Formel dafür fehlt. Ein Gegenbeispiel wurde nicht gefunden.
+Für dieses Modell bei R0 > 1 nichts, falls der Beweis hält. Nicht erfasst sind mehr als zwei Stadien, mehr als eine Immunstufe, eine Latenzzeit davor und Todesfälle durch die Krankheit.
 
-## 10. Schwache Stellen
+## 11. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis geprüft.** Am heikelsten: Schritt 5 (Konkavität und die Enden der Intervalle), Schritt 7 (ii) und (iii), und in Schritt 2 der knappe Abstand (ln(2 + ζ) − Y wird nur etwa 0,008 groß).
-2. (0) mit Gleichheit und die Zeile aus [I], Teil B hängen an fremden Beweisteilen beziehungsweise an der Beschränktheit auf ganz ℝ.
+1. **Niemand außer dem Verfasser hat den Beweis geprüft.** Am heikelsten: (7), in Abschnitt 5 Schritt 5 (Konkavität und die Enden der Intervalle), Schritt 7 (ii) und (iii), und in Schritt 2 der knappe Abstand (ln(2 + ζ) − Y wird nur etwa 0,008 groß).
+2. Der Satz ohne Bedingungen setzt fünf Beweise zusammen: diesen, [A], [N] (a) und [I], Teil B und D. Fällt einer, fehlt sein Fall.
 3. In `network.py` erfüllen alle Städte (0). Gemischte Netze sind nicht gerechnet.

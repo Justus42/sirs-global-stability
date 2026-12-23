@@ -1,4 +1,5 @@
-V' on 400 networks as in SATZ.md  states 35489  networks with V' > 0: 0  min -V'/scale 1.1e-03  min(M - s) 2.1e-03
-V' on 400 networks without S1     states 35820  networks with V' > 0: 126  min -V'/scale -1.0e+00  min(M - s) 4.0e-03
-V' on 400 networks without S2     states 36570  networks with V' > 0: 15  min -V'/scale -7.4e-01  min(M - s) 3.9e-03
+V' on 400 networks as in SATZ.md            states 39123  networks with V' > 0: 0  min -V'/scale 1.1e-03  min(M - s) 2.1e-02
+V' on 400 networks without S1               states 39181  networks with V' > 0: 103  min -V'/scale -1.0e+00  min(M - s) 5.4e-03
+V' on 400 networks without S2               states 40691  networks with V' > 0: 18  min -V'/scale -9.2e-01  min(M - s) 5.2e-03
+V' on 400 networks without 1 + theta beta   states 39289  networks with V' > 0: 10  min -V'/scale -4.8e-01  min(M - s) 2.6e-03
 simulation: 60 networks, not at the equilibrium after t = 3000: 0

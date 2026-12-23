@@ -45,12 +45,16 @@ print("G beta at eta = 0 is (ka+de)/(nu+de):", zero((G * beta).subs(eta, 0) - (k
 e1 = m / (de * Del)
 print("Del E0(eta1) = de(ka-nu) - (ga-nu)(r-nu):", zero(Del * E0.subs(eta, e1) - (de * Del - (ga - nu) * (r - nu))))
 print("Z' at eta1 is -m(1-nu)/Del Z if E0(eta1) = 0:", zero((dZ + m * E0 / Del * 0 + m * (1 - nu) / Del * Z).subs(eta, e1).subs(de, (ga - nu) * (r - nu) / Del)))
-T = sp.symbols("T", positive=True)
 h = lambda q, lnq: q - 1 - lnq
 ls, lz = sp.symbols("ls lz")
 lhs = h(1 / s, -ls) + u / s * D
 rhs = b * (h(zeta / s, lz - ls) - h(zeta, lz)) + n * h(s, ls)
 print("h(1/s) + (u/s) D = b[h(zeta/s) - h(zeta)] + n h(s):", zero(lhs - rhs))
+
+th = n / b
+Jf = 1 + th * beta
+g1 = (nu - 1) * de / (E0 * b * c0)
+print("theta - (1 + theta beta) g1 = ell (nu+de) Del/(lambda b E0):", zero(th - Jf * g1 - l * (nu + de) * Del / (lam * b * E0)))
 
 # kernel: zeta -> q, chi -> c, beta free
 q, c, be, MM, R = sp.symbols("zeta chi beta M R", positive=True)
@@ -71,7 +75,6 @@ print("  t(1+d eta):", zero(((d * p**2 - p + 1 - be) * (1 + d * et)) - (1 - be *
 print("zeta > 1, beta >= 1, critical point:", zero((1 + (1 - p) / t - 3 - 1 / be - t / be + 2 * d * p / be - et * (1 / t - 1 - d * et / be)).subs(t, p * (d * p - be))))
 K = sp.sqrt(1 + s - q)
 print("beta = 0 square:", zero(L + q / s - 2 - c**2 * s + 2 * c * K - (L + 1 / s - 1 - (K - c * s) ** 2 / s)))
-w = sp.symbols("w", positive=True)
 chi = 1 - sp.log(q) / 2
 S1 = sp.Rational(3, 2) * (q * sp.log(q) - q + 1) - q * sp.log(q) ** 2 / 4
 print("antiderivative of 1 - chi^2:", zero(sp.expand(sp.diff(S1, q) - (1 - chi**2))), S1.subs(q, 1) == 0)
@@ -81,3 +84,21 @@ ch = 1 - sp.log(x0) / 2
 g0 = sp.log(2 + x0) - ch**2 * x0
 g1 = 1 / (2 + x0) - ch * (ch - 1)
 print("tangent at 0.54, values at 0.54 and 1:", sp.N(g0, 8), sp.N(g0 + g1 * (1 - x0), 8), "slope", sp.N(g1, 8))
+
+# the split F/b = (1-theta) K + theta Phi + (theta - J g1)(d-M)^2/M, and Phi
+TH, g_1 = sp.symbols("theta g_1", positive=True)
+J = 1 + TH * be
+BB = s - MM + be * q
+for name, qq, GG, TT in (("beta <= 1", sp.Integer(1), (1 + TH) / J, 2 * s - (1 - be) * q - MM), ("beta >= 1", be, 1 / be, (1 + 1 / be) * s - MM / be)):
+    left = J * (GG * BB - (q - 1) - g_1 * (d - MM))
+    right = TH * TT + (1 - TH) * (BB / qq - (q - 1)) + (TH - J * g_1) * (d - MM)
+    print(name, "split of the bracket of W:", zero(left - right))
+    Phi = q / s - q + s - 1 + (1 - 1 / q) * BB / qq + (d / MM - 1) * TT
+    if qq == 1:
+        pp, rr = s / MM, MM / q
+        print("  Phi:", zero(Phi - ((1 - pp) * rr + (1 / pp - 1 + be**2) / rr - 2 * d * (1 - pp))), zero(1 / t - 1 + be**2 - d**2 * (1 - t) - (1 - d * t) ** 2 / t))
+    else:
+        pp, rr = s * d / MM, MM / (d * q)
+        print("  Phi:", zero(Phi - (1 / (pp * rr) + (d - pp) * rr / be + (1 + 1 / be) * pp - 3 - 1 / be)))
+yy, k = sp.symbols("y k", positive=True)
+print("  (y-1)^2 (2y+1-k)/(y^2+k):", zero(2 * yy + (1 + k) ** 2 / (yy**2 + k) - 3 - k - (yy - 1) ** 2 * (2 * yy + 1 - k) / (yy**2 + k)))
