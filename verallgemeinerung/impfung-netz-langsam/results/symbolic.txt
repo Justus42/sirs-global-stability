@@ -1,0 +1,32 @@
+Gamma = 1                                                                ok
+a* + y* = 1                                                              ok
+r a* = 1                                                                 ok
+kappa a* + gamma y* = 1                                                  ok
+(1 - kappa) a* = (gamma - 1) y*                                          ok
+gamma - 1 = (gamma - kappa)/(alpha + kappa)                              ok
+A/delta X = x* + 1 + z*                                                  ok
+x' = -nu x + delta z - J                                                 ok
+x' + J = 1 - D                                                           ok
+z' = kappa a + gamma y - 1 + D                                           ok
+z' = -(1-nu)(x-x*) - (1+delta)Q + (gamma-1)y*(v-e)                       ok
+L' = w (j/e - 1) - (g/r) w T, theta < 1                                  ok
+the same for theta = 1                                                   ok
+1 - c = (1 - nu) k                                                       ok
+K = (1 + nu/delta) k                                                     ok
+zeta (1 + beta N) = G  with u = e - q                                    ok
+1 + u D - s beta (1 - D) = B  with u = e - q                             ok
+1/s - 1 + (u/s) D = -(u/s)(1 - D)                                        ok
+(5): w (1-D)/s = zeta/s - 1 + q + n eta w/s                              ok
+(5): beta (1-D) = c q + n eta c q/zeta                                   ok
+c = 1: B = zeta + n e^2/zeta                                             ok
+c = 1: G = 1 + q (N - 1)                                                 ok
+c = 1: identity (4)                                                      ok
+rho x* = delta^2/(A R)                                                   ok
+identity (7)                                                             ok
+K1 at s = 1 equals b P/R                                                 ok
+t (1 + delta) = (1 + delta/nu) P/R                                       ok
+t x* = 1/(nu R)                                                          ok
+rho2 x* nu = delta^2/R                                                   ok
+controls
+wrong sign in B is noticed                                               ok
+K1 without births of nu is noticed                                       ok

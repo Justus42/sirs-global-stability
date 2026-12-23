@@ -1,0 +1,11 @@
+nu <= Gamma, rates up to e^1.5                                     states   5528058  violated       0  min F/scale  1.23e-05  at Q=-1.45 s=1.42e-11
+nu >= Gamma, rates up to e^1.5                                     states   5078440  violated       0  min F/scale  6.91e-07  at Q=-2.01 s=4.4e-11
+nu <= Gamma, rates up to e^4                                       states   5519027  violated       0  min F/scale  7.20e-06  at Q=-3.23 s=1.91e-12
+nu >= Gamma, rates up to e^4                                       states   5343834  violated       0  min F/scale  2.85e-05  at Q=-9.99 s=3.68e-10
+nu <= Gamma, rates up to e^8                                       states   5512940  violated       0  min F/scale  7.50e-06  at Q=-1 s=7.77e-12
+nu >= Gamma, rates up to e^8                                       states   5463030  violated       0  min F/scale  3.81e-05  at Q=-1 s=1.26e-11
+controls (violations expected):
+U = 0                                                              states   5518815  violated  513523  min F/scale -1.00e+00  at Q=1 s=1
+half the slope                                                     states   5518896  violated    4396  min F/scale -2.21e-01  at Q=0.0297 s=1
+double the slope                                                   states   5519355  violated    6027  min F/scale -3.20e-01  at Q=-0.0114 s=1.02
+(d) violated by a factor 20 or more, kappa <= gamma                states   1222542  violated   22351  min F/scale -1.00e+00  at Q=0.148 s=1.01
