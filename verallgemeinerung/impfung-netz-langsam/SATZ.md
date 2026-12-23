@@ -1,7 +1,8 @@
 # Langsame Impfung und zwei Infektionsstadien auf mehreren Städten
 
 Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**, nicht gesucht.
-Eine zweite Sitzung desselben KI-Modells hat den Stand `30be0d6` geprüft und keine Beweislücke gefunden (`pruefungen/pr-153.md`, Pull Request 155). **Neu seitdem und ungeprüft ist die Erweiterung (e), Abschnitt 8a.** Alle Änderungen stehen in Abschnitt 13.
+Eine zweite Sitzung desselben KI-Modells hat den Stand `30be0d6` und dann die Erweiterung (e) am Stand `8e023f1` geprüft und keine Beweislücke gefunden (`pruefungen/pr-153.md`, Pull Request 155). Der Anstoß zu (e) kam vom Prüfer selbst, für Abschnitt 8a wiegt die Prüfung deshalb weniger.
+Danach sind nur seine Textbefunde eingearbeitet, der Beweis ist unverändert. Alle Änderungen stehen in Abschnitt 13.
 Vorgänger: **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[I]** = `verallgemeinerung/impfung/SATZ.md`. Was der Beweis daraus benutzt, steht mit Fundstelle dabei.
 
 ## 1. Antwort
@@ -25,11 +26,11 @@ und, wenn die Zeit der Ansteckbarkeit viel kürzer ist als die Latenzzeit, noch 
 **Erweiterung für langsame Impfung (Abschnitt 8a).** Sei ν + μ ≤ Γ, Λ = δ(γ − κ)/(Γ · min(α + κ + μ, γ + μ)) und x* der Anteil der Empfänglichen im Gleichgewicht, geteilt durch den Anteil X ohne Infektion. (d) heißt dann Λ ≤ 1. Es genügt auch κ ≤ γ und die schwächere, von x* abhängige Bedingung **(e)** aus Abschnitt 8a.
 (e) folgt insbesondere aus jeder der beiden Zeilen:
 
-> **(e')**  Λ ≤ 1 + δ/Γ  und  δ²(Γ + δ) ≤ 4Γ(ν + μ)(ν + μ + δ).
+> **(e')**  κ ≤ γ,  ν + μ ≤ Γ,  Λ ≤ 1 + δ/Γ  und  δ²(Γ + δ) ≤ 4Γ(ν + μ)(ν + μ + δ).
 >
-> **(e'')**  γ ≤ α + κ  und  x* ≤ 1/2.
+> **(e'')**  κ ≤ γ,  ν + μ ≤ Γ,  γ ≤ α + κ  und  x* ≤ 1/2.
 
-(e') hängt nur von den Raten ab. (e'') verlangt **nichts** über die Dauer der Immunität, wohl aber, dass die Infektion die Zahl der Empfänglichen im Gleichgewicht mindestens halbiert und das zweite Stadium im Mittel mindestens so lange dauert wie das erste (ohne Sterbefälle gerechnet).
+x* ist in einem Netz das Gleichgewicht des ganzen Netzes, nicht das der Stadt für sich allein. (e') hängt nur von den Raten ab. (e'') verlangt **nichts** über die Dauer der Immunität, wohl aber, dass die Infektion die Zahl der Empfänglichen im Gleichgewicht mindestens halbiert und das zweite Stadium im Mittel mindestens so lange dauert wie das erste (ohne Sterbefälle gerechnet).
 
 Zeile (b) aus [N] verlangte bei Latenz 5 Tage, ansteckend 7 Tage und Immunität 1 Jahr noch eine Impfung mindestens alle 2 Jahre. Mit (M), Zeile (c), reichten numerisch schon knapp 3 Jahre (`pruefungen/pr-123.md`, Abschnitt 5). **Diese Bedingungen entfallen.**
 Bei zufälligen Raten mit κ ≤ γ, deren Immunität länger hält als die Infektion, steigt der Anteil abgedeckter Städte von 96 bis 98 % (alte Zeilen und (b) aus [N], ohne (M)) auf 99,6 bis 99,9 % (`coverage.py`). Diese Anteile hängen von der Auswahl ab.
@@ -85,7 +86,7 @@ Benutzt werden nur Zustände mit a, y > 0, z > 0 und s ≤ R, also u ≤ P. Das 
 U' ≤ h(1/s) + (1 − 1/s) D + h(j/e) .
 ```
 
-(Dort steht im Infektionsteil je Stadt das Glied −B h(j/e) mit vollem Gewicht B, weil jede Infektion im ersten Stadium beginnt. Weitere Glieder ≥ 0, etwa für das zweite Stadium, werden weggelassen.)
+(Dort steht im Infektionsteil je Stadt das Glied −c_iJ_i* h(j/e) mit vollem Gewicht c_iJ_i* (in [N] heißt es B), weil jede Infektion im ersten Stadium beginnt. Weitere Glieder ≥ 0, etwa für das zweite Stadium, werden weggelassen.)
 
 **Lemma 1 (die Reserve h(j/e)).** Sei L = [ln((1 − θ)v + θe) − (1 − θ)ln v − θ ln e]/((1 − θ)r), für θ = 1 der Grenzwert L = h(v/e)/r. Dann ist L ≥ 0 und
 
@@ -319,7 +320,7 @@ L_i ist die Formel aus Lemma 1 mit den alten Raten r_i, γ_i. S_i ist S aus Absc
 1. Auf Ω ist x ≤ 1, also s ≤ R, und x ist nach unten beschränkt. Ω enthält einen Punkt mit Infizierten, und auf dem ganzen Verlauf (von −∞ bis ∞) durch ihn sind alle a_i, y_i, J_i > 0 ([N], Abschnitt 8, Punkt 1 und 2).
 2. Auf ihm ist auch z > 0: Ein beschränkter Verlauf für alle Zeiten erfüllt z(t) = ∫₀^∞ e^{−δτ}(κa + γy + νx)(t − τ)dτ. (Das ist der Grund, z so zu definieren. z enthält bei Geburten mehr als die Immunen, das stört nicht.)
 3. V ist dort endlich und ≥ 0. S(z(t)) ist lokal Lipschitz, seine Ableitung ist fast überall g(z)z': An einer Sprungstelle von g ist z' = 0 oder die Zeit ist isoliert. Also fällt V nach Abschnitt 4 bis 8.
-   V hält alle a_i von 0 fern (Gewicht B > 0 vor dem Logarithmus), damit y_i, und dann auch z_i nach der Formel in 2 (für t ≥ 0 aus z' ≥ −δz + Zufluss).
+   V hält alle a_i von 0 fern (Gewicht c_iJ_i* > 0 vor dem Logarithmus), damit y_i, und dann auch z_i nach der Formel in 2 (für t ≥ 0 aus z' ≥ −δz + Zufluss).
 4. Verschiebt man den Verlauf um t_n → ∞, konvergiert eine Teilfolge auf beschränkten Zeiträumen gegen einen Verlauf in Ω, auf dem V konstant ist (V ist auf dem kompakten Bereich stetig, für Städte nach [N] wie dort).
 5. Dort ist in jeder Stadt mit (d) oder (e) F = 0 für fast alle Zeiten, also z = z*, s = 1, T = 0, aus Stetigkeit immer. x und z sind konstant, also auch a + y = 1, und e = v gibt dann e = v = 1. Städte nach [N] sind dort ebenfalls im Gleichgewicht ([N], Abschnitt 8).
 6. Das Gleichgewicht liegt also in Ω. Es ist für alle Raten lokal asymptotisch stabil ([I], Teil D). Der Verlauf läuft hinein. ∎
@@ -374,11 +375,20 @@ Ein lineares Programm fand für alle rund 450 geprüften Raten in 1 und 2 eine p
 
 ## 12. Schwache Stellen
 
-1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft,** und zwar ohne Abschnitt 8a. Am heikelsten: Lemma 4 (ii a) mit den Schranken für d, Lemma 2, die Fälle in Abschnitt 8 und 8a und der Übergang von [N] zu (1) mit dem Glied h(j/e).
+1. **Nur eine zweite Sitzung desselben KI-Modells hat den Beweis geprüft.** Für Abschnitt 8a kam der Anstoß von ihr, sie empfiehlt dort eine dritte, frische Lesung. Am heikelsten: Lemma 4 (ii a) mit den Schranken für d, Lemma 2, die Fälle in Abschnitt 8 und 8a und der Übergang von [N] zu (1) mit dem Glied h(j/e).
 2. Abschnitt 4 und 9 stützen sich auf [I], Formel (3), Schritt 4 und Teil D, und auf [N], Abschnitt 7 und 8. Diese Texte haben nur Sitzungen desselben KI-Modells geprüft.
 3. Ob das Ergebnis neu ist, wurde nicht gesucht.
 
-## 13. Änderungen gegenüber dem geprüften Stand `30be0d6`
+## 13. Änderungen
+
+**Von `8e023f1` zum jetzigen Stand** (nur Text und eine Beschriftung, Befunde aus `pruefungen/pr-153.md`, Abschnitt 7):
+
+- Abschnitt 1: Im Kasten stehen bei (e') und (e'') jetzt auch κ ≤ γ und ν + μ ≤ Γ. Neuer Satz, welches x* im Netz gemeint ist.
+- `steps.py`: Die Kontrolle „without delta w Q“ sagt jetzt, dass sie auch den Verlust in w 30-mal so groß macht. Dieselbe Zeile in `results/steps.txt`. Gerechnet wird dasselbe.
+- Abschnitt 4 und 9: Das Gewicht heißt c_iJ_i* statt B, B ist jetzt nur noch bP/R in Abschnitt 8a.
+- Abschnitt 14: Hinweis, dass die Schätzung nicht geprüft ist. Kopf und Abschnitt 12: Prüfstand.
+
+**Von `30be0d6` zu `8e023f1`:**
 
 **Unverändert:** Abschnitt 3 bis 8 (der ganze Beweis für (d)) und die Konvergenz in Abschnitt 9, bis auf die Formel für V.
 
@@ -395,7 +405,7 @@ Ein lineares Programm fand für alle rund 450 geprüften Raten in 1 und 2 eine p
 
 ## 14. Aufwand für einen Beweis in Lean
 
-**Schätzung, nicht erprobt:** etwa 2.500 bis 4.000 neue Zeilen. Zum Vergleich: `lean/SIRS/TwoStage/` (dasselbe Netz ohne Impfung) hat rund 2.700 Zeilen, `lean/SIRS/VaccinatedStages/` (eine Stadt mit Impfung) rund 6.500. Nur Dateinamen, Kopftexte und Aussagen angesehen, nichts gebaut.
+**Schätzung des Verfassers, weder erprobt noch geprüft:** etwa 2.500 bis 4.000 neue Zeilen. Zum Vergleich: `lean/SIRS/TwoStage/` (dasselbe Netz ohne Impfung) hat rund 2.700 Zeilen, `lean/SIRS/VaccinatedStages/` (eine Stadt mit Impfung) rund 6.500. Nur Dateinamen, Kopftexte und Aussagen angesehen, nichts gebaut.
 
 | Teil | Vorhanden | Neu |
 |---|---|---|

@@ -137,7 +137,7 @@ rf = tf * df**2 * (1 + df)
 check("nu >= 1, u > 0: loss", T * T / 2 + rf * Q * Q / 2, tf * df * Q * T)
 w_ = unit()
 check("nu >= 1, u < 0: loss", T * T / 2 + rf * Q * Q + df * w_ * Q, tf * df * Q * T * (1 + lf * w_))
-check("    control: without delta w Q", T * T / 2 + rf * Q * Q, tf * df * Q * T * (1 + 30 * lf * w_), expect=False)
+check("    control: without delta w Q, and 30 times the loss in w", T * T / 2 + rf * Q * Q, tf * df * Q * T * (1 + 30 * lf * w_), expect=False)
 
 # section 8a: nu <= 1 under (e)
 BB = b * pp

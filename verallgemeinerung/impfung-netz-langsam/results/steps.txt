@@ -32,7 +32,7 @@ lemma 3, u > 0, nu >= 1: M1 M2 > zeta                                          t
 h(1 - Theta) >= Theta^2/2                                                      tested  3000000 violated       0  ok
 nu >= 1, u > 0: loss                                                           tested  3000000 violated       0  ok
 nu >= 1, u < 0: loss                                                           tested  3000000 violated       0  ok
-    control: without delta w Q                                                 tested  3000000 violated  550338  ok
+    control: without delta w Q, and 30 times the loss in w                     tested  3000000 violated  550338  ok
 8a, u > 0: mixed term                                                          tested  3000000 violated       0  ok
 8a, u > 0: loss                                                                tested  3000000 violated       0  ok
     control: X = 3 (2 - B)                                                     tested  3000000 violated  517939  ok
