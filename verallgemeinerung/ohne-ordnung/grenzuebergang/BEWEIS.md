@@ -1,15 +1,15 @@
 # Vom Grenzmodell zum echten Modell: Papierbeweis
 
-23.12.2026, Claude Opus 5.6. **Status: behauptet, nicht geprüft.** Der Text ist eigenständig lesbar.
+23.12.2026, Claude Opus 5.6. **Status: behauptet.** Der Text ist eigenständig lesbar. Eine andere Sitzung hat den Stand `8a6c48f` gelesen (`pruefungen/pr-140.md`, Pull Request 141) und keinen Fehler im Beweis gefunden. Ihre Befunde sind hier eingearbeitet, diese Änderungen hat noch niemand gegengelesen.
 
 **Worum es geht.** Gesucht ist ein Netz mit positiven Sterberaten und R0 > 1, in dem eine Infektion nie zur Ruhe kommt. Das Netz ist ein Ring aus 400 Städten, in dem eine Welle umläuft. Die Welle ist nur in einem vereinfachten Modell („Grenzmodell“, 400 Gleichungen, keine sehr großen Raten) ausgerechnet.
 Hier steht der Schritt von dort zum echten Modell (1.200 Gleichungen, einige Raten riesig).
 
-**Was bewiesen wird.** Satz 1: *Wenn* das Grenzmodell die endlich vielen Zahlenbedingungen (Z1) bis (Z6) aus Abschnitt 6 erfüllt, *dann* hat das echte Modell für jedes κ ≤ 10⁻¹⁶ eine Lösung, die gegen keinen Zustand konvergiert.
+**Was bewiesen wird.** Satz 1: *Wenn* das Grenzmodell die Bedingungen (Z1) bis (Z6) aus Abschnitt 6 erfüllt, *dann* hat das echte Modell für jedes κ ≤ 10⁻¹⁶ eine Lösung, die gegen keinen Zustand konvergiert.
 
-**Was nicht bewiesen wird.** Dass (Z1) bis (Z6) gelten. Das ist eine reine Rechnung im Grenzmodell. Gleitkommawerte dazu stehen in Abschnitt 6, sie passen mit Abstand, sind aber kein Beweis.
+**Was nicht bewiesen wird.** Dass (Z1) bis (Z6) gelten. Sie betreffen nur das Grenzmodell. (Z1) bis (Z4) sind aber Aussagen über **alle** s in [0, 1], also keine endliche Liste. Endlich werden sie erst, wenn man X̄ und V̄ stückweise als Polynome mit rationalen Zahlen angibt und jedes Stück streng abschätzt. **Dieser Schritt fehlt hier.** Gleitkommawerte stehen in Abschnitt 6, sie passen mit Abstand, sind aber kein Beweis.
 
-**Programme** (`run_all.sh`): `identities.py` prüft die Umformungen symbolisch. `constants.py` prüft jede Zahlenungleichung unten exakt mit Brüchen. `bounds.py` vergleicht die Schranken aus Abschnitt 3 bis 5 mit Simulationen für K = 10⁵ und 10⁶ (Start: `wave_start.npy`, die Welle des Grenzmodells aus Pull Request 139). Ausgaben in `results/`.
+**Programme** (`run_all.sh`): `identities.py` prüft die Umformungen symbolisch. `constants.py` prüft die Zahlenungleichungen unten exakt mit Brüchen, und zwar bei κ = 10⁻¹⁶. Kleinere κ sind mit abgedeckt: Kürzt man die Potenzen von K, so stehen Glieder mit κ oder ε entweder auf der kleinen Seite und schrumpfen mit κ, oder sie schmälern die große Seite und tun das bei kleinerem κ weniger. `bounds.py` vergleicht die Schranken aus Abschnitt 3 bis 5 mit Simulationen für K = 10⁵ und 10⁶ (Start: `wave_start.npy`, die Welle des Grenzmodells aus Pull Request 139). `limit_values.py` rechnet die Gleitkommawerte in Abschnitt 6 aus. Ausgaben in `results/`.
 
 ## 1. Modell
 
@@ -128,18 +128,25 @@ Norm: ‖X‖ = max(|a_j|, 20|b_j|). Matrizen tragen die zugehörige Operatornor
 - (Z2) ‖X̄′ − τ̄h(X̄)‖ ≤ 10⁻¹² und ‖X̄(1) − RX̄(0)‖ ≤ 10⁻¹².
 - (Z3) V̄(0) = 1, ‖V̄′ − τ̄Dh(X̄)V̄‖ ≤ 10⁻⁶, ‖V̄‖ ≤ 2,6.
 - (Z4) λ(τ̄Dh(X̄)) ≤ 1,6, ‖Dh(X̄)‖ ≤ 5,1, ‖h(X̄)‖ ≤ 1,5.
-- (Z5) ‖A‖ ≤ 3000 und ‖1 − AM‖ ≤ 0,2 für M = [[V̄(1) − R, h(X̄(1))], [ℓ, 0]].
+- (Z5) ‖A‖ ≤ 3600 und ‖1 − AM‖ ≤ 0,2 für M = [[V̄(1) − R, h(X̄(1))], [ℓ, 0]].
 - (Z6) Es gibt i, j mit |ā_i(0) − ā_j(0)| > 10⁻³.
 
-Gleitkommawerte (nicht bewiesen, gemessen an 21 Zeitpunkten): τ̄ = 1,0000468. e^ā zwischen 0,0817 und 1,508. e^b̄ zwischen 0,951 und 1,066. ‖V̄‖ ≤ 2,498, λ ≤ 1,537, ‖Dh‖ ≤ 5,031, ‖h‖ ≤ 1,428, ‖A‖ = 2980,2. ‖1 − AM‖ ist in Gleitkomma 10⁻¹¹.
-Die Startwerte mit doppelter Genauigkeit haben ‖X̄(1) − RX̄(0)‖ = 7·10⁻¹², für (Z2) braucht man ein bis zwei Stellen mehr.
+**Wahl von Startpunkt und ℓ.** Der Satz verlangt nur, dass es eine passende Wahl gibt. Ob (Z5) gilt, hängt aber davon ab, bei welchem Zeitpunkt der Welle man beginnt und welche Zeile ℓ man nimmt. Festgelegt sind hier: Start bei `wave_start.npy` (mit dem Newton-Verfahren nachgebessert), ℓ = Einheitsvektor an der Stelle a_199. Das ist das Paar mit dem größten |h^a_j(X̄(0))|.
+Bei anderen Wahlen kann ‖A‖ größer sein. Der Prüfer fand mit ℓ = h(X̄(0)) am selben Start 2978,7 und bei einem Start 0,75 später auf der Welle 3163,7.
+
+Gleitkommawerte aus `limit_values.py` (nicht bewiesen, gemessen an 65 Zeitpunkten): τ̄ = 1,0000468. e^ā zwischen 0,0817 und 1,508. e^b̄ zwischen 0,951 und 1,066. ‖X̄(1) − RX̄(0)‖ = 2·10⁻¹⁵. ‖V̄‖ ≤ 2,498, λ ≤ 1,537, ‖Dh‖ ≤ 5,031, ‖h‖ ≤ 1,429. ‖A‖ = 2749,2 und ‖1 − AM‖ = 0,013, wenn man A auf vier Nachkommastellen rundet. Die Werte ā_j(0) liegen bis zu 2,9 auseinander.
+
+**Verhältnis zu Lean.** Die Struktur `Certificate` in `lean/SIRS/Unordered/Counterexample/Certificate.lean` verlangt dasselbe mit etwas anderen Schranken (zum Beispiel 10⁻¹³ statt 10⁻¹² in (Z2), 10⁻⁵ statt 10⁻⁶ in (Z3)). Für den Lean-Beweis gelten die Zahlen dort, nicht die hier.
 
 ## 7. Satz und Beweis
 
 **Satz 1.** Es gelte (Z1) bis (Z6), und es sei 0 < κ ≤ 10⁻¹⁶. Dann hat das echte Modell aus Abschnitt 1 eine Lösung mit positiven Anfangswerten und eine Zeit T > 0, sodass der Zustand zur Zeit T die Drehung des Anfangszustands ist und der Anfangszustand kein Gleichgewicht ist.
-Folglich konvergiert diese Lösung gegen keinen Zustand, und es ist R0 > 1.
+Folglich konvergiert diese Lösung gegen keinen Zustand. Außerdem ist R0 > 1.
 
-*Die Folgerung.* Mit u(T) = Ru(0) ist wegen der Drehsymmetrie u(200T) = u(0), die Lösung ist periodisch und nicht konstant, konvergiert also nicht. Bei R0 ≤ 1 würde jede Lösung gegen den krankheitsfreien Zustand konvergieren (`threshold_any_deaths` im Repo). Dieser Schluss ist schon in Lean aufgeschrieben (`Endgame.lean`, Pull Request 139).
+*Die Folgerung.* Mit u(T) = Ru(0) ist wegen der Drehsymmetrie u(200T) = u(0), die Lösung ist periodisch und nicht konstant, konvergiert also nicht. Zu R0 direkt: Ohne Impfung ist x = 1 im krankheitsfreien Zustand, und beide Sorten haben γ + μI = K. Die Matrix (W_ij/K) ist ein einziger Kreis der Länge 400, also ist R0^400 das Produkt ihrer Einträge ungleich 0. Je zwei aufeinanderfolgende geben 1/(x*_M·x*_C), somit R0² = (K+1)(1+cK)/K > 1.
+In Lean läuft der Schluss anders: Bei R0 ≤ 1 würde jede Lösung gegen den krankheitsfreien Zustand konvergieren (`threshold_any_deaths` im Repo, benutzt in `lean/SIRS/Unordered/Counterexample/Rotation.lean`).
+
+*Kein Widerspruch zum Hauptsatz.* Die Städte M verletzen die Bedingungen (Z) und (B) aus `lean/SIRS/Unordered/Statement.lean`, denn μS = K ist dort viel größer als μI = m/K.
 
 **Die Abbildung.** Setze ϱ = 5·10⁻⁸ und
 
@@ -150,15 +157,15 @@ Am Ende s = 1 seien Y = (ln u_j(1), ln P_j(1)) und f(1) abgelesen. Setze
 
 Φ(ξ, τ, f) = ( (ξ,τ) − A·(Y − Rξ, ℓ(ξ − X̄(0))), R⁻¹f(1) ).
 
-*Ein Fixpunkt genügt.* Aus ‖1 − AM‖ < 1 folgt, dass AM und damit die quadratische Matrix A umkehrbar ist. Ein Fixpunkt erfüllt also Y = Rξ und f(1) = Rf. Weil die Karte mit R vertauscht, ist der ganze Zustand bei s = 1 die Drehung des Zustands bei 0. Wäre er ein Gleichgewicht, so wäre er konstant, also gleich seiner Drehung, und alle u_j(0) wären gleich. Das widerspricht (Z6), denn |ln u_j(0) − ā_j(0)| ≤ ϱ. T = τ.
+*Ein Fixpunkt genügt.* Aus ‖1 − AM‖ < 1 folgt, dass AM und damit die quadratische Matrix A umkehrbar ist. Ein Fixpunkt erfüllt also Y = Rξ und f(1) = Rf. Weil die Karte mit R vertauscht, ist der ganze Zustand bei s = 1 die Drehung des Zustands bei 0. Wäre er ein Gleichgewicht, so wäre er konstant, also gleich seiner Drehung, und alle u_j(0) wären gleich. Das widerspricht (Z6), denn |ln u_j(0) − ā_j(0)| ≤ ϱ und 2ϱ < 10⁻³. T = τ.
 
-**Abstand auf Ω.** D = max( ‖δ(ξ,τ)‖, κ⁻¹·max(|δy_j|/2000, |δw_j|/1100, |δg_j|/3700, |δk_j|/4000) ). Damit ist Ω vollständig. Zu zeigen ist: Φ bildet Ω in sich ab und verkleinert D mindestens auf 0,4·D. Dann liefert der Fixpunktsatz von Banach den Fixpunkt.
+**Abstand auf Ω.** D = max( ‖δ(ξ,τ)‖, κ⁻¹·max(|δy_j|/2000, |δw_j|/1100, |δg_j|/3700, |δk_j|/4000) ). Damit ist Ω vollständig. Zu zeigen ist: Φ bildet Ω in sich ab und verkleinert D mindestens auf 0,5·D. Dann liefert der Fixpunktsatz von Banach den Fixpunkt.
 
 **Vorbereitung.** Schreibe X(s) = (ln ζ_j(s), ln P_j(s)). Nach (2.8), (2.9) gilt X′ = τ(h(X) + r) mit r = (e^{−a}ρ^ζ, e^{−b}ρ^P). „Schlauch“ heißt ‖X − X̄‖ ≤ 5ϱ. Im Schlauch gilt
 
 (7.1) u ∈ (0,075; 1,6), P ∈ (0,9; 1,1), falls |ζ − u| ≤ 13ε. Bei s = 0 gilt das für u = e^a und P = e^b mit ‖(a,b) − X̄(0)‖ ≤ ϱ ohne Voraussetzung an ζ.
 
-(7.2) Dh hat im Schlauch die Lipschitz-Konstante 6 (zweite Ableitung: Zeile a höchstens m(e^{−a} + e^{−a−b}·1,05²) ≤ 5,5, Zeile b höchstens 20c(e^{−b}/400 + e^a) ≤ 0,1), und ‖Dh‖ ≤ 5,2.
+(7.2) Dh hat im Schlauch die Lipschitz-Konstante 6 (zweite Ableitung: Zeile a höchstens m(e^{−a} + e^{−a−b}·1,05²) ≤ 5,5, Zeile b höchstens 20c(e^{−b}/400 + e^a) ≤ 0,1), und ‖Dh‖ ≤ 5,1 + 6·5ϱ ≤ 5,2.
 
 Aus Lemma 4 folgt, solange Lemma 2 anwendbar ist, ‖r‖ ≤ 7·10⁴ε (Zeile a: 12,51·5000ε, Zeile b: 20·1,1·ε) und |ln ζ − ln u| ≤ 180ε.
 
@@ -170,7 +177,7 @@ Aus Lemma 4 folgt, solange Lemma 2 anwendbar ist, ‖r‖ ≤ 7·10⁴ε (Zeile 
 
 ê = X − X̄ − V̄Δξ − w̄Δτ.
 
-Es sei s₁ das größte s, sodass auf [0, s] der Schlauch und u ∈ [0,075; 1,6], P ∈ [0,9; 1,1] gelten (bei s = 0 gilt beides: ‖X(0) − X̄(0)‖ ≤ ϱ + 180ε). Auf [0, s₁] gelten dann Lemma 2 und Lemma 4(a). Mit w̄′ = h(X̄) + τ̄Dh(X̄)w̄ + s·Dh(X̄)(X̄′ − τ̄h(X̄)) wird
+Es sei s₁ das größte s, sodass auf [0, s] der Schlauch und u ∈ [0,075; 1,6], P ∈ [0,9; 1,1] gelten (bei s = 0 gilt beides: ‖X(0) − X̄(0)‖ ≤ ϱ + 180ε < 5ϱ). Auf [0, s₁] gelten dann Lemma 2 und Lemma 4(a). Mit w̄′ = h(X̄) + τ̄Dh(X̄)w̄ + s·Dh(X̄)(X̄′ − τ̄h(X̄)) wird
 
 ê′ = τ̄Dh(X̄)ê + β, β = τ̄[h(X) − h(X̄) − Dh(X̄)(X−X̄)] + Δτ[h(X) − h(X̄)] + τr − (Fehler aus Z2) − (Fehler aus Z3)Δξ − s·Dh(X̄)(Fehler aus Z2)Δτ,
 
@@ -182,7 +189,7 @@ Bei s = 1: Y = X(1) + O(180ε), und weil w̄(1) = h(X̄(1)),
 
 (Φ-langsam) − (X̄(0), τ̄) = (1 − AM)(Δξ, Δτ) − A·(ê(1) + (Y − X(1)) + X̄(1) − RX̄(0), 0),
 
-Norm höchstens 0,2ϱ + 3000(7,1·10⁻¹² + 180ε + 10⁻¹²) ≤ 3,5·10⁻⁸ < ϱ. Der schnelle Teil von Φ erfüllt (3.1) nach Lemma 2 bei s = 1, die Drehung ändert daran nichts. Also Φ(Ω) ⊂ Ω.
+Norm höchstens 0,2ϱ + 3600(7,1·10⁻¹² + 180ε + 10⁻¹²) ≤ 4·10⁻⁸ < ϱ. Der schnelle Teil von Φ erfüllt (3.1) nach Lemma 2 bei s = 1, die Drehung ändert daran nichts. Also Φ(Ω) ⊂ Ω.
 
 **Schritt 2: Φ zieht zusammen.** Zwei Punkte aus Ω mit Abstand D > 0, Lösungen X₁, X₂. Setze Δ = 10D. Dann ist (4.1) am Anfang erfüllt, weil κ ≤ q(0). Es sei
 
@@ -205,13 +212,13 @@ Lemma 5: ‖e‖ ≤ 5(1,4·10⁵·q(0) + 1,2·10⁻⁵)D < 6,1·10⁻⁵·D. Al
 
 Bei s = 1 ist q = ε. Langsamer Teil:
 
-δΦ = (1 − AM)(δξ, δτ) − A·(e(1) + δ(Y − X(1)), 0), Norm ≤ [0,2 + 3000(6,1·10⁻⁵ + 1,4·10⁵ε)]D < 0,4D.
+δΦ = (1 − AM)(δξ, δτ) − A·(e(1) + δ(Y − X(1)), 0), Norm ≤ [0,2 + 3600(6,1·10⁻⁵ + 1,4·10⁵ε)]D < 0,5D.
 
-Schneller Teil: nach (4.1) bei s = 1 ist κ⁻¹·max(|δy|/2000, …) ≤ κ⁻¹·ε·10D = 10κD < 0,4D. ∎
+Schneller Teil: nach (4.1) bei s = 1 ist κ⁻¹·max(|δy|/2000, …) ≤ κ⁻¹·ε·10D = 10κD < 0,5D. ∎
 
 ## 8. Bemerkungen für die Prüfung
 
 - Benutzt werden nur: Lemma 1, der Satz von Banach, Existenz, Eindeutigkeit und Nichtnegativität der Lösungen. Kein Satz über singuläre Störungen, kein Fixpunktsatz von Schauder, keine Differenzierbarkeit nach den Anfangswerten.
 - Die Welle darf instabil sein. Die Abbildung Φ ist keine Zeitentwicklung, sondern ein Newton-Schritt mit fester Matrix A.
 - Die Schrankenform q(s) = κ(1−s) + ε ist der Kern von Abschnitt 4: Anfangsunterschiede der schnellen Größen dürfen κ-groß sein, am Ende sind sie ε-groß. Daraus kommt der Faktor κ in der Zusammenziehung.
-- Für Lean ist κ = 10⁻²⁰ vorgesehen, dann sind alle Raten rationale Zahlen.
+- In Lean ist κ = 10⁻¹⁶, dann sind alle Raten rationale Zahlen.
