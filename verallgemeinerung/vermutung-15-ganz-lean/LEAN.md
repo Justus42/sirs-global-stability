@@ -1,6 +1,6 @@
 # Vermutung 15, eine Stadt, in Lean: α > 0, γ + μ > 0, alle übrigen Raten ≥ 0
 
-Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Eine zweite Sitzung hat den Stand `5b843d3` geprüft, Urteil „bestanden“ (`pruefungen/pr-125.md`, Pull Request 130). Danach sind nur ihre Textbefunde eingearbeitet, Aussage und Beweis sind unverändert. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**.
+Stand 23.12.2026, Claude Opus 5.6 (KI). Status: **geprüft** nach Abschnitt 4 des Protokolls. Eine zweite Sitzung hat den Stand `5b843d3` geprüft, Urteil „bestanden“ (`pruefungen/pr-125.md`, Pull Request 130). Danach sind nur ihre Textbefunde eingearbeitet, Aussage und Beweis sind unverändert. Beide GitHub-Prüfungen sind am geprüften und am gemergten Stand grün. Kein Mathematiker hat das gelesen. Neuheit: **unbekannt**.
 
 ## Satz
 
