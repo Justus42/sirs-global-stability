@@ -1,0 +1,8 @@
+open city: x, y, z solve the linear system: True True True
+open city: -J x = S' + a xi2^2 + B xi1^2 + r L M xi0^2: True
+open city: -J x - eps x^2 = S_eps' + rest_eps: True
+closed city: linear system: True True
+closed city: -J x = S' + nu xi1^2 + (g+d) g (d+nu) xi0^2: True
+L = delta*muI + gamma*muR + muI*muR   M = delta*muS + muR*muS + muR*nu
+nu = 0: B - a (r^2 + e^2 + 2 g d) = delta*gamma*(-a + e + r)
+control, B without the term a r^2, must be False: False

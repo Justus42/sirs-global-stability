@@ -1,0 +1,1 @@
+zero control: 11452 networks, 22904000 states, networks with V' > 0: 2339, largest relative V': 8.0e-01
