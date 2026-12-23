@@ -78,8 +78,8 @@ All rates may differ from city to city, and city A may infect city B more strong
 - In both cases the final state is *stable*: solutions that start close enough to it stay as close to it as one likes.
   For *R₀ > 1* the disease-free state is not stable.
 
-The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves, so
-nothing is asked of the rates except that they are positive.
+The basic model is the special case without the additions. There, conditions 3 to 5 hold by themselves.
+Only condition 1 remains, and *γ* and *δ* must be positive.
 
 ## Several stages
 
@@ -92,6 +92,13 @@ give the same conclusion, but without vaccination, saturation and deaths from th
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
   infectious, is a special case.
 - **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
+
+All three models keep some basic assumptions. No rate is negative, and immunity is lost at a positive rate. In the two models with
+stages of infection, births and deaths have the same rate, which is equal for all people of a city, and the *next-generation matrix* is irreducible: the
+infection can get from every city to every other one, counting all stages. With any number of stages, the fractions of the newly
+infected that start in each stage add up to 1, and recovery has a positive rate. With two stages, the rate from the first to the second and
+the recovery rate from the second are positive. In the model with stages of immunity, *W* is irreducible and all rates of recovery and of
+passing through the stages are positive; the two stages may have different rates.
 
 With several stages of infection, "a start with an infection" means that at least one person is in a stage from which
 further infections are still possible, now or in a later stage. If all infected people are past that point, the infection
@@ -210,7 +217,7 @@ statement with its plain-language form.
 | Basic model: solutions exist and are unique; *R₀ ≤ 1*; for *R₀ > 1* the equilibrium exists, is unique and stable | yes, Gatti and Como (2026) | `threshold_basic` |
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
-| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which our theorem needs. With any vaccination rate: probably (Lahrouz and others 2012, abstract only) | `threshold`, under assumption 3 |
+| Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a differentiable infection function and vaccination below a bound: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which our theorem needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
 | Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
 | Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
@@ -226,12 +233,17 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 - **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
   According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
   further condition. We could not obtain the full text and do not know the exact hypotheses. The paper may therefore
-  anticipate our main theorem, in whole or in part, and we make no claim of novelty.
+  anticipate our main theorem, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw model equations
+  in the publisher's preview. It reports that newly infected people pass through a latent stage there and that vaccination does not appear. We could not check this.
+- **Lahrouz, Omari, Kiouach and Belmaâti (2012)** prove global stability for one population with vaccination. We know only the abstract.
+  The same outside reading reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at
+  a constant rate. We could not check this either, and do not know how far the two theorems overlap.
 - **Tang, Teng and Jiang (2015)** study a more general model with several groups, births, deaths and nonlinear incidence. They prove
   global stability of the endemic equilibrium under an additional condition and pose as an open problem whether such a condition
   is needed. Our main theorem shows that it is not needed for infection proportional to the number of susceptible
-  people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. It does not
-  cover infection that depends on the susceptible people in a nonlinear way.
+  people, if immunity is lost at a positive rate and assumptions 3 and 5 hold. In that case their condition is
+  *μSᵢ Sᵢ\* ≥ δᵢ Rᵢ\**. They also ask whether one can drop the assumption that susceptible people do not die faster than the others. We keep that
+  assumption. Our theorem also does not cover infection that depends on the susceptible people in a nonlinear way.
 - **Li, Wang, Jin, Yan and Zhao (2026)** study several groups whose contacts depend on the current group sizes. Without deaths from the
   disease they prove global stability of the endemic equilibrium under an additional condition, and they call the case without it
   unsolved. Our theorem does not settle their question. It applies only to the limiting system in which the group
@@ -258,11 +270,12 @@ course of infection or immunity that is more regular.
 
 That last point is where the stages come in. In the models, a person's immunity can end at any moment with the same
 probability, no matter how long it has lasted. If it passes through several stages in a row, its length varies less
-from person to person. In the model of the theorem, two such stages still cannot prevent the settling. Three can. For a
+from person to person. In the model of the theorem, with two such stages every epidemic still settles. With three, the endemic
+equilibrium can already be unstable. This alone does not prove lasting waves. For a
 single city, both have been known since 1981: with one or two immune stages the equilibrium is globally stable, from three
 stages on oscillations are possible (Hethcote, Stech and van den Driessche 1981; Stech and Williams 1981, both as reported by
 Thieme and van den Driessche 1999; see also Vassena, Avram and Adenane 2024, section 5). What we prove here is that two stages also suffice on every
-strongly connected network, with any rates. Gonçalves, Abramson
+strongly connected network, with any positive rates. Gonçalves, Abramson
 and Gomes (2010) study such oscillations with delay equations, numerically and by linearisation. The right panel of the figure shows an example with twenty stages.
 
 The theorems do **not** say how long the settling takes, how large the first wave is, or what happens for a
@@ -284,13 +297,16 @@ The main work was done by AI models.
 - **Claude Opus 5.6** in a separate chat: drafts of the project rules, the goal and the preparatory work, and proposals on
   further goals and on narrowing the results down.
 - **Claude Sonnet 5.6** (Anthropic): review of one change to the scripts that check the Lean files.
-- **Gemini 4 Neon** (Google): one of two literature reports, and comments on an earlier version of the short German
-  summary.
+- **Gemini 4 Neon** (Google): one of two literature reports, comments on an earlier version of the short German
+  summary, and a reading of the title and the abstract only. It found missing assumptions; the abstract was then rewritten.
 - **GPT 6.2 Sol** (OpenAI): the other literature report, and two readings before submission. The first covered the eight
   statements and these texts, but no proofs. The second checked the paper proof of the main theorem by its own calculation and
   numerical tests. It found no mathematical error, but gaps in the presentation, which were then filled; it has not read these additions. It did not read the
   paper proofs of the other theorems and did not check novelty. Neither reading ran Lean or read the Lean proofs. Both literature reports served as pointers and were checked against the
   original papers where these could be read.
+- **ChatGPT (Dot)** (OpenAI, model version not known): a reading of the whole package before submission. It read the eight statements, the texts and part
+  of the literature, built the Lean files and printed the axioms. It did not follow the proofs in full, and its comparison of statements and proofs
+  could not run. It found no mathematical error and asked for more precise texts. It has not read the corrections.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
 

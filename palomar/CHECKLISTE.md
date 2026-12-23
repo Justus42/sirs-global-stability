@@ -93,6 +93,7 @@ Erledigt:
 - [x] Alle Klartexte zu den Lean-Sätzen nennen den Status geprüft und das Urteil dazu.
 - [x] Sätze zur eigenen Rolle von Justus gelesen und bestätigt.
 - [x] Gegenlesen durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8, verlangt Aussage und Beweis): GPT 6.2 Sol hat alle acht Aussagen gelesen (`pruefungen/gegenlesen-gpt.md`) und den Handbeweis des Hauptsatzes nachgerechnet (`pruefungen/gegenlesen-hauptsatz.md`). Nicht gelesen hat es die Lean-Beweise und die Handbeweise der übrigen Sätze, und Lean lief dort nicht. Justus hat dem Umfang am 22. Dezember 2026 zugestimmt.
+- [x] Zusätzlich gelesen am Kopf `6432012`: das ganze Paket von ChatGPT (Dot), Titel und Abstract von Gemini 4 Neon. Umfang und Folgen in `pruefungen/gegenlesen-dot.md` und `pruefungen/gegenlesen-gemini.md`.
 
 Offen:
 

@@ -5,40 +5,44 @@ version: "v0.4"
 project:
   name: "A global threshold theorem for network SIRS epidemics with births, deaths, vaccination and saturation"
   description: >-
-    When immunity fades, recovered people become susceptible again. If several cities infect each other, does such an
-    epidemic settle at a fixed level, or can it oscillate forever? For multi-group models in mathematical epidemiology
-    this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured the answer for the
-    network SIRS model. We prove in Lean 4 with Mathlib that the epidemic settles, in a larger model with finitely many cities,
-    constant births, separate death rates for susceptible, infected and immune people, vaccination, and a saturating
-    infection rate for every pair of cities. All rates may differ between the cities.
+    Does an epidemic with fading immunity on a network of cities always settle at an equilibrium? For multi-group models
+    this has been a recurring question since Lin and So (1993), and Gatti and Como (2026) conjectured it for a network
+    SIRS model in which cities infect each other but nobody moves. We prove it in Lean 4 with Mathlib for a more general
+    model.
 
-    The basic reproduction number R0 decides the outcome. If R0 <= 1, the disease-free state is stable and every
-    solution converges to it. If R0 > 1, there is exactly one endemic equilibrium; it is stable, and every solution with
-    an infection at the start converges to it. Existence and uniqueness of solutions are proved as well.
+    Let x_i, y_i, z_i be the susceptible, infected and immune people of city i, in units of its normal size, and let
+    J_i = x_i sum_j W_ij g_ij(y_j) be the new infections. The equations are
+    x_i' = muS_i (1 - x_i) - nu_i x_i + delta_i z_i - J_i,
+    y_i' = J_i - (gamma_i + muI_i) y_i,
+    z_i' = gamma_i y_i + nu_i x_i - (delta_i + muR_i) z_i.
+    Here muS_i is also the constant birth rate and nu_i the vaccination rate. We assume: W is nonnegative and
+    irreducible; gamma_i, delta_i > 0; muS_i, nu_i >= 0; muI_i, muR_i >= muS_i; muR_i <= muI_i where nu_i > gamma_i;
+    muI_i = muR_i = 0 where muS_i = 0. For y >= 0, each g_ij has g_ij(0) = 0 and slope 1 at 0 and is nondecreasing, and
+    g_ij(y)/y is nonincreasing. Admissible states are nonnegative, with x_i + y_i + z_i = 1 where muS_i = 0.
 
-    We assume that the matrix of infection rates is nonnegative and irreducible, that recovery and loss of immunity have
-    positive rates, and that solutions start from nonnegative values. Infected and immune people die at least as fast as
-    susceptible people; where vaccination is faster than recovery, the immune die at most as fast as the infected.
-    Cities without births have no deaths either, and their population is normalised to 1. Each saturation curve has a
-    positive finite slope at zero and never falls, and its ratio to the number of infected people never rises.
+    Every admissible start has a unique solution for all t >= 0, and it stays admissible. Let R0 be the spectral radius of
+    the next-generation matrix, which takes vaccination into account. If R0 <= 1, the disease-free equilibrium is Lyapunov
+    stable and every admissible solution converges to it. If R0 > 1, there is exactly one equilibrium with infection; it
+    is Lyapunov stable, and every admissible solution with infection in at least one city at the start converges to it.
 
-    The proof for R0 > 1 gives a strict Lyapunov function. For the model of Gatti and Como, which is also treated
-    in its original form, it combines known logarithmic terms with known weights between the cities. The larger model
-    needs a further term in our proof and, for each city, an inequality that is the main work. For their model, Gatti
-    and Como proved the case R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic
-    equilibrium, but convergence to it only for matrices of rank one with equal recovery rates.
+    For g_ij(y) = y without births, deaths and vaccination, which is also stated separately, Gatti and Como proved the case
+    R0 <= 1 and, for R0 > 1, existence, uniqueness and local stability of the endemic equilibrium, but convergence only for
+    W of rank one with equal recovery rates. Our strict Lyapunov function combines known terms q - q* - q* log(q/q*) with
+    known network weights. In general our proof also needs such a term for x_i + y_i + t_i z_i and an inequality for each
+    city, which is the main work.
 
-    Three further theorems prove the same behaviour with several stages, but without vaccination, saturation or deaths
-    from the disease: any number of stages of infection, if the recovery rate is the same in all stages of a city; two
-    successive stages of infection, if recovery from the first is at most as fast as from the second; and two successive
-    stages of immunity, without births and deaths. In the first two, an infection at the start must still be able to
-    cause further infections. With three stages of immunity the endemic equilibrium can be unstable, as has been known
-    since Hethcote, Stech and van den Driessche (1981); we prove this formally for one example.
+    Three further theorems prove the same behaviour with stages, without vaccination or saturation and with equal birth and
+    death rates in each city: (1) any number of infection stages with arbitrary transitions, if people recover at the same
+    rate from every stage of a city; (2) two successive infection stages, if direct recovery from the first is at most as
+    fast as from the second; (3) two successive immune stages, without births and deaths. Again the next-generation matrix is
+    irreducible and immunity is lost at positive rates. In (1) and (2), infection at the start means somebody in a stage
+    from which further infections are possible. With three immune stages the endemic equilibrium can be unstable, known
+    since Hethcote, Stech and van den Driessche (1981); we prove this for a one-city example.
 
-    Novelty is unknown. For one population, corresponding theorems are known. For several, we know proofs only under
-    additional conditions, but the literature search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of
-    which only the abstract was available, may anticipate the main theorem in whole or in part. The proofs were written
-    by an AI model and checked by Lean. No mathematician has read them.
+    Novelty is unknown. For one population, corresponding theorems are known. For several, we know of proofs only under
+    additional conditions, but the search had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021), of which we had only
+    the abstract, may anticipate the main theorem in whole or in part. Definitions, statements and proofs were written by an
+    AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -144,8 +148,10 @@ sources:
     relationship: background
     note: >-
       Global stability for several groups with births, deaths and nonlinear incidence under an additional condition;
-      asks whether it is needed. SIRS.threshold shows that it is not, if infection is proportional to the number of
-      susceptible people and immunity is lost at a positive rate. Incidence nonlinear in the susceptible is not covered.
+      asks whether it is needed. If infection is proportional to the number of susceptible people, their condition is
+      muS_i S_i* >= delta_i R_i* in every group (Corollary 2). SIRS.threshold shows that this is not needed, if immunity is lost at a positive
+      rate and under its own assumptions on death rates and saturation. Their assumption (6), that susceptible people do not die
+      faster than the others, is kept, so their question without it stays open, and incidence nonlinear in the susceptible is not covered.
   - title: "Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor"
     authors: ["S. Li", "Y. Wang", "Z. Jin", "X. Yan", "X. Zhao"]
     id: "doi:10.1007/s12190-026-02864-2"
@@ -164,8 +170,9 @@ sources:
     relationship: background
     note: >-
       Only the abstract was available. It states global asymptotic stability of the endemic steady state for R0 > 1 and
-      no further condition. The exact hypotheses are not known to us. The paper may anticipate SIRS.threshold in
-      whole or in part.
+      no further condition. The exact hypotheses are not known to us. An outside reading by ChatGPT (Dot) saw model equations in the
+      publisher's preview and reports a latent compartment and no vaccination there; we could not check this. The paper may
+      anticipate SIRS.threshold in whole or in part.
   - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
     authors: ["Nemat Nyamoradi", "Karam Allali", "Bashir Ahmad"]
     id: "doi:10.22034/cmde.2025.64267.2901"
@@ -225,7 +232,10 @@ sources:
     type: paper
     location: "Appl. Math. Comput. 218 (2012), 6519-6525"
     relationship: background
-    note: "Only the abstract was available. One population; probably contains SIRS.threshold for one city."
+    note: >-
+      Only the abstract was available. One population, with vaccination. An outside reading by ChatGPT (Dot) of the publisher's
+      preview reports that a fraction of the newborn is vaccinated there, not the susceptible at a rate as in SIRS.threshold;
+      we could not check this. How far the two theorems overlap is unknown.
   - title: "Heterogeneous virus propagation in networks: a theoretical study"
     authors: ["Luxing Yang", "Moez Draief", "Xiaofan Yang"]
     id: "doi:10.1002/mma.4061"
@@ -257,6 +267,8 @@ status:
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
     Solution.lean and the library SIRS. Challenge.lean contains eight deliberate gaps, one for each statement, as the format requires.
+    The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
+    checks reject them. No proof imports them.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -321,6 +333,8 @@ review:
     - "Claude Sonnet 5.6 (one change to the check scripts only)"
     - "GPT 6.2 Sol (OpenAI, in an ordinary ChatGPT chat): read the eight statements in Challenge.lean and the accompanying texts at commit 60af42b; did not run Lean and did not read the proofs"
     - "GPT 6.2 Sol (OpenAI), in a second reading: recalculated the paper proof of the main theorem (verallgemeinerung/hauptsatz/SATZ.md at commit ae923bb), compared its statement with SIRS.threshold and ran its own numerical tests; did not read the Lean proofs or the paper proofs of the other theorems, did not run Lean, did not check novelty"
+    - "ChatGPT (OpenAI, Dot; it could not name its model version reliably): read the eight statements, these texts, the metadata and part of the literature at commit 6432012, built Challenge, Solution and the library SIRS with Lean and printed the axioms of all eight theorems; its comparator run failed in its sandbox before the comparison, and it did not follow the proofs in full"
+    - "Gemini 4 Neon (Google): read only the title and the abstract at commit 6432012; no Lean files, no proofs, no other texts"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -334,6 +348,9 @@ review:
     the texts, which were made (pruefungen/gegenlesen-gpt.md, in German). That reading did not check the proofs.
     Its second reading, of the paper proof of the main theorem, found no mathematical error, but gaps in the presentation
     (pruefungen/gegenlesen-hauptsatz.md, in German). The paper proof was completed afterwards; that reading does not cover the changes.
+    ChatGPT (Dot) found no mathematical error in the statements and only the three standard axioms, and asked for more precise
+    texts. Gemini 4 Neon found assumptions missing in the abstract. The abstract was then rewritten and the texts were corrected
+    (pruefungen/gegenlesen-dot.md and gegenlesen-gemini.md, in German). Neither has read the new versions.
 
 alignment:
   namespace: SIRS
