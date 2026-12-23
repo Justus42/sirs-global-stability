@@ -143,6 +143,7 @@ Das Routh-Schema zählt die Nullstellen rechts, kein Eintrag der ersten Spalte i
 
 **Was die Simulation dazu zeigt (nur Hinweis, `starts.py`).** Bei 7 Tagen Ansteckungsdauer hält der Schutz im Mittel ein Jahr. p = 1/43 sind rund 40 Impfungen je 100 Personen und Jahr, p = 1/28 rund 62.
 Aus je 200 sehr verschiedenen Starts wurde es ohne Impfung und bei p = 1/28 immer ruhig, bei p = 1/43 entstand immer dieselbe Dauerwelle: Periode 65 Zeiteinheiten, Gipfel 3,1 %, Tal 0,004 %.
+Das Beispiel ist empfindlich: Schon bei R0 = 2,8 statt 3 gibt es auch ohne Impfung Dauerwellen (`pruefungen/pr-163.md`, Befund 13).
 
 **Warnung: Aus Satz 3 allein folgt nicht, dass Impfen Wellen auslöst.** Das frühere Beispiel hier (R0 = 2, 10 Stufen, Mittel 50, p = 0, 1/200, 9/500) hat dieselbe exakte Zählung 0, 2, 0. Dort gibt es aber nach einem Ausbruch schon ohne Impfung Dauerwellen, mit Gipfel 11,9 %,
 und Impfen mit p = 1/200 senkt ihn auf 6,3 %. Der Prüfer hat das gefunden, die Nachrechnung bestätigt es (59 von 60 Starts).

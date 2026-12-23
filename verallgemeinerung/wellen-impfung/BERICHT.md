@@ -8,16 +8,18 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [E] eigene, 
 1. **Zwei Fragen, die man trennen muss.** Kann das Gleichgewicht instabil sein, sodass kleinste Störungen zu Wellen wachsen? Und gibt es Dauerwellen, die erst ein größerer Ausbruch auslöst, während das Gleichgewicht stabil bleibt? Beides kommt vor.
    Eine frühere Fassung hat das vermischt. Der Prüfer hat es gefunden (`pruefungen/pr-163.md`).
 2. **Ohne Impfung [N].** Instabil wird das Gleichgewicht nur, wenn der Schutz bei fast allen ähnlich lang hält: Die Streuung lag bei Gamma-verteilter Schutzdauer in allen gerechneten Fällen höchstens bei 61 % des Mittelwerts.
-   Dauerwellen nach einem Ausbruch gibt es auch bei etwas größerer Streuung. Eine Grenze dafür habe ich nicht. Lässt der Schutz exponentiell nach, gibt es keine Dauerwellen (`../immunstufen/SATZ.md`, Satz 3, dort für eine Stadt ohne Impfung).
+   Dauerwellen nach einem Ausbruch gibt es auch bei etwas größerer Streuung. Ab 71 % gibt es in einer Stadt ohne Impfung keine: Dort läuft jeder infizierte Start ins Gleichgewicht (`../immunstufen/SATZ.md`, Satz 3 Teil 1). Für den Bereich darunter habe ich keine Grenze. Lässt der Schutz exponentiell nach, gibt es keine Dauerwellen (`../immunstufen/SATZ.md`, Satz 3, dort für eine Stadt ohne Impfung).
 3. **Impfen kann Wellen einschalten, aber selten [N].** Mittleres Impfen macht das Gleichgewicht in 12 von 75 Rasterfällen instabil. In **10 dieser 12** gibt es nach einem Ausbruch schon ohne Impfung Dauerwellen, und die sind höher als die mit Impfung.
-   In zwei Rasterfällen und im Beispiel der Abbildung fand ich ohne Impfung aus keinem Start Wellen, mit Impfung immer. Im Beispiel der Abbildung und in einem der beiden Rasterfälle liegt der Gipfel mit Impfung auf Dauer über dem ruhigen Wert ohne Impfung, im anderen darunter. Im Mittel sinkt die Zahl der Infizierten immer.
+   In zwei Rasterfällen und im Beispiel der Abbildung fand ich ohne Impfung aus keinem Start Wellen, mit Impfung immer. Im Beispiel der Abbildung liegt der Gipfel mit Impfung auf Dauer über dem ruhigen Wert ohne Impfung, in den beiden Rasterfällen je nach Impfrate darüber oder darunter.
+   Das Beispiel ist empfindlich: Schon bei R0 = 2,8 statt 3 gibt es auch ohne Impfung Dauerwellen. Im Mittel sinkt die Zahl der Infizierten immer.
 4. **Wann das nicht passieren kann [E].** Ist der Schutz nach Infektion so breit gestreut, dass er das Gleichgewicht bei keinem R0 instabil macht, dann tut es auch Impfen der Empfänglichen in einer Stadt nicht (Abschnitt 4, Handbeweis in `SATZ.md`). Über Wellen nach großen Ausbrüchen sagt das nichts.
 5. **Mehrere Städte [N].** In 52 gerechneten Paaren, in denen jede Stadt allein ein stabiles Gleichgewicht hat, blieb es auch gekoppelt stabil. Dass die Kopplung allein es instabil machen kann, zeigt das exakte Beispiel in `../immunstufen/SATZ.md`.
    Impfen in nur einer Stadt machte es in 2 dieser 52 Paare instabil, Impfen in beiden in 14. Ob dort schon ohne Impfung Wellen möglich sind, habe ich nicht geprüft.
-6. **Echte Krankheiten.** Für Covid mit R0 = 8,2 müsste die Streuung ohne Impfung unter 5 bis 11 % liegen, mit Impfung unter etwa 15 %, damit das Gleichgewicht instabil wird. Das halte ich für unplausibel, eine Quelle dafür habe ich nicht. Für Grippe hängt das Ergebnis stark von Einzelheiten ab.
+6. **Echte Krankheiten.** Für Covid mit R0 = 8,2 müsste die Streuung ohne Impfung unter 5 bis 11 % liegen, damit das Gleichgewicht instabil wird. Mit Impfung liegt die Grenze bei etwa 15 %, **wenn der Impfschutz so lange hält wie der Schutz nach Infektion**.
+   Hält er länger, liegt sie höher: bei doppelter Dauer bis etwa 20 %, bei fünffacher bis etwa 32 %. Eine Streuung unter 20 % halte ich für unplausibel, eine Quelle dafür habe ich nicht. Wie lange der Impfschutz im Vergleich hält, habe ich nicht geprüft. Für Grippe hängt das Ergebnis stark von Einzelheiten ab.
    Für RSV fehlt uns eine belegte Zahl für R0. Die Winterwellen erklärt das Modell nicht, denn Jahreszeiten und neue Varianten fehlen darin.
 
-**Stand:** Die Sätze in `SATZ.md` hat eine andere Sitzung geprüft und für richtig befunden, der Status bleibt „behauptet“, weil es kein Lean gibt. Die Nacharbeit an diesem Bericht muss noch nachgelesen werden.
+**Stand:** Die Sätze in `SATZ.md` hat eine andere Sitzung geprüft und für richtig befunden, der Status bleibt „behauptet“, weil es kein Lean gibt. Die letzten Textänderungen an diesem Bericht (Befunde 11 bis 15 der Nachprüfung) liegen nach dem geprüften Stand.
 **Einschätzung:** Die Regel ist klar, aber ihr Beweis ist kurz und sie kann Fachleuten bekannt sein. Der praktische Wert ist begrenzt: Sie sagt, welche Größe man messen müsste, nicht, wie man impfen soll.
 
 ![Wellen und Impfung](results/wellen.png)
@@ -52,7 +54,19 @@ z (1 + p P̂_v(z)) + F (1 + P̂(z)) = 0
 | 450 | 24 | 9 | 8 | 5 | 4 |
 
 - **Der Verlauf der Ansteckung zählt mit.** Mit Latenzzeit steigt der Wert bei 380 und R0 = 1,28 von 23 auf 55 %.
-- **Impfen kann den Wert erhöhen** (`results/bounds.txt`, größter Wert über alle Impfraten): Covid von 5 bis 11 auf 14 bis 15 %, Grippe mit R0 = 1,28 von 14 bis 57 auf 53 bis 57 %.
+- **Impfen kann den Wert erhöhen** (`results/bounds.txt`, größter Wert über alle Impfraten, **Impfschutz genauso verteilt wie der Schutz nach Infektion**): Covid von 5 bis 11 auf 14 bis 15 %, Grippe mit R0 = 1,28 von 14 bis 57 auf 53 bis 57 %.
+  Bei anderer Dauer des Impfschutzes verschiebt sich die Grenze. Werte des Prüfers für R0 = 8,2 ohne Latenzzeit (`pruefungen/pr-163.md`, Befund 11, Schutz nach Infektion 39, 52 und 167 Ansteckungsdauern):
+
+  | Impfschutz, verglichen mit dem Schutz nach Infektion | Grenze für die Streuung des Schutzes nach Infektion |
+  |---|---|
+  | halb so lang | 10 bis 13 % |
+  | gleich lang | 11 bis 15 % |
+  | doppelt so lang | 16 bis 20 % |
+  | fünfmal so lang | 28 bis 32 % |
+  | fünfzigmal so lang (Grenzfall) | 42 bis 51 % |
+
+  Sehr langer Impfschutz braucht nur eine kleine Impfrate und wirkt fast wie ein kleineres R0, und dort liegt die Grenze höher. Bei Grippe (380, R0 = 1,28) ist der Effekt klein: 44 bis 58 %.
+
 - **Impfen macht das Gleichgewicht instabil:** 12 von 75 Fällen bei Impfart A, 8 von 75 bei B (`results/vaccination.txt`). Das Raster ist willkürlich, die Quote ist keine Wahrscheinlichkeit.
 - **Bei genügend hoher Impfrate ist es immer wieder stabil [E],** noch bevor die Infektion verschwindet. Für F gegen 0 bei p > 0 kann eine Nullstelle mit Re z ≥ 0 nur gegen 0 gehen, dort ist sie aber negativ (Begründung aus dem Prüfbericht). Manchmal geschieht das erst bei 98 bis 99 % der Rate, die ausrottet.
 
@@ -73,7 +87,8 @@ z (1 + p P̂_v(z)) + F (1 + P̂(z)) = 0
 | 380 | 41 % | 1,28 | 8 | 2,0 % | 0,24 % |
 | 380 | 50 % | 1,28 | 8 | 1,0 % | 0,18 % |
 
-Mit Impfung endeten alle 12 Starts in jedem Fall in Dauerwellen. Höher als alles, was ohne Impfung auf Dauer vorkommt, ist der Gipfel mit Impfung nur in der ersten Zeile und im Beispiel der Abbildung.
+Mit Impfung endeten alle 12 Starts in jedem Fall in Dauerwellen. Die Gipfel in der letzten Spalte gelten nur für die eine gerechnete Impfrate. Der Prüfer hat weitere Raten gerechnet (Befund 12):
+In den beiden Fällen ohne Wellen vor der Impfung (R0 = 8,2) liegt der Gipfel je nach Rate über oder unter dem ruhigen Wert. Bei Schutzdauer 380 sind es 0,82 bis 0,31 % bei 90 bis 94 % der ausrottenden Rate, statt 0,23 %. In den zehn übrigen Fällen ist er bei keiner Rate höher als ohne Impfung.
 
 **Das Beispiel der Abbildung** (R0 = 3, 16 Stufen, Schutzdauer 52, vom Prüfer vorgeschlagen, `results/starts.txt`):
 
@@ -83,8 +98,9 @@ Mit Impfung endeten alle 12 Starts in jedem Fall in Dauerwellen. Höher als alle
 | 40 | 200 | alle dieselbe Dauerwelle, alle 1,25 Jahre | 0,50 % | 3,1 % | 0,004 % |
 | 62 | 200 | alle ruhig | 0,09 % | 0,09 % | 0,09 % |
 
-- Die Starts reichen von einem Infizierten auf 10 Milliarden bis 50 %, mit bis zu 94 % Geschützten, die gleichmäßig, gebündelt oder zufällig verteilt sind.
+- Die Starts reichen von einem Infizierten auf 1 Milliarde bis 50 %, mit bis zu 94 % Geschützten, die gleichmäßig, gebündelt oder zufällig verteilt sind.
 - Hört man in der Dauerwelle auf zu impfen (24 verschiedene Zeitpunkte), wird es jedes Mal ruhig. Senkt man die Impfrate schrittweise, verschwindet die Welle zwischen 65 und 60 % von 40 Dosen.
+- **Das Beispiel ist empfindlich.** Schon bei R0 = 2,8 statt 3 oder bei 19 statt 16 Stufen (Streuung 23 statt 25 %) gibt es auch ohne Impfung Dauerwellen, mit Gipfel um 19 bzw. 23 % (Prüfbericht, Befund 13).
 - Die beiden Rasterfälle ohne Wellen (R0 = 8,2, Streuung 10 %) blieben ohne Impfung auch aus je 150 solchen Starts immer ruhig.
 - **Das frühere Beispiel hielt nicht:** Bei R0 = 2 und Streuung 33 % endeten ohne Impfung 57 von 60 Starts in Dauerwellen mit Gipfel 10,8 %. Impfen mit 15 Dosen senkt den Gipfel dort auf 4,9 %.
 - **Sehr tiefe Täler:** Ohne Impfung fällt der Anteil Infizierter in den Dauerwellen oft unter eins zu einer Milliarde, teils weit unter eine Person auf der Erde. In Wirklichkeit wäre die Infektion dort verschwunden. Das Modell kennt kein Aussterben.
@@ -106,8 +122,8 @@ Aussage, Voraussetzungen und Handbeweis stehen in `SATZ.md`, **Status behauptet*
 
 | | Ansteckung | Schutz | R | Folge |
 |---|---|---|---|---|
-| Covid | Omikron: am Tag 7 noch 52 % Virus in Kultur ([Keske 2023](https://doi.org/10.1016/j.cmi.2022.07.009) [A]); gerechnet mit 7 Tagen | Schutz vor erneuter Infektion nach 40 Wochen 78,6 % (vor Omikron), 36,1 % (BA.1) ([Stein 2023](https://doi.org/10.1016/S0140-6736%2822%2902465-5) [A]); bei exponentiellem Verlauf im Mittel 3,2 bzw. 0,75 Jahre [E] | im Mittel 8,2, eine Übersicht ([Liu, Rocklöv 2022](https://doi.org/10.1093/jtm/taac037) [A]) | instabil nur bei Streuung unter 5 bis 11 % ohne, unter 14 bis 15 % mit Impfung |
-| Grippe | Virusausscheidung 4,8 Tage ([Carrat 2008](https://doi.org/10.1093/aje/kwm375) [A]) | halbiert in 3,5 bis 7 Jahren ([Ranjeva 2019](https://doi.org/10.1038/s41467-019-09652-6) [T]) | saisonal im Median 1,28 ([Biggerstaff 2014](https://doi.org/10.1186/1471-2334-14-480) [A]) | Schutz im Mittel 5 bis 10 Jahre: instabil nur unter 14 bis 57 % ohne, unter 53 bis 57 % mit Impfung, je nach Ansteckungsverlauf. Dauerwellen auch darüber |
+| Covid | Omikron: am Tag 7 noch 52 % Virus in Kultur ([Keske 2023](https://doi.org/10.1016/j.cmi.2022.07.009) [A]); gerechnet mit 7 Tagen | Schutz vor erneuter Infektion nach 40 Wochen 78,6 % (vor Omikron), 36,1 % (BA.1) ([Stein 2023](https://doi.org/10.1016/S0140-6736%2822%2902465-5) [A]); bei exponentiellem Verlauf im Mittel 3,2 bzw. 0,75 Jahre [E] | im Mittel 8,2, eine Übersicht ([Liu, Rocklöv 2022](https://doi.org/10.1093/jtm/taac037) [A]) | instabil nur bei Streuung unter 5 bis 11 % ohne, unter 14 bis 15 % mit Impfung bei gleich langem Impfschutz, bei längerem höher |
+| Grippe | Virusausscheidung 4,8 Tage ([Carrat 2008](https://doi.org/10.1093/aje/kwm375) [A]) | halbiert in 3,5 bis 7 Jahren ([Ranjeva 2019](https://doi.org/10.1038/s41467-019-09652-6) [T]) | saisonal im Median 1,28 ([Biggerstaff 2014](https://doi.org/10.1186/1471-2334-14-480) [A]) | Schutz im Mittel 5 bis 10 Jahre: instabil nur unter 14 bis 57 % ohne, unter 53 bis 57 % mit Impfung bei gleich langem Impfschutz, je nach Ansteckungsverlauf. Dauerwellen auch darüber |
 | RSV | Ausscheidung 4,5 Tage bei Kindern ([Okiro 2010](https://doi.org/10.1186/1471-2334-10-15) [A]), Abstand zwischen Fällen 7,5 Tage ([Vink 2014](https://doi.org/10.1093/aje/kwu209) [A]) | nach 2 Monaten etwa die Hälfte, nach 8 Monaten zwei Drittel erneut infizierbar, 15 Erwachsene ([Hall 1991](https://doi.org/10.1093/infdis/163.4.693) [A]) | keine belegte Zahl | früher, abflachender Verlust spricht gegen Wellen |
 
 - **Die Streuung der Schutzdauer ist für keine der drei Krankheiten gemessen, soweit ich sah.** Ranjeva u. a. setzen für einen Teil des Schutzes einen exponentiellen Verlauf voraus. Das ist eine Annahme, kein Messergebnis.
