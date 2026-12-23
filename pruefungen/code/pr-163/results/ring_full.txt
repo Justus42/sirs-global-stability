@@ -1,0 +1,3 @@
+R0 107.8 eigenvalues with Re > 1e-9: [0.0001132+0.04521705j 0.0001132-0.04521705j]
+min (B) 1.1 min (B_v) -15.535985735916949
+one city alone, same R0: unstable roots 0

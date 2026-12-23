@@ -1,0 +1,75 @@
+R0=3 T=52 K=16 p=0.000000 i*=1.2579% | calm 5000 waves 0 undecided 0
+R0=3 T=52 K=16 p=0.023256 i*=0.4973% | calm 0 waves 5000 undecided 0 | peaks 3.0943..3.0943% lowest trough 3.9e-03% mean 0.4860..0.4996%
+R0=3 T=52 K=16 p=0.035714 i*=0.0898% | calm 5000 waves 0 undecided 0
+R0=8.2 T=52 K=100 p=0.000000 i*=1.6567% | calm 300 waves 0 undecided 0
+R0=8.2 T=380 K=100 p=0.000000 i*=0.2305% | calm 300 waves 0 undecided 0
+-- K varied, R0=3, p=0
+R0=3 T=52 K=14 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=15 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=16 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=17 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=18 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=19 p=0.000000 i*=1.2579% | calm 127 waves 273 undecided 0 | peaks 23.1809..23.1809% lowest trough 1.1e-08% mean 1.2247..1.3064%
+R0=3 T=52 K=20 p=0.000000 i*=1.2579% | calm 123 waves 277 undecided 0 | peaks 24.4613..24.4629% lowest trough 1.4e-09% mean 1.2518..1.3249%
+R0=3 T=52 K=21 p=0.000000 i*=1.2579% | calm 111 waves 289 undecided 0 | peaks 25.3128..25.3128% lowest trough 3.3e-10% mean 1.1859..1.2694%
+R0=3 T=52 K=22 p=0.000000 i*=1.2579% | calm 109 waves 291 undecided 0 | peaks 25.9541..25.9543% lowest trough 1.1e-10% mean 1.1970..1.2825%
+R0=3 T=52 K=23 p=0.000000 i*=1.2579% | calm 106 waves 294 undecided 0 | peaks 26.4655..26.4656% lowest trough 4.2e-11% mean 1.2066..1.2927%
+R0=3 T=52 K=24 p=0.000000 i*=1.2579% | calm 110 waves 290 undecided 0 | peaks 26.8857..26.8858% lowest trough 1.9e-11% mean 1.2143..1.3011%
+R0=3 T=52 K=25 p=0.000000 i*=1.2579% | calm 94 waves 306 undecided 0 | peaks 27.2381..27.2382% lowest trough 9.5e-12% mean 1.2207..1.3079%
+R0=3 T=52 K=26 p=0.000000 i*=1.2579% | calm 92 waves 308 undecided 0 | peaks 27.5380..27.5382% lowest trough 5.2e-12% mean 1.2261..1.3137%
+-- R0 varied, K=16, p=0
+R0=2 T=52 K=16 p=0.000000 i*=0.9434% | calm 0 waves 400 undecided 0 | peaks 14.3253..14.3253% lowest trough 1.2e-08% mean 0.8972..0.9720%
+R0=2.1 T=52 K=16 p=0.000000 i*=0.9883% | calm 20 waves 380 undecided 0 | peaks 15.7225..15.7226% lowest trough 5.8e-09% mean 0.9244..0.9977%
+R0=2.2 T=52 K=16 p=0.000000 i*=1.0292% | calm 39 waves 361 undecided 0 | peaks 16.9985..16.9985% lowest trough 3.6e-09% mean 1.0180..1.0947%
+R0=2.3 T=52 K=16 p=0.000000 i*=1.0664% | calm 58 waves 342 undecided 0 | peaks 18.1372..18.1372% lowest trough 2.7e-09% mean 1.0332..1.1126%
+R0=2.4 T=52 K=16 p=0.000000 i*=1.1006% | calm 75 waves 325 undecided 0 | peaks 19.1179..19.1180% lowest trough 2.6e-09% mean 1.0436..1.1239%
+R0=2.5 T=52 K=16 p=0.000000 i*=1.1321% | calm 83 waves 317 undecided 0 | peaks 19.9093..19.9093% lowest trough 3.2e-09% mean 1.1299..1.1652%
+R0=2.6 T=52 K=16 p=0.000000 i*=1.1611% | calm 101 waves 299 undecided 0 | peaks 20.4541..20.4542% lowest trough 5.7e-09% mean 1.1300..1.2107%
+R0=2.7 T=52 K=16 p=0.000000 i*=1.1880% | calm 118 waves 282 undecided 0 | peaks 20.6185..20.6192% lowest trough 1.7e-08% mean 1.1224..1.2019%
+R0=2.8 T=52 K=16 p=0.000000 i*=1.2129% | calm 146 waves 254 undecided 0 | peaks 19.7850..19.7850% lowest trough 1.9e-07% mean 1.1705..1.2486%
+R0=2.9 T=52 K=16 p=0.000000 i*=1.2362% | calm 400 waves 0 undecided 0
+R0=3 T=52 K=16 p=0.000000 i*=1.2579% | calm 400 waves 0 undecided 0
+R0=3.1 T=52 K=16 p=0.000000 i*=1.2781% | calm 400 waves 0 undecided 0
+R0=3.2 T=52 K=16 p=0.000000 i*=1.2972% | calm 400 waves 0 undecided 0
+R0=3.3 T=52 K=16 p=0.000000 i*=1.3150% | calm 400 waves 0 undecided 0
+R0=3.4 T=52 K=16 p=0.000000 i*=1.3319% | calm 400 waves 0 undecided 0
+R0=3.5 T=52 K=16 p=0.000000 i*=1.3477% | calm 400 waves 0 undecided 0
+R0=3.6 T=52 K=16 p=0.000000 i*=1.3627% | calm 400 waves 0 undecided 0
+follow, first: R0=2.8 T=52 K=16 p=0.000000 i*=1.2129% | calm 68 waves 132 undecided 0 | peaks 19.7850..19.7850% lowest trough 1.9e-07% mean 1.1705..1.2486%
+   wave last seen at R0=2.8200, peak 18.7200%; at R0=2.8210 kind 0
+follow, first: R0=5 T=52 K=100 p=0.000000 i*=1.5094% | calm 0 waves 125 undecided 75 | peaks 46.7276..46.7293% lowest trough 2.8e-17% mean 1.4248..1.5188%
+   wave last seen at R0=6.4000, peak 47.0767%; at R0=6.4100 kind 0
+follow, first: R0=5 T=380 K=100 p=0.000000 i*=0.2100% | calm 129 waves 71 undecided 0 | peaks 46.4662..46.4665% lowest trough 1.0e-125% mean 0.2058..0.2187%
+   wave last seen at R0=5.3700, peak 46.3910%; at R0=5.3800 kind 0
+-- vaccination lowered or stopped
+p=1/43 peak 3.0943% trough 0.00386% mean 0.4996%
+  0.95/43 peak 3.593%
+  0.90/43 peak 4.114%
+  0.85/43 peak 4.653%
+  0.80/43 peak 5.200%
+  0.75/43 peak 5.741%
+  0.70/43 peak 6.239%
+  0.65/43 peak 6.467%
+lowering p: waves until 0.65/43, kind 0 at 0.64/43
+  near equilibrium 0.00/43 kind 0 peak 1.258%
+  near equilibrium 0.05/43 kind 0 peak 1.220%
+  near equilibrium 0.10/43 kind 0 peak 1.182%
+  near equilibrium 0.15/43 kind 0 peak 1.144%
+  near equilibrium 0.20/43 kind 0 peak 1.106%
+  near equilibrium 0.25/43 kind 0 peak 1.068%
+  near equilibrium 0.30/43 kind 0 peak 1.030%
+  near equilibrium 0.35/43 kind 0 peak 0.992%
+  near equilibrium 0.40/43 kind 0 peak 0.954%
+  near equilibrium 0.45/43 kind 0 peak 0.916%
+  near equilibrium 0.50/43 kind 0 peak 0.878%
+  near equilibrium 0.55/43 kind 0 peak 0.840%
+  near equilibrium 0.60/43 kind 0 peak 0.802%
+  near equilibrium 0.65/43 kind 0 peak 0.764%
+  near equilibrium 0.70/43 kind 0 peak 0.726%
+  near equilibrium 0.75/43 kind 0 peak 0.688%
+  near equilibrium 0.80/43 kind 0 peak 0.650%
+  near equilibrium 0.85/43 kind 0 peak 0.612%
+  near equilibrium 0.90/43 kind 1 peak 4.114%
+  near equilibrium 0.95/43 kind 1 peak 3.593%
+  near equilibrium 1.00/43 kind 1 peak 3.094%
+vaccination stopped at 400 phases: calm 400 waves 0 undecided 0

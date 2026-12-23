@@ -1,0 +1,396 @@
+== T=52 K=100 R0=8.2
+effort  0% R0=8.2 T=52 K=100 p=0.000000 i*=1.6567% | calm 48 waves 0 undecided 0
+effort  2% R0=8.2 T=52 K=100 p=0.002769 i*=1.6236% | calm 16 waves 0 undecided 0
+effort  6% R0=8.2 T=52 K=100 p=0.008308 i*=1.5573% | calm 16 waves 0 undecided 0
+effort 10% R0=8.2 T=52 K=100 p=0.013846 i*=1.4910% | calm 16 waves 0 undecided 0
+effort 14% R0=8.2 T=52 K=100 p=0.019385 i*=1.4248% | calm 16 waves 0 undecided 0
+effort 18% R0=8.2 T=52 K=100 p=0.024923 i*=1.3585% | calm 16 waves 0 undecided 0
+effort 22% R0=8.2 T=52 K=100 p=0.030462 i*=1.2922% | calm 16 waves 0 undecided 0
+effort 26% R0=8.2 T=52 K=100 p=0.036000 i*=1.2260% | calm 16 waves 0 undecided 0
+effort 30% R0=8.2 T=52 K=100 p=0.041538 i*=1.1597% | calm 16 waves 0 undecided 0
+effort 34% R0=8.2 T=52 K=100 p=0.047077 i*=1.0934% | calm 16 waves 0 undecided 0
+effort 38% R0=8.2 T=52 K=100 p=0.052615 i*=1.0272% | calm 16 waves 0 undecided 0
+effort 42% R0=8.2 T=52 K=100 p=0.058154 i*=0.9609% | calm 16 waves 0 undecided 0
+effort 46% R0=8.2 T=52 K=100 p=0.063692 i*=0.8946% | calm 16 waves 0 undecided 0
+effort 50% R0=8.2 T=52 K=100 p=0.069231 i*=0.8283% | calm 0 waves 16 undecided 0 | peaks 1.3835..1.3841% lowest trough 5.1e-01% mean 0.8225..0.8349%
+effort 54% R0=8.2 T=52 K=100 p=0.074769 i*=0.7621% | calm 0 waves 16 undecided 0 | peaks 2.4334..2.4336% lowest trough 2.1e-01% mean 0.7532..0.7756%
+effort 58% R0=8.2 T=52 K=100 p=0.080308 i*=0.6958% | calm 0 waves 16 undecided 0 | peaks 5.1706..9.7133% lowest trough 5.4e-05% mean 0.6810..0.7185%
+effort 62% R0=8.2 T=52 K=100 p=0.085846 i*=0.6295% | calm 0 waves 16 undecided 0 | peaks 9.0637..9.0637% lowest trough 9.3e-06% mean 0.6245..0.6562%
+effort 66% R0=8.2 T=52 K=100 p=0.091385 i*=0.5633% | calm 0 waves 16 undecided 0 | peaks 7.6590..7.6590% lowest trough 9.9e-06% mean 0.5618..0.5786%
+effort 70% R0=8.2 T=52 K=100 p=0.096923 i*=0.4970% | calm 0 waves 16 undecided 0 | peaks 6.1861..6.1862% lowest trough 1.8e-05% mean 0.4973..0.4975%
+effort 74% R0=8.2 T=52 K=100 p=0.102462 i*=0.4307% | calm 0 waves 16 undecided 0 | peaks 4.7735..4.7735% lowest trough 4.8e-05% mean 0.4275..0.4323%
+effort 78% R0=8.2 T=52 K=100 p=0.108000 i*=0.3645% | calm 0 waves 16 undecided 0 | peaks 3.4806..3.4806% lowest trough 1.6e-04% mean 0.3517..0.3666%
+effort 82% R0=8.2 T=52 K=100 p=0.113538 i*=0.2982% | calm 0 waves 16 undecided 0 | peaks 2.3424..2.3424% lowest trough 6.2e-04% mean 0.2885..0.3006%
+effort 86% R0=8.2 T=52 K=100 p=0.119077 i*=0.2319% | calm 0 waves 16 undecided 0 | peaks 1.3784..1.3784% lowest trough 2.9e-03% mean 0.2299..0.2343%
+effort 90% R0=8.2 T=52 K=100 p=0.124615 i*=0.1657% | calm 0 waves 16 undecided 0 | peaks 0.5865..0.5865% lowest trough 1.8e-02% mean 0.1617..0.1676%
+effort 91% R0=8.2 T=52 K=100 p=0.126000 i*=0.1491% | calm 0 waves 16 undecided 0 | peaks 0.4066..0.4066% lowest trough 3.2e-02% mean 0.1464..0.1507%
+effort 92% R0=8.2 T=52 K=100 p=0.127385 i*=0.1325% | calm 0 waves 16 undecided 0 | peaks 0.2057..0.2057% lowest trough 7.9e-02% mean 0.1319..0.1333%
+effort 93% R0=8.2 T=52 K=100 p=0.128769 i*=0.1160% | calm 16 waves 0 undecided 0
+effort 94% R0=8.2 T=52 K=100 p=0.130154 i*=0.0994% | calm 16 waves 0 undecided 0
+effort 95% R0=8.2 T=52 K=100 p=0.131538 i*=0.0828% | calm 16 waves 0 undecided 0
+effort 96% R0=8.2 T=52 K=100 p=0.132923 i*=0.0663% | calm 16 waves 0 undecided 0
+effort 97% R0=8.2 T=52 K=100 p=0.134308 i*=0.0497% | calm 16 waves 0 undecided 0
+effort 98% R0=8.2 T=52 K=100 p=0.135692 i*=0.0331% | calm 16 waves 0 undecided 0
+== T=52 K=25 R0=3
+effort  0% R0=3 T=52 K=25 p=0.000000 i*=1.2579% | calm 7 waves 41 undecided 0 | peaks 27.2381..27.2382% lowest trough 9.5e-12% mean 1.2207..1.3079%
+effort  2% R0=3 T=52 K=25 p=0.000769 i*=1.2327% | calm 2 waves 14 undecided 0 | peaks 26.1355..26.1357% lowest trough 1.8e-11% mean 1.1940..1.2793%
+effort  6% R0=3 T=52 K=25 p=0.002308 i*=1.1824% | calm 1 waves 15 undecided 0 | peaks 24.0011..24.0012% lowest trough 6.2e-11% mean 1.1409..1.2224%
+effort 10% R0=3 T=52 K=25 p=0.003846 i*=1.1321% | calm 1 waves 15 undecided 0 | peaks 21.9604..21.9604% lowest trough 2.1e-10% mean 1.0884..1.1662%
+effort 14% R0=3 T=52 K=25 p=0.005385 i*=1.0818% | calm 1 waves 15 undecided 0 | peaks 20.0130..20.0133% lowest trough 7.0e-10% mean 1.0365..1.1105%
+effort 18% R0=3 T=52 K=25 p=0.006923 i*=1.0314% | calm 1 waves 15 undecided 0 | peaks 18.1596..18.1596% lowest trough 2.3e-09% mean 0.9850..1.0554%
+effort 22% R0=3 T=52 K=25 p=0.008462 i*=0.9811% | calm 1 waves 15 undecided 0 | peaks 16.3989..16.3990% lowest trough 7.4e-09% mean 0.9349..1.0008%
+effort 26% R0=3 T=52 K=25 p=0.010000 i*=0.9308% | calm 1 waves 15 undecided 0 | peaks 14.7310..14.7310% lowest trough 2.3e-08% mean 0.8838..0.9467%
+effort 30% R0=3 T=52 K=25 p=0.011538 i*=0.8805% | calm 0 waves 16 undecided 0 | peaks 13.1552..13.1552% lowest trough 7.2e-08% mean 0.8341..0.8932%
+effort 34% R0=3 T=52 K=25 p=0.013077 i*=0.8302% | calm 0 waves 16 undecided 0 | peaks 11.6712..11.6712% lowest trough 2.2e-07% mean 0.7883..0.8400%
+effort 38% R0=3 T=52 K=25 p=0.014615 i*=0.7799% | calm 0 waves 16 undecided 0 | peaks 10.2782..10.2783% lowest trough 6.5e-07% mean 0.7377..0.7873%
+effort 42% R0=3 T=52 K=25 p=0.016154 i*=0.7296% | calm 0 waves 16 undecided 0 | peaks 8.9759..8.9759% lowest trough 1.9e-06% mean 0.7041..0.7351%
+effort 46% R0=3 T=52 K=25 p=0.017692 i*=0.6792% | calm 0 waves 16 undecided 0 | peaks 7.7634..7.7634% lowest trough 5.4e-06% mean 0.6764..0.6832%
+effort 50% R0=3 T=52 K=25 p=0.019231 i*=0.6289% | calm 0 waves 16 undecided 0 | peaks 6.6399..6.6399% lowest trough 1.5e-05% mean 0.6292..0.6316%
+effort 54% R0=3 T=52 K=25 p=0.020769 i*=0.5786% | calm 0 waves 16 undecided 0 | peaks 5.6047..5.6047% lowest trough 4.1e-05% mean 0.5640..0.5805%
+effort 58% R0=3 T=52 K=25 p=0.022308 i*=0.5283% | calm 0 waves 16 undecided 0 | peaks 4.6564..4.6564% lowest trough 1.1e-04% mean 0.5186..0.5296%
+effort 62% R0=3 T=52 K=25 p=0.023846 i*=0.4780% | calm 0 waves 16 undecided 0 | peaks 3.7938..3.7938% lowest trough 2.9e-04% mean 0.4739..0.4790%
+effort 66% R0=3 T=52 K=25 p=0.025385 i*=0.4277% | calm 0 waves 16 undecided 0 | peaks 3.0149..3.0149% lowest trough 7.5e-04% mean 0.4218..0.4287%
+effort 70% R0=3 T=52 K=25 p=0.026923 i*=0.3774% | calm 0 waves 16 undecided 0 | peaks 2.3171..2.3171% lowest trough 1.9e-03% mean 0.3719..0.3785%
+effort 74% R0=3 T=52 K=25 p=0.028462 i*=0.3270% | calm 0 waves 16 undecided 0 | peaks 1.6968..1.6968% lowest trough 4.9e-03% mean 0.3218..0.3286%
+effort 78% R0=3 T=52 K=25 p=0.030000 i*=0.2767% | calm 0 waves 16 undecided 0 | peaks 1.1473..1.1473% lowest trough 1.3e-02% mean 0.2714..0.2786%
+effort 82% R0=3 T=52 K=25 p=0.031538 i*=0.2264% | calm 0 waves 16 undecided 0 | peaks 0.6529..0.6529% lowest trough 3.8e-02% mean 0.2223..0.2284%
+effort 86% R0=3 T=52 K=25 p=0.033077 i*=0.1761% | calm 16 waves 0 undecided 0
+effort 90% R0=3 T=52 K=25 p=0.034615 i*=0.1258% | calm 16 waves 0 undecided 0
+effort 91% R0=3 T=52 K=25 p=0.035000 i*=0.1132% | calm 16 waves 0 undecided 0
+effort 92% R0=3 T=52 K=25 p=0.035385 i*=0.1006% | calm 16 waves 0 undecided 0
+effort 93% R0=3 T=52 K=25 p=0.035769 i*=0.0881% | calm 16 waves 0 undecided 0
+effort 94% R0=3 T=52 K=25 p=0.036154 i*=0.0755% | calm 16 waves 0 undecided 0
+effort 95% R0=3 T=52 K=25 p=0.036538 i*=0.0629% | calm 16 waves 0 undecided 0
+effort 96% R0=3 T=52 K=25 p=0.036923 i*=0.0503% | calm 16 waves 0 undecided 0
+effort 97% R0=3 T=52 K=25 p=0.037308 i*=0.0377% | calm 16 waves 0 undecided 0
+effort 98% R0=3 T=52 K=25 p=0.037692 i*=0.0252% | calm 16 waves 0 undecided 0
+== T=52 K=11 R0=2
+effort  0% R0=2 T=52 K=11 p=0.000000 i*=0.9434% | calm 0 waves 48 undecided 0 | peaks 12.6352..12.6356% lowest trough 5.4e-07% mean 0.9245..0.9952%
+effort  2% R0=2 T=52 K=11 p=0.000385 i*=0.9245% | calm 0 waves 16 undecided 0 | peaks 12.0749..12.0749% lowest trough 8.3e-07% mean 0.9040..0.9732%
+effort  6% R0=2 T=52 K=11 p=0.001154 i*=0.8868% | calm 0 waves 16 undecided 0 | peaks 11.0013..11.0013% lowest trough 1.9e-06% mean 0.8633..0.9297%
+effort 10% R0=2 T=52 K=11 p=0.001923 i*=0.8491% | calm 0 waves 16 undecided 0 | peaks 9.9892..9.9892% lowest trough 4.2e-06% mean 0.8232..0.8865%
+effort 14% R0=2 T=52 K=11 p=0.002692 i*=0.8113% | calm 0 waves 16 undecided 0 | peaks 9.0361..9.0361% lowest trough 9.0e-06% mean 0.7837..0.8440%
+effort 18% R0=2 T=52 K=11 p=0.003462 i*=0.7736% | calm 0 waves 16 undecided 0 | peaks 8.1394..8.1394% lowest trough 1.9e-05% mean 0.7447..0.8020%
+effort 22% R0=2 T=52 K=11 p=0.004231 i*=0.7358% | calm 0 waves 16 undecided 0 | peaks 7.2971..7.2972% lowest trough 3.9e-05% mean 0.7062..0.7605%
+effort 26% R0=2 T=52 K=11 p=0.005000 i*=0.6981% | calm 0 waves 16 undecided 0 | peaks 6.5072..6.5072% lowest trough 7.7e-05% mean 0.6685..0.7195%
+effort 30% R0=2 T=52 K=11 p=0.005769 i*=0.6604% | calm 0 waves 16 undecided 0 | peaks 5.7676..5.7676% lowest trough 1.5e-04% mean 0.6306..0.6789%
+effort 34% R0=2 T=52 K=11 p=0.006538 i*=0.6226% | calm 0 waves 16 undecided 0 | peaks 5.0765..5.0765% lowest trough 2.9e-04% mean 0.5939..0.6387%
+effort 38% R0=2 T=52 K=11 p=0.007308 i*=0.5849% | calm 0 waves 16 undecided 0 | peaks 4.4320..4.4320% lowest trough 5.4e-04% mean 0.5570..0.5989%
+effort 42% R0=2 T=52 K=11 p=0.008077 i*=0.5472% | calm 0 waves 16 undecided 0 | peaks 3.8323..3.8323% lowest trough 9.9e-04% mean 0.5209..0.5594%
+effort 46% R0=2 T=52 K=11 p=0.008846 i*=0.5094% | calm 0 waves 16 undecided 0 | peaks 3.2755..3.2755% lowest trough 1.8e-03% mean 0.4852..0.5202%
+effort 50% R0=2 T=52 K=11 p=0.009615 i*=0.4717% | calm 0 waves 16 undecided 0 | peaks 2.7596..2.7596% lowest trough 3.3e-03% mean 0.4499..0.4813%
+effort 54% R0=2 T=52 K=11 p=0.010385 i*=0.4340% | calm 0 waves 16 undecided 0 | peaks 2.2823..2.2823% lowest trough 5.8e-03% mean 0.4148..0.4425%
+effort 58% R0=2 T=52 K=11 p=0.011154 i*=0.3962% | calm 0 waves 16 undecided 0 | peaks 1.8410..1.8410% lowest trough 1.0e-02% mean 0.3800..0.4038%
+effort 62% R0=2 T=52 K=11 p=0.011923 i*=0.3585% | calm 0 waves 16 undecided 0 | peaks 1.4319..1.4319% lowest trough 1.9e-02% mean 0.3454..0.3653%
+effort 66% R0=2 T=52 K=11 p=0.012692 i*=0.3208% | calm 0 waves 16 undecided 0 | peaks 1.0489..1.0489% lowest trough 3.6e-02% mean 0.3108..0.3266%
+effort 70% R0=2 T=52 K=11 p=0.013462 i*=0.2830% | calm 0 waves 16 undecided 0 | peaks 0.6758..0.6758% lowest trough 7.5e-02% mean 0.2776..0.2874%
+effort 74% R0=2 T=52 K=11 p=0.014231 i*=0.2453% | calm 16 waves 0 undecided 0
+effort 78% R0=2 T=52 K=11 p=0.015000 i*=0.2075% | calm 16 waves 0 undecided 0
+effort 82% R0=2 T=52 K=11 p=0.015769 i*=0.1698% | calm 16 waves 0 undecided 0
+effort 86% R0=2 T=52 K=11 p=0.016538 i*=0.1321% | calm 16 waves 0 undecided 0
+effort 90% R0=2 T=52 K=11 p=0.017308 i*=0.0943% | calm 16 waves 0 undecided 0
+effort 91% R0=2 T=52 K=11 p=0.017500 i*=0.0849% | calm 16 waves 0 undecided 0
+effort 92% R0=2 T=52 K=11 p=0.017692 i*=0.0755% | calm 16 waves 0 undecided 0
+effort 93% R0=2 T=52 K=11 p=0.017885 i*=0.0660% | calm 16 waves 0 undecided 0
+effort 94% R0=2 T=52 K=11 p=0.018077 i*=0.0566% | calm 16 waves 0 undecided 0
+effort 95% R0=2 T=52 K=11 p=0.018269 i*=0.0472% | calm 16 waves 0 undecided 0
+effort 96% R0=2 T=52 K=11 p=0.018462 i*=0.0377% | calm 16 waves 0 undecided 0
+effort 97% R0=2 T=52 K=11 p=0.018654 i*=0.0283% | calm 16 waves 0 undecided 0
+effort 98% R0=2 T=52 K=11 p=0.018846 i*=0.0189% | calm 16 waves 0 undecided 0
+== T=380 K=100 R0=3
+effort  0% R0=3 T=380 K=100 p=0.000000 i*=0.1750% | calm 9 waves 39 undecided 0 | peaks 30.0377..30.0390% lowest trough 5.7e-119% mean 0.1732..0.1856%
+effort  2% R0=3 T=380 K=100 p=0.000105 i*=0.1715% | calm 2 waves 14 undecided 0 | peaks 28.8612..28.8614% lowest trough 1.4e-116% mean 0.1695..0.1816%
+effort  6% R0=3 T=380 K=100 p=0.000316 i*=0.1645% | calm 2 waves 14 undecided 0 | peaks 26.5685..26.5685% lowest trough 8.6e-112% mean 0.1620..0.1620%
+effort 10% R0=3 T=380 K=100 p=0.000526 i*=0.1575% | calm 2 waves 14 undecided 0 | peaks 24.3613..24.3614% lowest trough 6.2e-107% mean 0.1545..0.1656%
+effort 14% R0=3 T=380 K=100 p=0.000737 i*=0.1505% | calm 2 waves 14 undecided 0 | peaks 22.2429..22.2429% lowest trough 5.0e-102% mean 0.1471..0.1576%
+effort 18% R0=3 T=380 K=100 p=0.000947 i*=0.1435% | calm 2 waves 14 undecided 0 | peaks 20.2153..20.2154% lowest trough 4.3e-97% mean 0.1398..0.1497%
+effort 22% R0=3 T=380 K=100 p=0.001158 i*=0.1365% | calm 2 waves 14 undecided 0 | peaks 18.2807..18.2808% lowest trough 3.8e-92% mean 0.1325..0.1419%
+effort 26% R0=3 T=380 K=100 p=0.001368 i*=0.1295% | calm 2 waves 14 undecided 0 | peaks 16.4397..16.4409% lowest trough 3.5e-87% mean 0.1252..0.1342%
+effort 30% R0=3 T=380 K=100 p=0.001579 i*=0.1225% | calm 1 waves 15 undecided 0 | peaks 14.6969..14.6969% lowest trough 3.1e-82% mean 0.1180..0.1264%
+effort 34% R0=3 T=380 K=100 p=0.001789 i*=0.1155% | calm 3 waves 13 undecided 0 | peaks 13.0499..13.0499% lowest trough 2.8e-77% mean 0.1109..0.1188%
+effort 38% R0=3 T=380 K=100 p=0.002000 i*=0.1085% | calm 2 waves 13 undecided 1 | peaks 11.5008..11.5008% lowest trough 2.4e-72% mean 0.1038..0.1112%
+effort 42% R0=3 T=380 K=100 p=0.002211 i*=0.1015% | calm 0 waves 16 undecided 0 | peaks 0.8917..10.0502% lowest trough 1.9e-67% mean 0.0968..0.1037%
+effort 46% R0=3 T=380 K=100 p=0.002421 i*=0.0945% | calm 0 waves 14 undecided 2 | peaks 0.8046..8.6985% lowest trough 1.5e-62% mean 0.0902..0.0962%
+effort 50% R0=3 T=380 K=100 p=0.002632 i*=0.0875% | calm 0 waves 15 undecided 1 | peaks 7.4459..7.4459% lowest trough 1.0e-57% mean 0.0828..0.0888%
+effort 54% R0=3 T=380 K=100 p=0.002842 i*=0.0805% | calm 0 waves 16 undecided 0 | peaks 0.5053..6.2925% lowest trough 6.5e-53% mean 0.0760..0.0814%
+effort 58% R0=3 T=380 K=100 p=0.003053 i*=0.0735% | calm 0 waves 16 undecided 0 | peaks 2.3875..5.2382% lowest trough 3.8e-48% mean 0.0714..0.0741%
+effort 62% R0=3 T=380 K=100 p=0.003263 i*=0.0665% | calm 0 waves 16 undecided 0 | peaks 4.2826..4.2826% lowest trough 2.0e-43% mean 0.0625..0.0668%
+effort 66% R0=3 T=380 K=100 p=0.003474 i*=0.0595% | calm 0 waves 16 undecided 0 | peaks 3.4255..3.4255% lowest trough 9.2e-39% mean 0.0591..0.0596%
+effort 70% R0=3 T=380 K=100 p=0.003684 i*=0.0525% | calm 0 waves 16 undecided 0 | peaks 2.6661..2.6661% lowest trough 3.8e-34% mean 0.0524..0.0548%
+effort 74% R0=3 T=380 K=100 p=0.003895 i*=0.0455% | calm 0 waves 16 undecided 0 | peaks 2.0039..2.0039% lowest trough 1.4e-29% mean 0.0453..0.0483%
+effort 78% R0=3 T=380 K=100 p=0.004105 i*=0.0385% | calm 0 waves 16 undecided 0 | peaks 1.4380..1.4380% lowest trough 4.2e-25% mean 0.0383..0.0408%
+effort 82% R0=3 T=380 K=100 p=0.004316 i*=0.0315% | calm 0 waves 16 undecided 0 | peaks 0.9673..0.9673% lowest trough 1.1e-20% mean 0.0312..0.0333%
+effort 86% R0=3 T=380 K=100 p=0.004526 i*=0.0245% | calm 0 waves 16 undecided 0 | peaks 0.5909..0.5909% lowest trough 2.4e-16% mean 0.0243..0.0259%
+effort 90% R0=3 T=380 K=100 p=0.004737 i*=0.0175% | calm 0 waves 16 undecided 0 | peaks 0.3075..0.3075% lowest trough 4.0e-12% mean 0.0173..0.0184%
+effort 91% R0=3 T=380 K=100 p=0.004789 i*=0.0157% | calm 0 waves 16 undecided 0 | peaks 0.2510..0.2510% lowest trough 4.3e-11% mean 0.0156..0.0165%
+effort 92% R0=3 T=380 K=100 p=0.004842 i*=0.0140% | calm 0 waves 16 undecided 0 | peaks 0.2002..0.2002% lowest trough 4.5e-10% mean 0.0139..0.0148%
+effort 93% R0=3 T=380 K=100 p=0.004895 i*=0.0122% | calm 0 waves 16 undecided 0 | peaks 0.1551..0.1551% lowest trough 4.6e-09% mean 0.0122..0.0125%
+effort 94% R0=3 T=380 K=100 p=0.004947 i*=0.0105% | calm 0 waves 16 undecided 0 | peaks 0.1156..0.1156% lowest trough 4.5e-08% mean 0.0104..0.0109%
+effort 95% R0=3 T=380 K=100 p=0.005000 i*=0.0087% | calm 0 waves 16 undecided 0 | peaks 0.0817..0.0817% lowest trough 4.3e-07% mean 0.0087..0.0089%
+effort 96% R0=3 T=380 K=100 p=0.005053 i*=0.0070% | calm 0 waves 16 undecided 0 | peaks 0.0532..0.0532% lowest trough 3.9e-06% mean 0.0070..0.0070%
+effort 97% R0=3 T=380 K=100 p=0.005105 i*=0.0052% | calm 0 waves 16 undecided 0 | peaks 0.0302..0.0302% lowest trough 3.4e-05% mean 0.0051..0.0053%
+effort 98% R0=3 T=380 K=100 p=0.005158 i*=0.0035% | calm 0 waves 16 undecided 0 | peaks 0.0119..0.0119% lowest trough 3.4e-04% mean 0.0034..0.0036%
+== T=380 K=100 R0=5
+effort  0% R0=5 T=380 K=100 p=0.000000 i*=0.2100% | calm 27 waves 21 undecided 0 | peaks 46.4663..46.4665% lowest trough 1.0e-125% mean 0.2058..0.2187%
+effort  2% R0=5 T=380 K=100 p=0.000211 i*=0.2058% | calm 9 waves 7 undecided 0 | peaks 44.9599..44.9601% lowest trough 2.1e-124% mean 0.2017..0.2143%
+effort  6% R0=5 T=380 K=100 p=0.000632 i*=0.1974% | calm 7 waves 9 undecided 0 | peaks 41.9736..41.9736% lowest trough 1.3e-121% mean 0.1934..0.2055%
+effort 10% R0=5 T=380 K=100 p=0.001053 i*=0.1890% | calm 7 waves 9 undecided 0 | peaks 39.0278..39.0279% lowest trough 1.5e-118% mean 0.1851..0.1967%
+effort 14% R0=5 T=380 K=100 p=0.001474 i*=0.1806% | calm 7 waves 9 undecided 0 | peaks 36.1296..36.1299% lowest trough 2.9e-115% mean 0.1768..0.1878%
+effort 18% R0=5 T=380 K=100 p=0.001895 i*=0.1722% | calm 6 waves 10 undecided 0 | peaks 11.3079..33.2869% lowest trough 1.0e-111% mean 0.1684..0.1789%
+effort 22% R0=5 T=380 K=100 p=0.002316 i*=0.1638% | calm 6 waves 10 undecided 0 | peaks 10.3836..30.5065% lowest trough 6.5e-108% mean 0.1601..0.1701%
+effort 26% R0=5 T=380 K=100 p=0.002737 i*=0.1554% | calm 6 waves 10 undecided 0 | peaks 27.7967..27.7967% lowest trough 7.2e-104% mean 0.1517..0.1612%
+effort 30% R0=5 T=380 K=100 p=0.003158 i*=0.1470% | calm 6 waves 10 undecided 0 | peaks 25.1653..25.1657% lowest trough 1.3e-99% mean 0.1433..0.1523%
+effort 34% R0=5 T=380 K=100 p=0.003579 i*=0.1386% | calm 6 waves 10 undecided 0 | peaks 22.6217..22.6218% lowest trough 4.2e-95% mean 0.1349..0.1434%
+effort 38% R0=5 T=380 K=100 p=0.004000 i*=0.1302% | calm 5 waves 11 undecided 0 | peaks 20.1735..20.1735% lowest trough 2.2e-90% mean 0.1266..0.1345%
+effort 42% R0=5 T=380 K=100 p=0.004421 i*=0.1218% | calm 5 waves 11 undecided 0 | peaks 17.8295..17.8295% lowest trough 1.8e-85% mean 0.1182..0.1256%
+effort 46% R0=5 T=380 K=100 p=0.004842 i*=0.1134% | calm 6 waves 10 undecided 0 | peaks 15.5981..15.5982% lowest trough 2.2e-80% mean 0.1099..0.1168%
+effort 50% R0=5 T=380 K=100 p=0.005263 i*=0.1050% | calm 7 waves 9 undecided 0 | peaks 13.4878..13.4878% lowest trough 4.0e-75% mean 0.1016..0.1079%
+effort 54% R0=5 T=380 K=100 p=0.005684 i*=0.0966% | calm 7 waves 9 undecided 0 | peaks 11.5066..11.5066% lowest trough 1.1e-69% mean 0.0991..0.0991%
+effort 58% R0=5 T=380 K=100 p=0.006105 i*=0.0882% | calm 6 waves 10 undecided 0 | peaks 9.6622..9.6622% lowest trough 3.9e-64% mean 0.0850..0.0904%
+effort 62% R0=5 T=380 K=100 p=0.006526 i*=0.0798% | calm 6 waves 10 undecided 0 | peaks 7.9618..7.9620% lowest trough 1.9e-58% mean 0.0768..0.0816%
+effort 66% R0=5 T=380 K=100 p=0.006947 i*=0.0714% | calm 6 waves 10 undecided 0 | peaks 6.4129..6.4129% lowest trough 1.2e-52% mean 0.0686..0.0729%
+effort 70% R0=5 T=380 K=100 p=0.007368 i*=0.0630% | calm 6 waves 10 undecided 0 | peaks 5.0207..5.0210% lowest trough 9.1e-47% mean 0.0604..0.0642%
+effort 74% R0=5 T=380 K=100 p=0.007789 i*=0.0546% | calm 4 waves 12 undecided 0 | peaks 3.7917..3.7917% lowest trough 8.2e-41% mean 0.0523..0.0556%
+effort 78% R0=5 T=380 K=100 p=0.008211 i*=0.0462% | calm 6 waves 10 undecided 0 | peaks 2.7298..2.7298% lowest trough 8.3e-35% mean 0.0444..0.0469%
+effort 82% R0=5 T=380 K=100 p=0.008632 i*=0.0378% | calm 0 waves 9 undecided 7 | peaks 1.8391..1.8391% lowest trough 9.0e-29% mean 0.0361..0.0384%
+effort 86% R0=5 T=380 K=100 p=0.009053 i*=0.0294% | calm 0 waves 5 undecided 11 | peaks 1.1222..1.1222% lowest trough 9.9e-23% mean 0.0284..0.0298%
+effort 90% R0=5 T=380 K=100 p=0.009474 i*=0.0210% | calm 0 waves 16 undecided 0 | peaks 0.5810..0.5810% lowest trough 1.0e-16% mean 0.0200..0.0213%
+effort 91% R0=5 T=380 K=100 p=0.009579 i*=0.0189% | calm 0 waves 16 undecided 0 | peaks 0.4732..0.4732% lowest trough 3.1e-15% mean 0.0181..0.0192%
+effort 92% R0=5 T=380 K=100 p=0.009684 i*=0.0168% | calm 0 waves 16 undecided 0 | peaks 0.3764..0.3764% lowest trough 9.4e-14% mean 0.0160..0.0170%
+effort 93% R0=5 T=380 K=100 p=0.009789 i*=0.0147% | calm 0 waves 16 undecided 0 | peaks 0.2906..0.2906% lowest trough 2.8e-12% mean 0.0140..0.0149%
+effort 94% R0=5 T=380 K=100 p=0.009895 i*=0.0126% | calm 0 waves 16 undecided 0 | peaks 0.2157..0.2157% lowest trough 8.1e-11% mean 0.0120..0.0128%
+effort 95% R0=5 T=380 K=100 p=0.010000 i*=0.0105% | calm 0 waves 16 undecided 0 | peaks 0.1518..0.1518% lowest trough 2.3e-09% mean 0.0100..0.0107%
+effort 96% R0=5 T=380 K=100 p=0.010105 i*=0.0084% | calm 0 waves 16 undecided 0 | peaks 0.0988..0.0988% lowest trough 6.1e-08% mean 0.0081..0.0086%
+effort 97% R0=5 T=380 K=100 p=0.010211 i*=0.0063% | calm 0 waves 16 undecided 0 | peaks 0.0565..0.0565% lowest trough 1.5e-06% mean 0.0061..0.0064%
+effort 98% R0=5 T=380 K=100 p=0.010316 i*=0.0042% | calm 0 waves 16 undecided 0 | peaks 0.0248..0.0248% lowest trough 3.7e-05% mean 0.0041..0.0043%
+== T=380 K=100 R0=8.2
+effort  0% R0=8.2 T=380 K=100 p=0.000000 i*=0.2305% | calm 48 waves 0 undecided 0
+effort  2% R0=8.2 T=380 K=100 p=0.000379 i*=0.2258% | calm 16 waves 0 undecided 0
+effort  6% R0=8.2 T=380 K=100 p=0.001137 i*=0.2166% | calm 16 waves 0 undecided 0
+effort 10% R0=8.2 T=380 K=100 p=0.001895 i*=0.2074% | calm 16 waves 0 undecided 0
+effort 14% R0=8.2 T=380 K=100 p=0.002653 i*=0.1982% | calm 16 waves 0 undecided 0
+effort 18% R0=8.2 T=380 K=100 p=0.003411 i*=0.1890% | calm 16 waves 0 undecided 0
+effort 22% R0=8.2 T=380 K=100 p=0.004168 i*=0.1798% | calm 16 waves 0 undecided 0
+effort 26% R0=8.2 T=380 K=100 p=0.004926 i*=0.1705% | calm 16 waves 0 undecided 0
+effort 30% R0=8.2 T=380 K=100 p=0.005684 i*=0.1613% | calm 16 waves 0 undecided 0
+effort 34% R0=8.2 T=380 K=100 p=0.006442 i*=0.1521% | calm 16 waves 0 undecided 0
+effort 38% R0=8.2 T=380 K=100 p=0.007200 i*=0.1429% | calm 16 waves 0 undecided 0
+effort 42% R0=8.2 T=380 K=100 p=0.007958 i*=0.1337% | calm 16 waves 0 undecided 0
+effort 46% R0=8.2 T=380 K=100 p=0.008716 i*=0.1244% | calm 16 waves 0 undecided 0
+effort 50% R0=8.2 T=380 K=100 p=0.009474 i*=0.1152% | calm 16 waves 0 undecided 0
+effort 54% R0=8.2 T=380 K=100 p=0.010232 i*=0.1060% | calm 16 waves 0 undecided 0
+effort 58% R0=8.2 T=380 K=100 p=0.010989 i*=0.0968% | calm 16 waves 0 undecided 0
+effort 62% R0=8.2 T=380 K=100 p=0.011747 i*=0.0876% | calm 16 waves 0 undecided 0
+effort 66% R0=8.2 T=380 K=100 p=0.012505 i*=0.0784% | calm 16 waves 0 undecided 0
+effort 70% R0=8.2 T=380 K=100 p=0.013263 i*=0.0691% | calm 16 waves 0 undecided 0
+effort 74% R0=8.2 T=380 K=100 p=0.014021 i*=0.0599% | calm 16 waves 0 undecided 0
+effort 78% R0=8.2 T=380 K=100 p=0.014779 i*=0.0507% | calm 16 waves 0 undecided 0
+effort 82% R0=8.2 T=380 K=100 p=0.015537 i*=0.0415% | calm 16 waves 0 undecided 0
+effort 86% R0=8.2 T=380 K=100 p=0.016295 i*=0.0323% | calm 16 waves 0 undecided 0
+effort 90% R0=8.2 T=380 K=100 p=0.017053 i*=0.0230% | calm 9 waves 7 undecided 0 | peaks 0.8155..0.8155% lowest trough 2.0e-13% mean 0.0224..0.0237%
+effort 91% R0=8.2 T=380 K=100 p=0.017242 i*=0.0207% | calm 7 waves 9 undecided 0 | peaks 0.6785..0.6785% lowest trough 1.3e-13% mean 0.0203..0.0215%
+effort 92% R0=8.2 T=380 K=100 p=0.017432 i*=0.0184% | calm 8 waves 8 undecided 0 | peaks 0.5425..0.5425% lowest trough 5.8e-13% mean 0.0182..0.0192%
+effort 93% R0=8.2 T=380 K=100 p=0.017621 i*=0.0161% | calm 0 waves 16 undecided 0 | peaks 0.0361..0.4188% lowest trough 4.8e-12% mean 0.0159..0.0168%
+effort 94% R0=8.2 T=380 K=100 p=0.017811 i*=0.0138% | calm 0 waves 16 undecided 0 | peaks 0.3097..0.3097% lowest trough 6.0e-11% mean 0.0137..0.0145%
+effort 95% R0=8.2 T=380 K=100 p=0.018000 i*=0.0115% | calm 0 waves 16 undecided 0 | peaks 0.2162..0.2162% lowest trough 9.8e-10% mean 0.0115..0.0121%
+effort 96% R0=8.2 T=380 K=100 p=0.018189 i*=0.0092% | calm 0 waves 16 undecided 0 | peaks 0.1391..0.1391% lowest trough 2.0e-08% mean 0.0092..0.0093%
+effort 97% R0=8.2 T=380 K=100 p=0.018379 i*=0.0069% | calm 0 waves 16 undecided 0 | peaks 0.0785..0.0785% lowest trough 4.9e-07% mean 0.0069..0.0069%
+effort 98% R0=8.2 T=380 K=100 p=0.018568 i*=0.0046% | calm 0 waves 16 undecided 0 | peaks 0.0342..0.0342% lowest trough 1.4e-05% mean 0.0045..0.0046%
+== T=380 K=25 R0=2
+effort  0% R0=2 T=380 K=25 p=0.000000 i*=0.1312% | calm 9 waves 39 undecided 0 | peaks 15.1281..15.1281% lowest trough 2.1e-76% mean 0.1250..0.1354%
+effort  2% R0=2 T=380 K=25 p=0.000053 i*=0.1286% | calm 3 waves 13 undecided 0 | peaks 14.4706..14.4707% lowest trough 1.8e-74% mean 0.1221..0.1323%
+effort  6% R0=2 T=380 K=25 p=0.000158 i*=0.1234% | calm 3 waves 13 undecided 0 | peaks 13.2094..13.2094% lowest trough 1.2e-70% mean 0.1262..0.1262%
+effort 10% R0=2 T=380 K=25 p=0.000263 i*=0.1181% | calm 3 waves 13 undecided 0 | peaks 12.0174..12.0174% lowest trough 5.9e-67% mean 0.1110..0.1202%
+effort 14% R0=2 T=380 K=25 p=0.000368 i*=0.1129% | calm 3 waves 13 undecided 0 | peaks 10.8923..10.8924% lowest trough 2.5e-63% mean 0.1055..0.1143%
+effort 18% R0=2 T=380 K=25 p=0.000474 i*=0.1076% | calm 3 waves 13 undecided 0 | peaks 9.8320..9.8320% lowest trough 8.5e-60% mean 0.1085..0.1085%
+effort 22% R0=2 T=380 K=25 p=0.000579 i*=0.1024% | calm 3 waves 13 undecided 0 | peaks 8.8343..8.8344% lowest trough 2.4e-56% mean 0.1027..0.1027%
+effort 26% R0=2 T=380 K=25 p=0.000684 i*=0.0971% | calm 3 waves 13 undecided 0 | peaks 7.8976..7.8977% lowest trough 5.8e-53% mean 0.0970..0.1027%
+effort 30% R0=2 T=380 K=25 p=0.000789 i*=0.0919% | calm 3 waves 13 undecided 0 | peaks 7.0204..7.0204% lowest trough 1.2e-49% mean 0.0914..0.0970%
+effort 34% R0=2 T=380 K=25 p=0.000895 i*=0.0866% | calm 3 waves 13 undecided 0 | peaks 6.2009..6.2010% lowest trough 2.1e-46% mean 0.0858..0.0924%
+effort 38% R0=2 T=380 K=25 p=0.001000 i*=0.0814% | calm 0 waves 16 undecided 0 | peaks 5.4380..5.4380% lowest trough 3.1e-43% mean 0.0803..0.0864%
+effort 42% R0=2 T=380 K=25 p=0.001105 i*=0.0761% | calm 0 waves 16 undecided 0 | peaks 4.7301..4.7301% lowest trough 3.9e-40% mean 0.0748..0.0806%
+effort 46% R0=2 T=380 K=25 p=0.001211 i*=0.0709% | calm 0 waves 16 undecided 0 | peaks 4.0762..4.0762% lowest trough 4.4e-37% mean 0.0694..0.0747%
+effort 50% R0=2 T=380 K=25 p=0.001316 i*=0.0656% | calm 0 waves 16 undecided 0 | peaks 3.4749..3.4749% lowest trough 4.2e-34% mean 0.0640..0.0689%
+effort 54% R0=2 T=380 K=25 p=0.001421 i*=0.0604% | calm 0 waves 16 undecided 0 | peaks 2.9253..2.9253% lowest trough 3.6e-31% mean 0.0587..0.0632%
+effort 58% R0=2 T=380 K=25 p=0.001526 i*=0.0551% | calm 0 waves 16 undecided 0 | peaks 2.4262..2.4262% lowest trough 2.6e-28% mean 0.0534..0.0575%
+effort 62% R0=2 T=380 K=25 p=0.001632 i*=0.0499% | calm 0 waves 16 undecided 0 | peaks 1.9766..1.9766% lowest trough 1.7e-25% mean 0.0482..0.0519%
+effort 66% R0=2 T=380 K=25 p=0.001737 i*=0.0446% | calm 0 waves 16 undecided 0 | peaks 1.5756..1.5756% lowest trough 9.5e-23% mean 0.0430..0.0463%
+effort 70% R0=2 T=380 K=25 p=0.001842 i*=0.0394% | calm 0 waves 16 undecided 0 | peaks 1.2221..1.2221% lowest trough 4.6e-20% mean 0.0378..0.0407%
+effort 74% R0=2 T=380 K=25 p=0.001947 i*=0.0341% | calm 0 waves 16 undecided 0 | peaks 0.9153..0.9153% lowest trough 2.0e-17% mean 0.0327..0.0352%
+effort 78% R0=2 T=380 K=25 p=0.002053 i*=0.0289% | calm 0 waves 16 undecided 0 | peaks 0.6543..0.6543% lowest trough 7.3e-15% mean 0.0276..0.0298%
+effort 82% R0=2 T=380 K=25 p=0.002158 i*=0.0236% | calm 0 waves 16 undecided 0 | peaks 0.4381..0.4381% lowest trough 2.3e-12% mean 0.0226..0.0243%
+effort 86% R0=2 T=380 K=25 p=0.002263 i*=0.0184% | calm 0 waves 16 undecided 0 | peaks 0.2659..0.2659% lowest trough 6.0e-10% mean 0.0176..0.0189%
+effort 90% R0=2 T=380 K=25 p=0.002368 i*=0.0131% | calm 0 waves 16 undecided 0 | peaks 0.1368..0.1368% lowest trough 1.3e-07% mean 0.0126..0.0136%
+effort 91% R0=2 T=380 K=25 p=0.002395 i*=0.0118% | calm 0 waves 16 undecided 0 | peaks 0.1112..0.1112% lowest trough 4.6e-07% mean 0.0114..0.0122%
+effort 92% R0=2 T=380 K=25 p=0.002421 i*=0.0105% | calm 0 waves 16 undecided 0 | peaks 0.0881..0.0881% lowest trough 1.6e-06% mean 0.0101..0.0109%
+effort 93% R0=2 T=380 K=25 p=0.002447 i*=0.0092% | calm 0 waves 16 undecided 0 | peaks 0.0676..0.0676% lowest trough 5.8e-06% mean 0.0089..0.0096%
+effort 94% R0=2 T=380 K=25 p=0.002474 i*=0.0079% | calm 0 waves 16 undecided 0 | peaks 0.0497..0.0497% lowest trough 2.0e-05% mean 0.0076..0.0082%
+effort 95% R0=2 T=380 K=25 p=0.002500 i*=0.0066% | calm 0 waves 16 undecided 0 | peaks 0.0341..0.0341% lowest trough 6.9e-05% mean 0.0064..0.0068%
+effort 96% R0=2 T=380 K=25 p=0.002526 i*=0.0052% | calm 0 waves 16 undecided 0 | peaks 0.0208..0.0208% lowest trough 2.5e-04% mean 0.0052..0.0054%
+effort 97% R0=2 T=380 K=25 p=0.002553 i*=0.0039% | calm 0 waves 16 undecided 0 | peaks 0.0089..0.0089% lowest trough 1.1e-03% mean 0.0039..0.0040%
+effort 98% R0=2 T=380 K=25 p=0.002579 i*=0.0026% | calm 16 waves 0 undecided 0
+== T=380 K=25 R0=3
+effort  0% R0=3 T=380 K=25 p=0.000000 i*=0.1750% | calm 21 waves 27 undecided 0 | peaks 26.1226..26.1227% lowest trough 5.8e-80% mean 0.1727..0.1842%
+effort  2% R0=3 T=380 K=25 p=0.000105 i*=0.1715% | calm 7 waves 9 undecided 0 | peaks 25.1109..25.1110% lowest trough 2.2e-78% mean 0.1690..0.1803%
+effort  6% R0=3 T=380 K=25 p=0.000316 i*=0.1645% | calm 6 waves 10 undecided 0 | peaks 23.1395..23.1395% lowest trough 3.3e-75% mean 0.1617..0.1725%
+effort 10% R0=3 T=380 K=25 p=0.000526 i*=0.1575% | calm 6 waves 10 undecided 0 | peaks 21.2396..21.2396% lowest trough 5.4e-72% mean 0.1545..0.1648%
+effort 14% R0=3 T=380 K=25 p=0.000737 i*=0.1505% | calm 5 waves 11 undecided 0 | peaks 19.4137..19.4137% lowest trough 9.2e-69% mean 0.1473..0.1571%
+effort 18% R0=3 T=380 K=25 p=0.000947 i*=0.1435% | calm 5 waves 11 undecided 0 | peaks 17.6639..17.6639% lowest trough 1.6e-65% mean 0.1401..0.1495%
+effort 22% R0=3 T=380 K=25 p=0.001158 i*=0.1365% | calm 6 waves 10 undecided 0 | peaks 15.9919..15.9919% lowest trough 2.9e-62% mean 0.1330..0.1418%
+effort 26% R0=3 T=380 K=25 p=0.001368 i*=0.1295% | calm 4 waves 12 undecided 0 | peaks 14.3990..14.3991% lowest trough 5.3e-59% mean 0.1259..0.1343%
+effort 30% R0=3 T=380 K=25 p=0.001579 i*=0.1225% | calm 5 waves 11 undecided 0 | peaks 12.8861..12.8867% lowest trough 9.5e-56% mean 0.1188..0.1267%
+effort 34% R0=3 T=380 K=25 p=0.001789 i*=0.1155% | calm 5 waves 11 undecided 0 | peaks 11.4550..11.4558% lowest trough 1.7e-52% mean 0.1118..0.1192%
+effort 38% R0=3 T=380 K=25 p=0.002000 i*=0.1085% | calm 4 waves 12 undecided 0 | peaks 10.1072..10.1073% lowest trough 3.0e-49% mean 0.1048..0.1118%
+effort 42% R0=3 T=380 K=25 p=0.002211 i*=0.1015% | calm 4 waves 12 undecided 0 | peaks 8.8420..8.8420% lowest trough 5.0e-46% mean 0.0978..0.1044%
+effort 46% R0=3 T=380 K=25 p=0.002421 i*=0.0945% | calm 8 waves 8 undecided 0 | peaks 7.6605..7.6605% lowest trough 8.3e-43% mean 0.0909..0.0970%
+effort 50% R0=3 T=380 K=25 p=0.002632 i*=0.0875% | calm 8 waves 8 undecided 0 | peaks 6.5633..6.5633% lowest trough 1.3e-39% mean 0.0840..0.0896%
+effort 54% R0=3 T=380 K=25 p=0.002842 i*=0.0805% | calm 8 waves 8 undecided 0 | peaks 5.5508..5.5508% lowest trough 2.0e-36% mean 0.0772..0.0823%
+effort 58% R0=3 T=380 K=25 p=0.003053 i*=0.0735% | calm 10 waves 6 undecided 0 | peaks 4.6232..4.6233% lowest trough 2.9e-33% mean 0.0704..0.0750%
+effort 62% R0=3 T=380 K=25 p=0.003263 i*=0.0665% | calm 11 waves 5 undecided 0 | peaks 3.7810..3.7810% lowest trough 3.9e-30% mean 0.0636..0.0678%
+effort 66% R0=3 T=380 K=25 p=0.003474 i*=0.0595% | calm 11 waves 5 undecided 0 | peaks 3.0239..3.0239% lowest trough 5.0e-27% mean 0.0568..0.0606%
+effort 70% R0=3 T=380 K=25 p=0.003684 i*=0.0525% | calm 13 waves 3 undecided 0 | peaks 2.3521..2.3521% lowest trough 6.0e-24% mean 0.0501..0.0534%
+effort 74% R0=3 T=380 K=25 p=0.003895 i*=0.0455% | calm 12 waves 4 undecided 0 | peaks 1.7654..1.7654% lowest trough 6.6e-21% mean 0.0434..0.0463%
+effort 78% R0=3 T=380 K=25 p=0.004105 i*=0.0385% | calm 14 waves 2 undecided 0 | peaks 1.2636..1.2636% lowest trough 6.7e-18% mean 0.0367..0.0390%
+effort 82% R0=3 T=380 K=25 p=0.004316 i*=0.0315% | calm 13 waves 3 undecided 0 | peaks 0.8462..0.8462% lowest trough 6.2e-15% mean 0.0301..0.0321%
+effort 86% R0=3 T=380 K=25 p=0.004526 i*=0.0245% | calm 13 waves 3 undecided 0 | peaks 0.5129..0.5129% lowest trough 5.0e-12% mean 0.0235..0.0250%
+effort 90% R0=3 T=380 K=25 p=0.004737 i*=0.0175% | calm 1 waves 15 undecided 0 | peaks 0.2629..0.2629% lowest trough 3.6e-09% mean 0.0168..0.0180%
+effort 91% R0=3 T=380 K=25 p=0.004789 i*=0.0157% | calm 0 waves 16 undecided 0 | peaks 0.2133..0.2133% lowest trough 1.8e-08% mean 0.0152..0.0162%
+effort 92% R0=3 T=380 K=25 p=0.004842 i*=0.0140% | calm 0 waves 16 undecided 0 | peaks 0.1689..0.1689% lowest trough 8.9e-08% mean 0.0135..0.0144%
+effort 93% R0=3 T=380 K=25 p=0.004895 i*=0.0122% | calm 0 waves 16 undecided 0 | peaks 0.1296..0.1296% lowest trough 4.4e-07% mean 0.0119..0.0127%
+effort 94% R0=3 T=380 K=25 p=0.004947 i*=0.0105% | calm 0 waves 16 undecided 0 | peaks 0.0954..0.0954% lowest trough 2.1e-06% mean 0.0102..0.0109%
+effort 95% R0=3 T=380 K=25 p=0.005000 i*=0.0087% | calm 0 waves 16 undecided 0 | peaks 0.0661..0.0661% lowest trough 1.0e-05% mean 0.0086..0.0091%
+effort 96% R0=3 T=380 K=25 p=0.005053 i*=0.0070% | calm 0 waves 16 undecided 0 | peaks 0.0418..0.0418% lowest trough 4.8e-05% mean 0.0069..0.0073%
+effort 97% R0=3 T=380 K=25 p=0.005105 i*=0.0052% | calm 0 waves 16 undecided 0 | peaks 0.0219..0.0219% lowest trough 2.4e-04% mean 0.0052..0.0053%
+effort 98% R0=3 T=380 K=25 p=0.005158 i*=0.0035% | calm 16 waves 0 undecided 0
+== T=380 K=11 R0=1.28
+effort  0% R0=1.28 T=380 K=11 p=0.000000 i*=0.0574% | calm 2 waves 46 undecided 0 | peaks 2.4839..2.4839% lowest trough 1.4e-27% mean 0.0572..0.0618%
+effort  2% R0=1.28 T=380 K=11 p=0.000015 i*=0.0563% | calm 1 waves 15 undecided 0 | peaks 2.3788..2.3788% lowest trough 5.8e-27% mean 0.0560..0.0601%
+effort  6% R0=1.28 T=380 K=11 p=0.000044 i*=0.0540% | calm 1 waves 15 undecided 0 | peaks 2.1763..2.1763% lowest trough 1.0e-25% mean 0.0536..0.0584%
+effort 10% R0=1.28 T=380 K=11 p=0.000074 i*=0.0517% | calm 1 waves 15 undecided 0 | peaks 1.9840..1.9840% lowest trough 1.7e-24% mean 0.0512..0.0558%
+effort 14% R0=1.28 T=380 K=11 p=0.000103 i*=0.0494% | calm 1 waves 15 undecided 0 | peaks 1.8018..1.8018% lowest trough 2.7e-23% mean 0.0488..0.0532%
+effort 18% R0=1.28 T=380 K=11 p=0.000133 i*=0.0471% | calm 1 waves 15 undecided 0 | peaks 1.6293..1.6293% lowest trough 4.2e-22% mean 0.0464..0.0506%
+effort 22% R0=1.28 T=380 K=11 p=0.000162 i*=0.0448% | calm 0 waves 16 undecided 0 | peaks 1.4665..1.4665% lowest trough 6.1e-21% mean 0.0440..0.0480%
+effort 26% R0=1.28 T=380 K=11 p=0.000192 i*=0.0425% | calm 0 waves 16 undecided 0 | peaks 1.3131..1.3131% lowest trough 8.6e-20% mean 0.0416..0.0454%
+effort 30% R0=1.28 T=380 K=11 p=0.000221 i*=0.0402% | calm 0 waves 16 undecided 0 | peaks 1.1690..1.1690% lowest trough 1.2e-18% mean 0.0393..0.0429%
+effort 34% R0=1.28 T=380 K=11 p=0.000251 i*=0.0379% | calm 0 waves 16 undecided 0 | peaks 1.0340..1.0340% lowest trough 1.5e-17% mean 0.0369..0.0403%
+effort 38% R0=1.28 T=380 K=11 p=0.000280 i*=0.0356% | calm 0 waves 16 undecided 0 | peaks 0.9080..0.9080% lowest trough 1.8e-16% mean 0.0346..0.0378%
+effort 42% R0=1.28 T=380 K=11 p=0.000309 i*=0.0333% | calm 0 waves 16 undecided 0 | peaks 0.7908..0.7908% lowest trough 2.2e-15% mean 0.0323..0.0353%
+effort 46% R0=1.28 T=380 K=11 p=0.000339 i*=0.0310% | calm 0 waves 16 undecided 0 | peaks 0.6823..0.6823% lowest trough 2.5e-14% mean 0.0300..0.0328%
+effort 50% R0=1.28 T=380 K=11 p=0.000368 i*=0.0287% | calm 0 waves 16 undecided 0 | peaks 0.5822..0.5822% lowest trough 2.7e-13% mean 0.0278..0.0303%
+effort 54% R0=1.28 T=380 K=11 p=0.000398 i*=0.0264% | calm 0 waves 16 undecided 0 | peaks 0.4906..0.4906% lowest trough 2.8e-12% mean 0.0255..0.0278%
+effort 58% R0=1.28 T=380 K=11 p=0.000427 i*=0.0241% | calm 0 waves 16 undecided 0 | peaks 0.4072..0.4072% lowest trough 2.8e-11% mean 0.0232..0.0253%
+effort 62% R0=1.28 T=380 K=11 p=0.000457 i*=0.0218% | calm 0 waves 16 undecided 0 | peaks 0.3319..0.3319% lowest trough 2.7e-10% mean 0.0210..0.0229%
+effort 66% R0=1.28 T=380 K=11 p=0.000486 i*=0.0195% | calm 0 waves 16 undecided 0 | peaks 0.2645..0.2645% lowest trough 2.5e-09% mean 0.0188..0.0205%
+effort 70% R0=1.28 T=380 K=11 p=0.000516 i*=0.0172% | calm 0 waves 16 undecided 0 | peaks 0.2050..0.2050% lowest trough 2.2e-08% mean 0.0165..0.0180%
+effort 74% R0=1.28 T=380 K=11 p=0.000545 i*=0.0149% | calm 0 waves 16 undecided 0 | peaks 0.1533..0.1533% lowest trough 1.8e-07% mean 0.0143..0.0156%
+effort 78% R0=1.28 T=380 K=11 p=0.000575 i*=0.0126% | calm 0 waves 16 undecided 0 | peaks 0.1091..0.1091% lowest trough 1.4e-06% mean 0.0121..0.0132%
+effort 82% R0=1.28 T=380 K=11 p=0.000604 i*=0.0103% | calm 0 waves 16 undecided 0 | peaks 0.0722..0.0722% lowest trough 1.0e-05% mean 0.0099..0.0108%
+effort 86% R0=1.28 T=380 K=11 p=0.000634 i*=0.0080% | calm 0 waves 16 undecided 0 | peaks 0.0425..0.0425% lowest trough 7.4e-05% mean 0.0077..0.0084%
+effort 90% R0=1.28 T=380 K=11 p=0.000663 i*=0.0057% | calm 0 waves 16 undecided 0 | peaks 0.0188..0.0188% lowest trough 5.8e-04% mean 0.0056..0.0060%
+effort 91% R0=1.28 T=380 K=11 p=0.000671 i*=0.0052% | calm 0 waves 16 undecided 0 | peaks 0.0134..0.0134% lowest trough 1.1e-03% mean 0.0050..0.0053%
+effort 92% R0=1.28 T=380 K=11 p=0.000678 i*=0.0046% | calm 0 waves 16 undecided 0 | peaks 0.0075..0.0075% lowest trough 2.5e-03% mean 0.0045..0.0047%
+effort 93% R0=1.28 T=380 K=11 p=0.000685 i*=0.0040% | calm 16 waves 0 undecided 0
+effort 94% R0=1.28 T=380 K=11 p=0.000693 i*=0.0034% | calm 16 waves 0 undecided 0
+effort 95% R0=1.28 T=380 K=11 p=0.000700 i*=0.0029% | calm 16 waves 0 undecided 0
+effort 96% R0=1.28 T=380 K=11 p=0.000707 i*=0.0023% | calm 16 waves 0 undecided 0
+effort 97% R0=1.28 T=380 K=11 p=0.000715 i*=0.0017% | calm 16 waves 0 undecided 0
+effort 98% R0=1.28 T=380 K=11 p=0.000722 i*=0.0011% | calm 16 waves 0 undecided 0
+== T=380 K=11 R0=2
+effort  0% R0=2 T=380 K=11 p=0.000000 i*=0.1312% | calm 13 waves 35 undecided 0 | peaks 12.2683..12.2683% lowest trough 1.6e-50% mean 0.1227..0.1314%
+effort  2% R0=2 T=380 K=11 p=0.000053 i*=0.1286% | calm 4 waves 12 undecided 0 | peaks 11.7237..11.7237% lowest trough 3.9e-49% mean 0.1284..0.1284%
+effort  6% R0=2 T=380 K=11 p=0.000158 i*=0.1234% | calm 3 waves 13 undecided 0 | peaks 10.6815..10.6819% lowest trough 1.9e-46% mean 0.1225..0.1245%
+effort 10% R0=2 T=380 K=11 p=0.000263 i*=0.1181% | calm 1 waves 15 undecided 0 | peaks 9.7007..9.7007% lowest trough 7.2e-44% mean 0.1166..0.1250%
+effort 14% R0=2 T=380 K=11 p=0.000368 i*=0.1129% | calm 1 waves 15 undecided 0 | peaks 8.7779..8.7779% lowest trough 2.2e-41% mean 0.1109..0.1188%
+effort 18% R0=2 T=380 K=11 p=0.000474 i*=0.1076% | calm 1 waves 15 undecided 0 | peaks 7.9111..7.9111% lowest trough 5.8e-39% mean 0.1052..0.1127%
+effort 22% R0=2 T=380 K=11 p=0.000579 i*=0.1024% | calm 1 waves 15 undecided 0 | peaks 7.0984..7.0984% lowest trough 1.2e-36% mean 0.0996..0.1067%
+effort 26% R0=2 T=380 K=11 p=0.000684 i*=0.0971% | calm 1 waves 15 undecided 0 | peaks 6.3378..6.3378% lowest trough 2.3e-34% mean 0.0941..0.1008%
+effort 30% R0=2 T=380 K=11 p=0.000789 i*=0.0919% | calm 1 waves 15 undecided 0 | peaks 5.6276..5.6276% lowest trough 3.5e-32% mean 0.0886..0.0950%
+effort 34% R0=2 T=380 K=11 p=0.000895 i*=0.0866% | calm 1 waves 15 undecided 0 | peaks 4.9661..4.9661% lowest trough 4.6e-30% mean 0.0832..0.0892%
+effort 38% R0=2 T=380 K=11 p=0.001000 i*=0.0814% | calm 1 waves 15 undecided 0 | peaks 4.3517..4.3517% lowest trough 5.2e-28% mean 0.0779..0.0835%
+effort 42% R0=2 T=380 K=11 p=0.001105 i*=0.0761% | calm 1 waves 15 undecided 0 | peaks 3.7830..3.7830% lowest trough 5.2e-26% mean 0.0726..0.0778%
+effort 46% R0=2 T=380 K=11 p=0.001211 i*=0.0709% | calm 1 waves 15 undecided 0 | peaks 3.2587..3.2587% lowest trough 4.5e-24% mean 0.0674..0.0723%
+effort 50% R0=2 T=380 K=11 p=0.001316 i*=0.0656% | calm 1 waves 15 undecided 0 | peaks 2.7775..2.7775% lowest trough 3.5e-22% mean 0.0623..0.0667%
+effort 54% R0=2 T=380 K=11 p=0.001421 i*=0.0604% | calm 1 waves 15 undecided 0 | peaks 2.3382..2.3382% lowest trough 2.4e-20% mean 0.0572..0.0613%
+effort 58% R0=2 T=380 K=11 p=0.001526 i*=0.0551% | calm 0 waves 16 undecided 0 | peaks 1.9396..1.9396% lowest trough 1.4e-18% mean 0.0521..0.0558%
+effort 62% R0=2 T=380 K=11 p=0.001632 i*=0.0499% | calm 0 waves 16 undecided 0 | peaks 1.5808..1.5808% lowest trough 7.9e-17% mean 0.0471..0.0505%
+effort 66% R0=2 T=380 K=11 p=0.001737 i*=0.0446% | calm 0 waves 16 undecided 0 | peaks 1.2607..1.2607% lowest trough 3.9e-15% mean 0.0421..0.0451%
+effort 70% R0=2 T=380 K=11 p=0.001842 i*=0.0394% | calm 0 waves 16 undecided 0 | peaks 0.9785..0.9785% lowest trough 1.7e-13% mean 0.0374..0.0398%
+effort 74% R0=2 T=380 K=11 p=0.001947 i*=0.0341% | calm 0 waves 16 undecided 0 | peaks 0.7333..0.7333% lowest trough 7.0e-12% mean 0.0322..0.0345%
+effort 78% R0=2 T=380 K=11 p=0.002053 i*=0.0289% | calm 0 waves 16 undecided 0 | peaks 0.5244..0.5244% lowest trough 2.6e-10% mean 0.0274..0.0293%
+effort 82% R0=2 T=380 K=11 p=0.002158 i*=0.0236% | calm 0 waves 16 undecided 0 | peaks 0.3509..0.3509% lowest trough 8.8e-09% mean 0.0225..0.0241%
+effort 86% R0=2 T=380 K=11 p=0.002263 i*=0.0184% | calm 0 waves 16 undecided 0 | peaks 0.2123..0.2123% lowest trough 2.7e-07% mean 0.0176..0.0189%
+effort 90% R0=2 T=380 K=11 p=0.002368 i*=0.0131% | calm 0 waves 16 undecided 0 | peaks 0.1079..0.1079% lowest trough 7.8e-06% mean 0.0127..0.0136%
+effort 91% R0=2 T=380 K=11 p=0.002395 i*=0.0118% | calm 0 waves 16 undecided 0 | peaks 0.0871..0.0871% lowest trough 1.8e-05% mean 0.0115..0.0123%
+effort 92% R0=2 T=380 K=11 p=0.002421 i*=0.0105% | calm 0 waves 16 undecided 0 | peaks 0.0682..0.0682% lowest trough 4.1e-05% mean 0.0103..0.0110%
+effort 93% R0=2 T=380 K=11 p=0.002447 i*=0.0092% | calm 0 waves 16 undecided 0 | peaks 0.0514..0.0514% lowest trough 9.5e-05% mean 0.0090..0.0096%
+effort 94% R0=2 T=380 K=11 p=0.002474 i*=0.0079% | calm 0 waves 16 undecided 0 | peaks 0.0364..0.0364% lowest trough 2.3e-04% mean 0.0078..0.0081%
+effort 95% R0=2 T=380 K=11 p=0.002500 i*=0.0066% | calm 0 waves 16 undecided 0 | peaks 0.0231..0.0231% lowest trough 5.8e-04% mean 0.0065..0.0066%
+effort 96% R0=2 T=380 K=11 p=0.002526 i*=0.0052% | calm 0 waves 16 undecided 0 | peaks 0.0105..0.0105% lowest trough 2.0e-03% mean 0.0052..0.0053%
+effort 97% R0=2 T=380 K=11 p=0.002553 i*=0.0039% | calm 16 waves 0 undecided 0
+effort 98% R0=2 T=380 K=11 p=0.002579 i*=0.0026% | calm 16 waves 0 undecided 0
+== T=380 K=6 R0=1.28
+effort  0% R0=1.28 T=380 K=6 p=0.000000 i*=0.0574% | calm 2 waves 46 undecided 0 | peaks 2.0127..2.0127% lowest trough 1.1e-19% mean 0.0565..0.0612%
+effort  2% R0=1.28 T=380 K=6 p=0.000015 i*=0.0563% | calm 1 waves 15 undecided 0 | peaks 1.9273..1.9273% lowest trough 3.2e-19% mean 0.0553..0.0599%
+effort  6% R0=1.28 T=380 K=6 p=0.000044 i*=0.0540% | calm 1 waves 15 undecided 0 | peaks 1.7629..1.7629% lowest trough 2.3e-18% mean 0.0529..0.0574%
+effort 10% R0=1.28 T=380 K=6 p=0.000074 i*=0.0517% | calm 1 waves 15 undecided 0 | peaks 1.6068..1.6068% lowest trough 1.7e-17% mean 0.0506..0.0548%
+effort 14% R0=1.28 T=380 K=6 p=0.000103 i*=0.0494% | calm 1 waves 15 undecided 0 | peaks 1.4587..1.4587% lowest trough 1.1e-16% mean 0.0482..0.0522%
+effort 18% R0=1.28 T=380 K=6 p=0.000133 i*=0.0471% | calm 1 waves 15 undecided 0 | peaks 1.3186..1.3186% lowest trough 7.7e-16% mean 0.0458..0.0497%
+effort 22% R0=1.28 T=380 K=6 p=0.000162 i*=0.0448% | calm 1 waves 15 undecided 0 | peaks 1.1863..1.1863% lowest trough 5.0e-15% mean 0.0435..0.0471%
+effort 26% R0=1.28 T=380 K=6 p=0.000192 i*=0.0425% | calm 1 waves 15 undecided 0 | peaks 1.0616..1.0616% lowest trough 3.1e-14% mean 0.0412..0.0446%
+effort 30% R0=1.28 T=380 K=6 p=0.000221 i*=0.0402% | calm 1 waves 15 undecided 0 | peaks 0.9445..0.9445% lowest trough 1.9e-13% mean 0.0389..0.0421%
+effort 34% R0=1.28 T=380 K=6 p=0.000251 i*=0.0379% | calm 0 waves 16 undecided 0 | peaks 0.8349..0.8349% lowest trough 1.1e-12% mean 0.0366..0.0396%
+effort 38% R0=1.28 T=380 K=6 p=0.000280 i*=0.0356% | calm 0 waves 16 undecided 0 | peaks 0.7325..0.7325% lowest trough 6.5e-12% mean 0.0343..0.0372%
+effort 42% R0=1.28 T=380 K=6 p=0.000309 i*=0.0333% | calm 0 waves 16 undecided 0 | peaks 0.6372..0.6372% lowest trough 3.6e-11% mean 0.0320..0.0347%
+effort 46% R0=1.28 T=380 K=6 p=0.000339 i*=0.0310% | calm 0 waves 16 undecided 0 | peaks 0.5490..0.5490% lowest trough 1.9e-10% mean 0.0298..0.0323%
+effort 50% R0=1.28 T=380 K=6 p=0.000368 i*=0.0287% | calm 0 waves 16 undecided 0 | peaks 0.4678..0.4678% lowest trough 1.0e-09% mean 0.0275..0.0298%
+effort 54% R0=1.28 T=380 K=6 p=0.000398 i*=0.0264% | calm 0 waves 16 undecided 0 | peaks 0.3933..0.3933% lowest trough 5.1e-09% mean 0.0253..0.0274%
+effort 58% R0=1.28 T=380 K=6 p=0.000427 i*=0.0241% | calm 0 waves 16 undecided 0 | peaks 0.3255..0.3255% lowest trough 2.5e-08% mean 0.0231..0.0250%
+effort 62% R0=1.28 T=380 K=6 p=0.000457 i*=0.0218% | calm 0 waves 16 undecided 0 | peaks 0.2644..0.2644% lowest trough 1.2e-07% mean 0.0208..0.0226%
+effort 66% R0=1.28 T=380 K=6 p=0.000486 i*=0.0195% | calm 0 waves 16 undecided 0 | peaks 0.2096..0.2096% lowest trough 5.5e-07% mean 0.0186..0.0202%
+effort 70% R0=1.28 T=380 K=6 p=0.000516 i*=0.0172% | calm 0 waves 16 undecided 0 | peaks 0.1613..0.1613% lowest trough 2.5e-06% mean 0.0164..0.0178%
+effort 74% R0=1.28 T=380 K=6 p=0.000545 i*=0.0149% | calm 0 waves 16 undecided 0 | peaks 0.1191..0.1191% lowest trough 1.1e-05% mean 0.0142..0.0154%
+effort 78% R0=1.28 T=380 K=6 p=0.000575 i*=0.0126% | calm 0 waves 16 undecided 0 | peaks 0.0829..0.0829% lowest trough 4.5e-05% mean 0.0121..0.0130%
+effort 82% R0=1.28 T=380 K=6 p=0.000604 i*=0.0103% | calm 0 waves 16 undecided 0 | peaks 0.0524..0.0524% lowest trough 1.9e-04% mean 0.0099..0.0106%
+effort 86% R0=1.28 T=380 K=6 p=0.000634 i*=0.0080% | calm 0 waves 16 undecided 0 | peaks 0.0266..0.0266% lowest trough 9.0e-04% mean 0.0078..0.0082%
+effort 90% R0=1.28 T=380 K=6 p=0.000663 i*=0.0057% | calm 16 waves 0 undecided 0
+effort 91% R0=1.28 T=380 K=6 p=0.000671 i*=0.0052% | calm 16 waves 0 undecided 0
+effort 92% R0=1.28 T=380 K=6 p=0.000678 i*=0.0046% | calm 16 waves 0 undecided 0
+effort 93% R0=1.28 T=380 K=6 p=0.000685 i*=0.0040% | calm 16 waves 0 undecided 0
+effort 94% R0=1.28 T=380 K=6 p=0.000693 i*=0.0034% | calm 16 waves 0 undecided 0
+effort 95% R0=1.28 T=380 K=6 p=0.000700 i*=0.0029% | calm 16 waves 0 undecided 0
+effort 96% R0=1.28 T=380 K=6 p=0.000707 i*=0.0023% | calm 16 waves 0 undecided 0
+effort 97% R0=1.28 T=380 K=6 p=0.000715 i*=0.0017% | calm 16 waves 0 undecided 0
+effort 98% R0=1.28 T=380 K=6 p=0.000722 i*=0.0011% | calm 16 waves 0 undecided 0
+== T=380 K=4 R0=1.28
+effort  0% R0=1.28 T=380 K=4 p=0.000000 i*=0.0574% | calm 3 waves 45 undecided 0 | peaks 1.0383..1.0383% lowest trough 3.1e-09% mean 0.0554..0.0588%
+effort  2% R0=1.28 T=380 K=4 p=0.000015 i*=0.0563% | calm 1 waves 15 undecided 0 | peaks 0.9941..0.9941% lowest trough 4.7e-09% mean 0.0542..0.0576%
+effort  6% R0=1.28 T=380 K=4 p=0.000044 i*=0.0540% | calm 1 waves 15 undecided 0 | peaks 0.9090..0.9090% lowest trough 1.1e-08% mean 0.0519..0.0552%
+effort 10% R0=1.28 T=380 K=4 p=0.000074 i*=0.0517% | calm 1 waves 15 undecided 0 | peaks 0.8284..0.8284% lowest trough 2.4e-08% mean 0.0497..0.0528%
+effort 14% R0=1.28 T=380 K=4 p=0.000103 i*=0.0494% | calm 1 waves 15 undecided 0 | peaks 0.7521..0.7521% lowest trough 5.3e-08% mean 0.0474..0.0504%
+effort 18% R0=1.28 T=380 K=4 p=0.000133 i*=0.0471% | calm 1 waves 15 undecided 0 | peaks 0.6799..0.6799% lowest trough 1.1e-07% mean 0.0452..0.0480%
+effort 22% R0=1.28 T=380 K=4 p=0.000162 i*=0.0448% | calm 1 waves 15 undecided 0 | peaks 0.6117..0.6117% lowest trough 2.4e-07% mean 0.0430..0.0456%
+effort 26% R0=1.28 T=380 K=4 p=0.000192 i*=0.0425% | calm 1 waves 15 undecided 0 | peaks 0.5475..0.5475% lowest trough 5.1e-07% mean 0.0408..0.0433%
+effort 30% R0=1.28 T=380 K=4 p=0.000221 i*=0.0402% | calm 1 waves 15 undecided 0 | peaks 0.4870..0.4870% lowest trough 1.1e-06% mean 0.0385..0.0410%
+effort 34% R0=1.28 T=380 K=4 p=0.000251 i*=0.0379% | calm 0 waves 16 undecided 0 | peaks 0.4303..0.4303% lowest trough 2.2e-06% mean 0.0364..0.0386%
+effort 38% R0=1.28 T=380 K=4 p=0.000280 i*=0.0356% | calm 0 waves 16 undecided 0 | peaks 0.3772..0.3772% lowest trough 4.4e-06% mean 0.0342..0.0363%
+effort 42% R0=1.28 T=380 K=4 p=0.000309 i*=0.0333% | calm 0 waves 16 undecided 0 | peaks 0.3276..0.3276% lowest trough 8.7e-06% mean 0.0320..0.0340%
+effort 46% R0=1.28 T=380 K=4 p=0.000339 i*=0.0310% | calm 0 waves 16 undecided 0 | peaks 0.2815..0.2815% lowest trough 1.7e-05% mean 0.0299..0.0317%
+effort 50% R0=1.28 T=380 K=4 p=0.000368 i*=0.0287% | calm 0 waves 16 undecided 0 | peaks 0.2386..0.2386% lowest trough 3.4e-05% mean 0.0277..0.0294%
+effort 54% R0=1.28 T=380 K=4 p=0.000398 i*=0.0264% | calm 0 waves 16 undecided 0 | peaks 0.1991..0.1991% lowest trough 6.7e-05% mean 0.0255..0.0271%
+effort 58% R0=1.28 T=380 K=4 p=0.000427 i*=0.0241% | calm 0 waves 16 undecided 0 | peaks 0.1626..0.1626% lowest trough 1.3e-04% mean 0.0234..0.0248%
+effort 62% R0=1.28 T=380 K=4 p=0.000457 i*=0.0218% | calm 0 waves 16 undecided 0 | peaks 0.1292..0.1292% lowest trough 2.6e-04% mean 0.0212..0.0225%
+effort 66% R0=1.28 T=380 K=4 p=0.000486 i*=0.0195% | calm 0 waves 16 undecided 0 | peaks 0.0987..0.0987% lowest trough 5.2e-04% mean 0.0190..0.0201%
+effort 70% R0=1.28 T=380 K=4 p=0.000516 i*=0.0172% | calm 0 waves 16 undecided 0 | peaks 0.0708..0.0708% lowest trough 1.1e-03% mean 0.0169..0.0177%
+effort 74% R0=1.28 T=380 K=4 p=0.000545 i*=0.0149% | calm 0 waves 16 undecided 0 | peaks 0.0448..0.0448% lowest trough 2.5e-03% mean 0.0147..0.0153%
+effort 78% R0=1.28 T=380 K=4 p=0.000575 i*=0.0126% | calm 0 waves 0 undecided 16
+effort 82% R0=1.28 T=380 K=4 p=0.000604 i*=0.0103% | calm 16 waves 0 undecided 0
+effort 86% R0=1.28 T=380 K=4 p=0.000634 i*=0.0080% | calm 16 waves 0 undecided 0
+effort 90% R0=1.28 T=380 K=4 p=0.000663 i*=0.0057% | calm 16 waves 0 undecided 0
+effort 91% R0=1.28 T=380 K=4 p=0.000671 i*=0.0052% | calm 16 waves 0 undecided 0
+effort 92% R0=1.28 T=380 K=4 p=0.000678 i*=0.0046% | calm 16 waves 0 undecided 0
+effort 93% R0=1.28 T=380 K=4 p=0.000685 i*=0.0040% | calm 16 waves 0 undecided 0
+effort 94% R0=1.28 T=380 K=4 p=0.000693 i*=0.0034% | calm 16 waves 0 undecided 0
+effort 95% R0=1.28 T=380 K=4 p=0.000700 i*=0.0029% | calm 16 waves 0 undecided 0
+effort 96% R0=1.28 T=380 K=4 p=0.000707 i*=0.0023% | calm 16 waves 0 undecided 0
+effort 97% R0=1.28 T=380 K=4 p=0.000715 i*=0.0017% | calm 16 waves 0 undecided 0
+effort 98% R0=1.28 T=380 K=4 p=0.000722 i*=0.0011% | calm 16 waves 0 undecided 0

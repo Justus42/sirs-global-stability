@@ -1,0 +1,2 @@
+stages 60 Tv 120 T 1/5 p 3/4 R0 539/5 i* 10/77 | roots with Re > 0 for mu = 1, i, -1, -i: [0, 1, 0, 1]
+stages 60 Tv 80 T 1/2 p 7 R0 657 i* 64/657 | roots with Re > 0 for mu = 1, i, -1, -i: [0, 1, 0, 1]
