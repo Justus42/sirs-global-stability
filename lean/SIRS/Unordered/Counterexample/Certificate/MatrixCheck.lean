@@ -41,14 +41,16 @@ def l1 : ℕ → ℕ → List MItem → ℕ
   | n + 1, p, x :: t => Int.natAbs (vh x.u p) + Int.natAbs (vh x.v p) + l1 n (p + 2) t
   | _, _, _ => 0
 
-/-- Column `l` of `1 - A M`, and column `200 + l`; `t` starts with pair `l`, `e` is the last column of `A`. -/
+/-- Column `l` of `1 - A M`, and column `200 + l`; the list `L` starts with pair `l`, `y` is the pair after it,
+and `e` is the last column of `A`. -/
+noncomputable def colOk (e l : ℕ) (y : MItem) (L : List MItem) : Bool :=
+  Nat.ble (l1 15 0 L) (2 ^ 27) && (Nat.ble (l1 15 1 L) (2 ^ 27) &&
+  (mxOk 48 401 (2 ^ 37 * (2 ^ 48) ^ l - (comb 15 0 L - 2 ^ 24 * aI y.a + (if l = 199 then 2 ^ 24 else 0) * aI e))
+    (2 ^ 37 / 4010) &&
+  mxOk 48 401 (2 ^ 37 * (2 ^ 48) ^ (200 + l) - (comb 15 1 L - 2 ^ 24 * aI y.b)) (2 ^ 37 / 4010)))
+
 noncomputable def colsOk (e : ℕ) : ℕ → ℕ → List MItem → Bool
-  | n + 1, l, x :: y :: t =>
-    Nat.ble (l1 15 0 (x :: y :: t)) (2 ^ 27) && (Nat.ble (l1 15 1 (x :: y :: t)) (2 ^ 27) &&
-    (mxOk 48 401 (2 ^ 37 * (2 ^ 48) ^ l - (comb 15 0 (x :: y :: t) - 2 ^ 24 * aI y.a +
-      (if l = 199 then 2 ^ 24 * aI e else 0))) (2 ^ 37 / 4010) &&
-    (mxOk 48 401 (2 ^ 37 * (2 ^ 48) ^ (200 + l) - (comb 15 1 (x :: y :: t) - 2 ^ 24 * aI y.b)) (2 ^ 37 / 4010) &&
-    colsOk e n (l + 1) (y :: t))))
+  | n + 1, l, x :: y :: t => colOk e l y (x :: y :: t) && colsOk e n (l + 1) (y :: t)
   | 0, _, _ => true
   | _, _, _ => false
 
