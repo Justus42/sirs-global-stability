@@ -1,0 +1,6 @@
+ok, rejected: z of pair 70 on piece 3, constant term, by 2^-40
+ok, rejected: q of pair 0 on piece 5, coefficient of t, by 2^-40
+ok, rejected: derivative after piece 3, one entry of pair 12, by 2^-36
+ok, rejected: derivative before piece 3, one entry of pair 12, by 2^-36
+ok, rejected: inverse, one entry of the column of pair 60, by 1/8
+ok, rejected: link from piece 2 to piece 3, z of pair 70 by 2^-68
