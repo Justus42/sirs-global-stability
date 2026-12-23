@@ -47,7 +47,7 @@ Der Titel trifft unseren Teilfall κ = 0 genau: mehrere Gruppen, Impfung, Immuni
 Guo, Li und Shuai 2006 schreiben laut Suchauszug, Thieme habe die globale Stabilität für Mehrgruppen-SEIRS **unter gewissen Einschränkungen** gezeigt. Welche, ist mir nicht bekannt.
 
 - **Impfung kommt im Referat nicht vor.** [E] Rechnerisch ist Impfung mit ν ≤ min(κ, γ) dasselbe wie ein Modell ohne Impfung mit mehr Geburten: Man ersetzt μ durch μ + ν und κ, γ durch κ − ν, γ − ν. Bei SEIRS ist κ = 0, dort geht das nur für ν = 0. Thieme 1983 berührt unseren Satz also höchstens bei SEIRS **ohne** Impfung.
-- Laut einem Buch von 2015 (Suchauszug bei Semantic Scholar) ist die Inkubationszeit dort eine feste Dauer, bei uns ist sie exponentiell verteilt.
+- Laut einer Arbeit von 2015 (Textstelle bei Semantic Scholar) ist die Inkubationszeit dort eine feste Dauer, bei uns ist sie exponentiell verteilt.
 - Im Referat kommt nur eine Klasse Infizierter vor. Zwei ansteckende Stadien wären also nicht erfasst.
 
 **Für den Text:** Thieme 1983 gehört in jedem Fall in die Liste der verwandten Arbeiten, auch bei den übrigen Netz-Sätzen.
@@ -63,7 +63,7 @@ Guo, Li und Shuai 2006 schreiben laut Suchauszug, Thieme habe die globale Stabil
 | arXiv 2503.17529 [A] | SVIRS auf Netzen | ein Stadium. Global für R0 > 1 laut Auszug nur, wenn eine Rate η null ist |
 | Lin, So 1990 [A] und 1993 [T] | SIRS in Gruppen, mit Immunitätsverlust | ein Stadium, keine Impfung, Bedingungen |
 | Liu, Zhang 2018, Mehrgruppenmodell mit fortschreitenden Stadien [A, zbMATH 7108486] | mehrere Stadien, mehrere Gruppen | Referat nennt nur „hinreichende Bedingungen“, weder Impfung noch Immunitätsverlust |
-| Li u. a. 2024, doi 10.1016/j.jmaa.2024.128564 [A] | algebraisches Verfahren für Lyapunov-Funktionen, zitiert Ottaviano u. a. | Anwendung im Auszug: SIR mit zwei Gruppen |
+| Arbeit im J. Math. Anal. Appl. 2024, doi 10.1016/j.jmaa.2024.128564 [A] | algebraisches Verfahren für Lyapunov-Funktionen, zitiert Ottaviano u. a. | Anwendung im Auszug: SIR mit zwei Gruppen |
 | UJMA 2026, doi 10.32323/ujma.1991397 [A] | Impfung, drei Klassen Infizierter | eine Bevölkerung, für R0 > 1 nur numerisch und lokal |
 | Zou u. a. 2024, doi 10.1007/s00285-024-02119-3 [A] | SEIRS mit Mehrfachkontakten | andere Ansteckung, im Auszug keine Impfung, Bedingungen unbekannt |
 
@@ -83,7 +83,7 @@ Guo, Li und Shuai 2006 schreiben laut Suchauszug, Thieme habe die globale Stabil
 
 - **Semantic Scholar:** alle hinterlegten Zitate zu arXiv 2202.02993 (14), Fan u. a. 2018 (2), Thieme 1983 (32, mit Textstellen), Liu, Hu, Wang 2017 (25), doi 10.1016/j.jmaa.2024.128564 (10), Liu, Jiang 2026 (0). Durchgesehen nach Titel.
 - **zbMATH** (antwortete heute): Mehrgruppen mit SEIRS (4 Treffer), mit SAIRS, SEIAR oder SAIR (1), mit mehreren ansteckenden Stadien (5), SEIRS auf Netzen (6), SVEIRS (2), Impfung mit nachlassendem Schutz in Gruppen (keine), dazu Thieme als Autor.
-- **alphaXiv:** 3 Suchen, zwei davon auf neue Arbeiten beschränkt. **PubMed:** 2 Suchen, je ein Treffer. **Web:** 14 Suchen, die meisten erweitert.
+- **alphaXiv:** 3 Suchen, zwei davon auf neue Arbeiten beschränkt. **PubMed:** 2 Suchen, je ein Treffer. **Web:** 18 Suchen, die meisten erweitert.
 - Unser Satz kam in keiner Anfrage als Behauptung vor.
 
 ## 7. Lücken
