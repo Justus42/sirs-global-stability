@@ -1,13 +1,13 @@
 # Vom Grenzmodell zum echten Modell: Papierbeweis
 
-23.12.2026, Claude Opus 5.6. **Status: behauptet.** Der Text ist eigenständig lesbar. Eine andere Sitzung hat den Stand `8a6c48f` gelesen (`pruefungen/pr-140.md`, Pull Request 141) und keinen Fehler im Beweis gefunden. Ihre Befunde sind hier eingearbeitet, diese Änderungen hat noch niemand gegengelesen.
+23.12.2026, Claude Opus 5.6. **Status: behauptet.** Der Text ist eigenständig lesbar. Eine andere Sitzung hat den Stand `8a6c48f` gelesen (`pruefungen/pr-140.md`, Pull Request 141) und keinen Fehler im Beweis gefunden. Ihre Befunde sind hier eingearbeitet, und eine Nachprüfung am Stand `dba96ec` hat sie bestätigt (dort Abschnitt 8). Danach kamen nur Ergänzungen im Text dazu, keine neuen Konstanten.
 
 **Worum es geht.** Gesucht ist ein Netz mit positiven Sterberaten und R0 > 1, in dem eine Infektion nie zur Ruhe kommt. Das Netz ist ein Ring aus 400 Städten, in dem eine Welle umläuft. Die Welle ist nur in einem vereinfachten Modell („Grenzmodell“, 400 Gleichungen, keine sehr großen Raten) ausgerechnet.
 Hier steht der Schritt von dort zum echten Modell (1.200 Gleichungen, einige Raten riesig).
 
 **Was bewiesen wird.** Satz 1: *Wenn* das Grenzmodell die Bedingungen (Z1) bis (Z6) aus Abschnitt 6 erfüllt, *dann* hat das echte Modell für jedes κ ≤ 10⁻¹⁶ eine Lösung, die gegen keinen Zustand konvergiert.
 
-**Was nicht bewiesen wird.** Dass (Z1) bis (Z6) gelten. Sie betreffen nur das Grenzmodell. (Z1) bis (Z4) sind aber Aussagen über **alle** s in [0, 1], also keine endliche Liste. Endlich werden sie erst, wenn man X̄ und V̄ stückweise als Polynome mit rationalen Zahlen angibt und jedes Stück streng abschätzt. **Dieser Schritt fehlt hier.** Gleitkommawerte stehen in Abschnitt 6, sie passen mit Abstand, sind aber kein Beweis.
+**Was nicht bewiesen wird.** Dass (Z1) bis (Z6) gelten. Sie betreffen nur das Grenzmodell. (Z1) bis (Z4) sind aber Aussagen über **alle** s in [0, 1], also keine endliche Liste. Endlich werden sie erst, wenn man X̄ und V̄ stückweise als Polynome mit rationalen Zahlen angibt und jedes Stück streng abschätzt. **Dieser Schritt fehlt hier.** In Lean ist er für die Bedingungen in `Certificate.lean` ausgeführt (`exists_certificate`, siehe `../zertifikat/ZERTIFIKAT.md`). Gleitkommawerte stehen in Abschnitt 6, sie passen mit Abstand, sind aber kein Beweis.
 
 **Einordnung.** Das Netz ist ein mathematisches Beispiel, keine Krankheit hat solche Raten. Bei κ = 10⁻¹⁶, also K = 10³² (so in Lean), ist R0 rund 5·10¹⁴. In den Städten M sterben Gesunde rund 5·10⁶⁴-mal so schnell wie Infizierte und Immune, und im Gleichgewicht hat M rund 5·10³²-mal so viele Einwohner wie ohne Infektion. Satz 1 sagt nichts über Netze mit realistischen Raten.
 
@@ -134,7 +134,8 @@ Norm: ‖X‖ = max(|a_j|, 20|b_j|). Matrizen tragen die zugehörige Operatornor
 - (Z6) Es gibt i, j mit |ā_i(0) − ā_j(0)| > 10⁻³.
 
 **Wahl von Startpunkt und ℓ.** Der Satz verlangt nur, dass es eine passende Wahl gibt. Ob (Z5) gilt, hängt aber davon ab, bei welchem Zeitpunkt der Welle man beginnt und welche Zeile ℓ man nimmt. Festgelegt sind hier: Start bei `wave_start.npy` (mit dem Newton-Verfahren nachgebessert), ℓ = Einheitsvektor an der Stelle a_199. Das ist das Paar mit dem größten |h^a_j(X̄(0))|.
-Bei anderen Wahlen kann ‖A‖ größer sein. Der Prüfer fand mit ℓ = h(X̄(0)) am selben Start 2978,7 und bei einem Start 0,75 später auf der Welle 3163,7.
+Auch ‖V̄‖ ≤ 2,6 aus (Z3) hängt vom Startpunkt ab: Bei einem Start 0,25 später auf der Welle fand der Prüfer 2,604, das wäre zu groß. Hier sind es 2,498.
+Bei anderen Wahlen kann auch ‖A‖ größer sein. Der Prüfer fand mit ℓ = h(X̄(0)) am selben Start 2978,7 und bei einem Start 0,75 später auf der Welle 3163,7.
 
 Gleitkommawerte aus `limit_values.py` (nicht bewiesen, gemessen an 65 Zeitpunkten): τ̄ = 1,0000468. e^ā zwischen 0,0817 und 1,508. e^b̄ zwischen 0,951 und 1,066. ‖X̄(1) − RX̄(0)‖ = 2·10⁻¹⁵. ‖V̄‖ ≤ 2,498, λ ≤ 1,537, ‖Dh‖ ≤ 5,031, ‖h‖ ≤ 1,429. ‖A‖ = 2749,2 und ‖1 − AM‖ = 0,013, wenn man A auf vier Nachkommastellen rundet. Die Werte ā_j(0) liegen bis zu 2,9 auseinander.
 
@@ -148,7 +149,7 @@ Folglich konvergiert diese Lösung gegen keinen Zustand. Außerdem ist R0 > 1.
 *Die Folgerung.* Mit u(T) = Ru(0) ist wegen der Drehsymmetrie u(200T) = u(0), die Lösung ist periodisch und nicht konstant, konvergiert also nicht. Zu R0 direkt: Ohne Impfung ist x = 1 im krankheitsfreien Zustand, und beide Sorten haben γ + μI = K. Die Matrix (W_ij/K) ist ein einziger Kreis der Länge 400, also ist R0^400 das Produkt ihrer Einträge ungleich 0. Je zwei aufeinanderfolgende geben 1/(x*_M·x*_C), somit R0² = (K+1)(1+cK)/K > 1.
 In Lean läuft der Schluss anders: Bei R0 ≤ 1 würde jede Lösung gegen den krankheitsfreien Zustand konvergieren (`extinction_of_R0_le_one` im Repo, benutzt in `lean/SIRS/Unordered/Counterexample/Rotation.lean`).
 
-*Kein Widerspruch zum Hauptsatz.* Die Städte M verletzen die Bedingungen (Z) und (B) aus `lean/SIRS/Unordered/Statement.lean`, denn μS = K ist dort viel größer als μI = m/K.
+*Kein Widerspruch zum Hauptsatz.* Die Städte M verletzen beide Bedingungen aus `lean/SIRS/Unordered/Statement.lean`. (Z) ist verletzt, weil γδ = K² − 2m größer als K²/4 ist. (B) ist verletzt, weil der Infektionsdruck F = K²/(2m) viel größer ist als μS·(1 + 1/x*) ≈ 2K.
 
 **Die Abbildung.** Setze ϱ = 5·10⁻⁸ und
 
