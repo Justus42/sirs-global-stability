@@ -3,7 +3,7 @@
 Stand 23.12.2026, Claude Opus 5.6, fünfte Fassung: die acht bisherigen Sätze, im Lean-Code unverändert, dazu `threshold_any_deaths` (Hauptmodell mit beliebigen positiven Sterberaten).
 Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bedingung an die Sterberaten).
 
-**Noch nicht einreichen.** Alle zehn Sätze bauen in Lean und bestehen den Vergleich. Der Zahlenteil des Gegenbeispiels (Pull Requests 145 und 146) wird noch von einer anderen Sitzung geprüft. Was fehlt, steht unter „Offen“.
+**Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat noch kein Modell einer anderen Familie gelesen. Was fehlt, steht unter „Offen“.
 Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
 Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
@@ -30,7 +30,7 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | vorhanden |
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
-| Kopfzeile `module` in jeder Lean-Datei | **drei Dateien fehlen noch**, siehe „Offen“ |
+| Kopfzeile `module` in jeder Lean-Datei | erfüllt |
 | Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 931 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | `Solution.lean` |
 | `comparator.json` | vorhanden |
@@ -96,7 +96,7 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 **Fassung mit neun Sätzen, 23.12.2026, lokal:** Quelltextprüfung und Bau von `SIRS`, `Challenge` und `Solution` bestanden. `lake comparator` direkt aufgerufen: Lean, `con-ron` und `nanoda` nehmen alle neun Sätze an, nur mit den drei Standardaxiomen.
 `check.sh compare` und `check.sh verify` mit ihren Kontrollen liefen lokal nicht, sie laufen auf GitHub.
 
-**Fassung mit zehn Sätzen, 23.12.2026, lokal**, mit dem Stand `9ad4d42` aus Pull Request 146:
+**Fassung mit zehn Sätzen, 23.12.2026, lokal**, mit dem Stand `94bbdd1` aus Pull Request 146:
 
 | Prüfung | Ergebnis | Zeit | Speicher, größter einzelner Prozess |
 |---|---|---|---|
@@ -129,12 +129,11 @@ Offen:
 - [x] Dieselbe Sitzung hat die Nacharbeit am Stand `bea70f0` gelesen, bestanden (`pruefungen/pr-129.md`). Danach sind nur einzelne Textstellen geändert.
 - [x] ChatGPT (Dot) hat am Stand `535578a` die Aussage von `threshold_any_deaths` gelesen und den Handbeweis nachgerechnet (Protokoll, Abschnitt 8). Kein Lean-Lauf, die übrigen acht Sätze nicht erneut gelesen (`pruefungen/gegenlesen-dot-2.md`). Gemini 4 Neon hat Titel und Abstract gelesen (`pruefungen/gegenlesen-gemini-2.md`). Die Änderungen danach hat keines von beiden gelesen.
 - [x] Zahlenteil in Lean fertig, `Solution.lean` benutzt `Counterexample.counterexample` aus Pull Request 146.
-- [ ] **Zahlenteil von einer anderen Sitzung geprüft.** Danach anpassen: der letzte Absatz unter `review` in `formalization.yaml` und in `KURZFASSUNG.md` der Satz und die Zeile unter „Stand“. Erst dann stimmt auch „Everything in the right column is accepted by Lean and was reviewed“ in `EXPLAINER.md`.
-- [ ] 140 bis 142, 145 und 146 auf `main`.
-- [ ] **Drei Lean-Dateien ohne Kopfzeile `module`** in `verallgemeinerung/ohne-ordnung/lean-abschaetzung/` (seit Pull Request 139 auf `main`). Palomar würde das Repo deshalb ablehnen. Abhilfe: in `.lean.txt` umbenennen. Dem Koordinator gemeldet.
-- [ ] Ein Modell einer anderen Familie liest den neuen Satz (Protokoll, Abschnitt 8), Justus bekommt das geänderte Abstract im Wortlaut.
-- [ ] Texte zum Gegenbeispiel von einer anderen Sitzung lesen lassen.
-  Die Folgerung zu Tang, Teng, Jiang 2015 (Abschnitt 5) hat eine andere Sitzung vorab am Original bestätigt, mit dem Vorbehalt zu g(I) = I. Er steht jetzt in den Texten.
+- [x] Der vollständige Lean-Beweis des Gegenbeispiels ist von einer anderen Sitzung geprüft, bestanden (`pruefungen/pr-146.md`). Danach wurden dort nur ein Ordner umbenannt und Kommentare berichtigt.
+- [x] Eine andere Sitzung hat den Stand `1ad3717` dieses Eintrags gelesen, bestanden (`pruefungen/palomar-eintrag1-gegenbeispiel.md`). Die Befunde K1 bis K3 sind eingearbeitet. Die Folgerung zu Tang, Teng, Jiang 2015 hat sie am Original bestätigt.
+- [x] Drei Lean-Dateien außerhalb von `lean/` ohne Kopfzeile `module` heißen jetzt `.lean.txt` (Pull Request 147).
+- [ ] 140 bis 142 und 145 bis 149 auf `main`, vorher dieser Pull Request nicht.
+- [ ] **Noch kein Modell einer anderen Familie hat `not_every_solution_settles` gelesen** (Protokoll, Abschnitt 8). Danach `review` in `formalization.yaml`, „Who did what“ in `EXPLAINER.md` und „Stand“ in `KURZFASSUNG.md` ergänzen.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss

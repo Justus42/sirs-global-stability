@@ -424,7 +424,7 @@ review:
     a proof on paper with programs of their own (pruefungen/pr-135.md), computed a similar wave with milder rates numerically (pruefungen/pr-135-numerik.md), restated the Lean statement independently and proved
     the two versions equivalent (pruefungen/pr-140-lean.md), and recalculated the paper proof of the step from the limiting model to the full model (pruefungen/pr-140.md, all in German). Another
     session examined the complete Lean proof (pruefungen/pr-146.md): it wrote the statement out without any definition of this repository and derived it from the theorem, computed the wave
-    again with another method, and saw all three kernels accept the proof and reject falsified numbers. It did not read the whole proof line by line. A further session read this
+    again with another method, saw all three kernels accept the proof, and saw Lean's kernel reject numbers that it had falsified. It did not read the whole proof line by line. A further session read this
     version of the entry (pruefungen/palomar-eintrag1-gegenbeispiel.md, both in German).
 
 alignment:
