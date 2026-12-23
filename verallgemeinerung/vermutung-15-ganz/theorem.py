@@ -127,7 +127,7 @@ def draw():
 
 
 wrong = {'I, disc': 'I, psi = 0', 'I, psi = 0': 'I, disc', 'II, disc': 'II, beta', 'III, beta': 'II, disc',
-         'II, beta': 'II, disc', 'III, corner, small R0': 'III, corner, beta', 'III, corner, beta': 'II, disc'}
+         'III, corner, small R0': 'II, disc', 'III, corner, beta': 'II, disc'}
 
 if __name__ == '__main__':
     end, C = time.time() + float(sys.argv[2]), Counter()

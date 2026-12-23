@@ -1,0 +1,48 @@
+ok    Gamma = 1, r a* = 1, alpha a* = gamma y* = 1 - kappa/r, m = r gamma
+ok    f = Sigma - 1 = m - B, D1 = m - B + 1 + delta
+ok    p = -Z0 xi2 + b1 xi1
+ok    v - M = xi2 + A xi1
+ok    -a^ = xi2 + (A + gamma) xi1 + gamma A xi
+ok    (4)  S_ab' = -x^(a xi2 + b xi1) + a xi2^2 + (b D1 - a D0) xi1^2
+ok    beta form: S' = -x^(p - j(v-M)) - (Z0+j) xi2^2 - (jN - c1) xi1^2
+ok    N = m(nu-1) + A(kappa+delta)
+ok    (1+delta) b1 = B(1+delta) - (nu-1) f
+ok    c1 = B N/(1+delta) + m b1
+ok    (1+delta) c1 = (nu-1)(B(1+delta) - f^2) + B(1+delta) D1
+ok    c1 = B(D1 + nu - 1) + (1-nu) f^2/(1+delta)
+ok    psi = 0, q = 0: -x^ a^ = Z' + xi2^2 + pos xi1^2 + gamma A D0 xi^2
+ok        pos = nu(r+delta) + delta(kappa+delta) + gamma kappa + m(gamma-1)
+ok    disc, nu >= 1: S' = -z^(z^ - L2 x^) - [L2 q1 - k^2] xi1^2 - m(nu-1)[L2 D0 - m(nu-1)] xi^2
+ok    disc, nu < 1: S' = -dp(dp - beta h x^) - d(-Z0)[beta h - d(-Z0)] xi2^2 - [beta h d c1 - d^2 b1^2] xi1^2
+ok    Y - 1 = delta p - u/P
+ok    p = 1 - u/P - M
+ok    delta M = (1+delta)(1 - u/P) - Y
+ok    E0 from the vector field, without S
+ok    E1 from the vector field, without S
+ok    U = -r(z^ + y^)
+ok    psi = 0, q = 1: S1' = -u v^ - [k(U+(T-1)v^)(U+(G-1)v^) - v^(U-v^)]/tau
+ok    T - G = [(gamma-nu)(r-nu) + delta(nu-kappa)]/(A gamma)
+ok    corner: E1 = 2 - s rho - 1/rho + u f - v u^2 + eta P D(f^ - D)
+ok    corner: D = -(1+delta)u/P - delta(M-1), f^ - (M-1) = (a* - kappa/r)(v - e), eta(1+delta) = 1 + delta/nu
+ok    corner (A): -E1 = u(rho-1) + (rho-1)^2/rho + v u^2 + (delta/nu) u f^ + eta P (D^2 + delta (M-1) f^)
+ok    u - s psi = -(g-1)^2 H
+ok    -2(g-1) + u/s = -(g-1)^2 (2g+1)/s = -(u^2/s) Phi
+ok    psi = k u with k - 1 = -(g-1)/((g+1)(1+delta)), psi - u = -u^2/((1+delta)(g+1)^2)
+ok    maximum over Y of psi Y - Lambda(Y-1+au)(Y-1+bu)
+ok        at psi_v = Lambda((a+b)u - 2) it is -Lambda(1-au)(1-bu)
+ok        and there psi Y - Lambda(..)(..) = -Lambda(1-au)(1-bu) - Lambda Y^2
+ok    case I: Lambda = 1/((1+a)(1+b)), Lambda(1-au)(1-bu) = (1-s/R0)(1+ds/(P-d))
+ok    d = 0: c R0 = w^2 - (3s-1)P, G P R0 = f(P)
+ok        f(0) = w^3, coefficient of P^2 is 2g - 3s
+ok        f at P = w^2/(3s-1) = P^2 (1-g)^2 s [(1+g)^2 - 1 - s]/w^2
+ok        c + Lambda(1-au)(1-bu) - w - (1-g)^2 = 2g - 3s + s^2/R0
+ok        C2 at P = w^2/(3s-1): K P R0 - (P+w)^2 = 2 g^3 * 4 s^2 w^2/((g+1)^2 (3s-1)^2)
+ok    X tau Q = U^2 + (2y-1)U v^ + K v^2 for k = 1/X
+ok    minimum over v^ of F(-q0+(1-b)v^, v^) = q0^2 J/(4 K2)
+ok    K = T + (T-2)y, K2 = K + (1-b)(2y-b)
+ok    4XK = T J + T - 8Xy, J = 4T - 1 + 4y(X-1)
+ok    (b+tau)^2 - b(1+tau)^2 = (1-b)(tau^2-b)
+ok    N = -u(rho-1) - (rho-1)^2/rho = b(t-b)/(1-b) for u = -t, rho = 1/(1-b)
+ok    delta = 0: V' = -(nu+mu) x* u^2/s - J* [(1-q) u^2/s + q (1/s + s rho + 1/rho - 3)]
+WRONG CONTROL (must be WRONG): c1 = B N/(1+delta) - m b1
+errors: 0
