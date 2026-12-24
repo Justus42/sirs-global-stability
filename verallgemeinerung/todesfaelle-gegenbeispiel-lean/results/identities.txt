@@ -1,0 +1,26 @@
+equilibrium x 0
+equilibrium b 0
+equilibrium z 0
+full equilibrium M, x 0
+full equilibrium M, a 0
+full equilibrium M, y 0
+full equilibrium M, z 0
+full equilibrium C, x 0
+full equilibrium C, a 0
+full equilibrium C, y 0
+full equilibrium C, z 0
+force on M 0
+force on C 0
+v' 0
+size' 0
+P' 0
+V' 0
+G' 0
+q' 0
+Y' 0
+Z' 0
+R0 at K = 10^32: 5.33573e+14  R0^2 > 1 exactly: True
+rates of the cities M at K = 10^32: [1.000e+128, 1.995e+63, 1.000e+160]
+control, wrong nu: True
+control, W(C, M) with factor 2: True
+control, Y' without G_ q: True
