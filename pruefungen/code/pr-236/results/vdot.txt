@@ -1,0 +1,2 @@
+vdot weights of SATZ.md: V' > 0 in 0 of 3000 networks (0 before the check with 60 digits), 9000000 states, largest ratio -6.60e-07
+vdot control, old weights: V' > 0 in 19 of 600 networks (19 before the check with 60 digits), 1800000 states, largest ratio 9.84e-01

@@ -1,0 +1,1 @@
+sim R0 < 1: 40 trajectories from the boundary, 0 solver failures, largest final distance 6.8e-05

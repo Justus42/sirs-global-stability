@@ -1,0 +1,4 @@
+eig 3 stages, 1 cities: unstable in 5 of 8 searches, largest Re/|lambda| +9.53e-03
+eig 2 stages, 1 cities: unstable in 0 of 20 searches, largest Re/|lambda| -6.14e-06
+eig 2 stages, 2 cities: unstable in 0 of 12 searches, largest Re/|lambda| -6.14e-06
+eig 2 stages, 3 cities: unstable in 0 of 6 searches, largest Re/|lambda| -6.14e-06

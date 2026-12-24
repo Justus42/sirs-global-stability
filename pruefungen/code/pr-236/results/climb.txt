@@ -1,0 +1,4 @@
+climb control, old weights, 1 cities, box 7: V' > 0 in 3 of 6 climbs (3 before the check with 60 digits), largest ratio 1.00e+00
+climb weights of SATZ.md, 1 cities, box 7: V' > 0 in 0 of 25 climbs (0 before the check with 60 digits), largest ratio -7.22e-07
+climb weights of SATZ.md, 2 cities, box 7: V' > 0 in 0 of 12 climbs (0 before the check with 60 digits), largest ratio -7.07e-07
+climb weights of SATZ.md, 3 cities, box 7: V' > 0 in 0 of 6 climbs (0 before the check with 60 digits), largest ratio -7.93e-07
