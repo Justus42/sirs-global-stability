@@ -1,0 +1,36 @@
+seasonal CoV L=7 D=1 R0=2
+  share 0.0 T0 0.87 | eps 0.10: per 1 x48 mean 0.941% peak 4.52% | eps 0.20: per 1 x48 mean 0.954% peak 6.21% | eps 0.35: per 1 x48 mean 0.973% peak 7.68% | eps 0.50: per 1 x48 mean 0.993% peak 8.85%
+  share 0.2 T0 0.97 | eps 0.10: per 1 x48 mean 0.757% peak 3.10% | eps 0.20: per 1 x48 mean 0.769% peak 4.24% | eps 0.35: per 2 x48 mean 0.782% peak 6.49% | eps 0.50: per 2 x48 mean 0.760% peak 10.45%
+  share 0.4 T0 1.12 | eps 0.10: per 1 x48 mean 0.570% peak 1.89% | eps 0.20: per 1 x48 mean 0.580% peak 2.69% | eps 0.35: per 2 x48 mean 0.556% peak 6.59% | eps 0.50: per 2 x48 mean 0.559% peak 10.72%
+  share 0.5 T0 1.23 | eps 0.10: per 1 x48 mean 0.475% peak 1.41% | eps 0.20: per 2 x48 mean 0.478% peak 2.74% | eps 0.35: per 2 x48 mean 0.469% peak 6.72% | eps 0.50: per 2 x48 mean 0.485% peak 8.60%
+  share 0.6 T0 1.38 | eps 0.10: per 1 x48 mean 0.381% peak 1.02% | eps 0.20: per 2 x48 mean 0.377% peak 2.84% | eps 0.35: per 2 x48 mean 0.387% peak 5.11% | eps 0.50: per 2 x48 mean 0.400% peak 6.26%
+  share 0.7 T0 1.59 | eps 0.10: per 1 x48 mean 0.285% peak 0.69% | eps 0.20: per 2 x48 mean 0.287% peak 2.25% | eps 0.35: per 2 x48 mean 0.297% peak 3.38% | eps 0.50: per 4 x48 mean 0.308% peak 4.57%
+  share 0.8 T0 1.95 | eps 0.10: per 1 x48 mean 0.190% peak 0.42% | eps 0.20: per 2 x48 mean 0.194% peak 1.06% | eps 0.35: per 2 x48 mean 0.202% peak 1.78% | eps 0.50: per 2 x48 mean 0.210% peak 2.27%
+  share 0.9 T0 2.75 | eps 0.10: per 1 x48 mean 0.095% peak 0.20% | eps 0.20: per 1 x48 mean 0.097% peak 0.30% | eps 0.35: per 1 x48 mean 0.102% peak 0.43% | eps 0.50: per 1 x48 mean 0.106% peak 0.55%
+Covid L=7 D=1.5 R0=5
+  share 0.0 T0 0.53 | eps 0.10: per 1 x48 mean 1.008% peak 1.54% | eps 0.20: per 1 x48 mean 1.003% peak 2.66% | eps 0.35: per 1 x48 mean 0.992% peak 5.49% | eps 0.50: per 1 x48 mean 0.976% peak 9.20%
+  share 0.2 T0 0.60 | eps 0.10: per 1 x48 mean 0.805% peak 1.35% | eps 0.20: per 1 x48 mean 0.796% peak 2.40% | eps 0.35: per 1 x48 mean 0.774% peak 5.07% | eps 0.50: per 1 x48 mean 0.757% peak 9.06%
+  share 0.4 T0 0.69 | eps 0.10: per 1 x48 mean 0.601% peak 1.24% | eps 0.20: per 1 x48 mean 0.588% peak 2.53% | eps 0.35: per 1 x48 mean 0.582% peak 5.46% | eps 0.50: per 1 x48 mean 0.594% peak 6.89%
+  share 0.5 T0 0.75 | eps 0.10: per 1 x48 mean 0.499% peak 1.26% | eps 0.20: per 1 x48 mean 0.490% peak 2.80% | eps 0.35: per 1 x48 mean 0.502% peak 4.38% | eps 0.50: per 1 x48 mean 0.514% peak 5.29%
+  share 0.6 T0 0.84 | eps 0.10: per 1 x48 mean 0.400% peak 1.27% | eps 0.20: per 1 x48 mean 0.402% peak 2.29% | eps 0.35: per 1 x48 mean 0.415% peak 3.15% | eps 0.50: per 1 x48 mean 0.429% peak 3.80%
+  share 0.7 T0 0.97 | eps 0.10: per 1 x48 mean 0.303% peak 0.98% | eps 0.20: per 1 x48 mean 0.309% peak 1.52% | eps 0.35: per 1 x48 mean 0.321% peak 2.06% | eps 0.50: per 1 x48 mean 0.335% peak 2.52%
+  share 0.8 T0 1.19 | eps 0.10: per 1 x48 mean 0.204% peak 0.56% | eps 0.20: per 1 x48 mean 0.210% peak 0.86% | eps 0.35: per 1 x48 mean 0.220% peak 1.19% | eps 0.50: per 2 x48 mean 0.221% peak 2.29%
+  share 0.9 T0 1.68 | eps 0.10: per 1 x48 mean 0.103% peak 0.23% | eps 0.20: per 1 x48 mean 0.106% peak 0.36% | eps 0.35: per 1 x48 mean 0.112% peak 0.52% | eps 0.50: per 2 x48 mean 0.118% peak 0.82%
+Covid L=7 D=0.75 R0=3
+  share 0.0 T0 0.53 | eps 0.10: per 1 x48 mean 1.657% peak 2.50% | eps 0.20: per 1 x48 mean 1.641% peak 4.23% | eps 0.35: per 1 x48 mean 1.605% peak 8.62% | eps 0.50: per 1 x48 mean 1.561% peak 14.07%
+  share 0.2 T0 0.60 | eps 0.10: per 1 x48 mean 1.322% peak 2.21% | eps 0.20: per 1 x48 mean 1.299% peak 3.86% | eps 0.35: per 1 x48 mean 1.251% peak 7.90% | eps 0.50: per 1 x48 mean 1.210% peak 12.97%
+  share 0.4 T0 0.69 | eps 0.10: per 1 x48 mean 0.986% peak 2.01% | eps 0.20: per 1 x48 mean 0.960% peak 3.91% | eps 0.35: per 1 x48 mean 0.939% peak 7.80% | eps 0.50: per 1 x48 mean 0.955% peak 10.19%
+  share 0.5 T0 0.75 | eps 0.10: per 1 x48 mean 0.820% peak 1.97% | eps 0.20: per 1 x48 mean 0.802% peak 4.00% | eps 0.35: per 1 x48 mean 0.812% peak 6.49% | eps 0.50: per 1 x48 mean 0.833% peak 8.03%
+  share 0.6 T0 0.84 | eps 0.10: per 1 x48 mean 0.657% peak 1.88% | eps 0.20: per 1 x48 mean 0.657% peak 3.37% | eps 0.35: per 1 x48 mean 0.677% peak 4.82% | eps 0.50: per 1 x48 mean 0.700% peak 5.91%
+  share 0.7 T0 0.97 | eps 0.10: per 1 x48 mean 0.498% peak 1.46% | eps 0.20: per 1 x48 mean 0.507% peak 2.32% | eps 0.35: per 1 x48 mean 0.527% peak 3.24% | eps 0.50: per 1 x48 mean 0.551% peak 4.01%
+  share 0.8 T0 1.19 | eps 0.10: per 1 x48 mean 0.336% peak 0.87% | eps 0.20: per 1 x48 mean 0.345% peak 1.35% | eps 0.35: per 1 x48 mean 0.363% peak 1.92% | eps 0.50: per 1 x48 mean 0.383% peak 2.41%
+  share 0.9 T0 1.68 | eps 0.10: per 1 x48 mean 0.169% peak 0.38% | eps 0.20: per 1 x48 mean 0.175% peak 0.58% | eps 0.35: per 1 x48 mean 0.186% peak 0.85% | eps 0.50: per 1 x48 mean 0.198% peak 1.09%
+influenza L=4.8 D=5 R0=2
+  share 0.0 T0 1.61 | eps 0.10: per 0 x48 mean 0.131% peak 2.86% | eps 0.20: per 0 x48 mean 0.131% peak 5.76% | eps 0.35: per 0 x48 mean 0.132% peak 9.92% | eps 0.50: per 0 x48 mean 0.132% peak 14.22%
+  share 0.2 T0 1.80 | eps 0.10: per 0 x41 mean 0.105% peak 2.03% per 4 x7 mean 0.105% peak 2.76% | eps 0.20: per 0 x48 mean 0.105% peak 5.22% | eps 0.35: per 0 x48 mean 0.106% peak 8.70% | eps 0.50: per 0 x48 mean 0.108% peak 12.12%
+  share 0.4 T0 2.08 | eps 0.10: per 0 x48 mean 0.079% peak 1.73% | eps 0.20: per 0 x48 mean 0.079% peak 4.13% | eps 0.35: per 0 x46 mean 0.081% peak 6.80% per 8 x2 mean 0.079% peak 7.25% | eps 0.50: per 0 x48 mean 0.077% peak 9.68%
+  share 0.5 T0 2.28 | eps 0.10: per 2 x44 mean 0.066% peak 0.35% per 10 x4 mean 0.066% peak 1.73% | eps 0.20: per 14 x48 mean 0.066% peak 3.65% | eps 0.35: per 0 x48 mean 0.066% peak 6.09% | eps 0.50: per 0 x42 mean 0.067% peak 7.85% per 10 x6 mean 0.066% peak 8.76%
+  share 0.6 T0 2.55 | eps 0.10: per 1 x48 mean 0.053% peak 0.14% | eps 0.20: per 2 x44 mean 0.053% peak 0.35% per 8 x4 mean 0.052% peak 2.93% | eps 0.35: per 0 x48 mean 0.053% peak 5.33% | eps 0.50: per 0 x48 mean 0.054% peak 7.35%
+  share 0.7 T0 2.94 | eps 0.10: per 1 x21 mean 0.039% peak 0.10% per 3 x21 mean 0.039% peak 0.32% per 12 x6 mean 0.039% peak 0.97% | eps 0.20: per 0 x17 mean 0.039% peak 2.28% per 1 x31 mean 0.040% peak 0.15% | eps 0.35: per 1 x48 mean 0.040% peak 0.21% | eps 0.50: per 0 x2 mean 0.040% peak 0.25% per 1 x46 mean 0.040% peak 0.25%
+  share 0.8 T0 3.60 | eps 0.10: per 1 x48 mean 0.026% peak 0.07% | eps 0.20: per 1 x48 mean 0.026% peak 0.10% | eps 0.35: per 1 x48 mean 0.027% peak 0.14% | eps 0.50: per 1 x48 mean 0.027% peak 0.17%
+  share 0.9 T0 5.09 | eps 0.10: per 1 x48 mean 0.013% peak 0.03% | eps 0.20: per 1 x48 mean 0.013% peak 0.05% | eps 0.35: per 1 x48 mean 0.013% peak 0.07% | eps 0.50: per 1 x48 mean 0.013% peak 0.08%

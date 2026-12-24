@@ -1,0 +1,14 @@
+C, no disease deaths: cities 20000, response of a/N above 1 in 0 (largest 0.99996), of y/N in 0 (largest 0.99996), already for slow changes in 0 and 0
+C, deaths only in the second stage: cities 20000, response of a/N above 1 in 0 (largest 1.00000), of y/N in 0 (largest 1.00000), already for slow changes in 0 and 0
+C, equal death rate in both stages: cities 20000, response of a/N above 1 in 0 (largest 1.00000), of y/N in 273 (largest 1.01901), already for slow changes in 0 and 0
+     y {'mu': 0.0338, 'nu': 0.0, 'dl': 48.6, 'al': 0.187, 'ka': 0.0, 'ga': 0.0385, 'da': 39.2, 'dy': 39.2, 'eta': 0.0} F 3.33 b 5.45 w 6.28
+C, deaths only in the first stage: cities 20000, response of a/N above 1 in 0 (largest 1.00000), of y/N in 226 (largest 1.10633), already for slow changes in 0 and 0
+     y {'mu': 0.0206, 'nu': 0.0, 'dl': 0.988, 'al': 0.0363, 'ka': 0.148, 'ga': 0.829, 'da': 16.3, 'dy': 0.0, 'eta': 0.0} F 0.452 b 0.131 w 0.431
+B, no disease deaths: cities 20000, response of a/N above 1 in 0 (largest 0.99997), of y/N in 0 (largest 0.99997), already for slow changes in 0 and 0
+B, deaths only in the second stage: cities 20000, response of a/N above 1 in 1 (largest 1.17227), of y/N in 0 (largest 1.00000), already for slow changes in 1 and 0
+     a {'mu': 0.0371, 'nu': 0.0, 'dl': 32.9, 'al': 50.4, 'ka': 0.0219, 'ga': 0.0744, 'da': 0.0, 'dy': 9.63, 'eta': 0.0} F 7.47 b 0.0811 w 6.14e-06
+B, equal death rate in both stages: cities 20000, response of a/N above 1 in 2 (largest 1.17731), of y/N in 1336 (largest 2.34040), already for slow changes in 2 and 1258
+     a {'mu': 0.0371, 'nu': 0.0, 'dl': 32.9, 'al': 50.4, 'ka': 0.0219, 'ga': 0.0744, 'da': 9.63, 'dy': 9.63, 'eta': 0.0} F 7.47 b 0.0811 w 6.14e-06
+     y {'mu': 32.5, 'nu': 0.0, 'dl': 20.3, 'al': 0.0434, 'ka': 0.0744, 'ga': 0.0703, 'da': 12.4, 'dy': 12.4, 'eta': 0.0} F 7.74 b 0.0337 w 6.14e-06
+B, deaths only in the first stage: cities 20000, response of a/N above 1 in 0 (largest 1.00000), of y/N in 1950 (largest 11.16330), already for slow changes in 0 and 1917
+     y {'mu': 0.191, 'nu': 1.05, 'dl': 39.6, 'al': 0.0214, 'ka': 0.0446, 'ga': 0.197, 'da': 40.7, 'dy': 0.0, 'eta': 0.0} F 1.55 b 1.39 w 6.14e-06

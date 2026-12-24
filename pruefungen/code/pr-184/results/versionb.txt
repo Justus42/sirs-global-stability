@@ -1,0 +1,17 @@
+smallest threshold number with infection 0.0395 at F=0.195
+R=0.52 equilibrium shares [9.8814e-01 2.4200e-03 9.4200e-03 2.0000e-05] population growth rate -0.0185
+R=0.52 equilibrium shares [0.01946 0.00495 0.97315 0.00244] population growth rate -0.0690
+start with 0.01 % in the second stage: after 200 years shares a 1.8e-09 y 7e-09, population 399 times
+start with 0.30 % in the second stage: after 200 years shares a 8e-08 y 3.1e-07, population 273 times
+start with 0.80 % in the second stage: after 200 years shares a 9.6e-07 y 3.7e-06, population 59.5 times
+start with 2.00 % in the second stage: after 200 years shares a 0.0049 y 0.97, population 4.11e-08 times
+start with 10.00 % in the second stage: after 200 years shares a 0.0049 y 0.97, population 1.15e-07 times
+== carriers for life after an acute illness of 4 weeks (birth = death rate 0.03)
+deaths 15 %, immunity  1 y, infections by carriers 100 %, vaccination rate 0.0: smallest threshold number 0.6727
+deaths 15 %, immunity  1 y, infections by carriers 100 %, vaccination rate 0.1: smallest threshold number 0.6738
+deaths 15 %, immunity  1 y, infections by carriers  30 %, vaccination rate 0.0: smallest threshold number 1.0000
+deaths 15 %, immunity  1 y, infections by carriers  30 %, vaccination rate 0.1: smallest threshold number 1.0000
+deaths 15 %, immunity 10 y, infections by carriers 100 %, vaccination rate 0.0: smallest threshold number 1.0000
+deaths 15 %, immunity 10 y, infections by carriers 100 %, vaccination rate 0.1: smallest threshold number 1.0000
+deaths  1 %, immunity  1 y, infections by carriers 100 %, vaccination rate 0.0: smallest threshold number 1.0000
+deaths  1 %, immunity  1 y, infections by carriers 100 %, vaccination rate 0.1: smallest threshold number 1.0000

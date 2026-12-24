@@ -1,0 +1,9 @@
+eig I dl, dy >= 0: networks 2000 of 2000, largest Re/|.| of an eigenvalue -7.46e-02 (stiffness there 1.8e+01), positive 0
+eig I any death rates: networks 2000 of 2000, largest Re/|.| of an eigenvalue -1.09e-01 (stiffness there 3.6e+01), positive 0
+eig C dl, dy >= 0: networks 2000 of 2000, largest Re/|.| of an eigenvalue -1.69e-01 (stiffness there 1.0e+00), positive 0
+eig C any death rates: networks 2000 of 2000, largest Re/|.| of an eigenvalue -1.48e-01 (stiffness there 3.2e+00), positive 0
+eig B dl, dy >= 0: networks 2000 of 2000, largest Re/|.| of an eigenvalue -1.36e-01 (stiffness there 2.6e+01), positive 0
+eig B any death rates: networks 1872 of 2000, largest Re/|.| of an eigenvalue -9.12e-02 (stiffness there 2.8e+00), positive 0
+sim I: networks 400, not within 1e-3 of the equilibrium 0, of these not finished 0, seeds []
+sim C: networks 400, not within 1e-3 of the equilibrium 0, of these not finished 0, seeds []
+sim B: networks 400, not within 1e-3 of the equilibrium 0, of these not finished 0, seeds []

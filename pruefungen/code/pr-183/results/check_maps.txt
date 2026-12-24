@@ -1,0 +1,5 @@
+GLS, free m: 0 0
+mosquitoes, free m: 0 0
+humans: errors -r2*(I*muh - Lamh + R*muh + S*muh)/muh and I*delt -> zero iff N = Lamh/muh and delt = 0
+GLS, R0 entries: 0
+Ross-Macdonald, R0^2: 0

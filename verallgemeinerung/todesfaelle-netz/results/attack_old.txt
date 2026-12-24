@@ -1,0 +1,1 @@
+seed 1 old: smallest values -2.7e+03 -2.7e+03 -2.7e+03 -2.7e+03

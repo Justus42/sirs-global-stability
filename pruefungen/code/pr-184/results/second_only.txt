@@ -1,0 +1,4 @@
+check: report's ring example, largest response 1.06354 (report 1.06366)
+deaths only in the second stage, response of a/N: largest 1.00000000 at {'mu': np.float64(0.00136), 'nu': np.float64(8101.95563), 'dl': np.float64(0.00014), 'al': np.float64(5578.80159), 'ka': np.float64(0.00014), 'ga': np.float64(0.00015), 'dy': np.float64(4011.95842), 'F': np.float64(0.00014)}
+deaths only in the second stage, response of y/N: largest 1.00000000 at {'mu': np.float64(0.00283), 'nu': np.float64(7757.13511), 'dl': np.float64(0.00019), 'al': np.float64(7367.55188), 'ka': np.float64(0.00063), 'ga': np.float64(0.00033), 'dy': np.float64(7668.87698), 'F': np.float64(0.00012)}
+control, deaths in both stages allowed: largest 1.1546

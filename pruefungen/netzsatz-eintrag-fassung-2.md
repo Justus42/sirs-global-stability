@@ -1,0 +1,212 @@
+# Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
+
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in fünf Runden, zuletzt **Commit dc3ca33**.
+
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `6b556273b1edb0729789ed2724b56a7fefe5b7ec00bf0a0dcac9bb9ab09c4fee`, `formalization.yaml` `04de45f2e61bd12b754a92d6688a715df455ef7831a4e6389679ea376069443d`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `a7708d842529bf20b6d7de557baf7ae550b07a03c5d243702601567348abdff2`.
+
+## Ergebnis
+
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist unter `lean/` nur der Kopfkommentar der Challenge geändert.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind seit 14b9a15 behoben. Zum Abstract in dc3ca33 gibt es einen neuen Punkt (A1 in Teil 5).** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
+- **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
+- **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
+
+Prüfer und Verfasser sind dasselbe KI-Modell und können denselben Fehler übersehen. Kein Mathematiker hat das gelesen.
+
+Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. `FremdeAussagen.lean.txt` enthält abgeschriebenen fremden Code und soll dort bleiben.
+
+## Teil 1: erste Lesung (Lean a6b56e8, Texte a095440)
+
+### Urteil
+
+| Punkt | Urteil |
+|---|---|
+| 1. Aussage in Lean gegen die Texte | **bestanden**, kein Fehler in den Definitionen oder Sätzen. Die Texte sagen an einer Stelle zu wenig (F1) |
+| 2. Übersetzung auf den Hauptbeweis | **bestanden**, selbst gebaut, `lake comparator` mit drei Prüfkernen angenommen |
+| 3. Drei Vergleichsdateien | **bestanden**. Beide fremden Netzaussagen habe ich aus dem Original neu abgeschrieben und in Lean hergeleitet |
+| 4. Texte | **noch nicht einreichfertig**: vier Textfehler (F1 bis F4), keiner berührt den Beweis |
+
+Das Urteil gilt für die Aussage und ihre Übersetzung. Den Hauptbeweis (`fatalTheorem`, `unconditionalTheorem`) habe ich nicht nachgeprüft. Lean hat ihn bei mir angenommen.
+
+### Vor der Einreichung zu beheben (inzwischen behoben, siehe Teil 2 und 3)
+
+**F1. Der offene Fall bei R0 ≤ 1 steht nicht als offen da.** Nicht bewiesen ist das Aussterben, wenn in einer Stadt ν > 0, mR > 0 und γ > 0 zusammentreffen. Der EXPLAINER sagt das im Abschnitt „The answer“ richtig. An den übrigen Stellen fehlt es:
+- `ChallengeNetworkSAIRS.lean`, Absatz „Open“: nennt nur 1 < R0. Vorschlag, anzuhängen: „Also open: whether the infection always dies out for `R0 ≤ 1` if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.“
+- Abstract: „every solution converges to that state, and it is stable, unless in some city …“ liest sich, als wäre dort das Gegenteil bekannt. Vorschlag: „If R0 <= 1, there is no such equilibrium. Every solution converges to the state without infection, and it is stable; this is not proved if in some city the susceptible are vaccinated, the immune die from the disease and immunity fades.“ Dasselbe „unless“ steht im Challenge-Kommentar bei `extinction`.
+- `formalization.yaml`, `status.scope`: nennt die Bedingung für R0 > 1, aber nicht die für R0 ≤ 1.
+- EXPLAINER, „Where the theorem stops“: „the three cases named above“ lässt ihn ebenfalls aus.
+
+**F2. Die Literaturtabelle zu Todesfällen in mehreren Gruppen ist unvollständig und dadurch irreführend.** Im EXPLAINER steht „With deaths from the disease we know these results“, und für mehrere Gruppen nur Li u. a. 2026, „R0 > 1 only without deaths“. Bekannt sind uns aber Muroya, Enatsu, Kuniya 2013 (10.1016/j.nonrwa.2012.11.005) und Muroya, Kuniya 2014 (10.1016/j.aml.2014.07.005): SIRS in Gruppen mit Todesfällen und nachlassender Immunität, global stabil für R0 > 1 unter Zusatzbedingungen. Beide stehen im Literaturbericht, Abschnitt 3, und in den Metadaten von Eintrag 1. Im EXPLAINER und in `formalization.yaml` dieses Eintrags fehlen sie ganz. Ergänzen, und die Einleitung der Tabelle auf „among others“ ändern. Ob unser Satz diese Arbeiten enthält (ein Stadium, ν = 0, also Bedingung (B)), ist naheliegend, aber von mir nicht nachgerechnet. Danach entscheiden, ob sie auch in den Abstract-Satz „Some older papers … may overlap with it in part“ gehören.
+
+**F3. Doppelter Satz in `formalization.yaml`**, Eintrag sntntHb: „For one city with deaths only in the second stage …“ steht zweimal fast gleich hintereinander.
+
+**F4. `KURZFASSUNG.md` behauptet zu viel.** Zu (A) heißt es „der bisherige Netzsatz, weiter ohne Bedingung an die Raten“. Die Grundannahmen kommen im ganzen Text nicht vor. Außerdem ist (A) nicht mehr nur der bisherige Satz, denn geimpfte Neugeborene sind neu dabei. Vorschlag: „ohne weitere Bedingung an die Raten“, und dazu ein Satz: „Vorausgesetzt ist immer: feste Raten; jeder kann vom ersten ins zweite Stadium kommen und es verlassen; in jeder Stadt werden Menschen wieder oder neu empfänglich; eine Stadt ohne Geburten hat keine Todesfälle; die Infektion kann von jeder Stadt in jede gelangen, auch über andere.“
+
+**Bekannt, der Vollständigkeit halber.** Platzhalter bei `review` und bei Gemini/Dot. Pull Requests 196 und 197 müssen vorher auf `main` sein, sonst führen zwei Verweise ins Leere (`BEWEIS.md`, `2026-12-24_netz-todesfaelle.md`). Beim Zusammenführen mit dem heutigen `main` gibt es einen Konflikt, nur in `lean/README.md`.
+
+### Vorschläge zu a095440
+
+- **V1.** Abstract: „the formula printed there“ hat keinen Bezug, weil die Arbeit mehrere Absätze vorher genannt ist. Besser: „the result contains the theorems of the source (arXiv:2202.02993) …; its printed formula for R0 differs from ours in one index“.
+- **V2.** Abstract: Die Todesrate der Immunen gilt auch für Geimpfte, die nie krank waren. „die from the disease“ passt für sie nicht. Vorschlag beim ersten Vorkommen: „and among the immune (recovered and vaccinated alike)“.
+- **V3.** Challenge-Kommentar: „New here are …“ meint „gegenüber der Quelle“, kann aber als Neuheitsanspruch gelesen werden. Besser „Added here are …“.
+- **V4.** `literatur/2026-12-24_lean-repos.md`, vom EXPLAINER verlinkt, sagt zu Ross-Macdonald „Als ganzer Satz ist er also kein Sonderfall“. Das stimmte für die alte Fassung. Dort einen datierten Nachtrag setzen.
+- **V5.** Die „120 networks“ im EXPLAINER stehen im Prüfbericht `netzsatz-todesfaelle/gesamt-pruefung/BERICHT.md`, Abschnitt 6. Auf `main` und in den offenen Pull Requests 189, 191, 192, 195, 196 und 197 habe ich sie nicht gefunden. Bericht ins Repo aufnehmen und verlinken.
+- **V6.** Lu und Lu 2018 hat einen Titel: „Global asymptotic stability for the SEIRS models with varying total population size“, Autoren Guichen Lu und Zheng-Yi Lu. Im Entwurf steht nur „a second paper“.
+- **V7.** Aus dem Literaturbericht noch nicht übernommen: MSIRS in Gruppen 2014 (10.1186/1687-1847-2014-270, stabil unter „some conditions“), Nakata u. a. 2014 (SEIRS, eine Stadt) und die Quelle der Ross-Macdonald-Aufgabe (arXiv 2603.15201). Die übrigen Angaben zu Lu und Lu, Avram u. a., Essak/Boukanjime und sntntHb stimmen mit dem Bericht überein.
+- **V8.** Abstract sagt nicht, in welcher Einheit gezählt wird. Ein Halbsatz genügt: „numbers are in units of the size without deaths from the disease“.
+- **V9.** EXPLAINER, „Not contained“: Es fehlen Städte, in denen niemand das zweite Stadium verlässt (δ_I = μ = 0).
+- **V10.** `formalization.yaml` gegen das verlinkte Schema: zwei Meldungen, `authors` und `responsible_maintainers` seien Text statt Name mit Feldern. Laut Projektnotiz hat Palomar diese Form bei der ersten Einreichung angenommen. Nur zur Kenntnis.
+- **V11.** *(Zurückgezogen, siehe Teil 2, N2.)* `FremdeAussagen.lean.txt` aus dem Projektordner könnte neben die drei Vergleichsdateien gelegt werden, dann steht die Abschrift dem Original näher.
+
+### Zu 1: Voraussetzungen und Randfälle einzeln
+
+„Lean“ heißt: von mir in `Randfaelle.lean.txt` bewiesen, nur mit den drei üblichen Axiomen.
+
+| Frage | Befund | Wie |
+|---|---|---|
+| Gleichungen gegen Kommentar, EXPLAINER und Quelle | stimmen. Mit p = 0 und ohne Todesfälle System (1) aus arXiv 2202.02993 | gelesen |
+| Zustand ohne Infektion (`S₀`, `R₀`), auch bei μ = 0 | löst alle vier Gleichungen | Lean, `free` |
+| Raten null | erlaubt für β_A oder β_I (nicht beide überall), δ_A, δ_I, γ, ν, μ, p und alle Todesraten. Nicht erlaubt: α = 0, δ_I = μ = 0, γ + μ(1 − p) = 0. So steht es im Abstract und im EXPLAINER, bis auf V9 | gelesen |
+| Stadt ohne Geburten | Größe 1, keine Todesfälle, p ohne Wirkung, γ > 0 nötig. Erfüllbar | Lean, `ex_closed_R0_one` |
+| R0 = 1 | gehört zu `extinction`, dort `≤`. Kommt vor | Lean, dasselbe Beispiel |
+| Start ohne Ansteckende | `Fades`: läuft zum Zustand ohne Infektion. Das ist genau das Gegenstück zu `Attracts`. Auch I > 0 ohne ansteckendes zweites Stadium ist richtig eingeordnet | gelesen |
+| R0 | Spektralradius von S₀·(β_A/a + β_I·α/(a·b)) mit den Verweildauern der ansteckenden Stadt j, Todesfälle eingerechnet. Die Einheiten der Städte ändern ihn nicht | nachgerechnet |
+| Index gegen die Quelle | gedruckt ist dort μ_i der angesteckten Stadt, (6). Die Bemerkung im Entwurf stimmt | an arXiv v2 gelesen |
+| (A), (B), (C) | `Covered` ist (A) oder (C) oder (B). Der Abstract nennt für (B) eine stärkere, einfachere Form. Sie folgt richtig aus den Verweildauern | Lean, `abstract_B` |
+| Absatz „Open“ zu 1 < R0 | die drei Fälle sind genau das Gegenteil von `Covered`. Auch die Aussage zur Dauer stimmt | Lean, `not_covered`, `last_case` |
+| „every solution converges to an equilibrium“ | folgt aus den drei Sätzen, wenn alle Städte `Covered` sind | Lean, `every_solution` |
+| Erfüllbar mit R0 > 1? | ja: (B) mit Todesfällen in allen drei Klassen und geimpften Neugeborenen, (B) nur über die zweite Ungleichung, (C) mit allem. (B) und (C) gemischt: Ross-Macdonald | Lean, `ex_B`, `ex_B2`, `ex_C` |
+| Ist die Bedingung eine echte Einschränkung? | ja, es gibt zulässige Raten mit R0 > 1 außerhalb | Lean, `ex_open` |
+| Leer oder trivial wahr? | nein. Für n = 0 ist `Valid` erfüllt und R0 = 0, dann sagt nur `extinction` etwas, und das ist trivial. `convergence` erzwingt mindestens eine Stadt | Lean, `valid_zero`, `has_city` |
+| Existenz | `solutions` sichert Lösungen für jeden zulässigen Start, Stabilität und Konvergenz sprechen also nicht über nichts | gelesen |
+
+Aus der Quelle habe ich die Theoreme 4, 5, 6, 9, 10, 14, 15 und die offene Frage in arXiv v2 mit den Texten verglichen. Theorem 6 (R0 = 1) steht dort im Abschnitt ohne Impfung, wie der EXPLAINER sagt.
+
+### Zu 2: Übersetzung
+
+- `lake comparator` mit der Vergleichsdatei des Eintrags: „Your solution is okay!“. Prüfkerne Lean, nanoda und con-ron nehmen an. Gebaut in der Sandbox auf einem Stand ohne vorher gebaute eigene Dateien, Lean 4.37.1, rund 10 Minuten (`comparator.log`).
+- Der Text der Definitionen und der drei Sätze ist in Challenge und Solution zeichengleich.
+- Axiom-Prüfung des Repos über alle 140 hier gebauten Module: nur `propext`, `Classical.choice`, `Quot.sound`. In der Challenge gibt es Lücken nur in den drei Sätzen. `source_check` bestanden.
+- Gelesen: Die Raten werden eins zu eins übergeben. Feld, zulässige Zustände, Ansteckende, Gleichgewicht, Stabilität und Konvergenz sind jeweils als gleichwertig bewiesen. `convergence` verbindet beide Hauptsätze über die Eindeutigkeit des Gleichgewichts. Keine Lücke gefunden.
+
+**Nicht gelaufen:** das ganze `check.sh` mit den Negativkontrollen und den beiden anderen Einträgen.
+
+### Zu 3: fremde Aussagen
+
+| Datei | Original | Befund |
+|---|---|---|
+| `RossMacdonald.lean.txt` | Aussage: lefttosolve-bio, Pull Request 38 (7ba6c07). Beweisdatei: bigdog69-lab a679fb5 | Gleichungen, Raten, R0 und Starts stimmen. Unsere Fassung ist allgemeiner, auch Starts am Rand. **Die Originalaussage wörtlich in Lean hergeleitet** |
+| `GuoLiShuai.lean.txt` | atlas-lean 93cf593, `exists_endemic_globallyStable` | stimmt mit b = (1 − p)Λ, d = dS + θ, c = dI + ε + γ. **Die Originalaussage in Lean hergeleitet**, mit R0 wie dort definiert. Einziger Unterschied: dort eine beliebige endliche nichtleere Indexmenge, hier `Fin n`, das ist nur Umbenennen |
+| `EineStadt.lean.txt` | arXiv 2109.05122, System (1), Lemma 2, Vermutung 15 | stimmt, R0 ist die gedruckte Zahl. Die Starts reichen weiter als in der Vermutung |
+
+Alle drei Dateien bauen, nur mit den drei üblichen Axiomen. Sie bauen auch, wenn man statt der Lösung nur die Challenge einbindet. Die Herleitung nutzt also wirklich nur die Aussagen des Eintrags.
+
+Die Angaben zu den drei Beweisen für eine Stadt (Voraussetzungen, Starts, Commit-Daten in UTC, Bezug auf CaseyRDolan) stimmen mit den Originalen überein, ebenso die zu sntntHb (`SAIRSFAModel`) und zu Avram u. a. (Gleichung (2.15), Lemma 1, Bemerkung 8).
+
+### Zu 4: Verständlichkeit
+
+Der EXPLAINER ist für Laien gut lesbar. Fachwörter werden meist erklärt, und die Grenzen stehen deutlich da: gedämpfte Wellen, Dauer, Jahreszeiten, kein Rat zu Maßnahmen. Kein Text behauptet mehr, als bewiesen ist, außer F4. Der Abstract ist mit 689 Wörtern lang und dicht, aber genau. Der Absatz zu fremden Beweisen ist für Laien der schwerste.
+
+### Was ich ausgeführt und was ich nur gelesen habe
+
+**Ausgeführt:** Comparator, Axiom-Prüfung, `source_check`, Bau der drei Vergleichsdateien gegen Lösung und gegen Challenge, zwei eigene Lean-Dateien, Schemaprüfung der Metadaten, Abgleich der Commit-Daten über Git, Probe-Zusammenführung mit `main`.
+
+**Nur gelesen:** Challenge, Solution, `Statement.lean` und `Main.lean` der Bibliothek, alle Texte beider Stände, den Literaturbericht, die genannten Stellen der beiden Arbeiten von Ottaviano u. a. und von Avram u. a., die fremden Aussagen.
+
+**Nicht geprüft:** der Hauptbeweis; die fremden Lean-Beweise; die Zeitschriftenfassung von Ottaviano u. a.; die Volltexte von Essak/Boukanjime, Lu/Lu, Fan, Thieme, Muroya u. a.; eine eigene Literatursuche; die Simulationen.
+
+**Grenze:** Verfasser und Prüfer sind dasselbe KI-Modell und können denselben Fehler übersehen.
+
+## Teil 2: zweite Lesung (9de03f9 und Abschnitt „review“ aus c30c504)
+
+### Urteil
+
+- **F1 bis F4 aus Teil 1 sind behoben**, an allen genannten Stellen. V1, V2, V3, V6, V8 und V9 sind richtig umgesetzt. V7 bis auf zwei Kleinigkeiten (unten). V5 ist durch Streichen gelöst.
+- **Lean:** In der Challenge ist nur der Kopfkommentar geändert, der Code ist gleich. Challenge und Solution bauen. Das Comparator-Ergebnis gilt weiter, neu ausgeführt habe ich ihn nicht.
+- **Abstract, ganz gelesen:** Die mathematischen Aussagen stimmen mit Lean überein, auch der neue Satz zu R0 ≤ 1. Ein Halbsatz zur Literatur ist falsch (N1).
+- **Beschreibung der beiden Prüfungen:** Die erste stimmt mit `pruefungen/pr-196.md` (Pull Request 198) überein. Bei der zweiten, meiner, fehlt eine Grenze (N3).
+
+### Vor der Einreichung zu ändern (inzwischen geändert, siehe Teil 3)
+
+**N1. Abstract, Muroya.** „… Muroya et al. (2013, 2014) …; and, not read by us in full, Fan et al. …“ besagt, Muroya hätten wir ganz gelesen. Die Arbeit von 2013 ist laut Metadaten und Literaturbericht nur in Teilen gelesen. Vorschlag: „Some older papers, most of which we have not read in full, may overlap with it in part: Muroya et al. (2013, 2014), with deaths and one stage, under extra conditions; Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; and Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city.“
+
+**N2. `FremdeAussagen.lean.txt` nicht ins Repo legen. Mein Vorschlag V11 war falsch.** Ich hatte die Lizenz nicht geprüft. Die Datei enthält wörtlich fremden Code. In lefttosolve-bio, woher die Ross-Macdonald-Aussage kommt, habe ich keine Lizenzdatei gefunden, auch keinen Hinweis im README. atlas-lean steht unter Apache 2.0 und verlangt Herkunfts- und Lizenzangaben, die in meiner Datei fehlen. Einfachste Lösung: Datei weglassen und im EXPLAINER ohne Link schreiben: „A further session of the AI model copied both statements anew from the originals and derived them from these files in Lean; that file is not included, because it contains code of others.“ Danach „Lean accepts these files“. Die drei eigenen Vergleichsdateien sind davon nicht betroffen, sie haben eigene Definitionen.
+
+**N3. Metadaten, „Second review“.** Ergänzen: „It did not review the main proof in the library, the proofs of others or the simulations.“ Mein Bericht ist nirgends verlinkt. Er gehört wie der erste nach `pruefungen/`, sonst kann niemand die Angaben nachlesen. Der Link auf `pr-196.md` gilt erst, wenn Pull Request 198 auf `main` ist.
+
+### Besser als jetzt möglich: Muroya u. a. sind enthalten
+
+Der Entwurf sagt, das sei nicht geklärt. Ich habe es geklärt, in `Muroya.lean.txt`: eure Datei `RossMacdonald.lean.txt` mit einer zusätzlichen Todesrate der Immunen.
+
+- **Modell:** S′ = b − μ₁S − S·Σβ I + δR, I′ = S·Σβ I − (μ₂ + γ)I, R′ = γI − (μ₃ + δ)R, mit μ₁ ≤ min(μ₂, μ₃).
+- **In Lean bewiesen:** Unter den Grundannahmen beider Arbeiten folgt für R0 > 1 aus `NetworkSAIRS.convergence`: genau ein Gleichgewicht mit Infektion, stabil, und jeder Verlauf mit I > 0 in einer Gruppe läuft dorthin. **Die Zusatzbedingungen der Arbeiten braucht man nicht.** Nur die drei üblichen Axiome.
+- **Nur von Hand:** Das R0 dort und unseres sind gleich (gleicher Spektralradius, die Faktoren stehen in anderer Reihenfolge).
+- **Grenze:** Modell und Annahmen habe ich aus unseren Notizen übernommen (`literatur/2026-12-22_schneller-immunitaetsverlust.md` und `2026-12-23_netz-doppelt-und-impfung.md`), nicht aus den Arbeiten selbst. Vor einer Behauptung im Text sollte das jemand am Volltext abgleichen.
+
+Danach könnte im EXPLAINER und in den Metadaten statt „We have not worked out …“ stehen: „For the model as we transcribed it, the theorem contains this case without the extra conditions.“ Der Abstract kann bleiben, wie er mit N1 ist.
+
+### Vorschläge zu 9de03f9
+
+- **Luo, Zhang, Teng, Zheng 2021** (10.1016/j.matcom.2020.11.002) fehlt in den Texten dieses Eintrags. Das hatte ich im ersten Bericht übersehen. Es ist ein Gruppenmodell mit Latenzzeit, Diffusion und nachlassender Immunität, und der Abstract nennt für R0 > 1 keine Bedingung. ChatGPT (Dot) berichtet aus dem Volltext, dass Satz 7 nur für dauerhafte Immunität gilt. Von uns nicht nachgelesen. In die obere Tabelle des EXPLAINER und in die Metadaten aufnehmen, im selben Wortlaut wie bei Eintrag 1. Ob es in den Abstract muss, hängt von der laufenden Klärung ab. Bestätigt sich Dots Angabe, dann nicht.
+- **Tang, Teng, Jiang 2015** (10.11650/tjm.19.2015.4205) gehört in dieselbe Zeile wie Muroya: Gruppen, ein Stadium, drei Sterberaten, Zusatzbedingung.
+- **Nakata u. a. 2014** steht in der Tabelle „With deaths from the disease“, die Zeile nennt aber keine Todesfälle, und unser Bericht belegt keine. In die obere Tabelle setzen. Titel laut Semantic Scholar: „Stability of epidemic models with waning immunity“.
+- **MSIRS 2014:** Autoren Zhi-Gang Wang, Xiao-Ming Fan, Fu-Quan Jiang, Qiang Li. Titel: „Dynamics of deterministic and stochastic multi-group MSIRS epidemic models with varying total population size“.
+- **Abstract, Einheit:** „in units of its size without such deaths“ ist richtig. „such“ steht aber weit weg von „deaths from the disease“. Klarer: „in units of its size without deaths from the disease“.
+- **Abstract, fremde Beweise:** „Our result also contains … those on“ bezieht sich auf Beweise, gemeint sind Aussagen. Besser: „Our result also contains, after a change of variables, the statements on …“.
+
+### Ausgeführt und gelesen
+
+**Ausgeführt:** Vergleich aller Dateien des Ordners mit Bündel und Patch, Bau von Challenge und Solution, `Muroya.lean.txt`, Abgleich von sechs Literaturangaben über Semantic Scholar, Suche nach Lizenzdateien in den geholten Ständen der fremden Repos.
+
+**Nur gelesen:** alle Änderungen, der ganze Abstract, `pruefungen/pr-196.md`.
+
+**Nicht geprüft:** der Hauptbeweis und die Volltexte der Arbeiten.
+
+## Teil 3: dritte Lesung (14b9a15)
+
+Gelesen habe ich alle Änderungen gegenüber c30c504 und den Abstract noch einmal ganz.
+
+- **N1 behoben:** „Some older papers, most not read by us in full“. Von den dort genannten Arbeiten ist nur Muroya und Kuniya 2014 ganz gelesen, das passt. Der Lesestand steht je Arbeit in den Metadaten und stimmt mit unseren Literaturnotizen überein.
+- **N2 behoben:** Die Datei mit fremdem Code ist weg und kommt auch in der Commit-Geschichte dieses Stands nicht vor. Der EXPLAINER sagt, warum sie fehlt.
+- **N3 behoben:** Die Grenze der zweiten Prüfung steht in den Metadaten. Der Link auf diesen Bericht folgt.
+- **Muroya u. a.:** „seems to contain“ mit dem Zusatz, dass der Abgleich mit dem Volltext fehlt. Das ist nicht mehr, als belegt ist.
+- **Luo u. a. 2021, Tang u. a. 2015, Nakata u. a. 2014, MSIRS 2014, Einheit im Abstract:** richtig übernommen. Die Angaben zu Luo stammen aus dem Bericht von ChatGPT (Dot) und sind so gekennzeichnet.
+- Der Abstract (686 Wörter) ist in `formalization.yaml` und in der Vorlage zum Kopieren wortgleich. `lean/` ist gegenüber 9de03f9 unverändert.
+
+Keine neuen Befunde.
+
+## Teil 4: vierte Lesung, nur Muroya u. a. (cdd3e2e)
+
+**Bestätigt, keine neuen Befunde.** Challenge und Solution sind unverändert.
+
+- **`Muroya.both_papers` sagt, was im Text steht.** Die drei Gleichungen stehen dort mit den Buchstaben der Arbeiten. Angenommen wird nur: b, μ₁, γ > 0, δ ≥ 0, μ₁ ≤ μ₂, μ₁ ≤ μ₃, Netz unzerlegbar. Die Schwelle ist der Spektralradius von (S⁰_i β_ij / (μ₂_j + γ_j)) mit S⁰ = b/μ₁.
+  - R0 ≤ 1: kein Gleichgewicht mit Infektion, der Zustand ohne Infektion ist stabil, jeder Verlauf ab Starts ≥ 0 läuft dorthin.
+  - R0 > 1: genau ein Gleichgewicht mit Infektion, überall positiv, stabil, und jeder Verlauf mit I > 0 in einer Gruppe läuft dorthin. Die Zusatzbedingungen der Arbeiten kommen nicht vor.
+- **Die Gleichheit der beiden R0 ist jetzt in Lean bewiesen** (`rates_R0`). In Teil 2 stand sie nur von Hand da.
+- **Die Datei läuft bei mir durch**, ohne Fehler, Warnung oder `sorry`, nur mit den drei üblichen Axiomen. Benutzt werden vom Eintrag nur die Definitionen und die Sätze `extinction` und `convergence`.
+- **Abstract:** „Our result contains those of Muroya et al. (2013, 2014) for one stage with deaths, without their extra conditions“ ist damit gedeckt. Metadaten und EXPLAINER sagen dasselbe und nennen die Einschränkung auf positive Genesungsraten und dass die automatischen Prüfungen die Datei nicht abdecken.
+
+**Grenze:** Dass Modell, Annahmen und Schwelle so in den beiden Arbeiten stehen, hat eine andere Sitzung an den Volltexten abgeglichen. Ich habe ihren Abgleich gelesen, die Arbeiten selbst nicht. Der Abruf der freien Fassung von 2013 ist bei mir gescheitert.
+
+## Teil 5: fünfte Lesung, neuer Titel und Abstract (dc3ca33)
+
+Gelesen: Titel und Abstract ganz, dazu alle Änderungen seit cdd3e2e, die Rückmeldung von Gemini und der Bericht zum Volltext von Luo u. a. `lean/` ist unverändert.
+
+**Mathematisch stimmt der Abstract mit `ChallengeNetworkSAIRS.lean` überein. Ein Satz ist missverständlich und sollte geändert werden.**
+
+**A1, vor der Einreichung ändern.** „additional deaths: … among the immune (recovered or vaccinated), e.g. from late effects“ kann man so lesen, als stürben Geimpfte an Spätfolgen der Impfung. Gemeint sind Spätfolgen der Infektion. Der EXPLAINER sagt es richtig. Vorschlag: „from the disease in both stages, and among the immune, e.g. from late effects of the infection (the model has one rate for recovered and vaccinated)“. Wird der Satz so ersetzt, ist dafür keine weitere Lesung nötig.
+
+| Stelle | Befund |
+|---|---|
+| Einheiten, Stadt ohne Geburten | stimmt. Geburten und natürliche Todesfälle haben dieselbe Rate μ, ohne zusätzliche Todesfälle läuft die Größe gegen 1. `closed` und `Admissible` geben für μ = 0 keine Todesfälle und Größe 1 |
+| „immunity fades or some newborn are not vaccinated“ | genau γ + μ(1 − p) > 0. Ohne Geburten gibt es keine Neugeborenen, dann bleibt γ > 0 |
+| R0 ≤ 1, „both are unproved if …“ | bezieht sich auf Stabilität und Konvergenz. Dass es kein Gleichgewicht mit Infektion gibt, steht in einem eigenen Satz davor, wie in `extinction` |
+| „additional deaths“ in (A), (B) und beim offenen Fall | stimmt mit `Covered` und `extinction` überein. „weaker inequalities suffice“ passt zu den zwei Ungleichungen |
+| „We derived all these results from ours in Lean“ | stimmt für Vermutung 15 bei den genannten Raten, Ross-Macdonald, Guo/Li/Shuai und Muroya u. a. Die Aussagen von 0thomas und bigdog69-lab sind Sonderfälle der hergeleiteten Vermutung 15, nicht einzeln abgeschrieben |
+| „without sorry and with standard axioms only“, letzter Satz | stimmt für die Beweise. Die drei absichtlichen Lücken der Challenge stehen in den Metadaten |
+| „interior starts under somewhat stronger conditions“ | stimmt mit der Tabelle im EXPLAINER überein: μ > 0 bei bigdog69-lab, δ_A + δ_I + ν > 0 bei 0thomas |
+| Formelnummern (6), (9), (10), Lemma 2 | stimmen mit arXiv v2 überein |
+| Luo u. a. in Metadaten und EXPLAINER | stimmt mit dem Bericht zum Volltext überein. Die Übertragung in unser Modell (d1 = μ, übrige Raten als zusätzliche Todesfälle, keine Impfung, γ > 0, also Bedingung (B)) habe ich von Hand nachvollzogen. Die Arbeit selbst habe ich nicht gelesen |
+| Gemini unter `review` | stimmt mit der Rückmeldung überein: nur Titel und Abstract, geänderter Wortlaut nicht gelesen |
+
+**Vorschlag:** Im EXPLAINER steht Luo u. a. in der Tabelle ohne Todesfälle. Das Modell dort hat vier Sterberaten, also gehört die Zeile eher in die Tabelle „With deaths from the disease“, oder „different death rates“ wird ergänzt.

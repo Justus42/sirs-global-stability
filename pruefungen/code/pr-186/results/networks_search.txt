@@ -1,0 +1,4 @@
+eps 0.15: 600 cities, alone not only yearly 122 (20 %); 300 networks: with at least one such city 122, network itself not only yearly 2 (1 %); all cities alone yearly 178, of these network not yearly 0; networks with several periods 0, with two yearly rhythms 0
+  not yearly although every city alone is: eps 0.30 share 0.480 period x starts 2x4 | (L 7.31 d, D 1.20 y, R0 3.30, T0 0.64) (L 9.44 d, D 10.95 y, R0 1.45, T0 4.99)
+  not yearly although every city alone is: eps 0.30 share 0.404 period x starts 2x4 | (L 7.60 d, D 2.27 y, R0 4.99, T0 0.68) (L 8.82 d, D 27.41 y, R0 1.49, T0 7.32)
+eps 0.30: 600 cities, alone not only yearly 239 (40 %); 300 networks: with at least one such city 238, network itself not only yearly 17 (6 %); all cities alone yearly 62, of these network not yearly 2; networks with several periods 0, with two yearly rhythms 0

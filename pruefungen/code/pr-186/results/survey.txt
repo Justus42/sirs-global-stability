@@ -1,0 +1,84 @@
+the report's 200 sets, 8 starts per set
+  T0 from to | sets | not only yearly at eps 0.1 0.3 0.6 1.0 | yearly and other outcome side by side | several outcomes of any kind
+   0.00  0.50 |  38 |   0   1   0   0 |   0   0   0   0 |   0   0   0   0
+   0.50  0.75 |  27 |   0   1   2   2 |   0   0   0   0 |   0   0   0   0
+   0.75  1.25 |  40 |   2  17  20  20 |   0   0   0   0 |   1   1   0   0
+   1.25  1.75 |  23 |  13  20  21  21 |   0   0   0   0 |   5   2   0   0
+   1.75  2.50 |  30 |  20  29  30  30 |   1   0   0   0 |   7   4   4   0
+   2.50  3.50 |  18 |  10  12  15  15 |  10  11   4   4 |  10  11   9  10
+   3.50 99.00 |  24 |   1   6   7   8 |   1   6   7   8 |   1   6   7   8
+the report's 200 sets, 16 starts per set
+  T0 from to | sets | not only yearly at eps 0.1 0.3 0.6 1.0 | yearly and other outcome side by side | several outcomes of any kind
+   0.00  0.50 |  38 |   0   1   0   0 |   0   0   0   0 |   0   0   0   0
+   0.50  0.75 |  27 |   0   1   2   2 |   0   0   0   0 |   0   0   0   0
+   0.75  1.25 |  40 |   2  17  20  20 |   0   0   0   0 |   1   1   0   0
+   1.25  1.75 |  23 |  13  20  21  21 |   0   0   0   0 |   5   2   0   0
+   1.75  2.50 |  30 |  20  29  30  30 |   1   0   0   0 |  11   4   4   0
+   2.50  3.50 |  18 |  11  13  17  15 |  11  12   7   5 |  11  12  12  10
+   3.50 99.00 |  24 |   2   6  10  12 |   2   6  10  12 |   2   6  10  12
+fresh sample, 8 starts per set
+  T0 from to | sets | not only yearly at eps 0.1 0.3 0.6 1.0 | yearly and other outcome side by side | several outcomes of any kind
+   0.00  0.50 |  31 |   0   0   0   0 |   0   0   0   0 |   0   0   0   0
+   0.50  0.75 |  30 |   0   0   1   1 |   0   0   0   0 |   0   0   0   0
+   0.75  1.25 |  40 |   8  24  29  29 |   2   0   0   0 |   6   4   0   0
+   1.25  1.75 |  32 |  21  31  31  31 |   1   0   0   0 |   4   4   3   1
+   1.75  2.50 |  20 |  15  19  20  20 |   0   0   0   0 |   3   5   1   0
+   2.50  3.50 |  20 |   9  14  15  17 |   8  10   7   8 |   8  12   9   9
+   3.50 99.00 |  27 |   3   7  10  12 |   3   6   9   9 |   3   6   9   9
+fresh sample, 16 starts per set
+  T0 from to | sets | not only yearly at eps 0.1 0.3 0.6 1.0 | yearly and other outcome side by side | several outcomes of any kind
+   0.00  0.50 |  31 |   0   0   0   0 |   0   0   0   0 |   0   0   0   0
+   0.50  0.75 |  30 |   0   0   1   1 |   0   0   0   0 |   0   0   0   0
+   0.75  1.25 |  40 |   8  24  29  29 |   2   0   0   0 |   6   6   0   0
+   1.25  1.75 |  32 |  21  31  31  31 |   1   0   0   0 |   6   4   3   1
+   1.75  2.50 |  20 |  15  19  20  20 |   0   0   0   0 |   5   5   1   0
+   2.50  3.50 |  20 |   9  14  16  18 |   9  11  10   9 |   9  13  13  10
+   3.50 99.00 |  27 |   4   7  12  12 |   4   7  11  10 |   4   7  11  10
+report's sets where the verdict 'only yearly' differs with the same number of starts (8):
+  L 8.63 D 15.921 R0 1.339 T0 6.62 eps 1.0: report 2 of 8, here 0 of 8
+  L 10.92 D 9.379 R0 1.564 T0 4.43 eps 1.0: report 1 of 8, here 0 of 8
+  L 8.57 D 7.434 R0 1.592 T0 3.41 eps 0.1: report 2 of 8, here 0 of 8
+  L 8.57 D 7.434 R0 1.592 T0 3.41 eps 0.3: report 1 of 8, here 0 of 8
+  L 11.46 D 2.251 R0 1.346 T0 2.84 eps 0.6: report 0 of 8, here 1 of 8
+  L 8.43 D 17.548 R0 1.571 T0 5.29 eps 0.3: report 2 of 8, here 0 of 8
+  L 10.58 D 2.578 R0 1.233 T0 3.56 eps 1.0: report 1 of 8, here 0 of 8
+  L 7.47 D 17.783 R0 2.855 T0 2.78 eps 0.3: report 6 of 8, here 0 of 8
+  L 6.96 D 4.962 R0 1.275 T0 3.69 eps 0.1: report 1 of 8, here 0 of 8
+  L 11.01 D 13.104 R0 1.540 T0 5.38 eps 0.6: report 1 of 8, here 0 of 8
+  L 11.79 D 3.394 R0 1.566 T0 2.77 eps 0.6: report 4 of 8, here 0 of 8
+  total 11 of 800
+not only yearly with T0 < 0.75:
+  report L 3.06 D 0.670 R0 1.942 T0 0.485 eps 0.3: period 2 x16
+  report L 4.01 D 3.171 R0 3.922 T0 0.686 eps 0.3: period 2 x16
+  report L 4.01 D 3.171 R0 3.922 T0 0.686 eps 0.6: period 0 x16
+  report L 4.01 D 3.171 R0 3.922 T0 0.686 eps 1.0: period 2 x16
+  report L 3.65 D 0.758 R0 1.656 T0 0.675 eps 0.6: period 2 x16
+  report L 3.65 D 0.758 R0 1.656 T0 0.675 eps 1.0: period 2 x16
+  fresh  L 4.50 D 4.678 R0 6.320 T0 0.654 eps 0.6: period 2 x16
+  fresh  L 4.50 D 4.678 R0 6.320 T0 0.654 eps 1.0: period 2 x16
+several outcomes with T0 < 1.75 (first 25):
+  report L 3.30 D 6.428 R0 2.449 T0 1.258 eps 0.1: period 0 x11 period 5 x5
+  report L 4.63 D 8.715 R0 3.473 T0 1.328 eps 0.1: period 0 x14 period 3 x2
+  report L 4.63 D 8.715 R0 3.473 T0 1.328 eps 0.3: period 0 x4 period 4 x12
+  report L 4.17 D 3.693 R0 1.810 T0 1.434 eps 0.1: period 0 x10 period 3 x6
+  report L 4.24 D 1.710 R0 1.280 T0 1.674 eps 0.1: period 0 x9 period 3 x7
+  report L 5.22 D 11.747 R0 3.442 T0 1.648 eps 0.1: period 0 x15 period 4 x1
+  report L 8.02 D 12.488 R0 5.328 T0 1.582 eps 0.3: period 0 x11 period 4 x5
+  report L 4.09 D 1.593 R0 2.207 T0 0.764 eps 0.3: period 0 x9 period 3 x5 period 6 x2
+  report L 3.49 D 3.522 R0 2.226 T0 1.041 eps 0.1: period 0 x10 period 2 x6
+  fresh  L 5.47 D 12.616 R0 5.591 T0 1.275 eps 0.1: period 2 x1 period 4 x15
+  fresh  L 6.75 D 11.726 R0 3.891 T0 1.721 eps 0.6: period 0 x2 period 23 x14
+  fresh  L 4.18 D 2.993 R0 1.530 T0 1.598 eps 1.0: period 0 x14 period 14 x2
+  fresh  L 4.43 D 2.630 R0 3.217 T0 0.754 eps 0.3: period 3 x6 period 4 x10
+  fresh  L 9.18 D 9.921 R0 4.377 T0 1.708 eps 0.3: period 0 x12 period 4 x4
+  fresh  L 6.39 D 7.232 R0 6.324 T0 0.969 eps 0.3: period 0 x12 period 2 x4
+  fresh  L 6.14 D 1.731 R0 1.391 T0 1.715 eps 0.6: period 0 x11 period 5 x5
+  fresh  L 3.90 D 6.696 R0 4.126 T0 0.950 eps 0.1: period 2 x10 period 3 x6
+  fresh  L 4.22 D 3.294 R0 1.503 T0 1.728 eps 0.1: period 0 x15 period 4 x1
+  fresh  L 3.87 D 4.979 R0 3.108 T0 0.994 eps 0.1: period 2 x15 period 6 x1
+  fresh  L 7.42 D 13.443 R0 4.649 T0 1.719 eps 0.1: period 3 x3 period 8 x13
+  fresh  L 7.42 D 13.443 R0 4.649 T0 1.719 eps 0.3: period 0 x11 period 5 x5
+  fresh  L 8.98 D 19.074 R0 7.903 T0 1.639 eps 0.3: period 0 x12 period 4 x4
+  fresh  L 4.05 D 17.820 R0 7.762 T0 1.074 eps 0.1: period 4 x5 period 8 x11
+  fresh  L 6.10 D 6.529 R0 4.201 T0 1.160 eps 0.3: period 0 x13 period 15 x3
+  fresh  L 4.68 D 2.919 R0 2.012 T0 1.209 eps 0.3: period 3 x1 period 6 x15

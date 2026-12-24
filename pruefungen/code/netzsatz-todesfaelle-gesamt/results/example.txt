@@ -1,0 +1,2 @@
+I1: 24 <= 15 False | I2: 16 <= 15 False
+leaving stage 1 by recovery or death: 2  leaving stage 2: 5/2  -> stage 1 slower: True | delta > gamma+dY: True

@@ -1,0 +1,6 @@
+sum zero: 0
+newborns: [0, 0, 0, 0]
+arrivals: [0, 0, 0, 0]
+T: -(alpha*delta*ea*mu + alpha*delta*ey*mu - alpha*delta*gamma - alpha*delta*mu + alpha*ea*gamma*mu + alpha*ea*mu**2 + alpha*ey*gamma*mu + alpha*ey*mu**2 - alpha*gamma*mu - alpha*mu**2 + delta*ea*gamma*mu + delta*ea*mu**2 + delta*ey*kappa*mu + delta*ey*mu**2 - delta*gamma*kappa - delta*gamma*mu - delta*kappa*mu - delta*mu**2 + ea*gamma*kappa*mu + ea*gamma*mu**2 + ea*kappa*mu**2 + ea*mu**3 + ey*gamma*kappa*mu + ey*gamma*mu**2 + ey*kappa*mu**2 + ey*mu**3 - gamma*kappa*mu - gamma*mu**2 - kappa*mu**2 - mu**3)/((delta + mu)*(gamma + mu)*(alpha + kappa + mu))
+births to x: 0
+control: True

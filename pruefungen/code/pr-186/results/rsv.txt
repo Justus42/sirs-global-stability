@@ -1,0 +1,17 @@
+smallest eps (steps 0.02, 8 starts) with a start that is not yearly, up to 1
+L  4.5 D 0.50:  R0 1.2 T0 1.10 0.16 (2 y)  R0 1.5 T0 0.70 never  R0 1.8 T0 0.55 never  R0 2.1 T0 0.47 never  R0 3.0 T0 0.35 never
+L  4.5 D 0.75:  R0 1.2 T0 1.35 0.10 (2 y)  R0 1.5 T0 0.85 0.24 (0 y)  R0 1.8 T0 0.68 never  R0 2.1 T0 0.58 never  R0 3.0 T0 0.43 never
+L  4.5 D 1.00:  R0 1.2 T0 1.56 0.06 (2 y)  R0 1.5 T0 0.99 0.14 (2 y)  R0 1.8 T0 0.78 0.30 (2 y)  R0 2.1 T0 0.67 never  R0 3.0 T0 0.49 never
+L  7.5 D 0.50:  R0 1.2 T0 1.42 0.20 (2 y)  R0 1.5 T0 0.90 never  R0 1.8 T0 0.71 never  R0 2.1 T0 0.61 never  R0 3.0 T0 0.45 never
+L  7.5 D 0.75:  R0 1.2 T0 1.74 0.12 (2 y)  R0 1.5 T0 1.10 0.26 (2 y)  R0 1.8 T0 0.87 never  R0 2.1 T0 0.74 never  R0 3.0 T0 0.55 never
+L  7.5 D 1.00:  R0 1.2 T0 2.01 0.10 (2 y)  R0 1.5 T0 1.27 0.16 (2 y)  R0 1.8 T0 1.01 0.30 (2 y)  R0 2.1 T0 0.86 never  R0 3.0 T0 0.64 never
+L 10.0 D 0.50:  R0 1.2 T0 1.64 0.28 (2 y)  R0 1.5 T0 1.04 never  R0 1.8 T0 0.82 never  R0 2.1 T0 0.70 never  R0 3.0 T0 0.52 never
+L 10.0 D 0.75:  R0 1.2 T0 2.01 0.20 (2 y)  R0 1.5 T0 1.27 0.28 (2 y)  R0 1.8 T0 1.01 never  R0 2.1 T0 0.86 never  R0 3.0 T0 0.64 never
+L 10.0 D 1.00:  R0 1.2 T0 2.33 0.26 (2 y)  R0 1.5 T0 1.47 0.18 (2 y)  R0 1.8 T0 1.16 0.32 (2 y)  R0 2.1 T0 0.99 never  R0 3.0 T0 0.74 never
+headline case, share of starts in the 5-year rhythm by size of the start (400 each)
+  infected 1e-12 to 1e-10: 18 of 400
+  infected 1e-10 to 1e-8: 38 of 400
+  infected 1e-8 to 1e-6: 38 of 400
+  infected 1e-6 to 1e-4: 45 of 400
+  infected 1e-4 to 1e-2: 33 of 400
+  infected 1e-2 to 1e0: 37 of 400

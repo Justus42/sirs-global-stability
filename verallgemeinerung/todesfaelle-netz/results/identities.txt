@@ -1,0 +1,31 @@
+3 a-equation, eta=0                                                        holds
+3 y-equation, eta=0                                                        holds
+3 z-equation, eta=0                                                        holds
+3 S-equation, eta=0                                                        holds
+3 S-equation with psi doubled, eta=0                                       FAILS (control, must fail)
+3 condition (B), eta=0                                                     holds
+3 a-equation, nu=0                                                         holds
+3 y-equation, nu=0                                                         holds
+3 z-equation, nu=0                                                         holds
+3 S-equation, nu=0                                                         holds
+3 S-equation with psi doubled, nu=0                                        FAILS (control, must fail)
+3 condition (B), nu=0                                                      holds
+5 E = E0 + mu K after scaling                                              holds
+5 scaled N                                                                 holds
+5 the same with K without its last term                                    FAILS (control, must fail)
+8a corner as A M/s + (M+G)/A + rest                                        holds
+8b mu = 1, z* = 0                                                          holds
+7 nu >= 1                                                                  holds
+7 M1                                                                       holds
+7 M2                                                                       holds
+7 M2 with a wrong sign                                                     FAILS (control, must fail)
+7 (i)                                                                      holds
+7 second branch                                                            holds
+7 theta form                                                               holds
+7e product                                                                 holds
+8a case 3, f = m/(1+m)                                                     holds
+8a case 3, f = 1 - 1/(2m)                                                  holds
+2b transfer function                                                       holds
+2b real part                                                               holds
+2b real part with a wrong sign                                             FAILS (control, must fail)
+all as expected: True

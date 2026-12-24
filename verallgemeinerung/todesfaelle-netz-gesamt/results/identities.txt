@@ -1,0 +1,12 @@
+4 shift, x-equation                                                holds
+4 shift, a-equation                                                holds
+4 shift, y-equation                                                holds
+4 shift, z-equation                                                holds
+4 shift without rescaling x                                        FAILS (control, must fail)
+4 sg * e0 = de + mu(1-p) + (1-p) dZ                                holds
+4 x0 of the Lean statement = sg * x0 without p                     holds
+5.2 G0 is a quotient of polynomials with positive coefficients     holds
+5.5 determinant                                                    holds
+5.3, 5.4 L' = (new infections) - cA a - cI y + lam L               holds
+5.3, 5.4 the same with lam forgotten                               FAILS (control, must fail)
+all as expected: True

@@ -1,0 +1,16 @@
+EveryStart.lean:86:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+EveryStart.lean:86:32: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EveryStart.lean:86:36: warning: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'NetworkSAIRS.every_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.no_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.not_infectious_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.infectious_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.two_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.two_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]

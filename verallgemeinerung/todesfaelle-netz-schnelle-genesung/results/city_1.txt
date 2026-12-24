@@ -1,0 +1,2 @@
+I left out: - | states 3083910 with vaccination 0 frozen part 14520 | violations 0 smallest value 3.5e-17 | wrong root order 0 filter defect 2e-10 | smallest positivity margin 4.4e-04 lower bound of U 9.2e-17 | derivative error 4e-07
+II left out: - | states 3069456 with vaccination 1260258 frozen part 0 | violations 0 smallest value 1.6e-17 | wrong root order 0 filter defect 2e-07 | smallest positivity margin 9.5e-06 lower bound of U -8.2e-16 | derivative error 1e-06

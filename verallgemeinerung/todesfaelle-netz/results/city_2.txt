@@ -1,0 +1,2 @@
+seed 2 theorem: 3287410 states, violated 0, smallest value/size 1.01e-07, Phi < 0: 0
+  gradient check: 221078 states, error relative to S/psi: median 5e-11, 99.9 % quantile 2e-05

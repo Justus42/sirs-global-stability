@@ -1,18 +1,20 @@
 # Checkliste für den Palomar-Eintrag zum Netzsatz
 
-Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut Koordinator endgültig: `everyNetworkTheorem`, ohne Bedingung an die Raten.
+Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `fatalTheorem` und `unconditionalTheorem` in `lean/SIRS/FatalNetwork/Main.lean`.
 
-## Zweite Fassung mit Todesfällen (lokal, noch nicht hochgeladen)
+## Zweite Fassung mit Todesfällen (maßgeblich)
 
-Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die zweite ist offen:
+Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die zweite gilt:
 
-- [ ] Pull Requests 196 (Beweis), 197 (Literatur), 198 (Prüfung) und 200 (Lesebericht zum Eintrag) auf `main`, die Texte verweisen darauf.
+- [x] Pull Requests 196 (Beweis), 197 (Literatur), 198 (Prüfung) und 200 (Lesebericht zum Eintrag) sind auf `main`, die Texte verweisen darauf.
 - [x] Lesebericht zum Eintrag verlinkt (`pruefungen/netzsatz-eintrag-fassung-2.md`). Er gilt für Commit 2ad28e4, danach nur „extra“ ergänzt und (C) als „lifelong immunity“ gekürzt.
 - [x] Luo u. a. 2021 im Volltext gelesen (Literaturthread), Wortlaut angepasst. Vor dem Hochladen mit dem freigegebenen Wortlaut in Eintrag 1 vergleichen.
 - [x] Muroya u. a. 2013 und 2014 sind enthalten: Modell und Annahmen vom Literaturthread am Volltext abgeglichen, in Lean hergeleitet (`Muroya.lean.txt`), auch die Gleichheit der R0 und der Fall R0 ≤ 1.
 - [x] Lesung von Titel und Abstract durch Gemini 4 Neon (high), 24.12.2026, eingearbeitet.
 - [x] Lesung von Titel und Abstract durch ChatGPT (Dot), 24.12.2026, verglichen mit `FatalNetwork/Statement.lean`, ohne Lean-Lauf. Zwei Präzisierungen, an Lean geprüft und eingearbeitet.
-- [ ] Freigabe von Titel und Abstract durch Justus.
+- [ ] Suche in fremden Lean-Repos kurz vor der Einreichung wiederholen.
+- [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
+- [x] Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Danach keine Änderung mehr ohne neue Freigabe.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 

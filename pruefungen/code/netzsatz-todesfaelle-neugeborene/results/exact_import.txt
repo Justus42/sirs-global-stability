@@ -1,0 +1,2 @@
+shift with h0 exact: True
+control, h instead of h0 (must be False): False

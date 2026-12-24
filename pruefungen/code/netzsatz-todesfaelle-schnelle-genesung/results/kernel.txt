@@ -1,0 +1,8 @@
+random 4000000 negative 0 min 1.2e-21
+control q=1: negative 19783
+random 4000000 negative 0 min 1.0e-24
+control M<s: negative 833600
+control q=1: negative 19505
+control M<s: negative 832154
+smallest K/min(1,dist^2) -8.580e-10 at log(beta,xi,s) [-1.89754133e+01  2.89643380e-04  2.51453413e-09] M/s 1.0000000001888845
+smallest K/min(1,dist^2) -1.358e-03 at log(beta,xi,s) [-1.85101832e+01  2.94105234e+01 -2.00583692e-02] M/s 1.0

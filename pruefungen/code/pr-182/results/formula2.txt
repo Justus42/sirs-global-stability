@@ -1,0 +1,32 @@
+== check of the report's latent example (tE = tI = 3.5 days, one stage each): half-life of the swinging mode, formula (2) in brackets
+R0=3.0 immunity 365 days, G=7.00 cv2=0.500: 205.2 (204.8)  194.8 (194.5)  185.3 (185.1)  176.7 (176.6)  171.8 (171.8)
+R0=8.2 immunity 1169 days, G=7.00 cv2=0.500: 254.9 (254.5)  237.8 (237.4)  222.7 (222.4)  209.4 (209.3)  202.2 (202.1)
+R0=8.2 immunity 7305 days, G=7.00 cv2=0.500: 1584.1 (1583.6)  1479.6 (1479.2)  1388.0 (1387.7)  1307.0 (1306.9)  1262.8 (1262.8)
+
+== error of (2) against the size of f*G and of (de, dv, nu)/omega; random models with several stages
+f*G in [0.000,0.003), max(de,dv,nu)/omega in [0.0,1e-01): n= 3970  exact/(2) from  0.994 to  1.001, no swinging mode: 0
+f*G in [0.000,0.003), max(de,dv,nu)/omega in [0.1,3e-01): n= 1570  exact/(2) from  0.929 to  1.008, no swinging mode: 0
+f*G in [0.000,0.003), max(de,dv,nu)/omega in [0.3,1e+00): n= 1083  exact/(2) from  0.449 to  1.083, no swinging mode: 0
+f*G in [0.000,0.003), max(de,dv,nu)/omega in [1.0,1e+09): n=  482  exact/(2) from  0.019 to 978.931, no swinging mode: 3
+f*G in [0.003,0.010), max(de,dv,nu)/omega in [0.0,1e-01): n= 1824  exact/(2) from  0.996 to  1.001, no swinging mode: 0
+f*G in [0.003,0.010), max(de,dv,nu)/omega in [0.1,3e-01): n=  855  exact/(2) from  0.941 to  1.008, no swinging mode: 0
+f*G in [0.003,0.010), max(de,dv,nu)/omega in [0.3,1e+00): n=  691  exact/(2) from  0.381 to  1.083, no swinging mode: 0
+f*G in [0.003,0.010), max(de,dv,nu)/omega in [1.0,1e+09): n=  424  exact/(2) from  0.017 to 83.814, no swinging mode: 1
+f*G in [0.010,0.030), max(de,dv,nu)/omega in [0.0,1e-01): n= 1252  exact/(2) from  0.995 to  1.000, no swinging mode: 0
+f*G in [0.010,0.030), max(de,dv,nu)/omega in [0.1,3e-01): n=  841  exact/(2) from  0.941 to  1.007, no swinging mode: 0
+f*G in [0.010,0.030), max(de,dv,nu)/omega in [0.3,1e+00): n=  707  exact/(2) from  0.464 to  1.061, no swinging mode: 0
+f*G in [0.010,0.030), max(de,dv,nu)/omega in [1.0,1e+09): n=  552  exact/(2) from  0.014 to 113.974, no swinging mode: 2
+f*G in [0.030,0.100), max(de,dv,nu)/omega in [0.0,1e-01): n=  844  exact/(2) from  0.988 to  1.000, no swinging mode: 0
+f*G in [0.030,0.100), max(de,dv,nu)/omega in [0.1,3e-01): n=  890  exact/(2) from  0.954 to  1.004, no swinging mode: 0
+f*G in [0.030,0.100), max(de,dv,nu)/omega in [0.3,1e+00): n=  710  exact/(2) from  0.416 to  1.050, no swinging mode: 0
+f*G in [0.030,0.100), max(de,dv,nu)/omega in [1.0,1e+09): n=  628  exact/(2) from  0.011 to 48.336, no swinging mode: 2
+f*G in [0.100,3.000), max(de,dv,nu)/omega in [0.0,1e-01): n=  489  exact/(2) from  0.942 to  1.000, no swinging mode: 0
+f*G in [0.100,3.000), max(de,dv,nu)/omega in [0.1,3e-01): n=  959  exact/(2) from  0.859 to  1.003, no swinging mode: 0
+f*G in [0.100,3.000), max(de,dv,nu)/omega in [0.3,1e+00): n=  701  exact/(2) from  0.407 to  1.006, no swinging mode: 0
+f*G in [0.100,3.000), max(de,dv,nu)/omega in [1.0,1e+09): n=  528  exact/(2) from  0.019 to 35.543, no swinging mode: 1
+
+== sharpness of the 'less than twofold' remark: R0=8.2, very long immunity, narrow generation interval; ratio of rates just below eradication / no vaccination
+cv2=0.867  rate(q=.9)/rate(0)=1.056  rate(q=.98)/rate(0)=1.061   2/(1+cv2)=1.071
+cv2=0.178  rate(q=.9)/rate(0)=1.509  rate(q=.98)/rate(0)=1.554   2/(1+cv2)=1.698
+cv2=0.019  rate(q=.9)/rate(0)=1.680  rate(q=.98)/rate(0)=1.741   2/(1+cv2)=1.962
+cv2=0.016  rate(q=.9)/rate(0)=1.685  rate(q=.98)/rate(0)=1.746   2/(1+cv2)=1.969

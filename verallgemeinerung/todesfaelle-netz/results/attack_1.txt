@@ -1,0 +1,7 @@
+place 1, n = 0.3: theorem 2.1e+03, control jump -0.199
+place 1, n = 1.0: theorem 626, control jump -0.129
+place 1, n = 5.0: theorem 121, control jump -0.0415
+place 2, nu = 0.1: theorem 0.00154/l, control old -0.477/l
+place 2, nu = 0.5: theorem 0.00514/l, control old -0.47/l
+place 2, nu = 1.0: theorem 0.0101/l, control old -0.461/l
+seed 1 theorem: smallest values 3.8e-04 3.8e-04 3.8e-04 3.8e-04

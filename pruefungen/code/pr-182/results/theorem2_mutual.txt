@@ -1,0 +1,15 @@
+== mutual: 6000 random nets with 2 to 7 cities, then local search from the 6 worst (claim: ratio rate/bound >= 1 for mutual contacts and nu <= ga)
+swinging modes                         nets 4332, below 1: 0, smallest random 1.0003, after local search 1.00000
+all modes, every city swinging alone   nets 1389, below 1: 0, smallest random 1.0003, after local search 1.00000
+
+== is nu <= ga needed?  two cities, mutual contacts, simple numbers
+ratio 0.0805  W=[[1.5, 22.0], [22.0, 5.2]] ga=[0.3 0.1] de=[0.4 0.7] nu=[0.2 2.6]  f=[19.6361 16.8502] eigenvalues [-19.8731+0.j     -19.4688+0.j      -0.7025-0.0039j  -0.7025+0.0039j]
+
+== mutual contacts, slower than every city alone at the same f?  explicit example, every city alone swinging
+ratio to slowest city 0.7660 with W=[[0.0069, 7.932], [1088.0928, 1.6318]] ga=[14.0919 13.951 ] de=[0.5963 0.0117]
+rounded: [[0.007, 7.932], [1088.093, 1.632]] [14.092 13.951] [0.596 0.012] f [0.0067 0.51  ] single-city rates [0.3013 0.261 ] eigenvalues [-28.1285+0.j      -0.5951+0.j      -0.1998-1.8904j  -0.1998+1.8904j]
+fixed example W=[[.011,1.359],[10.266,.066]] ga=(.615,.584) de=(.159,.004): f [0.0091 0.1428], single-city rates [0.0841 0.0734], both swing alone: [True, True], eigenvalues [-1.2266+0.j     -0.1586+0.j     -0.0584-0.2031j -0.0584+0.2031j]
+
+== ring of 80, ga=1, de=.01, R0=1.05
+one-way 0.761
+mutual 1.000

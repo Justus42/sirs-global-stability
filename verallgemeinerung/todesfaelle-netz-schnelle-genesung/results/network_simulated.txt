@@ -1,0 +1,1 @@
+simulated 80 largest relative distance from the equilibrium at the end 4.8e-10

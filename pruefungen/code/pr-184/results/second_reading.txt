@@ -1,0 +1,12 @@
+1. deaths in the first stage 2 %, second stage 1000 x, immunity 10 x as long as the first stage
+   point printed by the report's first version (head 7dbb044, there 1.005381): own response 1.00541
+   ring of 200 cities, exact rational rates {'p': '1/50', 'al': '121/1000000', 'mu': '3/500000', 'dl': '1/10', 'ga': '1/1000', 'F': '8/3125'}: wave numbers k = 1..199 with a growing mode: [2, 3, 4, 5, 195, 196, 197, 198]
+   all signs decided there: True; fastest: k = 3, eigenvalue [5.0245e-6 +/- 1.12e-11] + [0.00011407 +/- 1.99e-9]j
+   the same from the 4x4 matrix in floating point: (5.0245099719595695e-06+0.00011406801167489694j)
+   control, same rates without deaths in the first stage: growing modes 0
+2. model I, R0 = 3, vaccination .1: years until infected stay within 5 %
+   COVID-19 0.31 %    start 1 %: 87.3 (without deaths 2.9)   start 1 per million: 83.2 (3.0)
+   COVID-19 age 90    start 1 %: 25.2 (without deaths 2.9)   start 1 per million: 25.2 (3.0)
+   cholera treated    start 1 %: 78.4 (without deaths 2.9)   start 1 per million: 73.2 (2.7)
+   cholera untreated  start 1 %: 36.4 (without deaths 2.9)   start 1 per million: 36.3 (2.7)
+   typhoid-like       start 1 %: 127.1 (without deaths 35.7)   start 1 per million: 141.0 (52.2)

@@ -1,0 +1,9 @@
+known example: score -0.4111, expected (0.984-2.359)/(0.984+2.359) = -0.4113
+D    seed 33 curves 10590 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -9.834e-05 (finer time grid -9.855e-05)
+D    seed 31 curves 10563 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -1.669e-04 (finer time grid -1.671e-04)
+ctl  seed 1 curves 8400 negative in screening 99 | optimised runs ending negative 12 of 12 | smallest score -9.771e-01 (finer time grid -9.771e-01)
+D    seed 32 curves 10416 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -7.108e-04 (finer time grid -7.108e-04)
+open seed 42 curves 4085 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -5.005e-04 (finer time grid -5.018e-04)
+D    seed 34 curves 10507 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -9.950e-04 (finer time grid -9.990e-04)
+D    seed 35 curves 10597 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -6.973e-05 (finer time grid -6.974e-05)
+open seed 41 curves 4183 negative in screening 0 | optimised runs ending negative 0 of 12 | smallest score -3.157e-05 (finer time grid -3.157e-05)
