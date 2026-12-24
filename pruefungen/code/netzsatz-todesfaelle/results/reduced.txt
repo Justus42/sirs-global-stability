@@ -1,0 +1,15 @@
+reduced seed 1 theorem: 2248092 points, violated 0, smallest random 3.83e-05, after descent 1.22e-06
+   at [-7.688e-06 -5.269e-01 -1.732e-07 -7.000e+00 -9.000e+00 -1.200e+01
+ -7.444e-01  2.155e+01 -1.104e+01]
+reduced seed 2 theorem: 2247261 points, violated 0, smallest random 2.74e-05, after descent 1.23e-06
+   at [-5.238e-05 -5.269e-01  4.328e-05 -7.000e+00 -8.999e+00 -1.200e+01
+  1.303e+01  2.086e+01 -1.352e+01]
+reduced seed 3 theorem: 2247706 points, violated 0, smallest random 3.67e-05, after descent 1.22e-06
+   at [-3.628e-07 -5.269e-01 -7.562e-07 -7.000e+00 -9.000e+00 -1.200e+01
+ -1.284e-01  2.198e+01 -1.334e+01]
+reduced seed 1 old: 2247757 points, violated 150, smallest random -2.44e+02, after descent -4.53e+02
+   at [ 6.930e-01  3.667e+00 -1.479e-05  7.680e+00 -2.887e+00 -1.200e+01
+  8.842e+00  1.185e+01 -3.257e-01]
+reduced seed 1 jump: 2269249 points, violated 37, smallest random -6.65e+00, after descent -1.86e+01
+   at [ 6.931e-01 -1.079e-02  8.805e-04  1.063e+01 -6.117e+00  1.373e+01
+  2.630e+01  1.560e+01 -3.125e+00]

@@ -1,0 +1,14 @@
+city seed 1 theorem: 2457175 states, violated 0, smallest excess/size 4.75e-09
+   at {'s': '1', 'ze': '1', 'A': '1', 'T': '-0.822', 'l': '0.919', 'n': '0', 'zs': '0.00925', 'psi': '0.647', 'mu': '0.0256', 'k1': '0.0267', 'N': '1'}
+city seed 2 theorem: 2458828 states, violated 0, smallest excess/size 3.16e-09
+   at {'s': '1', 'ze': '1', 'A': '1', 'T': '-0.993', 'l': '2.26', 'n': '0', 'zs': '2.63e-05', 'psi': '0.385', 'mu': '0.00953', 'k1': '0.99', 'N': '1'}
+city seed 3 theorem: 2460065 states, violated 0, smallest excess/size 1.17e-09
+   at {'s': '1', 'ze': '1', 'A': '1', 'T': '4.89', 'l': '1.04', 'n': '0', 'zs': '0.039', 'psi': '0.000266', 'mu': '0.0212', 'k1': '0.473', 'N': '1'}
+city seed 4 theorem: 2460857 states, violated 0, smallest excess/size 8.04e-09
+   at {'s': '1', 'ze': '1', 'A': '1', 'T': '-1.66e-12', 'l': '8.02e+03', 'n': '0', 'zs': '0.675', 'psi': '0.0325', 'mu': '7.6e-08', 'k1': '1.03e-06', 'N': '0.635'}
+city seed 1 half: 2380885 states, violated 3999, smallest excess/size -7.22e+01
+   at {'s': '9.97', 'ze': '384', 'A': '1', 'T': '-0.0261', 'l': '0.0143', 'n': '0', 'zs': '0.000133', 'psi': '0.166', 'mu': '0.0488', 'k1': '0.0105', 'N': '0.825'}
+city seed 1 noL: 2468200 states, violated 19611, smallest excess/size -6.32e+03
+   at {'s': '1', 'ze': '3.27', 'A': '0.536', 'T': '-1', 'l': '1.56', 'n': '0', 'zs': '9.27e-05', 'psi': '0.902', 'mu': '0.447', 'k1': '0.553', 'N': '0.994'}
+city seed 1 badB: 191108 states, violated 1444, smallest excess/size -4.30e+01
+   at {'s': '1.34', 'ze': '4.83', 'A': '1', 'T': '331', 'l': '0.613', 'n': '0', 'zs': '0.00122', 'psi': '0.516', 'mu': '2.79e-05', 'k1': '0', 'N': '0.789'}

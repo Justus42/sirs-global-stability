@@ -1,0 +1,3 @@
+P: True  G0: True
+Re P formula: True   B0 r - de al has only positive terms: al*nu + de*ka + ka*nu
+closed seed 1: R0>1: 1191 mixed networks, elsewhere at the end 0; R0<1: 205, elsewhere 0; stopped 0; largest Re(eigenvalue)/slowest rate -4.6e-02 in 1396

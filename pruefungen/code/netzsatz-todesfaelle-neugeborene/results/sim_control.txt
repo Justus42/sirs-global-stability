@@ -1,0 +1,1 @@
+seed 1 control: R0>1: 2152 networks, elsewhere at the end 2152; R0<1: 0, elsewhere 0; starts below z_m 2033, with p=1 842, (B) with eta>0 and p>0 759, skipped 0, stopped by the time limit 0, not finite 0
