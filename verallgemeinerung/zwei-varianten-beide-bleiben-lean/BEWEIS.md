@@ -1,6 +1,6 @@
 # Beide Varianten bleiben, wie es in Lean steht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen, die Befunde betrafen nur den Text. Die GitHub-Prüfungen und das Lesen des Beweises stehen noch aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet, Chen und Wu 2026 (10.1007/s00285-026-02397-z) ist ungelesen.
+Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat die Aussage vorab gelesen. Die Befunde betrafen den Text und eine Lücke im Handbeweis, die in Lean geschlossen ist (Abschnitt 4). Auch der Beweis ist von einer anderen Sitzung gelesen, ohne Befund an Beweis und Lean-Aussage (`pruefungen/pr-230.md`). Die GitHub-Prüfungen stehen noch aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet, Chen und Wu 2026 (10.1007/s00285-026-02397-z) ist ungelesen.
 
 Grundlage: Sätze 1 und 2 in `../zwei-varianten-beide-bleiben/HERLEITUNGEN.md`, gegengelesen in `pruefungen/pr-218.md`.
 
@@ -14,9 +14,11 @@ Aussagen: `PersistenceStatement` und `ThreeCityPersistence` in `lean/SIRS/TwoVar
 > 1. Zu jedem zulässigen Start gibt es für alle t ≥ 0 genau eine Lösung, und sie bleibt zulässig.
 > 2. Es gibt genau ein Gleichgewicht e1 nur mit Variante 1. Jeder zulässige Verlauf, der mit Variante 1 und ohne Infizierte mit Variante 2 startet, läuft dorthin. Unter den Zuständen ohne Infizierte mit Variante 2 ist e1 stabil. Am Anfang dürfen noch Menschen von früher gegen Variante 2 immun sein. Ebenso e2 mit vertauschten Rollen.
 > 3. Ist die Eindringzahl einer Variante im Gleichgewicht der anderen größer als 1, dann kann sie dort eindringen.
-> 4. **Kann jede Variante in das Gleichgewicht der anderen eindringen, dann bleiben beide:** Es gibt eine Zahl η > 0, die von den Raten abhängt, aber nicht vom Verlauf. Zu jedem zulässigen Verlauf, bei dem am Anfang für jede Variante in mindestens einer Stadt jemand infiziert ist (Immune allein zählen nicht), gibt es eine Zeit T, ab der in jeder Stadt alle fünf Anteile (Empfängliche, Infizierte mit 1 und mit 2, Immune nach 1 und nach 2) mindestens η sind. Bei einer einzigen Stadt ist dieser Punkt leer, denn dort ist das Produkt der beiden Eindringzahlen 1.
+> 4. **Kann jede Variante in das Gleichgewicht der anderen eindringen, dann bleiben beide:** Es gibt eine Zahl η > 0, die von den Raten abhängt, aber nicht vom Verlauf. Zu jedem zulässigen Verlauf, bei dem am Anfang für jede Variante in mindestens einer Stadt jemand infiziert ist (Immune allein zählen nicht), gibt es eine Zeit T, ab der in jeder Stadt alle fünf Anteile (Empfängliche, Infizierte mit 1 und mit 2, Immune nach 1 und nach 2) mindestens η sind.
 >
 > **`threeCityPersistence`.** Im Drei-Städte-Beispiel bleiben beide Varianten in diesem Sinn, ohne weitere Voraussetzung.
+
+Bei einer einzigen Stadt sagt Punkt 4 nichts, denn dort ist das Produkt der beiden Eindringzahlen 1 (von Hand gerechnet, nicht in Lean).
 
 „Eindringen“ ist wie bisher definiert (`Invades₁`, `Invades₂`): Solange der Verlauf nahe am Gleichgewicht ist, wächst die gewichtete Zahl der Infizierten mindestens exponentiell.
 
