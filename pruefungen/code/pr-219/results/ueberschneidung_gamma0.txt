@@ -1,0 +1,2 @@
+nobody recovers {'ka': 10000.0, 'al': 1e-05, 'ga': 0.0} ; first inequality: False  second: False  gamma > 0: False
+   T 0.38570744  residual 1.5e-09  infected / equilibrium in M 0.0215 .. 1.5413

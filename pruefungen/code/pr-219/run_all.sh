@@ -10,4 +10,5 @@ $P stadt.py 2 2000 > results/stadt_2.txt & for c in noS nofilter badF; do $P sta
 for s in 1 2 3 4; do $P netze.py $s 40 > results/netze_$s.txt & done; wait
 export OPENBLAS_NUM_THREADS=4
 $P beispiel.py $A/net.json "$WAVE" > results/beispiel.txt && $P roh.py $A/net.json > results/roh.txt
+export OPENBLAS_NUM_THREADS=1; for c in 10000 10001 10100 gamma0; do $P ueberschneidung.py $A/net.json wave600.npz $c > results/ueberschneidung_$c.txt & done; wait; export OPENBLAS_NUM_THREADS=4
 $P grenz.py $Z/wave_start.npy > results/grenz.txt
