@@ -7,7 +7,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die zweite ist offen:
 
 - [ ] Pull Requests 196 (Beweis), 197 (Literatur), 198 (Prüfung) und 200 (Lesebericht zum Eintrag) auf `main`, die Texte verweisen darauf.
-- [x] Lesebericht zum Eintrag verlinkt (`pruefungen/netzsatz-eintrag-fassung-2.md`). Er gilt für Commit be1a39e, danach nur „as here“ im Abstract ergänzt.
+- [x] Lesebericht zum Eintrag verlinkt (`pruefungen/netzsatz-eintrag-fassung-2.md`). Er gilt für Commit 2ad28e4, danach nur „extra“ ergänzt und (C) als „lifelong immunity“ gekürzt.
 - [x] Luo u. a. 2021 im Volltext gelesen (Literaturthread), Wortlaut angepasst. Vor dem Hochladen mit dem freigegebenen Wortlaut in Eintrag 1 vergleichen.
 - [x] Muroya u. a. 2013 und 2014 sind enthalten: Modell und Annahmen vom Literaturthread am Volltext abgeglichen, in Lean hergeleitet (`Muroya.lean.txt`), auch die Gleichheit der R0 und der Fall R0 ≤ 1.
 - [x] Lesung von Titel und Abstract durch Gemini 4 Neon (high), 24.12.2026, eingearbeitet.
