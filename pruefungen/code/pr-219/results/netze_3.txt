@@ -1,0 +1,1 @@
+networks 40 cities {'eta': 48, 'F': 29, 'gamma0': 31} runs not at the equilibrium: 0 largest relative distance 9.5e-14

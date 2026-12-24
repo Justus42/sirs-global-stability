@@ -1,0 +1,10 @@
+exact: tube 2.0500742875051e-07 < 2.5e-07 True ; ball into itself: 3.7103501836e-08 < 5e-08 True
+exact: distance factor 4.1001385750102 < 5 True ; contraction factor 0.69887003672 < 1 True
+b = 1e-06: slow wave, residual 2e-15, T 0.999621, size of M 0.0820 .. 1.5072, norm of the inverse 13857, R0 53.4
+b = 1e-05: slow wave, residual 2e-15, T 0.994502, size of M 0.0807 .. 1.5076, norm of the inverse 17827, R0 16.9
+   full model, K = 10000: residual 5e-09, T 0.994586, infected in M 0.0807 .. 1.5077, x: True
+   full model, K = 1e+06: residual 7e-10, T 0.994585, infected in M 0.0807 .. 1.5076, x: True
+b = 1.5e-05: slow wave, residual 2e-15, T 0.991017, size of M 0.0798 .. 1.5080, norm of the inverse 22339, R0 13.8
+b = 2e-05: slow wave, residual 9e-14, T 0.985893, size of M 0.0786 .. 1.5087, norm of the inverse 36294, R0 12
+   full model, K = 10000: residual 1e-07, T 0.985859, infected in M 0.0786 .. 1.5088, x: True
+   full model, K = 1e+06: residual 4e-11, T 0.985890, infected in M 0.0786 .. 1.5087, x: True

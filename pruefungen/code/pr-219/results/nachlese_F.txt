@@ -1,0 +1,1 @@
+section 5: 20000 cities with (M), (I2+), not (I1); violations 0; smallest P2/P1 1.000000

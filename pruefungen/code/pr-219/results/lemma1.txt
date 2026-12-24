@@ -1,0 +1,1 @@
+{'M': 4000, 'notM': 2206, 'simple': 1003} ; violations: 0 ; control: outside (M) a new rate is negative (or alpha~ <= 0) in 2206 of 2206

@@ -1,0 +1,25 @@
+exact: all rates >= 0 True ; alpha, gamma+mu, delta+mu > 0 True
+exact: M violates (A): True  (C): True  (B), needs nu = 0 or eta = 0: True ; C satisfies (C): True
+exact: f1 between 56.6 and 56.7: True ; l1 < 0.00101: True ; so (M) fails; (I1) holds: True
+exact: R0^2 = 10437.894811254626  R0 = 102.16601593120203  R0 > 1: True
+equilibrium: pressure on M 2.99941e+06, on C 0.0103798, size of M 0.000498925
+  slow model: residual 3.9e-03  T 0.385872009
+  slow model: residual 8.8e-06  T 0.385872369
+  slow model: residual 2.1e-10  T 0.385873958
+  slow model: residual 2.7e-15  T 0.385873958
+slow model: multipliers of one step (moved back by one pair), largest: [ 1.03239+0.j       1.     +0.j       0.99898-0.01749j  0.99898+0.01749j
+ -0.99803+0.j      -0.99781+0.02088j]  |A| = 2461
+  full model: largest relative difference to the moved start 2.8e-03  T 0.385873958
+  full model: largest relative difference to the moved start 2.3e-03  T 0.385871842
+  full model: largest relative difference to the moved start 2.3e-05  T 0.385870776
+  full model: largest relative difference to the moved start 1.6e-05  T 0.385871799
+  full model: largest relative difference to the moved start 3.9e-07  T 0.385871831
+  full model: largest relative difference to the moved start 1.5e-07  T 0.385871817
+  full model: largest relative difference to the moved start 5.8e-09  T 0.385871816
+  full model: largest relative difference to the moved start 1.4e-09  T 0.385871816
+  full model: largest relative difference to the moved start 6.5e-11  T 0.385871816
+tolerance 1e-10: T 0.3858718165, start changes by 0.0e+00, residual 6.5e-11
+  full model: largest relative difference to the moved start 6.3e-11  T 0.385871816
+tolerance 1e-11: T 0.3858718165, start changes by 0.0e+00, residual 6.3e-11
+infected / equilibrium in M: 0.0215 .. 1.5414  size 0.0249 .. 1.5395 seconds 7
+author's wave: infected 0.0215 .. 1.5414

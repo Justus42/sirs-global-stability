@@ -1,0 +1,2 @@
+kappa as given {'ka': 10100.0, 'al': 1.0, 'ga': 10000.0} ; first inequality: False  second: False  gamma > 0: True
+   T 0.38577476  residual 1.5e-09  infected / equilibrium in M 0.0218 .. 1.5420
