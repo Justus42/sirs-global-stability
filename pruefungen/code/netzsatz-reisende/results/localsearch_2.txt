@@ -1,0 +1,1 @@
+2 cities, 54810 networks, largest Re/|lambda| = -6.64e-02

@@ -1,0 +1,20 @@
+G, eta=0 True
+G, nu=0 True
+G1 True
+G0 True
+weights True
+xi True
+M0-s True
+xi' True
+M0' True
+beta >= 1 True
+beta <= 1 True
+M'  True
+S'  True
+A, elimination True
+A, partial fractions True
+identity (8) True
+1/s-1/s1 True
+P True
+Theta True
+control, must be False: False

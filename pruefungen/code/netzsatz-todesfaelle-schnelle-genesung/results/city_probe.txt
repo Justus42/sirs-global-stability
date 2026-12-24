@@ -1,0 +1,17 @@
+vacc    -    cities 150 (I: 0) states 503996 frozen 0 | violations 0 smallest 7.4e-17 | wrong order 0 | margin 4.4e-04 | lower bound U 1.0e-18 | smallest s 3e-13 e 9e-15
+edgeI   -    cities 150 (I: 150) states 503972 frozen 1953 | violations 0 smallest -1.1e-17 | wrong order 0 | margin 4.1e-04 | lower bound U 5.0e-16 | smallest s 1e-13 e 1e-14
+I       -    cities 150 (I: 150) states 503976 frozen 1955 | violations 0 smallest 4.1e-17 | wrong order 0 | margin 5.1e-04 | lower bound U 3.1e-15 | smallest s 1e-13 e 5e-17
+II      -    cities 150 (I: 0) states 503980 frozen 0 | violations 0 smallest 6.0e-16 | wrong order 0 | margin 1.5e-04 | lower bound U -2.4e-18 | smallest s 3e-13 e 2e-14
+coal12  -    cities 150 (I: 108) states 503980 frozen 1374 | violations 10 smallest -1.0e+00 | wrong order 0 | margin 1.6e-03 | lower bound U -2.7e-18 | smallest s 2e-13 e 2e-15
+edgeII  -    cities 150 (I: 0) states 503988 frozen 0 | violations 0 smallest 1.3e-18 | wrong order 0 | margin 1.6e-04 | lower bound U -6.7e-18 | smallest s 1e-13 e 3e-14
+deadly  -    cities 150 (I: 17) states 503992 frozen 379 | violations 0 smallest 6.1e-17 | wrong order 0 | margin 1.8e-04 | lower bound U -2.2e-18 | smallest s 1e-13 e 3e-17
+coal23  -    cities 150 (I: 37) states 503984 frozen 405 | violations 0 smallest 8.4e-18 | wrong order 0 | margin 2.7e-04 | lower bound U -3.0e-18 | smallest s 1e-13 e 3e-14
+mu0     -    cities 150 (I: 78) states 503968 frozen 1769 | violations 11 smallest -2.7e-02 | wrong order 0 | margin 3.4e-09 | lower bound U -2.4e-16 | smallest s 1e-13 e 5e-15
+many    -    cities 150 (I: 70) states 504000 frozen 31 | violations 0 smallest -2.2e-17 | wrong order 0 | margin 2.5e-08 | lower bound U -1.3e-09 | smallest s 2e-12 e 3e-15
+few     -    cities 150 (I: 68) states 503964 frozen 294 | violations 644 smallest -1.0e+00 | wrong order 0 | margin 3.2e-03 | lower bound U -3.7e-17 | smallest s 1e-13 e 4e-10
+I       P    cities 150 (I: 150) states 503992 frozen 1615 | violations 19042 smallest -9.1e-01 | wrong order 0 | margin 1.9e-03 | lower bound U -8.4e-14 | smallest s 2e-13 e 7e-14
+I       H    cities 150 (I: 150) states 503992 frozen 1615 | violations 63512 smallest -9.9e-01 | wrong order 0 | margin 1.9e-03 | lower bound U -1.2e-18 | smallest s 2e-13 e 7e-14
+I       vp   cities 150 (I: 150) states 503992 frozen 27366 | violations 11317 smallest -2.9e-01 | wrong order 0 | margin 1.9e-03 | lower bound U -7.5e-14 | smallest s 2e-13 e 7e-14
+II      M    cities 150 (I: 0) states 503980 frozen 0 | violations 2680 smallest -8.1e-01 | wrong order 0 | margin 1.8e-04 | lower bound U -1.0e-16 | smallest s 2e-13 e 8e-16
+II      q    cities 150 (I: 0) states 503980 frozen 0 | violations 2421 smallest -1.0e+00 | wrong order 0 | margin 1.8e-04 | lower bound U -2.1e-12 | smallest s 2e-13 e 8e-16
+vacc    imp  cities 150 (I: 0) states 503988 frozen 0 | violations 16398 smallest -9.1e-01 | wrong order 0 | margin 7.1e-05 | lower bound U -1.4e-18 | smallest s 1e-13 e 5e-18

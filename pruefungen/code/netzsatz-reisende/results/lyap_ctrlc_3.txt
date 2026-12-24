@@ -1,0 +1,1 @@
+ctrlc: networks with V' > 0: 29 of 400, states 750670, largest V'/scale 9.7e-01, cities delta=0 / kappa<=gamma / kappa>gamma: [79, 572, 288]

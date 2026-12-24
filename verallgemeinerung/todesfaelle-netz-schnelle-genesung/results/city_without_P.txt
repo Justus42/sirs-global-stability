@@ -1,0 +1,2 @@
+I left out: ('P',) | states 1477470 with vaccination 0 frozen part 7152 | violations 101859 smallest value -8.5e-01 | wrong root order 0 filter defect 1e-09 | smallest positivity margin 4.4e-04 lower bound of U 1.8e-14 | derivative error 4e-07
+II left out: ('P',) | states 1470768 with vaccination 619824 frozen part 0 | violations 0 smallest value 2.5e-17 | wrong root order 0 filter defect 2e-07 | smallest positivity margin 1.1e-04 lower bound of U -8.3e-17 | derivative error 6e-08

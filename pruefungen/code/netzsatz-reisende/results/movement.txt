@@ -1,0 +1,4 @@
+root counter: self test passed
+control, 5 equal cities: root 0.00000000 + 0.00000000 i, error < 1e-150, certainly unstable: False; roots with Re>0 / Re<0 (exact): 0 / 14; beta [2.6493, 2.6493, 2.6493, 2.6493, 2.6493]
+5 cities: root 0.00072192 + 0.03365737 i, error < 1e-59, certainly unstable: True; roots with Re>0 / Re<0 (exact): 2 / 12; beta [0.0164, 3.0305, 2.9026, 2.741, 1.1735]
+20 cities: root 0.0099528225 + 0.046619015 i, certainly unstable: True

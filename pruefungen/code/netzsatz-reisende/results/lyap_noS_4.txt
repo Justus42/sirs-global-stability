@@ -1,0 +1,1 @@
+noS: networks with V' > 0: 120 of 400, states 762791, largest V'/scale 1.0e+00, cities delta=0 / kappa<=gamma / kappa>gamma: [76, 593, 288]

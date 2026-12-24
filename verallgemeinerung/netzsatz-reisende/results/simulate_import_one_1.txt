@@ -1,0 +1,1 @@
+networks 60 different limits 0 worst 3.362810030438368e-11 needed 16 times as long 1 control h=0, different limits 17

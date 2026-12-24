@@ -1,0 +1,1 @@
+noU | networks 700 mixed 438 states 420000 | networks with V' > 0: 253 states 3796 smallest -V' -3.7e-01 smallest V 2.1e-12

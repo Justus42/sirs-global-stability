@@ -1,0 +1,1 @@
+closed seed 2: R0>1: 1130 mixed networks, elsewhere at the end 0; R0<1: 200, elsewhere 0; stopped 0; largest Re(eigenvalue)/slowest rate -4.1e-02 in 1330

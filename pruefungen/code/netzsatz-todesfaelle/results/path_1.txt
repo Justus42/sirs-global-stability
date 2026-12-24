@@ -1,0 +1,1 @@
+sim seed 1: 200 networks, needed a longer run: 0, not at equilibrium: 0, stopped by the time limit or the solver 0, largest distance 2.7e-05; V computed along 200 paths, rising on 0
