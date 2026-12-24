@@ -1,6 +1,6 @@
 # Netzsatz mit Todesfällen durch die Krankheit
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Berichtigt am 24.12.2026 (Liste in Abschnitt 13). Beweis von Hand, nicht in Lean, noch von niemandem geprüft, auch von keinem Mathematiker. Neuheit: **unbekannt**, hier nicht gesucht.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Berichtigt am 24.12.2026 (Liste in Abschnitt 13). Beweis von Hand, nicht in Lean. Von einer unabhängigen KI-Sitzung nachgeleitet und nachgerechnet (Bericht `pruefungen/netzsatz-todesfaelle.md`), von keinem Mathematiker geprüft. Neuheit: **unbekannt**, hier nicht gesucht.
 Vorgänger: **[R]** = `verallgemeinerung/impfung-netz-alle-raten/SATZ.md`, **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184, Abschnitt 4 dort, Prüfung in Pull Request 187).
 
 ## 1. Antwort
@@ -37,11 +37,11 @@ Voraussetzungen: Λ, μ, α, γ > 0 in jeder Stadt, alle übrigen Raten ≥ 0, W
 
 > **Satz.** Sei R0 > 1, und jede Stadt erfülle (A), (B) oder (C). Dann läuft jeder Verlauf, der mit Infizierten startet, in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
 >
-> **Bei R0 ≤ 1** stirbt die Infektion aus, wenn in jeder Stadt ν = 0 oder η = 0 ist. (A), (B), (C) werden dafür nicht gebraucht.
+> **Bei R0 ≤ 1** stirbt die Infektion aus, wenn in jeder Stadt ν = 0, η = 0 oder δ = 0 ist. Das umfasst alle Städte nach (A), (B) und (C). Die Ungleichung in (B) wird dafür nicht gebraucht.
 
 **„Mit Infizierten“** heißt: Irgendwo ist a_i > 0, oder es ist y_i > 0 in einer Stadt i, deren zweites Stadium irgendwo ansteckt (W^I_ki > 0 für ein k). Bloß irgendwo y_i > 0 reicht nicht: Steckt das zweite Stadium niemanden an und ist überall a_i = 0, dann bleibt a = 0, und die Infektion stirbt aus.
 
-**Aus [E] übernommen:** Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infizierten, und es ist für alle Raten lokal asymptotisch stabil (Aussage L). R0 ≤ 1 ist Aussage A dort für η = 0 samt dem letzten Satz dort: Auf Dauer ist x_i höchstens so groß wie ohne Infektion, für η = 0 wegen der Rechnung dort, für ν = 0 wegen x ≤ N ≤ Λ/μ im Grenzwert.
+**Aus [E] übernommen:** Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infizierten, und es ist für alle Raten lokal asymptotisch stabil (Aussage L). R0 ≤ 1 ist Aussage A dort für η = 0 samt dem letzten Satz dort: Auf Dauer ist x_i höchstens so groß wie ohne Infektion, für η = 0 wegen der Rechnung dort, für ν = 0 wegen x ≤ x + a + y + z ≤ Λ/μ im Grenzwert, für δ = 0 wegen x' ≤ Λ − (μ + ν)x.
 Zu zeigen ist hier nur, dass jeder Verlauf dem Gleichgewicht beliebig nahe kommt.
 
 `*` ist das Gleichgewicht mit Infizierten, und h(q) = q − 1 − ln q ≥ 0.
@@ -503,14 +503,15 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 
 ## 12. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis gelesen.** Am heikelsten: Lemma 3 (die Umskalierung), der Schluss „linear in μ, also genügen die Enden“ samt (9), 8a Fall 3 und Fall 5 und 7d (ii).
+1. **Kein Mathematiker hat den Beweis gelesen**, nur eine weitere KI-Sitzung. Am heikelsten: Lemma 3 (die Umskalierung), der Schluss „linear in μ, also genügen die Enden“ samt (9), 8a Fall 3 und Fall 5 und 7d (ii).
 2. Der Satz stützt sich für (A) auf [R] und [K] und für Eindeutigkeit, lokale Stabilität und R0 ≤ 1 auf [E]. [E] ist noch nicht auf `main`, und die dort zuletzt ergänzten Textstellen sind noch nicht nachgelesen.
 3. In `network.py` ist V' nur für Städte mit (B) und (C) gerechnet. Netze mit Städten nach (A) sind nur simuliert.
 
 ## 13. Berichtigungen
 
-24.12.2026, nach Hinweisen des unabhängigen Lesers. An den Abschnitten 3 bis 7 ist nichts geändert.
+24.12.2026, nach Hinweisen des unabhängigen Lesers. An den Abschnitten 3 bis 7 ist nichts geändert. Der Prüfbericht bezieht sich auf die Fassung vor dem letzten Punkt der Liste.
 
 - **Abschnitt 2 (Aussage):** „Mit Infizierten“ war zu weit gefasst (irgendwo y_i > 0). Gegenbeispiel dazu: eine Stadt, W^I = 0, W^A = 6, Λ = μ = α = κ = γ = δ = d_y = 1, ν = d_a = η = 0. Dann gilt (B), R0 = 2, und der Start (x, a, y, z) = (1, 0, 1, 0) stirbt aus.
 - **Abschnitt 9, Punkte 2 und 3:** Gewichte der y_i dürfen null sein, Schluss auf a_i > 0 entsprechend ausgeschrieben. **Punkte 4 und 5:** Hinweis auf [N] für Städte, deren U von der Vergangenheit abhängt.
 - **Abschnitt 8:** ζ = 1 erwähnt, zwei gerundete Tabellenwerte berichtigt.
+- **Abschnitt 2, R0 ≤ 1:** Städte mit δ = 0 ergänzt. Kopf und Abschnitt 12: Hinweis auf die Prüfung.
