@@ -32,13 +32,14 @@ Der Beweis nutzt unseren Hauptsatz für eine Variante: Man muss wissen, was jede
 
 ## Was bekannt ist
 - **Das Prinzip ist bekannt.** Aus gegenseitigem Eindringen folgt Dauer, wenn man weiß, was am Rand passiert, also wenn eine Art fehlt (allgemeiner Satz von Hofbauer und Schreiber, 2010).
-- **Am nächsten** kommt eine Arbeit vom 26.11.2026 (Avram, arXiv 2611.35346): derselbe Schluss für zwei Bevölkerungsgruppen ohne Immunität. Mit Immunität setzt sie das Verhalten am Rand voraus, statt es zu beweisen.
+- **Ohne Immunität ist der Satz in einem verwandten Modell seit 2013 bewiesen** (Qiu u. a.): zwei Varianten, beliebig viele Orte, Übertragung durch Mücken, Genesene sind sofort wieder empfänglich. Auch dort bleiben beide überall, unabhängig vom Start. Der Beweis geht mit nachlassender Immunität nicht mehr durch. Dauerhaftes Schwanken kommt dort nicht vor.
+- Eine Arbeit vom 26.11.2026 (Avram, arXiv 2611.35346) zeigt dasselbe für zwei Bevölkerungsgruppen ohne Immunität. Mit Immunität setzt sie das Verhalten am Rand voraus, statt es zu beweisen.
 - **Für Städtenetze mit nachlassender Immunität** habe ich keinen solchen Satz gefunden, auch keinen wie Punkt 3. „Nicht gefunden“ heißt nicht „neu“.
-- **Lücken:** Die beiden fehlenden Arbeiten sind weiter ungelesen. Zu Chen und Wu 2026 weiß ich aus zweiter Hand, dass es dort um lebenslange Immunität in zwei Orten geht. Die Arbeit über Mücken (Qiu u. a. 2013) enthält laut Beschreibung einen ähnlichen Satz „beide bleiben“. Sie liegt frei im Netz, war von hier aus aber gesperrt. Eine Suche hat der Sicherheitsfilter gestoppt.
+- **Lücken:** Chen und Wu 2026 ist weiter ungelesen. Aus zweiter Hand weiß ich, dass es dort um lebenslange Immunität in zwei Orten geht. Eine Suche hat der Sicherheitsfilter gestoppt.
 
 ## Lohnt sich Lean?
 **Ja, für „beide bleiben“, nach der Prüfung.** Der Beweis kommt ohne fremde Theorie aus, das war bisher das Hindernis. Vieles steht schon im Repo, etwa der Hauptsatz und das Eindringen. Der Satz macht aus dem Drei-Städte-Beispiel eine runde Aussage. Punkt 3 wäre ein zweiter, schwererer Schritt. Der Aufwand ist geschätzt, nicht erprobt.
 
-**Reihenfolge:** erst ein Prüfer für den Handbeweis und die Arbeit von Qiu u. a. lesen, dann Lean. Als eigene Neuheit würde ich nur die Anwendung auf Städtenetze nennen, nicht die Methode.
+**Reihenfolge:** erst ein Prüfer für den Handbeweis, dann Lean. Als eigenen Beitrag würde ich nur die nachlassende Immunität und das dauerhafte Schwanken nennen, nicht das Prinzip und nicht die Methode.
 
 Beweise, Zahlen, Quellen: [HERLEITUNGEN.md](HERLEITUNGEN.md). Programme: `code/`.
