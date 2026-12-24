@@ -1,0 +1,3 @@
+flagged 1 0.00070811102
+flagged 2 3.589266e-17
+60000 points with the worst M, 80 digits, negative: 0

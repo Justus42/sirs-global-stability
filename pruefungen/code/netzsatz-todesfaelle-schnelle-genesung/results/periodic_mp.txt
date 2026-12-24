@@ -1,0 +1,4 @@
+D seed 32 double -7.108e-04 | 50 digits: score 2.76754e-6 mean h(phi) 0.00942577 mean h(e) 0.00942572 smallest state 0.025
+open seed 42 double -5.005e-04 | 50 digits: score 9.10221e-5 mean h(phi) 0.00901922 mean h(e) 0.00901758 smallest state 0.0365
+D seed 34 double -9.950e-04 | 50 digits: score 0.000292038 mean h(phi) 0.0222338 mean h(e) 0.0222209 smallest state 1.0
+D seed 31 double -1.669e-04 | 50 digits: score 7.90474e-6 mean h(phi) 0.0313853 mean h(e) 0.0313848 smallest state 1.0
