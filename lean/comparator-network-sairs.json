@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ChallengeNetworkSAIRS",
+  "solution_module": "SolutionNetworkSAIRS",
+  "theorem_names": [
+    "NetworkSAIRS.solutions",
+    "NetworkSAIRS.extinction",
+    "NetworkSAIRS.convergence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

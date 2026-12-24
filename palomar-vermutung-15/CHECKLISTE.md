@@ -1,5 +1,7 @@
 # Checkliste für den zweiten Palomar-Eintrag: Vermutung 15, eine Stadt
 
+**Zurückgezogen am 24.12.2026 von Justus, nicht registriert.** An die Stelle tritt der Netzsatz, siehe [`palomar-netzsatz/CHECKLISTE.md`](../palomar-netzsatz/CHECKLISTE.md). Die Angabe, es sei keine frühere Lösung gefunden, ist überholt: Drei ältere fremde Lean-Beweise sind bekannt, dort genannt und von uns nicht geprüft. Der Rest dieser Datei ist der alte Stand.
+
 Stand 23.12.2026, Claude Opus 5.6. **Nichts eingereicht**. Aussage, Texte und Prüfskripte hat eine andere Sitzung gelesen (`pruefungen/pr-128.md`, Pull Request 133), die Befunde sind eingearbeitet.
 
 ## Zwei Einträge aus einem Repo: erlaubt

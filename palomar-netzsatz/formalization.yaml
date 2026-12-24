@@ -1,0 +1,258 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Comparator configuration: lean/comparator-network-sairs.json. The repository contains two further sets of such files, which do not belong to this entry.
+version: "v0.4"
+
+project:
+  name: "Epidemic threshold and global stability in a multi-group SAIRS model with vaccination, waning immunity and disease-induced deaths"
+  description: |-
+    Infection spreads between cities or other groups, in two infectious stages. People may be vaccinated, immunity may fade, and the disease may kill. Does the epidemic settle in every city, or can it swing forever? We prove in Lean 4 that in this model it settles, with conditions only on cities with deaths from the disease.
+
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of the newborn and additional deaths: from the disease in both stages, and among the immune, e.g. from late effects of the infection (one rate for recovered and vaccinated). All constant rates may differ between the finitely many cities. S, A, I, R >= 0 count the susceptible, first-stage, second-stage and immune of a city, in units of its size without additional deaths, at which constant births balance natural deaths. A city without births has no deaths at all and size 1. Infection depends on the number of infected people, not their share (mass action). We assume that no rate is negative; people reach the second stage and leave it, by recovery or natural death, at positive rates; in every city immunity fades or some newborn are not vaccinated; and infection can get from every city to every city, directly or indirectly (irreducible). R0 is the spectral radius of the next-generation matrix.
+
+    If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others (in some city j, A_j > 0, or I_j > 0 if its second stage infects) converges to it, if every city satisfies (A), (B) or (C):
+    (A) no additional deaths;
+    (B) people recover from the second stage, and either the susceptible are not vaccinated (the newborn may be), or the immune have no additional deaths and the first stage or immunity lasts on average at least as long as the second (weaker inequalities suffice);
+    (C) lifelong immunity.
+    Solutions starting without anyone who can still infect others always converge to the infection-free state, which is then unstable. If R0 <= 1, there is no equilibrium with infection. The infection-free state is Lyapunov stable and every solution converges to it; both are unproved if in some city the susceptible are vaccinated, the immune have additional deaths and immunity fades.
+
+    So under these conditions waves that do not die down cannot occur; damped waves are not excluded. For R0 > 1, we do not prove stability if a city satisfies none of (A)-(C); we know of no counterexample.
+
+    Without additional deaths, for the rates allowed above, the result contains the theorems of the source on extinction, the number of equilibria and global stability (its printed R0 differs from ours in one index), and the case it leaves open, different recovery rates in the two stages with fading immunity.
+
+    Others published related Lean proofs on GitHub before us (11-18 December 2026; links in metadata). Three prove Conjecture 15 of arXiv:2109.05122, on one city without additional deaths: CaseyRDolan to the same extent as here, 0thomas and bigdog69-lab for interior starts under somewhat stronger conditions. Four treat the Ross-Macdonald malaria model with deaths (wzwzwz9394, bigdog69-lab, Bakeas) and the multi-group SIR theorem of Guo, Li and Shuai (akiezun). We read the statements, but neither checked nor used the proofs. Muroya et al. (2013, 2014) treat one infectious stage with deaths, under extra conditions not needed here. We derived all these results from ours in Lean, as transcribed by us (Conjecture 15 for rates as above, Ross-Macdonald if people recover and immunity fades).
+
+    In limited searches up to 24 December 2026 we found no proof of the full result. Older papers, not read in full, may overlap: Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city. The Lean repository sntntHb, unchecked by us, states local stability without our conditions for one city with deaths only in the second stage.
+
+    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has read them or checked that the statements match this text.
+  authors:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+
+classification:
+  arxiv: [math.DS, q-bio.PE]
+  msc2020: [34D23, 92D30, 37N25]
+
+sources:
+  - title: "Global stability of multi-group SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "arXiv:2202.02993v2"
+    type: paper
+    location: "https://arxiv.org/abs/2202.02993v2; Math. Methods Appl. Sci. 46 (2023), 14045-14071, doi:10.1002/mma.9303"
+    relationship: adapts
+    note: >-
+      Source of the model and of the open problem. We read the arXiv version and compared the published article (46:13, pages 14045-14071) with it in the model, Assumption 1, Lemma 2 with (6), (9) and (10), Theorems 4, 5, 6, 9, 14 and 15 and the open problem: they agree. ChatGPT (Dot) came to the same result. Theorems 5, 6, 9, 14 and 15 are
+      contained for the rates allowed here, with sizes 1, no additional deaths and no vaccination of the newborn (Theorem 14 for mu > 0, Theorem 15 without its two conditions). Theorem 10, on local stability, is
+      covered as far as our assumptions hold, since global stability is proved. The printed formula for the matrix behind R0, (6), (9) and (10), carries the death rate mu_i of the infected city i. The next-generation matrix F V^-1 has mu_j of the infecting city j instead: V^-1 is multiplied from the right, so its factors belong to the columns. Both agree if all death rates are equal; otherwise they can differ. We use mu_j. The file of atlas-lean pull request 41738 makes the same correction (https://github.com/facebookresearch/atlas-lean/blob/78e7157566bf8bf5c48c9d3f27944e8856f940ea/WantedExt/Biology/Epidemiology/MultiGroupSAIRSGlobalStabilityWanted.lean). Further sessions of the same AI model and ChatGPT (Dot) derived the index as well. ChatGPT (Dot) also reports a comment there by an automated review agent, of 17 December 2026, that confirms it; we have not seen that comment. We know of no human who checked this remark, and the authors were not contacted.
+    author_endorsement: not-contacted
+  - title: "Global stability of SAIRS epidemic models"
+    authors: ["Stefania Ottaviano", "Mattia Sensi", "Sara Sottile"]
+    id: "arXiv:2109.05122v1"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501"
+    relationship: background
+    note: "The same model for one population. Its Conjecture 15 follows from the statements here with one city, for alpha > 0, deltaI + mu > 0 and all other rates nonnegative; gamma + mu > 0 and betaA + betaI > 0 follow from R0 > 1. This is carried out in Lean in palomar-netzsatz/EineStadt.lean.txt. The repository also contains a separate proof of the conjecture (lean/ChallengeSAIRS.lean), which does not belong to this entry. Others published proofs of it before us, see related_formalizations."
+  - title: "Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment"
+    authors: ["Asif Ahmed Essak", "Brahim Boukanjime"]
+    id: "doi:10.1016/j.nonrwa.2023.103887"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications (2023)"
+    relationship: background
+    note: "One population, with vaccination of the newborn and of the susceptible, deaths from the disease and treatment. Known to us only from the abstract and excerpts. For R0 > 1 it states global stability with loss of immunity under certain conditions, which we do not know. We cannot say which conditions are weaker. The statements here may overlap with it for one city."
+  - title: "New results and open questions for SIR-PH epidemic models with linear birth rate, loss of immunity, vaccination, and disease and vaccination fatalities"
+    authors: ["Avram", "Adenane", "Halanay"]
+    id: "arXiv:2205.03700"
+    type: paper
+    location: "Symmetry 14 (2022), 995, doi:10.3390/sym14050995"
+    relationship: background
+    note: "One population, linear births and infection by fractions, deaths from the disease. Read in parts. Its approximation SAIRS-FA is the model here for one city with deaths only in the second stage. For it the formula and uniqueness of the equilibrium with infection are proved there (Lemma 1), local stability is a conjecture (Remark 8), and global stability is left open, with simulations. The statements here give global stability for it if the city is Covered."
+  - title: "Global stability for a multi-group SIRS epidemic model with varying population sizes"
+    authors: ["Yoshiaki Muroya", "Yoichi Enatsu", "Toshikazu Kuniya"]
+    id: "doi:10.1016/j.nonrwa.2012.11.005"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 14 (2013), 1693-1704"
+    relationship: background
+    note: "Several groups, one infectious stage, deaths from the disease, fading immunity: global stability for R0 > 1 under conditions on the rates. Read in full in the authors' version. The statements here contain its results without these conditions, for positive recovery rates (the proof there divides by them). Derived in Lean for R0 <= 1 and R0 > 1, with the threshold as in the paper: palomar-netzsatz/Muroya.lean.txt. The automatic checks do not cover this file."
+  - title: "Further stability analysis for a multi-group SIRS epidemic model with varying total population size"
+    authors: ["Yoshiaki Muroya", "Toshikazu Kuniya"]
+    id: "doi:10.1016/j.aml.2014.07.005"
+    type: paper
+    location: "Applied Mathematics Letters 38 (2014), 73-78"
+    relationship: background
+    note: "A further sufficient condition for a related model. Read in full. The statements here contain its results on this model without the condition, derived in the same file."
+  - title: "Analysis of a general multi-group reaction-diffusion epidemic model with nonlinear incidence and temporary acquired immunity"
+    authors: ["Y. Luo", "L. Zhang", "Z. Teng", "T. Zheng"]
+    id: "doi:10.1016/j.matcom.2020.11.002"
+    type: paper
+    location: "Math. Comput. Simul. 182 (2021), 428-455"
+    relationship: background
+    note: "Several groups, a latent stage, diffusion, possibly nonlinear infection and fading immunity, no vaccination. Read in full; the proofs were not recalculated. For R0 > 1 global stability is proved only for permanent immunity (Theorem 7). With temporary immunity the paper proves, under conditions, extinction for R0 <= 1 for starts in which no group has more susceptible people than without infection (Theorem 5), and existence of an equilibrium with infection for R0 > 1 (Theorem 6). By hand, not in Lean: without space, with infection proportional to the number of infected people and with d1 <= min(d2, d3, d4), its model is a case of the one here, and every city is Covered. Space, nonlinear infection and other orders of the death rates are not covered here."
+  - title: "Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate"
+    authors: ["Q. Tang", "Z. Teng", "H. Jiang"]
+    id: "doi:10.11650/tjm.19.2015.4205"
+    type: paper
+    location: "Taiwanese J. Math. 19 (2015), 1509-1532"
+    relationship: background
+    note: "Several groups, one infectious stage, three death rates, nonlinear incidence, fading immunity: global stability for R0 > 1 under an additional condition. Read in full."
+  - title: "Geometric approach to global asymptotic stability for the SEIRS models in epidemiology"
+    authors: ["Guichen Lu", "Zheng-Yi Lu"]
+    id: "doi:10.1016/j.nonrwa.2016.12.005"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 36 (2017), 20-43; and Global asymptotic stability for the SEIRS models with varying total population size, by the same authors, Mathematical Biosciences 296 (2018), 17-25, doi:10.1016/j.mbs.2017.11.010"
+    relationship: background
+    note: "One population, first stage not infectious, no vaccination. Of the paper of 2017 we know the abstract; ChatGPT (Dot) read parts of a full-text copy for another review and reports that its Theorem 3.3 covers such a model under the hypotheses stated there. Of the paper of 2018 we know only the abstract. It claims global stability of the equilibrium with infection, if it is unique, with deaths from the disease and without restrictions on the loss of immunity and the death rate. We do not know whether births are constant and infection depends on numbers, as here, or on fractions. If they are as here, the statements here may overlap with it for one city without vaccination, and it may go further."
+  - title: "Global stability of multi-group SEIRS epidemic models with vaccination"
+    authors: ["Fan", "Hao", "Sun", "Wei"]
+    id: "doi:10.1142/S1793524518500067"
+    type: paper
+    location: "International Journal of Biomathematics (2018)"
+    relationship: background
+    note: "Known to us only from the abstract, which names no conditions. The first stage is not infectious there. The statements here contain the case betaA = deltaA = 0, so they may overlap with it; we do not know how far."
+  - title: "Global asymptotic stability in epidemic models"
+    authors: ["Horst R. Thieme"]
+    id: "doi:10.1007/BFb0103284"
+    type: paper
+    location: "Lecture Notes in Mathematics 1017 (1983), 608-615"
+    relationship: background
+    note: "Known to us only from a review. Several subpopulations with a latent period and loss of immunity, under restrictions that we do not know. The review does not mention vaccination. The statements here may overlap with it; we do not know how far."
+  - title: "Global stability in many-species systems"
+    authors: ["B. S. Goh"]
+    id: "doi:10.1086/283144"
+    type: paper
+    location: "American Naturalist 111 (1977), 135-143"
+    relationship: background
+    note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
+  - title: "Global stability of the endemic equilibrium of multigroup SIR epidemic models"
+    authors: ["Hongbin Guo", "Michael Y. Li", "Zhisheng Shuai"]
+    type: paper
+    location: "Canadian Applied Mathematics Quarterly 14 (2006), 259-284"
+    relationship: background
+    note: "Lifelong immunity, one infectious stage, several groups. After a change of variables, the statements here contain its Theorem 3.3 as it is stated in atlas-lean pull request 58530; see related_formalizations."
+  - title: "Stability analysis of a multistage compartmental model of infection"
+    authors: ["Somnic", "Gasparyan", "Rao"]
+    id: "doi:10.1080/17513758.2026.2728357"
+    type: paper
+    location: "Journal of Biological Dynamics 20 (2026), 2728357"
+    relationship: background
+    note: "Known to us only from the abstract. SIRS models with two and three infectious stages for one population, global stability under conditions. The abstract mentions neither vaccination nor groups."
+  - title: "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models, and the role of left and right Perron eigenvectors in mathematical epidemiology"
+    authors: ["Avram", "Adenane", "Halanay", "Horvath", "Khong"]
+    id: "arXiv:2605.24629v1"
+    type: paper
+    location: "https://arxiv.org/abs/2605.24629v1"
+    relationship: background
+    note: "General bilinear epidemic models. Its global result for R0 > 1 is for one class of susceptible people without return from immunity, so it does not contain the statements here."
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769"
+    relationship: independent
+    note: "Account CaseyRDolan: the case of one city (Conjecture 15 of arXiv:2109.05122), for all nonnegative rates with alpha > 0 and deltaI + mu > 0, all starts with A > 0 or I > 0 (only A > 0 if betaI = 0). Proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (UTC; commits 1efa156, e24d06d). Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/0thomas/left-to-solve-biology/blob/51fa2e1f95d30f9e0a250075b3309c216386d4da/proofs/sairs-global-stability-conjecture.lean"
+    relationship: independent
+    note: "Account 0thomas: the case of one city. Assumptions: all rates nonnegative, alpha, deltaI + mu, gamma + mu, betaA + betaI and deltaA + deltaI + nu positive, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 51fa2e1 in the author's fork; pull request 1133 of lefttosolve-bio/left-to-solve-biology contains only the statement. The file states that it builds on pull request 769. Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/bigdog69-lab/left-to-solve-biology/blob/59e1e766efa52aaf37888f8e6986a83c40439f5a/proofs/sairs-global-stability-conjecture.lean"
+    relationship: independent
+    note: "Account bigdog69-lab: the case of one city. Assumptions: mu > 0, alpha > 0, all other rates nonnegative, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 59e1e76 in the author's fork; pull request 989 of lefttosolve-bio/left-to-solve-biology contains only the statement. The file states that it builds on pull request 769. Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/wzwzwz9394/left-to-solve-biology/blob/d8d4c93fd6b0a9f26174a928059fa356e1f55419/proofs/ross-macdonald-waning-immunity-global-stability.lean"
+    relationship: independent
+    note: "Account wzwzwz9394, commit d8d4c93, 11 December 2026 (UTC), a branch of a fork: the same statement on the Ross-Macdonald malaria model as in the next entry, about four days earlier. The statements here contain it in the same way (palomar-netzsatz/RossMacdonald.lean.txt). Source text read on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean"
+    relationship: independent
+    note: "Account bigdog69-lab, commit a679fb5, 16 December 2026 (UTC): Ross-Macdonald malaria model, humans with fading immunity and mosquitoes, R0 > 1, exactly one equilibrium with infection, stable, all positive starts converge. It allows deaths from the disease and any initial group sizes. After a change of variables the statements here contain it for all rates and starts allowed there, deaths included (two cities, betaA = betaI, deltaA = deltaI, mA = mI, infections only between the two; the humans satisfy condition (B), the mosquitoes (C)). This was derived in Lean from NetworkSAIRS.convergence, for the statement as we transcribed it (palomar-netzsatz/RossMacdonald.lean.txt); the automatic checks do not cover that file. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/Bakeas/ross-macdonald-global-stability"
+    relationship: independent
+    note: "Account Bakeas, Lean proof in commit c357a80, 17 December 2026 (UTC), also doi:10.5281/zenodo.25362395: the Ross-Macdonald malaria model with deaths from the disease, for recovery and loss of immunity at rates >= 0 and all nonnegative starts with an infection. We derived this in Lean from NetworkSAIRS.convergence only if both rates are positive (palomar-netzsatz/RossMacdonald.lean.txt). The statements here do not cover the case in which nobody recovers, immunity fades and people die from the disease: the humans are then not Covered. Source text read on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/58530"
+    relationship: independent
+    note: "Account akiezun, commit 93cf593, 18 December 2026 (UTC), an open pull request: Theorem 3.3 of Guo, Li and Shuai (2006), SIR with any number of groups, lifelong immunity and vaccination, R0 > 1, exactly one equilibrium with infection, stable, convergence from the interior. After a change of variables the statements here contain it for all rates and starts allowed there (betaA = betaI, deltaA = deltaI, gamma = 0 here). This was derived in Lean from NetworkSAIRS.convergence, for the statement as we transcribed it (palomar-netzsatz/GuoLiShuai.lean.txt); the automatic checks do not cover that file. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4"
+    relationship: independent
+    note: "First commit 17 December 2026. One population, with deaths from the disease: stability criterion for the characteristic polynomial at the equilibrium (local, not for solutions), for two infectious stages at all rates, and an example with three stages where it fails. For one city with deaths only in the second stage and with vaccination it states that for R0 > 1 all eigenvalues have negative real part (SAIRSFAModel, sairs_fa_endemic_locally_asymptotically_stable). It does not need our condition Covered, so it includes rates for which the statements here say nothing on stability. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
+    relationship: independent
+    note: "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups, on the published theorems only. Its definition of R0 has the same index as ours and says that it corrects the source."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/33137"
+    relationship: independent
+    note: "An open pull request, seen on 23 December 2026 at commit c21397f and not used here. The model for one population."
+
+status:
+  scope: >-
+    The three theorems of ChallengeNetworkSAIRS.lean. Existence, the number of equilibria and the instability of the state without infection for R0 > 1 need no condition on the cities; stability and convergence for R0 > 1 need Rates.Covered in every city; stability of the state without infection and convergence to it for R0 <= 1 need nu = 0 or mR = 0 or gamma = 0 in every city. Not included: a proof or a counterexample for cities that are not Covered (deltaI = 0; or nu > 0 and mR > 0; or nu > 0 and both inequalities violated; each with additional deaths and gamma > 0), infection by the fraction of infected people in a changing population, alpha = 0 or gamma + mu (1 - p) = 0 in a city, networks that are not irreducible, travel, rates that change with time, chance, speed of convergence. The count of 0
+    below refers to the proofs, that is, to SolutionNetworkSAIRS.lean and the modules of the library SIRS that it imports. ChallengeNetworkSAIRS.lean
+    contains three deliberate gaps, one for each statement, as the format requires.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments and web search. The Lyapunov
+        functions, the paper proofs, the Lean proofs, the literature search, the reviews of statements and proofs and all texts of this entry were produced by the model. The abstract goes back to a short version that the same model wrote in a separate chat.
+      cost:
+        wall_time: "23 and 24 December 2026, alongside other work in the same project. Computing time was not recorded."
+        spend_usd: "not recorded"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+  notes: >-
+    The main work was done by the AI model listed above. The human maintainer, a physician and not a mathematician, started the project,
+    decided on goals and decides on publication. No idea for a proof came from the maintainer.
+
+fidelity:
+  divergences: >-
+    Rates use the symbols of the source, but alpha, deltaA, deltaI and gamma may differ between cities; the source keeps them equal. Added are the death rates mA, mI, mR and the vaccinated fraction p of the newborn. S, A, I, R are numbers in units of the size that the city has without additional deaths, not fractions; without additional deaths and with starts of size 1 they are the fractions of the source. Only betaA + betaI
+    has to be irreducible; the source asks this of both matrices and positive diagonals. Here gamma + mu (1 - p) > 0 is required, so lifelong immunity needs births of people who are not vaccinated at birth.
+    R0 is the spectral radius of the next-generation matrix, see the remark on the printed formula under sources. Convergence is stated for all starts with
+    somebody who can still infect others, the other starts are treated separately, and stability is stated in epsilon-delta form for admissible starts. For R0 > 1 the source starts in the interior.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (Anthropic), a session that took no part in writing the statement or the proof: the main theorem in the library"
+    - "Claude Opus 5.6 (Anthropic), another session that took no part in the draft or the proof: the statements of this entry, their translation to the library, the comparison files and the texts"
+    - "Gemini 4 Neon (high; Google): title and abstract only"
+    - "ChatGPT (Dot; OpenAI, model version not verified): title and abstract, compared with the statement in the library"
+  notes: >-
+    No human mathematician has read the proofs or the statements. Authors and the two reviewers named first are the same AI model in separate sessions.
+    First review, 24 December 2026 (pruefungen/pr-196.md, in German): the library was built from a clean clone, the kernel re-check with leanchecker accepted every file, and the main
+    theorems use only the three standard axioms. The model, R0, the assumptions and the conditions (A), (B), (C) were compared with the text, and the theorem for R0 > 1 was written out again
+    without the definitions of the author and derived from the library. If a city without births may have deaths from the disease, or if the network is not connected, the statement is
+    false; the reviewer proved both in Lean. No error was found in the statement or the proof in Lean. The reviewer compared samples of the intermediate steps with the
+    written proof, not every line, and did not check the written proof itself.
+    Second review, 24 December 2026 (pruefungen/netzsatz-eintrag-fassung-2.md, in German): no error in the definitions and statements of ChallengeNetworkSAIRS.lean; the Lean comparator accepted the solution with three kernels; the reviewer
+    copied the two statements of other authors on networks from their originals again and derived them. Four errors in the texts were found and corrected.
+    It did not review the main proof in the library, the proofs of others or the simulations.
+    Gemini, 24 December 2026: comments on the title and the abstract of this version, not on the Lean files or the proofs. It asked for clearer wording on the units, on cities without births, on what is
+    unproved for R0 <= 1, on which contained results are derived in Lean, and on what no mathematician has checked. The abstract was changed after that, and Gemini has not read the changed wording.
+    ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
+    It asked for two clarifications, on the solutions that start with nobody who can still infect others and on the rates at which the second stage is left. Both agree with the statement in Lean and were made.
+    Gemini and ChatGPT (Dot) had also read the earlier version without deaths from the disease. Those readings do not cover the present statements.
+
+alignment:
+  namespace: NetworkSAIRS
+  statements:
+    - source: "Existence, uniqueness and invariance (standard)"
+      lean: NetworkSAIRS.solutions
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "For every value of R0."
+    - source: "Ottaviano, Sensi and Sottile, Theorems 5 and 6"
+      lean: NetworkSAIRS.extinction
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "Also for R0 = 1 with vaccination, for rates that differ between cities, and with additional deaths; not proved if in some city nu > 0, mR > 0 and gamma > 0."
+    - source: "Ottaviano, Sensi and Sottile, Theorems 9, 14, 15, the second part of Theorem 4, and the open problem in the conclusion"
+      lean: NetworkSAIRS.convergence
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "For rates that differ between cities, without the two conditions of Theorem 15, and with additional deaths if every city is Covered. The case gamma = 0 with equal rates is Theorem 14 of the source. The part on starts with nobody who can still infect others is an addition. With one city it contains Conjecture 15 of arXiv:2109.05122."
+
+acknowledgements: "Lean 4, Mathlib and their contributors."
