@@ -1,0 +1,1 @@
+noS       cities 300, curves 3598 of 1024 points (skipped 2, not a number 0): violated on 65 curves in 18 cities, smallest scaled value -4.1e-02, smallest of xi and M/s-1 9.0e+00

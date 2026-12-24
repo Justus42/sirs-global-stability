@@ -1,0 +1,1 @@
+theorem   cities 2000, curves 23985 of 1024 points (skipped 15, not a number 0): violated on 0 curves in 0 cities, smallest scaled value 1.9e-12, smallest of xi and M/s-1 5.1e-05

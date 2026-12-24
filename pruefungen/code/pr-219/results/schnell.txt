@@ -1,0 +1,3 @@
+exact: tube 2.0500742875051e-07 < 2.5e-07 True ; ball into itself: 3.7103501836e-08 < 5e-08 True
+exact: distance factor 4.1001385750102 < 5 True ; contraction factor 0.69887003672 < 1 True
+300 random fast systems (5 pairs): with an eigenvalue Re >= 0: 0  largest real part / K: -0.399

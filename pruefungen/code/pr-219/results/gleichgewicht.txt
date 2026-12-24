@@ -1,0 +1,1 @@
+largest real part of all 1800 eigenvalues: -0.00459
