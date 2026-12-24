@@ -1,0 +1,12 @@
+networks 160 runs 800 solver failures 0
+variant 1 fading 0  variant 2 fading 0
+smallest late maximum of a variant (ln) -10.642931488418226
+rarest late infected fraction in a city (ln): quantiles 0, 10, 50 % [-97.8 -22.5 -13.2]
+deepest total over whole runs (ln): quantiles 0, 10, 50 % [-3098.7  -307.7   -34.2]
+late maximum below exp(-25): 0  of these rising: 0
+late minimum below 1e-9 in some city: 146 of 800 runs
+   rarest: seed 3000023 cities 2 coupling 0.1 invasion 4.344 1.007 ln -97.8 | almost all immune after 2
+   rarest: seed 3000099 cities 3 coupling 1.0 invasion 1.039 1.603 ln -68.4 | 2 rare in one city at E1
+   rarest: seed 3000099 cities 3 coupling 1.0 invasion 1.039 1.603 ln -68.4 | almost all immune after 2
+   rarest: seed 3000099 cities 3 coupling 1.0 invasion 1.039 1.603 ln -68.4 | big wave of 1, 2 very rare
+smallest invasion number 1.0038815735131383

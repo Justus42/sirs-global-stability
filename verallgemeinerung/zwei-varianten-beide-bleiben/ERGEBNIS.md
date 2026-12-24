@@ -1,0 +1,44 @@
+# Bleiben zwei Varianten dauerhaft nebeneinander?
+
+Stand 24.12.2026, eine Runde. **Status: behauptet.** Von Hand bewiesen, von niemandem gegengelesen, kein Lean. Verfasser ist ein KI-Modell (Claude Opus 5.6), kein Mathematiker hat es gesehen.
+
+## Antwort
+**Ja, im Modell bleiben beide, in jeder Stadt.** Kann jede Variante in eine Bevölkerung eindringen, in der sich die andere eingependelt hat, dann fällt auf Dauer keine mehr unter eine feste Untergrenze. Die Grenze hängt nur von den Raten ab, nicht davon, wie es angefangen hat.
+
+**In der Wirklichkeit heißt das nicht immer „bleibt“.** Die Untergrenze kann winzig sein. In einem gerechneten Netz mit sehr langer Immunität fällt eine Variante in jeder Welle auf einen Anteil von etwa 10⁻²⁹, also weit unter einen einzigen Menschen auf der Welt. Im Modell kommt sie trotzdem zurück, in Wirklichkeit wäre sie ausgestorben. In unserem Drei-Städte-Beispiel ist es harmlos: Der seltenste Wert auf Dauer ist etwa 7 von 100.000 (beides nur gerechnet).
+
+## Der Satz
+Städte mit festen Kontakten, jede kann jede über Umwege anstecken. Wer genesen ist, ist eine Zeit lang gegen beide Varianten immun. Raten dürfen je Stadt und Variante verschieden sein.
+
+1. **Beide bleiben** unter der Bedingung oben, von jedem Start aus, bei dem beide vorkommen. Auch Menschen, die am Anfang noch von früher immun sind, stören nicht.
+2. **Ein gemeinsames Gleichgewicht** gibt es dann mindestens einmal.
+3. **Gibt es genau eines und ist es instabil, dann pendelt sich fast kein Start ein.** Die Infiziertenzahlen schwanken für immer, und zwar mindestens um einen festen Betrag.
+
+Kann eine Variante nicht eindringen (Eindringzahl unter 1), kann sie verschwinden. Die Bedingung ist also bis auf den Grenzfall genau richtig.
+
+Der Beweis nutzt unseren Hauptsatz für eine Variante: Man muss wissen, was jede allein tut. Seine Voraussetzungen sind erfüllt. Eine Lücke der alten Skizze ist geschlossen: Halten die Immunitäten verschieden lange, gilt der Hauptsatz nicht direkt, dafür gibt es jetzt einen eigenen Schritt.
+
+## Der Angriff
+400 Zufallsnetze mit je fünf ungünstigen Starts, auch mit sehr langer Immunität und fast unverbundenen Städten: Keine Variante verschwand. In 33 der 2.000 Läufe war eine am Ende noch sehr selten, nahm aber zu. Die Kontrolle funktionierte: In 24 Netzen, in denen eine Variante nicht eindringen kann, verschwand sie in allen 120 Läufen. Das ist ein Hinweis, kein Beleg.
+
+## Das Drei-Städte-Beispiel
+
+| Aussage | Stand |
+|---|---|
+| Jede kann eindringen, genau ein gemeinsames Gleichgewicht, instabil | in Lean bewiesen |
+| Beide bleiben in allen drei Städten | Handbeweis, ungeprüft |
+| Fast jeder Start schwankt für immer | Handbeweis, ungeprüft |
+| Es ist eine regelmäßige Welle, Periode rund 355 Infektionsdauern | **nur Simulation** |
+
+## Was bekannt ist
+- **Das Prinzip ist bekannt.** Aus gegenseitigem Eindringen folgt Dauer, wenn man weiß, was am Rand passiert, also wenn eine Art fehlt (allgemeiner Satz von Hofbauer und Schreiber, 2010).
+- **Am nächsten** kommt eine Arbeit vom 26.11.2026 (Avram, arXiv 2611.35346): derselbe Schluss für zwei Bevölkerungsgruppen ohne Immunität. Mit Immunität setzt sie das Verhalten am Rand voraus, statt es zu beweisen.
+- **Für Städtenetze mit nachlassender Immunität** habe ich keinen solchen Satz gefunden, auch keinen wie Punkt 3. „Nicht gefunden“ heißt nicht „neu“.
+- **Lücken:** Die beiden fehlenden Arbeiten sind weiter ungelesen. Zu Chen und Wu 2026 weiß ich aus zweiter Hand, dass es dort um lebenslange Immunität in zwei Orten geht. Die Arbeit über Mücken (Qiu u. a. 2013) enthält laut Beschreibung einen ähnlichen Satz „beide bleiben“. Sie liegt frei im Netz, war von hier aus aber gesperrt. Eine Suche hat der Sicherheitsfilter gestoppt.
+
+## Lohnt sich Lean?
+**Ja, für „beide bleiben“, nach der Prüfung.** Der Beweis kommt ohne fremde Theorie aus, das war bisher das Hindernis. Vieles steht schon im Repo, etwa der Hauptsatz und das Eindringen. Der Satz macht aus dem Drei-Städte-Beispiel eine runde Aussage. Punkt 3 wäre ein zweiter, schwererer Schritt. Der Aufwand ist geschätzt, nicht erprobt.
+
+**Reihenfolge:** erst ein Prüfer für den Handbeweis und die Arbeit von Qiu u. a. lesen, dann Lean. Als eigene Neuheit würde ich nur die Anwendung auf Städtenetze nennen, nicht die Methode.
+
+Beweise, Zahlen, Quellen: [HERLEITUNGEN.md](HERLEITUNGEN.md). Programme: `code/`.
