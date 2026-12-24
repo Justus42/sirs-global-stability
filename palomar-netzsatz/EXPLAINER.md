@@ -8,8 +8,18 @@
 An infection has two stages, and people can infect others in both. People recover from either stage or are vaccinated, and are
 then immune, for a while or for life. Many cities infect each other. Does the epidemic settle at one level in every city, or can it swing forever?
 
-This is the multi-group SAIRS model of Ottaviano, Sensi and Sottile ([arXiv:2202.02993](https://arxiv.org/abs/2202.02993)). The equations
-are at the top of [`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean).
+This is the multi-group SAIRS model of Ottaviano, Sensi and Sottile ([arXiv:2202.02993](https://arxiv.org/abs/2202.02993)). In each of
+finitely many cities, at least one, let *S, A, I, R ≥ 0* be the fractions of people who are susceptible, in the first (asymptomatic) stage, in the second
+(symptomatic) stage, and immune, with *S + A + I + R = 1*. With *F_i = Σ_j (β_A,ij A_j + β_I,ij I_j)* the equations are
+
+    S_i' = μ_i − F_i S_i − (μ_i + ν_i) S_i + γ_i R_i
+    A_i' = F_i S_i − (α_i + δ_A,i + μ_i) A_i
+    I_i' = α_i A_i − (δ_I,i + μ_i) I_i
+    R_i' = δ_A,i A_i + δ_I,i I_i + ν_i S_i − (γ_i + μ_i) R_i
+
+Here *β_A* and *β_I* are the matrices of the infection rates of the two stages (from city *j* to city *i*), *α* is the rate of the step from the first to the
+second stage, *δ_A* and *δ_I* are the recovery rates, *γ* is the rate at which immunity is lost, *ν* the vaccination rate, and *μ* the birth and death rate.
+The groups need not be cities. They can be any groups of people that nobody leaves for another group.
 
 ## The answer
 
@@ -17,9 +27,11 @@ are at the top of [`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.l
 is infected and vaccination has reached its steady state. These numbers form a matrix, and *R₀* is its spectral radius. For one city it is simply
 the number of people whom one infected person infects.
 
-- **If *R₀ ≤ 1*, the infection dies out** from every start.
-- **If *R₀ > 1*, it settles.** There is exactly one equilibrium with infection. It is stable, and every solution that starts with somebody who
-  can still infect others converges to it. All other solutions converge to the state without infection.
+- **If *R₀ ≤ 1*, the infection dies out.** There is no equilibrium with infection. The state without infection is stable, and every solution converges to it.
+- **If *R₀ > 1*, it settles.** There is exactly one equilibrium with infection. In it, every city has susceptible people and
+  people in both stages. It is stable, and every solution that starts with somebody who can still infect others converges to it. All other solutions
+  converge to the state without infection, which is then unstable. "Can still infect others" means: *A_j > 0* in some city *j*, or *I_j > 0* in some city *j*
+  with *β_I,ij > 0* for some *i*.
 
 **What this means in the model.** Every solution converges to an equilibrium. With constant rates, fading immunity, vaccination and infections between
 cities cannot by themselves keep waves going forever. Waves that do not die down need something outside this model and its assumptions. Candidates
@@ -112,7 +124,7 @@ these gains cancel in the sum. In the third of the cases below, the part of a ci
 
 - Not contained: cities with neither births nor loss of immunity; cities where nobody reaches the second stage; networks in which
   an infection cannot get from every city to every other city.
-- The model leaves out the seasons, age groups, new variants, changing behaviour, chance, deaths from the disease and vaccination of the newborn. Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
+- The model leaves out the seasons, ageing and moving from one group to another, new variants, changing behaviour, chance, deaths from the disease and vaccination of the newborn. Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
 - Immunity in the model is complete and then lost at once, equally fast after infection and vaccination. Real protection fades gradually.
 - Nothing is said about how long the settling takes or how large the waves before are. The theorem gives no advice on any measure, and in particular
   none on vaccination.
@@ -123,10 +135,12 @@ The main work was done by an AI model.
 
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the Lyapunov functions, the proofs on paper and in Lean, the literature
   search, the reviews and the texts.
+- **Claude Opus 5.6** in a separate chat: a short version of the abstract, on which the present one is based.
+- **Gemini 4 Neon** (Google): comments on the title and an earlier version of the abstract. It read nothing else.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
   from him.
 
-No model of another family has read anything of this entry.
+No model of another family has read the statements or the proofs.
 
 ## References
 

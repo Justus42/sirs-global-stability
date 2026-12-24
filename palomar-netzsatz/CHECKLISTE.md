@@ -27,8 +27,9 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [x] Andere Sitzung hat Aussagen, Übersetzung, Texte und Skripte gelesen (Pull Request 175, `pruefungen/pr-164.md`): Lean bestanden, vier mittlere und neun kleine Textbefunde, alle am Original oder am Beweis nachgesehen und eingearbeitet.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
+- [ ] Gekürztes Abstract (nach 4cf3080) von anderer Sitzung lesen lassen.
 - [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
-- [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines den Netzsatz gelesen.
+- [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines die Aussagen oder Beweise gelesen, Gemini nur Titel und Abstract.
 - [ ] Vor der Einreichung kurz nachsehen, ob in den fremden Lean-Repos etwas dazugekommen ist, auch in atlas-lean 41738.
 - [x] 165, 174 und 175 sind auf `main`.
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
@@ -37,6 +38,29 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
 - [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet. Ebenso den Stand 82256cc (Abschnitt 10): bestanden, zwei kleine Änderungen, eingearbeitet.
 - [ ] Einreichen: nur Justus. Die Reihenfolge mit Eintrag 1 entscheidet er. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
+
+## Rückmeldungen zum Abstract vom 24.12.2026
+
+Grundlage des jetzigen Abstracts ist die Kurzfassung des Begleitchats (Claude Opus 5.6). Dazu kam eine Rückmeldung von Gemini 4 Neon, das nur Titel und Abstract einer früheren Fassung kannte. Beides ist an `ChallengeNetworkSAIRS.lean` geprüft.
+
+| Punkt von Gemini | Befund | Folge |
+|---|---|---|
+| γ + μ > 0 fehle bei Vermutung 15 | kein Fehler: folgt aus R0 > 1, das die Vermutung voraussetzt, ebenso β_A + β_I > 0 (`valid_of_one_lt` in `EineStadt.lean.txt`) | steht jetzt ausdrücklich da |
+| Anteile ≥ 0 mit Summe 1, endlich viele Städte | stimmt (`Admissible`, `Fin n`) | übernommen |
+| Startbedingung als Formel | stimmt (`Infectious`) | übernommen |
+| R0 ≤ 1: Konvergenz und Stabilität | in `extinction` bewiesen | übernommen |
+| Beide Stadien in jeder Stadt > 0 | in `convergence` bewiesen | übernommen |
+| Guo, Li, Shuai: verschiedene Sterberaten | Der fremde Satz erlaubt sie, er ist trotzdem ganz enthalten, siehe unten. In Lean hergeleitet | Wortlaut bleibt, Einzelheiten in den Metadaten |
+| Ross-Macdonald: dieselbe Bedingung für Mücken? | nein, ihre Zahl ist beliebig, siehe unten | Einzelheiten in den Metadaten |
+| Fortschritt gegenüber der Quelle | stimmt | übernommen |
+| „unstable“, „in the source“ | stimmt | übernommen |
+| Titel „multi-group“ | so heißt das Modell in der Quelle | übernommen, im Text bleibt „city“ |
+| Erklärung der Next-Generation-Matrix | im Abstract nur noch genannt | erklärt in `EXPLAINER.md` |
+| Ein Modell oder mehrere | Beweise und Texte: nur Claude Opus 5.6. Rückmeldung von Gemini unter `review` | Wortlaut bleibt |
+| „no mathematician has read“ schärfen | stimmt so | bleibt |
+| LaTeX | alle Einträge hier verwenden einfachen Text | nicht übernommen |
+
+Abweichungen von der Kurzfassung: „always settles“ nur mit den Voraussetzungen; bei den drei Beweisen für eine Stadt gelten zwei nur für Starts im Inneren; Daten der fremden Beweise bleiben im Abstract, die Links stehen unter `related_formalizations`; was die Quelle zu R0 ≤ 1 und zum Gleichgewicht schon beweist, ist wieder genannt; „open“ nur für nachlassende Immunität; Suchdaten getrennt nach Artikeln und Lean-Repos.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
 
