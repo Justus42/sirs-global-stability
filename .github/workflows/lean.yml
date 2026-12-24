@@ -7,11 +7,15 @@ on:
 
 permissions:
   contents: read
+  actions: read # scope.py asks for the result of earlier runs
 
 defaults:
   run:
     working-directory: lean
 
+# Both jobs always run and report a result, because main requires both. If only texts outside lean/ and
+# .github/ changed, the steps with `if: steps.scope.outputs.lean != 'false'` are left out; see scripts/scope.py.
+# Without a clear answer everything runs. The second job decides for itself and trusts no output of the first.
 jobs:
   # First compares statements and proofs in a sandbox. Then runs code from the proof files; the verdict
   # of that last step alone is worth nothing.
@@ -25,9 +29,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # scope.py compares with the state before
+
+      - &scope
+        name: Is the Lean check needed?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/scope.py
 
       - &elan
         name: Install elan
+        if: steps.scope.outputs.lean != 'false'
         run: |
           curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" \
             https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
@@ -42,6 +55,7 @@ jobs:
 
       - &mathlib
         name: Download Mathlib
+        if: steps.scope.outputs.lean != 'false'
         run: |
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
@@ -49,6 +63,7 @@ jobs:
       # The sandbox of `lake comparator`: the version and checksum that Palomar uses. The meson options
       # only leave out manuals and shell completion.
       - name: Install bubblewrap
+        if: steps.scope.outputs.lean != 'false'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq meson ninja-build pkg-config libcap-dev
@@ -66,12 +81,15 @@ jobs:
 
       # Before the next step: no code from a proof file has run on this machine outside the sandbox.
       - name: Compare the statements with the proofs
+        if: steps.scope.outputs.lean != 'false'
         run: scripts/check.sh compare
 
       - name: Build
+        if: steps.scope.outputs.lean != 'false'
         run: scripts/check.sh build
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.lean != 'false'
         with:
           name: compiled
           path: lean/.lake/build/lib/lean
@@ -86,14 +104,17 @@ jobs:
     timeout-minutes: 120
     steps:
       - *checkout
+      - *scope
       - *elan
       - *source
       - *mathlib
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.scope.outputs.lean != 'false'
         with:
           name: compiled
           path: lean/.lake/build/lib/lean
 
       - name: Verify
+        if: steps.scope.outputs.lean != 'false'
         run: scripts/check.sh verify

@@ -2,11 +2,11 @@
 # Acceptance check for the Lean part. Run from anywhere; needs `lake` and the Mathlib cache.
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
-#                     Solution.lean prove the statements in Challenge.lean? The same for the second
-#                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean, and for the third,
-#                     SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean. Needs `bwrap`, and a
-#                     machine on which no proof file was built before. Between two entries it
-#                     deletes lean/.lake and downloads Mathlib's files again
+#                     Solution.lean prove the statements in Challenge.lean? The same for the third
+#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, but not for the
+#                     second, SolutionSAIRS.lean and ChallengeSAIRS.lean, which was withdrawn. Needs
+#                     `bwrap`, and a machine on which no proof file was built before. Between two
+#                     entries it deletes lean/.lake and downloads Mathlib's files again
 #   check.sh build    source check, then build SIRS/, the controls, and all pairs of statements and proofs
 #   check.sh verify   source check and its controls, axiom audit, kernel replay, negative controls
 #   check.sh          build and verify
@@ -54,7 +54,7 @@ if [ -e ChallengeSAIRS.lean ]; then
   modules+=(SolutionSAIRS)
   names=$(python3 -I scripts/source_check.py --targets . comparator-sairs.json)
   mapfile -t sairs <<<"$names"
-  echo "Compared theorems, second entry: ${sairs[*]}"
+  echo "Theorems of the second entry, withdrawn, checked but not compared: ${sairs[*]}"
 else
   text="lean/ has no ChallengeSAIRS.lean, so the second entry was not checked"
   echo "NOT RUN: $text"

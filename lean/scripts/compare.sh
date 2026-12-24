@@ -81,16 +81,12 @@ new_lake() {
   git diff --exit-code -- lake-manifest.json lean-toolchain || fail "the download changed the pinned versions"
   [ ! -e .lake/build ] || fail "the new .lake already contains built files"
 }
+# The second entry was withdrawn, so its statements are no longer compared with their proofs.
 if [ -n "${sairs:-}" ]; then
-  [ -z "${targets:-}" ] || new_lake second
-  echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
-  compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
-  echo "COMPARISON OF THE SECOND ENTRY PASSED"
-else
-  echo "NOT RUN: lake comparator on the second entry (see above)."
+  echo "NOT RUN: lake comparator on the second entry (withdrawn on 24 December 2026)."
 fi
 if [ -n "${network:-}" ]; then
-  [ -z "${targets:-}${sairs:-}" ] || new_lake third
+  [ -z "${targets:-}" ] || new_lake third
   echo "== lake comparator: SolutionNetworkSAIRS.lean proves the statements in ChallengeNetworkSAIRS.lean"
   compare comparator-network-sairs.json || fail "lake comparator rejects SolutionNetworkSAIRS.lean"
   echo "COMPARISON OF THE THIRD ENTRY PASSED"
