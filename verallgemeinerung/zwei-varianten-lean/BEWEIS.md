@@ -1,6 +1,6 @@
 # Zwei Varianten in drei Städten, wie es in Lean steht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt den Beweis an. Die Aussage hat eine andere Sitzung desselben KI-Modells vor dem Beweis gelesen und für in Ordnung befunden. **Den Beweis hat noch niemand gegengelesen, Status deshalb: behauptet.** Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet: Zwei Arbeiten sind ungelesen, und eine Suche hat ein Sicherheitsfilter gestoppt.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt den Beweis an. Eine andere Sitzung desselben KI-Modells, die nicht mitgeschrieben hat, hat die Aussage und danach den Beweis (Commit 55d934a) geprüft, ohne Befund am Beweis. **Die GitHub-Prüfungen stehen noch aus, bis dahin ist der Status: behauptet.** Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet: Zwei Arbeiten sind ungelesen, und eine Suche hat ein Sicherheitsfilter gestoppt.
 
 Grundlage: Beispiel D in `verallgemeinerung/zwei-varianten/HERLEITUNGEN.md`, geprüft in `pruefungen/pr-206.md`.
 
@@ -40,7 +40,7 @@ Abstand ist immer der größte Unterschied in einem der zwölf Anteile u, v, p, 
 w, k und ε sind für alle Verläufe dieselben, egal wie wenige Infizierte mit Variante 2 es am Anfang gibt.
 
 **Was das sagt**
-- Eine noch so kleine eingeschleppte Menge wächst, **gewichtet gezählt**, mindestens exponentiell, solange der Zustand noch fast der alte ist. Die einfache Gesamtzahl kann zuerst fallen. Sie bleibt aber immer mindestens c·e^(kT)-mal so groß wie am Anfang, mit einem festen c > 0 (kleinstes durch größtes Gewicht).
+- Eine noch so kleine eingeschleppte Menge wächst, **gewichtet gezählt**, mindestens exponentiell, solange der Zustand noch fast der alte ist. Die einfache Gesamtzahl kann zuerst fallen. Solange der Verlauf nahe bei e bleibt, ist sie aber mindestens c·e^(kT)-mal so groß wie am Anfang, mit einem festen c > 0 (kleinstes durch größtes Gewicht).
 - Es ist eine Aussage über das volle nichtlineare Modell, nicht nur über die Linearisierung.
 - Folgerung, in Lean bewiesen (`leaves₁`, `leaves₂`): Kommt die fehlende Variante am Anfang irgendwo vor, dann gibt es nach jedem Zeitpunkt einen späteren mit Abstand mindestens ε von e. Der Verlauf läuft also nicht gegen e.
 - Die Definition schließt wirklich etwas aus (`Invades₂.not_stable`): Gibt es beliebig nahe an e zulässige Zustände mit Variante 2, dann kann sie nur eindringen, wenn e nicht stabil ist.
@@ -80,7 +80,7 @@ Der Schritt vom Modell mit zwei Varianten zum Hauptsatz benutzt, dass beide Vari
 | `Main` | Zahlen zum Eindringen, Zusammensetzen |
 
 - **Genau ein gemeinsames Gleichgewicht.** Mit a, b, c = 1/x_1, 1/x_2, 1/x_3 bleiben die Gleichungen (a−3)(c−1)(b−2) = 3(b+2), (a−2)(b−5)c = 12 und eine dritte. Eliminiert man a und c, bleibt (b−6)·h(b) = 0 mit einem Polynom h vom Grad 8. Weil alle Anteile positiv sind, ist 5 < b < 8, und dort ist h > 0. Also b = 6.
-- **Nicht stabil.** Mit r = p + q hat das System neun Unbekannte. Eine quadratische Form L in den neun Abweichungen mit ganzzahligen Koeffizienten wächst entlang jedes Verlaufs nahe am Gleichgewicht mindestens wie e^(t/500), und beliebig nahe gibt es Starts mit L > 0. Dann greift der vorhandene Satz `not_stableIn_of_growth`. Die Koeffizienten sind numerisch gefunden, die Ungleichung prüft Lean exakt.
+- **Nicht stabil.** Mit r = p + q hat das System neun Unbekannte. Für eine quadratische Form L in den neun Abweichungen mit ganzzahligen Koeffizienten gilt nahe am Gleichgewicht L' ≥ L/500. Ist L am Anfang positiv, dann wächst L also mindestens wie e^(t/500), solange der Verlauf nahe bleibt. Beliebig nahe gibt es Starts mit L > 0. Dann greift der vorhandene Satz `not_stableIn_of_growth`. Die Koeffizienten sind numerisch gefunden, die Ungleichung prüft Lean exakt.
 - **Eindringen.** e1 und e2 sind nicht rational. Es genügen untere Schranken für die Empfänglichen: x ≥ (0,199, 0,174, 0,239) in e1 und x ≥ (0,12, 0,16, 0,53) in e2. Damit wächst Σ w_i v_i mit w = (10, 77, 26) und Σ w_i u_i mit w = (12, 2, 5).
 
 ## 6. Wo ein Prüfer zuerst hinsehen sollte

@@ -11,9 +11,11 @@ public import SIRS.ImmuneStages.ThreeStages
 
 The recovery rates and the rates of losing immunity are the same for both variants, so the fractions
 `u`, `v` and `r = p + q` solve a system of nine equations. `quad` is a quadratic form in the nine
-deviations from `coexistence`. It takes positive and negative values, and along solutions close to
-`coexistence` it grows at least like `exp (t / 500)` (`growing_le`). So `coexistence` is not stable
-(`not_stable`), by `not_stableIn_of_growth` of `SIRS/ImmuneStages/ThreeStages.lean`.
+deviations from `coexistence`. Close to `coexistence` its derivative along solutions is at least
+`quad / 500` (`growing_le`). So if it is positive at the start, it grows at least like `exp (t / 500)`
+as long as the solution stays close, and there are such starts arbitrarily close to `coexistence`.
+Hence `coexistence` is not stable (`not_stable`), by `not_stableIn_of_growth` of
+`SIRS/ImmuneStages/ThreeStages.lean`.
 
 The coefficients of `quad` were found numerically and rounded to integers. The proof only uses that
 they satisfy the inequality `linear_part`.
