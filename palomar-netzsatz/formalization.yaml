@@ -220,7 +220,7 @@ review:
     without the definitions of the author and derived from the library. If a city without births may have deaths from the disease, or if the network is not connected, the statement is
     false; the reviewer proved both in Lean. No error was found in the statement or the proof in Lean. The reviewer compared samples of the intermediate steps with the
     written proof, not every line, and did not check the written proof itself.
-    Second review, 24 December 2026: no error in the definitions and statements of ChallengeNetworkSAIRS.lean; the Lean comparator accepted the solution with three kernels; the reviewer
+    Second review, 24 December 2026 (pruefungen/netzsatz-eintrag-fassung-2.md, in German): no error in the definitions and statements of ChallengeNetworkSAIRS.lean; the Lean comparator accepted the solution with three kernels; the reviewer
     copied the two statements of other authors on networks from their originals again and derived them. Four errors in the texts were found and corrected.
     It did not review the main proof in the library, the proofs of others or the simulations.
     TO BE UPDATED: readings of this version by models of another family. The reviews of the earlier version do not cover the present statements.

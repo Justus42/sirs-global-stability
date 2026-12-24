@@ -168,7 +168,8 @@ The main work was done by an AI model.
   search, the reviews and the texts.
 - **Claude Opus 5.6** in a separate chat: a short version of the abstract, on which the present one is based.
 - **Two further sessions of Claude Opus 5.6**, which took no part in the writing: one reviewed the main theorem in the library
-  ([report](../pruefungen/pr-196.md), in German), the other the statements of this entry, their translation to the library, the comparison files and these texts.
+  ([report](../pruefungen/pr-196.md), in German), the other the statements of this entry, their translation to the library, the comparison files and these texts
+  ([report](../pruefungen/netzsatz-eintrag-fassung-2.md), in German).
 - **[TO BE UPDATED: Gemini and ChatGPT (Dot) read only the earlier version without deaths.]**
 - **Gemini 4 Neon** (Google): comments on the title and an earlier version of the abstract. It read nothing else.
 - **ChatGPT (Dot)** (OpenAI, model version not verified): a reading of the three statements, their translation to the library, the way the cases of the proof are put
