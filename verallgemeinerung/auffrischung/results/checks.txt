@@ -1,0 +1,15 @@
+1. Laplace transforms against eigenvalues of the stage model
+  kx=8 kv=16 R0=4.83: y 0.0184467 / 0.0184467, zeros -0.00 / 0, lead -0.001707+0.022187j, distance 1.9e-08
+  kx=14 kv=25 R0=3.38: y 0.0036353 / 0.0036353, zeros 2.00 / 2, lead 0.000306+0.013197j, distance 3.7e-09
+  kx=1 kv=25 R0=2.48: y 0.0125053 / 0.0125053, zeros -0.00 / 0, lead -0.002585+0.014747j, distance 7.1e-09
+  kx=2 kv=25 R0=3.39: y 0.0095512 / 0.0095512, zeros -0.00 / 0, lead -0.003478+0.034428j, distance 1.1e-07
+  cases 51, with instability 4, disagreements in the count 0, largest error of the growth rate there 3.7e-09 per day
+   the same for the cases with purely random loss of protection (cx = 1) from the grid, kv = 100
+  R0=2 T=365 doses/yr=0.5: infected 0.19387 / 0.19387 %, zeros 2.00 / 2, growth 1.686e-04 / 1.686e-04, period 589.1 / 589.1 d, interval 649 d
+  R0=2 T=730 doses/yr=0.25: infected 0.09811 / 0.09811 %, zeros 2.00 / 2, growth 5.003e-05 / 5.003e-05, period 1055.6 / 1055.6 d, interval 1299 d
+  R0=3 T=730 doses/yr=0.5: infected 0.08884 / 0.08884 %, zeros 2.00 / 2, growth 1.362e-04 / 1.362e-04, period 651.0 / 651.0 d, interval 689 d
+2. step size of the simulation (R0 = 3, T = 365, cx = 0.5, interval 569 d, cv 0.1): mean %, peak %, period d
+  h=1 start 0.01 1: 0.612 7.479 514.3
+  h=0.5 start 0.01 1: 0.609 7.480 513.8
+  h=0.25 start 0.01 1: 0.603 7.480 513.6
+  h=0.5 start 0.0001 0: 0.612 7.480 513.8

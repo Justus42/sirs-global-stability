@@ -1,0 +1,107 @@
+1. leading zero
+loss R0 cx doses per T | T / infectious period | w0 M | leading zero * M (Re > 0: unstable) | infected %
+all-none 2 1 0.5 |    26 |   4.00 | +0.1087 +6.522i | 0.3718
+all-none 2 1 0.5 |    52 |   5.72 | +0.2828 +6.894i | 0.1903
+all-none 2 1 0.5 |   104 |   8.13 | +0.2653 +7.640i | 0.0963
+all-none 2 1 0.5 |   208 |  11.53 | +0.5971 +13.221i | 0.0485
+all-none 2 1 0.5 |   416 |  16.33 | +0.6867 +19.321i | 0.0243
+all-none 2 1 0.5 |   832 |  23.11 | +0.9380 +25.746i | 0.0122
+all-none 2 1 0.5 |  1664 |  32.69 | +1.2848 +32.781i | 0.0061
+all-none 2 1 0.5 |  3328 |  46.24 | +1.5033 +45.605i | 0.0030
+all-none 1.5 1 0.3 |    26 |   4.16 | +0.1430 +6.589i | 0.1852
+all-none 1.5 1 0.3 |    52 |   5.95 | +0.2941 +6.978i | 0.0945
+all-none 1.5 1 0.3 |   104 |   8.45 | +0.2934 +12.818i | 0.0478
+all-none 1.5 1 0.3 |   208 |  11.98 | +0.6468 +13.373i | 0.0240
+all-none 1.5 1 0.3 |   416 |  16.96 | +0.7997 +19.495i | 0.0120
+all-none 1.5 1 0.3 |   832 |  24.00 | +1.0668 +25.973i | 0.0060
+all-none 1.5 1 0.3 |  1664 |  33.95 | +1.2902 +33.061i | 0.0030
+all-none 1.5 1 0.3 |  3328 |  48.01 | +1.4958 +51.044i | 0.0015
+all-none 3 0.5 0.5 |    26 |   6.06 | +0.3385 +7.157i | 0.7456
+all-none 3 0.5 0.5 |    52 |   8.65 | +0.2216 +8.098i | 0.3804
+all-none 3 0.5 0.5 |   104 |  12.30 | +0.7057 +13.367i | 0.1921
+all-none 3 0.5 0.5 |   208 |  17.43 | +0.7877 +19.442i | 0.0966
+all-none 3 0.5 0.5 |   416 |  24.68 | +1.0678 +26.010i | 0.0484
+all-none 3 0.5 0.5 |   832 |  34.93 | +1.1433 +33.361i | 0.0242
+all-none 3 0.5 0.5 |  1664 |  49.41 | +1.5112 +51.175i | 0.0121
+all-none 3 0.5 0.5 |  3328 |  69.89 | +1.8360 +70.425i | 0.0061
+all-none 5 1 1 |    26 |   5.94 | -0.1718 +6.697i | 1.7366
+all-none 5 1 1 |    52 |   8.54 | -0.1743 +12.663i | 0.8923
+all-none 5 1 1 |   104 |  12.18 | +0.0470 +13.128i | 0.4524
+all-none 5 1 1 |   208 |  17.30 | +0.1661 +19.272i | 0.2278
+all-none 5 1 1 |   416 |  24.52 | +0.3585 +25.806i | 0.1143
+all-none 5 1 1 |   832 |  34.71 | +0.3962 +38.066i | 0.0572
+all-none 5 1 1 |  1664 |  49.12 | +0.7271 +50.979i | 0.0286
+all-none 5 1 1 |  3328 |  69.48 | +0.9998 +70.218i | 0.0143
+all-none 3 1 1 |    26 |   2.43 | +0.0066 +6.329i | 0.3249
+all-none 3 1 1 |    52 |   3.49 | +0.0997 +6.403i | 0.1673
+all-none 3 1 1 |   104 |   4.97 | +0.2591 +6.629i | 0.0849
+all-none 3 1 1 |   208 |   7.05 | +0.3263 +7.229i | 0.0428
+all-none 3 1 1 |   416 |   9.99 | +0.4283 +12.854i | 0.0215
+all-none 3 1 1 |   832 |  14.14 | +0.6268 +13.876i | 0.0108
+all-none 3 1 1 |  1664 |  20.01 | +0.8930 +20.082i | 0.0054
+all-none 3 1 1 |  3328 |  28.31 | +0.9114 +31.825i | 0.0027
+gradual  2 1 0.5 |    26 |   4.60 | +0.1173 +6.552i | 0.5434
+gradual  2 1 0.5 |    52 |   6.61 | +0.3495 +6.896i | 0.2819
+gradual  2 1 0.5 |   104 |   9.42 | +0.5168 +7.525i | 0.1436
+gradual  2 1 0.5 |   208 |  13.38 | +0.6534 +13.131i | 0.0725
+gradual  2 1 0.5 |   416 |  18.96 | +0.9238 +14.173i | 0.0364
+gradual  2 1 0.5 |   832 |  26.84 | +1.2030 +20.437i | 0.0183
+gradual  2 1 0.5 |  1664 |  37.98 | +1.3823 +32.215i | 0.0091
+gradual  2 1 0.5 |  3328 |  53.73 | +1.6209 +44.785i | 0.0046
+gradual  1.5 1 0.3 |    26 |   4.56 | +0.1580 +6.619i | 0.2318
+gradual  1.5 1 0.3 |    52 |   6.52 | +0.3441 +7.004i | 0.1190
+gradual  1.5 1 0.3 |   104 |   9.28 | +0.4154 +7.660i | 0.0603
+gradual  1.5 1 0.3 |   208 |  13.16 | +0.7152 +13.353i | 0.0304
+gradual  1.5 1 0.3 |   416 |  18.64 | +0.8493 +19.462i | 0.0152
+gradual  1.5 1 0.3 |   832 |  26.38 | +1.1209 +25.883i | 0.0076
+gradual  1.5 1 0.3 |  1664 |  37.32 | +1.4767 +32.829i | 0.0038
+gradual  1.5 1 0.3 |  3328 |  52.79 | +1.7240 +45.613i | 0.0019
+gradual  3 0.5 0.5 |    26 |   6.38 | +0.4847 +7.022i | 0.9094
+gradual  3 0.5 0.5 |    52 |   9.12 | +0.7488 +7.814i | 0.4665
+gradual  3 0.5 0.5 |   104 |  12.97 | +0.6675 +12.911i | 0.2363
+gradual  3 0.5 0.5 |   208 |  18.39 | +1.2576 +14.088i | 0.1189
+gradual  3 0.5 0.5 |   416 |  26.05 | +1.4615 +20.190i | 0.0597
+gradual  3 0.5 0.5 |   832 |  36.86 | +1.6122 +27.030i | 0.0299
+gradual  3 0.5 0.5 |  1664 |  52.15 | +1.9256 +39.323i | 0.0150
+gradual  3 0.5 0.5 |  3328 |  73.76 | +2.1151 +57.590i | 0.0075
+gradual  5 1 1 |    26 |   6.92 | -0.2469 +6.566i | 4.4652
+gradual  5 1 1 |    52 |  10.09 | +0.0447 +6.988i | 2.4483
+gradual  5 1 1 |   104 |  14.51 | +0.2390 +7.744i | 1.2874
+gradual  5 1 1 |   208 |  20.70 | +0.3328 +13.180i | 0.6610
+gradual  5 1 1 |   416 |  29.40 | +0.6094 +14.425i | 0.3350
+gradual  5 1 1 |   832 |  41.66 | +0.8729 +20.704i | 0.1686
+gradual  5 1 1 |  1664 |  58.98 | +1.1343 +32.382i | 0.0846
+gradual  5 1 1 |  3328 |  83.46 | +1.4025 +45.012i | 0.0424
+gradual  3 1 1 |    26 |   3.14 | +0.0014 +6.352i | 0.5915
+gradual  3 1 1 |    52 |   4.55 | +0.1368 +6.447i | 0.3129
+gradual  3 1 1 |   104 |   6.53 | +0.3598 +6.670i | 0.1611
+gradual  3 1 1 |   208 |   9.30 | +0.6117 +7.137i | 0.0818
+gradual  3 1 1 |   416 |  13.19 | +0.6838 +7.891i | 0.0412
+gradual  3 1 1 |   832 |  18.69 | +1.0199 +13.488i | 0.0207
+gradual  3 1 1 |  1664 |  26.45 | +1.1687 +19.573i | 0.0104
+gradual  3 1 1 |  3328 |  37.43 | +1.4739 +26.070i | 0.0052
+2. predicted zeros with 0.4 < |q0| < 0.9: number, all true zeros in Re z > 0?, largest distance * M
+all-none 2 1 0.5 |  3328 |   46.2 | 6 predicted, 6 found, all unstable: True, distance 0.546
+all-none 2 1 0.5 | 13312 |   92.5 | 11 predicted, 11 found, all unstable: True, distance 0.220
+all-none 2 1 0.5 | 53248 |  185.0 | 22 predicted, 22 found, all unstable: True, distance 0.129
+all-none 2 1 0.5 | 212992 |  370.0 | 44 predicted, 44 found, all unstable: True, distance 0.084
+all-none 3 0.5 0.5 |  3328 |   69.9 | 6 predicted, 6 found, all unstable: True, distance 0.255
+all-none 3 0.5 0.5 | 13312 |  139.8 | 11 predicted, 11 found, all unstable: True, distance 0.159
+all-none 3 0.5 0.5 | 53248 |  279.6 | 21 predicted, 21 found, all unstable: True, distance 0.090
+all-none 3 0.5 0.5 | 212992 |  559.2 | 45 predicted, 45 found, all unstable: True, distance 0.056
+all-none 5 1 1 |  3328 |   69.5 | 3 predicted, 3 found, all unstable: True, distance 0.778
+all-none 5 1 1 | 13312 |  139.0 | 4 predicted, 4 found, all unstable: True, distance 0.144
+all-none 5 1 1 | 53248 |  278.0 | 10 predicted, 10 found, all unstable: True, distance 0.308
+all-none 5 1 1 | 212992 |  556.0 | 17 predicted, 17 found, all unstable: True, distance 0.136
+gradual  2 1 0.5 |  3328 |   53.7 | 7 predicted, 7 found, all unstable: True, distance 0.438
+gradual  2 1 0.5 | 13312 |  107.5 | 12 predicted, 12 found, all unstable: True, distance 0.185
+gradual  2 1 0.5 | 53248 |  215.0 | 24 predicted, 24 found, all unstable: True, distance 0.105
+gradual  2 1 0.5 | 212992 |  429.9 | 47 predicted, 47 found, all unstable: True, distance 0.056
+gradual  3 0.5 0.5 |  3328 |   73.8 | 5 predicted, 5 found, all unstable: True, distance 0.082
+gradual  3 0.5 0.5 | 13312 |  147.5 | 12 predicted, 12 found, all unstable: True, distance 0.086
+gradual  3 0.5 0.5 | 53248 |  295.1 | 25 predicted, 25 found, all unstable: True, distance 0.049
+gradual  3 0.5 0.5 | 212992 |  590.2 | 50 predicted, 50 found, all unstable: True, distance 0.023
+gradual  5 1 1 |  3328 |   83.5 | 3 predicted, 3 found, all unstable: True, distance 0.299
+gradual  5 1 1 | 13312 |  167.0 | 6 predicted, 6 found, all unstable: True, distance 0.180
+gradual  5 1 1 | 53248 |  334.0 | 10 predicted, 10 found, all unstable: True, distance 0.107
+gradual  5 1 1 | 212992 |  668.1 | 20 predicted, 20 found, all unstable: True, distance 0.070

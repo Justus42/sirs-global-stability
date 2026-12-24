@@ -1,0 +1,16 @@
+interval cv 0.1 protection cx 0.7072 all-or-nothing: 101 unstable of 589 e.g. (R0, T/infectious, M/T) (1.27, 196, 4.79) (1.27, 221, 4.71) (1.27, 2069, 4.69) (1.28, 314, 4.58)
+interval cv 0.1 protection cx 1 all-or-nothing: 72 unstable of 593 e.g. (R0, T/infectious, M/T) (1.2, 658, 5.91) (1.22, 154, 5.63) (1.24, 1656, 5.07) (1.27, 211, 4.78)
+interval cv 0.1 protection cx 0.7072 gradual: 204 unstable of 592 e.g. (R0, T/infectious, M/T) (1.21, 439, 5.88) (1.26, 54, 4.99) (1.26, 510, 4.91) (1.27, 671, 4.67)
+interval cv 0.1 protection cx 1 gradual: 150 unstable of 587 e.g. (R0, T/infectious, M/T) (1.17, 244, 6.85) (1.2, 487, 5.95) (1.2, 891, 5.92) (1.23, 108, 5.37)
+interval cv 0.2 protection cx 0.7072 all-or-nothing: 0 unstable of 564 
+interval cv 0.2 protection cx 1 all-or-nothing: 0 unstable of 564 
+interval cv 0.2 protection cx 0.7072 gradual: 52 unstable of 554 e.g. (R0, T/infectious, M/T) (2.1, 225, 1.75) (2.17, 373, 1.67) (2.24, 1031, 1.6) (2.53, 146, 1.44)
+interval cv 0.2 protection cx 1 gradual: 13 unstable of 559 e.g. (R0, T/infectious, M/T) (2.7, 376, 1.01) (2.7, 1449, 0.99) (3.27, 593, 0.77) (3.42, 422, 0.73)
+interval cv 0.25 protection cx 0.7072 all-or-nothing: 0 unstable of 537 
+interval cv 0.25 protection cx 1 all-or-nothing: 0 unstable of 547 
+interval cv 0.25 protection cx 0.7072 gradual: 8 unstable of 525 e.g. (R0, T/infectious, M/T) (3.34, 663, 1.05) (3.78, 417, 0.95) (3.9, 1938, 0.91) (4.03, 2588, 0.89)
+interval cv 0.25 protection cx 1 gradual: 0 unstable of 543 
+interval cv 0.35 protection cx 0.7072 all-or-nothing: 0 unstable of 495 
+interval cv 0.35 protection cx 1 all-or-nothing: 0 unstable of 496 
+interval cv 0.35 protection cx 0.7072 gradual: 0 unstable of 495 
+interval cv 0.35 protection cx 1 gradual: 0 unstable of 483 
