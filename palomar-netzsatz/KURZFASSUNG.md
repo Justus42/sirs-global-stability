@@ -13,6 +13,6 @@ Stand 24.12.2026, Claude Opus 5.6. Lean nimmt den Beweis an, eine andere Sitzung
 
 **Vorausgesetzt ist immer:** feste Raten; man kommt vom ersten ins zweite Stadium und aus dem zweiten wieder heraus, durch Genesung oder natürlichen Tod; in jeder Stadt werden Menschen wieder oder neu empfänglich; eine Stadt ohne Geburten hat keine Todesfälle; die Infektion kann von jeder Stadt in jede gelangen, auch über andere.
 
-**Offen** sind nur Städte mit Todesfällen, in denen die Immunität nachlässt: bei R0 > 1, wenn keine der Bedingungen gilt, bei R0 ≤ 1 die oben genannte Ausnahme. Ein Gegenbeispiel kennen wir nicht.
+**Hier nicht bewiesen** sind nur Städte mit Todesfällen, in denen die Immunität nachlässt: bei R0 > 1, wenn keine der Bedingungen gilt, bei R0 ≤ 1 die oben genannte Ausnahme. Ein Gegenbeispiel kennen wir nicht. Für einen Sonderfall davon (ein Malaria-Modell ohne Genesung) gibt es einen fremden Lean-Beweis, den wir nicht geprüft haben.
 
 **Nicht enthalten:** Ansteckung nach dem Anteil statt nach der Zahl der Infizierten, Jahreszeiten, Reisen, neue Varianten, wie lange das Einpendeln dauert. Beim Anteil zeigen Rechnungen für extreme Raten dauerhafte Wellen.

@@ -55,12 +55,13 @@ change `R0`).
 So if every city is `Covered`, **every solution converges to an equilibrium**, and with these constant rates no
 solution has waves that go on forever. Waves that die down are not excluded.
 
-**Open.** What happens for `1 < R0` if some city is not `Covered`, except for the parts above. We know neither a proof
-nor a counterexample. Such a city has additional deaths and fading immunity, and one of three things holds: nobody
-recovers from the second stage; or the susceptible are vaccinated and the immune die from additional causes; or the
-susceptible are vaccinated and both inequalities fail. In the last case the first stage and immunity both last shorter
-on average than the second stage. Also open: whether the infection always dies out for `R0 ≤ 1` if in some city the
-susceptible are vaccinated, the immune die from additional causes and immunity fades.
+**Not proved here.** What happens for `1 < R0` if some city is not `Covered`, except for the parts above. Such a city has
+additional deaths and fading immunity, and one of three things holds: nobody recovers from the second stage; or the
+susceptible are vaccinated and the immune die from additional causes; or the susceptible are vaccinated and both
+inequalities fail. In the last case the first stage and immunity both last shorter on average than the second stage. We
+know no counterexample. For the first case we know one formal proof by others in a special case, a malaria model; we have
+not checked it. Also not proved: that the infection always dies out for `R0 ≤ 1` if in some city the susceptible are
+vaccinated, the immune die from additional causes and immunity fades.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
 equal in all groups. With `R0` as defined here, the statements contain its theorems on extinction, on the number of

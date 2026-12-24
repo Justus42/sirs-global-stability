@@ -49,9 +49,9 @@ the number of people whom one infected person infects.
 
 If the first stage lasts on average at least as long as the second, the first inequality holds. If immunity lasts on average at least as long as the second stage, the second one holds.
 
-**What is open.** Only cities in which people die from additional causes and immunity fades. There, stability and convergence for *R₀ > 1* are not proved in three cases:
+**What is not proved here.** Only cities in which people die from additional causes and immunity fades. There, stability and convergence for *R₀ > 1* are not proved in three cases:
 nobody recovers from the second stage; the susceptible are vaccinated and the immune die from additional causes; the susceptible are vaccinated and both inequalities fail (then the first stage and immunity are
-both shorter on average than the second stage). We know neither a proof nor a counterexample. Also open is whether the infection always dies out for *R₀ ≤ 1* if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
+both shorter on average than the second stage). We know no counterexample. For the first case we know one proof in a special case, the malaria model (Bakeas, see below), which we have not checked. Also not proved is that the infection always dies out for *R₀ ≤ 1* if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
 
 **What this means in the model.** If every city satisfies the condition, every solution converges to an equilibrium, so waves that do not die down cannot occur. With constant rates, fading immunity, vaccination, infections between
 cities and, under the condition, deaths cannot by themselves keep waves going forever. Waves that do not die down need something outside this model and its assumptions. Candidates
@@ -157,7 +157,7 @@ The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts toget
 
 ## Where the theorem stops
 
-- Open: the cases named above, three for *R₀ > 1* and one for *R₀ ≤ 1*.
+- Not proved here: the cases named above, three for *R₀ > 1* and one for *R₀ ≤ 1*.
 - Not contained: cities where nobody ever becomes susceptible again and nobody is born susceptible; cities where nobody reaches the second stage, or nobody leaves it by recovery or natural death; networks in which
   an infection cannot get from every city to every other city.
 - The model leaves out the seasons, ageing and moving from one group to another, new variants, changing behaviour, and chance. Infection depends on the number of infected people. If it depends on their share of a shrinking population, the statement can fail: computations in this repository show lasting waves for extreme rates (not proved). Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
