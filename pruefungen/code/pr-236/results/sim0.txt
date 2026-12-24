@@ -1,0 +1,2 @@
+control, one-way connection: y at the end 0.0e+00, 0.111 (not irreducible, first city stays free)
+sim R0 > 1: 40 trajectories from the boundary, 0 solver failures, largest final distance 1.1e-05

@@ -1,0 +1,1 @@
+climb weights of SATZ.md, 1 cities, box 12: V' > 0 in 0 of 12 climbs (4 before the check with 60 digits), largest ratio -7.29e-11
