@@ -329,7 +329,7 @@ related_formalizations:
     note: "Account bigdog69-lab: the same model for one city and R0 > 1, with positive birth rate, for starts in the interior. Lean proof dated 15 December 2026, UTC (commit 59e1e76 in the author's fork), which states that it builds on pull request 769. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
   - id: "https://github.com/bigdog69-lab/left-to-solve-biology/tree/a679fb5669446dd307d0e0d156aaabdb03e373df"
     relationship: independent
-    note: "Account bigdog69-lab: a malaria model (Ross-Macdonald) that couples humans with waning immunity to mosquitoes, R0 > 1. Dated 16 December 2026. Not contained in the theorems here, because mosquitoes do not recover. Statement and parts of the source text read, not compiled, not checked and not used here."
+    note: "Account bigdog69-lab: a malaria model (Ross-Macdonald) that couples humans with waning immunity to mosquitoes, R0 > 1. Dated 16 December 2026. Not contained in the theorems here, because mosquitoes neither recover nor become susceptible again, and the theorems here require both. Statement and parts of the source text read, not compiled, not checked and not used here."
   - id: "https://github.com/facebookresearch/atlas-lean/pull/58530"
     relationship: independent
     note: "Account akiezun: the multi-group SIR model of Guo, Li and Shuai (2006) with lifelong immunity, R0 > 1. Dated 18 December 2026 (commit 93cf593). Not contained in the theorems here, which require that immunity is lost. Statement and parts of the source text read, not compiled, not checked and not used here."
