@@ -1,0 +1,25 @@
+check: report's ring example, largest response 1.06354 (report 1.06366)
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage  0.5 %: largest response of y/N 0.99964
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage  2.0 %: largest response of y/N 0.99964
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage  5.0 %: largest response of y/N 0.99965
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage 10.0 %: largest response of y/N 0.99966
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage 20.0 %: largest response of y/N 0.99968
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage 30.0 %: largest response of y/N 0.99971
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage 50.0 %: largest response of y/N 0.99977
+second stage <=   10 x first, immunity >= 10 x, deaths in the first stage 70.0 %: largest response of y/N 1.00927
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage  0.5 %: largest response of y/N 0.99871
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage  2.0 %: largest response of y/N 0.99891
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage  5.0 %: largest response of y/N 0.99930
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage 10.0 %: largest response of y/N 0.99995
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage 20.0 %: largest response of y/N 1.01368
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage 30.0 %: largest response of y/N 1.03712
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage 50.0 %: largest response of y/N 1.07813
+second stage <=  100 x first, immunity >= 10 x, deaths in the first stage 70.0 %: largest response of y/N 1.10990
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage  0.5 %: largest response of y/N 0.99922
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage  2.0 %: largest response of y/N 1.00721
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage  5.0 %: largest response of y/N 1.04829
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage 10.0 %: largest response of y/N 1.08504
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage 20.0 %: largest response of y/N 1.11551
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage 30.0 %: largest response of y/N 1.12911
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage 50.0 %: largest response of y/N 1.14208
+second stage <= 1000 x first, immunity >= 10 x, deaths in the first stage 70.0 %: largest response of y/N 1.14825

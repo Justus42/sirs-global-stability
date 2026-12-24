@@ -1,0 +1,44 @@
+== R0 8.2, 3.2 years.  halfS = days until swings halve, halfL = same for the slowest visible part; years until within 20 % / 5 % (from 1 per million; from the equilibrium without vaccination); low = trough per million; I/I* after 10 years
+vaccine x1.0 q=0.00  halfS  199  halfL   199  start   2.9 /   4.0  from equilibrium   0.0 /   0.0  low 1.5  I/I*(10 y) 1.00
+vaccine x1.0 q=0.25  halfS  198  halfL   198  start   3.0 /   4.0  from equilibrium   0.1 /   1.4  low 0.56  I/I*(10 y) 1.00
+vaccine x1.0 q=0.50  halfS  198  halfL   198  start   3.3 /   4.1  from equilibrium   0.9 /   2.1  low 0.15  I/I*(10 y) 1.00
+vaccine x1.0 q=0.75  halfS  198  halfL   198  start   3.6 /   4.8  from equilibrium   1.4 /   2.6  low 0.019  I/I*(10 y) 1.00
+vaccine x1.0 q=0.90  halfS  198  halfL   198  start   4.8 /   5.8  from equilibrium   2.3 /   3.3  low 0.0022  I/I*(10 y) 1.00
+vaccine x0.5 q=0.25  halfS  163  halfL   403  start   2.6 /   3.9  from equilibrium   1.3 /   2.9  low 0.3  I/I*(10 y) 1.00
+vaccine x0.5 q=0.50  halfS  138  halfL   400  start   3.1 /   4.7  from equilibrium   2.4 /   4.8  low 0.012  I/I*(10 y) 1.00
+vaccine x0.5 q=0.75  halfS  120  halfL   389  start   7.9 /   9.5  from equilibrium   6.3 /   8.3  low 7.4e-08  I/I*(10 y) 1.04
+vaccine x2.0 q=0.25  halfS  223  halfL  1621  start   3.7 /   7.7  from equilibrium   0.7 /   7.7  low 0.87  I/I*(10 y) 1.03
+vaccine x2.0 q=0.50  halfS  254  halfL  1623  start   5.8 /  14.6  from equilibrium   5.9 /  14.8  low 0.47  I/I*(10 y) 1.10
+vaccine x2.0 q=0.75  halfS  295  halfL  1628  start  12.8 /  21.7  from equilibrium  13.0 /  21.9  low 0.23  I/I*(10 y) 1.31
+vaccine x5.0 q=0.25  halfS  241  halfL  4052  start   5.4 /  26.6  from equilibrium   4.6 /  26.8  low 1.2  I/I*(10 y) 1.14
+vaccine x5.0 q=0.50  halfS  306  halfL  4055  start  22.1 /  44.3  from equilibrium  22.2 /  44.4  low 0.94  I/I*(10 y) 1.42
+vaccine x5.0 q=0.75  halfS  419  halfL  4062  start  39.7 /  61.9  from equilibrium  39.9 /  62.1  low 0.74  I/I*(10 y) 2.27
+
+== vaccinated wane slower (x5), R0 3, 1 year, start 60 % vaccinated, .1 % infected, no further vaccination: peaks in %
+1.232 0.902 0.821 0.827 0.862 0.905
+
+== two stages of 3.5 days, only the second infectious, R0 3, 1 year, all infected in stage two, x just above 1/R0: peaks / equilibrium
+I(0)=1.00 I*, x=1.001/R0: 1.0000 1.0248 1.0115  RISING
+I(0)=1.00 I*, x=1.010/R0: 1.0043 1.0020 1.0009
+I(0)=1.00 I*, x=1.030/R0: 1.0915 1.0419 1.0194
+I(0)=1.05 I*, x=1.001/R0: 1.0500 1.0331 1.0153
+I(0)=1.05 I*, x=1.010/R0: 1.0532 1.0248 1.0115
+I(0)=1.05 I*, x=1.030/R0: 1.1129 1.0515 1.0237
+I(0)=1.10 I*, x=1.001/R0: 1.1000 1.0522 1.0240
+I(0)=1.10 I*, x=1.010/R0: 1.1029 1.0475 1.0219
+I(0)=1.10 I*, x=1.030/R0: 1.1472 1.0668 1.0307
+I(0)=1.30 I*, x=1.001/R0: 1.3000 1.1366 1.0621
+I(0)=1.30 I*, x=1.010/R0: 1.3023 1.1348 1.0613
+I(0)=1.30 I*, x=1.030/R0: 1.3262 1.1439 1.0653
+
+== total over the region, all peaks in % (day)
+ten unequal cities, eps 1e-6, seeded in the largest: 12.247(83) 5.278(127) 2.774(400) 1.480(485) 1.599(670) 1.335(930)
+ten equal cities, eps 1e-6, seeded in the largest: 20.762(49) 10.127(88) 3.727(356) 2.071(600) 1.557(830) 1.371(1057)
+ten equal cities, eps 1e-6, seeded in the smallest: 0.058(28) 30.177(90) 4.929(394) 2.295(631) 1.616(858) 1.390(1086)
+
+== 40 equal cities, seeded at one end: days between the first peaks of first and last city
+chain      eps=0.01  398 days
+all mixed  eps=0.01  19 days
+chain      eps=0.10  193 days
+all mixed  eps=0.10  8 days
+two cities, 5 and 95 %, eps 1e-4, seeded in the small one: 1.527(40) 28.809(73) 4.799(376) 2.270(612) 1.609(840) 1.388(1067)

@@ -1,0 +1,19 @@
+equilibrium shares x,a,y,z: [0.92305, 0.076487, 0.00016, 0.000303] deaths in the first stage 99.44 %
+ring of  1: certified eigenvalues with positive real part 0, all signs decided True, rightmost [-0.3676752 +/- 5.77e-8] + [-1.1047986 +/- 2.36e-8]j
+ring of  5: certified eigenvalues with positive real part 0, all signs decided True, rightmost [-0.3676752 +/- 5.77e-8] + [-1.1047986 +/- 2.36e-8]j
+ring of  9: certified eigenvalues with positive real part 0, all signs decided True, rightmost [-0.147246 +/- 3.48e-7] + [6.249311 +/- 1.46e-7]j
+ring of 10: certified eigenvalues with positive real part 2, all signs decided True, rightmost [0.041102 +/- 3.15e-7] + [5.7337498 +/- 8.73e-8]j
+ring of 20: certified eigenvalues with positive real part 4, all signs decided True, rightmost [0.4545403 +/- 8.30e-8] + [3.3547331 +/- 8.44e-8]j
+ring of 60: certified eigenvalues with positive real part 12, all signs decided True, rightmost [0.4545403 +/- 8.30e-8] + [3.3547331 +/- 8.44e-8]j
+ring  8, small noise       LSODA  y/y* in city 1 in the four last eighths of 120: 1.000-1.000  1.000-1.000  1.000-1.000  1.000-1.000
+ring  8, small noise       DOP853 y/y* in city 1 in the four last eighths of 120: 1.000-1.000  1.000-1.000  1.000-1.000  1.000-1.000
+ring  8, one city infected LSODA  y/y* in city 1 in the four last eighths of 120: 1.000-1.000  1.000-1.000  1.000-1.000  1.000-1.000
+ring  8, one city infected DOP853 y/y* in city 1 in the four last eighths of 120: 1.000-1.000  1.000-1.000  1.000-1.000  1.000-1.000
+ring 12, small noise       LSODA  y/y* in city 1 in the four last eighths of 400: 0.384-2.237  0.384-2.237  0.384-2.237  0.384-2.237
+ring 12, small noise       DOP853 y/y* in city 1 in the four last eighths of 400: 0.384-2.237  0.384-2.237  0.384-2.237  0.384-2.237
+ring 12, one city infected LSODA  y/y* in city 1 in the four last eighths of 400: 0.384-2.237  0.384-2.237  0.384-2.237  0.384-2.237
+ring 12, one city infected DOP853 y/y* in city 1 in the four last eighths of 400: 0.384-2.237  0.384-2.237  0.384-2.237  0.384-2.237
+ring 60, small noise       LSODA  y/y* in city 1 in the four last eighths of 250: 0.315-3.732  0.315-3.732  0.315-3.732  0.315-3.732
+ring 60, small noise       DOP853 y/y* in city 1 in the four last eighths of 250: 0.315-3.732  0.315-3.732  0.315-3.732  0.315-3.732
+ring 60, one city infected LSODA  y/y* in city 1 in the four last eighths of 250: 0.361-6.160  0.361-6.159  0.361-6.154  0.361-6.157
+ring 60, one city infected DOP853 y/y* in city 1 in the four last eighths of 250: 0.361-6.160  0.361-6.159  0.361-6.154  0.361-6.157

@@ -1,0 +1,13 @@
+old equilibrium 0.523 % infected
+vaccine x0.5 q=0.25 half-life swinging  163 d, slowest of all   403 d | within 20 % after  1.32 y, 5 % after  2.87 y | trough 1.8e+03 per million, later peaks % 0.400 0.373 0.371, equilibrium 0.392
+vaccine x0.5 q=0.50 half-life swinging  138 d, slowest of all   400 d | within 20 % after  2.44 y, 5 % after  4.83 y | trough 1.2e+02 per million, later peaks % 0.254 0.228 0.237, equilibrium 0.261
+vaccine x0.5 q=0.75 half-life swinging  120 d, slowest of all   389 d | within 20 % after  6.35 y, 5 % after  8.34 y | trough 4.3e-05 per million, later peaks % 0.272 0.151 0.137, equilibrium 0.131
+vaccine x1.0 q=0.25 half-life swinging  198 d, slowest of all   810 d | within 20 % after  0.09 y, 5 % after  1.40 y | trough 3.2e+03 per million, later peaks % 0.444 0.413 0.401, equilibrium 0.392
+vaccine x1.0 q=0.50 half-life swinging  198 d, slowest of all   810 d | within 20 % after  0.93 y, 5 % after  2.13 y | trough 1.6e+03 per million, later peaks % 0.338 0.286 0.270, equilibrium 0.261
+vaccine x1.0 q=0.75 half-life swinging  198 d, slowest of all   810 d | within 20 % after  1.40 y, 5 % after  2.58 y | trough 4.9e+02 per million, later peaks % 0.187 0.142 0.133, equilibrium 0.131
+vaccine x2.0 q=0.25 half-life swinging  223 d, slowest of all  1621 d | within 20 % after  0.71 y, 5 % after  7.74 y | trough 3.9e+03 per million, later peaks % 0.480 0.459 0.447, equilibrium 0.392
+vaccine x2.0 q=0.50 half-life swinging  254 d, slowest of all  1623 d | within 20 % after  5.91 y, 5 % after 14.79 y | trough 3.2e+03 per million, later peaks % 0.430 0.388 0.365, equilibrium 0.261
+vaccine x2.0 q=0.75 half-life swinging  295 d, slowest of all  1628 d | within 20 % after 12.99 y, 5 % after 21.90 y | trough 1.3e+03 per million, later peaks % 0.371 0.309 0.277, equilibrium 0.131
+vaccine x5.0 q=0.25 half-life swinging  241 d, slowest of all  4052 d | within 20 % after  4.61 y, 5 % after 26.82 y | trough 4.8e+03 per million, later peaks % 0.505 0.495 0.488, equilibrium 0.392
+vaccine x5.0 q=0.50 half-life swinging  306 d, slowest of all  4055 d | within 20 % after 22.22 y, 5 % after 44.42 y | trough 4.3e+03 per million, later peaks % 0.486 0.466 0.452, equilibrium 0.261
+vaccine x5.0 q=0.75 half-life swinging  419 d, slowest of all  4062 d | within 20 % after 39.86 y, 5 % after 62.10 y | trough 3.9e+03 per million, later peaks % 0.466 0.435 0.416, equilibrium 0.131

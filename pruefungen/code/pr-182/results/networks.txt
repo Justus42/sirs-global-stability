@@ -1,0 +1,17 @@
+spread 0.0 eps=1e-06 first case in largest  city (68.7 % of people): half  171 lag   40  rest 2.3 / 2.4  equil 1.25  peaks of total 20.76 10.13 3.73 2.07 1.56
+spread 0.0 eps=1e-06 first case in smallest city ( 0.2 % of people): half  171 lag   62  rest 2.4 / 2.4  equil 1.25  peaks of total 0.06 30.18 4.93 2.30 1.62  LATER PEAK HIGHER
+spread 0.0 eps=1e-02 first case in largest  city (68.7 % of people): half  171 lag    7  rest 2.3 / 2.3  equil 1.25  peaks of total 27.16 4.88 2.29 1.61 1.39
+spread 0.0 eps=1e-02 first case in smallest city ( 0.2 % of people): half  171 lag   30  rest 2.3 / 2.3  equil 1.25  peaks of total 30.18 4.93 2.30 1.62 1.39
+spread 0.0 eps=1e-01 first case in largest  city (68.7 % of people): half  171 lag    0  rest 2.3 / 2.3  equil 1.25  peaks of total 30.20 4.94 2.30 1.62 1.39
+spread 0.0 eps=1e-01 first case in smallest city ( 0.2 % of people): half  171 lag   20  rest 2.3 / 2.3  equil 1.25  peaks of total 30.20 4.94 2.30 1.62 1.39
+spread 0.3 eps=1e-06 first case in largest  city (68.7 % of people): half  328 lag  129  rest 1.9 / 4.6  equil 1.25  peaks of total 12.25 5.28 2.77 1.48 1.60  LATER PEAK HIGHER
+spread 0.3 eps=1e-06 first case in smallest city ( 0.2 % of people): half  328 lag  192  rest 2.5 / 4.7  equil 1.25  peaks of total 0.03 0.35 13.82 3.50 1.88  LATER PEAK HIGHER
+spread 0.3 eps=1e-02 first case in largest  city (68.7 % of people): half  206 lag   40  rest 2.3 / 2.7  equil 1.26  peaks of total 17.56 3.36 1.84 1.45 1.32
+spread 0.3 eps=1e-02 first case in smallest city ( 0.2 % of people): half  206 lag   66  rest 2.3 / 2.7  equil 1.26  peaks of total 16.12 3.53 1.87 1.46 1.33
+spread 0.3 eps=1e-01 first case in largest  city (68.7 % of people): half  164 lag   20  rest 2.1 / 2.1  equil 1.36  peaks of total 21.44 4.07 2.10 1.60 1.44
+spread 0.3 eps=1e-01 first case in smallest city ( 0.2 % of people): half  164 lag   30  rest 2.1 / 2.1  equil 1.36  peaks of total 21.29 4.06 2.10 1.60 1.44
+== equal doses, all or half of the people
+eps=0.01 all  doses 26.7 half 170 equil 0.752 rest 2.5 / 2.5
+eps=0.01 half doses 26.7 half 169 equil 0.757 rest 2.3 / 2.3
+eps=0.10 all  doses 26.7 half 170 equil 0.752 rest 2.5 / 2.5
+eps=0.10 half doses 26.7 half 164 equil 0.778 rest 2.4 / 2.4
