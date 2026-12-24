@@ -25,4 +25,7 @@
 7e product                                                                 holds
 8a case 3, f = m/(1+m)                                                     holds
 8a case 3, f = 1 - 1/(2m)                                                  holds
+2b transfer function                                                       holds
+2b real part                                                               holds
+2b real part with a wrong sign                                             FAILS (control, must fail)
 all as expected: True

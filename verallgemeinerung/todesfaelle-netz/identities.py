@@ -113,4 +113,16 @@ f1, f2 = mx / (1 + mx), 1 - 1 / (2 * mx)
 J1 = mx / f2 - nn / ll - (f2 - sp.Rational(1, 2)) / (f2 * ll)
 check("8a case 3, f = m/(1+m)", (1 + nn) * (xx - (1 + xx) * f1 / (1 + ll)) - f1 / (1 + ll) * ll * (1 - nn / ll + mx))
 check("8a case 3, f = 1 - 1/(2m)", (1 + nn) * (xx - (1 + xx) * f2 / (1 + ll)) - f2 / (1 + ll) * ll * J1)
+# 2b: a closed city; G of the open city (report [E], section 4) with all death rates zero
+La, al0, ka0, ga0, de0, nu0 = pos("La al0 ka0 ga0 de0 nu0")
+r00 = al0 + ka0
+RR = (La + r00) * (La + ga0)
+Gopen = ((La + de0) * RR - de0 * (ka0 * (La + ga0) + al0 * ga0)) / (RR * ((La + nu0) * (La + de0) - de0 * nu0))
+Pcl = (La + r00 + de0 + de0 * al0 / (La + ga0)) / (La + de0 + nu0)
+check("2b transfer function", (La + r00) * Gopen - Pcl)
+om = sp.symbols("om", positive=True)
+rePart = sp.re(sp.expand_complex(Pcl.subs(La, sp.I * om)))
+B0 = de0 + nu0
+check("2b real part", rePart * (om**2 + B0**2) - (B0 * (r00 + de0) + om**2 + de0 * al0 * (B0 * ga0 - om**2) / (ga0**2 + om**2)))
+check("2b real part with a wrong sign", rePart * (om**2 + B0**2) - (B0 * (r00 + de0) + om**2 + de0 * al0 * (B0 * ga0 + om**2) / (ga0**2 + om**2)), expect=False)
 print("all as expected:", ok)

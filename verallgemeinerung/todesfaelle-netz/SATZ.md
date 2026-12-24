@@ -15,7 +15,7 @@ Gefragt war: Läuft im Netz aus n Städten mit zwei ansteckenden Stadien, nachla
 | **(B)** | **κ(α + κ + d_a) ≤ κ(γ + d_y) + αγ**, und ν = 0 oder η = 0 |
 | **(C)** | lebenslange Immunität: δ = 0, sonst beliebige Raten |
 
-**(B) gilt insbesondere, wenn κ ≤ γ und d_a ≤ d_y ist:** Im ersten Stadium genest man nicht schneller und stirbt nicht häufiger als im zweiten. Auch κ = 0 genügt (aus dem ersten Stadium geht jeder ins zweite oder stirbt). Wie hoch die Sterblichkeit ist, spielt keine Rolle.
+**(B) gilt insbesondere, wenn κ ≤ γ und d_a ≤ d_y ist:** Im ersten Stadium genest man nicht schneller und stirbt nicht häufiger als im zweiten. Auch κ = 0 genügt, wenn γ > 0 ist (aus dem ersten Stadium geht jeder ins zweite oder stirbt). Wie hoch die Sterblichkeit ist, spielt keine Rolle.
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Sterberate ohne Krankheit, d_a, d_y und η zusätzliche Sterberaten im ersten Stadium, im zweiten und bei Immunen.
 
@@ -33,7 +33,10 @@ x' = Λ − (μ + ν)x + δz − J ,   a' = J − r₀a ,   y' = αa − ρ₀y 
 r₀ = α + κ + μ + d_a ,   ρ₀ = γ + μ + d_y ,   e₀ = δ + μ + η ,        J_i = x_i Σ_j ( W^A_ij a_j + W^I_ij y_j ) .
 ```
 
-Voraussetzungen: Λ, μ, α, γ > 0 in jeder Stadt, alle übrigen Raten ≥ 0, W^A und W^I ≥ 0, W^A + W^I irreduzibel (bei einer Stadt: positiv). R0 wie in [E], Abschnitt 4.
+Voraussetzungen: In jeder Stadt α > 0 und γ + μ > 0, alle übrigen Raten ≥ 0, in Städten nach (B) außerdem γ > 0. W^A und W^I ≥ 0, W^A + W^I irreduzibel (bei einer Stadt: positiv). R0 wie in [E], Abschnitt 4, für geschlossene Städte mit X_i = δK/(δ + ν) (siehe (1a), die Formel dort wäre 0/0). Jede Stadt ist von einer der beiden Arten, beide dürfen im selben Netz vorkommen:
+
+- **offen:** Λ > 0 und μ > 0,
+- **geschlossen:** Λ = μ = d_a = d_y = η = 0 und δ > 0. Dann ist x + a + y + z = K konstant, und K > 0 ist vorgegeben. Eine geschlossene Stadt erfüllt immer (A).
 
 > **Satz.** Sei R0 > 1, und jede Stadt erfülle (A), (B) oder (C). Dann läuft jeder Verlauf, der mit Infizierten startet, in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
 >
@@ -41,7 +44,7 @@ Voraussetzungen: Λ, μ, α, γ > 0 in jeder Stadt, alle übrigen Raten ≥ 0, W
 
 **„Mit Infizierten“** heißt: Irgendwo ist a_i > 0, oder es ist y_i > 0 in einer Stadt i, deren zweites Stadium irgendwo ansteckt (W^I_ki > 0 für ein k). Bloß irgendwo y_i > 0 reicht nicht: Steckt das zweite Stadium niemanden an und ist überall a_i = 0, dann bleibt a = 0, und die Infektion stirbt aus.
 
-**Aus [E] übernommen:** Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infizierten, und es ist für alle Raten lokal asymptotisch stabil (Aussage L). R0 ≤ 1 ist Aussage A dort für η = 0 samt dem letzten Satz dort: Auf Dauer ist x_i höchstens so groß wie ohne Infektion, für η = 0 wegen der Rechnung dort, für ν = 0 wegen x ≤ x + a + y + z ≤ Λ/μ im Grenzwert, für δ = 0 wegen x' ≤ Λ − (μ + ν)x.
+**Aus [E] übernommen:** Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infizierten, und es ist für alle Raten lokal asymptotisch stabil (Aussage L). R0 ≤ 1 ist Aussage A dort für η = 0 samt dem letzten Satz dort: Auf Dauer ist x_i höchstens so groß wie ohne Infektion, für η = 0 wegen der Rechnung dort, für ν = 0 wegen x ≤ x + a + y + z ≤ Λ/μ im Grenzwert, für δ = 0 wegen x' ≤ Λ − (μ + ν)x. [E] setzt überall Λ > 0 voraus. Warum L und A auch mit geschlossenen Städten gelten, steht in 2b.
 Zu zeigen ist hier nur, dass jeder Verlauf dem Gleichgewicht beliebig nahe kommt.
 
 `*` ist das Gleichgewicht mit Infizierten, und h(q) = q − 1 − ln q ≥ 0.
@@ -64,8 +67,33 @@ U' ≤ h(1/s) + (1 − 1/s) D + h(j/e) .                                        
 ```
 
 - **(C), δ = 0:** Hier ist D = (μ + ν)(x − x*)/J*, also (1 − 1/s)D ≥ 0, und U = 0 genügt.
-- **(A):** Die Funktion steht in [R] und [K]. Sie gilt, sobald x + a + y + z = Λ/μ ist (Abschnitt 9).
+- **(A):** Die Funktion steht in [R] und [K]. Sie gilt, sobald x + a + y + z = Λ/μ (geschlossene Stadt: K) ist (Abschnitt 9).
 - **(B):** Abschnitt 3 bis 8. Ohne zusätzliche Todesfälle ist das Fall (A), also darf man d_a + d_y + η > 0 annehmen, und δ > 0 (sonst (C)).
+
+### 2b. Geschlossene Städte
+
+In einer geschlossenen Stadt ist ρ₀ = γ, r₀ = α + κ, e₀ = δ. Setze B₀ := δ + ν > 0. Mit z = K − x − a − y ist
+
+```
+x' = δK − B₀x − δ(a + y) − J ,          Wert ohne Infektion:  X = δK/B₀ > 0 .                                (1a)
+```
+
+**Aussage L.** *Eindeutigkeit:* Im Gleichgewicht ist a = J/r₀, y = αa/γ, also x = X − G₀J mit G₀ = (r₀ + δ + δα/γ)/(r₀B₀) > 0. Mehr als X > 0 und G₀ > 0 benutzt [E] von einer Stadt nicht: J = Xf/(1 + G₀f) ist streng wachsend und streng konkav in f. (z ≥ 0 folgt aus δz = κa + γy + νx.)
+*Stabilität:* Störungen erhalten K, für sie ist also x̂ + â + ŷ + ẑ = 0. Für eine Störung e^{λt} folgt aus (1a), â = Ĵ/(λ + r₀) und ŷ = αâ/(λ + γ), dass x̂ = −G(λ)Ĵ ist mit
+
+```
+P(λ) := (λ + r₀)G(λ) = [ λ + r₀ + δ + δα/(λ + γ) ]/(λ + B₀) .
+```
+
+P geht für große λ gegen 1 und hat für Re λ ≥ 0 keinen Pol. Für λ = iω ist
+
+```
+|iω + B₀|²·Re P = B₀(r₀ + δ) + ω² + δα(B₀γ − ω²)/(γ² + ω²) ≥ B₀(r₀ + δ) + ω² − δα ≥ B₀δ + ω² > 0 ,
+```
+
+weil B₀r₀ ≥ δα ist. Das ist Schritt 2 des Beweises in [E], und Schritt 1, 3 und 4 gelten unverändert, auch wenn offene und geschlossene Städte gemischt sind, denn sie benutzen von jeder Stadt nur Re P > 0. (In Schritt 4 steht λ + B₀ ≠ 0 statt D(λ) ≠ 0.) „Lokal asymptotisch stabil“ meint hier wie im ganzen Text: unter den Startwerten mit demselben K_i in jeder geschlossenen Stadt i.
+
+**Aussage A.** Aus (1a) folgt x' ≤ δK − B₀x, also auf Dauer x ≤ X, und auf der ω-Grenzmenge x ≤ X immer. Bei x = X ist x' = −δ(a + y) − J ≤ −J. Genau das benutzt [E] bei R0 < 1 und bei R0 = 1 von einer Stadt. ∎
 
 ## 3. Alle Todesfälle in einer Zahl
 
@@ -466,18 +494,18 @@ Damit ist (4) gezeigt, also (1) für jede Stadt mit (B), mit Gleichheit nur im G
 
 Sei ein Verlauf mit Infizierten gegeben und Ω seine ω-Grenzmenge.
 
-1. *Beschränkt, Ω kompakt und invariant.* (x + a + y + z)' ≤ Λ − μ(x + a + y + z). Auf Ω ist in Städten mit (A) immer x + a + y + z = Λ/μ.
+1. *Beschränkt, Ω kompakt und invariant.* In offenen Städten ist (x + a + y + z)' ≤ Λ − μ(x + a + y + z), in geschlossenen ist x + a + y + z = K. Auf Ω ist in offenen Städten mit (A) immer x + a + y + z = Λ/μ. In allen Städten mit (A) ist die Summe auf Ω also konstant. **Für geschlossene Städte steht K statt Λ/μ.**
 2. *Ω enthält einen Punkt mit Infizierten.* Sonst gehen alle a_i gegen 0 (und mit ihnen alle y_i, denn y' = αa − ρ₀y), also x_i gegen den Wert X_i ohne Infektion. Wegen R0 > 1 wächst dann eine gewichtete Summe der a_i und y_i schließlich exponentiell, Widerspruch. (Wie [N], Abschnitt 8, Punkt 1.) Das Gewicht von a_i ist immer positiv, das von y_i genau dann, wenn das zweite Stadium von Stadt i irgendwo ansteckt.
    Die Summe ist positiv, denn sie ist es beim Start und bleibt es, weil die Infektion durch a_i' ≥ −r₀a_i und y_i' ≥ −ρ₀y_i nie ganz verschwindet. Es geht also nicht jedes a_i gegen 0, und Ω enthält einen Punkt mit a_i > 0 für ein i.
-3. *Der volle Verlauf durch diesen Punkt.* Er existiert für alle Zeiten t ∈ ℝ, bleibt in Ω und ist beschränkt. Dort sind alle x_i > 0 (bei x_i = 0 wäre x_i' > 0, also x_i vorher negativ). Wäre ein a_i zu einer Zeit null, dann wegen a_i' ≥ −r₀a_i zu allen früheren Zeiten, also dort auch J_i = 0. Damit sind dort alle a_j und y_j null, die Stadt i anstecken, und ist y_j in der ganzen Vergangenheit null, dann wegen y_j' = αa_j − ρ₀y_j auch a_j.
-   Weil W^A + W^I irreduzibel ist, sind dann in der ganzen Vergangenheit alle a_j null, und ein y_j wäre rückwärts unbeschränkt, wenn es nicht null ist. Also wären alle Infizierten null, auch jetzt, Widerspruch. Somit sind alle a_i > 0 zu allen Zeiten, und y_i > 0, z_i > 0 (für δ_i > 0), weil y_i(t) = ∫₀^∞ e^{−ρ₀τ}αa(t − τ)dτ und z_i(t) = ∫₀^∞ e^{−e₀τ}(κa + γy + νx)(t − τ)dτ ist.
-4. *V.* Auf diesem Verlauf ist V = V_inf + Σ c_iJ_i*U_i endlich und ≥ 0, mit U_i = φ_i(Φ_i + L_i)/Γ_i für (B), U_i = 0 für (C) und U_i nach [R], Abschnitt 8, oder [K], Abschnitt 8, für (A). V ist lokal Lipschitz und fällt nach 2a und (1). (Für (A) sind das wegen Punkt 1 genau die Gleichungen von dort, bis auf den Maßstab Λ/μ, und x ≤ X gilt auf Ω wie dort.)
-   V hält für t ≥ 0 alle a_i von 0 fern, damit auch y_i und z_i.
+3. *Der volle Verlauf durch diesen Punkt.* Er existiert für alle Zeiten t ∈ ℝ, bleibt in Ω und ist beschränkt. Dort sind alle x_i > 0. In einer offenen Stadt wäre bei x_i = 0 sonst x_i' > 0, also x_i vorher negativ. In einer geschlossenen Stadt ist bei x_i = 0 sonst x_i' = δz_i ≤ 0, also z_i = 0, wegen z_i' ≥ −δz_i dann z_i = 0 in der ganzen Vergangenheit, also dort auch γy_i = 0, y_i = 0 und wegen α > 0 auch a_i = 0. Dann wäre x_i = K in der Vergangenheit und aus Stetigkeit auch jetzt, Widerspruch. Wäre ein a_i zu einer Zeit null, dann wegen a_i' ≥ −r₀a_i zu allen früheren Zeiten, also dort auch J_i = 0. Damit sind dort alle a_j und y_j null, die Stadt i anstecken, und ist y_j in der ganzen Vergangenheit null, dann wegen y_j' = αa_j − ρ₀y_j auch a_j.
+   Weil W^A + W^I irreduzibel ist, sind dann in der ganzen Vergangenheit alle a_j null, und ein y_j wäre rückwärts unbeschränkt, wenn es nicht null ist. Also wären alle Infizierten null, auch jetzt, Widerspruch. Somit sind alle a_i > 0 zu allen Zeiten, und y_i > 0 und in Städten nach (B) auch z_i > 0, weil y_i(t) = ∫₀^∞ e^{−ρ₀τ}αa(t − τ)dτ und z_i(t) = ∫₀^∞ e^{−e₀τ}(κa + γy + νx)(t − τ)dτ ist.
+4. *V.* Auf diesem Verlauf ist V = V_inf + Σ c_iJ_i*U_i endlich und ≥ 0, mit U_i = φ_i(Φ_i + L_i)/Γ_i für (B), U_i = 0 für (C) und U_i nach [R], Abschnitt 8, oder [K], Abschnitt 8, für (A). V ist lokal Lipschitz und fällt nach 2a und (1). (Für (A) sind das wegen Punkt 1 genau die Gleichungen von dort, bis auf den Maßstab Λ/μ oder K, und x ≤ X gilt auf Ω wie dort. [R] und [K] verlangen nur γ + μ > 0 und X > 0, lassen μ = 0 also zu.)
+   V hält für t ≥ 0 alle a_i von 0 fern, damit auch y_i und in Städten nach (B) z_i. (Für Städte nach (A) steht die entsprechende Aussage in [R] und [K], jeweils Abschnitt 8, für das z von dort, in dem die Geburten eingerechnet sind.)
    (Fällt eine Stadt nach (A) unter [N], Zeile (a), dann hängt ihr U von der Vergangenheit des Verlaufs ab und ist keine Funktion des Zustands. Dass U entlang der verschobenen Verläufe trotzdem konvergiert, steht in [N], Abschnitt 8, Punkt 4.)
 5. *Grenzwert.* Für eine Folge t_k → ∞ konvergieren die verschobenen Verläufe gegen einen Verlauf in Ω, auf dem V konstant ist (V ist auf kompakten Mengen im Inneren stetig, für (B) nach Lemma 2, für (A) siehe Punkt 4). Dort ist in (1) in jeder Stadt fast immer Gleichheit.
    *(B):* Die Stadt ist im Gleichgewicht, erst fast immer, dann aus Stetigkeit immer. *(C):* s = 1 immer, also J = J* aus der Gleichung für x, und a, y, z sind beschränkte Lösungen linearer Gleichungen für alle Zeiten, also konstant. *(A):* [R] und [K], jeweils Abschnitt 8.
    Das Gleichgewicht liegt also in Ω.
-6. Es ist lokal asymptotisch stabil ([E], Aussage L). Der Verlauf kommt ihm beliebig nahe und läuft also hinein. ∎
+6. Es ist lokal asymptotisch stabil ([E], Aussage L, und 2b). Der Verlauf kommt ihm beliebig nahe und läuft also hinein. ∎
 
 ## 10. Nachgerechnet, mit Kontrollen
 
@@ -485,7 +513,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
-| `identities.py` | exakt: Abschnitt 3, (2), Lemma 3, (14), (16), die Formeln in 7, 8a Fall 3 und 8b | stimmt | absichtlich falsche fallen auf |
+| `identities.py` | exakt: Abschnitt 3, (2), Lemma 3, (14), (16), die Formeln in 2b, 7, 8a Fall 3 und 8b | stimmt | absichtlich falsche fallen auf |
 | `steps.py` | (6), 7, 8a, 8b und die einzelnen Abschätzungen, je bis 1,5 Millionen Parametersätze, zwei Startwerte | nie verletzt | vier falsche Varianten: alle verletzt |
 | `attack.py` | gezielte Suche nach dem kleinsten Wert von (8), alle neun Größen frei, dazu die zwei bekannten heiklen Stellen | immer positiv | zwei verworfene Fassungen von g: verletzt |
 | `city.py` | (1) direkt aus dem Modell in den ursprünglichen Raten, für 6,6 Millionen Zustände, auch mit dem ungünstigsten J | nie verletzt, Φ ≥ 0 | g = 0 und halbes g: verletzt |
@@ -509,9 +537,10 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 
 ## 13. Berichtigungen
 
-24.12.2026, nach Hinweisen des unabhängigen Lesers. An den Abschnitten 3 bis 7 ist nichts geändert. Der Prüfbericht bezieht sich auf die Fassung vor dem letzten Punkt der Liste.
+24.12.2026, nach Hinweisen des unabhängigen Lesers. An den Abschnitten 3 bis 7 ist nichts geändert.
 
 - **Abschnitt 2 (Aussage):** „Mit Infizierten“ war zu weit gefasst (irgendwo y_i > 0). Gegenbeispiel dazu: eine Stadt, W^I = 0, W^A = 6, Λ = μ = α = κ = γ = δ = d_y = 1, ν = d_a = η = 0. Dann gilt (B), R0 = 2, und der Start (x, a, y, z) = (1, 0, 1, 0) stirbt aus.
 - **Abschnitt 9, Punkte 2 und 3:** Gewichte der y_i dürfen null sein, Schluss auf a_i > 0 entsprechend ausgeschrieben. **Punkte 4 und 5:** Hinweis auf [N] für Städte, deren U von der Vergangenheit abhängt.
 - **Abschnitt 8:** ζ = 1 erwähnt, zwei gerundete Tabellenwerte berichtigt.
 - **Abschnitt 2, R0 ≤ 1:** Städte mit δ = 0 ergänzt. Kopf und Abschnitt 12: Hinweis auf die Prüfung.
+- **Abschnitte 2, 2b (neu) und 9, Punkte 1, 3, 4 und 6:** Geschlossene Städte (Λ = μ = 0) sind jetzt zugelassen, auch neben Städten mit Todesfällen, nach einem Hinweis des Lesers der Lean-Aussage. Außerdem genügt außerhalb von (B) γ + μ > 0 statt γ > 0. Vom selben Prüfer nachgelesen (Bericht, Abschnitt 8), danach nur noch X_i für geschlossene Städte bei R0 dazugeschrieben und z_i > 0 in Abschnitt 9 auf Städte nach (B) beschränkt.
