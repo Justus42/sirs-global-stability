@@ -1,0 +1,2 @@
+proof weights : networks with V' > 0: 0 of 1500  largest V'/scale 0.00e+00
+control : networks with V' > 0: 17 of 1500  largest V'/scale 1.42e+01
