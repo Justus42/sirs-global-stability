@@ -7,7 +7,7 @@
 - **„Der Umzug ist symmetrisch“:** genügt nicht bei einseitiger Ansteckung zwischen zwei gleich großen Städten (E1).
 - **„Der Verkehr ist ausgeglichen, Ansteckung nur zu Hause“:** genügt nicht (E3, E3b), bekannt aber nur bei sehr verschieden großen Städten und Immunität ab 2.500 Krankheitsdauern. Für gleich große Städte ist nichts widerlegt.
 - **„Jede Stadt trägt ihre Infektion vor allem selbst“:** genügt nicht (E4, in jeder Stadt mindestens 70 % der neuen Fälle vor Ort). Bedingung (A) verlangt, dass der Zuschuss von außen im Promillebereich bleibt.
-- **„Umzüge sind selten“ ohne Zusatz:** genügt nicht, sobald man sich auch zwischen Städten ansteckt (E1b, Aufenthalt 400 Krankheitsdauern). Satz 2 gilt nur bei Ansteckung zu Hause.
+- **„Umzüge sind selten“ ohne Zusatz:** genügt nicht (E1b, Aufenthalt 400 Krankheitsdauern). Dort wird auch zwischen den Städten angesteckt, und eine Stadt hat für sich R = 0,014. Satz 2 schließt beides aus.
 - **Beweis für ausgeglichenen Verkehr über Symmetrie:** Der Operator für die Infizierten ist dann selbstadjungiert, der für die Immunen auch. Nach Division durch die Ansteckungskraft ist es das Produkt aber nicht mehr, der Realteil hat kein festes Vorzeichen. Störungsrechnung für sehr lange Immunität zeigt, dass das kein Mangel des Beweises ist, sondern zu E3 führt.
 - **Funktion V aus `stufe2/bauform`** mit Umzug: Der Rest x*(c^T P)h(s) bleibt, siehe SATZ.md, Abschnitt 6, Punkt 3. Nur unter Bedingung (A) gedeckt.
 - **Suchziel „Re λ geteilt durch mittlere Dämpfung“:** unbrauchbar, eine einzige Stadt mit riesiger Ansteckung zieht den Wert künstlich gegen 0. Re λ/|λ| mit fester Immunitätsdauer funktioniert.

@@ -1,6 +1,6 @@
 # Umzug zwischen Städten: Wann pendelt sich die Infektion trotzdem ein?
 
-24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Eine zweite KI-Sitzung hat Beispiele und Sätze nachgerechnet und bestätigt (`pruefungen/pr-217.md`), kein Mathematiker hat sie gelesen, nichts davon ist in Lean. Diese Fassung enthält ihre Korrekturen. Herleitungen: `SATZ.md`.
+24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Eine zweite KI-Sitzung hat Beispiele und Sätze nachgerechnet und bestätigt (`pruefungen/pr-217.md`), kein Mathematiker hat sie gelesen, nichts davon ist in Lean. Diese Fassung enthält ihre Korrekturen. Danach ergänzt und noch nicht gegengelesen: der Vergleich mit Liu und Tian 2020. Herleitungen: `SATZ.md`.
 
 **Frage.** Menschen ziehen zwischen Städten um und nehmen Infektion und Immunität mit. Der R-Wert liegt über 1. Läuft trotzdem jeder Verlauf in ein festes Gleichgewicht?
 
@@ -23,8 +23,8 @@
 
    Beispiel: Immunität ein Jahr, R mindestens 2, dann genügen 4,4 Jahre je Stadt.
 
-   **Das gilt nicht mehr, wenn man sich auch zwischen Städten ansteckt**, etwa durch Besuche oder Pendeln. In einem Beispiel (E1b) mit einer Woche Krankheit, knapp zehn Jahren Immunität und 7,7 Jahren Aufenthalt schwingt es trotzdem. Die Ansteckung ist dort allerdings unnatürlich einseitig.
-3. **Gleiche Städte** (gleiche Raten, gleich starke und gegenseitige Kontakte, die Größe darf verschieden sein): Es pendelt sich bei jedem Umzug ein. Das ist vermutlich bekannt.
+   **Steckt man sich auch zwischen Städten an**, etwa durch Besuche oder Pendeln, **ist das nicht belegt.** In einem Beispiel (E1b) mit einer Woche Krankheit, knapp zehn Jahren Immunität und 7,7 Jahren Aufenthalt schwingt es trotz seltener Umzüge. Dort ist die Ansteckung allerdings unnatürlich einseitig, und eine Stadt hat für sich ein R weit unter 1. Woran von beidem es liegt, zeigt das Beispiel nicht.
+3. **Gleiche Städte** (gleiche Raten, gleich starke und gegenseitige Kontakte, die Größe darf verschieden sein): Es pendelt sich bei jedem Umzug ein. Einen wichtigen Teil davon haben Liu und Tian schon 2020 bewiesen (siehe Neuheit).
 
 Reines Pendeln ohne Umzug ist ein anderer Fall. Dafür gilt der Netzsatz schon.
 
@@ -50,9 +50,16 @@ In allen Beispielen ziehen Gesunde, Infizierte und Immune **gleich schnell** um.
 
 ## Neuheit
 
-Die Bedingung in Punkt 1 ist **nicht neu gedacht**: Kuniya, Muroya und Enatsu haben sie 2014 für lebenslange Immunität bewiesen, mit gleich schnellem Umzug für alle. Unser Zusatz ist die nachlassende Immunität. Zu Gegenbeispielen dieser Art fanden wir nichts, belegt ist das nicht. Eine Arbeit (Liu und Tian 2020) kennen wir nur aus Auszügen. Sie könnte Punkt 3 enthalten oder, falls dort die Städte verschieden sein dürfen, unseren Gegenbeispielen widersprechen.
+Die Bedingung in Punkt 1 ist **nicht neu gedacht**: Kuniya, Muroya und Enatsu haben sie 2014 für lebenslange Immunität bewiesen, mit gleich schnellem Umzug für alle. Unser Zusatz ist die nachlassende Immunität. Zu Gegenbeispielen dieser Art fanden wir nichts, belegt ist das nicht.
+
+**Liu und Tian 2020** haben wir jetzt im Volltext gelesen. Sie beweisen: Haben alle Städte dieselben Raten, steckt man sich nur in der eigenen Stadt an und zieht man zwischen je zwei Städten gleich schnell hin wie zurück, dann pendelt sich alles ein, sofern Gesunde, Infizierte und Immune gleich schnell umziehen. Geburten und Todesfälle sind dort dabei. Den Beweis haben wir nachgerechnet, er stimmt.
+
+- **Unseren Gegenbeispielen widerspricht das nicht.** In ihnen sind entweder die Städte verschieden, oder man steckt sich auch zwischen Städten an.
+- **Punkt 3 ist damit im Kern nicht neu.** Darüber hinaus erlaubt er Umzug im Kreis, verschieden große Städte und Ansteckung zwischen Städten, aber keine Geburten und Todesfälle.
+- Die Punkte 1 und 2 und die Gegenbeispiele stehen dort nicht.
 
 ## Empfehlung
 
 1. **Vorerst aufhören.** Die Grundfrage ist beantwortet: Gleich schneller Umzug allein genügt nicht, und für einige klare Fälle gibt es eine Bedingung, die man nachrechnen kann. Den Alltag mit Besuchen, Pendeln **und** Umzug deckt das nicht ab.
-2. **Kein Lean und keine Einreichung**, bevor Liu und Tian 2020 gelesen ist. Vielleicht kommst du über den Browser an den [Volltext](https://doi.org/10.1016/j.jde.2020.07.038).
+2. **Punkt 3 nicht als neu ausgeben**, sondern [Liu und Tian 2020](https://doi.org/10.1016/j.jde.2020.07.038) nennen.
+3. **Lean oder Einreichung nur für die Gegenbeispiele erwägen.** Liu und Tian stehen dem nicht mehr im Weg. Vorher noch einmal gezielt nach fremden Gegenbeispielen suchen.
