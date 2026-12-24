@@ -6,7 +6,7 @@ Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bed
 **Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat auch ChatGPT (Dot) geprüft, ohne Lean-Lauf. Was fehlt, steht unter „Offen“.
 Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
-**Stand 24.12.2026 (Entscheidung von Justus):** Der Eintrag zu Vermutung 15 für eine Stadt ist zurückgezogen und wird nicht neu eingereicht. Dieser Eintrag steht für sich und setzt keinen anderen voraus. Der spätere Netzsatz mit zwei Infektionsstadien und Impfung liegt in der Bibliothek und gehört nicht dazu. Der früher eingefrorene Commit `f152cfa` gilt nicht mehr.
+**Stand 24.12.2026 (Entscheidung von Justus):** Der Eintrag zu Vermutung 15 für eine Stadt ist zurückgezogen und wird nicht neu eingereicht. Dieser Eintrag wird zuerst eingereicht. Er steht für sich und setzt keinen anderen voraus. Der spätere Netzsatz mit zwei Infektionsstadien und Impfung liegt in der Bibliothek und gehört nicht dazu. Der früher eingefrorene Commit `f152cfa` gilt nicht mehr.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026.
@@ -139,7 +139,7 @@ Offen:
 - [x] Eine andere Sitzung hat jeden Satz des neuen Abstracts gegen `Challenge.lean` gelesen. Ihre drei Befunde sind die genannten Korrekturen.
 - [ ] Die Pull Requests 183 (Suche in Lean-Repos) und 185 (Prüfbericht) sind auf `main`. Diese Texte verweisen auf ihre Dateien, sie dürfen also erst danach gemergt werden.
 - [x] Öffentliche Repos sind nach früheren Lean-Beweisen durchsucht (`literatur/2026-12-24_lean-repos.md`), der Neuheitssatz ist angepasst.
-- [ ] Justus hat die Änderung im letzten Absatz des Abstracts freigegeben (24.12.2026).
+- [x] Justus hat den letzten Absatz des Abstracts am 24.12.2026 in einer kürzeren Fassung freigegeben, sie ist wörtlich übernommen und gegen `related_formalizations` gehalten.
 - [ ] Kurz vor dem Einreichen ist die Suche in den Lean-Repos wiederholt, denn sie wachsen täglich.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 

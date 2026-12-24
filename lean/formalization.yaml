@@ -52,15 +52,13 @@ project:
     equilibrium with infection, but convergence only for W of rank one with equal recovery rates. For the main theorem with
     R0 > 1 we give a Lyapunov function that combines known terms and network weights with a further term for each city.
 
-    Novelty is unknown. For one population, theorems corresponding to the main theorem are known. For several populations, we
-    know of proofs only under additional conditions or for special couplings. In a limited search of public Lean
-    repositories, which ended on 24 December 2026, we found no Lean proof of our theorems for networks. For one city and R0 >
-    1, theorem (2) is covered by a Lean proof that others published, dated 16 December 2026
-    (github.com/lefttosolve-bio/left-to-solve-biology, pull request 769). Two further Lean proofs by others, dated 15
-    December 2026, cover it for starts in the interior, one of them only with births (commits 51fa2e1 and 59e1e76 in forks of
-    that repository). We have not checked them. Our searches had gaps, and a paper by Luo, Zhang, Teng and Zheng (2021),
-    whose full text we could not obtain, may anticipate these results in whole or in part. Definitions, statements and proofs
-    were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+    Novelty is unknown. For one population, theorems corresponding to the main theorem are known; for several, we know of
+    proofs only under additional conditions or for special couplings. For one city and R0 > 1, others published Lean proofs
+    of theorem (2) about a week before this entry, one of them for all starts covered here (links and scope in the metadata;
+    we have not checked them). A limited search of public Lean repositories up to 24 December 2026 found no Lean proof of our
+    theorems for networks. A paper by Luo, Zhang, Teng and Zheng (2021), whose full text we could not obtain, may anticipate
+    these results in whole or in part. Definitions, statements and proofs were written by an AI model. Lean checked the
+    proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -449,8 +447,8 @@ review:
     whole-number calculation the stored wave, the matrices along it and the inverse matrix satisfy the bounds that the Lean proof uses. It asked for more precise
     texts, among them what the example says about the question of Tang, Teng and Jiang; the texts were corrected (pruefungen/gegenlesen-dot-3.md, in German). It did not run
     Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
-    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. The passage on Lean proofs by others was added on 24 December 2026 by
-    another session and read by a further one (pruefungen/pr-179.md, in German). None of the readings by
+    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. A passage on Lean proofs by others was added on 24 December 2026 by
+    another session, read by a further one (pruefungen/pr-179.md, in German) and then shortened in that separate chat. None of the readings by
     other models listed above covers it.
 
 alignment:
