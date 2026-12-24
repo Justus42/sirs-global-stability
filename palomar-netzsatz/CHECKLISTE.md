@@ -26,10 +26,10 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] **Frühere Beweise für eine Stadt genannt**, mit Link, Datum (UTC) und dem Zusatz, dass wir sie nicht geprüft haben: drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8). Nur 769 enthält den Beweis selbst. 1133 und 989 enthalten nur die Aussage, die Beweise liegen in Forks (Commits 51fa2e1 und 59e1e76) und gelten nur für Starts im Inneren, 989 nur mit Geburten (Pull Request 185, Befund 1).
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [x] Andere Sitzung hat Aussagen, Übersetzung, Texte und Skripte gelesen (Pull Request 175, `pruefungen/pr-164.md`): Lean bestanden, vier mittlere und neun kleine Textbefunde, alle am Original oder am Beweis nachgesehen und eingearbeitet.
-- [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
+- [x] Veröffentlichte Fassung von Ottaviano u. a. 2023 mit arXiv v2 verglichen (frei zugänglich bei iris.polito.it, Handle 11583/2993453): Modell, Annahme 1, Lemma 2 mit (6), (9), (10), Theoreme 4, 5, 6, 9, 14, 15 und die offene Frage stimmen überein. ChatGPT (Dot) kam zum selben Ergebnis. Die Beweise wurden nicht verglichen.
 - [x] Andere Sitzung hat das gekürzte Abstract gelesen (Stand 5aa0694, `pruefungen/pr-164.md`, Abschnitt 11): bestanden, drei kleine Änderungen, eingearbeitet.
 - [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
-- [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines die Aussagen oder Beweise gelesen, Gemini nur Titel und Abstract.
+- [x] Gegenlese durch ein fremdes Modell: ChatGPT (Dot), kein mathematischer Einwand, fünf Textbefunde (`pruefungen/gegenlesen-dot-netzsatz.md`). Kein Lean-Lauf, innere Hilfssätze nicht nachgerechnet. Gemini kennt nur Titel und Abstract.
 - [ ] Vor der Einreichung kurz nachsehen, ob in den fremden Lean-Repos etwas dazugekommen ist, auch in atlas-lean 41738.
 - [x] 165, 174 und 175 sind auf `main`.
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
@@ -75,7 +75,7 @@ Abweichungen von der Kurzfassung: „always settles“ nur mit den Voraussetzung
 | offene Frage: β_A ≠ β_I, δ_A ≠ δ_I | `convergence` | enthalten |
 | Starts bei R0 > 1 im Inneren (Theoreme 5 und 6: ganz Γ) | alle Starts in Γ̄: wo noch jemand andere anstecken kann (`Attracts`), und die übrigen (`Fades`, genau die Verneinung) | allgemeiner |
 
-**R0 im Original [unsere Lesart, in Pull Request 174 von einer zweiten Sitzung nachgerechnet, von keinem Menschen]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j.
+**R0 im Original [in Pull Request 174 von einer zweiten Sitzung nachgerechnet, von keinem uns bekannten Menschen]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j. Bestätigt haben den Index auch ChatGPT (Dot) mit eigener Rechnung und die Lean-Datei in atlas-lean 41738, die ihn ausdrücklich gegenüber der Quelle berichtigt. Den Kommentar eines Prüfprogramms dort hat nur Dot gesehen.
 
 ## Vergleich mit `ChallengeN` aus Pull Request 174
 

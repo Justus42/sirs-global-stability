@@ -24,7 +24,8 @@ The groups need not be cities. They can be any groups of people that nobody leav
 ## The answer
 
 **The number *R₀*.** Count how many people in city *i* one infected person of city *j* infects over both stages, as long as nobody else
-is infected and vaccination has reached its steady state. These numbers form a matrix, and *R₀* is its spectral radius. For one city it is simply
+is infected and vaccination has reached its steady state. These numbers form a matrix, and *R₀* is its spectral radius. (The equations use
+fractions of the population of each city. The matrix for numbers of people is diagonally similar to the one used here and has the same spectral radius.) For one city it is simply
 the number of people whom one infected person infects.
 
 - **If *R₀ ≤ 1*, the infection dies out.** There is no equilibrium with infection. The state without infection is stable, and every solution converges to it.
@@ -33,7 +34,7 @@ the number of people whom one infected person infects.
   converge to the state without infection, which is then unstable. "Can still infect others" means: *A_j > 0* in some city *j*, or *I_j > 0* in some city *j*
   with *β_I,ij > 0* for some *i*.
 
-**What this means in the model.** Every solution converges to an equilibrium. With constant rates, fading immunity, vaccination and infections between
+**What this means in the model.** Every solution converges to an equilibrium, so waves that do not die down cannot occur. With constant rates, fading immunity, vaccination and infections between
 cities cannot by themselves keep waves going forever. Waves that do not die down need something outside this model and its assumptions. Candidates
 are seasons, new variants, changing behaviour, chance, deaths from the disease, or immunity that lasts about equally long for almost everybody (for
 the last, see Hethcote, Stech and van den Driessche 1981). The theorem does not say which of them is at
@@ -59,8 +60,10 @@ the rates allowed above.
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
 
-**The printed formula for *R₀*** in the arXiv version differs from ours if the death rates differ between the groups: it seems to carry the wrong index. This is
-our reading, and no human has checked it. If all death rates are equal, both agree.
+**The printed formula for *R₀*** in the paper can differ from ours if the death rates differ between the groups. It carries the death rate *μ_i* of the infected city *i*. The next-generation matrix
+*F V⁻¹* has *μ_j* of the infecting city *j*, because *V⁻¹* is multiplied from the right and its factors belong to the columns. If all death rates are equal, both
+agree. A public Lean file with statements about the same model [makes the same correction](https://github.com/facebookresearch/atlas-lean/blob/78e7157566bf8bf5c48c9d3f27944e8856f940ea/WantedExt/Biology/Epidemiology/MultiGroupSAIRSGlobalStabilityWanted.lean).
+We know of no human who has checked this. The arXiv version and the published article have the same formula.
 
 **One city is included.** For one city, the assumption on the network just says *β_A + β_I > 0*, and *R₀* is the number printed in
 [arXiv:2109.05122](https://arxiv.org/abs/2109.05122). The theorem then contains Conjecture 15 of that paper, for *α > 0*, *δ_I + μ > 0* and all other
@@ -140,11 +143,15 @@ The main work was done by an AI model.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
   from him.
 
-No model of another family has read the statements or the proofs.
+- **ChatGPT (Dot)** (OpenAI, model version not verified): a reading of the three statements, their translation to the library, the way the cases of the proof are put
+  together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
+  Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
+
+No model of another family has checked the proofs in full.
 
 ## References
 
-- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [arXiv:2202.02993](https://arxiv.org/abs/2202.02993); [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303). Read in the arXiv version.
+- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [arXiv:2202.02993](https://arxiv.org/abs/2202.02993); [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303). Read in the arXiv version; the statements used here were compared with the published article.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [arXiv:2109.05122](https://arxiv.org/abs/2109.05122); [Nonlinear Anal. Real World Appl. 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501).
 - Fan, Hao, Sun, Wei. *Global stability of multi-group SEIRS epidemic models with vaccination.* [Int. J. Biomath. (2018)](https://doi.org/10.1142/S1793524518500067). Abstract only.
 - H. R. Thieme. *Global asymptotic stability in epidemic models.* [Lecture Notes in Mathematics 1017 (1983), 608–615](https://doi.org/10.1007/BFb0103284). Known to us only from a review.
