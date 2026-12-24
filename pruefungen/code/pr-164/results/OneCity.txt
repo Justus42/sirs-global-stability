@@ -1,0 +1,4 @@
+'R0_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'valid_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_city_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'starts' depends on axioms: [propext, Classical.choice, Quot.sound]
