@@ -1,0 +1,1 @@
+model I, one-way rings of 40 equal cities, starts between e^-7 and e^2 times equilibrium: runs 24, not at the equilibrium at the end 0, largest distance 7.5e-09

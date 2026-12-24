@@ -3,7 +3,7 @@
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 PY=${PY:-python3}
 mkdir -p results
-for s in one_city later_peaks vaccine_duration formula2 networks; do $PY $s.py > results/$s.txt & done; wait
+for s in one_city later_peaks vaccine_duration formula2 networks chain second_reading; do $PY $s.py > results/$s.txt & done; wait
 $PY hidden_peak.py > results/hidden_peak.txt 2>/dev/null &
 $PY theorem2.py 1 mutual > results/theorem2_mutual.txt &
 $PY theorem2.py 2 one-way > results/theorem2_one_way.txt &

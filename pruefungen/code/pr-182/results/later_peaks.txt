@@ -26,5 +26,3 @@ eps=1e-02 peaks of the total %: 29.19 4.88 2.29 (days 58 360 597)
  10 cities chain    eps=0.10: first wave reaches 10 % between day   36 and   74; total peaks % 13.8 4.2 2.2 1.6 1.4; within 20 % after 2.3 (first) to 2.4 (last city) years
  40 cities everyone eps=0.01: first wave reaches 10 % between day   34 and   53; total peaks % 29.7 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
  40 cities everyone eps=0.10: first wave reaches 10 % between day   39 and   47; total peaks % 30.1 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
- 40 cities chain    eps=0.01: first wave reaches 10 % between day   34 and  235; total peaks % 1.6 1.6 1.7 1.7 1.7; within 20 % after 2.3 (first) to 2.8 (last city) years
- 40 cities chain    eps=0.10: first wave reaches 10 % between day   36 and  227; total peaks % 3.4 3.4 1.6 1.4 1.3; within 20 % after 2.3 (first) to 2.8 (last city) years

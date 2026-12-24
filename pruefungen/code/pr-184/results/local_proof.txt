@@ -1,0 +1,7 @@
+Re P(iw) * |denominator|^2, exact:
+  w^0: 37 terms, negative 0
+  w^2: 52 terms, negative 0
+  w^4: 14 terms, negative 0
+  w^6: 1 terms, negative 0
+P -> 1 at infinity; poles: denominator = (ga + p1 + s)*(dl*m1 + dl*s + e1*m1 + e1*nu + e1*s + m1*s + nu*s + s**2)
+networks 6000, largest Re/|.| of an eigenvalue -0.0420

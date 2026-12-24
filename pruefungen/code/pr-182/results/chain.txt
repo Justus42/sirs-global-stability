@@ -1,0 +1,14 @@
+eps=0.01: front theory 10.07 days per city, 393 days for 39 cities
+   zero start   LSODA  first wave reaches 10 % in city 1 on day 32, in the last one on day 430, difference 398
+   zero start   Radau  first wave reaches 10 % in city 1 on day 32, in the last one on day 430, difference 398
+   floor 1e-30  LSODA  first wave reaches 10 % in city 1 on day 34, in the last one on day 235, difference 201
+   floor 1e-30  Radau  first wave reaches 10 % in city 1 on day 34, in the last one on day 235, difference 201
+   floor 1e-14  LSODA  first wave reaches 10 % in city 1 on day 34, in the last one on day 106, difference 72
+   floor 1e-14  Radau  first wave reaches 10 % in city 1 on day 34, in the last one on day 106, difference 72
+eps=0.10: front theory 5.02 days per city, 196 days for 39 cities
+   zero start   LSODA  first wave reaches 10 % in city 1 on day 34, in the last one on day 226, difference 192
+   zero start   Radau  first wave reaches 10 % in city 1 on day 34, in the last one on day 226, difference 192
+   floor 1e-30  LSODA  first wave reaches 10 % in city 1 on day 35, in the last one on day 227, difference 192
+   floor 1e-30  Radau  first wave reaches 10 % in city 1 on day 35, in the last one on day 227, difference 192
+   floor 1e-14  LSODA  first wave reaches 10 % in city 1 on day 35, in the last one on day 106, difference 70
+   floor 1e-14  Radau  first wave reaches 10 % in city 1 on day 35, in the last one on day 106, difference 70

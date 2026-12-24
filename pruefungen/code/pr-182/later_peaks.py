@@ -72,6 +72,8 @@ for n in (10, 40):
             else:
                 A = np.eye(n, k=1) + np.eye(n, k=-1)
                 C = np.diag(1 - eps / 2 * A.sum(1)) + eps / 2 * A
+            if n == 40 and kind == "chain":
+                continue            # needs a start without a floor of infected people in the other cities, see chain.py
             y0 = np.full(n, 1e-30)
             y0[0] = 1e-5
             s = net(C * 3 / 7, np.full(n, 1 / 7), np.full(n, 1 / Y), y0, 12 * Y)
