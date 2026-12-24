@@ -1,0 +1,6 @@
+eps 2e-05: period 3.3585, y from 5.67e-07 to 1.67e-04, return error 2.3e-09, (E F - m E F/y)/E F = -5.244e-05
+two-jump curve N=2: min Re P^ = 6.250e-06 at w = 400
+two-jump curve N=4: min Re P^ = 2.499e-09 at w = 400
+two-jump curve N=6: min Re P^ = -6.752e-04 at w = 13.8
+two-jump curve N=8: min Re P^ = -2.571e-03 at w = 11
+two-jump curve N=20: min Re P^ = -1.553e-02 at w = 10

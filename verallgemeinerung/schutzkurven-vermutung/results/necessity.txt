@@ -1,0 +1,9 @@
+link 0: R0 1.14286 y* [3.12500000e-04 1.99136091e-65] leading eigenvalue 0.00206+2.56689j
+link 0.001: R0 1.14286 y* [3.12500029e-04 6.24998495e-07] leading eigenvalue 0.00206+2.56689j
+link 0.01: R0 1.14286 y* [3.12502878e-04 6.24990132e-06] leading eigenvalue 0.00198+2.56689j
+link 0.1: R0 1.14297 y* [3.12787719e-04 6.25418959e-05] leading eigenvalue -0.00585+2.56649j
+certain for 0.1, then exponential(1): min Re P^ = -1.242e-03 at w = 25.2
+certain for 0.01, then exponential(1): min Re P^ = -1.279e-05 at w = 246
+two stages: min Re P^ = 7.812e-11 at w = 400
+three stages: min Re P^ = -9.259e-03 at w = 2.24
+exponential: min Re P^ = 6.250e-06 at w = 400
