@@ -35,7 +35,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] Genauere Suche in öffentlichen Lean-Repos eingearbeitet (Pull Request 183, `literatur/2026-12-24_lean-repos.md`): der ganze Satz nicht gefunden, zwei fremde Beweise mit mehreren Gruppen überschneiden sich mit ihm, einen davon enthält er ganz, siehe unten.
 - [ ] 181 (mit `GuoLiShuai.lean.txt`) und 183 vor diesem Pull Request mergen, die Texte verweisen darauf.
 - [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
-- [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet.
+- [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet. Ebenso den Stand 82256cc (Abschnitt 10): bestanden, zwei kleine Änderungen, eingearbeitet.
 - [ ] Einreichen: nur Justus. Die Reihenfolge mit Eintrag 1 entscheidet er. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
@@ -81,7 +81,7 @@ In Lean aus den drei Aussagen des Eintrags hergeleitet, `EineStadt.lean.txt`, nu
 
 **Guo, Li, Shuai (93cf593): ganz. Ross-Macdonald (a679fb5): nur zum Teil.** Eine frühere Fassung dieser Tabelle legte μ = dS fest und kam deshalb auch beim ersten nur auf einen Teil. Berichtigt nach dem Gegenlesen: Kehrt in einer Gruppe niemand aus der Immunität zurück, ist μ dort frei wählbar. Der Teil zu Guo, Li, Shuai ist von der Gegenlese-Sitzung in Lean aus `convergence` hergeleitet (`pruefungen/code/pr-183/GuoLiShuai.lean.txt`) und hier von Hand nachgerechnet. Ross-Macdonald ist nur von Hand gerechnet.
 
-Gleichungen und Voraussetzungen der fremden Sätze stammen aus dem Anhang von `literatur/2026-12-24_lean-repos.md`, dessen Umrechnungen ebenfalls die engere Wahl treffen. Links die Buchstaben des Eintrags, rechts die fremden. Immer β_A = β_I = W, δ_A = δ_I, α beliebig > 0, dann verhält sich A + I wie eine einzige Stufe.
+Gleichungen und Voraussetzungen der fremden Sätze stammen aus dem Anhang von `literatur/2026-12-24_lean-repos.md`. Links die Buchstaben des Eintrags, rechts die fremden. Immer β_A = β_I = W, δ_A = δ_I, α beliebig > 0, dann verhält sich A + I wie eine einzige Stufe.
 
 | | Ross-Macdonald, Menschen | Ross-Macdonald, Mücken | Guo, Li, Shuai, Gruppe k |
 |---|---|---|---|
