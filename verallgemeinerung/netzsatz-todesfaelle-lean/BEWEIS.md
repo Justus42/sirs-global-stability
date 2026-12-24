@@ -1,11 +1,11 @@
 # Der Netzsatz mit Todesfällen, wie er in Lean steht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt die Beweise an. Die Aussage hat eine zweite Sitzung desselben KI-Modells gelesen, den Lean-Beweis noch niemand. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neuheit: hier nicht untersucht.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt die Beweise an. Die Aussage und den Lean-Beweis haben andere Sitzungen desselben KI-Modells geprüft, die an ihnen nicht beteiligt waren. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neuheit: hier nicht untersucht.
 
 Grundlage sind die Handbeweise
 
 - **[T]** `verallgemeinerung/todesfaelle-netz/SATZ.md`: Bedingungen (A), (B), (C),
-- **[D]** `verallgemeinerung/todesfaelle-netz-schnelle-genesung/SATZ.md`: der zweite Teil von (B),
+- **[D]** `verallgemeinerung/todesfaelle-netz-schnelle-genesung/SATZ.md`: der zweite Teil von (B) (erklärt unter der Tabelle in Abschnitt 1),
 - **[P]** `verallgemeinerung/netzsatz-reisende/TODESFAELLE.md`: geimpfte Neugeborene.
 
 ## 1. Was bewiesen ist
@@ -29,11 +29,13 @@ Voraussetzungen (`Params.Valid`): endlich viele Städte, α > 0, γ + μ > 0, δ
 | (B) | γ > 0, und entweder ν = 0, oder dZ = 0 und eine der Ungleichungen κ(α + κ + dA) ≤ κ(γ + dY) + αγ, κδ ≤ κ(γ + dY) + αγ |
 | (C) | δ = 0 |
 
+Der Beweis teilt (B) nach der ersten Ungleichung, κ(α + κ + dA) ≤ κ(γ + dY) + αγ. **Erster Teil von (B):** Sie gilt. **Zweiter Teil von (B):** Sie ist verletzt. Dann ist ν = 0, oder es gilt dZ = 0 und die zweite Ungleichung.
+
 > **`fatalTheorem`.** Zu jedem erlaubten Start gibt es genau einen Verlauf, und er bleibt erlaubt.
 > - Ist R0 ≤ 1, dann ist der Zustand ohne Infektion stabil, und jeder Verlauf läuft dorthin.
 > - Ist R0 > 1, dann gibt es genau ein Gleichgewicht mit Infizierten. Es ist stabil, und jeder Verlauf läuft hinein, bei dem am Anfang noch jemand andere anstecken kann. Der Zustand ohne Infektion ist nicht stabil.
 
-**`unconditionalTheorem`** braucht (A), (B), (C) nicht: genau ein Verlauf je Start; bei R0 > 1 genau ein Gleichgewicht mit Infizierten, und der Zustand ohne Infektion ist nicht stabil; bei R0 ≤ 1 keines, und die Infektion stirbt aus, wenn in jeder Stadt ν = 0, dZ = 0 oder δ = 0 ist. Ob bei R0 > 1 alle Verläufe ins Gleichgewicht laufen, sagt dieser Satz nicht.
+**`unconditionalTheorem`** braucht (A), (B), (C) nicht: genau ein Verlauf je Start; bei R0 > 1 genau ein Gleichgewicht mit Infizierten, und der Zustand ohne Infektion ist nicht stabil; bei R0 ≤ 1 keines, und die Infektion stirbt aus, wenn in jeder Stadt ν = 0, dZ = 0 oder δ = 0 ist. Ob das Gleichgewicht bei R0 > 1 stabil ist und ob alle Verläufe mit Infektion hineinlaufen, sagt dieser Satz nicht.
 
 **Der frühere Netzsatz ist ein Sonderfall:** `FatalTheorem.everyNetworkTheorem` in `SpecialCase.lean` leitet `EveryNetworkTheorem` allein aus der Aussage `FatalTheorem` her (dA = dY = dZ = p = 0).
 
