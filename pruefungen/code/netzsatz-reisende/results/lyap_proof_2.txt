@@ -1,0 +1,1 @@
+proof: networks with V' > 0: 0 of 400, states 732308, largest V'/scale -8.2e-05, cities delta=0 / kappa<=gamma / kappa>gamma: [87, 590, 307]

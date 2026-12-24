@@ -1,0 +1,1 @@
+R0 = 0.7 -> 2                                              worst distance to the predicted equilibrium 5.6e-16 at t = 3e+04  ok  infected parts [0, 1]

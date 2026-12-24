@@ -1,0 +1,1 @@
+M=0.0: residual 2e-19, leading eigenvalue -0.000405+0.010934j; infected in city 4 relative to equilibrium: first 10% 0.991..1.010, last 10% 1..1; size 1.000000
