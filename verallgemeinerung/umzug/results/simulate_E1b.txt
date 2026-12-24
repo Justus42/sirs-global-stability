@@ -1,0 +1,5 @@
+E1b: R0 = 1.194, equilibrium y = [4.6e-05 7.9e-04]
+   1% off equilibrium: t=30000, max y [0.004471 0.03638 ] then [0.004471 0.036379], min y [1.690e-33 3.267e-32], period 1430
+   outbreak start    : t=30000, max y [0.004471 0.03638 ] then [0.004471 0.03638 ], min y [1.689e-33 3.266e-32], period 1430
+   control, no movement except 1e-9: t=10000, max y [0.00023  0.001456] then [0.000229 0.001452], min y [0.    0.001], period nan
+   control, movement 20 times faster: t=10000, max y [0.00019  0.001936] then [0.00019  0.001936], min y [0.    0.002], period nan

@@ -1,0 +1,22 @@
+networks, (A), (A)&(b), unstable
+('balanced', 'all beta>1.2', 'm<10d') [122637, 19835, 19820, 0]
+('balanced', 'all beta>1.2', 'm<d') [65461, 29753, 29743, 0]
+('balanced', 'all beta>1.2', 'm<d/4') [115781, 100874, 100822, 0]
+('balanced', 'all beta>1.2', 'm>10d') [106172, 3976, 3972, 0]
+('balanced', 'some beta<=1.2', 'm<10d') [148061, 548, 546, 0]
+('balanced', 'some beta<=1.2', 'm<d') [98316, 2592, 2591, 0]
+('balanced', 'some beta<=1.2', 'm<d/4') [252207, 51239, 51197, 0]
+('balanced', 'some beta<=1.2', 'm>10d') [166490, 69, 67, 0]
+('circular', 'all beta>1.2', 'm<10d') [126336, 20454, 20342, 0]
+('circular', 'all beta>1.2', 'm<d') [69895, 31024, 30864, 0]
+('circular', 'all beta>1.2', 'm<d/4') [122250, 106207, 105639, 0]
+('circular', 'all beta>1.2', 'm>10d') [101414, 4179, 4156, 0]
+('circular', 'some beta<=1.2', 'm<10d') [149899, 939, 923, 0]
+('circular', 'some beta<=1.2', 'm<d') [96636, 3051, 3006, 0]
+('circular', 'some beta<=1.2', 'm<d/4') [252211, 55840, 55406, 0]
+('circular', 'some beta<=1.2', 'm>10d') [175419, 204, 199, 2]
+unstable networks:
+2
+(growth rate, cities, 1/delta, mean movement rate, beta), worst four:
+(0.000398, 6, 413.5, 0.1024, [0.39, 1.29, 0.55, 2.18, 2.04, 1.63])
+(3.1e-05, 7, 493.7, 0.0766, [1.13, 1.41, 0.24, 1.0, 1.03, 0.89, 0.96])

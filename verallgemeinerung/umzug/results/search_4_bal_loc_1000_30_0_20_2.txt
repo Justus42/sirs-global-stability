@@ -1,0 +1,1 @@
+4 bal loc 1000 30 0 20 2 | 836 starts, best -0.0316, base -0.0316, leading -0.00100+0.03162j | W_ii [2.    2.004 2.001 2.001] | stable

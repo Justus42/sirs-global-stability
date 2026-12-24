@@ -1,0 +1,1 @@
+4 bal loc 10000 30 0 25 2 | 1230 starts, best 0.0682, base -0.0100, leading 0.00013+0.00186j | W_ii [9.010e-03 2.323e-03 5.046e+00 1.018e+00] | UNSTABLE

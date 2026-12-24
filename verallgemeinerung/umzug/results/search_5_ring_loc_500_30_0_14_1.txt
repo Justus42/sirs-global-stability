@@ -1,0 +1,1 @@
+5 ring loc 500 30 0 14 1 | 335 starts, best 0.0062, base -0.0447, leading 0.00021+0.03441j | W_ii [2.788e-05 2.086e-04 1.829e+00 1.741e+00 1.648e+00] | UNSTABLE
