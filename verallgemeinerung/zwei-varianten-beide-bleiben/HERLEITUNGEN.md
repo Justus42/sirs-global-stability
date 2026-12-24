@@ -1,6 +1,6 @@
 # Zwei Varianten: Beide bleiben. Beweis für einen Prüfer
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Niemand hat das gegengelesen, kein Lean. Führt F3 aus `../zwei-varianten/HERLEITUNGEN.md` aus. Klartext: [ERGEBNIS.md](ERGEBNIS.md).
+Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Kein Lean. Von einer anderen Sitzung desselben KI-Modells gegengelesen, Umfang und Befunde in `pruefungen/pr-218.md` (Pull Request 221). Führt F3 aus `../zwei-varianten/HERLEITUNGEN.md` aus. Klartext: [ERGEBNIS.md](ERGEBNIS.md).
 
 ## 0. Modell und Aussagen
 
@@ -21,7 +21,9 @@ Städte i = 1..n, n ≥ 1, x_i = 1 − u_i − v_i − p_i − q_i.
 
 **Satz 4 (fast nichts pendelt sich ein).** Zusätzlich zu Satz 2 gebe es genau ein Gleichgewicht c mit beiden Varianten, und die Jacobi-Matrix in c habe einen Eigenwert mit positivem Realteil. Dann gibt es r > 0, nur von den Raten abhängig, sodass für alle Starts in Δ außer einer Menge vom Lebesgue-Maß null gilt: Mindestens ein u_i oder v_i hat limsup − liminf ≥ r. Insbesondere läuft der Verlauf gegen kein Gleichgewicht.
 
-- η und r sind nicht als Zahl angegeben. t0 hängt vom Start ab und wird beliebig groß, wenn v(0) klein ist.
+- **„Fast“ in Satz 4:** Die Ausnahmen haben im 4n-dimensionalen Raum aller Zustände Volumen null. Zieht man alle Anteile zufällig, auch die der Immunen, ist die Wahrscheinlichkeit für eine Ausnahme null. Für einen bestimmten Start folgt daraus nichts, auch nicht für die Menge der Starts ohne Immune (p = q = 0), denn die hat selbst Volumen null. Satz 1 und 2 gelten dagegen für jeden Start mit der betreffenden Variante.
+- **Eigenwert in Satz 4:** „Instabil“ im üblichen Sinn (nicht Lyapunov-stabil) ist weniger und reicht für den Beweis nicht. Liegen alle Eigenwerte links oder auf der imaginären Achse, sagt Satz 4 nichts.
+- η und r sind nicht als Zahl angegeben, bewiesen ist nur, dass es sie gibt. r kann winzig sein und gilt für mindestens eine Infiziertenzahl in mindestens einer Stadt, nicht für alle. t0 hängt vom Start ab und wird beliebig groß, wenn v(0) klein ist.
 - R1, R2 > 1 steht in Satz 2 nur, damit E1 und E2 existieren. I2 > 1 erzwingt R2 > 1, denn x¹ ≤ 1 und ρ ist monoton.
 - Satz 1 braucht nichts über I1. Jede Variante wird für sich behandelt, eine „azyklische Überdeckung des Randes“ kommt nicht vor.
 
@@ -34,7 +36,7 @@ Städte i = 1..n, n ≥ 1, x_i = 1 − u_i − v_i − p_i − q_i.
 | Grundsätze zu Differentialgleichungen: eindeutig, stetig und C¹ vom Start abhängig | Feld C¹ | Feld ist ein Polynom | Lehrbuch |
 | Heine-Borel, Fubini | – | – | Lehrbuch |
 
-**Kein Satz der Persistenztheorie wird benutzt.** Lemma 5 ist die Methode der gemittelten Lyapunov-Funktion (Hofbauer 1981, Hutson 1984) für einen Vektor statt einer Zahl, hier vollständig bewiesen. Abschnitt 8 vergleicht mit der Literatur.
+**Kein Satz der Persistenztheorie wird benutzt.** Lemma 5 ist die Methode der gemittelten Lyapunov-Funktion (Hofbauer 1981, Hutson 1984) für einen Vektor statt einer Zahl, hier vollständig bewiesen. Abschnitt 10 vergleicht mit der Literatur.
 
 ## 2. Vorbereitung
 
@@ -87,7 +89,15 @@ Reihenfolge ohne Zirkel: Lemma 5 setzt Lemma 4 nicht voraus. Lemma 4 benutzt Lem
 
 **Wo die Voraussetzungen gebraucht werden.** Irreduzibel: Lemma 2, Lemma 3 und H. δ > 0: H und Lemma 2 (a). Ohne Nachschub an Empfänglichen gäbe es kein E1. I2 > 1: nur in Lemma 5, Schritt 1.
 
-**Umkehrung (Bemerkung, wird nirgends benutzt).** Ist I2 < 1, dann gibt es Starts mit beiden Varianten, bei denen v → 0. Die Jacobi-Matrix in E1 ist in Blöcken dreieckig: der Block (u, p) ist stabil (laut Gatti und Como, arXiv 2604.21065v2, Theorem 3(ii)), dazu −δ2_i und diag(x¹)M − Γ2, stabil genau für I2 < 1. Bis auf den Grenzfall I = 1 ist das Kriterium für „beide bleiben von jedem Start aus“ also genau. Der Grenzfall ist hier nicht behandelt.
+**Umkehrung (wird sonst nirgends benutzt).** *Es gelte (V), R1 > 1 und I2 < 1. Dann gibt es eine Umgebung von E1 in Δ, aus der jeder Verlauf v → 0 hat. Sie enthält Starts, bei denen beide Varianten in allen Städten vorkommen.* Der Gedanke stammt aus der Prüfung (`pruefungen/pr-218.md`, Abschnitt 4), hier ausgeführt. Er ersetzt einen früheren Verweis auf Gatti und Como.
+
+*Beweis.*
+1. *Nahe E1 schrumpft v.* Wie in Lemma 3 gibt es w > 0 mit wᵀdiag(x¹)M = I2·wᵀΓ2. Wähle a > 1 mit aI2 < 1 und κ = (1 − aI2) min γ2 > 0. Auf N = {s ∈ Δ : x_i < a x¹_i für alle i} ist dann (wᵀv)' ≤ −κ wᵀv. N ist offen in Δ und enthält E1, denn x¹ > 0.
+2. *Ohne Variante 2.* Sei G = {v = 0, q = 0} und B = {s ∈ G : |s − E1| ≤ ρ}. Nach H ist E1 in G stabil. Für kleines ρ > 0 bleiben Verläufe aus B also in N, und in B ist u ≠ 0. Nach H laufen sie alle gegen E1. Mit der Stabilität und der Überdeckung wie in (∗), angewandt auf das kompakte B, gibt es ein gemeinsames T > 0 mit |φ_T(s) − E1| < ρ/2 für alle s ∈ B.
+3. *Mit wenig Variante 2.* Sei C = max_i γ2_i/(δ2_i w_i) und C_ε = {s ∈ Δ : |(u, p) − (u¹, p¹)| ≤ ρ, wᵀv ≤ ε, q_i ≤ Cε für alle i}. Für s ∈ C_ε liegt (u, p, 0, 0) in B, und der Abstand zu s geht mit ε gegen null. φ ist auf [0, T] × Δ gleichmäßig stetig, und {φ_t(s) : s ∈ B, t ≤ T} ist eine kompakte Teilmenge von N. Für kleines ε bleibt also jeder Verlauf aus C_ε bis T in N, und zur Zeit T ist |(u, p) − (u¹, p¹)| ≤ ρ. In N fällt wᵀv, also v_i ≤ ε/w_i, und dann ist q_i' < 0, sobald q_i > Cε. Damit ist φ_T(C_ε) ⊂ C_ε.
+4. Wiederholen: Der Verlauf bleibt für immer in N, und wᵀv ≤ εe^(−κt) → 0. C_ε ist eine Umgebung von E1 in Δ. ∎
+
+Sind R1, R2 > 1, dann ist das Kriterium für „beide bleiben von jedem Start aus“ also bis auf den Grenzfall I1 = 1 oder I2 = 1 genau. Der Grenzfall ist hier nicht behandelt.
 
 ## 6. Beweis von Satz 3
 
@@ -130,7 +140,7 @@ W = [[3,1,1],[0,2,4],[3,0,1]], M = [[2,6,0],[0,5,2],[1,0,0]], γ = 1, δ = 1/100
 
 `pr-206`, Abschnitt 4, hatte schon ohne Satz 2 hergeleitet, dass fast kein Start sich einpendelt. Neu sind hier die untere Schranke, die Mindestgröße der Schwankung und ein Beweis ohne den Satz über Zentrumsmannigfaltigkeiten. Für Beispiel C (zwei Städte) gilt dasselbe mit den exakten Zahlen aus `pr-206`, dort ohne Lean.
 
-**Nicht bewiesen:** dass es eine periodische Lösung gibt, dass fast alle Starts zur selben Welle laufen, eine Zahl für η oder r, und dass die Varianten sich in der Führung abwechseln.
+**Nicht bewiesen:** dass es eine periodische Lösung gibt, dass fast alle Starts zur selben Welle laufen, dass ein bestimmter Start schwankt, eine Zahl für η oder r (der Prüfer kommt für den Hilfsradius r0 aus Abschnitt 7 mit einer nicht optimierten Form nur auf etwa 10⁻¹⁰, Gleitkomma; simuliert schwanken die Infiziertenzahlen um 0,0035 bis 0,008), und dass die Varianten sich in der Führung abwechseln.
 
 ## 9. Angriff (Gleitkomma, nur Hinweise)
 
@@ -144,7 +154,7 @@ W = [[3,1,1],[0,2,4],[3,0,1]], M = [[2,6,0],[0,5,2],[1,0,0]], γ = 1, δ = 1/100
 
 Beim knappen Angriff war Variante 2 in 33 der 400 Läufe am Ende noch sehr selten (Gesamtzahl unter e⁻²⁵, im Extremfall e⁻³⁶⁷⁷). In allen 33 nahm sie zu. Diese 33 sind also streng genommen unentschieden. Der einzeln nachgerechnete seltenste Fall kommt bei längerer Laufzeit zurück (`code/einzelfaelle.py`, zwei Lösungsverfahren).
 
-**Wie selten eine Variante wird.** In 146 von 800 Läufen (Startwert 3) lag eine Variante in der zweiten Hälfte zeitweise in mindestens einer Stadt unter 10⁻⁹. Extremfall: drei Städte, Immunität 1.170- bis 2.880-mal so lang wie die Infektion, I1 = 1,039, I2 = 1,603. Zwei Starts enden dort in derselben Dauerwelle, in der Variante 1 in jedem Umlauf auf e⁻⁶⁷ ≈ 10⁻²⁹ fällt (LSODA und BDF gleich). Beispiel D ist milde: seltenster Wert auf Dauer 7·10⁻⁵ (Variante 2, Stadt 3).
+**Wie selten eine Variante wird.** In 146 von 800 Läufen (Startwert 3) lag eine Variante in der zweiten Hälfte zeitweise in mindestens einer Stadt unter 10⁻⁹. Seltenster Wert, der in den nachgerechneten Fällen auf Dauer wiederkehrt: drei Städte, Immunität 1.170- bis 2.880-mal so lang wie die Infektion, I1 = 1,039, I2 = 1,603. Zwei Starts enden dort in derselben Dauerwelle, in der Variante 1 in jedem Umlauf auf e⁻⁶⁷ ≈ 10⁻²⁹ fällt (LSODA und BDF gleich, Startwert 3000099). In `results/attack_3.txt` steht mit e⁻⁹⁸ ein noch seltenerer Wert (Startwert 3000023, I2 = 1,007). Er ist nur ein Übergang: Bei längerer Laufzeit bleiben dort beide bei e⁻⁵·³ und e⁻¹⁰·⁶ (Summe über die Städte; vom Prüfer und in `code/einzelfaelle.py` nachgerechnet; dort bricht einer von zwei LSODA-Läufen mit NaN ab, der andere und beide BDF-Läufe stimmen überein). Beispiel D ist milde: seltenster Wert auf Dauer 7·10⁻⁵ (Variante 2, Stadt 3).
 
 **Einzelschritte** (`code/pruefe_beweis.py`): Die Iteration aus Satz 3 endete in 60 von 60 Netzen aus beiden Ecken in demselben gemeinsamen Gleichgewicht, Restfehler < 10⁻¹⁵. Dass es immer nur eines gibt, folgt daraus nicht. Verdopplungszeiten aus Lemma 5 für Beispiel D bei 120 zufälligen Randzuständen je Variante: höchstens 388 (Variante 2) und 309 (Variante 1). Vorher kann die seltene Variante bis auf das 10⁻⁶-Fache fallen.
 
@@ -156,8 +166,8 @@ Suche am 24.12.2026 über alphaXiv, Websuche und Crossref. Begrenzt, kein Beleg 
 |---|---|---|---|
 | Hutson 1984, [10.1007/BF01540776](https://doi.org/10.1007/BF01540776); Garay und Hofbauer 2003, [10.1137/S0036141001392815](https://doi.org/10.1137/S0036141001392815) | gemittelte Lyapunov-Funktionen | Methode von Lemma 5 | nur Beschreibung |
 | Hofbauer und Schreiber 2010, [10.1016/j.jde.2009.11.010](https://doi.org/10.1016/j.jde.2009.11.010), arXiv 1005.4146 | x_i' = A_i(x)x_i mit irreduziblen Matrizen. Theorem 3: robust permanent, wenn der Rand eine Morse-Zerlegung hat und auf jedem Teil für jedes invariante Maß eine Eindringrate positiv ist | **Allgemeines Prinzip hinter Satz 2.** Passt nicht wörtlich: p und q sind dort nicht vorgesehen, und man muss trotzdem Lemma 4 beweisen, also den Hauptsatz kennen | Abschnitte 2, 3 teilweise, Theorem 3 |
-| Avram, 26.11.2026, arXiv 2611.35346 | Theorem 6: zwei Varianten, zwei Bevölkerungsgruppen, beide Eindringzahlen > 1 ⇒ beide bleiben gleichmäßig. Theorem 14: zwei Orte mit Immunstufen, aber nur **unter der Annahme**, dass der Rand sich gutartig verhält | **Auch nah.** In Theorem 6 gibt es keine Immunität, der Rand ist monoton. Bei nachlassender Immunität ist er das nicht, dort hilft bei uns der Hauptsatz | Theoreme 5, 6, 14 mit Beweis |
-| Qiu, Kong, Li, Martcheva 2013, [10.1016/j.jmaa.2013.03.042](https://doi.org/10.1016/j.jmaa.2013.03.042), Autorenfassung people.clas.ufl.edu/maia/files/VectorHostTwoPatch.pdf | Überträger (Mücken), n Orte, Wanderung der Wirte. **Theorem 4.2:** zwei Varianten, beide Eindringzahlen > 1 ⇒ alle Infizierten in allen Orten auf Dauer ≥ ε, ε unabhängig vom Start, und es gibt ein gemeinsames Gleichgewicht. Für zwei Orte und unter Zusatzbedingungen (Theorem 5.2): fast alle Verläufe laufen gegen ein Gleichgewicht | **Am nächsten, gleiche Bauart wie Satz 2 und 3, ohne Immunität:** Genesene Wirte sind sofort wieder empfänglich. Der Beweis benutzt einen Vergleichssatz für monotone Systeme und Thieme 1993, Theorem 4.6. Der Vergleich gilt bei nachlassender Immunität nicht. Satz 4 hat dort kein Gegenstück | Modell, Abschnitt 4, Aussagen in Abschnitt 5 |
+| Avram, 26.11.2026, arXiv 2611.35346 | Theorem 6: zwei Varianten, zwei Bevölkerungsgruppen, beide Eindringzahlen > 1 **und gleiche Freisetzungsraten h1 = h2** ⇒ beide bleiben gleichmäßig. Für ungleiche Raten nur Teilergebnisse, die allgemeine Frage ist dort das offene Problem 1. Theorem 14: zwei Orte mit Immunstufen, aber nur **unter der Annahme**, dass der Rand sich gutartig verhält | **Auch nah.** In Theorem 6 gibt es keine Immunität, der Rand ist monoton. Bei nachlassender Immunität ist er das nicht, dort hilft bei uns der Hauptsatz | Theoreme 5, 6, 14 mit Beweis |
+| Qiu, Kong, Li, Martcheva 2013, [10.1016/j.jmaa.2013.03.042](https://doi.org/10.1016/j.jmaa.2013.03.042), Autorenfassung people.clas.ufl.edu/maia/files/VectorHostTwoPatch.pdf | Überträger (Mücken), n Orte, Wanderung der Wirte. **Theorem 4.2:** zwei Varianten, beide Eindringzahlen > 1 ⇒ alle Infizierten in allen Orten auf Dauer ≥ ε, ε unabhängig vom Start, und es gibt ein gemeinsames Gleichgewicht. Gilt für Starts, bei denen alle infizierten Gruppen in allen Orten schon positiv sind, und für das reduzierte System, in dem sich die Bevölkerungszahlen schon eingestellt haben. Für zwei Orte und unter Zusatzbedingungen (Theorem 5.2): fast alle Verläufe laufen gegen ein Gleichgewicht | **Am nächsten, gleiche Bauart wie Satz 2 und 3, ohne Immunität:** Genesene Wirte sind sofort wieder empfänglich. Der Beweis benutzt einen Vergleichssatz für monotone Systeme und Thieme 1993, Theorem 4.6. Der Vergleich gilt bei nachlassender Immunität nicht. Dauerhaftes Schwanken wird dort nicht behandelt | Modell, Abschnitt 4, Aussagen in Abschnitt 5 |
 | Chen und Wu 2026, [10.1007/s00285-026-02397-z](https://doi.org/10.1007/s00285-026-02397-z) | laut Avram, Abschnitt 9: zwei Orte, SIR mit **lebenslanger** Immunität, voller Kreuzschutz, Wanderung mit Reiseverlusten; Satz zur Verdrängung | nachlassende Immunität kommt in den dort wiedergegebenen Gleichungen nicht vor | **nein**, nur aus zweiter Hand |
 | Adenane, Avram, Halanay 2026, [10.3390/math14183271](https://doi.org/10.3390/math14183271) | mehrere Varianten, auch nachlassende Immunität; laut Suchtreffer Persistenz unter Zusatzannahme an den Rand | offen, ob nur eine Bevölkerung | **nein**, nur Beschreibung |
 | Ackleh und Salceanu 2013, [10.1007/s00285-012-0636-4](https://doi.org/10.1007/s00285-012-0636-4) | eine Bevölkerung, zeitabhängige Raten | Verdrängung, keine Städte | nur Beschreibung |
@@ -174,3 +184,4 @@ Suche am 24.12.2026 über alphaXiv, Websuche und Crossref. Begrenzt, kein Beleg 
 2. Lemma 4: Ist A wirklich in G, und darf H dort benutzt werden?
 3. Satz 4, Schritte 2 und 4: die Ungleichung für Differenzen zweier Verläufe und der Grenzübergang.
 4. Abschnitt 8: Decken die Lean-Aussagen genau die Voraussetzungen?
+5. Abschnitt 5, Umkehrung: das gemeinsame T in Schritt 2 und φ_T(C_ε) ⊂ C_ε in Schritt 3.

@@ -5,7 +5,7 @@ from scipy.integrate import solve_ivp
 from angriff import draw, rhs
 
 np.set_printoptions(precision=4, linewidth=150)
-for seed, mode, H in ((3000099, 'attack', None), (4000051, 'knapp', 4e6)):
+for seed, mode, H in ((3000099, 'attack', None), (4000051, 'knapp', 4e6), (3000023, 'attack', 7e5)):
     P, (u, v, i1, i2, l1, l2), eps = draw(np.random.default_rng(seed), mode)
     W, M, g1, g2, d1, d2 = P
     n = len(u); H = H or 400 / min(1, abs(l1), abs(l2), d1.min(), d2.min())
