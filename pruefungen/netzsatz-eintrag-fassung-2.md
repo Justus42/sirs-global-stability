@@ -1,19 +1,19 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in acht Runden, zuletzt **Commit f828a8225b42af1e30a97924aacacfe8fe5a86f9** (Pull Request 164).
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in neun Runden, zuletzt **Commit 7b6970628139cf1e2ee70bee750716e27d140db0** (Pull Request 164).
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `70751dc4a59ad77d08b73c99369d23d59e62bb22cda9b8ba9839c4a573b58666`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `5a94f13494794be345baaa7d06cd3319845efa3a70433d5fd01e62d146165401`, `formalization.yaml` `d343c066fb2f69db192b154b4c2614c0e5568e35ac7eb7eeb8dafa830956ad8c`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `c9465459f34688fa87d8b133228f45a99e2d88981c40c6d5a278da04d9646b7a`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `a7afc21c206a336570c5d9c1f70931d164e646879e31b1c5baf905b5035c042a`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `a69ca47f3d0474865953d7e3c65bb6c1d755b9cdac35ac1d862d89ccb7632a1b`, `formalization.yaml` `1ce66d2c13b831b884e2a6a40b076b1b4dc0d26e50e65941d2174b139d667658`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `211cabbf27b5adcb6c7d725546e7bd263769144da8fc230cd0da1c32567cbed5`.
 
 ## Ergebnis
 
 - **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien des Eintrags und der Bibliothek nur der Kopfkommentar der Challenge geändert.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
 Prüfer und Verfasser sind dasselbe KI-Modell und können denselben Fehler übersehen. Kein Mathematiker hat das gelesen.
 
-Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. `FremdeAussagen.lean.txt` enthält abgeschriebenen fremden Code und soll dort bleiben.
+Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. Dazu kommt `Bakeas.lean.txt` aus Teil 9 unter `palomar-eintrag3/fassung-2h-lesung/`. `FremdeAussagen.lean.txt` und `Bakeas.lean.txt` enthalten abgeschriebenen fremden Code und sollen dort bleiben.
 
 ## Teil 1: erste Lesung (Lean a6b56e8, Texte a095440)
 
@@ -231,7 +231,7 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 - **`review`, Dot:** stimmt mit der Rückmeldung überein. Titel und Abstract, verglichen mit `FatalNetwork/Statement.lean`, kein Lean-Lauf.
 - **Klein:** Im Satz zu Muroya u. a. „under extra conditions not needed here“ schreiben. Ohne „extra“ klingt es, als brauchten wir auch deren Grundannahmen nicht.
 
-## Teil 8: endgültiger Stand (Pull Request 164, f828a82)
+## Teil 8: achte Lesung (Pull Request 164, f828a82)
 
 **Bestätigt, keine neuen Befunde.** Verglichen habe ich den hochgeladenen Stand mit dem gelesenen Stand 2ad28e4.
 
@@ -242,3 +242,18 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 - **Prüfskripte:** Die Änderungen nehmen den dritten Eintrag in alle Schritte auf, mit eigenen Negativkontrollen. Eine Abschwächung habe ich nicht gefunden. Im Ablauf auf GitHub ist nur die Zeitgrenze von 45 auf 75 Minuten erhöht.
 
 **Nicht gelaufen:** der Comparator an genau diesem Commit (zuletzt an a6b56e8 mit demselben Code) und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
+
+## Teil 9: endgültiger Stand (Pull Request 164, 7b69706)
+
+**Bestätigt, keine offenen Befunde.** Anlass waren zwei weitere fremde Lean-Beweise zum Malaria-Modell Ross-Macdonald (`literatur/2026-12-24_lean-repos.md`, Abschnitt 6, Pull Request 210). Gelesen: alle Änderungen seit f828a82. Der fremde Code wurde gelesen, nicht übersetzt, seine Beweise sind nicht geprüft.
+
+- **B1 (behoben).** Abstract, EXPLAINER, KURZFASSUNG und Kopfkommentar der Challenge nannten Städte ohne (A), (B) und (C) „open“, zum Teil mit „neither a proof nor a counterexample“. Bakeas gibt aber für einen solchen Fall einen Lean-Beweis an: niemand genest, die Immunität lässt nach, Menschen sterben an der Krankheit. Jetzt steht überall „nicht bewiesen“ statt „offen“, und der fremde Sonderfall ist als ungeprüft genannt. Das Abstract verweist auf ihn nur durch den Zusatz „if people recover and immunity fades“.
+- **Konten und Daten:** mit den Commits verglichen. wzwzwz9394 `d8d4c93` 11.12.2026, 22:17 Uhr UTC; bigdog69-lab `a679fb5` 16.12., 05:38 Uhr UTC; Bakeas `c357a80` 17.12., 23:41 Uhr UTC. Die Daten setzen die Autoren selbst.
+- **wzwzwz9394:** dieselbe Aussage wie bei bigdog69-lab. Beide Dateien beziehen sich auf Pull Request 38 und verwenden dieselben Definitionen. Der Wortlaut der Aussage liegt nicht im Zweig, die Datei importiert ihn.
+- **Bakeas, Genesung und Immunitätsverlust positiv:** Der Satz `statement_T2` ist für diesen Fall mit abgeschriebenen Definitionen in Lean aus `RossMacdonald.lean.txt` hergeleitet, mit den drei üblichen Axiomen.
+- **Bakeas, nicht erfasster Fall:** In Lean bewiesen ist, dass `Rates.Covered` falsch ist, wenn δI = 0, γ > 0 und mI > 0 gilt.
+- **„We read the statements“** stimmt auch für die zwei neuen Beweise.
+- **Lean:** Der Code der Challenge ist ohne Kommentare gleich dem von f828a82, die Solution ist unverändert. Beide bauen, `source_check` ist bestanden (gelaufen an e6ac501, seitdem ist nur eine Zeile in `CHECKLISTE.md` geändert).
+- **Abstract:** in Metadaten und Vorlage wortgleich.
+
+**Nicht gelaufen:** der Comparator an diesem Commit und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.

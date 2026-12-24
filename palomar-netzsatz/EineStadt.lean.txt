@@ -1,0 +1,158 @@
+module
+
+public import SolutionNetworkSAIRS
+
+@[expose] public section
+
+/-!
+# The case of one city, derived from the statements of the entry
+
+Only `NetworkSAIRS.solutions`, `extinction` and `convergence` are used, for `n = 1`. This file is evidence for the texts.
+It is not part of the entry.
+-/
+
+open NetworkSAIRS Matrix Set Filter Topology
+
+namespace OneCity
+
+/-- One city with the given rates, no additional deaths and no vaccination of the newborn. -/
+def city (βA βI α δA δI γ ν μ : ℝ) : Rates 1 :=
+  ⟨fun _ _ => βA, fun _ _ => βI, fun _ => α, fun _ => δA, fun _ => δI, fun _ => γ, fun _ => ν, fun _ => μ,
+    fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0⟩
+
+/-- `R0` as printed in arXiv 2109.05122, Lemma 2. -/
+noncomputable def printedR0 (βA βI α δA δI γ ν μ : ℝ) : ℝ :=
+  (βA + α * βI / (δI + μ)) * ((γ + μ) / ((α + δA + μ) * (ν + γ + μ)))
+
+variable {βA βI α δA δI γ ν μ : ℝ}
+
+theorem irreducible_iff (M : Matrix (Fin 1) (Fin 1) ℝ) (h : 0 ≤ M 0 0) : M.IsIrreducible ↔ 0 < M 0 0 := by
+  have h0 : ∀ i j, 0 ≤ M i j := fun i j => by
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]; exact h
+  have hp : ∀ k, (M ^ k) 0 0 = M 0 0 ^ k := fun k => by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ, pow_succ, Matrix.mul_apply, Fin.sum_univ_one, ih]
+  rw [Matrix.isIrreducible_iff_exists_pow_pos h0]
+  constructor
+  · intro H
+    obtain ⟨k, hk, hk'⟩ := H 0 0
+    rw [hp] at hk'
+    refine h.lt_of_ne' fun h1 => ?_
+    rw [h1, zero_pow hk.ne'] at hk'
+    exact lt_irrefl _ hk'
+  · intro H i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    exact ⟨1, one_pos, by simpa using H⟩
+
+/-- What the assumptions of the entry mean for one city. In particular `βA = βI = 0` is excluded. -/
+theorem valid_iff : (city βA βI α δA δI γ ν μ).Valid ↔
+    0 ≤ βA ∧ 0 ≤ βI ∧ 0 < βA + βI ∧ 0 < α ∧ 0 ≤ δA ∧ 0 ≤ δI ∧ 0 ≤ γ ∧ 0 ≤ ν ∧ 0 ≤ μ ∧ 0 < δI + μ ∧ 0 < γ + μ := by
+  constructor
+  · intro h
+    have a := h.βA_nonneg 0 0
+    have b := h.βI_nonneg 0 0
+    exact ⟨a, b, (irreducible_iff _ (add_nonneg a b)).1 h.irreducible, h.α_pos 0, h.δA_nonneg 0, h.δI_nonneg 0,
+      h.γ_nonneg 0, h.ν_nonneg 0, h.μ_nonneg 0, h.leave_I 0, by simpa [city] using h.renewal 0⟩
+  · rintro ⟨a, b, c, d, e, f, g, h, i, j, k⟩
+    exact ⟨fun _ _ => a, fun _ _ => b, (irreducible_iff _ (add_nonneg a b)).2 c, fun _ => d, fun _ => e, fun _ => f,
+      fun _ => g, fun _ => h, fun _ => i,
+      fun _ => le_rfl, fun _ => zero_le_one, fun _ => le_rfl, fun _ => le_rfl, fun _ => le_rfl, fun _ => j,
+      fun _ => by simpa [city] using k, fun _ _ => ⟨rfl, rfl, rfl⟩⟩
+
+/-- The spectral radius of a matrix with one entry `c ≥ 0`. -/
+theorem spectralRadius_one {c : ℝ} (hc : 0 ≤ c) (M : Matrix (Fin 1) (Fin 1) ℝ) (h : M 0 0 = c) :
+    spectralRadius ℂ (M.map (algebraMap ℝ ℂ)) = ENNReal.ofReal c := by
+  have hM : M.map (algebraMap ℝ ℂ) = algebraMap ℂ (Matrix (Fin 1) (Fin 1) ℂ) (c : ℂ) := by
+    ext i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    simp [Matrix.algebraMap_matrix_apply, h]
+  rw [hM, spectralRadius_eq_of_unital, spectrum.scalar_eq]
+  simp only [mem_singleton_iff, iSup_iSup_eq_left]
+  rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg hc]
+
+/-- For one city `R0` is the printed number. -/
+theorem R0_eq (h : (city βA βI α δA δI γ ν μ).Valid) :
+    (city βA βI α δA δI γ ν μ).R0 = ENNReal.ofReal (printedR0 βA βI α δA δI γ ν μ) := by
+  obtain ⟨a, b, -, d, e, f, g, h, i, j, k⟩ := valid_iff.1 h
+  have h1 : (city βA βI α δA δI γ ν μ).nextGen 0 0 = printedR0 βA βI α δA δI γ ν μ := by
+    have h2 : 0 < α + δA + μ := by linarith
+    have h3 : 0 < γ + μ + ν := by linarith
+    have h4 : 0 < ν + γ + μ := by linarith
+    have h5 : (city βA βI α δA δI γ ν μ).S₀ 0 = (γ + μ) / (γ + μ + ν) := by
+      by_cases h6 : μ = 0
+      · subst h6
+        rw [add_zero]
+        exact ite_eq_left rfl
+      · have h7 : 0 < μ := lt_of_le_of_ne i (Ne.symm h6)
+        have h8 : 0 < μ * (γ + μ + 0) + ν * (μ + 0) := by
+          linarith [mul_pos h7 k, mul_nonneg h h7.le]
+        refine (ite_eq_right h6 : _ = μ * (γ + μ + 0 - 0 * (μ + 0)) / (μ * (γ + μ + 0) + ν * (μ + 0))).trans ?_
+        rw [div_eq_div_iff h8.ne' h3.ne']
+        ring
+    have h9 : (city βA βI α δA δI γ ν μ).nextGen 0 0 = (γ + μ) / (γ + μ + ν) * (βA / (α + δA + μ + 0)
+        + βI * α / ((α + δA + μ + 0) * (δI + μ + 0))) := by rw [← h5]; rfl
+    rw [h9, printedR0, add_zero, add_zero]
+    field_simp
+    ring
+  have h5 : 0 ≤ printedR0 βA βI α δA δI γ ν μ := by
+    unfold printedR0
+    positivity
+  exact spectralRadius_one h5 _ h1
+
+/-- `1 < R0` implies the two assumptions that are not made in the separate one-city theorem of this repository. -/
+theorem valid_of_one_lt (hA : 0 ≤ βA) (hI : 0 ≤ βI) (hα : 0 < α) (h1 : 0 ≤ δA) (h2 : 0 ≤ δI) (h3 : 0 ≤ γ)
+    (h4 : 0 ≤ ν) (h5 : 0 ≤ μ) (h6 : 0 < δI + μ) (h : 1 < printedR0 βA βI α δA δI γ ν μ) :
+    (city βA βI α δA δI γ ν μ).Valid := by
+  refine valid_iff.2 ⟨hA, hI, ?_, hα, h1, h2, h3, h4, h5, h6, ?_⟩
+  · refine (add_nonneg hA hI).lt_of_ne' fun h7 => ?_
+    have h8 : βA = 0 := by linarith
+    have h9 : βI = 0 := by linarith
+    simp [printedR0, h8, h9] at h
+    linarith
+  · refine (add_nonneg h3 h5).lt_of_ne' fun h7 => ?_
+    simp [printedR0, h7] at h
+    linarith
+
+/-- **Conjecture 15 of arXiv 2109.05122 follows from the entry**, for `0 < α`, `0 < δI + μ`, all other rates `≥ 0`. The starts
+are all starts in the closed set `Γ̄` with `0 < A`, or with `0 < I` and `0 < βI`. -/
+theorem conjecture15 (hA : 0 ≤ βA) (hI : 0 ≤ βI) (hα : 0 < α) (h1 : 0 ≤ δA) (h2 : 0 ≤ δI) (h3 : 0 ≤ γ)
+    (h4 : 0 ≤ ν) (h5 : 0 ≤ μ) (h6 : 0 < δI + μ) (h : 1 < printedR0 βA βI α δA δI γ ν μ) :
+    ∃ s a i q : ℝ, 0 < s ∧ 0 < a ∧ 0 < i ∧ (0 < δA ∨ 0 < δI ∨ 0 < ν → 0 < q) ∧ s + a + i + q = 1 ∧
+      (city βA βI α δA δI γ ν μ).Stable (fun _ => s) (fun _ => a) (fun _ => i) (fun _ => q) ∧
+      ∀ S A I R : ℝ → ℝ,
+        (∀ t, 0 ≤ t →
+          HasDerivWithinAt S (μ - (βA * A t + βI * I t) * S t - (μ + ν) * S t + γ * R t) (Ici 0) t ∧
+          HasDerivWithinAt A ((βA * A t + βI * I t) * S t - (α + δA + μ) * A t) (Ici 0) t ∧
+          HasDerivWithinAt I (α * A t - (δI + μ) * I t) (Ici 0) t ∧
+          HasDerivWithinAt R (δA * A t + δI * I t + ν * S t - (γ + μ) * R t) (Ici 0) t) →
+        0 ≤ S 0 → 0 ≤ A 0 → 0 ≤ I 0 → 0 ≤ R 0 → S 0 + A 0 + I 0 + R 0 = 1 →
+        (0 < A 0 ∨ (0 < I 0 ∧ 0 < βI)) →
+        Tendsto S atTop (𝓝 s) ∧ Tendsto A atTop (𝓝 a) ∧ Tendsto I atTop (𝓝 i) ∧ Tendsto R atTop (𝓝 q) := by
+  have hv := valid_of_one_lt hA hI hα h1 h2 h3 h4 h5 h6 h
+  have hR : 1 < (city βA βI α δA δI γ ν μ).R0 := by
+    rw [R0_eq hv, ← ENNReal.ofReal_one]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 h
+  obtain ⟨-, -, s, a, i, q, he, -, hp, hcov⟩ := convergence _ hv hR
+  obtain ⟨hs, hc⟩ := hcov fun _ => Or.inl ⟨rfl, rfl, rfl⟩
+  have hsum : s 0 + a 0 + i 0 + q 0 = 1 := by
+    rcases h5.eq_or_lt with hμ | hμ
+    · exact (he.1 0).2.2.2.2 hμ.symm
+    · obtain ⟨e1, e2, e3, e4⟩ := he.2.1 0
+      simp only [Rates.dS, Rates.dA, Rates.dI, Rates.dR, city] at e1 e2 e3 e4
+      exact mul_left_cancel₀ hμ.ne' (by linear_combination -e1 - e2 - e3 - e4)
+  have hf : ∀ g : Fin 1 → ℝ, (fun _ => g 0) = g := fun g => funext fun j => by rw [Subsingleton.elim j 0]
+  obtain ⟨p1, -, p2, p3, p4⟩ := hp 0
+  refine ⟨s 0, a 0, i 0, q 0, p1, p2, p3, fun h => p4 (Or.inr h), hsum, by rwa [hf, hf, hf, hf], ?_⟩
+  intro S A I R hu k1 k2 k3 k4 k5 k6
+  obtain ⟨c1, c2, c3, c4⟩ := hc (fun t _ => S t) (fun t _ => A t) (fun t _ => I t) (fun t _ => R t)
+    (fun t ht j => by
+      simpa [Rates.dS, Rates.dA, Rates.dI, Rates.dR, Rates.force, city] using hu t ht)
+    (fun _ => ⟨k1, k2, k3, k4, fun _ => k5⟩) ⟨0, k6.imp id fun k => ⟨k.1, 0, k.2⟩⟩
+  exact ⟨tendsto_pi_nhds.1 c1 0, tendsto_pi_nhds.1 c2 0, tendsto_pi_nhds.1 c3 0, tendsto_pi_nhds.1 c4 0⟩
+
+end OneCity
+
+#print axioms OneCity.valid_iff
+#print axioms OneCity.R0_eq
+#print axioms OneCity.conjecture15

@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Metadata of 23 December 2026 for an entry of its own in the Palomar registry.
+# WITHDRAWN on 24 December 2026, not registered. The network theorem (palomar-netzsatz/formalization.yaml) takes the place of this entry and contains it.
+# OUTDATED below: "We found no earlier solution". Earlier public Lean proofs by others are known; they are listed in palomar-netzsatz/formalization.yaml.
+# Metadata of 23 December 2026 for an entry of its own in the Palomar registry, kept unchanged as a record.
 # Comparator configuration: lean/comparator-sairs.json. The work on several cities in this repository has its own file.
 version: "v0.4"
 

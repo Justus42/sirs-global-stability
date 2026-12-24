@@ -72,19 +72,28 @@ else
 fi
 
 # Proof files may write to all of .lake while the sandbox runs them, and that includes Mathlib's compiled
-# files. So the second entry starts with a new .lake. Mathlib's files come from its cache in the home folder,
+# files. So every further entry starts with a new .lake. Mathlib's files come from its cache in the home folder,
 # which the sandbox hides, or from the network.
+new_lake() {
+  echo "== new .lake for the $1 entry"
+  rm -rf .lake
+  lake exe cache get
+  git diff --exit-code -- lake-manifest.json lean-toolchain || fail "the download changed the pinned versions"
+  [ ! -e .lake/build ] || fail "the new .lake already contains built files"
+}
 if [ -n "${sairs:-}" ]; then
-  if [ -n "${targets:-}" ]; then
-    echo "== new .lake for the second entry"
-    rm -rf .lake
-    lake exe cache get
-    git diff --exit-code -- lake-manifest.json lean-toolchain || fail "the download changed the pinned versions"
-    [ ! -e .lake/build ] || fail "the new .lake already contains built files"
-  fi
+  [ -z "${targets:-}" ] || new_lake second
   echo "== lake comparator: SolutionSAIRS.lean proves the statements in ChallengeSAIRS.lean"
   compare comparator-sairs.json || fail "lake comparator rejects SolutionSAIRS.lean"
   echo "COMPARISON OF THE SECOND ENTRY PASSED"
 else
   echo "NOT RUN: lake comparator on the second entry (see above)."
+fi
+if [ -n "${network:-}" ]; then
+  [ -z "${targets:-}${sairs:-}" ] || new_lake third
+  echo "== lake comparator: SolutionNetworkSAIRS.lean proves the statements in ChallengeNetworkSAIRS.lean"
+  compare comparator-network-sairs.json || fail "lake comparator rejects SolutionNetworkSAIRS.lean"
+  echo "COMPARISON OF THE THIRD ENTRY PASSED"
+else
+  echo "NOT RUN: lake comparator on the third entry (see above)."
 fi
