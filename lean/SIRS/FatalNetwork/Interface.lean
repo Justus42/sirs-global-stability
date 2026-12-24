@@ -59,9 +59,9 @@ structure Fits (p₁ p₂ : ℝ) (R E : Set Pt) (U : Pt → ℝ) : Prop where
   decr : ∀ (q : ℝ → Pt) (j t : ℝ), 0 < j → C.Moves p₁ p₂ q j t → q t ∈ R → (∀ᶠ s in 𝓝[<] t, q s ∈ R) →
     ∃ d, LDini (fun s => U (q s)) t d ∧ d ≤ C.gain (q t) j ∧ (d = C.gain (q t) j → q t ∈ E)
 
-/-- The two admitted cases of equality: `x = X` (and `z = Z` if immunity is lost), or `a = A`. -/
+/-- The two admitted cases of equality: `x = X` (and `z = Z` in a closed city), or `a = A`. -/
 def IsTight (E : Set Pt) : Prop :=
-  E = {q | q.1 = C.X ∧ (C.δ = 0 ∨ q.2.2.2.1 = C.Z)} ∨ E = {q | q.2.1 = C.A}
+  E = {q | q.1 = C.X ∧ (C.μ = 0 → q.2.2.2.1 = C.Z)} ∨ E = {q | q.2.1 = C.A}
 
 /-- **What the network needs from a city.** The rates of the additional variables, the bound `ρ` and the zone are chosen
 before the lower bound `ξ` of `x`, and `U` after it. A city without additional variables may take any `p₁ < p₂`. A
@@ -114,6 +114,8 @@ theorem HasCert.good (hC : C.HasCert) (h : C.Ok) (hγ : C.δ ≠ 0 → ¬C.NoDea
     have h9 := (mul_eq_zero.1 (show C.A * hfun (q.2.1 / C.A) = 0 by linarith)).resolve_left hA.ne'
     exact ⟨(div_eq_one_iff_eq hX.ne').1 (eq_one_of_hfun (div_pos hx hX) h8),
       (div_eq_one_iff_eq hA.ne').1 (eq_one_of_hfun (div_pos ha hA) h9)⟩
-  · exact hU.decr q j t hj hq (hsub _ hqt) (hql.mono fun s hs => hsub _ hs)
+  · obtain ⟨d, h1, h2, h3⟩ := hU.decr q j t hj hq (hsub _ hqt) (hql.mono fun s hs => hsub _ hs)
+    exact ⟨d, h1, h2, fun hd => ⟨(h3 hd).1, fun hμ => (h3 hd).2.resolve_left fun hδ => by
+      linarith [h.δμ_pos]⟩⟩
 
 end SIRS.FatalNetwork.City
