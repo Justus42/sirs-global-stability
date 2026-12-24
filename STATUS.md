@@ -39,15 +39,20 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 24.12.2026, Runde 10 von 12.
 - Bei Vermutung 15 für Städtenetze ist ein zweites Beispiel (`Mixed.lean`) nicht unabhängig gelesen, es stammt vom Prüfer selbst. Kein Hauptsatz benutzt es.
 - Ältere Sonderfälle und Bausteine: `pr-002`, `pr-009`, `pr-010`, `pr-013`, `pr-014`, `pr-019`, `pr-026`.
 
-## Dasselbe Gegenbeispiel, außerhalb von Lean
+## Gegenbeispiele außerhalb von Lean
 
-**Satz G** (`verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md`, `pr-135`), geprüft: gleicher Ring, andere Raten, dazu eine periodische Welle. Beweis von Hand, gestützt auf zwei unabhängig geschriebene Programme mit Fehlerschranken. Ein milderes Beispiel mit 800 Städten ist nur numerisch bestätigt (`pr-135-numerik`). Dort ist die Welle instabil: Nach jeder gerechneten Störung lief alles ins Gleichgewicht.
+**Zwei Varianten im Städtenetz** (`verallgemeinerung/zwei-varianten/ERGEBNIS-RUNDE-2.md`, `pr-206`), neu, geprüft: Mit zwei Varianten, die gegenseitig voll immunisieren, überträgt sich der Hauptsatz nicht. In einem Beispiel mit drei und einem extremen mit zwei Städten gibt es genau ein Gleichgewicht mit beiden Varianten, und es ist instabil, obwohl jede in das Gleichgewicht der anderen eindringen kann. Infektion und Immunität dauern dort in allen Städten und bei beiden Varianten gleich lange. Zwei unabhängig geschriebene Programme rechneten das exakt mit Brüchen.
+Dass sich die Varianten danach dauerhaft abwechseln (bei drei Städten rund 355 Infektionsdauern), ist nur simuliert. Ob der Effekt bekannt ist, ist offen: Zwei Arbeiten sind ungelesen, und eine Suche hat ein Sicherheitsfilter gestoppt. Die Sätze für eine Variante sind nicht betroffen.
+
+**Zum Gegenbeispiel mit 400 Städten, Satz G** (`verallgemeinerung/ohne-ordnung/gegenbeispiel/SATZ.md`, `pr-135`), geprüft: gleicher Ring, andere Raten, dazu eine periodische Welle. Beweis von Hand, gestützt auf zwei unabhängig geschriebene Programme mit Fehlerschranken. Ein milderes Beispiel mit 800 Städten ist nur numerisch bestätigt (`pr-135-numerik`). Dort ist die Welle instabil: Nach jeder gerechneten Störung lief alles ins Gleichgewicht.
 Dass eine Infektion trotz stabilen Gleichgewichts dauerhaft schwingen kann, ist für eine Bevölkerung mit anderem Modell schon bekannt (2025, numerisch, `pr-137`).
 
 ## Nur gerechnet, kein Beweis
 
 **Stabile Welle in 600 Städten** (`verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md`, `pr-154`), neu in Runde 9: Bei festen, medizinisch sinnlosen Raten kehren kleine Störungen zur Welle zurück. Trifft das zu, läuft dort nicht einmal fast jeder Verlauf ins Gleichgewicht. Eine zweite Sitzung fand dieselbe Welle mit eigenen Programmen.
 Der Einzugsbereich ist klein: Nach 10 % Störung kam die Welle in 11 von 11 Läufen zurück, nach 30 % in 2 von 11. Status „vermutet“.
+
+**Andere Immunitätsverläufe** (`verallgemeinerung/schutzkurven-netz/BERICHT.md`), neu, ungeprüft: Lässt die Immunität nicht mit fester Rate nach, reicht das für eine Stadt bekannte Kriterium im Netz laut Rechnung nicht. Zwei Städte erfüllen es, und trotzdem bleibt eine Welle bestehen. Das Beispiel ist künstlich und liegt knapp am Rand des Kriteriums. Justus hat das Thema beendet.
 
 **Impfen und Dauerwellen** (`wellen-impfung/BERICHT.md`), neu in Runde 10: In allen Rechnungen senkte Impfen im Mittel die Zahl der Infizierten. Dass es Dauerwellen erst auslöst, kam nur in wenigen, empfindlichen Beispielen vor. Für Impfpläne taugt das nicht.
 
@@ -84,10 +89,10 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
 - **Palomar:** Einreichen kann nur Justus. Palomar nimmt laut Justus nur eine Einreichung je Repo auf einmal.
-  **Reihenfolge** (Justus, 24.12.): zuerst Eintrag 1, nach dessen Registrierung der Netzsatz. Eingereicht ist zurzeit nichts.
-  **Eintrag 1**, viele Städte mit dem Gegenbeispiel als zehntem Satz (`pr-129`, `palomar-eintrag1-gegenbeispiel`, `pr-179`): auf `main`, Text von Justus freigegeben, auch der neue Satz zu Luo u. a. 2021 (Pull Request 203). Commit zum Einreichen ist `16afc5e782302bdff072b0251a867faf3c310206`, sobald beide Prüfungen dort auf `main` grün sind. `f152cfa` und `af20c23` sind es nicht.
+  **Reihenfolge** (Justus, 24.12.): zuerst Eintrag 1, nach dessen Registrierung der Netzsatz. Eine Meldung von Justus, dass etwas eingereicht ist, liegt noch nicht vor (Stand 24.12., 15:15 Uhr Berliner Zeit).
+  **Eintrag 1**, viele Städte mit dem Gegenbeispiel als zehntem Satz (`pr-129`, `palomar-eintrag1-gegenbeispiel`, `pr-179`): auf `main`, Text von Justus freigegeben, auch der neue Satz zu Luo u. a. 2021 (Pull Request 203). Commit zum Einreichen ist `16afc5e782302bdff072b0251a867faf3c310206`, beide Prüfungen sind dort auf `main` grün. Er liegt seit 24.12., 14:26 Uhr Berliner Zeit, bei Justus. `f152cfa` und `af20c23` sind es nicht.
   Eine begrenzte Suche in öffentlichen Lean-Repos (`literatur/2026-12-24_lean-repos.md`, `pr-183`) fand für Netze nichts, was Eintrag 1 vorwegnimmt. Für eine Stadt bei R0 > 1 enthält ein fremder Beweis dessen Satz (2) ganz, zwei weitere nur für einen Teil der Starts. Nachgeprüft haben wir sie nicht.
-  **Netzsatz**, Vermutung 15 für beliebig viele Städte (Pull Request 164, `pr-164`), tritt an die Stelle von Eintrag 2. Eine zweite Fassung mit Todesfällen und geimpften Neugeborenen ist entworfen und gegengelesen (`netzsatz-eintrag-fassung-2`), aber noch nicht hochgeladen. Titel und Abstract hat Justus am 24.12. freigegeben. Die erste Fassung ist gelesen, auch von Dot (ohne Lean-Lauf, kein mathematischer Fehler), und bleibt Rückfallebene.
+  **Netzsatz**, Vermutung 15 für beliebig viele Städte (Pull Request 164, `pr-164`), tritt an die Stelle von Eintrag 2. Die zweite Fassung mit Todesfällen und geimpften Neugeborenen ist gegengelesen (`netzsatz-eintrag-fassung-2`) und dort hochgeladen (Kopf f828a82, beide Prüfungen grün). Titel und Abstract hat Justus am 24.12. freigegeben. Gemergt wird erst, wenn Eintrag 1 registriert ist. Die erste Fassung ist gelesen, auch von Dot (ohne Lean-Lauf, kein mathematischer Fehler), und bleibt Rückfallebene.
   **Eintrag 2**, Vermutung 15 für eine Stadt (`pr-128`): von Justus am 24.12. um 6:40 Uhr zurückgezogen, bevor er registriert war. Er wird nicht neu eingereicht. Grund sind die früheren fremden Beweise, siehe oben: Im Abstract stand, wir hätten keine frühere Lösung gefunden.
   Dot las den zehnten Satz (`gegenlesen-dot-3`), prüfte nach eigener Angabe die Zahlen mit einem eigenen Programm und fand keinen mathematischen Fehler, nur Textpunkte. Lean lief dort nicht.
   Dot las zuvor den Satz mit beliebigen Sterberaten samt Handbeweis (`gegenlesen-dot-2`) und Vermutung 15 (`gegenlesen-dot-vermutung-15`), ohne Lean-Lauf. Eine kleine Lücke im Handbeweis zu Eintrag 1 ist geschlossen, der Lean-Beweis war nicht betroffen. Gemini las jeweils nur die Metadaten.

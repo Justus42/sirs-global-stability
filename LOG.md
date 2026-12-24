@@ -156,3 +156,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Eingriffe von Justus, 5:** PDF von Luo u. a. beschafft, Satz dazu für Eintrag 1 freigegeben, Leitfrage zu den Schutzkurven berichtigt (vom Begleitchat), Titel und Abstract des Netzsatzes freigegeben, Phase 2 vorgezogen. Zusammen sind es 45. Kein eigener Beweisschritt. Nicht gezählt: Übergabe der Rückmeldungen von Gemini und Dot.
 - **Prüfläufe:** 2 weitere überholte Läufe abgebrochen, zusammen 26 durch diesen Thread. **Verweigert:** kein Merge.
 - **Phase 2** (Erkundung, von Justus vorgezogen): läuft seit 12:55 Uhr Berliner Zeit mit zwei Aufträgen, Denkstufe high. **Sicherheitsfilter:** Beim Auftrag zu zwei Varianten im Städtenetz stoppte er zwischen 12:58 und 12:59 Uhr eine Websuche nach Dauerschwingungen bei zwei konkurrierenden Varianten. Sie wurde weder wiederholt noch umformuliert. Ob der Effekt bekannt ist, bleibt deshalb offen.
+
+## 24.12.2026, vierter Nachtrag zu Runde 10 (Phase 2 abgeschlossen, Eintrag 1 bei Justus)
+
+- **Aufträge:** zwei Erkundungen (Schutzkurven im Netz, 207, und zwei Varianten im Städtenetz, 206) und ein Prüfer (208). Opus 5.6, die Erkundungen high, beim Prüfer nicht nachgesehen.
+- **Ergebnis, geprüft, kein Lean:** Mit zwei Varianten überträgt sich der Hauptsatz nicht, Beispiele mit drei und mit zwei Städten (`pr-206`). Instabilität, Eindeutigkeit und Eindringen sind exakt gerechnet, der Dauerwechsel nur simuliert. **Geprüfte Bausteine:** 1. Verfasser und Prüfer sind dasselbe KI-Modell, kein Mathematiker hat es gelesen.
+- **Nur gerechnet, ungeprüft:** Das für eine Stadt bekannte Kriterium an die Schutzkurve reicht im Netz nicht, Beispiel mit zwei Städten (207).
+- **Gescheitert:** der erhoffte Beweis, dass bei zwei Städten mit gleichmäßigem Immunitätsverlust nichts schwingt. Die Aussage ist falsch (`versuche/zwei-varianten-zwei-staedte.md`). Ebenso der Beweisweg zu den Schutzkurven (`versuche/schutzkurven-netz.md`).
+- **Gefundene Fehler:** an den Beispielen keiner. In 206 ging der Text an zwei Stellen zu weit. In 207 war eine Nebenaussage zum Abstand vom Rand falsch, das fiel dem Verfasser selbst auf, und die Begründung, warum Eintrag 1 nicht betroffen ist, das fiel beim Lesen vor dem Merge auf. Alles behoben.
+- **Sicherheitsfilter:** Die gestoppte Suche zu 206 (dritter Nachtrag) blieb gestoppt, die Lücke steht im Bericht. **Verweigert:** kein Merge.
+- **Palomar:** Commit `16afc5e` für Eintrag 1 liegt seit 14:26 Uhr Berliner Zeit bei Justus, beide Prüfungen auf `main` grün. Die zweite Fassung des Netzsatz-Eintrags ist in 164 hochgeladen und wartet auf die Registrierung von Eintrag 1.
+- **Eingriffe von Justus, 3:** Thema B klein weiterführen und A beenden (mit einem Beispiel der Begleitsitzung, das den Anstoß zu den neuen Beispielen gab), PDF von Li u. a. 2022 beschafft, Kürzung der GitHub-Läufe nach der Einreichung von Eintrag 1 zugestimmt. Zusammen sind es 48. Kein eigener Beweisschritt.
+- **Prüfläufe:** 4 weitere überholte Läufe abgebrochen, zusammen 30 durch diesen Thread.
