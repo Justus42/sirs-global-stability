@@ -15,9 +15,9 @@ project:
     (C) immunity lasts for life.
     All other solutions converge to the state without infection, which is then unstable. If R0 <= 1, every solution converges to that state, and it is stable, unless in some city the susceptible are vaccinated, the immune die from the disease and immunity fades.
 
-    So under these conditions waves that do not die down cannot occur. Waves that die down are not excluded, and nothing is said about how long that takes. Stability for R0 > 1 remains open if a city satisfies none of (A), (B), (C); we know no counterexample. Seasons and new variants are not part of the model.
+    So under these conditions waves that do not die down cannot occur. Waves that die down are not excluded; how long that takes is not stated. Stability for R0 > 1 remains open if a city satisfies none of (A), (B), (C); we know no counterexample.
 
-    Without deaths from the disease no condition is left. For the rates allowed above and with our R0 (the formula printed there differs in one index, see the metadata), the result contains the theorems of that paper on extinction, on the number of equilibria and on global stability, and the case it leaves open: different recovery rates in the two stages with fading immunity.
+    Without deaths from the disease, for the rates allowed above and with our R0 (the formula printed there differs in one index, see the metadata), the result contains the theorems of that paper on extinction, on the number of equilibria and on global stability, and the case it leaves open: different recovery rates in the two stages with fading immunity.
 
     Others published related Lean proofs before us (15 to 18 December 2026). Three concern one city without deaths, Conjecture 15 of arXiv:2109.05122, which our result contains if people progress to the second stage and leave it at positive rates: CaseyRDolan on GitHub to the same extent, 0thomas and bigdog69-lab for starts in the interior and under somewhat stronger conditions. Two concern several groups, the Ross-Macdonald malaria model with deaths (bigdog69-lab) and the SIR theorem of Guo, Li and Shuai (akiezun); our result contains both statements after a change of variables. We have neither checked nor used these five proofs. Links: see the metadata.
 
