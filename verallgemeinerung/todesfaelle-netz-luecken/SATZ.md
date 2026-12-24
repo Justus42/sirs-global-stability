@@ -19,7 +19,7 @@ In allen drei Fällen lässt die Immunität nach (δ > 0), und es gibt Todesfäl
 
 **Das Gegenbeispiel widerspricht keinem Satz in Lean.** `FatalTheorem` verlangt in Städten mit nachlassender Immunität und Impfung nach der Geburt η = 0, `UnconditionalTheorem` behauptet für R0 > 1 kein Einpendeln. Hinfällig ist damit der Begleitsatz, man kenne kein Gegenbeispiel. Er steht an vier Stellen: `palomar-netzsatz/formalization.yaml` Zeile 18, `palomar-netzsatz/EXPLAINER.md` Zeile 54, `palomar-netzsatz/KURZFASSUNG.md` Zeile 16 und im Kommentar von `lean/ChallengeNetworkSAIRS.lean` Zeile 61 bis 62. Ebenso in [G], Abschnitt 1. Hier ist nichts davon geändert.
 
-**Wie sicher ist das Gegenbeispiel?** Der Beweis in 7c zeigt, dass es solche Netze gibt, nennt aber keine Raten. Das Zahlenbeispiel in 7b ist Gleitkommarechnung, von zwei getrennt geschriebenen Programmen. Einen strengen Nachweis **für bestimmte Raten**, wie ihn das Protokoll für ein Gegenbeispiel verlangt, gibt es nicht.
+**Wie sicher ist das Gegenbeispiel?** Der Beweis in 7c zeigt, dass es solche Netze gibt, nennt aber keine Raten. Das Zahlenbeispiel in 7b ist Gleitkommarechnung, von zwei getrennt geschriebenen Programmen. Einen strengen Nachweis **für bestimmte Raten**, wie ihn das Protokoll für ein Gegenbeispiel verlangt, gibt es hier nicht. **Nachtrag:** Für andere feste Raten und 400 Städte ist inzwischen in Lean bewiesen und geprüft, dass ein Verlauf mit Infektion gegen keinen Zustand läuft (`../todesfaelle-gegenbeispiel-lean/BEWEIS.md`, `pruefungen/pr-232.md`).
 
 ## 2. Bezeichnungen
 

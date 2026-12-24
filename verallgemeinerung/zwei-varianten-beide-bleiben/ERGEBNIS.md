@@ -1,6 +1,6 @@
 # Bleiben zwei Varianten dauerhaft nebeneinander?
 
-Stand 24.12.2026, eine Runde. **Status: behauptet.** Von Hand bewiesen, kein Lean. Eine andere Sitzung desselben KI-Modells hat den Beweis gelesen und keinen falschen Schritt gefunden, was sie gelesen hat, steht in `pruefungen/pr-218.md` (Pull Request 221). Verfasser ist ein KI-Modell (Claude Opus 5.6), kein Mathematiker hat es gesehen.
+Stand 24.12.2026, eine Runde. **Status: behauptet.** Von Hand bewiesen. Nachtrag: Dass beide Varianten bleiben, steht inzwischen in Lean und ist geprüft (`../zwei-varianten-beide-bleiben-lean/BEWEIS.md`, `pruefungen/pr-230.md`), der Rest nicht. Eine andere Sitzung desselben KI-Modells hat den Beweis gelesen und keinen falschen Schritt gefunden, was sie gelesen hat, steht in `pruefungen/pr-218.md` (Pull Request 221). Verfasser ist ein KI-Modell (Claude Opus 5.6), kein Mathematiker hat es gesehen.
 
 ## Antwort
 **Ja, im Modell bleiben beide, in jeder Stadt.** Kann jede Variante in eine Bevölkerung eindringen, in der sich die andere eingependelt hat, dann fällt auf Dauer keine mehr unter eine feste Untergrenze. Die Grenze hängt nur von den Raten ab, nicht davon, wie es angefangen hat.
@@ -28,7 +28,7 @@ Der Beweis nutzt unseren Hauptsatz für eine Variante: Man muss wissen, was jede
 | Aussage | Stand |
 |---|---|
 | Jede kann eindringen, genau ein gemeinsames Gleichgewicht, es ist nicht stabil | in Lean bewiesen |
-| Beide bleiben in allen drei Städten, von jedem Start mit beiden Varianten | Handbeweis, gegengelesen, kein Lean |
+| Beide bleiben in allen drei Städten, von jedem Start mit beiden Varianten | in Lean bewiesen (`threeCityPersistence`, `pr-230`) |
 | Fast jeder Start schwankt für immer (Mindestgröße unbekannt) | Handbeweis, gegengelesen, kein Lean. Dazu geht eine exakte Programmrechnung ein (Eigenwert mit positivem Realteil) |
 | Es ist eine regelmäßige Welle, Periode rund 355 Infektionsdauern | **nur Simulation** |
 
@@ -40,6 +40,8 @@ Der Beweis nutzt unseren Hauptsatz für eine Variante: Man muss wissen, was jede
 - **Lücken:** Chen und Wu 2026 ist weiter ungelesen. Aus zweiter Hand weiß ich, dass es dort um lebenslange Immunität in zwei Orten geht. Eine Suche hat der Sicherheitsfilter gestoppt.
 
 ## Lohnt sich Lean?
+*Stand vor dem Lean-Beweis. „Beide bleiben“ ist inzwischen in Lean bewiesen.*
+
 **Ja, für „beide bleiben“.** Der Beweis kommt ohne fremde Theorie aus, das war bisher das Hindernis. Vieles steht schon im Repo, etwa der Hauptsatz und das Eindringen. Der Satz macht aus dem Drei-Städte-Beispiel eine runde Aussage. Punkt 3 wäre ein zweiter, schwererer Schritt. Der Aufwand ist geschätzt, nicht erprobt.
 
 Als eigenen Beitrag würde ich nur die nachlassende Immunität und das dauerhafte Schwanken nennen, nicht das Prinzip und nicht die Methode.
