@@ -52,10 +52,13 @@ project:
     equilibrium with infection, but convergence only for W of rank one with equal recovery rates. For the main theorem with
     R0 > 1 we give a Lyapunov function that combines known terms and network weights with a further term for each city.
 
-    Novelty is unknown. For one population, theorems corresponding to the main theorem are known. For several populations, we
-    know of proofs only under additional conditions. But the search had gaps, and a paper by Luo, Zhang, Teng and Zheng
-    (2021), whose full text we could not obtain, may anticipate these results in whole or in part. Definitions, statements
-    and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+    Novelty is unknown. For one population, theorems corresponding to the main theorem are known; for several, we know of
+    proofs only under additional conditions or for special couplings. For one city and R0 > 1, others published Lean proofs
+    of theorem (2) about a week before this entry, one of them for all starts covered here (links and scope in the metadata;
+    we have not checked them). A limited search of public Lean repositories up to 24 December 2026 found no Lean proof of our
+    theorems for networks. A paper by Luo, Zhang, Teng and Zheng (2021), whose full text we could not obtain, may anticipate
+    these results in whole or in part. Definitions, statements and proofs were written by an AI model. Lean checked the
+    proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -312,16 +315,37 @@ sources:
     note: "Only the abstract was available. One population, several stages of infection; generalises stability results for SIRS."
 
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769"
+    relationship: independent
+    note: "Account CaseyRDolan: two stages of infection for one city, with vaccination and without a condition on the recovery rates (Conjecture 15 of arXiv:2109.05122). For R0 > 1 it covers SIRS.threshold_two_stages with one city. Proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (commits 1efa156, e24d06d). Statement and parts of the source text read, not compiled, not checked and not used here."
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133"
+    relationship: independent
+    note: "Account 0thomas: the same model for one city and R0 > 1, for starts in the interior. Lean proof dated 15 December 2026 (commit 51fa2e1 in the author's fork), which states that it builds on pull request 769. It also assumes deltaA + deltaI + nu > 0, which always holds in SIRS.threshold_two_stages. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
+  - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989"
+    relationship: independent
+    note: "Account bigdog69-lab: the same model for one city and R0 > 1, with positive birth rate, for starts in the interior. Lean proof dated 15 December 2026, UTC (commit 59e1e76 in the author's fork), which states that it builds on pull request 769. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
+  - id: "https://github.com/bigdog69-lab/left-to-solve-biology/tree/a679fb5669446dd307d0e0d156aaabdb03e373df"
+    relationship: independent
+    note: "Account bigdog69-lab: a malaria model (Ross-Macdonald) that couples humans with waning immunity to mosquitoes, R0 > 1. Dated 16 December 2026. Not contained in the theorems here, because mosquitoes neither recover nor become susceptible again, and the theorems here require both. Statement and parts of the source text read, not compiled, not checked and not used here."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/58530"
+    relationship: independent
+    note: "Account akiezun: the multi-group SIR model of Guo, Li and Shuai (2006) with lifelong immunity, R0 > 1. Dated 18 December 2026 (commit 93cf593). Not contained in the theorems here, which require that immunity is lost. Statement and parts of the source text read, not compiled, not checked and not used here."
+  - id: "https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4"
+    relationship: independent
+    note: "One population: for three stages of infection a numerical example that violates the Hurwitz criterion, and local stability for two stages. First commit 17 December 2026. The statements concern the characteristic polynomial, not the solutions. SIRS.three_stages_unstable is about three stages of immunity. Statement and parts of the source text read, not compiled, not checked and not used here."
 
 status:
   scope: >-
     All ten theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
-    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there,
+    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there
+    (computations for a network of 600 cities, confirmed by a second session but not proved, suggest that this fails: verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md, in German),
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
     Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
-    ChallengeSAIRS.lean, with two further deliberate gaps, belongs to a separate entry.
+    Every other file lean/Challenge*.lean, with further deliberate gaps, is not part of this entry. The library SIRS also contains
+    later results that are not part of it. One of them, SIRS.VaccinatedNetwork.everyNetworkTheorem, on networks with two stages of infection and
+    vaccination, contains SIRS.threshold_two_stages and does not need the condition on the recovery rates.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0
@@ -423,7 +447,8 @@ review:
     whole-number calculation the stored wave, the matrices along it and the inverse matrix satisfy the bounds that the Lean proof uses. It asked for more precise
     texts, among them what the example says about the question of Tang, Teng and Jiang; the texts were corrected (pruefungen/gegenlesen-dot-3.md, in German). It did not run
     Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
-    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. None of the readings by
+    written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. A passage on Lean proofs by others was added on 24 December 2026 by
+    another session, read by a further one (pruefungen/pr-179.md, in German) and then shortened in that separate chat. None of the readings by
     other models listed above covers it.
 
 alignment:
@@ -466,7 +491,7 @@ alignment:
       module: Challenge
       status: proved
       note: "The recovery rate is the same in all stages of a city."
-    - source: "No source known in this generality for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023"
+    - source: "One city, R0 > 1: Lean proofs by others, see related_formalizations. No source known in this generality for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023"
       lean: SIRS.threshold_two_stages
       module: Challenge
       status: proved

@@ -101,10 +101,13 @@ that every solution with an infection converges to it.
 
 **Without a condition, not every solution does.** The theorem `not_every_solution_settles` says: there is a network with positive death
 rates, without vaccination and saturation (*ν = 0*, *g(y) = y*) and with *R₀ > 1*, in which some solution with an infection approaches no state at all.
-In the proof this is a wave that runs forever round a ring of 400 cities. Four points limit the result:
+In the proof this is a wave that runs forever round a ring of 400 cities. Five points limit the result:
 
 - It refutes the assertion that *every* start with an infection converges. Whether *almost every* such start converges remains open. The proof gives one precisely chosen
   solution. It does not show that the wave is stable, or that starts near it also fail to converge.
+- Computations suggest that not even almost every start converges. This is not proved. In a ring of 600 cities with *R₀* about 59 a wave was found that is stable:
+  after small disturbances the solution returns to it. A second session confirmed this with other programs. The rates are still far from any real disease, and
+  in the computed runs only starts close to the wave were drawn to it: after large disturbances most solutions ended at the equilibrium, and so did all starts chosen without knowing the wave. See the [report](../verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md) (German).
   In a milder example with 800 cities and *R₀* about 30, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
 - The rates in the proof are extreme. In half of the cities susceptible people die about 5·10⁶⁴ times as fast as the others, at the endemic equilibrium these
   cities are about 5·10³² times as large as without the infection, and *R₀* is about 5·10¹⁴. No real disease is like that.
@@ -121,7 +124,9 @@ give the same conclusion, but without vaccination, saturation and deaths from th
   restriction is that **the recovery rate is the same in all stages of a city**.
 - **Two stages of infection, one after the other**, both possibly infectious. Direct recovery from the first stage
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
-  infectious, is a special case.
+  infectious, is a special case. The condition on recovery belongs to this proof, not to the result: a later theorem in this repository
+  does without it and also allows vaccination, for equal birth and death rates in each city. It is not part of this entry, see
+  the [detailed account](../verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md) (German).
 - **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
 
 All three models keep some basic assumptions. No rate is negative, and immunity is lost at a positive rate. In the two models with
@@ -269,13 +274,13 @@ statement with its plain-language form.
 | Death rates in any order, several cities | Equilibrium unique and stable for *R₀ > 1*: with one death rate per city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1*, and convergence if susceptible people die faster than others: no proof found. Tang, Teng and Jiang (2015) ask about the latter | `threshold_any_deaths` |
 | Death rates in any order: some infected start does not converge | no such example found for several groups with constant rates and infection proportional to *x y*. Similar behaviour in other models: yes, see below | `not_every_solution_settles` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
-| Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
+| Two infection stages | one city, *R₀ > 1*: yes, in Lean proofs by others, see below. Latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
 
 **Is any of this new? Unknown.** For one population, corresponding theorems are known. For several cities (in the literature: *groups*) we know proofs only
-under additional conditions. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
+under additional conditions or for special couplings. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
 1993, for a model with births that contains the basic one. A search on 22 and 23 December 2026 found no earlier proof that we
 could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:
 
@@ -314,6 +319,20 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   (2015)** several populations with delays and relapse, **Yang, Draief and Yang (2017)** SIRS on network nodes. We could not
   read these three. They may contain parts of the results.
 
+**Lean proofs by others.** A limited search of public Lean repositories, which ended on 24 December 2026, found no Lean proof of our theorems for
+networks. It did find the following. We read the statements and parts of the source text, but did not compile or check these proofs and did not use them. The dates are those of the commits (UTC).
+
+| Account | Date | What it treats | How it relates to this entry |
+|---|---|---|---|
+| CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)) | 16 December 2026, proof on paper 15 December | two infection stages with vaccination, one city, *R₀ > 1* | covers `threshold_two_stages` for one city and *R₀ > 1* |
+| 0thomas (proof: commit [51fa2e1](https://github.com/0thomas/left-to-solve-biology/commit/51fa2e1), statement: [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) | 15 December 2026 | the same, for starts in the interior; builds on 769 | the same, for those starts |
+| bigdog69-lab (proof: commit [59e1e76](https://github.com/bigdog69-lab/left-to-solve-biology/commit/59e1e76), statement: [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)) | 15 December 2026 | the same, with births and for starts in the interior; builds on 769 | the same, for those rates and starts |
+| bigdog69-lab ([a679fb5](https://github.com/bigdog69-lab/left-to-solve-biology/tree/a679fb5669446dd307d0e0d156aaabdb03e373df)) | 16 December 2026 | malaria: humans with waning immunity and mosquitoes, *R₀ > 1* | not contained: mosquitoes neither recover nor become susceptible again, and our theorems require both |
+| akiezun ([58530](https://github.com/facebookresearch/atlas-lean/pull/58530)) | 18 December 2026 | several groups with lifelong immunity (Guo, Li and Shuai 2006), *R₀ > 1* | not contained, since immunity is lost in all our models |
+| sntntHb ([repository](https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4)) | 17 December 2026 | one city, three *infection* stages: a numerical example violates the Hurwitz criterion | related to `three_stages_unstable`, which is about three *immune* stages |
+
+The gaps of this search are listed in [`literatur/`](../literatur/2026-12-24_lean-repos.md) (German).
+
 **What the method takes from others.** Terms of the form *G* go back to Volterra and were used systematically by
 Goh. The choice of the weights *cᵢ* for models with several populations is due to Guo, Li and Shuai. For one
 population, *G* was used for the immune people by d'Onofrio, Manfredi and Salinelli (2019). The idea of a sign condition on the response of the
@@ -347,10 +366,13 @@ particular disease. They give no advice on any measure, and in particular none o
 
 ## Where the theorems stop
 
-- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
+- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births. For two stages of
+  infection with vaccination, without saturation and deaths from the disease, see the [later theorem](../verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md) in this repository (German), which is not part of this entry. If both stages have
+  the same rates there, adding them gives a model with one stage. In this way that theorem also contains the main model with *g(y) = y* and equal
+  death rates, for starts at the normal size of the city. This last step is an argument on paper, not checked in Lean.
 - **Convergence for *R₀ > 1* if a city violates both (Z) and (B)**, for example some cases in which susceptible people die more than twice
   as fast as the others. For several cities it can fail, by `not_every_solution_settles`. Open are the exact
-  limit and whether almost every start converges. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
+  limit and whether almost every start converges; computations suggest that this fails too. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
   checked it, and it is not part of this entry.
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
 - **Migration, seasons, changing behaviour and chance** are not in the models.
