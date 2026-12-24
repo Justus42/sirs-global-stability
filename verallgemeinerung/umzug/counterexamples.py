@@ -49,6 +49,8 @@ if __name__ == '__main__':
             [[Q(-1, 400), Q(1, 400)], [Q(1, 400), Q(-1, 400)]], Q(1, 500), [Q(46, 10**6), Q(790, 10**6)], [[Q(1), Q(0)], [Q(1), Q(0)]])
     example('E1b: the same with a little infection from everywhere to everywhere',
             [[Q(-1, 400), Q(1, 400)], [Q(1, 400), Q(-1, 400)]], Q(1, 500), [Q(46, 10**6), Q(790, 10**6)], [[Q(99, 100), Q(1, 100)], [Q(99, 100), Q(1, 100)]])
+    example('E1c: as E1b with rarer movement, mean stay 5 immunity durations (found by the reviewer, pruefungen/pr-227.md)',
+            [[Q(-1, 2500), Q(1, 2500)], [Q(1, 2500), Q(-1, 2500)]], Q(1, 500), [Q(13, 10**6), Q(528, 10**6)], [[Q(99, 100), Q(1, 100)], [Q(99, 100), Q(1, 100)]])
     example('E2: 3 cities in a ring, infection only at home', ring([Q(1, 48), Q(1), Q(1, 156)]), Q(1, 500), [Q(47, 10**7), Q(82, 10**5), Q(22, 10**5)], I(3))
     example('E4: 3 cities in a ring, infection only at home, every city keeps the infection going by itself (W_ii > 1)', ring([Q(1, 31), Q(5), Q(1, 112)]), Q(1, 500), [Q(86, 10**6), Q(37, 10**4), Q(81, 10**5)], I(3))
     a, b, c, e = Q(22, 10**4), Q(3, 10**3), Q(31, 10**4), Q(6)

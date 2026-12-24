@@ -8,6 +8,11 @@ E1b: the same with a little infection from everywhere to everywhere
    W = [[1.1254, 0.00066193], [23.122, 0.013599]]
    x* = [0.8441, 0.73707]  y* = [4.6e-05, 0.00079]  z* = [0.15586, 0.26214]
    W_ii (1 - z_i*) = [0.95002, 0.010034]  (condition A of the theorem: all >= 1)
+E1c: as E1b with rarer movement, mean stay 5 immunity durations (found by the reviewer, pruefungen/pr-227.md)
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00054101 +- 0.00667274 i
+   W = [[1.0184, 0.00025328], [52.087, 0.012954]]
+   x* = [0.9567, 0.77226]  y* = [1.3e-05, 0.000528]  z* = [0.043286, 0.22721]
+   W_ii (1 - z_i*) = [0.97433, 0.010011]  (condition A of the theorem: all >= 1)
 E2: 3 cities in a ring, infection only at home
    unstable eigenvalues: Routh 2, enclosures 2; leading 0.00093661 +- 0.01501664 i
    W = [[0.049656, 0.0, 0.0], [0.0, 2.1725, 0.0], [0.0, 0.0, 1.0776]]
