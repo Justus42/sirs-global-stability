@@ -77,7 +77,7 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. It has no additional d
 | *R₀ > 1*, *δ_A ≠ δ_I*, fading immunity | called open in the paper |
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
-| first stage not infectious, diffusion, fading immunity | Luo, Zhang, Teng and Zheng 2021: global stability for *R₀ > 1* only for permanent immunity. With temporary immunity, under conditions, extinction for *R₀ ≤ 1*, and existence of an equilibrium with infection for *R₀ > 1*. Diffusion and nonlinear infection are not covered here |
+| first stage not infectious, diffusion, different death rates, fading immunity | Luo, Zhang, Teng and Zheng 2021: global stability for *R₀ > 1* only for permanent immunity. With temporary immunity, under conditions, extinction for *R₀ ≤ 1*, and existence of an equilibrium with infection for *R₀ > 1*. Diffusion and nonlinear infection are not covered here |
 | one population, first stage not infectious, fading immunity | Nakata and others 2014: global stability (abstract and excerpt only) |
 
 With deaths from the disease we know these results, among others. All have one infectious stage or one population:
