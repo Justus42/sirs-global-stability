@@ -1,13 +1,13 @@
 # Netzsatz mit geimpften Neugeborenen und mit Reisenden: was trägt und was nicht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 71a012d2…) geprüft, ohne schweren Befund; ihre drei mittleren und fünf leichten Befunde sind hier eingearbeitet, diese Fassung ist nicht nachgelesen. Neuheit: nicht belegt, kurze Suche in Abschnitt 8.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 71a012d2…) geprüft, ohne schweren Befund; ihre drei mittleren und fünf leichten Befunde sind hier eingearbeitet, die Änderungen hat dieselbe Prüfsitzung nachgelesen (Stand e05e14c3…). Neuheit: nicht belegt, kurze Suche in Abschnitt 8.
 Grundlage: `EveryNetworkTheorem` (`impfung-netz-alle-raten-lean/BEWEIS.md`), hier **der Netzsatz**, und seine Handbeweise **[I]** = `impfung/SATZ.md`, **[N]** = `impfung-netz/SATZ.md`, **[A]** = `impfung-netz-alle-raten/SATZ.md`, **[K]** = `impfung-netz-kappa-gross/SATZ.md`.
 
 ## 1. Antwort
 
 | Fall | Ergebnis | Aufwand in Lean (Schätzung) |
 |---|---|---|
-| **1. Ein Teil der Neugeborenen wird geimpft**, je Stadt verschieden | **Geht, ohne neue Bedingung.** Nur Umrechnen der Raten (Satz A) | klein |
+| **1. Ein Teil der Neugeborenen wird geimpft**, je Stadt verschieden | **Geht**, solange neue Empfängliche entstehen (nur p = 1 zusammen mit δ = 0 ist ausgeschlossen). Nur Umrechnen der Raten (Satz A) | klein |
 | **2. Pendler**, die in ihre Stadt zurückkehren und deren Reisen fest sind und nicht vom Gesundheitszustand abhängen | **Geht, steckt schon im Netzsatz** (Abschnitt 3) | keiner |
 | **3. Die Infektion wird von außen eingeschleppt**, durch Kontakt mit Fremden oder durch infizierte Zuwanderer | **Geht**, wenn die Einschleppung jede Stadt erreichen kann, direkt oder über andere Städte (Q), und überall neue Empfängliche entstehen (3). Sonst keine Bedingung an die Raten. Keine Schwelle mehr: Jeder Verlauf läuft in dasselbe Gleichgewicht mit Infizierten (Sätze B und C) | mittel |
 | **4. Menschen ziehen zwischen den Städten um** | **Geht im Allgemeinen nicht.** Fünf Städte genügen für ein instabiles Gleichgewicht (Abschnitt 6) | entfällt |
@@ -88,7 +88,7 @@ Weiter ist φ_i = [ x_i*h_i · 1 + Σ_j x_i*(W^A_ij a_j* e_j + W^I_ij y_j* v_j) 
 V' ≤ Σ_i {…}_i − Σ_i q_i h(e_i/v_i) − Σ_i h(e_i) ≤ 0 .
 ```
 
-**Schritt 4, Konvergenz.** Der Fluss zur Zeit 1 bildet die kompakte Menge aller Zustände in eine kompakte Menge ab, auf der nach (Q) alle x, a, y > 0 sind. Die ω-Limesmenge Ω jedes Verlaufs ist also kompakt und invariant mit x, a, y > 0. Auch die Rechengröße z der Handbeweise ist auf Ω positiv (dort sind Geburten eingerechnet, in ihrer Gleichung steht (γ + μ)y mit γ + μ > 0; auf dem Verlauf selbst kann sie bei Städten nach [I], Teil B, anfangs negativ sein). V ist damit auf Ω stetig und beschränkt.
+**Schritt 4, Konvergenz.** Der Fluss zur Zeit 1 bildet die kompakte Menge aller Zustände in eine kompakte Menge ab, auf der nach (Q) alle x, a, y > 0 sind. Die ω-Limesmenge Ω jedes Verlaufs ist also kompakt und invariant mit x, a, y > 0. Auch die Rechengröße z der Handbeweise ist auf Ω positiv (dort sind Geburten eingerechnet, in ihrer Gleichung steht (γ + μ)y mit γ + μ > 0, bei Städten nach [I], Teil B, (κ − ν)a + (γ − ν)y mit κ, γ > ν; auf dem Verlauf selbst kann sie bei Städten nach [I], Teil B, anfangs negativ sein). V ist damit auf Ω stetig und beschränkt.
 Schritt 3 gilt auf Ω, nicht unbedingt auf dem Verlauf selbst. Dass V auf Ω konstant ist, folgt deshalb nicht sofort, sondern so: Nimm einen Verlauf in Ω, er besteht für alle Zeiten. V fällt auf ihm und ist beschränkt. Auf seiner Limesmenge für t → −∞ ist V also konstant. Diese Menge liegt in Ω und ist invariant, dort ist V' = 0, also e = 1 in allen Städten und jede Klammer null: Sie ist {E}. V startet demnach bei V(E) = 0, fällt und ist ≥ 0, ist also überall 0. Damit ist V' = 0 auf dem ganzen Verlauf und er ist E. Also Ω = {E}. Für ein zweites Gleichgewicht wäre Ω dieses selbst, es gibt also nur eines.
 
 **Stabil:** wie [I], Schritt 6. Mit den Bezeichnungen dort steht links λ + r + F*H(λ) mit der ganzen Kraft F* = f* + h und Re H > 0, rechts für die Stadt mit größtem |â_i|/a_i* höchstens (J_i* − x_i*h_i)/a_i* · |â_i| ≤ r|â_i|. Also ist kein Eigenwert mit Re λ ≥ 0 möglich. Für δ = 0 gilt dasselbe H mit δ = 0. ∎

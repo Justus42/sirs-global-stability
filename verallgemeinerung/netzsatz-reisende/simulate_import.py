@@ -20,11 +20,11 @@ for t in range(60):
     for s in range(3):
         u0=rng.dirichlet([.3]*4,n).T.ravel()
         if one and s==0: u0[n:3*n]=0; u0[3*n:]=1-u0[:n]
-        S.append(u0); so=solve_ivp(F,(0,Tm),u0,method='LSODA',rtol=1e-9,atol=1e-12); e.append(so.y[:,-1])
-    dist=lambda e:max(abs(e[0]-e[1]).max(),abs(e[0]-e[2]).max()); dmax=dist(e)
-    if one and dmax>1e-6:   # R0 close to 1 is slow: 16 times as long
+        S.append(u0); so=solve_ivp(F,(0,Tm),u0,method='LSODA',rtol=1e-9,atol=1e-12); e.append(so.y[:,-1] if so.success else np.nan*so.y[:,-1])   # a failed run counts as different
+    dist=lambda e:np.max(np.abs([e[0]-e[1],e[0]-e[2]])); dmax=dist(e)
+    if one and not dmax<=1e-6:   # R0 close to 1 is slow: 16 times as long
         slow+=1; e=[solve_ivp(F,(0,16*Tm),u,method='LSODA',rtol=1e-10,atol=1e-14).y[:,-1] for u in S]; dmax=dist(e)
-    worst=max(worst,dmax,abs(F(0,e[0])).max()); cnt+=1; bad+=dmax>1e-6
+    worst=max(worst,dmax,abs(F(0,e[0])).max()); cnt+=1; bad+=not dmax<=1e-6
     if one:
         h=0*h; g=[solve_ivp(F,(0,Tm),u,method='LSODA',rtol=1e-9,atol=1e-12).y[:,-1] for u in (np.r_[u0[:n],0*u0[n:3*n],1-u0[:n]],u0)]; ctrl+=abs(g[0]-g[1]).max()>1e-6
 print('networks',cnt,'different limits',bad,'worst',worst,*(['needed 16 times as long',slow,'control h=0, different limits',ctrl] if one else []))

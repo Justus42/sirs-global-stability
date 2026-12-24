@@ -25,7 +25,8 @@ for t in range(80):
     for s in range(3):
         u=rng.dirichlet([.5]*4,n).T*rng.uniform(.3,2); 
         if s: u[3]=0
-        E.append(solve_ivp(F,(0,400/mu.min()),u.ravel(),method='LSODA',rtol=1e-9,atol=1e-13).y[:,-1])
-    d=max(abs(E[0]-E[1]).max(),abs(E[0]-E[2]).max()); inf=E[0][n:2*n].min()>1e-7
-    key='import' if h.any() else ('R0>1' if R>1 else 'R0<1'); c=res.setdefault(key,[0,0,0]); c[0]+=1; c[1]+=d>1e-5; c[2]+=inf
-print({k:dict(zip(('networks','different ends','with infection'),v)) for k,v in res.items()})
+        so=solve_ivp(F,(0,400/mu.min()),u.ravel(),method='LSODA',rtol=1e-9,atol=1e-13); E.append(so.y[:,-1] if so.success else np.full(4*n,np.nan))
+    # d is nan if a run failed
+    d=np.max(np.abs([E[0]-E[1],E[0]-E[2]])); inf=E[0][n:2*n].min()>1e-7
+    key='import' if h.any() else ('R0>1' if R>1 else 'R0<1'); c=res.setdefault(key,[0,0,0]); c[0]+=1; c[1]+=not d<=1e-5; c[2]+=inf
+print({k:dict(zip(('networks','different ends or failed runs','with infection'),map(int,v))) for k,v in res.items()})
