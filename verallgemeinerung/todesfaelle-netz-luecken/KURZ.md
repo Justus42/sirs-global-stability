@@ -1,6 +1,6 @@
 # Todesfälle im Netzsatz: Was gilt in den drei offenen Fällen?
 
-24.12.2026, erarbeitet von Claude Opus 5.6 (KI). **Alles hier ist „behauptet“:** Eine zweite Sitzung desselben KI-Modells hat es geprüft und keine Lücke gefunden (Pull Request 223). Kein Mathematiker hat es gelesen, und nichts davon steht in Lean. Ob es das schon gibt, wurde nicht gesucht.
+24.12.2026, erarbeitet von Claude Opus 5.6 (KI). **Alles hier ist „behauptet“:** Eine zweite Sitzung desselben KI-Modells hat es geprüft und keine Lücke gefunden (Pull Request 223). Kein Mathematiker hat es gelesen, und bei Abgabe stand nichts davon in Lean. Nachtrag: Ein Gegenbeispiel dieser Art mit festen Raten ist inzwischen in Lean bewiesen und geprüft (`../todesfaelle-gegenbeispiel-lean/BEWEIS.md`, `pruefungen/pr-232.md`). Ob es das schon gibt, wurde nicht gesucht.
 
 ## Ergebnis
 

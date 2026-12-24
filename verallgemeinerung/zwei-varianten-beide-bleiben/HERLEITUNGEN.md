@@ -1,6 +1,6 @@
 # Zwei Varianten: Beide bleiben. Beweis für einen Prüfer
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Kein Lean. Von einer anderen Sitzung desselben KI-Modells gegengelesen, Umfang und Befunde in `pruefungen/pr-218.md` (Pull Request 221). Führt F3 aus `../zwei-varianten/HERLEITUNGEN.md` aus. Klartext: [ERGEBNIS.md](ERGEBNIS.md).
+Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Dieser Text ist ein Handbeweis. Nachtrag: Satz 2 steht inzwischen in Lean und ist geprüft (`persistenceTheorem`, `../zwei-varianten-beide-bleiben-lean/BEWEIS.md`, `pruefungen/pr-230.md`), die Sätze 3 und 4 nicht. Von einer anderen Sitzung desselben KI-Modells gegengelesen, Umfang und Befunde in `pruefungen/pr-218.md` (Pull Request 221). Führt F3 aus `../zwei-varianten/HERLEITUNGEN.md` aus. Klartext: [ERGEBNIS.md](ERGEBNIS.md).
 
 ## 0. Modell und Aussagen
 
@@ -134,7 +134,7 @@ W = [[3,1,1],[0,2,4],[3,0,1]], M = [[2,6,0],[0,5,2],[1,0,0]], γ = 1, δ = 1/100
 | (V), R1, R2 > 1, I1, I2 > 1 | in Lean (`threeCityTheorem`, `single₁_valid`, `single₂_valid`, `one_lt_R0₁`, `one_lt_R0₂`), `pr-213` |
 | genau ein gemeinsames Gleichgewicht c | in Lean, ebenda |
 | J in c hat einen Eigenwert mit positivem Realteil | exakt mit zwei Programmen, `pr-206` (genau zwei). Hier zusätzlich ein drittes: S mit Brüchen, κ = 1/500, alle Eigenschaften aus Schritt 1 exakt geprüft (`code/pruefe_beweis.py`) |
-| **Folgerung Satz 2: beide bleiben in allen drei Städten** | **Handbeweis, behauptet** |
+| **Folgerung Satz 2: beide bleiben in allen drei Städten** | in Lean (`threeCityPersistence`), `pr-230` |
 | **Folgerung Satz 4: fast jeder Start schwankt dauerhaft, mit Mindestgröße** | **Handbeweis, behauptet** |
 | Schwankung ist eine regelmäßige Welle, Periode rund 355 | **nur Simulation** |
 
