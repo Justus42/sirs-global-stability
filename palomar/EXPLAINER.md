@@ -288,7 +288,8 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   vaccination. We have read the full text. For *R₀ > 1* their global stability theorem (Theorem 7) assumes permanent immunity and a strict condition on the infection
   function, which infection proportional to *I* does not satisfy. Our theorems require that immunity is lost, so it does not contain them. With temporary immunity they show for
   *R₀ > 1* that the infection persists and that there is at least one equilibrium with infection. For *R₀ ≤ 1* they state extinction, also with temporary immunity, if susceptible people die at most
-  as fast as the others and all four classes diffuse equally fast. By our reading, the statements for *R₀ ≤ 1* and on existence cover part
+  as fast as the others and all four classes diffuse equally fast, for starts with *Sᵢ ≤ Sᵢ⁰*, the level without infection. In our model with two stages this level is 1 and *xᵢ ≤ 1*
+  always holds, so the restriction excludes no start there. By our reading, the statements for *R₀ ≤ 1* and on existence cover part
   of `threshold_two_stages`, namely for a latent period with births. We did not recalculate the proofs.
 - **Lahrouz, Omari, Kiouach and Belmaâti (2012)** prove global stability for one population with vaccination. We know only the abstract.
   An outside reading by ChatGPT (Dot) of the publisher's preview reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at
@@ -403,6 +404,8 @@ The main work was done by AI models.
   `threshold_any_deaths`, recalculated the paper proof of the step from the limiting model to the full model, checked the numbers stored in the Lean proof with a program
   of its own, and read the changed texts and three cited papers. It found no mathematical error and asked for more precise texts. It followed
   the chain of Lean files but did not run Lean, and it did not check the nine earlier theorems again.
+- **ChatGPT (Dot)**, fourth reading: only the comparison with Luo and others (2021), against the full text of that paper. It found the comparison correct and asked for
+  the restriction on the starts, which was added. It did not run Lean.
 - **Not read by any of the other models:** the changes made after these readings.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.

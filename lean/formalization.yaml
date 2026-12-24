@@ -196,7 +196,8 @@ sources:
       the equilibrium, which incidence proportional to I does not satisfy. All theorems of this entry for R0 > 1 require that immunity is lost, so
       Theorem 7 does not contain them. For temporary immunity and R0 > 1 the paper shows persistence and at least one endemic equilibrium (Theorem 6).
       Theorem 5 states extinction for R0 <= 1, also with temporary immunity if the four diffusion rates of a group are equal and the susceptible die at most
-      as fast as the others. For starts that are constant in space, Theorem 5 covers the part R0 <= 1 of SIRS.threshold_two_stages for a latent
+      as fast as the others, and only for starts with S_i <= S_i^0, the susceptible level without infection. In SIRS.threshold_two_stages
+      this level is 1 and every admissible start has x_i <= 1, so the restriction excludes none of them. For starts that are constant in space, Theorem 5 covers the part R0 <= 1 of SIRS.threshold_two_stages for a latent
       period with births, Theorem 5 also the instability of the state without infection for R0 > 1, and
       Theorem 6 the existence of the equilibrium for R0 > 1, not its uniqueness or stability (our reading; proofs not recalculated). The model of SIRS.threshold has no latent compartment.
   - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
@@ -422,6 +423,7 @@ review:
     - "ChatGPT (OpenAI, Dot), in a second reading at commit 535578a: read SIRS.threshold_any_deaths with its definitions, recalculated its paper proof (verallgemeinerung/ohne-ordnung/DOPPELT.md, with SATZ.md as input) including three central identities by computer algebra, and read the changed texts, Tang, Teng and Abdurahman 2017, Tang, Teng and Jiang 2015, and the abstract and preview of Luo et al. 2021; no Lean run, no line-by-line check of the Lean proofs, and it did not read the other eight theorems in this version"
     - "Gemini 4 Neon (Google, setting high), in a second reading: read only the title and the abstract, in a draft of 23 December 2026"
     - "ChatGPT (OpenAI, Dot), in a third reading at commit e7f6a3d: checked the statement of SIRS.not_every_solution_settles with its definitions and its compatibility with SIRS.threshold_any_deaths, recalculated the paper proof of the step from the limiting model to the full model, checked the stored numbers of the Lean proof with a program of its own, and read the changed texts and three cited papers; it followed the chain of Lean files without running Lean and did not check the nine earlier theorems again"
+    - "ChatGPT (OpenAI, Dot), in a fourth reading of pull request 203 on 24 December 2026: compared the passages on Luo, Zhang, Teng and Zheng 2021 with the full text of that paper; no Lean run, no new reading of the statements or proofs"
   notes: >-
     No human mathematician has reviewed the statements or the proofs. Separate sessions compared the Lean statements
     of the library with their plain-language form (pruefungen/pr-034.md, pr-037.md, pr-048.md, pr-054.md, pr-062.md,
@@ -454,8 +456,9 @@ review:
     Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
     written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. A passage on Lean proofs by others was added on 24 December 2026 by
     another session, read by a further one (pruefungen/pr-179.md, in German) and then shortened in that separate chat. The sentences
-    on Luo, Zhang, Teng and Zheng (2021) were written after two sessions had read the full text of that paper, which ChatGPT (Dot) had pointed out. None of the readings by
-    other models listed above covers it.
+    on Luo, Zhang, Teng and Zheng (2021) were written after two sessions had read the full text of that paper, which ChatGPT (Dot) had pointed out. ChatGPT (Dot)
+    then found the comparison with that paper correct and asked to mention that Theorem 5 there restricts the starts; this was added to the source note. Apart
+    from this comparison, none of the readings by other models listed above covers the present abstract.
 
 alignment:
   namespace: SIRS
