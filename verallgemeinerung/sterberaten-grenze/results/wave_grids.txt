@@ -1,0 +1,6 @@
+A: n 400 cities 800  N 301 eps 0.1  T 1.0311824557  residual 8.5e-13  tail 4e-12
+B: n 400 cities 800  N 301 eps 0.1  T 1.0340531888  residual 2.0e-10  tail 5e-12
+C: n 500 cities 1500  N 351 eps 0.1  T 1.0205904827  residual 7.8e-13  tail 3e-12
+A: n 400 cities 800  N 251 eps 0.2  T 1.0311826131  residual 5.4e-13  tail 3e-05
+B: n 400 cities 800  N 251 eps 0.2  T 1.0340533020  residual 1.6e-10  tail 3e-05
+C: n 500 cities 1500  N 301 eps 0.15  T 1.0205904827  residual 6.7e-13  tail 3e-07

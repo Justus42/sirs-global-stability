@@ -1,0 +1,10 @@
+A: n 400 cities 800  N 251 eps 0.1  T 1.0311824557  residual 5.4e-13  tail 1e-09
+  city 0: y/y* 0.0142 .. 1.5748   mean h(phi) 0.358730   mean h(y/y*) 0.361370   gain +0.002640
+  city 1: y/y* 0.0132 .. 1.6028   mean h(phi) 0.361370   mean h(y/y*) 0.358730   gain -0.002640
+B: n 400 cities 800  N 251 eps 0.1  T 1.0340531886  residual 1.5e-10  tail 1e-09
+  city 0: y/y* 0.0144 .. 1.5750   mean h(phi) 0.355781   mean h(y/y*) 0.358419   gain +0.002637
+  city 1: y/y* 0.0135 .. 1.6036   mean h(phi) 0.358419   mean h(y/y*) 0.355781   gain -0.002637
+C: n 500 cities 1500  N 251 eps 0.1  T 1.0205904827  residual 1.4e-12  tail 2e-08
+  city 0: y/y* 0.0060 .. 1.5983   mean h(phi) 0.431698   mean h(y/y*) 0.433757   gain +0.002059
+  city 1: y/y* 0.0058 .. 1.6374   mean h(phi) 0.433757   mean h(y/y*) 0.432559   gain -0.001199
+  city 2: y/y* 0.0055 .. 1.6399   mean h(phi) 0.432559   mean h(y/y*) 0.431698   gain -0.000861

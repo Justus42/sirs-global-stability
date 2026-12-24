@@ -1,0 +1,7 @@
+C  cities 1500 rtol 1e-07 steps 52048 rhs calls, The solver successfully reached the end of the integration interval.
+  t/T        max |ln y(t) - ln y(0) moved|   the same, not moved   largest/smallest y/y* in cities M
+    0.0020   1.63e-06                      2.16e+00              264.08
+    0.0200   1.62e-06                      5.09e+00              264.08
+    0.2500   5.76e-05                      5.59e+00              264.08
+    0.5000   2.28e-04                      5.61e+00              264.08
+    1.0000   1.53e-03                      1.53e-03              264.09
