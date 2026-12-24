@@ -27,7 +27,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [x] Andere Sitzung hat Aussagen, Übersetzung, Texte und Skripte gelesen (Pull Request 175, `pruefungen/pr-164.md`): Lean bestanden, vier mittlere und neun kleine Textbefunde, alle am Original oder am Beweis nachgesehen und eingearbeitet.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
-- [ ] Gekürztes Abstract (nach 4cf3080) von anderer Sitzung lesen lassen.
+- [x] Andere Sitzung hat das gekürzte Abstract gelesen (Stand 5aa0694, `pruefungen/pr-164.md`, Abschnitt 11): bestanden, drei kleine Änderungen, eingearbeitet.
 - [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
 - [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines die Aussagen oder Beweise gelesen, Gemini nur Titel und Abstract.
 - [ ] Vor der Einreichung kurz nachsehen, ob in den fremden Lean-Repos etwas dazugekommen ist, auch in atlas-lean 41738.
