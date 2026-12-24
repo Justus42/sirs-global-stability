@@ -1,19 +1,19 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in drei Runden, zuletzt **Commit 14b9a15**.
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in vier Runden, zuletzt **Commit cdd3e2e**.
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `82a47ab50d980c2aab63fde2ae0b334fa8845446766a793485b26234ce81d43c`, `formalization.yaml` `cb77ea52655bb6b2b0e88721cb8b1566e04c9a69379ad05ac2613d6a28dc0e04`, `KURZFASSUNG.md` `dd8a62185ff970cd3f99a2c6365564dcc1ce605fd812b082c47a55afe30367f0`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `b4c92799950ed9d0d682c1b8dd3a7bc88bfd243b5d86705fbd81cb548e32513e`, `formalization.yaml` `76e5ee884e71644864e30ffac6a5afe00c0e1b724b90346f2946415bcb82294c`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `dd8a62185ff970cd3f99a2c6365564dcc1ce605fd812b082c47a55afe30367f0`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die drei Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist unter `lean/` nur der Kopfkommentar der Challenge geändert.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind in 14b9a15 behoben.** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist unter `lean/` nur der Kopfkommentar der Challenge geändert.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind seit 14b9a15 behoben.** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
 Prüfer und Verfasser sind dasselbe KI-Modell und können denselben Fehler übersehen. Kein Mathematiker hat das gelesen.
 
-Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt`, `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. `FremdeAussagen.lean.txt` enthält abgeschriebenen fremden Code und soll dort bleiben.
+Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. `FremdeAussagen.lean.txt` enthält abgeschriebenen fremden Code und soll dort bleiben.
 
 ## Teil 1: erste Lesung (Lean a6b56e8, Texte a095440)
 
@@ -174,3 +174,16 @@ Gelesen habe ich alle Änderungen gegenüber c30c504 und den Abstract noch einma
 - Der Abstract (686 Wörter) ist in `formalization.yaml` und in der Vorlage zum Kopieren wortgleich. `lean/` ist gegenüber 9de03f9 unverändert.
 
 Keine neuen Befunde.
+
+## Teil 4: vierte Lesung, nur Muroya u. a. (cdd3e2e)
+
+**Bestätigt, keine neuen Befunde.** Challenge und Solution sind unverändert.
+
+- **`Muroya.both_papers` sagt, was im Text steht.** Die drei Gleichungen stehen dort mit den Buchstaben der Arbeiten. Angenommen wird nur: b, μ₁, γ > 0, δ ≥ 0, μ₁ ≤ μ₂, μ₁ ≤ μ₃, Netz unzerlegbar. Die Schwelle ist der Spektralradius von (S⁰_i β_ij / (μ₂_j + γ_j)) mit S⁰ = b/μ₁.
+  - R0 ≤ 1: kein Gleichgewicht mit Infektion, der Zustand ohne Infektion ist stabil, jeder Verlauf ab Starts ≥ 0 läuft dorthin.
+  - R0 > 1: genau ein Gleichgewicht mit Infektion, überall positiv, stabil, und jeder Verlauf mit I > 0 in einer Gruppe läuft dorthin. Die Zusatzbedingungen der Arbeiten kommen nicht vor.
+- **Die Gleichheit der beiden R0 ist jetzt in Lean bewiesen** (`rates_R0`). In Teil 2 stand sie nur von Hand da.
+- **Die Datei läuft bei mir durch**, ohne Fehler, Warnung oder `sorry`, nur mit den drei üblichen Axiomen. Benutzt werden vom Eintrag nur die Definitionen und die Sätze `extinction` und `convergence`.
+- **Abstract:** „Our result contains those of Muroya et al. (2013, 2014) for one stage with deaths, without their extra conditions“ ist damit gedeckt. Metadaten und EXPLAINER sagen dasselbe und nennen die Einschränkung auf positive Genesungsraten und dass die automatischen Prüfungen die Datei nicht abdecken.
+
+**Grenze:** Dass Modell, Annahmen und Schwelle so in den beiden Arbeiten stehen, hat eine andere Sitzung an den Volltexten abgeglichen. Ich habe ihren Abgleich gelesen, die Arbeiten selbst nicht. Der Abruf der freien Fassung von 2013 ist bei mir gescheitert.
