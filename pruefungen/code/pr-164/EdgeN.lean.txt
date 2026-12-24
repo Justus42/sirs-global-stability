@@ -1,0 +1,52 @@
+module
+
+public import SolutionNetworkSAIRS
+public import SIRS.VaccinatedNetwork.GeneralExample
+
+@[expose] public section
+open NetworkSAIRS Matrix
+
+/-- The comment in `Valid`: for one city, irreducible means positive. -/
+theorem one_city (M : Matrix (Fin 1) (Fin 1) ℝ) (h : 0 ≤ M 0 0) : M.IsIrreducible ↔ 0 < M 0 0 := by
+  have h0 : ∀ i j, 0 ≤ M i j := fun i j => by
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]; exact h
+  have hp : ∀ k, (M ^ k) 0 0 = M 0 0 ^ k := fun k => by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ, pow_succ, Matrix.mul_apply, Fin.sum_univ_one, ih]
+  rw [Matrix.isIrreducible_iff_exists_pow_pos h0]
+  constructor
+  · intro H
+    obtain ⟨k, hk, hk'⟩ := H 0 0
+    rw [hp] at hk'
+    refine h.lt_of_ne' fun h1 => ?_
+    rw [h1, zero_pow hk.ne'] at hk'
+    exact lt_irrefl _ hk'
+  · intro H i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    exact ⟨1, one_pos, by simpa using H⟩
+
+/-- The comment in `Attracts`. -/
+theorem interior_infectious {n : ℕ} (hn : 0 < n) (r : Rates n) (A I : Fin n → ℝ) (hA : ∀ i, 0 < A i) :
+    r.Infectious A I := ⟨⟨0, hn⟩, Or.inl (hA _)⟩
+
+/-- The ring of the library, in the letters of the entry. -/
+noncomputable def ring : Rates 3 :=
+  let P := SIRS.VaccinatedNetwork.Examples.ringEvery
+  ⟨P.WA, P.WI, P.α, P.κ, P.γ, P.δ, P.ν, P.μ⟩
+
+theorem ring_valid : ring.Valid :=
+  let h := SIRS.VaccinatedNetwork.Examples.ringEvery_basic
+  ⟨h.WA_nonneg, h.WI_nonneg, h.irreducible, h.α_pos, h.κ_nonneg, h.γ_nonneg, h.δ_nonneg, h.ν_nonneg,
+    h.μ_nonneg, h.γμ_pos, h.δμ_pos⟩
+
+theorem ring_R0 : 1 < ring.R0 := SIRS.VaccinatedNetwork.Examples.ringEvery_R0
+
+/-- `convergence` is not empty. -/
+example := convergence ring ring_valid ring_R0
+
+#print axioms NetworkSAIRS.solutions
+#print axioms NetworkSAIRS.extinction
+#print axioms NetworkSAIRS.convergence
+#print axioms one_city
+#print axioms ring_R0
