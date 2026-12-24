@@ -33,7 +33,11 @@ def git(*args):
 
 
 def matters(path):
-    """Does the check depend on this file? `path` starts at the root of the repository."""
+    """Does the check depend on this file? `path` starts at the root of the repository.
+
+    Nothing in lean/ reads files outside: source_check.py forbids `include_str`, `bv_check`, symbolic links
+    and paths in the settings of Lake that lead out of lean/.
+    """
     parts = path.lower().split("/")
     return (parts[0] in ("lean", ".github")
             or parts[-1].endswith(".lean")  # check.sh lists Lean files outside lean/

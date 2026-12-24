@@ -13,7 +13,8 @@ statements, each with a gap), Solution.lean (the proofs) and comparator.json com
 The same holds for the second entry, ChallengeSAIRS.lean, SolutionSAIRS.lean, comparator-sairs.json, and for
 the third, ChallengeNetworkSAIRS.lean, SolutionNetworkSAIRS.lean, comparator-network-sairs.json.
 Text: no gaps outside the three files with statements, and nothing that runs code during the build or changes how a
-statement reads. A file starts with its imports, or with exactly the header described at `HEADER`.
+statement reads. Nothing in lean/ may read files outside lean/, because scope.py relies on that.
+A file starts with its imports, or with exactly the header described at `HEADER`.
 The text rules are deliberately crude. They also match comments; reword the comment then.
 """
 import json
@@ -30,6 +31,8 @@ RULES = [
     (r"elab(?!orat)|macro|syntax|notation|infix|prefix|postfix|_parser|unexpand|delab"
      r"|(?<![A-Za-z_])tactic(?![A-Za-z])", "extends or changes the language"),
     (r"(?<![A-Za-z_])(Lean|IO)(?!['A-Za-z0-9_])", "access to Lean's internals or to files"),
+    # In Lean and Mathlib v4.37.1 only these two let a proof file read a file of its own choice.
+    (r"include_|bv_check", "reads another file, perhaps one outside lean/ that scope.py does not count"),
     (r"set_option(?!\s+(maxHeartbeats|maxRecDepth|synthInstance\.\w+|linter\.[\w.]+)\s)",
      "option that is not on the list of harmless ones"),
     (r"^(?=.*(?<![A-Za-z_])import(?![A-Za-z_]))(?!import (Mathlib|SIRS)(\.[A-Za-z0-9_]+)*$).*$",
@@ -59,6 +62,10 @@ ENTRIES = [["Challenge.lean", "Solution.lean", "comparator.json"],
            ["ChallengeNetworkSAIRS.lean", "SolutionNetworkSAIRS.lean", "comparator-network-sairs.json"]]
 STATEMENTS = [entry[0] for entry in ENTRIES]
 PAIRS = [name for entry in ENTRIES for name in entry[:2]]
+# The settings of Lake. With `..`, an absolute path or a `file:` address they could take sources from outside
+# lean/. A backslash could hide such a path.
+SETTINGS = ["lakefile.toml", "lake-manifest.json"]
+OUTSIDE = re.compile(r"""\.\.|["']/|file:|\\""", re.IGNORECASE)
 AXIOMS = ["Classical.choice", "Quot.sound", "propext"]
 
 
@@ -153,6 +160,11 @@ def check_tree(root):
                 found.append(f"{rel}: not allowed here, no later step would check it")
     for path, rel in proofs:
         found += scan(path, rel)
+    for name in SETTINGS:
+        if (root / name).is_file():
+            for number, line in enumerate((root / name).read_text("utf-8").splitlines(), 1):
+                if OUTSIDE.search(line):
+                    found.append(f"{name}:{number}: `{line.strip()[:60]}`: path that may lead out of lean/")
     for entry in ENTRIES:
         present = [name for name in entry if (root / name).exists()]
         if present and present != entry:
