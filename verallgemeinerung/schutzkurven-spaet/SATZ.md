@@ -44,7 +44,7 @@ P̂(iω) = 1/(iω+h_0) + ∫_{(0,∞)} P(t) e^{−iωt} dG(t) .                 
 Re P̂(iω) ≥ [ h_0 − ∫_{(0,∞)} P dh ] / (ω²+h_0²) ,   streng, falls h nicht konstant ist.          (2)
 ```
 
-**Bedeutung des Integrals.** Aus d(hP) = P dh − h²P dt folgt ∫P dh = ∫h²P dt − h_0 = E[h(D)] − h_0. (Der Rand hP geht längs einer Folge gegen 0, weil ∫hP dt = 1.) Also
+**Bedeutung des Integrals.** Aus d(hP) = P dh − h²P dt folgt ∫P dh = ∫h²P dt − h_0 = E[h(D)] − h_0. Der Rand hP geht dabei längs einer Folge gegen 0: Ist P(t) > 0 für alle t, folgt das aus ∫hP dt = 1. Endet P erst in endlicher Zeit τ, also P(t) → 0 für t → τ (Beispiel (1−t)^k mit k ≥ 2, das die Regel erfüllt), dann laufen alle Integrale nur bis τ, und ∫_0^τ h = ∞. Wäre hP ≥ ε > 0 nahe τ, so wäre E h(D) = ∫h²P ≥ ε∫h = ∞ (Integrale nahe τ), im Widerspruch zu E h(D) ≤ 2h_0. Also
 
 ```
 Re P̂(iω) ≥ [ 2h_0 − E h(D) ] / (ω²+h_0²) .                                              (3)
@@ -52,13 +52,29 @@ Re P̂(iω) ≥ [ 2h_0 − E h(D) ] / (ω²+h_0²) .                            
 
 Ist E h(D) ≤ 2h_0, so ist die rechte Seite ≥ 0, und Re P̂(iω) > 0: für nicht konstantes h wegen der strengen Ungleichung, für konstantes h ist es h_0/(ω²+h_0²). Für ω = 0 ist P̂(0) = T > 0. Aus h ≤ 2h_0 folgt E h(D) ≤ 2h_0. ∎
 
-**Folgerung 2a.** Lokal: [I] Satz 4 und [K] 7 benutzen von P nur Integrierbarkeit und Re P̂ ≥ 0 in der rechten Halbebene. Dort ist Re P̂ das Poisson-Integral der Randwerte, also ≥ 0. Eine Stadt: [I] Satz 3, Teil 1, mit 1 + γ Re P̂(iω) ≥ 1. Der Beweis dort benutzt von P nur, dass es fällt und integrierbar ist.
+**Folgerung 2a.** Gebraucht wird nur 1 + γ_iRe P̂_i(λ) > 0 für Re λ ≥ 0. Das gilt, weil Re P̂ in der rechten Halbebene das Poisson-Integral der Randwerte ist, also ≥ 0.
+
+*Jedes Netz, lokal.* „Lokal stabil“ heißt hier: Liegt die ganze Vorgeschichte nahe am Gleichgewicht, bleibt der Verlauf nahe und läuft hinein. Genauer: Ist |y(0) − y*| klein und A_i(t) für alle t ≥ 0 nahe bei γ_iy_i*∫_t^∞P_i, dem Wert im Gleichgewicht, dann bleibt y nahe y* und y → y*. [I] Satz 4 allein ist dafür nur eine Aussage über Eigenwerte. Sie besagt det Δ(λ) ≠ 0 für Re λ ≥ 0. Den Rest gibt [K] 7 mit t0 = 0: Dort ist h_i(t) = −A_i(t) + γ_iy_i*∫_t^∞P_i, also klein und → 0, und das Argument „klein bleibt klein“ gibt |y − y*| ≤ 4C3(δ+H) für alle t. Zur Konvergenz: Aus v = g + ϱ∗g mit ϱ ∈ L¹ und h → 0 folgt lim sup|v| ≤ C (lim sup|v|)² mit einer festen Konstante C. Ist lim sup|v| < 1/C, so ist es 0.
+
+*Eine Stadt, jeder zugelassene Start.* Sei β = W_11 und w = y − y*. Der Beweis in [I] Satz 3, Teil 1, reicht hier nicht: Er braucht einen integrierbaren Rest, und das ist bei zugelassenen Starts (nur A → 0) nicht gesichert. Stattdessen auf der Limesmenge Ω aus [K] 4: Dort gibt es keinen Rest, es ist x − x* = −(w + γP∗w), also genau
+
+```
+(ln y)' = −β (w + γ P∗w) .
+```
+
+Sei μ ein invariantes Wahrscheinlichkeitsmaß auf Ω. Wegen w(ln y)' = (y − y* ln y)' ist E[w(ln y)'] = 0, also E[w²] + γE[w·P∗w] = 0. Die Funktion u ↦ E[w(t)w(t−u)] ist stetig und positiv definit, nach Bochner also ∫cos(ωu)ν(dω) mit einem endlichen symmetrischen Maß ν ≥ 0. Mit Fubini heißt das
+
+```
+∫ (1 + γ Re P̂(iω)) ν(dω) = 0 .
+```
+
+Der Integrand ist positiv, also ν = 0 und E[w²] = 0. Damit sitzt μ auf dem konstanten Verlauf y*, dieser liegt in Ω, und [K] 7 gibt y → y*. ∎
 Im Kern ist das für eine Stadt das Kriterium von Stech und Williams (1981). Neu hergeleitet ist hier nur die Übersetzung in das Verlustrisiko.
 
 **Zusatz 2b.** Springt h bei s von h_0 auf h_1, so ist nach (1) ω²Re P̂(iω) = h_0 + (h_1−h_0)P(s)cos(ωs) + O(1/ω) und ∫P dh = (h_1−h_0)P(s). Ist das größer als h_0, so ist Re P̂(iω) < 0 für ω = (2k+1)π/s mit großem k. ∎
 Für andere Formen ist die Regel hinreichend, aber **nicht notwendig**. Beispiele: zwei Stufen (h(0) = 0) erfüllen Re P̂ ≥ 0. Dasselbe gilt für P = exp(−(t/s)^k) mit 1 < k ≤ 2, denn das sind charakteristische Funktionen symmetrischer stabiler Verteilungen. Für k > 2 verletzen sie die Bedingung nach [S] Satz C. Gamma-verteilte Dauer mit Form k: Re P̂(iω) = sin(kα)cos^k(α)/ω mit α = arctan(ωT/k), nie negativ genau für k ≤ 2. In beiden Familien ist die Grenze also die Form 2.
 
-**Zusatz 2c.** Nach (3) ist γ Re P̂(iω) ≥ −γ(E h(D) − 2h_0)/h_0² > −1, und [I] Satz 3 (1) und Satz 4 brauchen nur 1 + γ Re P̂ ≥ η > 0. ∎
+**Zusatz 2c.** Nach (3) ist γ Re P̂(iω) ≥ −γ(E h(D) − 2h_0)/h_0² > −1 für alle ω, also 1 + γ Re P̂ > 0 auf der Achse und (Poisson-Integral) in der rechten Halbebene. Mehr braucht der Beweis von 2a nicht: In [K] 7 hat die Diagonale von Δ(λ) dann Realteil ≥ γ_i + F_i*(1 + γ_iRe P̂_i(λ)) > γ_i, und das genügt dort. ∎
 
 **Zusatz 3.** Setzt man P gerade fort, heißt Re P̂ ≥ 0, dass P die Fouriertransformierte eines Maßes ≥ 0 ist (P stetig, [S] Satz C). Das Produkt zweier solcher Funktionen gehört zur Faltung der Maße, also wieder zu einem Maß ≥ 0. Für e^{−at} ist das Maß die Cauchy-Verteilung. ∎
 
@@ -157,7 +173,7 @@ Re P̂(iω) = [ aδ(c+δ) + e ω² ] / ((ω²+a²)(ω²+δ²)) > 0 .     ∎
 
 ## 6. Wann es schwingt
 
-Θ sei 1/max_ω(−Re P̂(iω)/T). Für γT < Θ ist das Gleichgewicht in jedem Netz lokal stabil und eine Stadt konvergiert immer. Für γT > Θ gibt es Kontaktraten, bei denen das Gleichgewicht einer Stadt instabil ist ([I] Satz 3, Satz 4). γT ist die mittlere Schutzdauer geteilt durch die mittlere Dauer der Ansteckung. Zahlen aus `hazard_rule.py` (Gleitkomma).
+Θ sei 1/max_ω(−Re P̂(iω)/T). Für γT < Θ ist 1 + γ Re P̂ > 0. Dann ist das Gleichgewicht in jedem Netz lokal stabil, und eine Stadt konvergiert von jedem zugelassenen Start (Beweis wie bei Folgerung 2a und Zusatz 2c). Für γT > Θ gibt es Kontaktraten, bei denen das Gleichgewicht einer Stadt instabil ist ([I] Satz 3, Satz 4). γT ist die mittlere Schutzdauer geteilt durch die mittlere Dauer der Ansteckung. Zahlen aus `hazard_rule.py` (Gleitkomma).
 
 | Schutzdauer | Streuung (Standardabweichung / Mittel) | Θ |
 |---|---|---|
@@ -190,7 +206,7 @@ Gesucht über Websuche und alphaXiv nach Netzen mit mehrstufigem oder altersabh�
 
 ## 8. Schwache Stellen, für den Prüfer
 
-1. **Satz 3.1:** Gilt (P) aus [I] 3 wirklich für beliebige X, Y, Z1, Z2, also auch für Werte, die hier von anderen Raten stammen? Und sind die Gewichte in (4) richtig umgerechnet (Z2u' trägt den Faktor κ)?
+1. **Satz 3.1:** Gilt (P) aus [I] 3 wirklich für beliebige X, Y, Z1, Z2, also auch für Werte, die hier von anderen Raten stammen? Für (P) selbst ist das in Lean bewiesen: `city_pos` in `lean/SIRS/ImmuneStages/OneCity.lean` gilt für alle X, Y, Z₁, Z₂ > 0 mit Summe 1 und alle positiven s, v, u₁, u mit Xs + Yv + Z₁u₁ + Z₂u = 1. Nicht in Lean sind die Zerlegung von F und F_1 ≥ 0. Zu prüfen bleibt: Sind die Gewichte in (4) richtig umgerechnet (Z2u' trägt den Faktor κ)?
 2. **F_1:** die Vorzeichen bei t ≥ 1.
 3. **(5):** Wahl f* = E f, und dass U auf Ω beschränkt ist.
 4. **Abschnitt 4** stützt sich auf [K] 3, 4 und 7. Die Aussage dort, dass nur Integrierbarkeit und Re P̂ ≥ 0 gebraucht werden, ist hier zentral.
