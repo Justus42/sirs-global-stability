@@ -60,13 +60,13 @@ Voraussetzungen (`Params.Valid`): endlich viele Städte, α > 0, γ + μ > 0, δ
 
 ## 3. Der Netzteil
 
-1. **Funktion.** W = Σ c_i J_i (Anteil_i + U_i) + Σ k_i Y_i h(y_i/Y_i) mit h(q) = q − 1 − ln q und Gewichten aus der Ansteckungsmatrix. W fällt nie (`energy_decr`). Bleibt W gleich, dann gilt in jeder Stadt x = X (in geschlossenen Städten auch z = Z) oder a = A.
+1. **Funktion.** W = Σ c_i J_i (Anteil_i + U_i) + Σ k_i Y_i h(y_i/Y_i) mit h(q) = q − 1 − ln q und Gewichten aus der Ansteckungsmatrix. W steigt nie (`energy_decr`). Bleibt W gleich, dann gilt in jeder Stadt x = X (in geschlossenen Städten auch z = Z) oder a = A.
 2. **Eintritt ins Gebiet** (`eventually_base`). Dass Immune irgendwann da sind und die Größe irgendwann höchstens 1 ist, folgt so: Sonst ginge in dieser Stadt y gegen 0, dann a, dann die Infektion im ganzen Netz. Das ist bei R0 > 1 ausgeschlossen.
 3. **Die Infektion bleibt** (`exists_leaves`). Nahe am Zustand ohne Infektion wachsen untere Schranken der Form ε e^{λt} A_i und (1 − θ) ε e^{λt} Y_i. A und Y stammen aus dem Gleichgewicht mit Infektion. Das braucht keine der Bedingungen (A) bis (C) und keine wachsende gewichtete Summe.
 4. **Stabilität** (`stable_ext`). W hält x und a nahe am Gleichgewicht, y, z und die Hilfsgrößen folgen über lineare Gleichungen.
 5. **Konvergenz** (`tendsto_endemic`). W hält jedes a von 0 fern (`exists_a_lower`). Also bleibt der Verlauf in einem kompakten Teil des Gebiets, und es gibt einen Grenzverlauf mit konstantem W (`exists_limit_solution`). Dieser läuft ins Gleichgewicht (`tendsto_of_tight`), also kommt auch der ursprüngliche Verlauf ihm beliebig nahe. Mit der Stabilität bleibt er dort.
 
-**R0 ≤ 1.** Eine gewichtete Summe der Infizierten plus Vielfache von Funktionen, die den Überschuss an Empfänglichen messen (`exists_excess`), fällt nie. Der Gleichheitsfall geht wieder über Grenzverläufe.
+**R0 ≤ 1.** Eine gewichtete Summe der Infizierten plus Vielfache von Funktionen, die den Überschuss an Empfänglichen messen (`exists_excess`), steigt nie. Der Gleichheitsfall geht wieder über Grenzverläufe.
 
 **Geimpfte Neugeborene.** Mit zm = μp/e, σ = 1 − p(μ + dZ)/e, e = δ + μ + dZ und x = σx̃, a = σã, y = σỹ, z = σz̃ + zm entsteht das Modell mit p = 0 und Ansteckungsraten W_ij σ_j. R0 bleibt gleich, weil die Matrizen ähnlich sind. Nur z̃ darf etwas kleiner als 0 starten. Deshalb rechnet der ganze Netzteil mit z ≥ −ζ statt z ≥ 0.
 
