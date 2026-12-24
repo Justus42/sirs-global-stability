@@ -18,7 +18,7 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 | Stufenmodell (2), zwei ansteckende Stufen, ohne Impfung | **Für eine Stadt: ja**, bei R0 > 1 ganz enthalten im Beweis 769 (16.12.2026). Zwei weitere Beweise in Forks gelten nur für Starts im Inneren, `51fa2e1` zur Aussage 1133 und `59e1e76` zur Aussage 989, letzterer nur mit Geburten (`pruefungen/pr-179.md`). **Für mehrere Städte nicht gefunden**, bis auf Sonderfälle wie (1) |
 | Stufenmodell (3), zwei Immunstufen | **Nicht gefunden** |
 | Instabiles Beispiel mit drei Immunstufen | **Nicht gefunden.** Ein ähnliches Beispiel mit drei **ansteckenden** Stufen gibt es, siehe (3) |
-| **Netzsatz SAIRS**, alle Raten | Der ganze Satz: **nicht gefunden.** Sonderfälle sind bewiesen: eine Stadt und (2). Mit (1) überschneidet er sich |
+| **Netzsatz SAIRS**, alle Raten | Der ganze Satz: **nicht gefunden.** Sonderfälle sind bewiesen: eine Stadt und (2). Mit (1) überschneidet er sich. Die erweiterte Fassung mit Todesfällen enthält (1) ganz, siehe Nachtrag dort |
 
 ## 2. Die nächsten Funde
 
@@ -30,6 +30,8 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 - **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und für Starts, bei denen die Zahl der Menschen im Gleichgewicht ist, ist es ein Sonderfall (Rechnung im Anhang): n = 2, WA = WI, κ = γ, Ansteckung nur zwischen den Gruppen. Die Zahl der Mücken ist beliebig. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
 - **Verhältnis zu Eintrag 1 [E]:** nicht enthalten, weil Mücken nicht genesen und Eintrag 1 in jeder Stadt γ > 0 verlangt.
 - **Herkunft:** Die Aufgabe stützt sich auf Djaoue, Richard, Perasso und Damakoa 2026 ([arXiv 2603.15201](https://arxiv.org/abs/2603.15201), hier nicht gelesen) und führt die globale Stabilität bei nachlassender Immunität als offen.
+- **Nachtrag vom 24.12.2026, zur erweiterten Netzaussage:** Die Punkte „Verhältnis zum Netzsatz“ oben und im Anhang gelten der Fassung ohne Todesfälle. Die erweiterte Fassung (Pull Request 196, Kopf `c3996b9`, `lean/SIRS/FatalNetwork/Statement.lean`) erlaubt Todesfälle durch die Krankheit und **enthält den Satz ganz**, auch für mehr als zwei Gruppen mit einem Stadium. Dazu wird das Stadium in zwei geteilt und jede Gruppe in Einheiten ihrer Größe ohne Infektion gezählt. Beleg: `RossMacdonald.lean`, eine Lean-Herleitung zum Palomar-Entwurf des Netzsatzes. Eine andere Sitzung hat daraus die fremde Originalaussage in Lean hergeleitet. Ich selbst habe beides nur gelesen. Der fremde Beweis bleibt der frühere und gehört weiter genannt.
+- **Nachtrag zur Herkunft:** Die Quelle ist inzwischen in Teilen gelesen, siehe `2026-12-24_netz-todesfaelle.md`, Abschnitt 5 (Pull Request 197).
 - Vorarbeiten im selben Repo: Pull Requests 38 (Aussage), 214, 217, 220, 381, 399, 402, 697 (Teilergebnisse). Eine Übertragung auf beliebig viele Gruppen habe ich dort nicht gefunden.
 
 **(2) SIR mit beliebig vielen Gruppen, lebenslange Immunität** [T]
