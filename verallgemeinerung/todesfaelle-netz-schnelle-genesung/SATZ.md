@@ -1,7 +1,7 @@
 # Netzsatz mit Todesfällen: schnelle Genesung im ersten Stadium
 
 Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, noch von niemandem geprüft, auch von keinem Mathematiker. Neuheit: **unbekannt**, hier nicht gesucht.
-Vorgänger: **[T]** = Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, ebenfalls ungeprüft), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
+Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, ebenfalls ungeprüft), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
 
 ## 1. Antwort
 
@@ -31,13 +31,13 @@ x' = Λ − (μ + ν)x + δz − J ,   a' = J − ra ,   y' = αa − ρy ,   z'
 r = r̂ + μ ,  ρ = ρ̂ + μ ,  e_z = ê + μ ,      r̂ = α + κ + d_a ,   ρ̂ = γ + d_y ,   ê = δ + η ,
 ```
 
-Λ, μ, α, γ > 0, übrige Raten ≥ 0, J_i = x_i Σ_j(W^A_ij a_j + W^I_ij y_j), W^A + W^I irreduzibel.
+Λ, μ, α, γ > 0 in Städten nach (D), übrige Raten ≥ 0 (andere Städte wie in [T]), J_i = x_i Σ_j(W^A_ij a_j + W^I_ij y_j), W^A + W^I irreduzibel.
 
 > **Satz.** Sei R0 > 1, und jede Stadt erfülle (A), (B) oder (C) aus [T] oder
 >
 > **(D)** κ(r̂ − ρ̂) > αγ, und dazu: ν = 0, oder η = 0 und κ(δ − ρ̂) ≤ αγ.
 >
-> Dann läuft jeder Verlauf, der mit Infizierten startet (irgendwo a_i > 0 oder y_i > 0; zur genauen Lesart siehe [T], Abschnitt 13), in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
+> Dann läuft jeder Verlauf, der mit Infizierten startet (irgendwo a_i > 0, oder y_i > 0 in einer Stadt, deren zweites Stadium irgendwo ansteckt), in das eine Gleichgewicht mit Infizierten, und dieses ist stabil gegen kleine Störungen.
 
 κ(r̂ − ρ̂) > αγ ist genau die Verneinung von (B). Aus (D) folgt κ > 0 und r̂ > ρ̂. Wir dürfen d_a + d_y + η > 0 (sonst (A)) und δ > 0 (sonst (C)) annehmen.
 
