@@ -129,12 +129,14 @@ theorem force_ofState (s : State ι) (i : ι) : P.force (P.ofState s) i = P.toNe
     change P.WA i j * (P.σ j * s.a j) + P.WI i j * (P.σ j * s.y j) = P.WA i j * P.σ j * s.a j + P.WI i j * P.σ j * s.y j
     ring
 
+omit [Fintype ι] in
 theorem ofState_toState (s : State ι) : P.ofState (P.toState s) = s := State.ext' fun i => by
   have h := (hP.σ_pos i).ne'
   exact ⟨mul_div_cancel₀ _ h, mul_div_cancel₀ _ h, mul_div_cancel₀ _ h, by
     change P.σ i * ((s.z i - P.zm i) / P.σ i) + P.zm i = _
     rw [mul_div_cancel₀ _ h, sub_add_cancel]⟩
 
+omit [Fintype ι] in
 theorem toState_ofState (s : State ι) : P.toState (P.ofState s) = s := State.ext' fun i => by
   have h := (hP.σ_pos i).ne'
   exact ⟨mul_div_cancel_left₀ _ h, mul_div_cancel_left₀ _ h, mul_div_cancel_left₀ _ h, by
@@ -201,10 +203,10 @@ theorem conj : Conj P.field P.toNet.field P.admissible P.infected P.toNet.adm P.
       (((State.deriv_z (hu t ht) i).const_mul (P.σ i)).add_const (P.zm i)).congr_deriv k4.symm⟩
   adm s := forall_congr' fun i => by
     have h2 := hP.σ_pos i
+    have h3 : ∀ q, 0 ≤ q / P.σ i ↔ 0 ≤ q := fun q => by rw [le_div_iff₀ h2, zero_mul]
     change (0 ≤ s.x i / P.σ i ∧ 0 ≤ s.a i / P.σ i ∧ 0 ≤ s.y i / P.σ i ∧ -(P.zm i / P.σ i) ≤ (s.z i - P.zm i) / P.σ i ∧
       (P.μ i = 0 → s.x i / P.σ i + s.a i / P.σ i + s.y i / P.σ i + (s.z i - P.zm i) / P.σ i = 1)) ↔ _
-    rw [← neg_div, div_le_div_iff_of_pos_right h2, le_sub_iff_add_le, neg_add_cancel, div_nonneg_iff_of_pos_right h2,
-      div_nonneg_iff_of_pos_right h2, div_nonneg_iff_of_pos_right h2]
+    rw [← neg_div, div_le_div_iff_of_pos_right h2, le_sub_iff_add_le, neg_add_cancel, h3, h3, h3]
     refine and_congr_right fun _ => and_congr_right fun _ => and_congr_right fun _ => and_congr_right fun _ =>
       forall_congr' fun hμ => ?_
     rw [(hP.of_closed hμ).1, (hP.of_closed hμ).2]
@@ -216,19 +218,18 @@ theorem conj : Conj P.field P.toNet.field P.admissible P.infected P.toNet.adm P.
 
 omit [Fintype ι] in
 theorem x₀_eq (i : ι) : P.toNet.x₀ i = P.x₀ i / P.σ i := by
-  rw [eq_div_iff (hP.σ_pos i).ne', Net.x₀, x₀]
+  rw [eq_div_iff (hP.σ_pos i).ne']
   by_cases hμ : P.μ i = 0
-  · rw [ite_eq_left hμ, (hP.of_closed hμ).1, mul_one]
-    exact (ite_eq_left hμ).symm
-  · rw [ite_eq_right hμ]
-    refine Eq.trans ?_ (ite_eq_right hμ).symm
-    have h1 := hP.σ_mul i
-    change P.μ i * P.e i / _ * _ = _
-    rw [div_mul_eq_mul_div]
-    refine congrArg₂ _ ?_ rfl
-    unfold e at h1 ⊢
-    linear_combination P.μ i * h1
+  · have h1 : P.toNet.x₀ i = P.δ i / (P.δ i + P.ν i) := ite_eq_left hμ
+    have h2 : P.x₀ i = P.δ i / (P.δ i + P.ν i) := ite_eq_left hμ
+    rw [h1, h2, (hP.of_closed hμ).1, mul_one]
+  · have h1 : P.toNet.x₀ i = P.μ i * P.e i / (P.μ i * P.e i + P.ν i * (P.μ i + P.dZ i)) := ite_eq_right hμ
+    have h2 : P.x₀ i = P.μ i * (P.e i - P.p i * (P.μ i + P.dZ i)) / (P.μ i * P.e i + P.ν i * (P.μ i + P.dZ i)) :=
+      ite_eq_right hμ
+    rw [h1, h2, ← hP.σ_mul i, div_mul_eq_mul_div]
+    ring
 
+omit [Fintype ι] in
 theorem toState_free : P.toState P.diseaseFree = P.toNet.free := State.ext' fun i => by
   have h := (hP.σ_pos i).ne'
   have he := (hP.e_pos i).ne'
