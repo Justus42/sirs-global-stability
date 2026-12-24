@@ -91,7 +91,7 @@ sources:
     type: paper
     location: "Math. Comput. Simul. 182 (2021), 428-455"
     relationship: background
-    note: "Several groups, a latent stage, diffusion and fading immunity, no vaccination. We could not obtain the full text and read only the abstract. It states global asymptotic stability of the endemic steady state for R0 > 1 and no further condition. ChatGPT (Dot) had the full text and reports that the theorem on this (Theorem 7) holds only for permanent immunity. We could not check this ourselves."
+    note: "Several groups, a latent stage, diffusion, possibly nonlinear infection and fading immunity, no vaccination. Read in full; the proofs were not recalculated. For R0 > 1 global stability is proved only for permanent immunity (Theorem 7). With temporary immunity the paper proves, under conditions, extinction for R0 <= 1 (Theorem 5), and existence of an equilibrium with infection for R0 > 1 (Theorem 6). By hand, not in Lean: without space, with infection proportional to the number of infected people and with d1 <= min(d2, d3, d4), its model is a case of the one here, and every city is Covered. Space, nonlinear infection and other orders of the death rates are not covered here."
   - title: "Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate"
     authors: ["Q. Tang", "Z. Teng", "H. Jiang"]
     id: "doi:10.11650/tjm.19.2015.4205"

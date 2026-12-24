@@ -77,7 +77,7 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. It has no additional d
 | *R₀ > 1*, *δ_A ≠ δ_I*, fading immunity | called open in the paper |
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
-| first stage not infectious, diffusion, fading immunity | Luo, Zhang, Teng and Zheng 2021: the abstract states global stability for *R₀ > 1* and no further condition. We could not obtain the full text. ChatGPT (Dot) had it and reports that this theorem holds only for permanent immunity; we could not check this |
+| first stage not infectious, diffusion, fading immunity | Luo, Zhang, Teng and Zheng 2021: global stability for *R₀ > 1* only for permanent immunity. With temporary immunity, under conditions, extinction for *R₀ ≤ 1*, and existence of an equilibrium with infection for *R₀ > 1*. Diffusion and nonlinear infection are not covered here |
 | one population, first stage not infectious, fading immunity | Nakata and others 2014: global stability (abstract and excerpt only) |
 
 With deaths from the disease we know these results, among others. All have one infectious stage or one population:
@@ -192,7 +192,7 @@ No model of another family has checked the proofs in full.
 - Y. Muroya, Y. Enatsu, T. Kuniya. *Global stability for a multi-group SIRS epidemic model with varying population sizes.* [Nonlinear Anal. Real World Appl. (2013)](https://doi.org/10.1016/j.nonrwa.2012.11.005). Read in full in the authors' version.
 - Y. Muroya, T. Kuniya. *Further stability analysis for a multi-group SIRS epidemic model with varying total population size.* [Appl. Math. Lett. 38 (2014), 73–78](https://doi.org/10.1016/j.aml.2014.07.005). Read in full.
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205). Read in full.
-- Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
+- Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Read in full, proofs not recalculated.
 - Z.-G. Wang, X.-M. Fan, F.-Q. Jiang, Q. Li. *Dynamics of deterministic and stochastic multi-group MSIRS epidemic models with varying total population size.* [Adv. Difference Equ. (2014)](https://doi.org/10.1186/1687-1847-2014-270). Abstract only.
 - Y. Nakata, Y. Enatsu, H. Inaba, T. Kuniya, Y. Muroya, Y. Takeuchi. *Stability of epidemic models with waning immunity.* [SUT J. Math. 50 (2014), 205–245](https://doi.org/10.55937/sut/1424972727), on SEIRS models. Abstract and excerpt only.
 - Djaoue, Richard, Perasso, Damakoa. [arXiv:2603.15201](https://arxiv.org/abs/2603.15201), 2026. Source of the malaria problem. For fading immunity and deaths it supports global stability for *R₀ > 1* only by simulations. Read in parts.
