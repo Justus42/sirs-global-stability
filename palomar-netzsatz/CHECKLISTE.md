@@ -13,7 +13,7 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Lesung von Titel und Abstract durch Gemini 4 Neon (high), 24.12.2026, eingearbeitet.
 - [x] Lesung von Titel und Abstract durch ChatGPT (Dot), 24.12.2026, verglichen mit `FatalNetwork/Statement.lean`, ohne Lean-Lauf. Zwei Präzisierungen, an Lean geprüft und eingearbeitet.
 - [x] Suche in fremden Lean-Repos am Nachmittag des 24.12.2026 wiederholt: der ganze Satz nicht gefunden, zwei weitere Beweise zu Ross-Macdonald (wzwzwz9394, Bakeas) ergänzt.
-- [ ] Die geänderten Sätze im Abstract (Zeitraum, vier Beweise, Zusatz zu Ross-Macdonald, „we do not prove“ statt „open“) von Justus freigeben lassen.
+- [x] Die vier geänderten Stellen im Abstract (Zeitraum, vier Beweise, Zusatz zu Ross-Macdonald, „we do not prove“ statt „open“) von Justus freigegeben (24.12.2026, Stand e6ac501).
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
 - [x] Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Danach keine Änderung mehr ohne neue Freigabe.
 
