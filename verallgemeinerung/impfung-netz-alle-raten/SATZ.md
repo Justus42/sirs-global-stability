@@ -13,6 +13,7 @@ Gefragt war: Läuft im Netz aus n Städten mit Impfung und zwei ansteckenden Sta
 Hier kommt nur dazu, dass auch α, κ und γ je Stadt verschieden sein dürfen (der Beweis dort geht dafür nach Lesart des Prüfers genauso), dass Städte mit und ohne lebenslange Immunität im selben Netz liegen dürfen und dass Neugeborene geimpft werden dürfen.
 
 Offen bleibt hier: κ > γ mit nachlassender Immunität, soweit [N] das nicht abdeckt.
+**Nachtrag 24.12.2026:** Auch dieser Rest ist erledigt durch `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md` (behauptet). Damit gilt der Satz ohne Bedingung an die Raten.
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle.
 
@@ -215,7 +216,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 30 Sekunden
 
 ## 10. Was offen bleibt
 
-1. **κ > γ mit δ > 0**, soweit [N] nicht greift. Dann ist κ > 1 > γ, das Glied mit T in (1) wechselt das Vorzeichen, und die Reserve ist klein (θ < 1). Diese Funktion trägt dort nicht.
+1. **κ > γ mit δ > 0**, soweit [N] nicht greift. (Nachtrag 24.12.2026: erledigt durch `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md` (behauptet).) Dann ist κ > 1 > γ, das Glied mit T in (1) wechselt das Vorzeichen, und die Reserve ist klein (θ < 1). Diese Funktion trägt dort nicht.
 2. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
 
 ## 11. Schwache Stellen

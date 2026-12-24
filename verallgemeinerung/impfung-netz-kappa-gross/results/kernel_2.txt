@@ -1,0 +1,10 @@
+as in SATZ.md                    states 12000000  violations 0  min F/scale 1.0e-08
+chi = 1/sqrt(zeta) everywhere    states 2000000  violations 8924  min F/scale -1.8e-01
+1/q replaced by 1                states 2000000  violations 38728  min F/scale -9.9e-01
+without W                        states 2000000  violations 455216  min F/scale -1.0e+00
+without sigma                    states 2000000  violations 299653  min F/scale -1.0e+00
+M < s allowed                    states 2000000  violations 127714  min F/scale -1.0e+00
+Phi                              states 12000000  violations 0  min F/scale -2.3e-16
+Phi, 1/q replaced by 1           states 2000000  violations 81104  min F/scale -1.0e+00
+Phi, T of beta <= 1 everywhere   states 2000000  violations 114471  min F/scale -1.0e+00
+Phi, M < s allowed               states 2000000  violations 104695  min F/scale -1.0e+00
