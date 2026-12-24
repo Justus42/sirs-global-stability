@@ -1,6 +1,6 @@
 # Umzug zwischen Städten: Wann pendelt sich die Infektion trotzdem ein?
 
-24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Eine zweite KI-Sitzung hat Beispiele und Sätze nachgerechnet und bestätigt (`pruefungen/pr-217.md`), kein Mathematiker hat sie gelesen, nichts davon ist in Lean. Diese Fassung enthält ihre Korrekturen. Danach ergänzt und noch nicht gegengelesen: der Vergleich mit Liu und Tian 2020. Herleitungen: `SATZ.md`.
+24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Eine zweite KI-Sitzung hat Beispiele und Sätze nachgerechnet und bestätigt (`pruefungen/pr-217.md`, `pruefungen/pr-227.md`), kein Mathematiker hat sie gelesen, nichts davon ist in Lean. Diese Fassung enthält ihre Korrekturen. Herleitungen: `SATZ.md`.
 
 **Frage.** Menschen ziehen zwischen Städten um und nehmen Infektion und Immunität mit. Der R-Wert liegt über 1. Läuft trotzdem jeder Verlauf in ein festes Gleichgewicht?
 
@@ -23,7 +23,7 @@
 
    Beispiel: Immunität ein Jahr, R mindestens 2, dann genügen 4,4 Jahre je Stadt.
 
-   **Steckt man sich auch zwischen Städten an**, etwa durch Besuche oder Pendeln, **ist das nicht belegt.** In einem Beispiel (E1b) mit einer Woche Krankheit, knapp zehn Jahren Immunität und 7,7 Jahren Aufenthalt schwingt es trotz seltener Umzüge. Dort ist die Ansteckung allerdings unnatürlich einseitig, und eine Stadt hat für sich ein R weit unter 1. Woran von beidem es liegt, zeigt das Beispiel nicht.
+   **Steckt man sich auch zwischen Städten an**, etwa durch Besuche oder Pendeln, **ist das nicht belegt.** In einem Beispiel (E1c) mit zwei gleich großen Städten bleibt man sogar fünfmal so lang wie die Immunität, und das Gleichgewicht ist trotzdem instabil. Bei einer Woche Krankheit wären das knapp zehn Jahre Immunität und 48 Jahre Aufenthalt. Dort ist die Ansteckung allerdings unnatürlich einseitig, und eine Stadt hat für sich ein R weit unter 1. Woran von beidem es liegt, zeigt das Beispiel nicht.
 3. **Gleiche Städte** (gleiche Raten, gleich starke und gegenseitige Kontakte, die Größe darf verschieden sein): Es pendelt sich bei jedem Umzug ein. Einen wichtigen Teil davon haben Liu und Tian schon 2020 bewiesen (siehe Neuheit).
 
 Reines Pendeln ohne Umzug ist ein anderer Fall. Dafür gilt der Netzsatz schon.

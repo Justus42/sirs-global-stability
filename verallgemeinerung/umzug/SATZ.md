@@ -1,6 +1,6 @@
 # Umzug zwischen Städten: Sätze, Beweise, Gegenbeispiele
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine zweite Sitzung hat Sätze und Beispiele mit eigenen Programmen bestätigt (`pruefungen/pr-217.md`, zur Fassung 3498103); ihre Befunde sind hier eingearbeitet. Später dazugekommen und noch von niemandem gegengelesen: die Bemerkung zu Satz 3 und der Absatz zu Liu und Tian in Abschnitt 8. Neuheit nicht belegt (Abschnitt 8). Kurzfassung für Nichtmathematiker: `BERICHT.md`. Vorgänger: `verallgemeinerung/netzsatz-reisende/SATZ.md`, Abschnitt 6.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine zweite Sitzung hat Sätze und Beispiele mit eigenen Programmen bestätigt (`pruefungen/pr-217.md`, zur Fassung 3498103); ihre Befunde sind hier eingearbeitet. Die Bemerkung zu Satz 3, der Absatz zu Liu und Tian in Abschnitt 8 und E1c kamen später dazu, geprüft in `pruefungen/pr-227.md`. Neuheit nicht belegt (Abschnitt 8). Kurzfassung für Nichtmathematiker: `BERICHT.md`. Vorgänger: `verallgemeinerung/netzsatz-reisende/SATZ.md`, Abschnitt 6.
 
 ## 1. Modell
 
@@ -117,13 +117,13 @@ Für ϱ ≤ 4 ist nach Voraussetzung T² ≤ κ²(ϱ + μ)/(1,1 μ), also m(1 + 
 U = Σ_i N_i [ (y_i − y* − y* ln(y_i/y*))/B + (z_i − z*)²/(2γ) ] ,     U' ≤ − Σ_i N_i [ (y_i − y*)² + (δ/γ)(z_i − z*)² ] .
 ```
 
-Ohne Umzug gilt Gleichheit, denn y_i'/y_i = B(x_i − x*) und x_i − x* = −(y_i − y*) − (z_i − z*). Der Umzug trägt −(y*/B) Σ_{i≠j} N_i P_ij (y_j/y_i − 1 − ln(y_j/y_i)) − (1/2γ) Σ_{i≠j} N_i P_ij (z_j − z_i)² ≤ 0 bei, beides wegen N^T P = 0. (Gleitkomma an 20.000 Zufallsnetzen: kein Verstoß.) U ist die Funktion L aus dem Beweis von Theorem 3.3 dort, ohne den Term für die Gesamtbevölkerung und geteilt durch α + 2μ. Hinzu kommt nur, dass der Umzug nicht symmetrisch sein muss.
+Ohne Umzug gilt Gleichheit, denn y_i'/y_i = B(x_i − x*) und x_i − x* = −(y_i − y*) − (z_i − z*). Der Umzug trägt −(y*/B) Σ_{i≠j} N_i P_ij (y_j/y_i − 1 − ln(y_j/y_i)) − (1/2γ) Σ_{i≠j} N_i P_ij (z_j − z_i)² ≤ 0 bei, beides wegen N^T P = 0. (Vom Prüfer exakt an Zufallsnetzen nachgerechnet, `pruefungen/code/pr-217/remark_theorem3.py`.) U ist die Funktion L aus dem Beweis von Theorem 3.3 dort, ohne den Term für die Gesamtbevölkerung und geteilt durch α + 2μ. Hinzu kommt nur, dass der Umzug nicht symmetrisch sein muss.
 
 > **Satz 4.** W sei unzerlegbar, ϱ(diag(γ)^(−1)W) > 1, P beliebig. Dann gibt es ε_0 > 0, sodass für (1) mit εP statt P und 0 ≤ ε ≤ ε_0 die Folgerung von Satz 1 gilt.
 
 *Beweis.* ε_0 wird nicht ausgerechnet. (i) Sei ℓ > 0 linker Eigenvektor von W − diag(γ) zum Eigenwert σ > 0, L = Σ ℓ_i y_i. Ist L ≤ η über die Zeit T_0(η) = ln(1/η)/min δ, dann ist max z ≤ Cη (max z' ≤ Cη − min δ · max z) und L' ≥ (σ − C'η − C'ε)L > 0 für kleine η, ε. Da L höchstens mit fester Rate fällt, gilt nach einer Weile L ≥ η' für ein festes η' > 0, unabhängig von ε und Start. (ii) Die Menge {L ≥ η'} ist kompakt, und nach Zeit 1 sind von dort aus alle x, y, z > 0, stetig in Start und ε. Alle Verläufe landen also in einer festen kompakten Menge G im Inneren. (iii) E_0 ist linear stabil: Für P = 0 sind die beiden letzten Summen in (3) null, und der Rest ist nahe E_0 eine negativ definite quadratische Form in allen 2n freien Richtungen. (A) wird dafür nicht gebraucht. Es gibt also eine Kugel U um E_0, aus der für kleine ε alles gegen das Gleichgewicht E_ε läuft. (iv) V_0, die Funktion ohne Umzug, hat aus demselben Grund (c^T P = 0 bei P = 0) auf G ohne U eine Ableitung ≤ −ω + Cε < 0. Jeder Verlauf erreicht also U. ∎
 
-Satz 4 sagt nicht, wie wenig Umzug nötig ist. E1b unten erfüllt die Voraussetzung und schwingt bei einem Aufenthalt von 400 Krankheitsdauern noch, ε_0 kann also klein sein.
+Satz 4 sagt nicht, wie wenig Umzug nötig ist. E1c unten erfüllt die Voraussetzung und ist bei einem Aufenthalt von 2.500 Krankheitsdauern noch instabil, ε_0 kann also klein sein.
 **„Ansteckung nur zu Hause“ fällt bei mehreren Städten nicht unter Satz 4**, denn dann ist W zerlegbar. Dort gibt es nur Satz 2, der Rest ist offen (Abschnitt 6, Punkt 4).
 
 ## 5. Gegenbeispiele, exakt gerechnet
@@ -134,34 +134,36 @@ Satz 4 sagt nicht, wie wenig Umzug nötig ist. E1b unten erfüllt die Voraussetz
 |---|---|---|---|---|---|
 | **E1** | 2, gleich groß | wer sich in Stadt 2 aufhält, steckt niemanden an; wer in Stadt 1 ist, steckt in beiden an, W_11 = 1,137, W_21 = 23,4 | symmetrisch, Aufenthalt 400 | 500 | 0,00231 ± 0,0132 i |
 | **E1b** | wie E1, mit 1 % Ansteckung aus Stadt 2 | überall > 0 | wie E1 | 500 | 0,00218 ± 0,0134 i |
+| **E1c** | wie E1b, aber W_11 = 1,018, W_21 = 52,1, W_22 = 0,013 | überall > 0 | symmetrisch, Aufenthalt 2.500 | 500 | 0,00054 ± 0,00667 i |
 | **E2** | 3 im Kreis | nur zu Hause, β = 0,050 / 2,17 / 1,08 | Aufenthalt 48 / 1 / 156 | 500 | 0,00094 ± 0,0150 i |
 | **E4** | 3 im Kreis | nur zu Hause, **β = 1,06 / 8,65 / 1,45, alle > 1** | Aufenthalt 31 / 0,2 / 112 | 500 | 0,00081 ± 0,0380 i |
 | **E3** | 3 in einer Reihe | nur zu Hause, β = 1,003 / 0,31 / 6,99 | **ausgeglichen**, Wegzug 0,0022 / 0,0061 / 6 | 10.000 | 0,000038 ± 0,00085 i |
 | **E3b** | 3 in einer Reihe | nur zu Hause, β = 1,020 / 0,011 / 4,35 | **ausgeglichen**, Wegzug 0,0058 / 0,029 / 3,3 | 2.500 | 0,0000107 ± 0,00349 i |
 
-E3b hat der Prüfer gefunden, hier ist es mit unserem Programm nachgerechnet.
+E1c und E3b hat der Prüfer gefunden, hier sind sie mit unserem Programm nachgerechnet.
 
 **Exakte Parameter.** Die Tabelle oben ist gerundet und nur zur Übersicht. Bei E3 ist das Gleichgewicht mit den gerundeten Werten sogar stabil. Maßgeblich sind diese Brüche (γ = 1, P_ii = −Σ_{j≠i} P_ij, nicht genannte P_ij sind 0):
 
 | | δ | P_ij für i ≠ j | y* |
 |---|---|---|---|
 | **E1**, **E1b** | 1/500 | P_12 = P_21 = 1/400 | (46, 790)/10^6 |
+| **E1c** | 1/500 | P_12 = P_21 = 1/2.500 | (13, 528)/10^6 |
 | **E2** | 1/500 | P_13 = 1/48, P_21 = 1, P_32 = 1/156 | (47, 8200, 2200)/10^7 |
 | **E4** | 1/500 | P_13 = 1/31, P_21 = 5, P_32 = 1/112 | (86, 3700, 810)/10^6 |
 | **E3** | 1/10.000 | P_12 = 22/10^4, P_21 = 30/10^4, P_23 = 31/10^4, P_32 = 6 | (26, 9, 2010)/10^8 |
 | **E3b** | 1/2.500 | P_12 = 83/14300, P_21 = 83/5680, P_23 = 1/71, P_32 = 10/3 | (760, 242, 16700)/10^8 |
 
-Daraus folgt alles Weitere: z* = (δ − P)^(−1) y*, x* = 1 − y* − z*, J_i = y_i* − (Py*)_i und W_ij = J_i a_ij/(x_i* y_j*). Dabei ist a_ij der Anteil der Ansteckungen in Stadt i durch Leute, die sich in Stadt j aufhalten: in E2, E3, E3b und E4 a_ii = 1, in E1 a_11 = a_21 = 1, in E1b a_11 = a_21 = 99/100 und a_12 = a_22 = 1/100, sonst 0.
+Daraus folgt alles Weitere: z* = (δ − P)^(−1) y*, x* = 1 − y* − z*, J_i = y_i* − (Py*)_i und W_ij = J_i a_ij/(x_i* y_j*). Dabei ist a_ij der Anteil der Ansteckungen in Stadt i durch Leute, die sich in Stadt j aufhalten: in E2, E3, E3b und E4 a_ii = 1, in E1 a_11 = a_21 = 1, in E1b und E1c a_11 = a_21 = 99/100 und a_12 = a_22 = 1/100, sonst 0.
 
-**Einziges Gleichgewicht.** In E1, E1b, E2, E3 und E4 ist E das einzige Gleichgewicht mit Infizierten (Rechnung des Prüfers, `pruefungen/code/pr-217/uniqueness.py`). Für E3b gibt dasselbe Programm, von uns mit den Brüchen oben aufgerufen, ebenfalls nur eines. Bei R0 > 1 verschwindet die Infektion nicht, also laufen dort fast alle Verläufe in kein Gleichgewicht. Allein aus „instabil“ folgte das nicht.
+**Einziges Gleichgewicht.** In E1, E1b, E2, E3 und E4 ist E das einzige Gleichgewicht mit Infizierten (Rechnung des Prüfers, `pruefungen/code/pr-217/uniqueness.py`). Für E1c und E3b gibt dasselbe Programm, von uns mit den Brüchen oben aufgerufen, ebenfalls nur eines. Bei R0 > 1 verschwindet die Infektion nicht, also laufen dort fast alle Verläufe in kein Gleichgewicht. Allein aus „instabil“ folgte das nicht.
 
 Damit sind als allein ausreichend **widerlegt**:
 - „Alle ziehen gleich schnell um“ (alle Beispiele).
-- „Der Umzug ist symmetrisch, die Städte sind gleich groß“ (E1, E1b, mit Ansteckung zwischen den Städten).
+- „Der Umzug ist symmetrisch, die Städte sind gleich groß“ (E1, E1b, E1c, mit Ansteckung zwischen den Städten).
 - „Der Verkehr ist ausgeglichen, Ansteckung nur zu Hause“ (E3, E3b). P ist dort nicht symmetrisch, die Städte sind sehr verschieden groß (E3: 57,7 %, 42,3 % und 0,02 %). Für gleich große Städte mit Ansteckung nur zu Hause ist nichts widerlegt.
 - „Jede Stadt hält die Infektion schon allein am Leben“ (E4).
 - „In jeder Stadt entstehen die meisten neuen Fälle vor Ort“ (E4: 71 %, 98 % und 96 %, der Rest zieht infiziert zu). (A) verlangt viel mehr: Der Zuschuss von außen darf, gemessen an allen Fällen der Stadt, höchstens W_ii y_i*/γ_i betragen, also meist nur Promille.
-- „Umzüge sind selten“ im gewöhnlichen Sinn (E1b, Aufenthalt 400 Krankheitsdauern). Dort sind zwei Voraussetzungen von Satz 2 verletzt: Es wird auch zwischen den Städten angesteckt, und Stadt 2 hat für sich nur R = 0,014. An welcher von beiden es liegt, zeigt das Beispiel nicht.
+- „Umzüge sind selten“ (E1c, Aufenthalt 2.500 Krankheitsdauern, das Fünffache der Immunität, μ = 0,2). Dort sind zwei Voraussetzungen von Satz 2 verletzt: Es wird auch zwischen den Städten angesteckt, und Stadt 2 hat für sich nur R = 0,013. An welcher von beiden es liegt, zeigt das Beispiel nicht. (Bei E1b ist zusätzlich μ = 1,25 > 1, es liegt also außerhalb der Tabelle zu Satz 2.)
 
 **Simulation** (`simulate.py`, kein Beweis): E1b, E2 und E4 laufen aus 1 % Abweichung und aus einem frischen Ausbruch in dieselbe bleibende Welle. Bei E4 dauert sie 177 Zeiteinheiten, die Infiziertenzahl schwankt je Stadt zwischen dem 0,12- und 3,6-Fachen des Gleichgewichts. Bei E2 sind es 556. Bei E1b sinkt sie auf 10^(−33), eine echte Infektion wäre ausgestorben. Ohne Umzug läuft alles zur Ruhe, mit 20-mal schnellerem Umzug auch. Bei E2 heißt das im zweiten Fall aber: R0 fällt auf 0,992, und die Infektion stirbt aus. Das ist kein Beispiel dafür, dass es sich mit Infizierten einpendelt.
 
@@ -184,7 +186,7 @@ Damit sind als allein ausreichend **widerlegt**:
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
-| `counterexamples.py` | E1 bis E4 und E3b exakt | je 2 instabile Eigenwerte | Ring von E2 mit gleich starker Infektion überall: 0 |
+| `counterexamples.py` | E1 bis E4 samt E1b, E1c und E3b exakt | je 2 instabile Eigenwerte | Ring von E2 mit gleich starker Infektion überall: 0 |
 | `formula_check.py` | (3) und V' ≤ 0 unter (a), (b); alle Raten je Stadt verschieden, 1 bis 5 Städte, 8.000 Netze | stimmt, nie > 0 | zufällige Gewichte: Formel falsch in allen Netzen |
 | `small_movement_check.py` | Satz 2 | kein Verstoß | – |
 | `random_networks.py` | 6,4 Millionen Netze, 2 bis 7 Städte, Ansteckung nur zu Hause, β ≤ 6, Immunität 25 bis 500, Umzug 10^(−4) bis 1 | instabil: ausgeglichen 0 von 3,2 Millionen, im Kreis 9 von 3,3 Millionen. Alle 9 haben eine Stadt mit β ≤ 1,2 und Umzug über 10 δ | – |
@@ -201,8 +203,8 @@ Die Zufallsnetze sind nicht repräsentativ: Die Zahl der Ansteckungen je Stadt i
 - **SIR mit Geburten, lebenslange Immunität:** Li und Shuai 2009, Canad. Appl. Math. Quart. 17, 175 [V, [Text](https://sites.ualberta.ca/~myli/research/ps_files/SIR-patch-2009.pdf)]: globale Stabilität, wenn nur Gesunde oder nur Infizierte umziehen oder a_ij S_j* = λ b_ij I_j* gilt. Bei gleich schnellem Umzug heißt das, das Verhältnis Gesunde zu Infizierte ist in verbundenen Städten gleich.
 - **Am nächsten an Satz 1:** [Kuniya, Muroya und Enatsu 2014](https://doi.org/10.3934/mbe.2014.11.1375) [V, [Text](https://www.rs.tus.ac.jp/yenatsu/achievement/mbe_1214.pdf)]: SIR mit Geburten, Ansteckung auch zwischen Städten, **Umzug für alle gleich schnell**. Bei R0 > 1 global stabil, wenn β_kk(S_k* + I_k*) ≥ γ_k in jeder Stadt. **Das ist (A) in anderen Buchstaben.** Sie bemerken auch, dass kleiner Umzug genügt. Satz 1 überträgt das auf nachlassende Immunität, dafür kommt (B) dazu. Die Idee ist also nicht neu.
 - **SIRS mit Umzug:** [Liu und Tian 2020](https://doi.org/10.1016/j.jde.2020.07.038), J. Differential Equations 269, 10995 [V]. Modell (1.3): in jeder Stadt S' = Λ − βSI − μS + νR, I' = βSI − (γ+μ+α)I, R' = γI − (μ+ν)R, dazu Umzug mit Gewichten ω(x,y) = ω(y,x). **Alle Raten sind in allen Städten gleich, angesteckt wird nur zu Hause, der Umzug ist symmetrisch.** Theorem 3.3: Ziehen alle drei Gruppen gleich schnell um und ist R0 > 1, dann läuft alles in das überall gleiche Gleichgewicht.
-  *Beweis geprüft:* Er stimmt. Die Rechnung für L' haben wir symbolisch nachvollzogen, die Umzugsterme sind ≤ 0 wie behauptet. Vorausgesetzt, aber im Theorem nicht gesagt, sind ein zusammenhängender Graph (sonst bleibt ein Teil ohne Infizierte infektionsfrei) und μ > 0. Theorem 3.2 (R0 < 1) gilt dort nur für genügend kleine Anfangswerte.
-  *Kein Widerspruch zu Abschnitt 5:* In E2, E3, E3b und E4 ist β je Stadt verschieden, in E1 und E1b wird auch zwischen den Städten angesteckt. Der Satz in der dortigen Diskussion, der Umzug habe keinen Einfluss auf das Langzeitverhalten, gilt also nur für gleiche Städte.
+  *Beweis geprüft:* Er stimmt. Die Rechnung für L' haben wir symbolisch nachvollzogen, die Umzugsterme sind ≤ 0 wie behauptet. Vorausgesetzt, aber im Theorem nicht gesagt, sind ein zusammenhängender Graph (sonst bleibt ein Teil ohne Infizierte infektionsfrei) und μ > 0. Außerdem darf I_0 nicht überall null sein, was das Wort „nontrivial“ dort nicht eindeutig sagt. Theorem 3.2 (R0 < 1) gilt dort nur für genügend kleine Anfangswerte.
+  *Kein Widerspruch zu Abschnitt 5:* In E2, E3, E3b und E4 ist β je Stadt verschieden, in E1, E1b und E1c wird auch zwischen den Städten angesteckt. Der Satz in der dortigen Diskussion, der Umzug habe keinen Einfluss auf das Langzeitverhalten, gilt also nur für gleiche Städte und gleich schnellen Umzug aller Gruppen.
   *Verhältnis zu Satz 3:* Der Kern ist dort vorweggenommen. Satz 3 lässt zusätzlich jeden Umzug mit N^T P = 0 zu (auch im Kreis und bei verschieden großen Städten) sowie Ansteckung zwischen Städten. Umgekehrt haben Liu und Tian Geburten, Todesfälle und Sterblichkeit durch die Krankheit, Satz 3 nicht. Wörtlich enthält keiner den anderen, denn unser Modell wäre dort μ = α = Λ = 0. Dass ihre Funktion diesen Fall trotzdem trägt, zeigt die Bemerkung zu Satz 3. Die Sätze 1, 2 und 4 stehen dort nicht.
   Noch nicht angesehen: die dort zitierte Arbeit von Song, Lou und Xiao zu SEIRS mit räumlich verschiedenen Raten (J. Differ. Equ. 267, 2019, 5084).
 - **Muroya, Enatsu und Kuniya 2013** ([doi](https://doi.org/10.1016/S0252-9602%2813%2960003-X)) [S]: SIR mit Umzug und Ansteckung zwischen Gruppen, Bedingungen ungelesen.
@@ -215,4 +217,4 @@ Die Zufallsnetze sind nicht repräsentativ: Die Zahl der Ansteckungen je Stadt i
 E1 bis E4, Formel (3) und die Sätze 1 bis 4 hat eine zweite Sitzung nachgerechnet, mit demselben KI-Modell. Übrig bleiben:
 
 1. Kein Mathematiker und kein Lean.
-2. Die Bemerkung zu Satz 3 und die Lesart von Liu und Tian 2020 (Abschnitt 8) hat noch niemand gegengelesen.
+2. Die Suche nach fremden Gegenbeispielen ist lückenhaft (Abschnitt 8).
