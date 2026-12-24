@@ -36,8 +36,7 @@ the number of people whom one infected person infects.
 - **If *R₀ ≤ 1*, the infection dies out.** There is no equilibrium with infection. The state without infection is stable, and every solution converges to it.
   The last sentence is not proved if in some city three things come together: the susceptible are vaccinated, the immune die from additional causes, and immunity fades.
 - **If *R₀ > 1*, there is exactly one equilibrium with infection.** In it, every city has susceptible people and
-  people in both stages. **If every city satisfies the condition below, it is stable, and every solution that starts with somebody who can still infect others converges to it.** All other solutions
-  converge to the state without infection, which is then unstable. "Can still infect others" means: *A_j > 0* in some city *j*, or *I_j > 0* in some city *j*
+  people in both stages. **If every city satisfies the condition below, it is stable, and every solution that starts with somebody who can still infect others converges to it.** Solutions that start with nobody who can still infect others converge to the state without infection, whether or not the cities satisfy the condition. For *R₀ > 1* this state is unstable. "Can still infect others" means: *A_j > 0* in some city *j*, or *I_j > 0* in some city *j*
   with *β_I,ij > 0* for some *i*.
 
 **The condition on a city.** One of these holds. Different cities may satisfy different ones.
@@ -60,7 +59,7 @@ are seasons, new variants, changing behaviour, chance, infection by the share of
 the last, see Hethcote, Stech and van den Driessche 1981). The theorem does not say which of them is at
 work in a real epidemic, and it does not exclude waves that die down.
 
-**What is assumed throughout:** no rate is negative, *p ≤ 1*; *α* and *δ_I + μ* are positive in every city; some people become susceptible in every city, *γ + μ(1 − p) > 0*; and an infection can get from every city to every city,
+**What is assumed throughout:** no rate is negative, *p ≤ 1*; *α* and *δ_I + μ* are positive in every city, so people reach the second stage and leave it by recovery or natural death (additional deaths alone are not enough); some people become susceptible in every city, *γ + μ(1 − p) > 0*; and an infection can get from every city to every city,
 directly or through others. All rates may differ between cities.
 
 ## What was known
@@ -77,7 +76,7 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. It has no additional d
 | *R₀ > 1*, *δ_A ≠ δ_I*, fading immunity | called open in the paper |
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
-| first stage not infectious, diffusion, different death rates, fading immunity | Luo, Zhang, Teng and Zheng 2021: global stability for *R₀ > 1* only for permanent immunity. With temporary immunity, under conditions, extinction for *R₀ ≤ 1*, and existence of an equilibrium with infection for *R₀ > 1*. Diffusion and nonlinear infection are not covered here |
+| first stage not infectious, diffusion, different death rates, fading immunity | Luo, Zhang, Teng and Zheng 2021: global stability for *R₀ > 1* only for permanent immunity. With temporary immunity, under conditions, extinction for *R₀ ≤ 1* (for starts in which no group has more susceptible people than without infection), and existence of an equilibrium with infection for *R₀ > 1*. Diffusion and nonlinear infection are not covered here |
 | one population, first stage not infectious, fading immunity | Nakata and others 2014: global stability (abstract and excerpt only) |
 
 With deaths from the disease we know these results, among others. All have one infectious stage or one population:
@@ -157,7 +156,7 @@ The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts toget
 ## Where the theorem stops
 
 - Open: the cases named above, three for *R₀ > 1* and one for *R₀ ≤ 1*.
-- Not contained: cities where nobody ever becomes susceptible again and nobody is born susceptible; cities where nobody reaches the second stage, or nobody leaves it; networks in which
+- Not contained: cities where nobody ever becomes susceptible again and nobody is born susceptible; cities where nobody reaches the second stage, or nobody leaves it by recovery or natural death; networks in which
   an infection cannot get from every city to every other city.
 - The model leaves out the seasons, ageing and moving from one group to another, new variants, changing behaviour, and chance. Infection depends on the number of infected people. If it depends on their share of a shrinking population, the statement can fail: computations in this repository show lasting waves for extreme rates (not proved). Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
 - Immunity in the model is complete and then lost at once, equally fast after infection and vaccination. Real protection fades gradually.
@@ -175,8 +174,7 @@ The main work was done by an AI model.
   ([report](../pruefungen/pr-196.md), in German), the other the statements of this entry, their translation to the library, the comparison files and these texts
   ([report](../pruefungen/netzsatz-eintrag-fassung-2.md), in German).
 - **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths. The wording was changed after that. It read nothing else.
-- **[TO BE UPDATED: ChatGPT (Dot) read only the earlier version without deaths.]**
-- **ChatGPT (Dot)** (OpenAI, model version not verified): a reading of the three statements, their translation to the library, the way the cases of the proof are put
+- **ChatGPT (Dot)** (OpenAI, model version not verified): for this version, a reading of the title and the abstract, compared with the statement of the main theorem in the library, without running Lean. For the earlier version without deaths, a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
   Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came

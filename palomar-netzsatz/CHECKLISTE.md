@@ -11,7 +11,7 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Luo u. a. 2021 im Volltext gelesen (Literaturthread), Wortlaut angepasst. Vor dem Hochladen mit dem freigegebenen Wortlaut in Eintrag 1 vergleichen.
 - [x] Muroya u. a. 2013 und 2014 sind enthalten: Modell und Annahmen vom Literaturthread am Volltext abgeglichen, in Lean hergeleitet (`Muroya.lean.txt`), auch die Gleichheit der R0 und der Fall R0 ≤ 1.
 - [x] Lesung von Titel und Abstract durch Gemini 4 Neon (high), 24.12.2026, eingearbeitet.
-- [ ] Lesung dieser Fassung durch ChatGPT (Dot), Platzhalter in Metadaten und `EXPLAINER.md` ersetzen.
+- [x] Lesung von Titel und Abstract durch ChatGPT (Dot), 24.12.2026, verglichen mit `FatalNetwork/Statement.lean`, ohne Lean-Lauf. Zwei Präzisierungen, an Lean geprüft und eingearbeitet.
 - [ ] Freigabe von Titel und Abstract durch Justus.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)

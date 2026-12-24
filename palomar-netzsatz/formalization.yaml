@@ -7,19 +7,19 @@ project:
   description: |-
     Infection spreads between cities or other groups, in two infectious stages. People may be vaccinated, immunity may fade, and the disease may kill. Does the epidemic settle in every city, or can it swing forever? We prove in Lean 4 that in this model it settles, with conditions only on cities with deaths from the disease.
 
-    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of the newborn and by additional deaths: from the disease in both stages, and among the immune, e.g. from late effects of the infection (one rate for recovered and vaccinated). All constant rates may differ between the finitely many cities. S, A, I, R >= 0 count the susceptible, first-stage, second-stage and immune of a city, in units of its size without additional deaths, at which constant births balance natural deaths. A city without births has no deaths at all and size 1. Infection depends on the number of infected people, not their share (mass action). We assume that no rate is negative; people reach and leave the second stage at positive rates; in every city immunity fades or some newborn are not vaccinated; and infection can get from every city to every city, directly or through others (irreducible). R0 is the spectral radius of the next-generation matrix.
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of the newborn and additional deaths: from the disease in both stages, and among the immune, e.g. from late effects of the infection (one rate for recovered and vaccinated). All constant rates may differ between the finitely many cities. S, A, I, R >= 0 count the susceptible, first-stage, second-stage and immune of a city, in units of its size without additional deaths, at which constant births balance natural deaths. A city without births has no deaths at all and size 1. Infection depends on the number of infected people, not their share (mass action). We assume that no rate is negative; people reach the second stage and leave it, by recovery or natural death, at positive rates; in every city immunity fades or some newborn are not vaccinated; and infection can get from every city to every city, directly or indirectly (irreducible). R0 is the spectral radius of the next-generation matrix.
 
     If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others (in some city j, A_j > 0, or I_j > 0 if its second stage infects) converges to it, if every city satisfies (A), (B) or (C):
     (A) no additional deaths;
-    (B) people recover from the second stage, and either the susceptible are not vaccinated (the newborn may be), or the immune have no additional deaths and the first stage or immunity lasts on average at least as long as the second stage (weaker inequalities suffice);
+    (B) people recover from the second stage, and either the susceptible are not vaccinated (the newborn may be), or the immune have no additional deaths and the first stage or immunity lasts on average at least as long as the second (weaker inequalities suffice);
     (C) immunity lasts for life.
-    All other solutions converge to the state without infection, which is then unstable. If R0 <= 1, there is no equilibrium with infection. The state without infection is Lyapunov stable and every solution converges to it; both are unproved if in some city the susceptible are vaccinated, the immune have additional deaths and immunity fades.
+    Solutions starting without anyone who can still infect others always converge to the infection-free state, which is then unstable. If R0 <= 1, there is no equilibrium with infection. The infection-free state is Lyapunov stable and every solution converges to it; both are unproved if in some city the susceptible are vaccinated, the immune have additional deaths and immunity fades.
 
     So under these conditions waves that do not die down cannot occur; damped waves are not excluded. For R0 > 1, stability is open if a city satisfies none of these; we know of no counterexample.
 
     Without additional deaths, for the rates allowed above, the result contains the theorems of the source on extinction, the number of equilibria and global stability (its printed R0 differs from ours in one index), and the case it leaves open, different recovery rates in the two stages with fading immunity.
 
-    Others published related Lean proofs on GitHub before us (15-18 December 2026; links in the metadata). Three prove Conjecture 15 of arXiv:2109.05122, on one city without additional deaths: CaseyRDolan to the same extent as here, 0thomas and bigdog69-lab for interior starts under somewhat stronger conditions. Two treat the Ross-Macdonald malaria model with deaths (bigdog69-lab) and the multi-group SIR theorem of Guo, Li and Shuai (akiezun). We read the statements, but neither checked nor used the proofs. Muroya et al. (2013, 2014) treat one infectious stage with deaths, under extra conditions not needed here. We derived all these results from ours in Lean, as transcribed by us (Conjecture 15 for the rates allowed above).
+    Others published related Lean proofs on GitHub before us (15-18 December 2026; links in the metadata). Three prove Conjecture 15 of arXiv:2109.05122, on one city without additional deaths: CaseyRDolan to the same extent as here, 0thomas and bigdog69-lab for interior starts under somewhat stronger conditions. Two treat the Ross-Macdonald malaria model with deaths (bigdog69-lab) and the multi-group SIR theorem of Guo, Li and Shuai (akiezun). We read the statements, but neither checked nor used the proofs. Muroya et al. (2013, 2014) treat one infectious stage with deaths, under conditions not needed here. We derived all these results from ours in Lean, as transcribed by us (Conjecture 15 for rates as above).
 
     In limited searches up to 24 December 2026 we found no proof of the full result. Older papers, not read in full, may overlap: Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city. The Lean repository sntntHb, unchecked by us, states local stability without our conditions for one city with deaths only in the second stage.
 
@@ -91,7 +91,7 @@ sources:
     type: paper
     location: "Math. Comput. Simul. 182 (2021), 428-455"
     relationship: background
-    note: "Several groups, a latent stage, diffusion, possibly nonlinear infection and fading immunity, no vaccination. Read in full; the proofs were not recalculated. For R0 > 1 global stability is proved only for permanent immunity (Theorem 7). With temporary immunity the paper proves, under conditions, extinction for R0 <= 1 (Theorem 5), and existence of an equilibrium with infection for R0 > 1 (Theorem 6). By hand, not in Lean: without space, with infection proportional to the number of infected people and with d1 <= min(d2, d3, d4), its model is a case of the one here, and every city is Covered. Space, nonlinear infection and other orders of the death rates are not covered here."
+    note: "Several groups, a latent stage, diffusion, possibly nonlinear infection and fading immunity, no vaccination. Read in full; the proofs were not recalculated. For R0 > 1 global stability is proved only for permanent immunity (Theorem 7). With temporary immunity the paper proves, under conditions, extinction for R0 <= 1 for starts in which no group has more susceptible people than without infection (Theorem 5), and existence of an equilibrium with infection for R0 > 1 (Theorem 6). By hand, not in Lean: without space, with infection proportional to the number of infected people and with d1 <= min(d2, d3, d4), its model is a case of the one here, and every city is Covered. Space, nonlinear infection and other orders of the death rates are not covered here."
   - title: "Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate"
     authors: ["Q. Tang", "Z. Teng", "H. Jiang"]
     id: "doi:10.11650/tjm.19.2015.4205"
@@ -213,7 +213,7 @@ review:
     - "Claude Opus 5.6 (Anthropic), a session that took no part in writing the statement or the proof: the main theorem in the library"
     - "Claude Opus 5.6 (Anthropic), another session that took no part in the draft or the proof: the statements of this entry, their translation to the library, the comparison files and the texts"
     - "Gemini 4 Neon (high; Google): title and abstract only"
-    - "TO BE UPDATED: ChatGPT (Dot) has read only the earlier version without deaths from the disease"
+    - "ChatGPT (Dot; OpenAI, model version not verified): title and abstract, compared with the statement in the library"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and the two reviewers named first are the same AI model in separate sessions.
     First review, 24 December 2026 (pruefungen/pr-196.md, in German): the library was built from a clean clone, the kernel re-check with leanchecker accepted every file, and the main
@@ -226,7 +226,9 @@ review:
     It did not review the main proof in the library, the proofs of others or the simulations.
     Gemini, 24 December 2026: comments on the title and the abstract of this version, not on the Lean files or the proofs. It asked for clearer wording on the units, on cities without births, on what is
     unproved for R0 <= 1, on which contained results are derived in Lean, and on what no mathematician has checked. The abstract was changed after that, and Gemini has not read the changed wording.
-    TO BE UPDATED: reading of this version by ChatGPT (Dot). The reviews of the earlier version do not cover the present statements.
+    ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
+    It asked for two clarifications, on the solutions that start with nobody who can still infect others and on the rates at which the second stage is left. Both agree with the statement in Lean and were made.
+    Gemini and ChatGPT (Dot) had also read the earlier version without deaths from the disease. Those readings do not cover the present statements.
 
 alignment:
   namespace: NetworkSAIRS

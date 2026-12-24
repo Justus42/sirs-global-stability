@@ -48,8 +48,9 @@ change `R0`).
   sentence is not proved if in some city three things come together: the susceptible are vaccinated, the immune die from
   additional causes, and immunity fades.
 * `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. If every city is `Covered`, it is stable,
-  and every solution that starts with somebody who can still infect others converges to it. All other solutions
-  converge to the state without infection, which is not stable.
+  and every solution that starts with somebody who can still infect others converges to it. Solutions
+  that start with nobody who can still infect others converge to the state without infection, which is not stable; this
+  needs no condition on the cities.
 
 So if every city is `Covered`, **every solution converges to an equilibrium**, and with these constant rates no
 solution has waves that go on forever. Waves that die down are not excluded.
