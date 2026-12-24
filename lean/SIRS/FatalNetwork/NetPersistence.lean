@@ -117,7 +117,7 @@ theorem exists_leaves {s : State ι} (hs : N.IsEndemic s) :
       · replace hneg : (v t).a i * E t - ε * s.a i < 0 := hneg
         change -(C * p) ≤ (N.field (v t)).a i * E t + (v t).a i * (-l * E t)
         have hx := (hvU t ht).1 i
-        have hxM := (hN.coord_le (hbox t ht) i).1
+        have hxM := (coord_le (hbox t ht) i).1
         have hx0 := ((hbox t ht).1 i).1
         change (v t).x i ≤ _ at hxM
         change 0 ≤ (v t).x i at hx0
@@ -250,7 +250,7 @@ theorem eventually_z_gt (i : ι) {b : ℝ} (hb : 0 < b) : ∀ᶠ t in atTop, -b 
   filter_upwards [h1] with t ht
   linarith
 
-omit h0 in
+omit hN h0 in
 theorem deriv_size (i : ι) {t : ℝ} (ht : 0 ≤ t) : HasDerivWithinAt (fun τ => size (u τ) i)
     (N.μ i * (1 - size (u t) i) - N.dA i * (u t).a i - N.dY i * (u t).y i - N.dZ i * (u t).z i) (Ici 0) t :=
   ((((State.deriv_x (hu t ht) i).add (State.deriv_a (hu t ht) i)).add
@@ -271,8 +271,8 @@ theorem eventually_size_lt (i : ι) {b : ℝ} (hb : 1 < b) : ∀ᶠ t in atTop, 
     linarith [mul_comm (N.dZ i) (N.μ i * (b' - 1))]
   refine eventually_le_of_filter (b := b') (c := N.μ i) (f := fun t => size (u t) i)
     (g := fun t => N.μ i - N.dA i * (u t).a i - N.dY i * (u t).y i - N.dZ i * (u t).z i) hμ
-    (fun t ht => (hN.deriv_size hu i ht).continuousWithinAt) ?_ hb2 fun t ht =>
-      LDini.of_deriv (left_deriv ((hN.deriv_size hu i ht.le).congr_deriv (by ring)) ht)
+    (fun t ht => (deriv_size hu i ht).continuousWithinAt) ?_ hb2 fun t ht =>
+      LDini.of_deriv (left_deriv ((deriv_size hu i ht.le).congr_deriv (by ring)) ht)
   filter_upwards [hN.eventually_z_gt hu h0 i hc, eventually_ge_atTop 0] with t h1 ht
   have hs := hN.stays hu h0 ht i
   have := mul_nonneg (hN.dA_nonneg i) hs.2.1
@@ -329,7 +329,7 @@ theorem eventually_size_le {i : ι} (hγ : 0 < N.γ i) (hd : ¬(N.dA i = 0 ∧ N
   have hA := hN.dA_nonneg i
   have hY := hN.dY_nonneg i
   have hZ := hN.dZ_nonneg i
-  have dS := fun t (ht : 0 ≤ t) => (hN.deriv_size hv i ht).const_sub 1
+  have dS := fun t (ht : 0 ≤ t) => (deriv_size hv i ht).const_sub 1
   have back : ∀ {p : ℝ → Prop}, (∀ᶠ t in atTop, p (T₀ + t)) → ∀ᶠ t in atTop, p t := fun {p} h => by
     have := (tendsto_atTop_add_const_right atTop (-T₀) tendsto_id).eventually h
     simpa using this
@@ -338,7 +338,7 @@ theorem eventually_size_le {i : ι} (hγ : 0 < N.γ i) (hd : ¬(N.dA i = 0 ∧ N
   · obtain ⟨T, hT0, hT⟩ := hT
     filter_upwards [eventually_ge_atTop T] with t ht
     have h1 := Unified.nonneg_of_deriv (f := fun τ => 1 - size (v (T + τ)) i)
-      (fun τ hτ => (hN.deriv_size (VaccinatedNetwork.solves_translate hv hT0) i hτ).const_sub 1)
+      (fun τ hτ => (deriv_size (VaccinatedNetwork.solves_translate hv hT0) i hτ).const_sub 1)
       (by simpa using hT) (fun τ hτ hneg => by
         have hs := hvadm (T + τ) (by linarith) i
         have := mul_nonneg hA hs.2.1

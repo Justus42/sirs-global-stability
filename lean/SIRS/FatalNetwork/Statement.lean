@@ -27,6 +27,10 @@ city may change, so a state has four numbers per city. The immune are both the r
 A city without births, `μ i = 0`, is closed: nobody dies there either, and its size is always `1`. Together with
 `dA i = dY i = dZ i = 0` and `p i = 0` this is the earlier model.
 
+Not covered by `FatalTheorem` are cities in which people die from the disease, immunity is lost, and one of the following
+holds: nobody recovers from the second stage (`γ i = 0`); the susceptible are vaccinated and the immune die from the
+additional causes; the susceptible are vaccinated, and both inequalities of (B) fail.
+
 `ThresholdLaw`, "the whole threshold behaviour", is defined in `SIRS/Demography/Statement.lean`. The proof of
 `FatalTheorem` and `UnconditionalTheorem` is in `SIRS/FatalNetwork/Main.lean`, and
 `SIRS/FatalNetwork/SpecialCase.lean` derives `VaccinatedNetwork.EveryNetworkTheorem` from it.
@@ -148,7 +152,8 @@ noncomputable def diseaseFree (P : Params ι) : State ι :=
   (P.x₀, 0, 0, fun i => (P.μ i * P.p i + P.ν i * P.x₀ i) / (P.δ i + P.μ i + P.dZ i))
 
 /-- The next-generation matrix: the infections in city `i`, where `x₀ i` people are susceptible, caused by one
-newly infected person of city `j`. -/
+newly infected person of city `j`. The numbers are measured in the units of the two cities, which does not change the
+spectral radius. -/
 noncomputable def nextGen (P : Params ι) : Matrix ι ι ℝ :=
   Matrix.of fun i j => P.x₀ i * (P.WA i j / (P.α j + P.κ j + P.μ j + P.dA j)
     + P.WI i j * P.α j / ((P.α j + P.κ j + P.μ j + P.dA j) * (P.γ j + P.μ j + P.dY j)))

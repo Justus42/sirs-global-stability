@@ -7,7 +7,7 @@ public import SIRS.FatalNetwork.EndZero
 /-!
 # The inequality for one city without natural deaths, fewer immune people than at the equilibrium
 
-Section 7 of `verallgemeinerung/todesfaelle-netz/SATZ.md`, parts 7c, 7d and 7e. The notation is the one of
+Section 7 of `verallgemeinerung/todesfaelle-netz/SATZ.md`, parts 7c, 7d and 7e. The symbols are those of
 `SIRS/FatalNetwork/EndZero.lean`.
 -/
 

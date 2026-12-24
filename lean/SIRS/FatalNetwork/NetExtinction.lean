@@ -73,7 +73,7 @@ theorem no_infection (hu : Solves N.field u) (h0 : u 0 ∈ N.adm) (hI : u 0 ∉ 
         (Finset.single_le_sum (f := fun i => s.a i + q i * s.y i) (fun i _ => hterm s hs i) (Finset.mem_univ j))
     have h1 : ∀ i, (N.field s).a i + q i * (N.field s).y i
         ≤ X * (∑ j, N.WA i j * S s + ∑ j, N.WI i j * s.y j) + q i * N.α i * S s := fun i => by
-      have h2 := mul_le_mul_of_nonneg_right ((hN.coord_le hsb i).1.trans (hXi i))
+      have h2 := mul_le_mul_of_nonneg_right ((coord_le hsb i).1.trans (hXi i))
         (hN.force_nonneg (fun j => (hs j).2.1) (fun j => (hs j).2.2.1) i)
       have h3 : N.force s i ≤ ∑ j, N.WA i j * S s + ∑ j, N.WI i j * s.y j := by
         rw [← Finset.sum_add_distrib]

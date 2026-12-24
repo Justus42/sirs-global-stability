@@ -7,7 +7,7 @@ public import SIRS.FatalNetwork.EndTop
 /-!
 # The end `μ * (1 + zs) = 1 + n`: more immune people than at the equilibrium
 
-Section 8a of `verallgemeinerung/todesfaelle-netz/SATZ.md`, cases 1, 2 and 3. The notation is the one of
+Section 8a of `verallgemeinerung/todesfaelle-netz/SATZ.md`, cases 1, 2 and 3. The symbols are those of
 `SIRS/FatalNetwork/EndTop.lean`.
 -/
 

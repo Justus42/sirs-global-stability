@@ -7,7 +7,7 @@ public import SIRS.FatalNetwork.EndTopFast
 /-!
 # The end `μ * (1 + zs) = 1 + n`: slow vaccination, more immune and fewer susceptible people
 
-Section 8a of `verallgemeinerung/todesfaelle-netz/SATZ.md`, case 3. The notation is the one of
+Section 8a of `verallgemeinerung/todesfaelle-netz/SATZ.md`, case 3. The symbols are those of
 `SIRS/FatalNetwork/EndTop.lean`, and `m = (1 + n) * (ζ - 1)`, `w = 1 - s`.
 -/
 

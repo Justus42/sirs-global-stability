@@ -338,7 +338,7 @@ theorem deriv_free_closed (hu : Solves N.field u) (h0 : u 0 ∈ N.adm) {i : ι} 
   refine ⟨(hN.deriv_free hu i ht).1.congr_deriv ?_, by linarith⟩
   rw [hμ]; linear_combination N.δ i * h1 - N.δ i * h2
 
-omit [Fintype ι] in
+omit hN [Fintype ι] in
 /-- A bound for the numbers of a state in a box. -/
 theorem coord_le {M : ℝ} {s : State ι} (hs : s ∈ N.box M) (i : ι) :
     s.x i ≤ M + N.ζ i ∧ s.a i ≤ M + N.ζ i ∧ s.y i ≤ M + N.ζ i ∧ s.z i ≤ M := by
@@ -364,7 +364,7 @@ theorem tendsto_free (hu : Solves N.field u) (h0 : u 0 ∈ N.adm) (ha : ∀ i, T
       exact mul_nonneg ((hbox t ht).1 i).1
         (hN.force_nonneg (fun j => ((hbox t ht).1 j).2.1) (fun j => ((hbox t ht).1 j).2.2.1) i)
     · filter_upwards [eventually_ge_atTop 0] with t ht
-      exact mul_le_mul_of_nonneg_right (hN.coord_le (hbox t ht) i).1
+      exact mul_le_mul_of_nonneg_right (coord_le (hbox t ht) i).1
         (hN.force_nonneg (fun j => ((hbox t ht).1 j).2.1) (fun j => ((hbox t ht).1 j).2.2.1) i)
   have key : ∀ i, Tendsto (fun t => (u t).x i - N.x₀ i) atTop (𝓝 0) ∧
       Tendsto (fun t => (u t).z i - N.free.z i) atTop (𝓝 0) := fun i => by
@@ -431,7 +431,7 @@ theorem close_free {M : ℝ} (hM : 1 ≤ M) (hM' : ∀ i, N.μ i + N.dZ i * N.ζ
       refine ⟨by rw [abs_of_nonneg (hbox.1 i).2.1]; exact ha t ht i, hy i, ?_⟩
       have hF := hN.force_nonneg (fun j => (hbox.1 j).2.1) (fun j => (hbox.1 j).2.2.1) i
       rw [abs_of_nonneg (mul_nonneg (hbox.1 i).1 hF)]
-      refine mul_le_mul (hN.coord_le hbox i).1 (Finset.sum_le_sum fun j _ => ?_) hF (by linarith [hN.ζ_nonneg i])
+      refine mul_le_mul (coord_le hbox i).1 (Finset.sum_le_sum fun j _ => ?_) hF (by linarith [hN.ζ_nonneg i])
       have h1 := mul_le_mul_of_nonneg_left (ha t ht j) (hN.WA_nonneg i j)
       have h2 := mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hy j)) (hN.WI_nonneg i j)
       linarith

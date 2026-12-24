@@ -264,7 +264,7 @@ theorem eventually_base : ∃ ξ > 0, (∀ i, ξ ≤ e.x i) ∧ ∀ᶠ t in atTo
         rw [(hN.stays hu h0 ht i).2.2.2.2 h, sub_self]
       · have hq : 0 < N.μ i / (4 * N.δ i) := by positivity
         have hlim : Tendsto (fun t => size (u t) i) atTop (𝓝 1) :=
-          tendsto_of_input (g := fun _ => N.μ i) hμ (by simp) fun t ht => (hN.deriv_size hu i ht).congr_deriv (by
+          tendsto_of_input (g := fun _ => N.μ i) hμ (by simp) fun t ht => (deriv_size hu i ht).congr_deriv (by
             rw [hnd'.1, hnd'.2.1, hnd'.2.2]; ring)
         have hlim' : Tendsto (fun t => |size (u t) i - 1|) atTop (𝓝 0) := by simpa using (hlim.sub_const 1).abs
         filter_upwards [hN.eventually_z_gt hu h0 i hq, hlim'.eventually_lt_const hq] with t hz hs _

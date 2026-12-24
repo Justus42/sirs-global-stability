@@ -8,7 +8,7 @@ public import SIRS.FatalNetwork.EndTopSlow
 /-!
 # The end `μ = 1`
 
-Section 8b of `verallgemeinerung/todesfaelle-netz/SATZ.md`. The notation is the one of
+Section 8b of `verallgemeinerung/todesfaelle-netz/SATZ.md`. The symbols are those of
 `SIRS/FatalNetwork/EndTop.lean`. The number `(ζ - s) * (g - (s - 1) / s)` is multiplied by `n - zs`.
 -/
 
