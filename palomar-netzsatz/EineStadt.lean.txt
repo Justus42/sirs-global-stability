@@ -15,9 +15,10 @@ open NetworkSAIRS Matrix Set Filter Topology
 
 namespace OneCity
 
-/-- One city with the given rates. -/
+/-- One city with the given rates, no additional deaths and no vaccination of the newborn. -/
 def city (βA βI α δA δI γ ν μ : ℝ) : Rates 1 :=
-  ⟨fun _ _ => βA, fun _ _ => βI, fun _ => α, fun _ => δA, fun _ => δI, fun _ => γ, fun _ => ν, fun _ => μ⟩
+  ⟨fun _ _ => βA, fun _ _ => βI, fun _ => α, fun _ => δA, fun _ => δI, fun _ => γ, fun _ => ν, fun _ => μ,
+    fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0⟩
 
 /-- `R0` as printed in arXiv 2109.05122, Lemma 2. -/
 noncomputable def printedR0 (βA βI α δA δI γ ν μ : ℝ) : ℝ :=
@@ -52,10 +53,12 @@ theorem valid_iff : (city βA βI α δA δI γ ν μ).Valid ↔
     have a := h.βA_nonneg 0 0
     have b := h.βI_nonneg 0 0
     exact ⟨a, b, (irreducible_iff _ (add_nonneg a b)).1 h.irreducible, h.α_pos 0, h.δA_nonneg 0, h.δI_nonneg 0,
-      h.γ_nonneg 0, h.ν_nonneg 0, h.μ_nonneg 0, h.leave_I 0, h.leave_R 0⟩
+      h.γ_nonneg 0, h.ν_nonneg 0, h.μ_nonneg 0, h.leave_I 0, by simpa [city] using h.renewal 0⟩
   · rintro ⟨a, b, c, d, e, f, g, h, i, j, k⟩
     exact ⟨fun _ _ => a, fun _ _ => b, (irreducible_iff _ (add_nonneg a b)).2 c, fun _ => d, fun _ => e, fun _ => f,
-      fun _ => g, fun _ => h, fun _ => i, fun _ => j, fun _ => k⟩
+      fun _ => g, fun _ => h, fun _ => i,
+      fun _ => le_rfl, fun _ => zero_le_one, fun _ => le_rfl, fun _ => le_rfl, fun _ => le_rfl, fun _ => j,
+      fun _ => by simpa [city] using k, fun _ _ => ⟨rfl, rfl, rfl⟩⟩
 
 /-- The spectral radius of a matrix with one entry `c ≥ 0`. -/
 theorem spectralRadius_one {c : ℝ} (hc : 0 ≤ c) (M : Matrix (Fin 1) (Fin 1) ℝ) (h : M 0 0 = c) :
@@ -76,7 +79,20 @@ theorem R0_eq (h : (city βA βI α δA δI γ ν μ).Valid) :
     have h2 : 0 < α + δA + μ := by linarith
     have h3 : 0 < γ + μ + ν := by linarith
     have h4 : 0 < ν + γ + μ := by linarith
-    simp only [Rates.nextGen, Rates.S₀, city, Matrix.of_apply, printedR0]
+    have h5 : (city βA βI α δA δI γ ν μ).S₀ 0 = (γ + μ) / (γ + μ + ν) := by
+      by_cases h6 : μ = 0
+      · subst h6
+        rw [add_zero]
+        exact ite_eq_left rfl
+      · have h7 : 0 < μ := lt_of_le_of_ne i (Ne.symm h6)
+        have h8 : 0 < μ * (γ + μ + 0) + ν * (μ + 0) := by
+          linarith [mul_pos h7 k, mul_nonneg h h7.le]
+        refine (ite_eq_right h6 : _ = μ * (γ + μ + 0 - 0 * (μ + 0)) / (μ * (γ + μ + 0) + ν * (μ + 0))).trans ?_
+        rw [div_eq_div_iff h8.ne' h3.ne']
+        ring
+    have h9 : (city βA βI α δA δI γ ν μ).nextGen 0 0 = (γ + μ) / (γ + μ + ν) * (βA / (α + δA + μ + 0)
+        + βI * α / ((α + δA + μ + 0) * (δI + μ + 0))) := by rw [← h5]; rfl
+    rw [h9, printedR0, add_zero, add_zero]
     field_simp
     ring
   have h5 : 0 ≤ printedR0 βA βI α δA δI γ ν μ := by
@@ -117,15 +133,22 @@ theorem conjecture15 (hA : 0 ≤ βA) (hI : 0 ≤ βI) (hα : 0 < α) (h1 : 0 �
   have hR : 1 < (city βA βI α δA δI γ ν μ).R0 := by
     rw [R0_eq hv, ← ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 h
-  obtain ⟨-, -, s, a, i, q, he, -, hp, hs, hc⟩ := convergence _ hv hR
+  obtain ⟨-, -, s, a, i, q, he, -, hp, hcov⟩ := convergence _ hv hR
+  obtain ⟨hs, hc⟩ := hcov fun _ => Or.inl ⟨rfl, rfl, rfl⟩
+  have hsum : s 0 + a 0 + i 0 + q 0 = 1 := by
+    rcases h5.eq_or_lt with hμ | hμ
+    · exact (he.1 0).2.2.2.2 hμ.symm
+    · obtain ⟨e1, e2, e3, e4⟩ := he.2.1 0
+      simp only [Rates.dS, Rates.dA, Rates.dI, Rates.dR, city] at e1 e2 e3 e4
+      exact mul_left_cancel₀ hμ.ne' (by linear_combination -e1 - e2 - e3 - e4)
   have hf : ∀ g : Fin 1 → ℝ, (fun _ => g 0) = g := fun g => funext fun j => by rw [Subsingleton.elim j 0]
   obtain ⟨p1, -, p2, p3, p4⟩ := hp 0
-  refine ⟨s 0, a 0, i 0, q 0, p1, p2, p3, p4, (he.1 0).2.2.2.2, by rwa [hf, hf, hf, hf], ?_⟩
+  refine ⟨s 0, a 0, i 0, q 0, p1, p2, p3, fun h => p4 (Or.inr h), hsum, by rwa [hf, hf, hf, hf], ?_⟩
   intro S A I R hu k1 k2 k3 k4 k5 k6
   obtain ⟨c1, c2, c3, c4⟩ := hc (fun t _ => S t) (fun t _ => A t) (fun t _ => I t) (fun t _ => R t)
     (fun t ht j => by
       simpa [Rates.dS, Rates.dA, Rates.dI, Rates.dR, Rates.force, city] using hu t ht)
-    (fun _ => ⟨k1, k2, k3, k4, k5⟩) ⟨0, k6.imp id fun k => ⟨k.1, 0, k.2⟩⟩
+    (fun _ => ⟨k1, k2, k3, k4, fun _ => k5⟩) ⟨0, k6.imp id fun k => ⟨k.1, 0, k.2⟩⟩
   exact ⟨tendsto_pi_nhds.1 c1 0, tendsto_pi_nhds.1 c2 0, tendsto_pi_nhds.1 c3 0, tendsto_pi_nhds.1 c4 0⟩
 
 end OneCity
