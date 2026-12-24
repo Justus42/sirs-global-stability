@@ -5,7 +5,7 @@ print('Theorem 2 read with the plain R = beta/gamma instead of rho = beta/(gamma
 for T in (20, 52):
     d = 1/T
     def ok(R, k): m = d/k; r = R/(1 + m); mu = 1/k; return (r - 1 - mu)*abs(r - 1 - mu) - 1.1*mu*(r + mu)
-    print(f'  immunity {T}: needed stay (in immunity durations)', {R: round(brentq(lambda k: ok(R, k), .3, 500), 2) for R in (1.5, 2, 3, 4.5)},
+    print(f'  immunity {T}: needed stay (in immunity durations)', {R: round(brentq(lambda k: ok(R, k), .3, 500), 2) for R in (1.5, 2, 3, 4, 4.5)},
           '| smallest R for stay = immunity:', round(brentq(lambda R: ok(R, 1), 2.5, 9), 3))
 print('Examples rebuilt from the rounded table in SATZ.md (beta and stays as printed), equilibrium by Newton:')
 ring = lambda m: np.array([[-m[i] if i == j else m[i] if j == (i - 1) % 3 else 0. for j in range(3)] for i in range(3)])
