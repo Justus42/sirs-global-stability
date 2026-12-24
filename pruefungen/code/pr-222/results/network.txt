@@ -1,0 +1,2 @@
+mixtures: 1200 networks with 1-6 cities, not settled: 0, largest eigenvalue real part -2.28e-02, largest relative distance 8.5e-07
+control, three stages: y max/min at the end = 21.862 (must stay well above 1)

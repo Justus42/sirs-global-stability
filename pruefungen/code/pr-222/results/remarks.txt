@@ -1,0 +1,11 @@
+1) alpha=.7, c=.3, u=.5: P(0)=1.000, integral 1.42857 (1/alpha=1.42857), largest step of P -8.54e-13 (<0: decreasing), min Re P^ 8.38e-06
+   loss risk at t=0.25, 0.52, 0.95: 1.0000, 0.5102, 0.5954 (falls, then rises: not log-convex)
+2) two-step kernel N=2 (T=1): min Re P^ = 2.50e-05
+2) two-step kernel N=4 (T=1): min Re P^ = 3.99e-08
+2) two-step kernel N=6 (T=1): min Re P^ = -6.75e-04
+2) two-step kernel N=8 (T=1): min Re P^ = -2.57e-03
+2) two-step kernel N=20 (T=1): min Re P^ = -1.55e-02
+   simulated N=4, y max/min at the end for T=10,20,40,100,300: ['1', '1', '1', '1', '1']
+   simulated N=30, y max/min at the end for T=10,20,40,100,300: ['1', '1', '1', '895', '1.035e+10']
+3) infected share at the end: class drawn anew 0.02516, fixed groups 0.10697; share of recoveries in the slow class: 0.500 versus 0.086
+   fixed groups written as two "cities" with one class each, W_kl = beta p_l: 0.10697 (same as fixed groups)

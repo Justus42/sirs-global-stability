@@ -1,0 +1,9 @@
+section 8, min Re P^(iw):
+  certain .1 + exp(1): -1.2418e-03 at w=25.180, unstable for gamma > 805
+  certain .01 + exp(1): -1.2790e-05 at w=246.479, unstable for gamma > 78185
+  three stages: -9.2593e-03 at w=2.236, unstable for gamma > 108
+  two stages 1,1: constant 0.50000000, expected 0.50000000
+  two stages 1,5: constant 2.50000000, expected 2.50000000
+section 7:
+  400 violating curves (certain phase, 3-8 stages, fixed durations), 2-4 cities: worst residual one city 1.1e-11, no unstable network found: 0, weakest coupling needed 1e-03
+  three-stage example, leading real part: {0.001: 0.00206, 0.01: 0.00198, 0.1: -0.00585}

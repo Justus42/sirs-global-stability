@@ -1,0 +1,5 @@
+a) identity: 0 | R_y: 0 | convexity: 0
+b) 300 mixtures: min rho_j 2.91e-29, min sigma_j 9.89e-23, worst reconstruction error 1.68e-59
+c) 4227 courses: identity error 3.6e-06, min (4.1) 8.67e-12, min (1) 4.32e-12, min N/m 1.0013, violations 4.1: 0, 4.4: 0
+d) three stages, F=beta*y^(1-2e-5): (E F - m E[F/y])/E F = -5.247e-05, y max/min = 293.6248
+d) mixture, F=beta*y^(1-2e-5): (E F - m E[F/y])/E F = 4.314e-16, y max/min = 1.0000
