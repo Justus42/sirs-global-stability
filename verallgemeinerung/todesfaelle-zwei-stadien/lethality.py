@@ -27,12 +27,15 @@ def value(q, p):
 def one(args):
     p, L, M = args
     box = [(-12, 0), (-9, -np.log(M)), (-np.log(L), 4), (-14, 2), (-7, 7), (-9, 9)]
-    r = min((differential_evolution(value, box, args=(p,), seed=s, popsize=12, maxiter=120, tol=1e-9) for s in (1, 2, 3)),
-            key=lambda r: r.fun)
+    few = box[:5] + [(-9, -2)]  # few reach the second stage; without it the search often stops at the trivial limit 1
+    runs = [differential_evolution(value, B, args=(p,), seed=s, popsize=15, maxiter=200, tol=1e-9)
+            for B, s in ((box, 1), (few, 2), (few, 3))]
+    r = min(runs, key=lambda r: r.fun)
     return p, L, M, -r.fun, city(p, r.x)
 
 
 if __name__ == "__main__":
     with Pool() as pool:
-        for p, L, M, v, (c, F) in pool.imap(one, [(p, L, M) for M in (1, 10) for L in (10, 100, 1000) for p in (0.02, 0.1, 0.5, 0.97)]):
+        for p, L, M, v, (c, F) in pool.imap(one, [(p, L, M) for M in (1, 10) for L in (10, 100, 1000)
+                                               for p in (0.005, 0.02, 0.1, 0.2, 0.5, 0.7, 0.97)]):
             print(f"p {p}, second stage <= {L}, immunity >= {M}: largest response of y/N {v:.6f}", {k: float(f"{x:.3g}") for k, x in c.items()}, f"F {F:.3g}")

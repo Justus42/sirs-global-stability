@@ -1,5 +1,5 @@
 #!/bin/sh
-# about 5 minutes on 4 cores; needs numpy, scipy, sympy
+# about 7 minutes on 4 cores; needs numpy, scipy, sympy
 set -e
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -13,3 +13,4 @@ python3 -W ignore network.py 2000 > results/network.txt
 python3 examples.py > results/examples.txt
 python3 realistic.py > results/realistic.txt
 python3 lethality.py > results/lethality.txt
+python3 after_review.py > results/after_review.txt

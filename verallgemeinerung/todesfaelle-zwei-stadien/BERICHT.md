@@ -1,6 +1,6 @@
 # Netzsatz mit Todesfällen durch die Krankheit: Erkundung
 
-Stand 24.12.2026, Claude Opus 5.6. **Kein Satz, sondern eine Erkundung.** Kein Mathematiker und keine zweite Sitzung hat das gelesen. Die kurzen Handbeweise in Abschnitt 4 sind **behauptet**. Alles Gerechnete außer `phase.py` ist Gleitkomma, also Hinweis und kein Beleg. Neuheit: nicht behauptet, die Suche war begrenzt.
+Stand 24.12.2026, Claude Opus 5.6. **Kein Satz, sondern eine Erkundung.** Kein Mathematiker hat das gelesen. Eine andere Sitzung desselben Modells hat den Stand `7dbb044` geprüft (`pruefungen/pr-184.md`, Pull Request 187), ihre Befunde sind hier nachgerechnet und eingearbeitet (Abschnitt 11). Die kurzen Handbeweise in Abschnitt 4 sind **behauptet**. Alles Gerechnete außer `phase.py` ist Gleitkomma, also Hinweis und kein Beleg. Neuheit: nicht behauptet, die Suche war begrenzt.
 
 ## 1. Antwort
 
@@ -10,10 +10,10 @@ Stand 24.12.2026, Claude Opus 5.6. **Kein Satz, sondern eine Erkundung.** Kein M
 |---|---|---|
 | **I. Fester Zustrom, Ansteckung nach Anzahl** (Hauptfassung) | **Ja, ohne Bedingung** (behauptet, Abschnitt 4) | **Sieht nach Ja aus**, wenn Empfängliche nicht häufiger sterben als die anderen Gruppen. Kein Gegenbeispiel gefunden, **Beweis fehlt** |
 | **C. Fester Zustrom, Ansteckung nach Anteil** | **Nein, nicht immer.** Ring aus gleichen Städten mit dauerhafter Welle (Zahlenbeispiel) | Nein, nicht immer |
-| **B. Geburten nach Bevölkerung, Ansteckung nach Anteil** | **Nicht immer eindeutig.** Schon eine Stadt kann zwei Gleichgewichte mit Infektion haben, obwohl R0 < 1 ist | Nein, nicht immer |
+| **B. Geburten nach Bevölkerung, Ansteckung nach Anteil** | **Nein, nicht immer.** Zwei gleiche Städte können auseinanderlaufen. Schon eine Stadt kann zwei Gleichgewichte mit Infektion haben, obwohl R0 < 1 ist | Nein, nicht immer |
 
-- **C und B scheitern in den Suchläufen nur, wenn schon im ersten Stadium Menschen sterben.** Sterben nur Menschen im zweiten Stadium, fand sich nichts, was stört, mit einer einzigen Ausnahme unter 20.000 Städten in B. Das ist der übliche Fall „erst ohne Symptome, dann krank“.
-- **Mit realistischen Sterberaten** (COVID-19, Cholera, typhusähnlich) blieb alles stabil, in allen drei Fassungen. Todesfälle ändern dort die Zahlen (Größe der Bevölkerung, Abstand und Dämpfung der Wellen), nicht das Einpendeln.
+- **Sterben Menschen nur im zweiten Stadium** (der übliche Fall „erst ohne Symptome, dann krank“), fand sich in C nichts, was stört. In B reicht das nicht: Zwei gleiche Städte können in einem ungleichen Zustand landen (Abschnitt 6), allerdings bei extremen Raten.
+- **Mit realistischen Sterberaten** (COVID-19, Cholera, typhusähnlich) blieb alles stabil, in allen drei Fassungen. Todesfälle ändern dort nicht, **ob** es sich einpendelt, wohl aber, **wie lange** es dauert: in Fassung I je nach Beispiel gut 20 bis 90 Jahre länger, weil die Bevölkerung langsam auf ihre neue Größe schrumpft (Abschnitt 7).
 - **Anders als bei einem Stadium:** Für SIRS steht im Repo auch Fassung C ohne Bedingung (`todesfaelle-anteil/SATZ.md`). Mit zwei Stadien gilt das nicht mehr.
 
 **Empfehlung (Abschnitt 8):** Kein eigenes großes Vorhaben. Die lokale Aussage in Fassung I ist kurz und könnte den Netzsatz ergänzen. Der volle Satz ist ein lohnendes, aber unsicheres Beweisziel, praktisch ändert er wenig.
@@ -65,7 +65,9 @@ Beim Netzsatz ist die Stadtgröße fest. Mit Todesfällen muss man festlegen, wo
 
 ## 4. Was sich in Fassung I kurz beweisen lässt (behauptet)
 
-**Aussage L.** Alle vier Gruppen dürfen beliebige positive Sterberaten haben, in jeder Stadt andere. Das Netz sei unzerlegbar und R0 > 1. Dann gibt es genau ein Gleichgewicht mit Infektion, und es ist stabil gegen kleine Störungen.
+**Aussage L.** In jeder Stadt seien Λ > 0, α > 0 und γ, κ, δ, ν ≥ 0. Alle vier Gruppen dürfen beliebige positive Sterberaten haben, in jeder Stadt andere. WA + WI sei unzerlegbar und R0 > 1. Dann gibt es genau ein Gleichgewicht mit Infektion, und es ist stabil gegen kleine Störungen, das heißt: Alle Eigenwerte der Linearisierung haben negativen Realteil.
+
+*R0* ist der Spektralradius der Matrix X_i (WA_ij/r_j + WI_ij α_j/(r_j ρ_j)) mit X_i = Λ_i e_i/((μ_i + ν_i)e_i − δ_i ν_i), dem Wert von x_i ohne Infektion. μ_i ist darin die Sterberate der Empfänglichen, r, ρ und e enthalten die Sterberate der jeweiligen Gruppe.
 
 *Bezeichnungen.* G(λ) = N/(R·D) mit R = (λ + r)(λ + ρ), N = (λ + e)R − δ(κ(λ + ρ) + αγ), D = (λ + μ + ν)(λ + e) − δν. G beschreibt, wie x auf J antwortet.
 
@@ -78,7 +80,9 @@ Beim Netzsatz ist die Stadtgröße fest. Mit Todesfällen muss man festlegen, wo
 3. Also ist |λ + r + FP| > r und damit |â| < |f̂|, sobald f̂ ≠ 0 ist. Außerdem ist |ŷ| = |ρ/(λ + ρ)|·|â| ≤ |â|.
 4. f̂ einer Stadt ist ein gewichtetes Mittel der â und ŷ aller Städte. In der Stadt mit dem größten |f̂| ist das ein Widerspruch, außer alle f̂ sind null. Dann sind auch â, ŷ und wegen D(λ) ≠ 0 auch x̂, ẑ null. ∎
 
-**Aussage A.** Ist η = 0 (Immune sterben nicht zusätzlich) und R0 ≤ 1, dann stirbt die Infektion aus. Grund: N' ≤ Λ − μN, also N ≤ Λ/μ und dann x ≤ Λ(μ + δ)/(μ(μ + ν + δ)) = x-Wert ohne Infektion, jeweils im Grenzwert. Damit fällt die übliche gewichtete Summe der Infizierten, bei R0 = 1 mit LaSalle. Für η > 0 greift diese Abschätzung nicht.
+**Aussage A.** Ist η = 0 (Immune sterben nicht zusätzlich) und R0 ≤ 1, dann stirbt die Infektion aus. Grund: N' ≤ Λ − μN, also N ≤ Λ/μ und dann x ≤ Λ(μ + δ)/(μ(μ + ν + δ)) = x-Wert ohne Infektion, jeweils im Grenzwert. Bei R0 < 1 fällt damit die übliche gewichtete Summe V der Infizierten (Gewichte aus dem positiven Links-Eigenvektor) auf Dauer gegen null.
+*R0 = 1* (Schritt vom Prüfer ergänzt): Auf der ω-Grenzmenge laufen Lösungen für alle Zeiten vor und zurück und bleiben beschränkt. Dort gilt x ≤ X immer, nicht nur im Grenzwert, und V steigt nicht. V' = 0 verlangt (X_i − x_i)f_i = 0 in jeder Stadt. Ist x_i = X_i, dann ist das ein Höchstwert, also 0 = x_i' ≤ −J_i und damit f_i = 0. V' = 0 heißt also f = 0 überall. Läuft man auf einer solchen Lösung in der Zeit zurück, wird V konstant, dort ist f ≡ 0, und a und y müssen null sein, weil sie sonst rückwärts unbeschränkt wären. V beginnt also bei null, steigt nicht und ist nie negativ, folglich V ≡ 0. ∎
+Für η > 0 greift die Abschätzung von x nur ohne Impfung (ν = 0), dann ist X = Λ/μ.
 
 **Aussage 0.** Bei lebenslanger Immunität (δ = 0) wirkt z nicht zurück. Dann trägt die klassische Funktion mit x − x* ln x, a − a* ln a und y − y* ln y für alle Todesraten. Das ist vermutlich seit Langem bekannt.
 
@@ -102,7 +106,8 @@ Die Methode des Netzsatzes braucht je Stadt eine Funktion, die höchstens so sch
 
 ## 6. Was in den Fassungen mit Anteilen schiefgeht
 
-**Fassung C, dauerhafte Welle** (`examples.py`). Einbahn-Ring aus gleichen Städten, nur das zweite Stadium steckt an. Raten: μ = 0,05, δ = 30, α = 0,02, κ = 0,1, γ = 9, d_a = 30, d_y = 0,5, ν = 0. Das Gleichgewicht ist ab 10 Städten instabil. Bei 60 Städten schwankt y auf Dauer zwischen dem 0,31-Fachen und dem 3,73-Fachen des Gleichgewichts. Im ersten Stadium sterben dabei über 99 %.
+**Fassung C, dauerhafte Welle** (`examples.py`). Einbahn-Ring aus gleichen Städten, nur das zweite Stadium steckt an. Raten: μ = 0,05, δ = 30, α = 0,02, κ = 0,1, γ = 9, d_a = 30, d_y = 0,5, ν = 0. Das Gleichgewicht ist ab 10 Städten instabil. Bei 60 Städten schwankt y nach einer kleinen Störung auf Dauer zwischen dem 0,31-Fachen und dem 3,73-Fachen des Gleichgewichts. Startet man mit einem Ausbruch in einer Stadt, bleibt eine **andere** Welle, zwischen 0,36 und 6,16 (`after_review.py`).
+*Wie unrealistisch das ist:* Im ersten Stadium sterben 99,4 %. Nur 0,07 % der Infizierten erreichen das zweite, und jeder von ihnen müsste rund **1.600 Menschen** anstecken, damit R0 = 1,08 herauskommt.
 
 **Fassung B, zwei Gleichgewichte unter der Schwelle** (`examples.py`). Eine Stadt, nur das zweite Stadium steckt an, μ = 0,02, Geburtenrate 0,05, δ = 20, α = 0,2, γ = 0,05, d_a = 20, sonst 0. Bei der Schwellenzahl 0,52 stirbt die Infektion aus, wenn sie klein startet. Startet sie etwas größer, bleibt sie: Am Ende sind 97 % im zweiten Stadium, und die Bevölkerung schrumpft.
 *Warum:* Sterben viele, schrumpft die Bevölkerung, und der Anteil der lange Ansteckenden wächst von selbst.
@@ -114,6 +119,9 @@ Die Methode des Netzsatzes braucht je Stadt eine Funktion, die höchstens so sch
 
 Das Vorzeichen stimmt in 2994 von 3000 Zufallsstädten mit der Rechnung überein, die übrigen 6 liegen auf 10⁻⁶ genau an der Grenze.
 
+**Fassung B, zwei gleiche Städte laufen auseinander, Tod nur im zweiten Stadium** (vom Prüfer gefunden, in `after_review.py` mit zwei Lösern nachgerechnet). Nur das erste Stadium steckt an, und jede Stadt nur die andere. Raten: μ = 0,0371, Geburtenrate 0,0811, δ = 32,9, α = 50,4, κ = 0,0219, γ = 0,0744, d_y = 9,63, ν = 0. Schwellenzahl 3,62. Der gemeinsame Zustand ist instabil. Nach einer Störung von 0,1 % enden die Städte bei 40 % und 15 % Empfänglichen.
+Auch diese Raten sind extrem: Das zweite Stadium dauert rund fünfmal so lang wie das erste, und fast alle sterben darin. Es ist die eine Stadt mit Antwort über 1, die in der Tabelle unten bei „nur im zweiten“ steht.
+
 **Wie extrem muss es sein?**
 
 - 20.000 Städte je Fall (`shares.py`), Raten über dreieinhalb Zehnerpotenzen. Gezählt: Antwort auf den Druck größer als 1.
@@ -123,22 +131,31 @@ Das Vorzeichen stimmt in 2994 von 3000 Zufallsstädten mit der Rechnung überein
 | C | 0 | 0 | 273 | 226 |
 | B | 0 | 1 | 1336 | 1950 |
 
-- `lethality.py` (Fassung C): Dauert das zweite Stadium höchstens zehnmal so lang wie das erste und die Immunität mindestens zehnmal so lang, war unter den geprüften Werten (2, 10, 50 und 97 % Tod im ersten Stadium) nur 97 % schlimm genug. Dauert das zweite Stadium hundertmal so lang, reichten 50 %. Bei tausendmal so langem zweitem Stadium wurde die Grenze schon bei 2 % knapp überschritten (1,005).
+- `lethality.py` (Fassung C), Immunität mindestens zehnmal so lang wie das erste Stadium. Geprüft sind 0,5, 2, 10, 20, 50, 70 und 97 % Tod im ersten Stadium. Die Suche findet nicht immer das Maximum, **es könnten also auch mildere Raten reichen**:
+
+| zweites Stadium höchstens | noch nichts gefunden bei | kleinster geprüfter Wert über 1 |
+|---|---|---|
+| 10-mal so lang wie das erste | 50 % | **70 %** (1,009) |
+| 100-mal | 10 % | **20 %** (1,013) |
+| 1000-mal | 2 % | **10 %** (1,082). Der Prüfer fand schon bei 2 % 1,007 |
+
 - Heikel ist also das Muster **„tödliche akute Krankheit, danach wenige sehr lange ansteckende Dauerausscheider, die fast alle Ansteckungen verursachen“**. Beispiel in B: 15 % Tod, 3 % Dauerausscheider auf Lebenszeit, Immunität ein Jahr, alle Ansteckungen durch sie: Infektion möglich ab Schwellenzahl 0,67. Verursachen sie nur 30 % der Ansteckungen, hält die Immunität zehn Jahre oder sterben nur 1 %, verschwindet der Effekt.
 
 ## 7. Realistische Sterberaten
 
 Sterberisiken aus den Quellen, **alles andere von mir gesetzt** (Dauern, Anteil der Kranken, Immunität ein Jahr, Impfrate 0,1 im Jahr, Lebenserwartung 70 Jahre) und an nichts angepasst. Eine Stadt, R0 = 3, Fassung I, ohne Jahreszeiten (`realistic.py`, dort auch R0 = 1,5 und 10).
 
-| Beispiel | Sterberisiko | Quelle | Bevölkerung gegenüber „ohne Krankheit“ | Wellenabstand, in Klammern ohne Todesfälle | Abklingzeit, ebenso | größte Antwort in I, C, B |
-|---|---|---|---|---|---|---|
-| COVID-19, Mittel vor der Impfung | 0,31 % der Infizierten | [COVID-19 Forecasting Team 2022](https://doi.org/10.1016/S0140-6736(21)02867-1) | 88 % | 0,70 (0,64) Jahre | 0,72 (0,63) Jahre | 0,965 |
-| COVID-19, 90 Jahre alt | 20,3 % der Infizierten | dieselbe | 37 % | 2,53 (0,64) | 1,91 (0,63) | 0,993 |
-| Cholera, behandelt | 1 % der Kranken | [Clemens u. a. 2017](https://doi.org/10.1016/S0140-6736(17)30559-7): „much less than 1%“ | 90 % | 0,57 (0,53) | 0,62 (0,56) | 0,978 |
-| Cholera, unbehandelt | 50 % der Kranken | dieselbe: „more than 50%“ | 39 % | 1,65 (0,53) | 1,61 (0,56) | 0,994 |
-| typhusähnlich, 3 % Dauerausscheider | 2,5 % im ersten Stadium | [Pieters u. a. 2018](https://doi.org/10.1093/cid/ciy190) | 71 % | keine Wellen | 37 (70) Jahre | 0,927 |
+| Beispiel | Sterberisiko | Quelle | Bevölkerung gegenüber „ohne Krankheit“ | Wellenabstand, in Klammern ohne Todesfälle | Abklingzeit der Schwingung, ebenso | langsamster Teil, Abklingzeit | Infizierte bleiben innerhalb von 5 % des Endwerts nach, ebenso | größte Antwort in I, C, B |
+|---|---|---|---|---|---|---|---|---|
+| COVID-19, Median der Länder am 1.1.2021 (Mitte April 2020: 0,466 %) | 0,314 % der Infizierten | [COVID-19 Forecasting Team 2022](https://doi.org/10.1016/S0140-6736(21)02867-1) | 88 % | 0,70 (0,64) Jahre | 0,72 (0,63) Jahre | **57,6 Jahre** | **87** (3) Jahre | 0,965 |
+| COVID-19, 90 Jahre alt | 20,3 % der Infizierten | dieselbe (Berichtigung zur Arbeit nicht gelesen) | 37 % | 2,53 (0,64) | 1,91 (0,63) | 4,6 | 25 (3) | 0,993 |
+| Cholera, behandelt | 1 % der Kranken | [Clemens u. a. 2017](https://doi.org/10.1016/S0140-6736(17)30559-7): „much less than 1%“. Die 1 % liegen also **über** der Quelle | 90 % | 0,57 (0,53) | 0,62 (0,56) | **59,7** | **78** (3) | 0,978 |
+| Cholera, unbehandelt | 50 % der Kranken | dieselbe: „more than 50%“ | 39 % | 1,65 (0,53) | 1,61 (0,56) | 7,2 | 36 (3) | 0,994 |
+| typhusähnlich, 3 % Dauerausscheider | 2,5 % im ersten Stadium | [Pieters u. a. 2018](https://doi.org/10.1093/cid/ciy190) | 71 % | keine Wellen | keine Schwingung | 36,9 Jahre | 127 (36) Jahre | 0,927 |
 
-Alle Werte liegen unter 1, dann ist nach dem Argument aus Abschnitt 4 kein Netz aus solchen Städten bei diesem Ansteckungsdruck instabil. In B gab es bei diesen Raten auch keine Infektion unter der Schwelle. Die Quellen habe ich nur in der Zusammenfassung gelesen (über PubMed).
+Alle Werte liegen unter 1, dann ist nach dem Argument aus Abschnitt 4 kein Netz aus solchen Städten bei diesem Ansteckungsdruck instabil. In B gab es bei diesen Raten auch keine Infektion unter der Schwelle, das ist aber nur ohne Impfung gerechnet. Die Quellen habe ich nur in der Zusammenfassung gelesen (über PubMed).
+
+**Warum es so lange dauert:** Die Schwingung selbst klingt in den ersten vier Beispielen in höchstens zwei Jahren ab. Danach schrumpft die Bevölkerung weiter auf ihre neue Größe, und weil Fassung I nach Anzahl ansteckt, sinkt die Zahl der Infizierten mit. Ohne Todesfälle ist die Bevölkerungsgröße im Modell fest, dieser Teil fehlt dann. Die Zeiten bis 5 % (`after_review.py`) gelten für einen Start mit 1 % Infizierten und hängen etwas vom Start ab.
 
 **Vorsicht beim Ablesen:** Die Bevölkerungszahlen sind keine Vorhersage. Im Modell trägt jede erneute Ansteckung dasselbe Sterberisiko, und man steckt sich etwa jährlich an. Beides übertreibt die Verluste stark.
 
@@ -150,11 +167,11 @@ Alle Werte liegen unter 1, dann ist nach dem Argument aus Abschnitt 4 kein Netz 
 | **2.** „Netzsatz mit Todesfällen“: R0 > 1, Fassung I, d_a, d_y, η ≥ 0, alle Verläufe | **offen**. Die Rechnungen sprechen für die Aussage. Es braucht eine neue Funktion je Stadt, die auch von der Stadtgröße abhängt. Für ein Stadium gelang das, für zwei Stadien ohne Todesfälle war es schon aufwendig | mathematisch die stärkste Aussage, würde für eine Stadt die offene Frage bei Avram u. a. mit beantworten |
 | **3.** Gegenbeispiele in C und B streng beweisen | **gut** für B (eine Stadt, Gleichungen für Gleichgewichte), mittel für C | zeigt die Grenze, die Erscheinung in B ist aber im Grundsatz bekannt |
 
-**Meine Empfehlung:** Ziel 1 mitnehmen, wenn der Netzsatz ohnehin noch einmal angefasst wird. Ziel 2 nur, wenn du ausdrücklich ein weiteres Beweisziel willst. Für die Praxis bringt es wenig: Bei üblichen Sterberaten sagt schon die Rechnung dasselbe, und die Fassung mit Ansteckung nach Anteil, die für Menschen oft besser passt, ist im allgemeinen Fall falsch. Ein vernünftiges Ziel dort wäre „Tod nur im zweiten Stadium“. Dazu fand sich in C kein Widerspruch.
+**Meine Empfehlung:** Ziel 1 mitnehmen, wenn der Netzsatz ohnehin noch einmal angefasst wird. Ziel 2 nur, wenn du ausdrücklich ein weiteres Beweisziel willst. Für die Praxis bringt es wenig: Dass es sich bei üblichen Sterberaten einpendelt, zeigt schon die Rechnung, und die praktisch wichtigere Frage, wie lange es dauert, beantwortet der Satz nicht. Außerdem ist die Aussage bei Ansteckung nach Anteil, die für Menschen oft besser passt, im allgemeinen Fall falsch. Ein vernünftiges Ziel dort wäre Fassung **C** mit „Tod nur im zweiten Stadium“, dazu fand sich kein Widerspruch. In B ist auch das falsch.
 
 ## 9. Nachrechnen
 
-`sh run_all.sh`, etwa 5 Minuten auf 4 Kernen, Ausgaben in `results/`. Braucht numpy, scipy, sympy.
+`sh run_all.sh`, etwa 7 Minuten auf 4 Kernen, Ausgaben in `results/`. Braucht numpy, scipy, sympy.
 
 | Programm | Inhalt | Kontrolle |
 |---|---|---|
@@ -165,10 +182,21 @@ Alle Werte liegen unter 1, dann ist nach dem Argument aus Abschnitt 4 kein Netz 
 | `shares.py`, `lethality.py` | kleine Störungen in C und B | der Fall ohne Todesfälle darf nichts melden |
 | `examples.py` | die zwei Beispiele aus Abschnitt 6, Gleichungen dort neu hingeschrieben, dazu die Regel | Simulation und Eigenwerte gegen `shares.py` |
 | `realistic.py` | Abschnitt 7 | keine |
+| `after_review.py` | Dauer bis zum Einpendeln, zwei Städte in B, Einordnung des Rings, Gleichungen neu hingeschrieben | zwei Löser, dieselben Raten ohne Todesfälle |
 
 ## 10. Schwache Stellen
 
-1. Abschnitt 4 hat niemand gegengelesen. Am ehesten zu prüfen: Schritt 2 (Übergang von der Achse in die rechte Halbebene) und Aussage A bei R0 = 1.
+1. Aussage L und A hat nur eine zweite Sitzung desselben KI-Modells geprüft, Aussage 0 und die Skizze niemand.
 2. Die Suche in Abschnitt 5 schließt eine Methode aus oder nicht. Auch C ≥ 0 überall wäre noch kein Beweis des Einpendelns.
 3. Die Beispiele in Abschnitt 6 sind Gleitkommarechnung, nicht streng bewiesen. In großen Netzen mit üblichen Raten habe ich C und B nicht simuliert.
 4. Die Suche in `lethality.py` findet nicht immer das Maximum, es könnte also auch mildere Raten geben, die schon reichen.
+
+## 11. Änderungen nach der Prüfung des Stands `7dbb044`
+
+Alle Befunde habe ich nachgerechnet, keiner war falsch. Die neuen Textstellen hat noch niemand gelesen.
+
+- **Befund 1:** Die Behauptung, Todesfälle änderten das Einpendeln nicht, war beim Tempo falsch. Abschnitte 1, 7 und 8 berichtigt, zwei Spalten dazu.
+- **Befund 2:** Die „einzige Ausnahme“ in B ist ein Gegenbeispiel. Abschnitte 1, 6 und 8.
+- **Befund 3:** Die Grenzen aus `lethality.py` waren zu streng. Suche verbessert, neue Tabelle mit Vorbehalt.
+- **Befund 4:** Einordnung des Rings und die zweite Welle ergänzt.
+- **Befunde 5 bis 7 und Quellen:** Voraussetzungen von L, Beweisschritt bei R0 = 1, Hinweis auf „ohne Impfung“, genaue Angaben zu COVID-19 und Cholera.
