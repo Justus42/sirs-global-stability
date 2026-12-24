@@ -1,0 +1,4 @@
+vaccination q=.5 from the resting equilibrium, protection x0.5: y/y* after 10 years 0.998, y* / old y* 0.500
+vaccination q=.5 from the resting equilibrium, protection x1.0: y/y* after 10 years 1.000, y* / old y* 0.500
+vaccination q=.5 from the resting equilibrium, protection x5.0: y/y* after 10 years 1.429, y* / old y* 0.500
+two stages, all infected in stage two at I = I*, x = 1.001/R0: peaks / equilibrium [1.     1.0248 1.0115] days [2.000e-01 1.674e+02 3.939e+02]

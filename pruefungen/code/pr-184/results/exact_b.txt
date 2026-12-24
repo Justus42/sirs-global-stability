@@ -1,0 +1,6 @@
+D=1/1000    admissible True  threshold number exact 196490545284/198455076745 = 0.990101  above 0.52: True  shares ['0.99985', '0.00005', '0.00010', '0.00000']
+D=48/1000   admissible True  threshold number exact 11381598046/21684011985 = 0.524884  above 0.52: True  shares ['0.98835', '0.00240', '0.00923', '0.00002']
+D=49/1000   admissible True  threshold number exact 155690157452/302318065515 = 0.514988  above 0.52: False  shares ['0.98792', '0.00245', '0.00961', '0.00002']
+D=90/1000   admissible True  threshold number exact 111776/1016397 = 0.109973  above 0.52: False  shares ['0.90527', '0.00450', '0.09000', '0.00023']
+D=989/10000 admissible True  threshold number exact 9729285991282/83292222707775 = 0.116809  above 0.52: False  shares ['0.09371', '0.00494', '0.89909', '0.00225']
+D=99/1000   admissible True  threshold number exact 178681156/46127295 = 3.873653  above 0.52: True  shares ['0.00257', '0.00495', '0.99000', '0.00248']

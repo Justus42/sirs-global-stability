@@ -1,0 +1,2 @@
+starts without infectious people: 60 distance to the state without infection: 3.019806626980426e-14
+starts with infectious people: 120 size of the right-hand side at the end: 1.895983370303611e-13 distance between two ends: 3.6609604237014537e-13

@@ -1,0 +1,94 @@
+module
+
+public import SolutionNetworkSAIRS
+
+@[expose] public section
+open NetworkSAIRS Set Filter Topology
+
+/-- One city with the given rates. -/
+def city (βA βI α δA δI γ ν μ : ℝ) : Rates 1 :=
+  ⟨fun _ _ => βA, fun _ _ => βI, fun _ => α, fun _ => δA, fun _ => δI, fun _ => γ, fun _ => ν, fun _ => μ⟩
+
+/-- `R0` as printed in arXiv 2109.05122, Lemma 2. -/
+noncomputable def printed (βA βI α δA δI γ ν μ : ℝ) : ℝ :=
+  (βA + α * βI / (δI + μ)) * (γ + μ) / ((α + δA + μ) * (ν + γ + μ))
+
+theorem radius_one (M : Matrix (Fin 1) (Fin 1) ℂ) : spectralRadius ℂ M = ‖M 0 0‖₊ := by
+  have h : M = algebraMap ℂ (Matrix (Fin 1) (Fin 1) ℂ) (M 0 0) := by
+    ext i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    simp [Matrix.algebraMap_matrix_apply]
+  have h2 : spectrum ℂ M = {M 0 0} := by
+    conv_lhs => rw [h]
+    exact spectrum.scalar_eq _
+  rw [spectralRadius_eq_of_unital]
+  rw [h2]
+  simp
+  rfl
+
+variable {βA βI α δA δI γ ν μ : ℝ}
+
+/-- The printed number is the `R0` of the entry, whenever the denominators are not zero. -/
+theorem R0_city (h1 : 0 ≤ βA) (h2 : 0 ≤ βI) (h3 : 0 < α) (h4 : 0 ≤ δA) (h6 : 0 ≤ γ) (h7 : 0 ≤ ν)
+    (h8 : 0 ≤ μ) (h9 : 0 < δI + μ) :
+    (city βA βI α δA δI γ ν μ).R0 = ENNReal.ofReal (printed βA βI α δA δI γ ν μ) := by
+  have h0 : 0 ≤ printed βA βI α δA δI γ ν μ := by unfold printed; positivity
+  have h : (city βA βI α δA δI γ ν μ).nextGen 0 0 = printed βA βI α δA δI γ ν μ := by
+    have a1 : α + δA + μ ≠ 0 := by positivity
+    simp only [Rates.nextGen, Rates.S₀, city, printed, Matrix.of_apply]
+    rcases eq_or_ne (γ + μ + ν) 0 with h | h
+    · rw [h, show ν + γ + μ = 0 by linarith]; simp
+    · have : ν + γ + μ ≠ 0 := by rwa [show ν + γ + μ = γ + μ + ν by ring]
+      field_simp
+      ring
+  unfold Rates.R0
+  rw [radius_one, Matrix.map_apply, h, ENNReal.ofReal]
+  congr 1
+  ext
+  simp [abs_of_nonneg h0, Real.coe_toNNReal _ h0]
+
+/-- The assumptions of the entry follow from the printed `R0 > 1`, `α > 0`, `δI + μ > 0`, rates `≥ 0`. -/
+theorem valid_city (h1 : 0 ≤ βA) (h2 : 0 ≤ βI) (h3 : 0 < α) (h4 : 0 ≤ δA) (h5 : 0 ≤ δI) (h6 : 0 ≤ γ)
+    (h7 : 0 ≤ ν) (h8 : 0 ≤ μ) (h9 : 0 < δI + μ) (hR : 1 < printed βA βI α δA δI γ ν μ) :
+    (city βA βI α δA δI γ ν μ).Valid := by
+  have hγ : 0 < γ + μ := by
+    refine (add_nonneg h6 h8).lt_of_ne' fun h => ?_
+    simp only [printed, h, mul_zero, zero_div] at hR
+    linarith
+  have hβ : 0 < βA + βI := by
+    refine (add_nonneg h1 h2).lt_of_ne' fun h => ?_
+    have e1 : βA = 0 := by linarith
+    have e2 : βI = 0 := by linarith
+    simp only [printed, e1, e2, mul_zero, zero_div, add_zero, zero_mul] at hR
+    linarith
+  refine ⟨fun _ _ => h1, fun _ _ => h2, ?_, fun _ => h3, fun _ => h4, fun _ => h5, fun _ => h6,
+    fun _ => h7, fun _ => h8, fun _ => h9, fun _ => hγ⟩
+  have key : ∀ M : Matrix (Fin 1) (Fin 1) ℝ, (∀ i j, 0 < M i j) → M.IsIrreducible := fun M hM =>
+    (Matrix.isIrreducible_iff_exists_pow_pos fun i j => (hM i j).le).2 fun i j =>
+      ⟨1, one_pos, by rw [pow_one]; exact hM i j⟩
+  exact key _ fun _ _ => hβ
+
+/-- **Conjecture 15**, with starts on the boundary: no assumption beyond the signs and the printed `R0 > 1`. -/
+theorem one_city_settles (h1 : 0 ≤ βA) (h2 : 0 ≤ βI) (h3 : 0 < α) (h4 : 0 ≤ δA) (h5 : 0 ≤ δI)
+    (h6 : 0 ≤ γ) (h7 : 0 ≤ ν) (h8 : 0 ≤ μ) (h9 : 0 < δI + μ)
+    (hR : 1 < printed βA βI α δA δI γ ν μ) :
+    ∃ S A I R : Fin 1 → ℝ, (city βA βI α δA δI γ ν μ).Endemic S A I R ∧
+      (city βA βI α δA δI γ ν μ).Stable S A I R ∧ (city βA βI α δA δI γ ν μ).Attracts S A I R := by
+  obtain ⟨-, -, S, A, I, R, k1, -, -, k2, k3⟩ := convergence _ (valid_city h1 h2 h3 h4 h5 h6 h7 h8 h9 hR)
+    (by rw [R0_city h1 h2 h3 h4 h6 h7 h8 h9]; exact ENNReal.one_lt_ofReal.2 hR)
+  exact ⟨S, A, I, R, k1, k2, k3⟩
+
+/-- The starts: somebody in the first stage, or somebody in the second stage if it infects. -/
+theorem starts (A I : Fin 1 → ℝ) : (city βA βI α δA δI γ ν μ).Infectious A I ↔ 0 < A 0 ∨ (0 < I 0 ∧ 0 < βI) := by
+  constructor
+  · rintro ⟨i, h | ⟨h, _, h'⟩⟩ <;> rw [Subsingleton.elim i 0] at h
+    · exact Or.inl h
+    · exact Or.inr ⟨h, h'⟩
+  · rintro (h | ⟨h, h'⟩)
+    · exact ⟨0, Or.inl h⟩
+    · exact ⟨0, Or.inr ⟨h, 0, h'⟩⟩
+
+#print axioms R0_city
+#print axioms valid_city
+#print axioms one_city_settles
+#print axioms starts

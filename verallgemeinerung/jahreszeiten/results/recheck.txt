@@ -1,0 +1,70 @@
+starts per period in years (0 = none up to 24)
+1. influenza-like, 4.8 days, 5 years, R0 = 2, +-10 %, by vaccination share of the eradicating rate
+   0.6: {1: 48}
+   0.65: {1: 48}
+   0.7: {1: 22, 3: 20, 12: 6}
+   0.75: {1: 42, 12: 6}
+   0.8: {1: 48}
+   0.85: {1: 48}
+   0.9: {1: 48}
+   0.95: {1: 48}
+2. start dependence below T0 = 1.75: days, years, R0, season
+   (4.09, 1.593, 2.207, 0.3): {0: 23, 3: 23, 6: 2}
+   (4.8, 3.5, 2, 0.05): {1: 39, 2: 9}
+   (4.8, 5, 2, 0.03): {1: 28, 2: 20}
+   (4.8, 10, 3, 0.03): {1: 20, 2: 28}
+3. two different cities, 48 % from the other one, +-30 %
+   alone: {1: 48} {1: 48}
+   coupled: {2: 48}
+4. main example (4.8 days, 10 years, R0 = 1.3) by season
+   +-3 %: {1: 96}
+   +-4 %: {1: 90, 6: 3, 7: 3}
+   +-5 %: {1: 86, 5: 10}
+   +-6 %: {1: 83, 5: 13}
+   +-7 %: {1: 87, 10: 9}
+   +-8 %: {1: 96}
+   +-10 %: {1: 96}
+   +-12 %: {1: 96}
+   +-14 %: {1: 96}
+   +-16 %: {1: 96}
+   +-18 %: {1: 96}
+   +-20 %: {1: 73, 4: 23}
+5. RSV-like, R0 = 1.2 and 2.1: smallest season in steps of 2 % with other than yearly rhythms (up to 50 %)
+   R0 1.2, 4.5 days, 0.5 years: 0.16
+   R0 1.2, 4.5 days, 0.75 years: 0.1
+   R0 1.2, 4.5 days, 1 years: 0.06
+   R0 1.2, 7.5 days, 0.5 years: 0.2
+   R0 1.2, 7.5 days, 0.75 years: 0.12
+   R0 1.2, 7.5 days, 1 years: 0.1
+   R0 1.2, 10 days, 0.5 years: 0.28
+   R0 1.2, 10 days, 0.75 years: 0.2
+   R0 1.2, 10 days, 1 years: 0.26
+   R0 2.1, 4.5 days, 0.5 years: None
+   R0 2.1, 4.5 days, 0.75 years: None
+   R0 2.1, 4.5 days, 1 years: None
+   R0 2.1, 7.5 days, 0.5 years: None
+   R0 2.1, 7.5 days, 0.75 years: None
+   R0 2.1, 7.5 days, 1 years: None
+   R0 2.1, 10 days, 0.5 years: None
+   R0 2.1, 10 days, 0.75 years: None
+   R0 2.1, 10 days, 1 years: None
+6. cases without multi-year rhythm up to 50 %: seasons 60 ... 100 %, 32 starts
+   (7, 0.75, 3): [1]
+   (7, 0.75, 5): [1]
+   (7, 0.75, 8.2): [1]
+   (7, 1.5, 3): [1]
+   (7, 1.5, 5): [1]
+   (7, 1.5, 8.2): [1]
+   (7, 3.2, 5): [1]
+   (7, 3.2, 8.2): [1]
+   (10, 0.5, 1.5): [1]
+   (10, 0.5, 3): [1]
+   (10, 0.5, 5): [1]
+   (10, 1, 3): [1]
+   (10, 1, 5): [1]
+   (7, 0.75, 2): [1]
+   (7, 0.75, 3): [1]
+   (7, 1, 3): [1]
+7. two equal cities near the five-year rhythm (1 % apart), +-5 %, 16 starts
+   share from elsewhere 0.001: {5: 16}
+   share from elsewhere 0.0001: {5: 14, 1: 2}
