@@ -1,0 +1,36 @@
+E h(D) = 1.5 h(0): Re P^ < 0 for 0 of 2000 curves, below the proven bound (2-K) h0/(w^2+h0^2): 0, smallest (w^2+h0^2) Re P^/h0 = 0.5000
+E h(D) = 2.0 h(0): Re P^ < 0 for 0 of 2000 curves, below the proven bound (2-K) h0/(w^2+h0^2): 0, smallest (w^2+h0^2) Re P^/h0 = 0.0000
+E h(D) = 2.1 h(0): Re P^ < 0 for 1762 of 2000 curves, below the proven bound (2-K) h0/(w^2+h0^2): 0, smallest (w^2+h0^2) Re P^/h0 = -0.1000
+E h(D) = 2.5 h(0): Re P^ < 0 for 1979 of 2000 curves, below the proven bound (2-K) h0/(w^2+h0^2): 0, smallest (w^2+h0^2) Re P^/h0 = -0.5000
+E h(D) = 4 h(0): Re P^ < 0 for 1999 of 2000 curves, below the proven bound (2-K) h0/(w^2+h0^2): 0, smallest (w^2+h0^2) Re P^/h0 = -2.0000
+single jump, E h(D) = 2.02 h(0): 497 negative of 500
+
+threshold of gamma*T (T mean duration = 1), cv = standard deviation / mean of the duration
+  gamma, shape 2: cv 0.71, min Re P^/T 0.00040, threshold none
+  gamma, shape 2.5: cv 0.63, min Re P^/T -0.00050, threshold 2005.9
+  gamma, shape 3: cv 0.58, min Re P^/T -0.00309, threshold 324.0
+  gamma, shape 4: cv 0.50, min Re P^/T -0.01318, threshold 75.9
+  gamma, shape 5: cv 0.45, min Re P^/T -0.02577, threshold 38.8
+  gamma, shape 6: cv 0.41, min Re P^/T -0.03840, threshold 26.0
+  gamma, shape 10: cv 0.32, min Re P^/T -0.07926, threshold 12.6
+  gamma, shape 20: cv 0.22, min Re P^/T -0.13167, threshold 7.6
+  Weibull, shape 2: cv 0.52, min Re P^/T -0.00000, threshold none
+  Weibull, shape 2.5: cv 0.43, min Re P^/T -0.02644, threshold 37.8
+  Weibull, shape 3: cv 0.36, min Re P^/T -0.05692, threshold 17.6
+  Weibull, shape 4: cv 0.28, min Re P^/T -0.10331, threshold 9.7
+  certain for 0.1 of the mean, then constant risk: cv 0.90, min Re P^/T -0.00137, threshold 727.4
+  certain for 0.25 of the mean, then constant risk: cv 0.75, min Re P^/T -0.00961, threshold 104.1
+  certain for 0.5 of the mean, then constant risk: cv 0.50, min Re P^/T -0.04727, threshold 21.2
+  certain for 0.75 of the mean, then constant risk: cv 0.25, min Re P^/T -0.13104, threshold 7.6
+  risk jumps 3-fold at half loss, E h(D)/h0 = 2.0: cv 0.68, min Re P^/T 0.00000, threshold none
+  risk jumps 5-fold at half loss, E h(D)/h0 = 3.0: cv 0.59, min Re P^/T -0.02596, threshold 38.5
+  risk jumps 10-fold at half loss, E h(D)/h0 = 5.5: cv 0.53, min Re P^/T -0.06487, threshold 15.4
+  risk jumps 30-fold at half loss, E h(D)/h0 = 15.5: cv 0.49, min Re P^/T -0.09309, threshold 10.7
+  fixed duration: cv 0.00, threshold 4.6 (immunstufen/SATZ.md)
+
+smallest constant extra risk e that makes Re P^ >= 0, as share of all losses caused by it
+  gamma, shape 3: e = 0.146/T, share 0.13
+  gamma, shape 4: e = 0.309/T, share 0.26
+  gamma, shape 6: e = 0.546/T, share 0.41
+  gamma, shape 10: e = 0.805/T, share 0.54
+  gamma, shape 20: e = 1.051/T, share 0.64

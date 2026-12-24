@@ -1,0 +1,5 @@
+states3 seed 1: 40 networks, largest gamma*T 625.8 to 1500, lowest y 6e-291; swing > 1e-3 in the last tenth: 36, of these not shrinking: 29; the others: swing <= 3.7e-04, distance from equilibrium <= 5.8e-05
+   network 0: 3 cities, R0 1.16, gamma*T 1222, swings [1. 1. 1.]
+   network 1: 3 cities, R0 1.10, gamma*T 1030, swings [1. 1. 1.]
+   network 2: 2 cities, R0 1.13, gamma*T 1261, swings [1. 1. 1.]
+   network 3: 1 cities, R0 1.11, gamma*T 1027, swings [1. 1. 1.]

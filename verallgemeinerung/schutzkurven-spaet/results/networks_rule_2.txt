@@ -1,0 +1,2 @@
+rule seed 2: 400 networks, largest gamma*T 1.7 to 281, lowest y 6e-46; swing > 1e-3 in the last tenth: 1, of these not shrinking: 0; the others: swing <= 1.3e-04, distance from equilibrium <= 3.3e-03
+   network 397: 1 cities, R0 1.11, gamma*T 159, swings [0.1082 0.0687 0.0408]

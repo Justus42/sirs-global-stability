@@ -1,0 +1,1 @@
+E h(D) = 2.0 h(0), seed 2: 200 curves, violated for 0, smallest (Q(f)-Q(y))/Q(y) = 4.81e-07, deepest wave found max/min = e^58
