@@ -1,0 +1,8 @@
+Theorem 2 read with the plain R = beta/gamma instead of rho = beta/(gamma + m):
+  immunity 20: needed stay (in immunity durations) {1.5: 10.85, 2: 4.35, 3: 1.92, 4.5: 1.05} | smallest R for stay = immunity: 4.67
+  immunity 52: needed stay (in immunity durations) {1.5: 10.72, 2: 4.27, 3: 1.87, 4.5: 1.01} | smallest R for stay = immunity: 4.534
+Examples rebuilt from the rounded table in SATZ.md (beta and stays as printed), equilibrium by Newton:
+  E1: residual 5e-20, y* = [4.60017441e-05 7.91147637e-04], rightmost (0.0023102+0.0132042j)
+  E2: residual 1e-19, y* = [4.68482276e-06 7.23177386e-04 2.19212742e-04], rightmost (0.0009097+0.0148215j)
+  E4: residual 7e-21, y* = [8.52115865e-05 3.75806240e-03 8.09201572e-04], rightmost (0.0008315+0.0380704j)
+  E3: residual 5e-20, y* = [2.58659675e-07 1.85738796e-07 4.15009185e-05], rightmost (-5.14e-05+0.0011019j)

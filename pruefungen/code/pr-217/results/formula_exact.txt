@@ -1,0 +1,6 @@
+formula (3) exactly equal at 1500 of 1500 random networks and states
+control, wrong weights c: equal at 0 of 300
+cities with ((A), (B), (a), (b)): {(False, False, False, False): 295, (False, False, False, True): 19, (False, False, True, False): 138, (False, False, True, True): 122, (False, True, False, False): 359, (False, True, False, True): 989, (False, True, True, True): 958, (True, False, True, False): 50, (True, False, True, True): 79, (True, True, True, True): 704}
+formula (3) exactly equal at 1500 of 1500 random networks and states
+control, wrong weights c: equal at 0 of 300
+cities with ((A), (B), (a), (b)): {(False, False, False, False): 346, (False, False, False, True): 15, (False, False, True, False): 142, (False, False, True, True): 134, (False, True, False, False): 364, (False, True, False, True): 1018, (False, True, True, True): 947, (True, False, True, False): 61, (True, False, True, True): 78, (True, True, True, True): 693}
