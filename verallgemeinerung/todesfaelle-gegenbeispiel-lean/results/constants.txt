@@ -18,8 +18,9 @@ ok  Y wall, inside: -86.46 < -80
 ok  |bY|/K: 17.346 < 18
 ok  Y wall: -59.814 < -50
 ok  dfP: 0.0076869 < 0.009
-ok  G wall: 140 < 294.9826
-ok  |bG|: 11.5048 < 125
+ok  G wall, inside: 294 < 294.9826
+ok  |bG|: 11.5048 < 12
+ok  G wall: -253.9795 < -252
 ok  Z wall: -8e+127 < -7e+127
 # Lemma 3: remainder
 ok  N: 806.6 < 810

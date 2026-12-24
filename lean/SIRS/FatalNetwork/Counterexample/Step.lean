@@ -125,7 +125,7 @@ theorem step (hS : 10 ^ 16 ≤ S) (hK : K = S ^ 2) (g : Good C K τ x) (g' : Goo
   let b : (ι ⊕ ι) ⊕ ι → ℝ := fun k => match k with
     | .inl _ => 5 * D
     | .inr _ => 20 * D
-  -- `u` is controlled by `log ζ` and by `log u`
+  -- `v` is controlled by `log ζ` and by `log v`
   have u_of : ∀ s ∈ Icc (0 : ℝ) 1, ∀ j r, |(x s).start (.inl j) - (y s).start (.inl j)| ≤ r →
       |(x s).v j - (y s).v j| ≤ 32 / 10 * r := fun s hs j r h => by
     have a1 := abs_le.1 ((shadow hK' g s hs).2 (.inl j)); have a2 := abs_le.1 ((shadow hK' g' s hs).2 (.inl j))

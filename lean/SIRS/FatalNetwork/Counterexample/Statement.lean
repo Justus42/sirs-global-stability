@@ -11,8 +11,8 @@ This file contains one statement, no proof. The model, the standing assumptions 
 reproduction number `Params.R0` and the solutions (`Solves`) are those of `SIRS/FatalNetwork/Statement.lean`.
 
 `FatalTheorem` gives convergence to the equilibrium with infection if every city satisfies (A), (B) or (C). The
-statement below says that this assumption cannot simply be dropped: it fails if the susceptible are vaccinated and the
-immune die from the additional causes.
+statement below says that this assumption cannot simply be dropped: convergence can fail if, in some cities, immunity
+is lost, the susceptible are vaccinated and the immune die from the additional causes.
 -/
 
 open Set Filter Topology
@@ -29,8 +29,9 @@ with infection.
   die from the additional causes. In the second kind immunity is lifelong, nobody is vaccinated, and nobody dies
   from the additional causes.
 
-Cities of the second kind satisfy (A) and (C). Cities of the first kind satisfy the first inequality of (B), with
-equality. What they violate is only `ν i = 0 ∨ dZ i = 0`.
+Cities of the second kind satisfy (A), (B) and (C). Cities of the first kind satisfy the first inequality of (B), with
+equality. What they violate is only `ν i = 0 ∨ dZ i = 0`. The statement does not say that both kinds occur, but at
+least one city must be of the first kind, because otherwise `FatalTheorem` gives convergence.
 
 The statement refutes that *every* solution with infection converges. It leaves open whether almost every solution
 does. It does not mention the size of the rates; in the network behind it they are extreme, and no disease has them. -/

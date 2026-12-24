@@ -1,7 +1,7 @@
 # Gegenbeispiel mit Todesfällen bei Immunen: feste Raten
 
-24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Von keiner anderen Sitzung und keinem Mathematiker gelesen. Neuheit nicht gesucht.
-Kürzel: **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`, **[L]** `../todesfaelle-netz-luecken/SATZ.md`. Lean-Aussage: `lean/SIRS/FatalNetwork/Counterexample/Statement.lean`.
+24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Eine andere KI-Sitzung hat die erste Fassung (Commit 205cd4e) gelesen, ihre Anmerkungen sind eingearbeitet. Kein Mathematiker hat es gelesen. Neuheit nicht gesucht.
+Kürzel: **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`, **[L]** `../todesfaelle-netz-luecken/SATZ.md`. Lean: `lean/SIRS/FatalNetwork/Counterexample/`, Aussage in `Statement.lean`, Satz `counterexample` in `Final.lean` (Abschnitt 11).
 
 **Worum es geht.** Im Netzsatz mit Todesfällen (`FatalTheorem`) muss jede Stadt (A), (B) oder (C) erfüllen. [L], Abschnitt 7c, zeigt von Hand, dass es ohne diese Bedingungen Netze mit einer ewig umlaufenden Welle gibt, nennt aber keine Raten und braucht den Satz von Fenichel. Hier steht ein Beweis für **feste Raten**, ohne diesen Satz und ohne den Satz über implizite Funktionen, so aufgebaut, dass Lean ihn nachvollziehen kann.
 
@@ -11,7 +11,7 @@ Kürzel: **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`, **[L]** `../todesfa
 
 **Was benutzt wird.** Aus Lean, unverändert: das Zertifikat der Welle im Grenzmodell (`exists_certificate`), die Rechnungen im Grenzmodell (`Certificate.linearise`, `Certificate.newton`) und `UnconditionalTheorem` (Lösungen, Eindeutigkeit, kein Gleichgewicht mit Infektion bei R0 ≤ 1).
 
-**Programme** (`run_all.sh`, rund zehn Sekunden): `identities.py` prüft die Umformungen in 1 und 2 symbolisch, `constants.py` die Zahlenungleichungen in 3 bis 5 exakt mit Brüchen bei K = 10³². `simulate.py` ist eine Gegenprobe in Gleitkomma für K = 10⁴ bis 10⁶, kein Beweis: Nach einem Schritt steht jedes Paar dort, wo das vorige stand, bis auf rund 21/K. Ohne Verschiebung ist der Unterschied rund 1.
+**Programme** (`run_all.sh`, rund zehn Sekunden): `identities.py` prüft das Gleichgewicht und die Umformungen in 1 und 2 symbolisch, ausgehend von den Raten, `constants.py` die Zahlenungleichungen in 3 bis 5 exakt mit Brüchen bei K = 10³². `simulate.py` ist eine Gegenprobe in Gleitkomma für K = 10⁴ bis 10⁶, kein Beweis: Nach einem Schritt steht jedes Paar dort, wo das vorige stand, bis auf rund 21/K. Ohne Verschiebung ist der Unterschied rund 1.
 
 ## 1. Netz
 
@@ -27,7 +27,7 @@ Alle Raten sind ≥ 0, δ, ν, η in M positiv, α > 0, μ > 0. Das Netz ist ein
 
 **Ein Stadium genügt.** Setze b = a + y. Weil κ = γ und beide Stadien gleich anstecken, fällt α heraus: b' = J − (κ+μ)b = J − Kb und z' = κb + νx − (δ+μ+η)z, J = x·W·b. (x, b, z) in M und (x, b) in C bilden ein geschlossenes System, das **Teilsystem**. z in C und die Aufteilung von b in a und y wirken nicht zurück.
 
-**Gleichgewicht.** Mit S* = 1/(1 + mK) ist in M x* = S*(K−1)/K², b* = S*(1 − 1/K), z* = S*/K², Ansteckungsdruck K². In C x* = 1/(1+cK), b* = c·x*/K, Druck c. Dazu a* = K b*/(K+1), y* = b*/(K+1), z*_C = κb*_C/μ. Alles positiv, und die Gleichungen gehen auf (`identities.py`).
+**Gleichgewicht.** Mit S* = 1/(1 + mK) ist in M x* = S*(K−1)/K², b* = S*(1 − 1/K), z* = S*/K², Ansteckungsdruck K². In C x* = 1/(1+cK), b* = c·x*/K, Druck c. Dazu a* = K b*/(K+1), y* = b*/(K+1), z*_C = κb*_C/μ. Alles positiv, und alle Gleichungen des vollen Modells gehen mit den obigen Raten auf, auch die für W, a*, y* und die Städte C (`identities.py`; in Lean `field_eq`).
 
 **R0 > 1.** Bei R0 ≤ 1 gibt es nach `UnconditionalTheorem` kein Gleichgewicht mit Infektion, hier gibt es aber eines.
 
@@ -84,7 +84,7 @@ Dann gilt (4.1) auf [0, s₁]. Dort ist |δφ| ≤ 2,8Δ, |δq| ≤ 1050Δ, |δE
 *Beweis.* Vorweg: Für |a| ≤ 10⁸QΔ ist |a|/K ≤ 2·10⁸·SΔ/S² ≤ 10⁻⁶Δ. Zusatz: |δφ| ≤ (1,1 + 1,6 + 10⁻⁶)Δ. Aus qφ = v + Y/K folgt φ₁δq = δv + δY/K − q₂δφ, also |δq| ≤ (1,00001 + 24·2,8)Δ/0,067.
 Rand: Zu zeigen ist τ₁K·b₁ − τ₂K·b₂ < −A·S·Δ für die Größe mit Schranke A·QΔ. Schreibe τ₁b₁ − τ₂b₂ = τ₁δb + δτ·b₂. Es genügt, dass das ≤ −Δ ist, denn KΔ = S²Δ > A·SΔ.
 - *δY = 2000QΔ.* δH = −mδu − δζ/K − (1−1/K)δW, δW = 2000QΔ bis auf 10⁻⁶Δ, m|δu| ≤ 210Δ. Also δH ≤ −1700QΔ und δ(φH) = φ₁δH + H₂δφ ≤ (−0,067·1700 + 9,8·2,8)QΔ ≤ −80QΔ. Die Glieder ohne Faktor K, |δW| + |δ(G₋q)| ≤ 10⁵QΔ, sind dagegen nichts. |bY₂| ≤ 18K. Zusammen ≤ (−0,9·80 + 18)K·QΔ plus Nichts ≤ −50K·QΔ.
-- *δG = 2500QΔ.* |δ(vf)| ≤ (0,003 + 0,0145)Δ, |δ(PW)| ≤ 1,1·2000QΔ + 5,01Δ + 10⁻⁵Δ. Also δbG ≤ −140QΔ. |bG₂| ≤ 125. 0,9·140 > 125 + 1 bleibt (tatsächlich ist δbG ≤ −294QΔ und |bG₂| ≤ 12).
+- *δG = 2500QΔ.* |δ(vf)| ≤ (0,003 + 0,0145)Δ, |δ(PW)| ≤ 1,1·2000QΔ + 5,01Δ + 10⁻⁵Δ. Also δbG ≤ −294QΔ, und |bG₂| ≤ 12. Zusammen ≤ (−0,9·294 + 12)QΔ ≤ −252QΔ.
 - *δZ = 2QΔ.* Mit A₄ = K⁴ + K² − 1: δbZ ≤ −2A₄QΔ + K³·1052Δ + K·2300QΔ, |bZ₂| ≤ A₄ + 25K³ + 10K. Zusammen ≤ −0,7A₄QΔ.
 
 Die Gegenseite folgt durch Vertauschen der Lösungen. ∎
@@ -160,3 +160,21 @@ Damit liegt das Beispiel in Fall 1 aus [L]. Fall 2 und 3 (dort Zusatz in 7c) sin
 
 - Gegenüber [L]: feste Raten, etwas andere Größenordnungen (dort ν ~ K/b², δ ~ K/b³ mit zwei Grenzübergängen, hier alles Potenzen von einem K), und beide Stadien stecken an.
 - Gegenüber [Z]: drei schnelle Größen je Paar statt vier. In [Z] starben Empfängliche schneller, hier Immune. Das Grenzmodell und das Zertifikat sind dieselben.
+
+## 11. In Lean
+
+`SIRS.FatalNetwork.Counterexample.counterexample : CounterexampleStatement`, ohne Lücke und nur mit den drei Standardaxiomen. `not_thresholdLaw` folgert daraus: `FatalTheorem` ohne die Voraussetzung (A), (B) oder (C) ist falsch.
+
+| Datei | Abschnitt hier | Inhalt |
+|---|---|---|
+| `Statement.lean` | Satz | nur die Aussage |
+| `FastSlow.lean` | 2, 3 | Koordinaten, `IsTraj` (2.1) bis (2.5), Lemma 1 (`fast_stays`) |
+| `Difference.lean` | 4 | Lemma 2 (`diff_stays`) |
+| `Remainder.lean` | 5 | Lemma 3, (5.1) bis (5.4) |
+| `Shadow.lean`, `Step.lean` | 6, 7 | Schritte 1 und 2 |
+| `Newton.lean` | 7 | Fixpunkt (`exists_rotating`) |
+| `Reduced.lean` | 1, 2, 8 | Teilsystem, Koordinaten eines Verlaufs (`isTraj_chart`), Schluss (`start_eq_of_tendsto`) |
+| `Network.lean` | 1 | Raten, `net_valid`, Gleichgewicht, `one_lt_R0`, Teilsystem des vollen Modells (`solves_red`) |
+| `Main.lean`, `Final.lean` | 7, 8 | Zusammensetzen, mit dem vorhandenen Zertifikat aus `SIRS/Unordered/Counterexample/` |
+
+Die Zahlen der Schranken in Lean weichen stellenweise von denen hier ab, der Weg ist derselbe.
