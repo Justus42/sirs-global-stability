@@ -220,7 +220,8 @@ def net_rhs(s, c, WA, WI, al, ka, ga, de, nu, mu, out):
 @njit(cache=True)
 def net_settle(s, eps, ph, WA, WI, al, ka, ga, de, nu, mu, n, trans, tol):
     """SAIRS network, season factor 1 + eps_i cos(2 pi (t - ph_i)) in city i.
-    al = 0 and WI = 0 give the SIRS network with recovery rate ka."""
+    al = 0 and WI = 0 give the SIRS network with recovery rate ka.
+    Returns period (0: none found, -1: the integration broke down), state, years used."""
     m = len(al)
     N = 3 * m
     h = 1.0 / n
@@ -247,6 +248,8 @@ def net_settle(s, eps, ph, WA, WI, al, ka, ga, de, nu, mu, n, trans, tol):
                 S[q, 2 * j] = np.log(max(s[3 * j] + s[3 * j + 1], 1e-300))
                 S[q, 2 * j + 1] = s[3 * j + 2]
         done += block
+        if not np.all(np.isfinite(s)):
+            return -1, s, done
         last = done >= trans
         k = period(S, SPLIT if last else tol)
         if last and k < 0:

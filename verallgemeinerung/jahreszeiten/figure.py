@@ -32,7 +32,10 @@ names = ["unter 0,5", "0,5 bis\n0,75", "0,75 bis\n1,25", "1,25 bis\n1,75", "1,75
 G = [q[(q[:, 3] >= lo) & (q[:, 3] < hi)] for lo, hi in zip(edges, edges[1:])]
 for j, (col, lab) in enumerate((("#a9c6e3", "±10 %"), ("#1f5fa8", "±30 %"), ("#222222", "±60 %"))):
     v = [100 * np.mean(w[:, 4 + j] > 0) for w in G]
-    b.bar(np.arange(7) + (j - 1) * 0.27, np.maximum(v, 0.8), 0.25, color=col, edgecolor="#222222", lw=0.6, label=lab)
+    for i in range(7):
+        if v[i] == 0:
+            b.text(i + (j - 1) * 0.27, 1.5, "0", ha="center", fontsize=9)
+    b.bar(np.arange(7) + (j - 1) * 0.27, v, 0.25, color=col, edgecolor="#222222", lw=0.6, label=lab)
 b.set_xticks(range(7), [f"{x}\n(n = {len(w)})" for x, w in zip(names, G)])
 b.set(xlabel="Eigenperiode T0 ohne Jahreszeiten, in Jahren (n = Zahl der Ratensätze)", ylim=(0, 140),
       ylabel="Ratensätze mit mehrjährigem\noder unregelmäßigem Verlauf (%)",

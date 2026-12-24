@@ -6,14 +6,15 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [E] eigene, 
 ## 1. Antwort
 
 1. **Stellt sich ein einziger Jahresrhythmus ein, egal wie man startet? Im Allgemeinen nein [N].** Bei grippeähnlichen Raten und nur ±5 % Schwankung der Ansteckung gibt es zwei stabile Rhythmen.
-   90 % der gerechneten Starts enden in einer kleinen Welle jedes Jahr, 10 % in einer fünfmal so hohen Welle alle fünf Jahre (Abbildung oben). Der Netzsatz überträgt sich also nicht einfach auf Jahreszeiten.
+   90 % der gerechneten Starts enden in einer kleinen Welle jedes Jahr, 10 % in einer fünfmal so hohen Welle alle fünf Jahre (Abbildung oben). Bei diesen Raten ist das ein schmales Fenster (etwa ±4 bis ±7 %), von ±8 bis ±18 % fand ich nur den Jahresrhythmus. Der Netzsatz überträgt sich also nicht einfach auf Jahreszeiten.
 2. **Ab welcher Stärke kommen mehrjährige oder unregelmäßige Wellen? Das hängt an einer Zahl [N].** Gemeint ist die Eigenperiode: der Abstand der abklingenden Wellen, den die Krankheit ohne Jahreszeiten hätte, T0 = 2π·√(Ansteckungsdauer · Schutzdauer / (R0 − 1)).
    - T0 unter etwa 0,75 Jahren (Covid-ähnlich: kurzer Schutz, hohes R0): fast immer nur ein Jahresrhythmus, selbst bei voller Schwankung. Ausnahmen: 3 von 65 zufälligen Ratensätzen, und keine davon bei ±10 %.
    - Dazwischen: Übergang, bei ±10 % meist noch jährlich, bei ±30 % oft nicht mehr.
    - T0 über etwa 1,3 Jahren (Grippe-ähnlich): In den Grippe-Beispielen mit R0 bis 2 kommen mehrjährige Wellen schon ab 1 bis 5 % Schwankung, unregelmäßige ab 5 bis 30 %.
-   - T0 über etwa 2,5 Jahren: Es hängt oft vom Start ab, und der Jahresrhythmus wird wieder häufiger.
+   - T0 über etwa 2,5 Jahren: Der Jahresrhythmus wird wieder häufiger, und der Start entscheidet oft mit. Das kommt auch bei kürzerer Eigenperiode vor, dort seltener.
 3. **Impfen senkt in den gerechneten Fällen den Durchschnitt fast proportional, verlängert aber die Eigenperiode [N].** Dadurch kann aus einem Jahresrhythmus ein Zweijahresrhythmus werden und bei mehr Impfung wieder ein Jahresrhythmus. Der Gipfel sinkt insgesamt, kann dazwischen aber leicht steigen (Beispiel: 2,7 auf 2,8 %).
-4. **Mehrere Städte beruhigen [N].** In 30 zufälligen Netzen mit verschiedenen Städten war das Netz viel öfter rein jährlich als seine Städte allein. Bei gleichen Städten überleben beide Rhythmen aber die Kopplung. Eindeutigkeit gilt also auch im Netz nicht allgemein.
+4. **Mehrere Städte: keine einfache Regel [N].** In den 30 gerechneten Zufallsnetzen war das Netz öfter rein jährlich als eine Stadt allein. Es geht aber auch umgekehrt: Zwei stark verbundene Städte, jede allein rein jährlich, schwingen zusammen im Zweijahresrhythmus.
+   Bei gleichen Städten überleben beide Rhythmen die Kopplung. Eindeutigkeit gilt also auch im Netz nicht allgemein.
 5. **Ist das bekannt? Das Bild im Wesentlichen ja,** seit den 1980er Jahren: mehrere stabile Rhythmen, Chaos, Resonanz bei Grippe, Impfen als Auslöser von Übergängen. Einen Lean-Beweis zu jahreszeitlichen Epidemiemodellen habe ich in öffentlichen Repos nicht gefunden.
 6. **Welche Aussage wäre erreichbar?** Für ganz schwache Schwankung: genau ein Jahresrhythmus, der alle Starts anzieht, für das ganze Netz. Der Weg ist ein bekanntes Rezept.
    Wie schwach „schwach“ sein muss, sagt der Satz nicht, und bei grippeähnlichen Raten sind es laut Rechnung höchstens 1 bis 5 %.
@@ -34,6 +35,7 @@ Unten: 200 zufällige Ratensätze, je acht Starts. Gezählt ist ein Ratensatz, s
 - **Starts:** Anteil Infizierter von 10⁻¹² bis 0,5 (logarithmisch gleichverteilt), Anteil Geschützter beliebig. Nicht nur nahe am Gleichgewicht.
 - **Es fehlen:** Zufall und Aussterben, neue Varianten, Geburten, Altersgruppen, Schulferien, allmähliches Nachlassen des Schutzes, Impfkampagnen zu festen Zeiten.
 - **Die Raten sind Beispiele,** angelehnt an die Quellen in `../wellen-impfung/BERICHT.md`, Abschnitt 5. Wie stark die Ansteckung wirklich schwankt, habe ich nicht recherchiert.
+  Die 10 Tage bei RSV sind meine Annahme. Die Quellen dort nennen 4,5 Tage Ausscheidung und 7,5 Tage Abstand zwischen Fällen.
 
 ## 3. Ergebnisse [N]
 
@@ -46,17 +48,22 @@ Unten: 200 zufällige Ratensätze, je acht Starts. Gezählt ist ein Ratensatz, s
 
 Beide sind mit einem zweiten Rechenverfahren bestätigt: Der Zustand kehrt auf 10⁻¹⁴ genau zurück, kleine Störungen klingen ab (Faktor 0,94 in einem Jahr, 0,72 in fünf Jahren). Der Anteil der Starts hängt von meiner Wahl der Startwerte ab und ist keine Wahrscheinlichkeit.
 
+**Schmales Fenster** (`results/recheck.txt`, je 96 Starts): Andere Ausgänge als jährlich gab es bei ±4, 5, 6 und 7 %, keine bei ±8 bis ±18 %, wieder welche bei ±20 %. Die Prüfung fand vereinzelt unregelmäßige Starts schon ab ±16 %.
+
 **Kleinste Schwankung mit mehrjährigem Rhythmus** (`results/thr_*.txt`). Verfolgt von großer zu kleiner Schwankung. Es ist die kleinste **gefundene**, eine noch kleinere kann es geben.
 
 | Krankheit, etwa | Ansteckend | Schutz | R0 | mehrjährig ab |
 |---|---|---|---|---|
-| Covid | 7 Tage | 0,75 bis 3,2 Jahre | 3 bis 8,2 | bis ±50 % nie, außer Schutz 3,2 Jahre und R0 = 3: ab 16 % |
+| Covid | 7 Tage | 0,75 bis 3,2 Jahre | 3 bis 8,2 | nie, außer Schutz 3,2 Jahre und R0 = 3: ab 16 % |
 | Grippe | 4,8 Tage | 3,5 bis 10 Jahre | 1,3 bis 2 | 1 bis 5 % |
 | Grippe | 4,8 Tage | 3,5 bis 10 Jahre | 3 | 2 bis 13 % |
 | RSV | 10 Tage | 0,5 bis 1 Jahr | 1,5 bis 5 | nie, außer Schutz 1 Jahr und R0 = 1,5: ab 17 % |
+| RSV | 4,5 bis 10 Tage | 0,5 bis 1 Jahr | 1,2 | in allen neun Kombinationen, ab 6 bis 28 % |
 | saisonale Coronaviren | 7 Tage | 0,75 bis 1 Jahr | 1,5 bis 3 | R0 = 1,5: ab 15 bis 25 %; R0 = 2: nie bzw. ab 63 %; R0 = 3: nie |
 | saisonale Coronaviren | 7 Tage | 2 Jahre | 1,5 bis 3 | R0 = 1,5: ab 5 %; 2: ab 13 %; 3: ab 37 % |
 
+- **„Nie“** heißt: aus keinem gerechneten Start, bis ±50 % verfolgt und bei 60, 70, 80, 90 und 100 % nachgerechnet (`results/recheck.txt`).
+- **RSV:** [Weber u. a. 2001](https://doi.org/10.1016/s0025-5564%2801%2900066-9) schätzen R0 = 1,2 bis 2,1. In diesem Bereich entscheidet der genaue Wert: Bei 1,2 kommen mehrjährige Wellen, bei 2,1 fand ich bis ±50 % keine.
 - **Sehr tiefe Täler:** Bei stärkerer Schwankung fallen die mehrjährigen Wellen der Grippe oft weit unter eine Person auf der Erde. In Wirklichkeit wäre die Infektion dort erloschen und müsste neu eingeschleppt werden. Diese Fälle sind Mathematik, keine Vorhersage.
 - Bei langem Schutz und kleinem R0 bleibt der Jahresrhythmus selbst örtlich stabil, während andere Starts anderswo landen (`results/scan_7.txt`). Wer nur nahe am Gleichgewicht sucht, übersieht das. Der eine Eintrag `nan` dort (R0 = 8, Schutz 5 Jahre) heißt: Verfolgung abgebrochen, nicht instabil; alle Starts endeten jährlich.
 
@@ -72,7 +79,14 @@ Beide sind mit einem zweiten Rechenverfahren bestätigt: Der Zustand kehrt auf 1
 | 2,5 bis 3,5 | 18 | 11 | 14 | 15 | 15 |
 | über 3,5 | 24 | 2 | 7 | 8 | 11 |
 
-In dieser Stichprobe hing es unter T0 = 1,75 nie vom Start ab, ab 2,5 oft.
+Dass manche Starts jährlich enden und andere nicht, kam in dieser Stichprobe (ab ±10 %) unter T0 = 1,75 nicht vor, ab 2,5 oft. **Vom Start abhängen kann es trotzdem auch darunter** (`results/recheck.txt`, je 48 Starts):
+
+| Ansteckend | Schutz | R0 | T0 | Schwankung | Ausgang |
+|---|---|---|---|---|---|
+| 4,09 Tage | 1,593 Jahre | 2,207 | 0,76 | ±30 % | 3 Jahre (23), 6 Jahre (2), unregelmäßig (23) |
+| 4,8 Tage | 3,5 Jahre | 2 | 1,35 | ±5 % | 1 Jahr (39), 2 Jahre (9) |
+| 4,8 Tage | 5 Jahre | 2 | 1,61 | ±3 % | 1 Jahr (28), 2 Jahre (20) |
+| 4,8 Tage | 10 Jahre | 3 | 1,61 | ±3 % | 1 Jahr (20), 2 Jahre (28) |
 
 
 - **Als Satz taugt die Schwelle 0,75 nicht.** Drei Ausnahmen mit T0 zwischen 0,49 und 0,69 Jahren. Eine genauer (`results/exception.txt`): 3,06 Tage, Schutz 0,67 Jahre, R0 = 1,942, T0 = 0,49 Jahre. Bei 25 und 30 % Schwankung kommt ein Zweijahresrhythmus, darunter und darüber nicht. T0 ist nahe einem halben Jahr, das passt zu einer Resonanz [E].
@@ -90,20 +104,25 @@ In dieser Stichprobe hing es unter T0 = 1,75 nie vom Start ab, ab 2,5 oft.
 | 0,9 | 2,75 | 1 Jahr | 0,10 % | 0,3 % |
 
 - **Covid-ähnlich** (R0 = 3 und 5): Bei ±10 und ±20 % bleibt der Jahresrhythmus bei jeder gerechneten Impfrate. Bei R0 = 5 und hoher Impfrate kommen ab etwa 40 % Schwankung andere Rhythmen vor, ohne Impfung nicht.
-- **Grippe-ähnlich** (R0 = 2, Schutz 5 Jahre): Ohne Impfung sind die Wellen bei ±10 % unregelmäßig, ab 60 % der ausrottenden Rate jährlich. Hier beruhigt Impfen.
-- **Grund [E]:** Mit Impfrate ν wird T0 zu 2π/√(γ(δ(R0 − 1) − ν)), mit Heilungsrate γ und Verlustrate δ. T0 wächst also mit der Impfung bis ins Unendliche an der Grenze zur Ausrottung. Eine Krankheit mit kurzer Eigenperiode wandert dabei durch den empfindlichen Bereich.
+- **Grippe-ähnlich** (R0 = 2, Schutz 5 Jahre): Ohne Impfung sind die Wellen bei ±10 % unregelmäßig, mit Gipfel um 2,9 %. Bei 60, 65 und 80 bis 95 % der ausrottenden Rate endeten alle 48 Starts jährlich, dazwischen nicht: bei 70 % kommen auch 3 und 12 Jahre vor (26 von 48 Starts), bei 75 % auch 12 Jahre (6 von 48).
+  Impfen senkt hier die Höhe der Wellen, macht den Rhythmus aber nicht durchgehend jährlich.
+- **Grund [E]:** Mit Impfrate ν wird T0 zu 2π/√(γ(δ(R0 − 1) − ν)), mit Heilungsrate γ und Verlustrate δ. T0 wächst also mit der Impfung. Es ist nur eine Näherung für den Abstand der Wellen: Ganz nahe an der Ausrottung schwingt das Modell ohne Jahreszeiten gar nicht mehr. Eine Krankheit mit kurzer Eigenperiode wandert dabei durch den empfindlichen Bereich.
 
 **Mehrere Städte** (`results/summary_cities.txt`, 30 Netze mit 2 bis 5 verschiedenen Städten, 0,1 bis 28 % Ansteckung von außen, sechs Starts):
 
-| Schwankung | Netze mit mindestens einer Stadt, die allein nicht rein jährlich ist | Netze, die gekoppelt nicht rein jährlich sind |
-|---|---|---|
-| ±5 % | 9 von 30 | 0 |
-| ±15 % | 22 von 30 | 5 |
-| ±30 % | 27 von 30 | 11 |
+| Schwankung | Städte, die allein nicht rein jährlich sind | Netze, die nicht rein jährlich sind | Netze, deren Städte allein alle jährlich sind |
+|---|---|---|---|
+| ±5 % | 11 von 103 (11 %) | 0 von 30 | 21 |
+| ±15 % | 39 von 103 (38 %) | 5 von 30 (17 %) | 8 |
+| ±30 % | 50 von 103 (49 %) | 11 von 30 (37 %) | 3 |
 
-- Kein Netz war nicht jährlich, wenn alle seine Städte allein rein jährlich waren. Zwei verschiedene Jahresrhythmen im selben Netz habe ich nicht gefunden. Beides ist nur ein Hinweis, die Zahl der Starts ist klein.
+- Jede Stadt bekam 12 Starts, jedes Netz nur 6. Der Vergleich ist also etwas zugunsten der Netze verzerrt.
+
+- In den Netzen der letzten Spalte blieb auch das Netz jährlich. Das sind wenige Fälle, und **als Regel ist es falsch** (`results/recheck.txt`): Zwei Städte mit je 48 % Ansteckung aus der anderen, ±30 %, 7,3 Tage, Schutz 1,2 Jahre, R0 = 3,3 (T0 = 0,64) und 9,4 Tage, Schutz 11 Jahre, R0 = 1,45 (T0 = 5,0).
+  Allein enden je 48 von 48 Starts jährlich, zusammen alle 48 im Zweijahresrhythmus. Das Beispiel stammt aus der Prüfung (`pruefungen/pr-186.md`). Naheliegend ist, dass die Kopplung eine kurze und eine lange Eigenperiode zu einer mittleren mischt [E].
+- Zwei verschiedene Jahresrhythmen im selben Netz habe ich nicht gefunden. Das ist nur ein Hinweis, die Zahl der Starts ist klein.
 - Entgegengesetzte Jahreszeiten (Nord- und Südhalbkugel) brachten keine neue Art von Verhalten, nur etwas mehr Zweijahresrhythmen (4 statt 1 bei ±15 %, 7 statt 4 bei ±30 %, je 15 Netze).
-- **Gleiche Städte** (`results/equal_cities.txt`): Der Fall mit zwei Rhythmen behält beide in 2 und 4 Städten bei 1 und 10 % Ansteckung von außen, die Städte laufen am Ende im Gleichtakt. Bei 0,1 % fand sich nur noch der Jahresrhythmus (40 Starts).
+- **Gleiche Städte** (`results/equal_cities.txt`): Der Fall mit zwei Rhythmen behält beide in 2 und 4 Städten bei 1 und 10 % Ansteckung von außen, die Städte laufen am Ende im Gleichtakt. Bei 0,1 % fand sich aus 40 gemischten Starts nur der Jahresrhythmus. Der andere besteht aber weiter: Nahe am Gleichtakt gestartet blieb er in 16 von 16 Läufen, bei 0,01 % in 14 von 16 (`results/recheck.txt`, zwei Städte).
 - **Mit zwei Infektionsstufen (SAIRS):** Im selben Beispiel fand sich nur der Jahresrhythmus. Bei R0 = 1,6 und 2 kommen aber auch hier schon bei ±5 % verschiedene Rhythmen nebeneinander vor.
 
 ## 4. Was bekannt ist
@@ -117,10 +136,10 @@ In dieser Stichprobe hing es unter T0 = 1,75 nie vom Start ab, ab 2,5 oft.
 | [Katriel 2013, arXiv 1307.5050](https://arxiv.org/abs/1307.5050) [V] | Ein Jahresrhythmus existiert genau dann, wenn R0 > 1. Er muss nicht stabil sein | Existenz ist erledigt, SIRS laut Text eingeschlossen |
 | González-Ramírez, Osuna, Santaella-Forero, EJDE 2015, Nr. 300 [V] | SIRS: Existenz, dazu eine Bedingung für Eindeutigkeit und globale Stabilität | Die Bedingung verlangt nach unserer Rechnung [E], dass der Schutz kürzer hält als die Ansteckung. Für echte Krankheiten leer |
 | [Bai, Zhou, arXiv 1309.3666](https://arxiv.org/abs/1309.3666) [V, erste Fassung] | Ähnliches Modell, eine Stadt: schwache Schwankung gibt genau einen anziehenden Jahresrhythmus | **Von den Autoren zurückgezogen** (Fehler in Satz 3.1). Das Rezept hinter ihrem Satz 4.2 ist Standard |
-| [Augeraud-Véron, Sari 2014](https://doi.org/10.1007/s00285-013-0645-y) [A] | SIR: eindeutiger Jahresrhythmus unter Bedingungen | Bedingungen nicht gelesen |
+| [Augeraud-Véron, Sari 2014](https://doi.org/10.1007/s00285-013-0645-y) [A] | SIR mit Schulzeit und Ferien: genau ein Jahresrhythmus **für jede Stärke** der Schwankung, daneben mehrjährige | Eindeutig heißt nicht anziehend. Für SIR ist damit laut Abstract mehr bekannt als nur schwache Schwankung |
 | [„SIRS … periodic infection rate on a scale-free network“, 2022](https://doi.org/10.1142/S0218339022500243) [A] | Laut Suchauszug: Für R0 > 1 genau ein global stabiler Jahresrhythmus im Netz | **Passt ohne Zusatzbedingung nicht zu unserer Rechnung.** Volltext nicht erreichbar, Bedingungen unbekannt. Ich behaupte keinen Fehler |
 | [Eclerová u. a. 2025](https://doi.org/10.1038/s41598-025-01467-4) [T] | SIRS mit Jahreszeit und Belastung des Gesundheitswesens: Chaos, mehrere Rhythmen | Aktuelles Feld |
-| [Brugnago u. a., arXiv 2311.17063](https://arxiv.org/abs/2311.17063) [T] | SEIRS: mehrere Rhythmen nebeneinander in rund 13 % des untersuchten Bereichs, Chaos | Dichteste Vorarbeit zu Punkt 2 |
+| [Brugnago u. a., arXiv 2311.17063](https://arxiv.org/abs/2311.17063) [T] | SEIRS: In 13,2 % der untersuchten Ebene kommen **periodische neben nicht periodischen** Verläufen vor. Untersucht sind mittlere Ansteckung und Länge der Saison, nicht Raten bei fester Jahreslänge. Auch Beispiele mit mehreren periodischen Verläufen | Verwandte Vorarbeit zu den Punkten 1 und 2 |
 | [Weber u. a. 2001](https://doi.org/10.1016/s0025-5564%2801%2900066-9) [A] | RSV: jährliche und abwechselnde Muster | Echte Zweijahresmuster kommen vor |
 | [Ai u. a. 2020](https://doi.org/10.1371/journal.pone.0228942) [A] | Rotaviren: Mehr Impfung machte aus einem Zweijahres- einen Jahresrhythmus | Umgekehrte Richtung, passt zur Tabelle bei hoher Impfrate |
 | [Dafilis u. a. 2014](https://doi.org/10.1186/1742-4682-11-43) [A] | Schutzverlust mit Auffrischung: drei Rhythmen zugleich | Verwandter Mechanismus |
@@ -141,7 +160,7 @@ Keine der drei Aussagen ist hier bewiesen, alle sind **vermutet**. (a) halte ich
 
 ## 6. Kontrollen und Fehler unterwegs
 
-`run_all.sh` erzeugt alles neu, etwa zwölf Minuten auf vier Kernen.
+`run_all.sh` erzeugt alles neu, etwa 13 Minuten auf vier Kernen.
 
 | Kontrolle (`results/controls.txt`) | Ergebnis |
 |---|---|
@@ -152,6 +171,8 @@ Keine der drei Aussagen ist hier bewiesen, alle sind **vermutet**. (a) halte ich
 | Netzprogramm gegen Stadtprogramm | Unterschied 10⁻¹⁴ |
 
 - **Fehler, den ich selbst gemacht hatte:** Eine sehr langsam abklingende Schwingung wurde zuerst als mehrjähriger Rhythmus gezählt. Das zweite Rechenverfahren hat es aufgedeckt. Danach habe ich die Zählung geändert und alle Ergebnisse neu gerechnet.
-- Alle Rechenwege stammen von derselben Sitzung. Das ist eine Gegenrechnung, keine unabhängige Prüfung.
+- **Nach der Prüfung berichtigt** (`pruefungen/pr-186.md`, Prüfer: andere Sitzung, dasselbe Modell): Impfen bei Grippe, Abhängigkeit vom Start unter T0 = 1,75, Aussage zu mehreren Städten, schmales Fenster im Hauptbeispiel, zwei Quellenangaben, RSV und die Abbildung. Die Befunde habe ich mit meinem Programm nachgerechnet (`recheck.py`).
+- **Eine Zahl der Prüfung konnte ich nicht bestätigen:** Im Beispiel mit zwei Städten nennt sie 57 von 100 Starts jährlich, bei mir sind es null. Ihr Netzprogramm zählt abgebrochene Läufe (Ergebnis „keine Zahl“) als jährlich, ich habe es laufen lassen und das gesehen. Ihre übrigen Netzzahlen übernehme ich deshalb nicht.
+  Mein Netzprogramm hatte dieselbe Lücke in der Zählung. Mit eingebauter Abfrage neu gerechnet blieben alle Netzergebnisse gleich, kein Lauf brach ab.
 
 **Vorfall fürs Logbuch:** Am 24.12.2026 gegen 05:58 Uhr UTC lehnte der Sicherheitsfilter der Websuche eine Literaturanfrage zu mehreren Bevölkerungen mit entgegengesetzten Jahreszeiten, Chaos und Impfung ab (Kennzeichen „bio“). Ich habe die Anfrage nicht umformuliert. Dieser Teil der Literatur ist deshalb schlechter abgedeckt.

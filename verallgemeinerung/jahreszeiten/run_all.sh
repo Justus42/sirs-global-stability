@@ -1,5 +1,5 @@
 #!/bin/sh
-# Recomputes everything in results/ (about 12 minutes on four cores).
+# Recomputes everything in results/ (about 13 minutes on four cores).
 # Needs Python 3 with numpy, scipy, numba, joblib and matplotlib.
 set -e
 cd "$(dirname "$0")"
@@ -18,3 +18,4 @@ export NUMBA_NUM_THREADS=1
 python3 cities.py 1 > results/cities_1.txt
 python3 summary_cities.py > results/summary_cities.txt
 python3 equal_cities.py > results/equal_cities.txt
+python3 recheck.py > results/recheck.txt

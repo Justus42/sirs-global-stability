@@ -5,3 +5,7 @@ opposite seasons, eps: networks | some city alone not only yearly | network not 
 1 0.05 [15, 5, 0, 0, 0]
 1 0.15 [15, 11, 4, 0, 0]
 1 0.3 [15, 14, 7, 0, 1]
+eps: cities | cities alone not only yearly | networks (of 30) not only yearly | networks with all cities yearly alone
+0.05 [103, 11, 0, 21]
+0.15 [103, 39, 5, 8]
+0.3 [103, 50, 11, 3]
