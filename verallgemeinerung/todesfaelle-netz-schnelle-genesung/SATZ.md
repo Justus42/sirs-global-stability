@@ -1,7 +1,7 @@
 # Netzsatz mit Todesfällen: schnelle Genesung im ersten Stadium
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von einer zweiten Sitzung desselben KI-Modells nachgeleitet und nachgerechnet (Fassung sha256 5f7d2ac0…, Bericht `pruefungen/netzsatz-todesfaelle-schnelle-genesung.md`; danach nur Wortlaut geändert, siehe Abschnitt 11), von keinem Mathematiker geprüft. Neuheit: **unbekannt**, hier nicht gesucht.
-Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, Verweise gelten für die Fassung mit sha256 66593c24…, Prüfstand siehe dort, Kopf und Abschnitt 12), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von einer zweiten Sitzung desselben KI-Modells nachgeleitet und nachgerechnet (Fassung sha256 5f7d2ac0…, Bericht folgt in `pruefungen/`; danach nur Wortlaut geändert, siehe Abschnitt 11), von keinem Mathematiker geprüft. Neuheit: **unbekannt**, hier nicht gesucht.
+Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, Verweise gelten für die Fassung mit sha256 22bc01d6… aus Pull Request 189, Prüfstand siehe dort, Kopf und Abschnitt 12), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
 
 ## 1. Antwort
 
@@ -51,7 +51,7 @@ Dabei ist s = x/x*, e = a/a*, v = y/y*, j = J/J*. Anders als in [T] darf U hier 
 
 ## 3. Umformen
 
-**Verläufe.** Wir betrachten nur Verläufe in der ω-Grenzmenge Ω: Sie bestehen für alle Zeiten von −∞ bis ∞, sind beschränkt, a, y, z, J, x > 0, und x ≥ x_min > 0 ([T], Abschnitt 9, Punkt 1 bis 3; x_min gibt es, weil Ω kompakt ist).
+**Verläufe.** Wir betrachten nur Verläufe in der ω-Grenzmenge Ω: Sie bestehen für alle Zeiten von −∞ bis ∞, sind beschränkt, a, y, z, J, x > 0, und x ≥ x_min > 0 ([T], Abschnitt 9, Punkt 1 bis 3, z > 0 wie dort für (B), denn aus (D) folgt κ > 0; x_min gibt es, weil Ω kompakt ist).
 
 **Filter.** Für λ > 0 und eine beschränkte Funktion q sei (f_λ q)(t) = ∫₀^∞ λe^{−λτ} q(t − τ)dτ. Das ist die einzige für alle Zeiten beschränkte Lösung X von X' = λ(q − X). Es ist ein Mittel, erhält also Vorzeichen und Konstanten. Mit D_t = d/dt ist f_λ = λ/(λ + D_t).
 Lineare Gleichungen mit konstanten Raten rechnet man auf solchen Verläufen also wie rationale Funktionen von D_t. Wir schreiben **p = D_t + μ**. Eine konstante Abweichung c gehört zu p = μ.
@@ -301,3 +301,5 @@ Ein Gegenbeispiel wurde in einer Stadt auch gezielt gesucht (periodische Verläu
 ## 11. Änderungen
 
 24.12.2026, nach den Befunden der Prüfung, nur Wortlaut: In Abschnitt 1 stehen R0 > 1 und die Voraussetzungen α > 0, γ > 0 jetzt genau. Die Funktion im Kern heißt ω statt σ, damit σ nur noch die Größe aus Abschnitt 6 ist. Abschnittsnummern in den Kommentaren von `identities.py` und `storage.py` berichtigt.
+
+Danach an die zuletzt geänderte Fassung von [T] (geschlossene Städte) angepasst: Prüfsumme im Kopf, und in Abschnitt 3 der Grund für z > 0, weil Punkt 3 dort jetzt nur noch Städte nach (B) nennt.
