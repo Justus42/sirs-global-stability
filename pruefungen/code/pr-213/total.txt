@@ -1,0 +1,10 @@
+variant 2 into e1 growth rate of the plain total, start in city j only: [(-0.35796, -0.35796), (1.08384, 1.08384), (-0.64826, -0.64826)]
+   k = 0.03483514453139239  weights w = [0.12909513 1.         0.33989592]
+   city 1 smallest total 0.3793 back above start after t = 33.69
+   city 2 smallest total 1.0 back above start after t = 0
+   city 3 smallest total 0.6986 back above start after t = 6.14
+variant 1 into e2 growth rate of the plain total, start in city j only: [(0.98985, 0.98985), (-0.54399, -0.54399), (0.3176, 0.3176)]
+   k = 0.08527966243733896  weights w = [1.         0.16996285 0.43580431]
+   city 1 smallest total 1.0 back above start after t = 0.01
+   city 2 smallest total 0.5331 back above start after t = 10.6
+   city 3 smallest total 1.0 back above start after t = 0
