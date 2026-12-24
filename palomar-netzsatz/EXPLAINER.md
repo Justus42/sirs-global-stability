@@ -140,12 +140,11 @@ The main work was done by an AI model.
   search, the reviews and the texts.
 - **Claude Opus 5.6** in a separate chat: a short version of the abstract, on which the present one is based.
 - **Gemini 4 Neon** (Google): comments on the title and an earlier version of the abstract. It read nothing else.
-- **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
-  from him.
-
 - **ChatGPT (Dot)** (OpenAI, model version not verified): a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
   Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
+- **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
+  from him.
 
 No model of another family has checked the proofs in full.
 
