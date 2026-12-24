@@ -1,0 +1,9 @@
+mixed seed 11: 1000 equilibria, unstable 0, largest Re(lambda)*T -3.12e-03
+mixed seed 11: 35 simulations, ended at y* 35, solver failed 0, skipped as too slow 1, largest |ln(y/y*)| at the end 1.6e-09, lowest y 1e-14
+mixed seed 12: 1000 equilibria, unstable 0, largest Re(lambda)*T -1.11e-02
+mixed seed 13: 1000 equilibria, unstable 0, largest Re(lambda)*T -7.92e-03
+mixed seed 13: 35 simulations, ended at y* 35, solver failed 0, skipped as too slow 0, largest |ln(y/y*)| at the end 1.8e-08, lowest y 5e-15
+mixed seed 14: 1000 equilibria, unstable 0, largest Re(lambda)*T -3.46e-03
+mixed seed 14: 35 simulations, ended at y* 35, solver failed 0, skipped as too slow 3, largest |ln(y/y*)| at the end 5.8e-06, lowest y 4e-16
+control seed 1: 300 equilibria, unstable 74, largest Re(lambda)*T 9.36e-02
+control seed 1: 6 simulations, ended at y* 0, solver failed 0, skipped as too slow 0, largest |ln(y/y*)| at the end 1.7e+00, lowest y 7e-215
