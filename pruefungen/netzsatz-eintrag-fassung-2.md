@@ -1,19 +1,19 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in zehn Runden, zuletzt **Commit d0b001721bd320301fd46d7afd465417f47fd4fe** (Pull Request 226).
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in elf Runden, zuletzt **Commit c6455ef5fcdea803a0a603364a2a6809da851818** (Pull Request 241). Seitdem hat der Eintrag vier Sätze, die Teile 1 bis 10 betreffen die ersten drei.
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `5ec6dd8fb2bf4f1a54eb3e38359730cad62b4c194a6f87ab08ce1b0b3684ffec`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `974beacb7208cddf0dcdb000772bc80784036b551fafcda5718b4d8970a0f27c`, `formalization.yaml` `8313a2986d4f7896fcaae26f5b2f633c355cd7897481e1e55ffa4f343066f511`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `265bd727b436120285cad693ae0ee14c314b097e9e13d1966577a09075134732`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `424644b3fc835fb7dcb8ebd320423b4fa26b8d05bc2aefa1ba05cb1c8fa5f77b`, `SolutionNetworkSAIRS.lean` `bd99459f520be8a5ec4ffc867c21c5c8eff750a68bafce079a6a4261ea9a30ab`, `EXPLAINER.md` `4c5c7a0e96ea01b66624f7bafe01acfdbdab6a894cefda532565e4293e6c7aa9`, `formalization.yaml` `2dfb51904076c43fabedf8d32ddc344eaffa1262839e305c335ed1cbb6a540e1`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `84d2b284b87ec92c58b56377e1c892ba2e4b63f7c04bbbb1fb2f54ab1d5c7dd6`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien, die der Eintrag benutzt, nur der Kopfkommentar der Challenge geändert. In der Bibliothek kam der Ordner `lean/SIRS/TwoVariants/` dazu, den der Eintrag nicht benutzt.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
-- **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief zuletzt mit allen vier Sätzen an 7777df0. An den Lean-Dateien, die der Eintrag benutzt, hat sich seitdem nichts geändert (Teil 11).
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4, C1 bis C4), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
+- **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), der Beweis des Gegenbeispiels in der Bibliothek (dazu `pr-232.md`), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
 Prüfer und Verfasser sind dasselbe KI-Modell und können denselben Fehler übersehen. Kein Mathematiker hat das gelesen.
 
-Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. Dazu kommt `Bakeas.lean.txt` aus Teil 9 unter `palomar-eintrag3/fassung-2h-lesung/`. `FremdeAussagen.lean.txt` und `Bakeas.lean.txt` enthalten abgeschriebenen fremden Code und sollen dort bleiben.
+Eigene Lean-Dateien der Prüfung (`Randfaelle.lean.txt`, `FremdeAussagen.lean.txt` und die erste Fassung von `Muroya.lean.txt`) und `comparator.log` liegen nicht im Repo, sondern im Projektordner unter `palomar-eintrag3/fassung-2-lesung/`. Dazu kommt `Bakeas.lean.txt` aus Teil 9 unter `palomar-eintrag3/fassung-2h-lesung/`. Die Lean-Datei zu Teil 11, `Fourth.lean.txt`, liegt unter `palomar-eintrag3/fassung-3-lesung/`. `FremdeAussagen.lean.txt` und `Bakeas.lean.txt` enthalten abgeschriebenen fremden Code und sollen dort bleiben.
 
 ## Teil 1: erste Lesung (Lean a6b56e8, Texte a095440)
 
@@ -258,7 +258,7 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 
 **Nicht gelaufen:** der Comparator an diesem Commit und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
 
-## Teil 10: endgültiger Stand (Pull Request 226, d0b0017)
+## Teil 10: Stand mit drei Sätzen (Pull Request 226, d0b0017)
 
 **Bestätigt, keine offenen Befunde.** Anlass war das Gegenbeispiel in `verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, 7b und 7c (Pull Request 219). „We know of no counterexample“ stimmte damit nicht mehr. Gelesen: alle Änderungen seit 7b69706 in `palomar-netzsatz/` und an der Challenge, in mehreren Zwischenständen. **Den Beweis in 7c und die Rechnung in 7b habe ich nicht geprüft**, das steht in `pr-219.md`.
 
@@ -273,3 +273,26 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 
 **Nicht gelaufen:** der Comparator an diesem Commit und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
 **Nicht gelesen:** was seit 7b69706 außerhalb des Eintrags auf `main` dazukam, auch die Änderungen an den Prüfskripten.
+
+## Teil 11: das Gegenbeispiel als vierter Satz (Pull Request 241, c6455ef)
+
+**Bestätigt, keine offenen Befunde.** Neu ist `NetworkSAIRS.not_every_solution_converges`: Es gibt ein Netz mit R0 > 1 und einen Verlauf mit Ansteckungsfähigen, der gegen keinen Zustand läuft. Der Satz ersetzt in den Texten den Hinweis auf den Handbeweis aus Teil 10. Gelesen und gebaut habe ich den Entwurf 7777df0, danach alle Änderungen bis c6455ef.
+
+**Lean**
+- **Alter Teil unverändert:** Ohne Kommentare ist der Code der Challenge aus d0b0017 der Anfang der neuen. Dazu kommt nur der vierte Satz.
+- **Nicht leer:** Der Verlauf erfüllt die Gleichungen für alle t ≥ 0 und startet zulässig. Aus den Sätzen des Eintrags habe ich in Lean hergeleitet (`Fourth.lean.txt`): Mindestens eine Stadt des Netzes ist nicht `Covered`, und `convergence` wäre ohne diese Bedingung falsch.
+- **Form:** „Jede Stadt ist `Covered` oder hat γ, ν, mR > 0“ reicht. Die Dreiergruppe schließt `Covered` aus (in Lean gezeigt, siehe Teil 10).
+- **Übersetzung** aus `SIRS.FatalNetwork.Counterexample.counterexample`: Feld für Feld gelesen, richtig.
+- **Bau an 7777df0:** Beide Dateien bauen, die Challenge hat genau vier `sorry`, einen je Satz. Der neue Satz braucht nur `propext`, `Classical.choice`, `Quot.sound`.
+- **`lake comparator` an 7777df0** mit allen vier Namen: angenommen von con-ron, nanoda und dem Lean-Kern (15,5 Minuten auf dem Rechner der Prüfsitzung).
+- **c6455ef gegen 7777df0:** In `lean/` sind nur fünf Dateien in `SIRS/TwoVariants/`, eine Zeile in `SIRS.lean` und eine in `lean/README.md` anders. Der Eintrag benutzt davon nichts, deshalb habe ich nicht neu gebaut. `source_check` ist an c6455ef bestanden, jede `.lean`-Datei hat die Kopfzeile `module`.
+
+**Texte, alle vier Stellen behoben**
+- **C1.** Abstract: „a network, with unrealistic rates, in which …“ klang, als stünden die Raten im Lean-Satz. Sie gehören nur zur Konstruktion dahinter. Jetzt steht dort „(the rates in our example are unrealistic)“.
+- **C2.** EXPLAINER: Die Welle im Grenzmodell sei in Lean bewiesen. Dort steht aber nur eine Näherungswelle mit Fehlerschranken (`Certificate`). Jetzt so beschrieben, auch unter `alignment`.
+- **C3.** EXPLAINER und `review`: Es klang, als hätten ChatGPT (Dot) und Gemini diese Fassung gelesen. Jetzt steht dabei, dass das vor dem vierten Satz war.
+- **C4.** `review`: „Four errors in the texts“ stimmte nicht mehr. Jetzt ohne Zahl.
+
+„Lean accepts the proofs without sorry“ gilt wieder ohne Ausnahme. 400 Städte und die Raten stehen nicht im Lean-Satz, so sagen es auch EXPLAINER und Kommentar. Das Abstract in `formalization.yaml` ist gleich dem Text in der Projektablage (`TITEL-UND-ABSTRACT.txt`). Alle Links aus dem EXPLAINER auf Dateien im Repo führen zu vorhandenen Dateien.
+
+**Nicht geprüft:** der Beweis des Gegenbeispiels in der Bibliothek. Davon habe ich nur den Aufbau gelesen, die Prüfung steht in `pr-232.md`. **Nicht gelaufen:** das ganze `check.sh`, das macht der Lauf auf GitHub. Er war bei Abgabe noch nicht fertig.
