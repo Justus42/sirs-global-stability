@@ -1,0 +1,2 @@
+net_case2.json exact: (I1) False  (I2+) False  (I2) False  gamma 5000  f1 > 56.6: True  l1 < 0.0012: True
+   T 0.38589188  residual 1.5e-09  infected / equilibrium in M 0.0215 .. 1.5414
