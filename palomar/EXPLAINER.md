@@ -105,6 +105,9 @@ In the proof this is a wave that runs forever round a ring of 400 cities. Four p
 
 - It refutes the assertion that *every* start with an infection converges. Whether *almost every* such start converges remains open. The proof gives one precisely chosen
   solution. It does not show that the wave is stable, or that starts near it also fail to converge.
+- Computations suggest that not even almost every start converges. This is not proved. In a ring of 600 cities with *R₀* about 59 a wave was found that is stable:
+  after small disturbances the solution returns to it. A second session confirmed this with other programs. The rates are still far from any real disease, and
+  only starts close to the wave are drawn to it: after large disturbances most solutions ended at the equilibrium, and so did all starts chosen without knowing the wave. See the [report](../verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md) (German).
   In a milder example with 800 cities and *R₀* about 30, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
 - The rates in the proof are extreme. In half of the cities susceptible people die about 5·10⁶⁴ times as fast as the others, at the endemic equilibrium these
   cities are about 5·10³² times as large as without the infection, and *R₀* is about 5·10¹⁴. No real disease is like that.
@@ -121,7 +124,9 @@ give the same conclusion, but without vaccination, saturation and deaths from th
   restriction is that **the recovery rate is the same in all stages of a city**.
 - **Two stages of infection, one after the other**, both possibly infectious. Direct recovery from the first stage
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
-  infectious, is a special case.
+  infectious, is a special case. The condition on recovery belongs to this proof, not to the result: a later theorem in this repository
+  does without it and also allows vaccination, for equal birth and death rates in each city. It is a separate entry, see
+  [`palomar-netzsatz/`](../palomar-netzsatz/EXPLAINER.md).
 - **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
 
 All three models keep some basic assumptions. No rate is negative, and immunity is lost at a positive rate. In the two models with
@@ -347,10 +352,13 @@ particular disease. They give no advice on any measure, and in particular none o
 
 ## Where the theorems stop
 
-- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births.
+- **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births. For two stages of
+  infection with vaccination, without saturation and deaths from the disease, see the [separate entry](../palomar-netzsatz/EXPLAINER.md). If both stages have
+  the same rates there, adding them gives a model with one stage. In this way that theorem also contains the main model with *g(y) = y* and equal
+  death rates, for starts at the normal size of the city. This last step is an argument on paper, not checked in Lean.
 - **Convergence for *R₀ > 1* if a city violates both (Z) and (B)**, for example some cases in which susceptible people die more than twice
   as fast as the others. For several cities it can fail, by `not_every_solution_settles`. Open are the exact
-  limit and whether almost every start converges. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
+  limit and whether almost every start converges; computations suggest that this fails too. For a single city there is a proof on paper without (Z) and (B) in the repository (in German). Lean has not
   checked it, and it is not part of this entry.
 - **Three or more stages in general.** There is no complete answer to which rates still settle.
 - **Migration, seasons, changing behaviour and chance** are not in the models.

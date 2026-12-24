@@ -6,7 +6,7 @@ Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bed
 **Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat auch ChatGPT (Dot) geprüft, ohne Lean-Lauf. Was fehlt, steht unter „Offen“.
 Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
-Vermutung 15 für eine Stadt kommt nach Entscheidung von Justus in einen eigenen Eintrag und steht hier nicht.
+**Reihenfolge seit dem 24.12.2026 (Entscheidung von Justus):** Der Eintrag zu Vermutung 15 für eine Stadt ist zurückgezogen und wird nicht neu eingereicht. An seine Stelle tritt der Netzsatz (`palomar-netzsatz/`). Er wird zuerst eingereicht, danach dieser Eintrag. Der früher eingefrorene Commit `f152cfa` gilt nicht mehr.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026.
@@ -31,7 +31,7 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | erfüllt |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 931 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 934 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | `Solution.lean` |
 | `comparator.json` | vorhanden |
 | `formalization.yaml` | ausgefüllt, keine offene Stelle |
@@ -46,16 +46,16 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 
 | Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
 |---|---|---|---|
-| `threshold` | 293 | **Hauptsatz** | `Unified/` |
-| `lyapunov` | 301 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
-| `threshold_any_deaths` | 363 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
-| `not_every_solution_settles` | 387 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/` |
-| `threshold_basic` | 479 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
-| `lyapunov_basic` | 486 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
-| `threshold_stages` | 631 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
-| `threshold_two_stages` | 763 | zwei Infektionsstadien | `TwoStage/` |
-| `threshold_immune_stages` | 860 | zwei Immunstufen | `ImmuneStages/` |
-| `three_stages_unstable` | 922 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
+| `threshold` | 296 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 304 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
+| `threshold_any_deaths` | 366 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
+| `not_every_solution_settles` | 390 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/` |
+| `threshold_basic` | 482 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 489 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 634 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 766 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 863 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 925 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
 Entscheidungen, die Justus oder der Koordinator noch ändern können:
 
@@ -71,12 +71,12 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 284, 455, 582, 754, 851, 910 |
-| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 219, 415, 595, 713, 788 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 287, 458, 585, 757, 854, 913 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 222, 418, 598, 716, 791 |
 | Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten**, in `threshold_any_deaths` ohne sie. Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
-| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 254 |
-| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 588, 729 |
-| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 173 |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 257 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 591, 732 |
+| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 176 |
 
 ## Hinweise für die Texte aus den Prüfberichten und der Literatur
 
@@ -137,7 +137,9 @@ Offen:
 - [x] Eine andere Sitzung hat den Unterschied von `e7f6a3d` zu `eaec0f5` gelesen, bestanden. Danach ist nur ein Satz der KURZFASSUNG nach ihrem Vorschlag geändert und diese Liste ergänzt.
 - [x] Justus hat am 23.12.2026 ein kürzeres Abstract geschickt, geschrieben vom Begleitchat (Claude Opus 5.6). Es ist übernommen, mit drei von Justus freigegebenen Korrekturen. Was dort wegfällt (Tang, Teng und Abdurahman 2017, Scarabel u. a. 2025, Li u. a. 2026, die genauen Voraussetzungen der Stufenmodelle), steht weiter unter `sources` in `formalization.yaml` oder in `Challenge.lean`.
 - [x] Eine andere Sitzung hat jeden Satz des neuen Abstracts gegen `Challenge.lean` gelesen. Ihre drei Befunde sind die genannten Korrekturen.
-- [ ] Erst einreichen, wenn Eintrag 2 registriert ist (Entscheidung von Justus).
+- [ ] Der Netzsatz ist auf `main` und eingereicht. Diese Texte verweisen auf `palomar-netzsatz/`, sie dürfen also erst danach gemergt werden.
+- [ ] Öffentliche Repos sind nach früheren Lean-Beweisen durchsucht, der Neuheitssatz ist angepasst.
+- [ ] Justus hat das Abstract erneut freigegeben, falls es sich ändert.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 
 ## Was Justus selbst tun muss

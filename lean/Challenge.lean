@@ -51,7 +51,9 @@ and never falls, and `g i j y / y` never rises. All rates may differ between the
 * `threshold_stages`: the same behaviour if an infection runs through any number of stages, with any
   infectiousness in each stage, **as long as the recovery rate is the same in all stages of a city**.
 * `threshold_two_stages`: two stages, one after the other, with different recovery rates `κ i ≤ γ i`. With
-  no infection from the first stage and `κ i = 0` this is the model with a latent period.
+  no infection from the first stage and `κ i = 0` this is the model with a latent period. The condition
+  `κ i ≤ γ i` belongs to this proof, not to the result: a later theorem of the same repository, a separate
+  entry (`ChallengeNetworkSAIRS`), does without it and allows vaccination.
 * `threshold_immune_stages`: immunity is lost in two steps, one after the other.
 * `three_stages_unstable`: with three such steps the behaviour can fail, already in one city.
 
@@ -61,9 +63,10 @@ equal death rates `μS i = μI i = μR i`. The theorems on stages are separate: 
 saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no births.
 
 **What `not_every_solution_settles` does not say.** It refutes that *every* infected start converges. Whether
-*almost every* one does is open. The equilibrium of the same network is stable, by `threshold_any_deaths`. The
-proof uses 400 cities and rates that no disease has: `R0` is about `5 * 10 ^ 14`, and in half of the cities the
-susceptible die about `5 * 10 ^ 64` times as fast as the others. The theorem does not show that (Z) or (B) is
+*almost every* one does is open. Computations for another network, with 600 cities and equally unrealistic rates, show a
+stable wave that attracts the starts close to it. If that is right, the answer is no, but it is not proved. The
+equilibrium of the network of the theorem is stable, by `threshold_any_deaths`. The proof uses 400
+cities and rates that no disease has: `R0` is about `5 * 10 ^ 14`, and in half of the cities the susceptible die about `5 * 10 ^ 64` times as fast as the others. The theorem does not show that (Z) or (B) is
 the best possible condition. It says nothing about the basic model, where nobody is born or dies.
 
 **What no model contains.** Nobody moves between cities, rates do not change with time, and there is no

@@ -35,7 +35,8 @@ Dass jeder Verlauf mit Infizierten dort endet, ist bewiesen, wenn jede Stadt ein
 Für die übrigen Fälle sagt der Satz das nicht.
 
 **Ohne eine solche Zusatzbedingung kann es Verläufe geben, die nicht dort enden**, selbst wenn niemand geimpft wird und die Ansteckung nicht gesättigt ist. Das ist ein eigener Satz. Im Beweis läuft eine Welle für immer durch einen Ring aus 400 Städten.
-Widerlegt ist damit, dass jeder Verlauf mit Infizierten dort endet. Ob es fast jeder tut, bleibt offen. Bewiesen ist auch nicht, dass die Welle stabil ist oder dass Starts in ihrer Nähe ebenfalls nicht zur Ruhe kommen. In einem milderen, nur numerisch gerechneten Beispiel verschwindet die Welle nach jeder gerechneten Störung.
+Widerlegt ist damit, dass jeder Verlauf mit Infizierten dort endet. Ob es fast jeder tut, bleibt offen. Bewiesen ist auch nicht, dass die Welle stabil ist oder dass Starts in ihrer Nähe ebenfalls nicht zur Ruhe kommen. In einem milderen, nur numerisch gerechneten Beispiel mit 800 Städten verschwindet die Welle nach jeder gerechneten Störung.
+In einem anderen Beispiel mit 600 Städten bleibt sie nach kleinen Störungen bestehen. Stimmt diese Rechnung, dann ist auch „fast jeder“ falsch. Eine zweite Sitzung hat sie mit eigenen Programmen bestätigt, bewiesen ist es nicht (`pr-154`). Auch dort sind die Raten unrealistisch, und nur Starts nahe an der Welle bleiben in ihr.
 Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der Städte sterben Empfängliche rund 5·10⁶⁴-mal so schnell wie die anderen. Eine solche Krankheit gibt es nicht. Dass unsere Bedingungen die bestmöglichen sind, folgt daraus nicht.
 
 **Drei eigene Sätze mit mehreren Stadien.** Dasselbe Ergebnis, aber ohne Impfung, Sättigung und Tod durch die Krankheit:
@@ -45,6 +46,8 @@ Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der 
 | Beliebig viele Infektionsstadien | **Gleiche Genesungsrate in allen Stadien einer Stadt** |
 | Zwei Infektionsstadien nacheinander, Latenzzeit ist ein Sonderfall | Aus dem ersten genest man direkt höchstens so schnell wie aus dem zweiten |
 | Zwei Immunstufen nacheinander | Keine Geburten und Todesfälle |
+
+Die Einschränkung bei zwei Infektionsstadien liegt am Beweis, nicht am Ergebnis. Ein späterer Satz im selben Repo kommt ohne sie aus und erlaubt auch Impfung. Er ist ein eigener Eintrag und wird zuerst eingereicht (`palomar-netzsatz/`).
 
 Bei mehreren Infektionsstadien zählt als „Start mit Infektion“ nur, wenn jemand in einem Stadium ist, aus dem noch Ansteckungen möglich sind, jetzt oder in einem späteren Stadium.
 Sind alle Infizierten darüber hinaus, erlischt die Infektion auch bei R0 > 1.

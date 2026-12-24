@@ -318,10 +318,12 @@ status:
   scope: >-
     All ten theorems of Challenge.lean, for any finite number of cities, under the conditions stated there. Not
     included: speed of convergence, stages together with vaccination, saturation or deaths from the disease,
-    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there,
+    which networks converge for R0 > 1 if some city violates both condition (Z) and condition (B), and whether almost every infected start converges there
+    (computations for a network of 600 cities, confirmed by a second session but not proved, suggest that this fails: verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md, in German),
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
     Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
-    ChallengeSAIRS.lean, with two further deliberate gaps, belongs to a separate entry.
+    Every other file lean/Challenge*.lean, with further deliberate gaps, is not part of this entry. ChallengeNetworkSAIRS.lean belongs to a separate entry on networks with
+    two stages of infection and vaccination. Its theorem contains SIRS.threshold_two_stages and does not need the condition on the recovery rates.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0
