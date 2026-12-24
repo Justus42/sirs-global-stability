@@ -1,13 +1,13 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in neun Runden, zuletzt **Commit 7b6970628139cf1e2ee70bee750716e27d140db0** (Pull Request 164).
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in zehn Runden, zuletzt **Commit d0b001721bd320301fd46d7afd465417f47fd4fe** (Pull Request 226).
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `a7afc21c206a336570c5d9c1f70931d164e646879e31b1c5baf905b5035c042a`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `a69ca47f3d0474865953d7e3c65bb6c1d755b9cdac35ac1d862d89ccb7632a1b`, `formalization.yaml` `1ce66d2c13b831b884e2a6a40b076b1b4dc0d26e50e65941d2174b139d667658`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `211cabbf27b5adcb6c7d725546e7bd263769144da8fc230cd0da1c32567cbed5`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `5ec6dd8fb2bf4f1a54eb3e38359730cad62b4c194a6f87ab08ce1b0b3684ffec`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `974beacb7208cddf0dcdb000772bc80784036b551fafcda5718b4d8970a0f27c`, `formalization.yaml` `8313a2986d4f7896fcaae26f5b2f633c355cd7897481e1e55ffa4f343066f511`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `265bd727b436120285cad693ae0ee14c314b097e9e13d1966577a09075134732`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien des Eintrags und der Bibliothek nur der Kopfkommentar der Challenge geändert.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien, die der Eintrag benutzt, nur der Kopfkommentar der Challenge geändert. In der Bibliothek kam der Ordner `lean/SIRS/TwoVariants/` dazu, den der Eintrag nicht benutzt.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
@@ -243,7 +243,7 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 
 **Nicht gelaufen:** der Comparator an genau diesem Commit (zuletzt an a6b56e8 mit demselben Code) und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
 
-## Teil 9: endgültiger Stand (Pull Request 164, 7b69706)
+## Teil 9: neunte Lesung (Pull Request 164, 7b69706)
 
 **Bestätigt, keine offenen Befunde.** Anlass waren zwei weitere fremde Lean-Beweise zum Malaria-Modell Ross-Macdonald (`literatur/2026-12-24_lean-repos.md`, Abschnitt 6, Pull Request 210). Gelesen: alle Änderungen seit f828a82. Der fremde Code wurde gelesen, nicht übersetzt, seine Beweise sind nicht geprüft.
 
@@ -257,3 +257,19 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 - **Abstract:** in Metadaten und Vorlage wortgleich.
 
 **Nicht gelaufen:** der Comparator an diesem Commit und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
+
+## Teil 10: endgültiger Stand (Pull Request 226, d0b0017)
+
+**Bestätigt, keine offenen Befunde.** Anlass war das Gegenbeispiel in `verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, 7b und 7c (Pull Request 219). „We know of no counterexample“ stimmte damit nicht mehr. Gelesen: alle Änderungen seit 7b69706 in `palomar-netzsatz/` und an der Challenge, in mehreren Zwischenständen. **Den Beweis in 7c und die Rechnung in 7b habe ich nicht geprüft**, das steht in `pr-219.md`.
+
+- **Wiedergabe:** Betroffener Fall, 400 und 600 Städte, Existenz ohne genannte Raten, Beweis von Hand durch eine KI, Zahlenbeispiel nur Gleitkomma, unrealistische Raten, instabile Welle: Das stimmt mit `SATZ.md` und `pr-219.md` überein. Der Status dort bleibt „behauptet“, die Texte sagen „informal proof“ und „not in Lean“.
+- **Kein Widerspruch zu Lean:** Sind γ, ν und mR in einer Stadt positiv, dann ist `Rates.Covered` falsch (in Lean bewiesen). Das trifft die 200 Städte M. Die Raten aus 7b und 7c erfüllen `Rates.Valid` (von Hand).
+- **B2 (behoben).** Abstract: „Lean accepts the proofs without sorry“ galt nicht für den Handbeweis. Jetzt steht dort „except the informal one“.
+- **B3 (behoben).** EXPLAINER: „we know one proof in a special case“ widersprach dem Handbeweis in Abschnitt 4 von `SATZ.md`. Jetzt „one formal proof by others“.
+- **B4 (behoben).** EXPLAINER: Dauerwellen brauchen etwas außerhalb des Modells, der Annahmen „or“ der Bedingung, nicht „and“.
+- **Eigener Fehler:** „For the other two cases we know no counterexample“ hatte ich zuerst als richtig bestätigt. Das war falsch, denn die drei nicht bewiesenen Fälle überschneiden sich. Gefunden hat es die Prüfsitzung zu Pull Request 219. Jetzt ist genau der Fall ausgenommen, in dem Impfung der Empfänglichen und zusätzliche Todesfälle unter Immunen in einer solchen Stadt zusammenkommen.
+- **Lean:** Der Code der Challenge ist ohne Kommentare gleich dem von f828a82, die Solution ist unverändert. Beide bauen an d0b0017, `source_check` ist bestanden, jede `.lean`-Datei hat die Kopfzeile `module`.
+- **Verweise:** Alle Links aus dem EXPLAINER auf Dateien im Repo führen zu vorhandenen Dateien.
+
+**Nicht gelaufen:** der Comparator an diesem Commit und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
+**Nicht gelesen:** was seit 7b69706 außerhalb des Eintrags auf `main` dazukam, auch die Änderungen an den Prüfskripten.
