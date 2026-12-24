@@ -1,0 +1,2 @@
+muS = muI = 1, muR = 2, gam = del = 1e4, nu = 1e6: k = 1.3267, a - tau nu = 50.999, 2 q1 = 3.000
+100,000 random cities: (K) differs from k <= 1: 0  (Z) differs from k <= 1 + del/(del+nu): 0

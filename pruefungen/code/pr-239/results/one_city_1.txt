@@ -1,0 +1,1 @@
+free seed 1: 165 starts, 4 with gain at k = 300; smallest k 22.73 gain 1.6e-03; muS muI muR nu g d F 3.99e+01 1.47e+02 9.09e-02 1.76e+00 1.26e+08 1.44e+06 7.13e+07 phi [0.8533 0.     0.9576] w [0.285 0.17  0.545] T 0.013

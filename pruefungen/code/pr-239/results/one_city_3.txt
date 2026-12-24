@@ -1,0 +1,1 @@
+nu0 seed 3: 181 starts, 3 with gain at k = 300; smallest k 22.73 gain 2.3e-03; muS muI muR nu g d F 1.14e+02 2.19e+02 8.55e-01 9.36e-14 1.47e+08 2.84e+06 1.38e+08 phi [0.9054 0.     0.9438] w [0.413 0.173 0.413] T 0.0042

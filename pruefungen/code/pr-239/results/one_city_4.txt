@@ -1,0 +1,1 @@
+death seed 4: 12 starts, 12 with gain at k = 300; smallest k 22.73 gain 9.3e-04; muS muI muR nu g d F 6.19e-02 6.19e-02 1.87e+01 7.89e+07 1.81e+06 2.98e+08 1.17e+08 phi [0.9347 1.0104 0.    ] w [0.527 0.302 0.171] T 0.047
