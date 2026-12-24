@@ -21,10 +21,12 @@ P_i ist die Schutzkurve: fallend, integrierbar, P_i(0) = 1. T_i = ∫P_i, P̂_i(
 | Satz A | **Hinrichtung für Mischungen:** Ist jedes P_i eine Mischung P_i(t) = Σ_k p_ik e^{−δ_ik t} (endlich viele Klassen, je Stadt verschieden, p_ik, δ_ik > 0, Σ_k p_ik = 1), dann läuft für alle γ, W mit R0 > 1 jeder infizierte Start ins endemische Gleichgewicht | behauptet |
 | Satz B | **Rückrichtung:** Ist Re P̂_i(iω) < 0 für eine Stadt und ein ω, dann gibt es γ, W, bei denen die Linearisierung im Gleichgewicht eine wachsende Lösung hat. Für endlich viele Stufen folgt: Nicht jeder Start läuft ins Gleichgewicht | behauptet, im Kern [I] Satz 3 |
 | Satz C | Jede Phase sicheren Schutzes (P = 1 auf [0, s], s > 0) verletzt die Bedingung. Schärfer: Die Bedingung erzwingt 1 − P(t) ≥ c t² für kleine t, mit c > 0 | behauptet |
-| Zusatz D | Satz A für jede log-konvexe Kurve (Risiko, den Schutz gerade jetzt zu verlieren, steigt nie mit der Zeit seit der Genesung) | **nur Skizze** |
-| Rest | Hinrichtung für Kurven mit Re P̂ ≥ 0, die nicht log-konvex sind | **offen**, bis auf zwei Stufen ([I] Satz 1) |
+| Zusatz D | Satz A für jede Kurve mit 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du), α > 0, ν ≥ 0 (Klasse N). Dazu sollte jede log-konvexe Kurve gehören: Das Risiko, den Schutz gerade jetzt zu verlieren, steigt nie mit der Zeit seit der Genesung | **nur Skizze** |
+| Rest | Hinrichtung für Kurven mit Re P̂ ≥ 0 außerhalb der Klasse N | **offen**, bis auf zwei Stufen ([I] Satz 1) |
 
 Für Mischungen ist Re P̂(iω) = Σ_k p_k δ_k/(δ_k² + ω²) > 0. Satz A ist also ein Teil der Hinrichtung, nicht die ganze Vermutung.
+
+**Was „Klasse“ heißt.** In Satz A wird die Klasse bei **jeder Genesung neu gelost**, mit Wahrscheinlichkeit p_ik. Gehört dagegen jeder Mensch dauerhaft zu einer Gruppe mit eigener Verlustrate, ist das ein anderes Modell: ein Netz mit den Knoten (i,k), einer Klasse je Knoten und den Kontakten W_ij p_jm, also schon ein Fall des Hauptsatzes (`../HAUPTSATZ_LEAN.md`).
 
 ## 2. Satz A: Bezeichnungen und Aufbau
 
@@ -138,6 +140,8 @@ Die Bahn kommt E* beliebig nahe, gerät also in dessen Einzugsbereich und konver
 
 ## 7. Satz B: Rückrichtung, auch für jede einzelne Stadt im Netz
 
+**Gleichgewicht für allgemeine P.** Im Gleichgewicht ist Z_i = γ_iT_iy_i, die Gleichungen hängen also nur von T_i ab. Es sind dieselben wie bei einer Klasse mit δ_i = 1/T_i. Existenz und Eindeutigkeit für R0 > 1 folgen damit aus 5.
+
 **Reicht [I] Abschnitt 5 (Satz 3, Zu 2 und 4)?** Für **eine** Stadt ja. Der Beweis dort benutzt von P nur: integrierbar, fallend, P(0) = 1. Kurz: Sei Re P̂(iω) < 0 und γ > 1/(−Re P̂(iω)). Für e > 0 ist Im P̂(e+iω) < 0, weil P(t)e^{−et} streng fällt. χ(e) = 1 + γ Re P̂(e+iω) + eγ|Im P̂(e+iω)|/ω ist stetig, → 1 für e → ∞ und nahe e = 0 negativ (eγ|Im P̂|/ω → 0). Eine Nullstelle e > 0 gibt λ = e + iω mit
 
 ```
@@ -157,7 +161,7 @@ Zahlenbeispiel (`necessity.py`, Gleitkomma): Stadt 1 mit drei Stufen, Stadt 2 mi
 
 ## 8. Satz C: sicherer Schutz
 
-Das Argument des Koordinators stimmt. Ausgeführt: Setze P gerade fort. P ist beschränkt, integrierbar, stetig in 0, und die Fouriertransformierte 2 Re P̂(iω) ist ≥ 0. Dann ist Re P̂ integrierbar (Fejér-Mittel in t = 0), und
+Das Argument des Koordinators stimmt. Ausgeführt: Vorausgesetzt ist, dass P in 0 stetig ist, also niemand den Schutz sofort verliert. Bei P = 1 auf [0, s] ist das von selbst erfüllt. Setze P gerade fort. P ist beschränkt, integrierbar, stetig in 0, und die Fouriertransformierte 2 Re P̂(iω) ist ≥ 0. Dann ist Re P̂ integrierbar (Fejér-Mittel in t = 0), und
 
 ```
 P(t) = (2/π) ∫_0^∞ Re P̂(iω) cos(ωt) dω .
@@ -165,19 +169,17 @@ P(t) = (2/π) ∫_0^∞ Re P̂(iω) cos(ωt) dω .
 
 (Insbesondere ist P stetig, Sprünge sind ausgeschlossen.) P ist also positiv definit, und es gilt |P(t+s) − P(t)|² ≤ 2(1 − P(s)). Ist P(s) = 1 für ein s > 0, dann ist P periodisch mit Periode s, im Widerspruch zu ∫P < ∞. ∎
 
-**Schärfer.** 1 − P(t) = (2/π)∫ Re P̂(iω)(1 − cos ωt) dω, und nach Fatou ist lim inf_{t→0} (1−P(t))/t² ≥ (1/π)∫ω² Re P̂(iω) dω > 0 (eventuell ∞). Kurven, die flacher als quadratisch beginnen, verletzen die Bedingung. Drei Stufen beginnen mit 1 − P ~ t³ und fallen darunter, passend zu [I]. Zwei Stufen beginnen mit t² und erfüllen die Bedingung gerade noch.
+**Schärfer.** Hat P in 0 einen Sprung, P(0+) < 1, ist 1 − P(t) ≥ c t² für kleine t trivial (die Formel oben gilt dann nicht). Sonst ist 1 − P(t) = (2/π)∫ Re P̂(iω)(1 − cos ωt) dω, und nach Fatou ist lim inf_{t→0} (1−P(t))/t² ≥ (1/π)∫ω² Re P̂(iω) dω > 0 (eventuell ∞). Kurven, die flacher als quadratisch beginnen, verletzen die Bedingung. Drei Stufen beginnen mit 1 − P ~ t³ und fallen darunter, passend zu [I]. Zwei Stufen beginnen mit t² und erfüllen die Bedingung gerade noch.
 
-Stetigkeit in 0 ist bei P = 1 auf [0, s] von selbst erfüllt.
-
-**Grenze der Aussage:** Verletzt heißt, dass es passende Raten und ein Netz mit instabilem Gleichgewicht gibt, nicht dass jedes Netz schwingt. Für 0,1 Zeiteinheiten sicheren Schutz und danach exponentiellen Verlust mit Rate 1 ist min Re P̂ = −0,00124, instabil wird es nach 7 also erst ab γ ≈ 806 (Genesungsrate je Zeiteinheit). Bei 0,01 Zeiteinheiten sind es rund 78.000.
+**Grenze der Aussage:** Verletzt heißt, dass es passende Raten und ein Netz mit instabilem Gleichgewicht gibt, nicht dass jedes Netz schwingt. Für 0,1 Zeiteinheiten sicheren Schutz und danach exponentiellen Verlust mit Rate 1 ist min Re P̂ = −0,00124, instabil wird das Gleichgewicht einer Stadt nach 7 also erst ab γ ≈ 806 (Genesungsrate je Zeiteinheit). Bei 0,01 Zeiteinheiten sind es rund 78.000. Das ist nur die Schwelle für die Instabilität **am Gleichgewicht**. Eine große Dauerwelle kann es auch neben einem stabilen Gleichgewicht geben (Nevermann, Gros für eine Stadt; `../schutzkurven-netz/` für zwei Städte, beides numerisch), also womöglich schon bei kleinerem γ.
 
 ## 9. Zusatz D (Skizze, nicht bewiesen)
 
-4.1 und 4.2 benutzen P gar nicht. 4.3 braucht nur r ≥ 0. 4.4 braucht nur 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du) mit einem Maß ν ≥ 0, denn dann ersetzt Z(t−u) die Mittelwerte a_j. Beides sollte für jede log-konvexe Kurve P gelten (Gegenstück von Kaluzas Satz über log-konvexe Folgen, für r siehe Gripenberg, Londen, Staffans 1990). **Diese Sätze habe ich aus dem Gedächtnis benutzt und nur in Suchtreffern zitiert gesehen, das Buch ist nicht gelesen.** Damit wären für log-konvexe P nichtkonstante periodische Verläufe ausgeschlossen. Für Konvergenz fehlen dann noch Kompaktheit und lokale Stabilität mit unendlich vielen Größen.
+4.1 und 4.2 benutzen P gar nicht. 4.3 braucht nur r ≥ 0. 4.4 braucht nur 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du) mit einem Maß ν ≥ 0 (Klasse N), denn dann ersetzt Z(t−u) die Mittelwerte a_j. r ≥ 0 folgt daraus von selbst: r̂ = γ/(γ + 1/P̂), und der Kehrwert einer Bernstein-Funktion ist die Laplace-Transformierte eines Maßes ≥ 0. Jede log-konvexe Kurve sollte zur Klasse N gehören (Gegenstück von Kaluzas Satz über log-konvexe Folgen, siehe Gripenberg, Londen, Staffans 1990). Die Klasse ist größer: 1/P̂ = λ + 0,7 + 0,3(1−e^{−λ/2}) gibt ein fallendes P, dessen Verlustrisiko bei t = 1/2 springt und danach wieder steigt (Beispiel des Prüfers, numerisch nachgerechnet). **Die Sätze zu log-konvexen Kurven habe ich aus dem Gedächtnis benutzt und nur in Suchtreffern zitiert gesehen, das Buch ist nicht gelesen.** Damit wären für die Klasse N nichtkonstante periodische Verläufe ausgeschlossen. Für Konvergenz fehlen dann noch Kompaktheit und lokale Stabilität mit unendlich vielen Größen.
 
 ## 10. Was offen bleibt und warum der Weg dort endet
 
-Für Kurven mit Re P̂ ≥ 0, die nicht log-konvex sind, bricht der Beweis an zwei Stellen: r kann negativ werden, und die Kerne in 1/P̂ können das Vorzeichen wechseln, sodass 4.4 nicht mehr gilt. Bei drei Stufen (die Re P̂ ≥ 0 verletzen) wird die rechte Seite von (1) in `stationary.py` tatsächlich negativ (bis −0,18), die Ungleichung 4.1 blieb dort in 4.000 zufälligen Verläufen trotzdem richtig. Ob 4.1 für alle P mit Re P̂ ≥ 0 gilt, ist offen. Eine asymptotische Betrachtung (sehr lange Immunität, seltene hohe Wellen) lässt vermuten, dass 4.1 dort falsch werden kann, während die schwächere Hilfsaussage ln E y − E ln y ≤ ln E F − E ln F hielt. Diese würde für das Netz genügen.
+Für Kurven mit Re P̂ ≥ 0 außerhalb der Klasse N hat ν negative Teile. Dann trägt 4.4 nicht mehr, und r kann negativ werden, sodass auch 4.3 fehlt. Bei drei Stufen (die Re P̂ ≥ 0 verletzen) wird die rechte Seite von (1) in `stationary.py` tatsächlich negativ (bis −0,18), die Ungleichung 4.1 blieb dort in 4.000 zufälligen Verläufen richtig. **Verletzbar ist sie bei drei Stufen trotzdem** (Hinweis des Prüfers, `chain3_control.py`): Mit F = c·y^{1−ε} auf einer nichtkonstanten Dauerwelle ist E[y^{1−ε}] < E[y]·E[y^{−ε}], weil y und y^{−ε} gegenläufig sind. Für γ = 400, δ = 1, c = 415, ε = 2·10⁻⁵ gibt es so eine Welle (Gleitkomma), der relative Verstoß ist −5,2·10⁻⁵. Ob 4.1 für alle P mit Re P̂ ≥ 0 gilt, ist offen. Eine asymptotische Betrachtung (sehr lange Immunität, seltene hohe Wellen) lässt vermuten, dass 4.1 dort falsch werden kann, während die schwächere Hilfsaussage ln E y − E ln y ≤ ln E F − E ln F hielt. Diese würde für das Netz genügen.
 
 ## 11. Schwache Stellen, für den Prüfer
 
@@ -190,14 +192,15 @@ Für Kurven mit Re P̂ ≥ 0, die nicht log-konvex sind, bricht der Beweis an zw
 
 ## 12. Rechnungen
 
-Alles Gleitkomma, also Hinweis und kein Beleg. `run_all.sh` erzeugt `results/` neu (rund 4 Minuten auf 4 Kernen).
+Alles Gleitkomma, also Hinweis und kein Beleg. `run_all.sh` erzeugt `results/` neu (rund 5 Minuten auf 4 Kernen).
 
 | Programm | Frage | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `identities.py` | Stimmen die Formeln in 4.1 und 4.2? | alle Differenzen symbolisch 0 | |
-| `stationary.py` | Gilt 4.1 für zufällige periodische Verläufe? | Mischungen 4.000, fallendes Risiko 4.000: nie verletzt, auch (1) nie | drei Stufen: (1) wird negativ. 4.1 selbst wird auch dort nicht verletzt, eine echte Positivkontrolle für 4.1 ist das also nicht |
+| `stationary.py` | Gilt 4.1 für zufällige periodische Verläufe? | Mischungen 4.000, fallendes Risiko 4.000: nie verletzt, auch (1) nie | drei Stufen: (1) wird negativ. Zufällige Verläufe verletzen 4.1 dort nicht, sind also ein schwacher Test. Einen echten Verstoß zeigt `chain3_control.py` |
 | `kernel_attack.py` | Gibt es **irgendeine** Kurve mit Re P̂ ≥ 0 und einen Verlauf, der die Hilfsaussage verletzt? | 40 Läufe, 0 Treffer, kleinster bezogener Abstand 0,18. Wellen mit sehr tiefen Tälern waren dabei | Schranke auf 1 + γRe P̂ ≥ 0,05 gelockert: 12 von 40 Treffer, bei 0,3: 3 von 40 |
-| `network_sim.py` | Schwingen zufällige Netze (1 bis 7 Städte)? | 1.500 mit Mischungen, 1.500 mit Mischungen aus ein- und zweistufigen Klassen: alle eingependelt | drei Stufen bei langer Immunität: 40 von 40 schwingen |
+| `chain3_control.py` | Positivkontrolle für 4.1, siehe 10. Dazu min Re P̂ der Zwei-Sprung-Kurven aus 13 | Verstoß −5,2·10⁻⁵ gefunden | |
+| `network_sim.py` | Schwingen zufällige Netze (1 bis 7 Städte)? | 1.500 mit Mischungen, 1.500 mit Mischungen aus ein- und zweistufigen Klassen, y(0) ≥ 10⁻⁴: alle eingependelt. Dieselben Netze mit Starts nahe null, y_i(0) zwischen 10⁻¹⁴ und 10⁻⁴ (`low`): alle eingependelt. Ein erster Lauf hatte dort einen Ausreißer (eine Stadt), weil die Rechenzeit für das Anwachsen zu kurz war. Mit längerer Zeit pendelt auch er sich ein | drei Stufen bei langer Immunität: 40 von 40 schwingen, auch mit Starts nahe null |
 | `necessity.py` | Satz B und C in Zahlen | siehe 7 und 8 | |
 
 In `kernel_attack.py` ist γ = 1 gesetzt. Die Bedingung Re P̂ ≥ 0 wird dort auf einem Raster erzwungen, bei den besten Läufen ist sie auf einem feineren Raster erfüllt. In den Kontrollläufen wird die gelockerte Schranke auf dem feineren Raster etwas unterschritten (−1,14 statt −0,95). Dort gibt es also auch Treffer, die schon die Stech-Williams-Bedingung verletzen. Bei −0,7 liegen alle gezeigten Treffer über −1.
@@ -206,10 +209,10 @@ In `kernel_attack.py` ist γ = 1 gesetzt. Die Bedingung Re P̂ ≥ 0 wird dort a
 
 | Arbeit | Was gelesen | Bezug |
 |---|---|---|
-| Nevermann, Gros, EPJ B 98 (2025), [10.1140/epjb/s10051-024-00858-2](https://doi.org/10.1140/epjb/s10051-024-00858-2) | arXiv-Fassung [2411.02146](https://arxiv.org/abs/2411.02146), ausgelesener Volltext, nicht die Zeitschriftenfassung | Eine Stadt, feste Dauer und Zwei-Stufen-Kurven. Stabiles Gleichgewicht neben einer großen Dauerwelle. Diese Kurven verletzen Re P̂ ≥ 0, also kein Widerspruch. Kein Netz |
+| Nevermann, Gros, EPJ B 98 (2025), [10.1140/epjb/s10051-024-00858-2](https://doi.org/10.1140/epjb/s10051-024-00858-2) | arXiv-Fassung [2411.02146](https://arxiv.org/abs/2411.02146), ausgelesener Volltext, nicht die Zeitschriftenfassung | Eine Stadt. Kurven mit einem Sprung und mit zwei Sprüngen (1, dann ½, dann 0), geglättet über N Stufen. Nicht zu verwechseln mit unseren zwei Stufen. Bei zwei Sprüngen gibt es ein stabiles Gleichgewicht neben einer großen Dauerwelle. Diese Kurve erfüllt Re P̂ ≥ 0 bei N = 2 und 4 und verletzt es bei N = 6, 8, 20 (`chain3_control.py`, Gleitkomma). Ein Widerspruch wäre nur eine Dauerwelle bei N ≤ 4, davon habe ich dort nichts gelesen. Kein Netz |
 | ScienceDirect S0025556426000611 (Math. Biosci. 2026) | **nicht geöffnet.** Vermutlich Scarabel, Coldwell, Cassidy, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196), davon Zusammenfassung, Einleitung und Anfang des Modellteils. Dass es dieselbe Arbeit ist, ist nicht bestätigt | Eine Stadt, zwei mögliche Dauerzustände. Ansteckung und Immunverlust hängen an der Zeit seit der Infektion, ein anderes Modell |
 | Stech, Williams 1981 | Original weiter nicht zugänglich, nur aus Zitaten | Kriterium für eine Stadt, Kern von Satz B |
 | Muroya, Enatsu, Kuniya 2013 und 2015 | nur Zusammenfassungen | Netze, nur hinreichende Bedingungen an die Raten |
-| [arXiv 2311.00592](https://arxiv.org/abs/2311.00592) | nur Zusammenfassung | Verschieden schneller Immunverlust, also Mischungen, eine Stadt. Ob dort Stabilität steht, ist nicht geprüft |
+| [arXiv 2311.00592](https://arxiv.org/abs/2311.00592) | arXiv-Fassung, ausgelesener Text nach Modell und Stabilität durchsucht, nicht ganz gelesen | El Khalifi, Britton: eine Stadt, zwei **feste** Personengruppen mit verschiedener Verlustrate, mit Geburten und Todesfällen. Keine Mischung im Sinn von Satz A. Gefunden: genau ein endemisches Gleichgewicht für R0 > 1, keine Aussage zu dessen Stabilität |
 
 Gesucht über Websuche und alphaXiv nach Netzen mit allgemeiner Immunitätsdauer sowie positiv definiten, vollständig monotonen und log-konvexen Kernen. Weder ein Satz noch ein Gegenbeispiel für Netze gefunden. Das belegt keine Neuheit. Keine Suche wurde von einem Sicherheitsfilter gestoppt.

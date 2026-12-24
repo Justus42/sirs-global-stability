@@ -6,7 +6,7 @@
 
 - **Speicherfunktionen für die Schutzkurve** (quadratisch oder vom Volterra-Typ in den Klassen z_k), um die Stadt-Ungleichung direkt zu zeigen. Es fand sich keine, die für alle Zuströme F das richtige Vorzeichen hat. Stattdessen half der Vergleich mit dem Mittelwert m = E y und ln(y/x).
 - **Andere Maße für Unruhe** statt ln E y − E ln y, etwa zweites Moment oder Entropie: numerisch verletzt, eine Stadt kann sie verstärken.
-- **Die einfache Ungleichung m·E[F/y] ≤ E[F] für alle Kurven mit Re P̂ ≥ 0:** Der Beweis braucht einen nichtnegativen Resolventenkern und ein festes Vorzeichen im Kern von 1/P̂. Beides fehlt ohne log-konvexe Kurve. Im Grenzfall seltener hoher Wellen ist die Ungleichung dort vermutlich falsch (nur überschlagen).
+- **Die einfache Ungleichung m·E[F/y] ≤ E[F] für alle Kurven mit Re P̂ ≥ 0:** Der Beweis braucht 1/P̂ = λ + α + ∫(1−e^{−λu})ν(du) mit ν ≥ 0. Das ist mehr als Re P̂ ≥ 0. Log-konvex muss P dafür nicht sein. Im Grenzfall seltener hoher Wellen ist die Ungleichung dort vermutlich falsch (nur überschlagen).
 
 **Falsche Treffer in der Suche:** Scheinbare Gegenbeispiele kamen von zu grobem Fourier- oder Frequenzraster und von einem Mittelwertfehler in der Quadratur. Mit bandbeschränkten Verläufen verschwanden alle. Eine Kontrolle mit γ = 1000 war zu kurz gerechnet und deshalb keine, bei γ ≈ 200 und Zeit 600 trägt sie.
 
