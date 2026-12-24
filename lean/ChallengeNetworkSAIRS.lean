@@ -20,7 +20,7 @@ stage (symptomatic) and immune:
   `I i' = α i * A i - (δI i + μ i + mI i) * I i`
   `R i' = μ i * p i + δA i * A i + δI i * I i + ν i * S i - (γ i + μ i + mR i) * R i`
 
-New here are `mA`, `mI`, `mR`, additional death rates of the two infected stages and of the immune, and `p`, the
+Added here are `mA`, `mI`, `mR`, additional death rates of the two infected stages and of the immune, and `p`, the
 vaccinated fraction of the newborn. People are born at a constant rate, also if the disease kills. Numbers are counted
 in units of the size that the city has without additional deaths. The size of a city may change, and infection depends
 on the number of infected people, not on their fraction of the present population. A city with `μ i = 0` is closed:
@@ -44,8 +44,9 @@ change `R0`).
 **The results.**
 
 * `solutions`: every admissible start has exactly one solution for `t ≥ 0`.
-* `extinction`: if `R0 ≤ 1`, there is no equilibrium with infection. The infection dies out from every start, unless
-  in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades, all three.
+* `extinction`: if `R0 ≤ 1`, there is no equilibrium with infection. The infection dies out from every start. The last
+  sentence is not proved if in some city three things come together: the susceptible are vaccinated, the immune die from
+  additional causes, and immunity fades.
 * `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. If every city is `Covered`, it is stable,
   and every solution that starts with somebody who can still infect others converges to it. All other solutions
   converge to the state without infection, which is not stable.
@@ -57,7 +58,8 @@ solution has waves that go on forever. Waves that die down are not excluded.
 nor a counterexample. Such a city has additional deaths and fading immunity, and one of three things holds: nobody
 recovers from the second stage; or the susceptible are vaccinated and the immune die from additional causes; or the
 susceptible are vaccinated and both inequalities fail. In the last case the first stage and immunity both last shorter
-on average than the second stage.
+on average than the second stage. Also open: whether the infection always dies out for `R0 ≤ 1` if in some city the
+susceptible are vaccinated, the immune die from additional causes and immunity fades.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
 equal in all groups. With `R0` as defined here, the statements contain its theorems on extinction, on the number of

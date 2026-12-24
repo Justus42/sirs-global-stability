@@ -2,6 +2,17 @@
 
 Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut Koordinator endgültig: `everyNetworkTheorem`, ohne Bedingung an die Raten.
 
+## Zweite Fassung mit Todesfällen (lokal, noch nicht hochgeladen)
+
+Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die zweite ist offen:
+
+- [ ] Pull Requests 196 (Beweis), 197 (Literatur) und 198 (Prüfung) auf `main`, die Texte verweisen darauf.
+- [ ] Lesebericht zum Eintrag nach `pruefungen/`, danach in den Metadaten verlinken.
+- [ ] Wortlaut zu Luo u. a. 2021 mit Eintrag 1 gleich halten. Er wird dort noch mit Justus geklärt. Den Volltext kennt nur ChatGPT (Dot).
+- [ ] Muroya u. a. 2013 und 2014: Modell am Volltext abgleichen. Erst dann sagen, dass sie enthalten sind.
+- [ ] Lesungen dieser Fassung durch Gemini und ChatGPT (Dot), Platzhalter in Metadaten und `EXPLAINER.md` ersetzen.
+- [ ] Freigabe von Titel und Abstract durch Justus.
+
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 
 | Feld | Wert |
