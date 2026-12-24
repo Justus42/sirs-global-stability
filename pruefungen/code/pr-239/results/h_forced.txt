@@ -1,0 +1,4 @@
+h: smallest mean H(phi) - H(v) +8.703e-12
+(u-1)^2/2: smallest mean H(phi) - H(v) -6.589e+00
+u ln u - u + 1: smallest mean H(phi) - H(v) -1.723e+00
+1/u + u - 2, half: smallest mean H(phi) - H(v) -2.466e+01

@@ -1,0 +1,6 @@
+C K 900: T = 1.0205915217  R0 = 61.9936
+   city 0: y/y* 0.0060 .. 1.5984  mean h(y)-h(phi) = +0.002059
+   city 1: y/y* 0.0058 .. 1.6374  mean h(y)-h(phi) = -0.001199
+   city 2: y/y* 0.0055 .. 1.6400  mean h(y)-h(phi) = -0.000861
+C: after T/n: |ln y - ln y(start) moved| max 5.5e-06, not moved 2.3e+00
+  largest |mu|^n: [26.3534  0.9996  0.999   0.999   0.999   0.999 ]  number > 1.01: 1  distance of 1 to the spectrum: 9e-07
