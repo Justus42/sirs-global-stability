@@ -13,8 +13,8 @@ condition on the rates of a city can be added to the network theorem by proving 
 The function `U` of the city may be negative. Together with the share of the city in the function of the network,
 `(X * h (x / X) + A * h (a / A)) / J`, it has to be nonnegative and to bound `a` from below.
 
-`Zone`: a closed set of states `(x, a, y, z)` of the city that every path enters. A city may use one if its function makes
-sense only there.
+`Zone`: a closed set of points `(x, a, y, z, t₁, t₂)` of the city that every path enters. A city may use one if its function
+makes sense only there.
 -/
 
 open Set Filter Topology
@@ -38,14 +38,17 @@ structure Path (x a y z j : ℝ → ℝ) : Prop where
   size : ∀ t, 0 ≤ t → x t + a t + y t + z t ≤ 1
 
 /-- A closed neighbourhood of the equilibrium that every path enters for good. -/
-structure Zone (D : Set (ℝ × ℝ × ℝ × ℝ)) : Prop where
+structure Zone (p₁ p₂ : ℝ) (D : Set Pt) : Prop where
   closed : IsClosed D
-  nhds : D ∈ 𝓝 (C.X, C.A, C.Y, C.Z)
-  enter : ∀ x a y z j : ℝ → ℝ, C.Path x a y z j → ∀ᶠ t in atTop, (x t, a t, y t, z t) ∈ D
+  nhds : D ∈ 𝓝 C.rest
+  enter : ∀ x a y z j t₁ t₂ : ℝ → ℝ, C.Path x a y z j →
+    (∀ t, 0 ≤ t → HasDerivWithinAt t₁ (p₁ * (x t / C.X - t₁ t)) (Ici 0) t) →
+    (∀ t, 0 ≤ t → HasDerivWithinAt t₂ (p₂ * (x t / C.X - t₂ t)) (Ici 0) t) →
+    ∀ᶠ t in atTop, (x t, a t, y t, z t, t₁ t, t₂ t) ∈ D
 
 /-- The region of a city, intersected with its zone. If the disease kills and immunity is lost, the size is at most `1`. -/
-def zoned (p₁ p₂ ρ ξ : ℝ) (D : Set (ℝ × ℝ × ℝ × ℝ)) : Set Pt :=
-  {q | q ∈ C.region p₁ p₂ ρ ξ ∧ (C.δ ≠ 0 → ¬C.NoDeaths → excess q ≤ 0) ∧ (q.1, q.2.1, q.2.2.1, q.2.2.2.1) ∈ D}
+def zoned (p₁ p₂ ρ ξ : ℝ) (D : Set Pt) : Set Pt :=
+  {q | q ∈ C.region p₁ p₂ ρ ξ ∧ (C.δ ≠ 0 → ¬C.NoDeaths → excess q ≤ 0) ∧ q ∈ D}
 
 /-- The share of the city in the function of the network, divided by `J`. -/
 noncomputable def share (q : Pt) : ℝ := (C.X * hfun (q.1 / C.X) + C.A * hfun (q.2.1 / C.A)) / C.J
@@ -68,7 +71,7 @@ before the lower bound `ξ` of `x`, and `U` after it. A city without additional 
 zone other than the whole space is admitted if the disease kills, immunity is lost, and `0 < γ`. -/
 def Good : Prop :=
   ∃ p₁ p₂ ρ, C.Clock p₁ p₂ ρ ∧ (C.δ ≠ 0 → ¬C.NoDeaths → 0 < C.γ) ∧
-    ∃ D, (D = univ ∨ (C.δ ≠ 0 ∧ ¬C.NoDeaths ∧ C.Zone D)) ∧ ∃ E, C.IsTight E ∧
+    ∃ D, (D = univ ∨ (C.δ ≠ 0 ∧ ¬C.NoDeaths ∧ C.Zone p₁ p₂ D)) ∧ ∃ E, C.IsTight E ∧
       ∀ ξ > 0, ∃ U, C.Fits p₁ p₂ (C.zoned p₁ p₂ ρ ξ D) E U
 
 variable {C}
