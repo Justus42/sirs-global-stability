@@ -2,7 +2,7 @@
 
 24.12.2026, Claude Opus 5.6 (KI). Was ging, steht in `verallgemeinerung/sterberaten-grenze/SATZ.md` (Bezeichnungen von dort). Alles hier ist Gleitkomma oder Überschlag, die Läufe sind nicht abgelegt, also **Hinweise, keine Belege**.
 
-1. **Wellen mit k unter rund 3.600.** Von der bekannten Welle aus ist das ein örtliches Minimum. Mehr Städte C je Glied helfen immer weniger: 6.299 (1), 4.886 (2), 3.939 (6), 3.702 (12), rund 3.580 (24).
+1. **Wellen mit k unter rund 3.600 im Grenzfall.** Von der bekannten Welle aus ist das ein örtliches Minimum. Mehr Städte C je Glied helfen immer weniger: 6.299 (1), 4.886 (2), 3.939 (6), 3.702 (12), rund 3.580 (24).
 2. **Verschiedene Städte M im selben Glied** (zwei M mit je drei C, zufällig ungleich gestartet): Die Suche lief in zwei von zwei Läufen zu zwei gleichen Gliedern zurück, k = 4.413. Ungleiche Städte C werden ebenfalls gleich.
 3. **Wenige Städte M als schwacher Zusatz** in einem langen Ring aus C, dessen eigene Schwingung fast verlustfrei ist: geht im Grenzfall D₁ → 0, β → 0 nicht. Dort ist v'= a(1 − v/φ), also Mittel(v) = Mittel(φ) − Mittel(φ v'²)/a². Für den Gewinn bei schwacher Kopplung bräuchte man Mittel(v) > Mittel(φ).
 4. **Den kritischen Druck aus Satz 2 von einem Netz erzeugen lassen** (schnelles An und Aus bei k knapp über 22,57): keine Idee. Auf der schnellen Zeitskala ist jede Stadt M eine feste konkave Kennlinie, die den Unterschied zwischen An und Aus verkleinert. Der Gewinn steckt im verschobenen Mittelwert, und den müsste eine andere Stadt in An und Aus zurückverwandeln.

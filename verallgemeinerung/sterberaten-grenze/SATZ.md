@@ -1,7 +1,7 @@
 # Wo liegt die Grenze bei beliebigen Sterberaten?
 
 Stand 24.12.2026, Claude Opus 5.6 (KI). Kein Lean, von keinem Mathematiker gelesen. Neuheit: **unbekannt**, begrenzte Suche in Abschnitt 8.
-**Status:** Satz 1 und 2 **behauptet** (Handbeweis, noch von niemandem geprüft). Die Zahl 22,57 und alle Wellen sind **gerechnet, nicht bewiesen**.
+**Status:** Satz 1 und 2 **behauptet** (Handbeweis). Eine andere Sitzung desselben KI-Modells hat den Stand `5c36c65` geprüft: Beide Sätze halten, k_c und die drei Wellen hat sie mit eigenen Programmen bestätigt. Ihre sieben Befunde sind eingearbeitet (Abschnitt 9). Die Zahl 22,57 und alle Wellen sind **gerechnet, nicht bewiesen**.
 Eine Seite in einfachem Deutsch: `KURZ.md`. Was nicht ging: `versuche/sterberaten-grenze.md`.
 Kürzel: **[O]** `../ohne-ordnung/SATZ.md`, **[Dp]** `../ohne-ordnung/DOPPELT.md`, **[G]** `../ohne-ordnung/gegenbeispiel/SATZ.md`, **[L]** `../todesfaelle-netz-luecken/SATZ.md`.
 
@@ -15,12 +15,12 @@ Im Hauptsatz mit beliebigen Sterberaten ist das ohne Impfung und mit μI = μR e
 
 | k in den Städten | Was gilt | Art des Belegs |
 |---|---|---|
-| k ≤ 1; im Hauptsatz auch k ≤ 2 | alles pendelt sich ein, für echte Raten (im Netzsatz unter den Zusatzbedingungen aus [L], Abschnitt 6) | bekannt: (K), (Z) und (M) |
+| k ≤ 1; im Hauptsatz auch k ≤ 1 + δ/(δ + ν), ohne Impfung also k ≤ 2 | alles pendelt sich ein, für echte Raten (im Netzsatz unter den Zusatzbedingungen aus [L], Abschnitt 6) | bekannt: (K), (Z) und (M), hier im Grenzfall geschrieben |
 | k ≤ 22,5 | im langsamen Grenzfall keine Dauerwelle, in keinem Netz | Satz 1 von Hand, die Zahl gerechnet |
 | β ≥ 1/3 (mindestens ein Drittel der Stadt ist im Gleichgewicht nicht im Infektionskreislauf), k beliebig | ebenso | Satz 1, ganz von Hand |
-| 22,57 bis rund 3.600 | **offen.** Ein Beweis Stadt für Stadt ist ab k_c(β) unmöglich (Satz 2). Eine Welle kennen wir nicht | |
-| ab rund 3.600 | es gibt Netze mit Dauerwelle | gerechnet |
-| 6.000 und 12.000 | feste Raten, 1.500 und 800 Städte, ursprüngliches Modell | gerechnet, zwei getrennte Programme |
+| 22,57 bis rund 3.700 | **offen.** Ab k_c(β) versagt der Beweis Stadt für Stadt mit dem Vergleich h (Satz 2). Eine Welle kennen wir nicht | |
+| 3.702 | es gibt im langsamen Grenzfall ein Netz mit Dauerwelle | gerechnet |
+| 6.000 und 12.000 | es gibt Netze mit Dauerwelle: feste echte Raten, 1.500 und 800 Städte, ursprüngliches Modell | gerechnet, zwei getrennte Programme |
 
 Bisher lag das mildeste gerechnete Beispiel bei k ≈ 2.300.000 mit 800 Städten ([G], Abschnitt 6), im Netzsatz mit Todesfällen bei etwa 50.000 mit 600 Städten ([L], 7b).
 
@@ -46,8 +46,12 @@ Teile durch die Werte im Gleichgewicht: ζ = S/S\*, p = x/x\*, φ = F/F\*, v = p
 
 *Städte vom Typ C* (δ = 0 oder verschwindend, F klein): p' = a(1 − p) + b(1 − v), v = pφ, a ≥ 0, b > 0. Das ist (1) mit β = 1.
 
-„Dauerwelle“ heißt ab hier: periodische, nicht konstante Lösung von (1) mit allen φ > 0.
-**Was der Grenzfall nicht hergibt:** Für echte Raten folgt daraus kein Satz. (1) sagt auch nichts über Verläufe, in denen die Infektion fast verschwindet.
+„Dauerwelle“ heißt ab hier: periodische, nicht konstante Lösung von (1) mit stetigen φ und allen φ > 0. (Stetigkeit muss man verlangen: In einem Netz nur aus Städten C legt (1) φ nicht fest.)
+*Ganz ohne Todesfälle* (D₀ = D₁ = 0) bleibt S fest, also ζ ≡ 1. Auch solche Städte sind erlaubt, siehe das Ende des Beweises in Abschnitt 3.
+
+**(K) und (Z) im Grenzfall.** Mit den Größen aus [Dp] ist hier q₁ = D₁ und 1 − τ = (μR − μI)/(γ + δ). Einsetzen gibt a − τν − D₁ = (D₀ − D₁)(δ + ν)/δ. (K) heißt also k ≤ 1 und (Z) heißt k ≤ 1 + δ/(δ + ν).
+
+**Was der Grenzfall nicht hergibt:** (1) nimmt an, dass sich bei festen Größen S auch das schnelle Netz **als Ganzes** auf seinen Zustand mit Infektion einstellt, nicht nur jede Stadt bei festem F. Das ist hier nicht gezeigt. Für echte Raten folgt daraus kein Satz. (1) sagt auch nichts über Verläufe, in denen die Infektion fast verschwindet.
 
 ## 3. Satz 1: keine Dauerwelle
 
@@ -78,7 +82,7 @@ k_c(β) = sup{ k ≥ 1 : G(m, ζ_k(m)) ≤ 0 für alle m ∈ (0,1) } .
 Aus (★) folgt (2): Sei 1 < k (k ≤ 1 am Ende). Auf dem offenen Intervall I der ζ, für die ζ' beide Vorzeichen annimmt, setze s(ζ) = sup{ g/ζ' : ζ' < 0 }. (★) für zwei Punkte gibt g₁/ζ'₁ ≥ g₂/ζ'₂ für ζ'₁ > 0 > ζ'₂. Also ist s endlich, auf kompakten Teilen von I beschränkt, und g ≥ s(ζ)ζ' für alle φ. (s ist als Supremum stetiger Funktionen messbar.)
 Ein periodischer Verlauf bleibt in I, denn wo ζ am größten oder kleinsten ist, ist ζ' = 0. (Für k ≠ 1 ist ζ' streng monoton in φ, eine Nullstelle in φ > 0 heißt also ζ ∈ I.) Wegen ∮ s(ζ)ζ' dt = 0 ist ∮g ≥ 0.
 *Gleichheit:* Am größten Wert von ζ ist ζ' = 0, also nach (★) g > 0, außer es ist ζ = 1 und φ = 1. Ist dort g > 0, dann ist g − s(ζ)ζ' auch kurz davor und danach positiv (s ist beschränkt), also ∮g > 0. Dasselbe am kleinsten Wert. Bleibt ζ ≡ 1, also ζ' ≡ 0 und φ ≡ 1.
-Für k = 1 ist ζ' = D₀(1 − ζ), also ζ ≡ 1, und (★) genügt direkt.
+Für k = 1 ist ζ' = D₀(1 − ζ), also ζ ≡ 1, und (★) genügt direkt. In Städten ohne Todesfälle ist ebenfalls ζ ≡ 1, und ∫g dμ = −∫w dμ ≥ 0 mit w wie unten.
 
 **(★) ausrechnen.** Setze q = β/(β + (1 − β)φ) ∈ (0,1), also φ = C(1 − q)/q und p = ζq/β, v = ζ(1 − q)/(1 − β). Sei m das Mittel von q. Dann ist
 
@@ -104,12 +108,14 @@ Für k = 1 ist ζ' = D₀(1 − ζ), also ζ ≡ 1, und (★) genügt direkt.
 
 denn X = C∫(1 − q)/q dμ, und mit dem Maß ω = (1 − q)μ/∫(1 − q)dμ ist ln ∫(1/q)dω ≥ ∫ln(1/q)dω ≥ ∫ln(1/q)dμ (Jensen, und 1 − q fällt mit q wie ln(1/q)). Konvexität in ζ gibt wieder (★), strikt weil bei k = 1 strikt. ∎
 
-**Satz 2 (die Methode kann nicht mehr).** Ist β < 1/3 und k > k_c(β), dann gibt es für diese Stadt einen positiven periodischen Druck φ mit Mittel h(v) > Mittel h(φ). Eine Funktion U(ζ), auch eine unstetige beschränkte oder eine mit weiteren beschränkten Größen, mit U' ≤ h(φ) − h(v) für jeden Druck gibt es dann nicht.
+**Satz 2 (mit dem Vergleich h geht es nicht weiter).** Ist β < 1/3 und k > k_c(β), dann gibt es für diese Stadt einen positiven periodischen Druck φ mit Mittel h(v) > Mittel h(φ). Eine Funktion U(ζ), auch eine unstetige beschränkte oder eine mit weiteren beschränkten Größen, mit U' ≤ h(φ) − h(v) für jeden Druck gibt es dann nicht.
 *Beweis.* Es gibt m mit G(m, ζ_k(m)) > 0, und nach (3) ein Maß aus zwei Punkten (Druck φ₁ ein Teil der Zeit, der andere Druck fast 0) mit ∫g dμ < 0 bei ζ = ζ_k(m). Schaltet man sehr schnell zwischen beiden um, bleibt ζ beliebig nahe an ζ_k(m) (dieser Wert zieht an, denn ∫ζ'dμ fällt in ζ). ∎
+
+**Was Satz 2 offen lässt:** Er betrifft nur den Vergleich mit h(q) = q − 1 − ln q. Ein Beweis Stadt für Stadt mit einer anderen konvexen Funktion H statt h ist damit nicht ausgeschlossen. Dass das wohl nicht hilft, ist nur ein Überschlag (`versuche/ohne-ordnung.md`, Punkt 3 und 8).
 
 Am Minimum heißt der Druck: 83 % der Zeit das 0,915-Fache des Gleichgewichts, 17 % der Zeit keiner.
 
-**Zweiter Rechenweg** (`threshold_check.py`): eine Stadt in den ursprünglichen Gleichungen, ν = 0, μI = μR, alle übrigen Raten frei, also **ohne** den Grenzfall, Druck mit zwei Stufen, periodische Antwort über Eigenwerte. Die Suche nach dem kleinsten k endet aus vier Zufallsstarts bei 22,579 und wandert dabei von selbst in den langsamen Grenzfall (γ/μS ≈ 3·10⁶). Schnelleres Sterben macht es dort also nicht schlimmer. Druckverläufe mit mehr Stufen, ν > 0 und μI ≠ μR sind bei echten Raten nicht durchsucht.
+**Zweiter Rechenweg** (`threshold_check.py`): eine Stadt in den ursprünglichen Gleichungen, ν = 0, μI = μR, alle übrigen Raten frei, also **ohne** den Grenzfall, Druck mit zwei Stufen, periodische Antwort über Eigenwerte. Die Suche nach dem kleinsten k endet aus vier Zufallsstarts bei 22,579 und wandert dabei von selbst in den langsamen Grenzfall, bis an den Rand des erlaubten Bereichs (γ = e¹⁸, γ/μS ≈ 3·10⁶). Der Wert ist also durch diesen Rand begrenzt und kein Minimum im Inneren. Schnelleres Sterben macht es dort also nicht schlimmer. Druckverläufe mit mehr Stufen, ν > 0 und μI ≠ μR sind bei echten Raten nicht durchsucht.
 
 ## 4. Feste Beispiele im ursprünglichen Modell
 
@@ -127,7 +133,7 @@ In B ist das ein Stadium. Zwei gleich ansteckende Stadien mit gleicher Genesungs
 - `simulate.py`, getrennt geschrieben, rechnet die Gleichungen aller Städte von diesem Start vorwärts. Der Zustand ist nach T/n, T/4 und T derselbe, um 1, n/4 und n Glieder verschoben (`results/sim_*.txt`). Unterschiede in ln y: höchstens 5·10⁻⁶ nach T/n, höchstens 3·10⁻⁴ nach T/4, rund 1 % nach T. Ohne Verschiebung sind es nach T/4 rund 5.
 - Bilanz aus Abschnitt 3: Die Städte M liefern im Mittel h(v) − h(φ) = +0,0026 (A), die Städte C verbrauchen genau so viel.
 - **Kontrolle:** Gleicher Start, in M alle Sterberaten 0,2 (k = 1): Die Welle klingt ab, größte durch kleinste Infiziertenzahl fällt in 3T von 110 auf 2,7.
-- **Die Wellen sind instabil.** Mit 1 % Zufallsstörung zerfällt A in etwa zwei Umläufen und läuft Richtung Gleichgewicht. Auch der ungestörte Lauf weicht nach 2T sichtbar ab. In einer wirklichen Bevölkerung sähe man so eine Welle nicht.
+- **Die Wellen sind instabil.** Mit 1 % Zufallsstörung zerfällt A hier in etwa zwei Umläufen und läuft Richtung Gleichgewicht. Auch der ungestörte Lauf weicht nach 2T sichtbar ab. Die Prüfsitzung fand in jedem der drei Netze genau eine wachsende Richtung, Faktor je Umlauf rund 71 (A), 96 (B) und 26 (C). Je nach Richtung der Störung hält A etwa 2 oder 4½ Umläufe (alles Gleitkomma, von mir nicht nachgerechnet). In einer wirklichen Bevölkerung sähe man so eine Welle nicht.
 
 **Medizinisch sinnlos bleibt es:** Dauert die Infektion eine Woche, dann sterben in A in den Städten M Empfängliche nach im Mittel 1,6 Jahren, Kranke und Immune nach rund 19.000 Jahren. In B hält die Immunität in M rund 40 Sekunden.
 
@@ -141,15 +147,15 @@ In B ist das ein Stadium. Zwei gleich ansteckende Stadien mit gleicher Genesungs
 | k mit 2 Städten C | 56.600 | 29.500 | 13.500 | 9.370 | 6.660 | 5.730 | 5.300 | 4.970 | 4.890 | **4.886** (n ≈ 1.083) |
 | k mit 6 Städten C | 17.800 | 12.500 | 7.650 | 5.980 | 4.740 | 4.280 | 4.080 | 3.950 | | **3.939** (n ≈ 908) |
 
-12 Städte C: 3.702. 24 Städte C: rund 3.580 (Suche nicht ganz zu Ende, Lauf nicht abgelegt). Bei einer Stadt C endet die Schar bei n ≈ 177, wie in `versuche/gegenbeispiel-einfacher.md`.
+12 Städte C: 3.702. 24 Städte C: rund 3.580 (Suche nicht ganz zu Ende, Lauf **nicht abgelegt**, deshalb steht oben 3.702). Bei einer Stadt C endet die Schar bei n ≈ 177, wie in `versuche/gegenbeispiel-einfacher.md`.
 Das sind Minima **in der Nähe der bekannten Welle**. Ganz andere Wellen können kleinere k haben, danach wurde nicht erfolgreich gesucht.
 
 Der frühere Befund „unter 2,4 Millionen kam ich nicht, mehr Paare halfen nur wenig“ lag am Suchweg, nicht am Modell.
 
 ## 6. Was offen ist
 
-1. **Zwischen 22,57 und rund 3.600.** Satz 2 sagt nur, dass man dort nicht mehr Stadt für Stadt beweisen kann. Ob es dort Wellen gibt, ist offen.
-2. **Echte Raten mit 2 < k ≤ 22.** Satz 1 gilt nur im Grenzfall. Für einen Satz bei echten Raten bräuchte man eine Funktion wie in [Dp] mit drei Größen je Stadt.
+1. **Zwischen 22,57 und rund 3.700**, bei echten Raten bis 6.000. Satz 2 sagt nur, dass man dort mit dem Vergleich h nicht mehr Stadt für Stadt beweisen kann. Ob es dort Wellen gibt, ist offen.
+2. **Echte Raten zwischen (Z) und k = 22.** Satz 1 gilt nur im Grenzfall. Für einen Satz bei echten Raten bräuchte man eine Funktion wie in [Dp] mit drei Größen je Stadt.
 3. **Strenger Nachweis der Beispiele** (Intervallrechnung oder Lean). Bisher nur Gleitkomma.
 
 ## 7. Schwache Stellen
@@ -160,6 +166,18 @@ Der frühere Befund „unter 2,4 Millionen kam ich nicht, mehr Paare halfen nur 
 
 ## 8. Literatur
 
-Zwei Websuchen und zwei Suchen über arXiv, bioRxiv und medRxiv am 24.12.2026, zusätzlich zu `literatur/2026-12-23_gegenbeispiel-sterberaten.md` und `2026-12-24_netz-todesfaelle.md`: keine Arbeit mit einer scharfen Bedingung an verschiedene Sterberaten in Mehrgruppen-SIRS und keine mit einer Dauerwelle in diesem Modell. Gelesen wurden nur Titel und Auszüge. Die Methode in Abschnitt 3 (Speicherfunktion je Teilsystem, „dissipative Systeme“ nach Willems) ist allgemein bekannt. „Nicht gefunden“ heißt nicht „neu“.
+Zwei Websuchen und zwei Suchen über arXiv, bioRxiv und medRxiv am 24.12.2026, zusätzlich zu `literatur/2026-12-23_gegenbeispiel-sterberaten.md` und `2026-12-24_netz-todesfaelle.md`: keine Arbeit mit einer scharfen Bedingung an verschiedene Sterberaten in Mehrgruppen-SIRS und keine mit einer Dauerwelle in diesem Modell. Gelesen wurden nur Titel und Auszüge. Die Methode in Abschnitt 3 (Speicherfunktion je Teilsystem, „dissipative Systeme“, Willems 1972, [doi 10.1007/BF00276493](https://doi.org/10.1007/BF00276493), nicht gelesen) ist allgemein bekannt. „Nicht gefunden“ heißt nicht „neu“.
 
 Nachrechnen: `sh run_all.sh` (rund vier Minuten).
+
+## 9. Änderungen nach der Prüfung
+
+25.12.2026, nach den Befunden der Prüfsitzung zu `5c36c65`. Alle sieben waren berechtigt, keiner trifft Satz 1, Satz 2 oder ein Beispiel.
+
+1. (Z) heißt k ≤ 1 + δ/(δ + ν), nicht k ≤ 2. Das gilt nur ohne Impfung (Abschnitt 1 und 2, `conditions.py`).
+2. Satz 2 betrifft nur den Vergleich mit h (Abschnitt 1, 3 und 6).
+3. „ab rund 3.600“ ersetzt: 3.702 im Grenzfall (abgelegt), 6.000 mit echten Raten.
+4. Instabilität für alle drei Netze mit Zahlen der Prüfsitzung (Abschnitt 4).
+5. Abschnitt 2: Einstellung des ganzen schnellen Netzes als Annahme genannt, φ stetig, Städte ohne Todesfälle ergänzt.
+6. `KURZ.md` behauptet keine Neuheit mehr, Quelle zu Willems ergänzt.
+7. Suchrand in `threshold_check.py` genannt.

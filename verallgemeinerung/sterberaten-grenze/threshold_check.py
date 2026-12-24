@@ -1,6 +1,7 @@
 """Second route to k_c, no envelope and no slow limit: one SIRS city in its original equations (muI = muR = 1, muS = k, nu = 0, all other
 rates free) under a two-level periodic pressure; the periodic response is computed exactly by eigenvalues.
-Searches the smallest k with  mean h(y/y*) > mean h(phi)."""
+Searches the smallest k with  mean h(y/y*) > mean h(phi).  The search ends at the bound gamma = e^18 of the allowed box (towards
+the slow limit), so the value it prints is limited by that bound; it is not an interior minimum."""
 import sys, time
 import numpy as np
 from scipy.optimize import minimize

@@ -19,5 +19,5 @@ for name, net in NETS.items():
             D0 = slow(M_(a+e), M_(a*e - c['dl']*c['nu'])); D1 = slow(M_(r+e), M_(r*e - c['gam']*c['dl']))
             A0 = 1 + c['nu']/c['dl']; beta = float(A0/(A0 + c['F']*(1/c['gam'] + 1/c['dl'])))
             print(f"{name}: cities M: loss rate without infection {mp.nstr(D0, 8)}, with immediate reinfection {mp.nstr(D1, 8)}, k = {mp.nstr(D0/D1, 6)}, beta = {beta:.4f}, a = {mp.nstr(D0*beta, 5)}")
-            print(f"   immunity lasts 1/{float(c['dl']/c['gam']):.6g} of the infection; condition (Z)/(M) needs k <= 2 resp. k <= 1")
+            print(f"   immunity lasts 1/{float(c['dl']/c['gam']):.6g} of the infection; in the slow limit (K) and (M) need k <= 1, (Z) needs k <= 1 + del/(del+nu) = {float(1 + c['dl']/(c['dl']+c['nu'])):.4g}")
     print(f"   R0 = {float(prod)**(1/m):.6g}  (R0^{m} exact fraction, > 1: {prod > 1})")
