@@ -1,0 +1,4 @@
+vdot seed 1 theorem: 220 networks (138 mixed), 5280 states, networks with V'>0: 0, largest V'/size -1.4e-03
+vdot seed 2 theorem: 220 networks (124 mixed), 5280 states, networks with V'>0: 0, largest V'/size -1.1e-02
+vdot seed 1 noU: 220 networks (138 mixed), 5280 states, networks with V'>0: 57, largest V'/size 1.0e+00
+eig seed 1: 12000 networks with any rates, largest Re(eigenvalue)/slowest rate -3.03e-04

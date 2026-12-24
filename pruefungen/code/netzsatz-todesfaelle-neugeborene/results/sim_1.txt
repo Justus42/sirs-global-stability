@@ -1,0 +1,1 @@
+seed 1 theorem: R0>1: 1295 networks, elsewhere at the end 0; R0<1: 318, elsewhere 0; starts below z_m 1528, with p=1 654, (B) with eta>0 and p>0 611, skipped 0, stopped by the time limit 0, not finite 0

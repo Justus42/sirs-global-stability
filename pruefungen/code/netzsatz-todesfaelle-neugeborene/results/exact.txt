@@ -1,0 +1,13 @@
+ok     shift+scale gives the model without p, same rates 
+FALSE  control: scale without shift (control)
+ok     sigma e = delta + (1-p)(mu+eta) 
+ok     old conversion: z-equation defect = mu p (1 - total) 
+ok     Lean: field(diseaseFree) = 0 
+ok     Lean: x0 = sigma * x0(p=0)  (so nextGen is similar, factor sigma_i/sigma_j) 
+ok     Lean, mu = 0 branch: equilibrium of size 1 
+ok     zeta = z_m/sigma 
+ok     mu - delta zeta = mu (1-p) e/(e - p(mu+eta)) >= 0 
+ok     (A): (1 - z_m)/sigma = 1 for eta = 0 
+ok     import: shift 
+ok     import: split of V_inf' 
+ALL AS EXPECTED
