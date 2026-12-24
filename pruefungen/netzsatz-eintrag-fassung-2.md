@@ -1,13 +1,13 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in fünf Runden, zuletzt **Commit dc3ca33**.
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in acht Runden, zuletzt **Commit f828a8225b42af1e30a97924aacacfe8fe5a86f9** (Pull Request 164).
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `6b556273b1edb0729789ed2724b56a7fefe5b7ec00bf0a0dcac9bb9ab09c4fee`, `formalization.yaml` `04de45f2e61bd12b754a92d6688a715df455ef7831a4e6389679ea376069443d`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `a7708d842529bf20b6d7de557baf7ae550b07a03c5d243702601567348abdff2`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `70751dc4a59ad77d08b73c99369d23d59e62bb22cda9b8ba9839c4a573b58666`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `5a94f13494794be345baaa7d06cd3319845efa3a70433d5fd01e62d146165401`, `formalization.yaml` `d343c066fb2f69db192b154b4c2614c0e5568e35ac7eb7eeb8dafa830956ad8c`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `c9465459f34688fa87d8b133228f45a99e2d88981c40c6d5a278da04d9646b7a`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist unter `lean/` nur der Kopfkommentar der Challenge geändert.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind seit 14b9a15 behoben. Zum Abstract in dc3ca33 gibt es einen neuen Punkt (A1 in Teil 5).** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien des Eintrags und der Bibliothek nur der Kopfkommentar der Challenge geändert.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
@@ -194,7 +194,7 @@ Gelesen: Titel und Abstract ganz, dazu alle Änderungen seit cdd3e2e, die Rückm
 
 **Mathematisch stimmt der Abstract mit `ChallengeNetworkSAIRS.lean` überein. Ein Satz ist missverständlich und sollte geändert werden.**
 
-**A1, vor der Einreichung ändern.** „additional deaths: … among the immune (recovered or vaccinated), e.g. from late effects“ kann man so lesen, als stürben Geimpfte an Spätfolgen der Impfung. Gemeint sind Spätfolgen der Infektion. Der EXPLAINER sagt es richtig. Vorschlag: „from the disease in both stages, and among the immune, e.g. from late effects of the infection (the model has one rate for recovered and vaccinated)“. Wird der Satz so ersetzt, ist dafür keine weitere Lesung nötig.
+**A1, vor der Einreichung ändern (inzwischen geändert, siehe Teil 6).** „additional deaths: … among the immune (recovered or vaccinated), e.g. from late effects“ kann man so lesen, als stürben Geimpfte an Spätfolgen der Impfung. Gemeint sind Spätfolgen der Infektion. Der EXPLAINER sagt es richtig. Vorschlag: „from the disease in both stages, and among the immune, e.g. from late effects of the infection (the model has one rate for recovered and vaccinated)“. Wird der Satz so ersetzt, ist dafür keine weitere Lesung nötig.
 
 | Stelle | Befund |
 |---|---|
@@ -210,3 +210,35 @@ Gelesen: Titel und Abstract ganz, dazu alle Änderungen seit cdd3e2e, die Rückm
 | Gemini unter `review` | stimmt mit der Rückmeldung überein: nur Titel und Abstract, geänderter Wortlaut nicht gelesen |
 
 **Vorschlag:** Im EXPLAINER steht Luo u. a. in der Tabelle ohne Todesfälle. Das Modell dort hat vier Sterberaten, also gehört die Zeile eher in die Tabelle „With deaths from the disease“, oder „different death rates“ wird ergänzt.
+
+## Teil 6: sechste Lesung (be1a39e)
+
+Gelesen: alle Änderungen seit dc3ca33. `lean/` ist unverändert, der Abstract (684 Wörter) in Metadaten und Vorlage wortgleich.
+
+- **A1 behoben**, in kürzerer Form: „e.g. from late effects of the infection (one rate for recovered and vaccinated)“.
+- Die übrigen Kürzungen ändern den Inhalt nicht. Luo u. a. hat im EXPLAINER jetzt „different death rates“.
+- **Klein:** „CaseyRDolan to the same extent“ hat ohne „as here“ keinen Bezug. „as here“ wieder einsetzen.
+
+## Teil 7: siebte Lesung, nach der Rückmeldung von ChatGPT (Dot) (2ad28e4)
+
+Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal ganz, die Rückmeldung von Dot. In `lean/` ist nur ein Satz im Kopfkommentar der Challenge geändert, der Code ist gleich. Challenge und Solution bauen.
+
+- „as here“ aus Teil 6 ist wieder eingesetzt.
+- **Starts ohne jemanden, der noch anstecken kann:** stimmt mit `Fades` in `convergence` überein, ohne Bedingung an die Städte.
+- **Verlassen des zweiten Stadiums „by recovery or natural death“:** genau δI + μ > 0. „reach“ ist α > 0.
+- **EXPLAINER, KURZFASSUNG, Challenge-Kommentar:** sagen dasselbe.
+- **Luo u. a., Theorem 5:** Der Zusatz zu den Starts entspricht S ≤ S0 im Bericht zum Volltext.
+- **`review`, Dot:** stimmt mit der Rückmeldung überein. Titel und Abstract, verglichen mit `FatalNetwork/Statement.lean`, kein Lean-Lauf.
+- **Klein:** Im Satz zu Muroya u. a. „under extra conditions not needed here“ schreiben. Ohne „extra“ klingt es, als brauchten wir auch deren Grundannahmen nicht.
+
+## Teil 8: endgültiger Stand (Pull Request 164, f828a82)
+
+**Bestätigt, keine neuen Befunde.** Verglichen habe ich den hochgeladenen Stand mit dem gelesenen Stand 2ad28e4.
+
+- **Lean:** Challenge, Solution, Comparator-Datei, der Ordner `lean/SIRS` und die Versionen von Lean und Mathlib sind gleich. Challenge und Solution bauen, `source_check` ist bestanden, jede `.lean`-Datei hat die Kopfzeile `module`.
+- **Abstract:** geändert sind nur zwei Stellen. „extra“ ist wieder eingesetzt. (C) heißt jetzt „lifelong immunity“, das ist dasselbe wie vorher, nämlich γ = 0.
+- **Verweise:** Alle Links aus dem EXPLAINER auf Dateien im Repo führen zu vorhandenen Dateien.
+- **Zusammenführung mit `main`:** Die Dateien von Eintrag 1 sind gegenüber `main` nicht verändert.
+- **Prüfskripte:** Die Änderungen nehmen den dritten Eintrag in alle Schritte auf, mit eigenen Negativkontrollen. Eine Abschwächung habe ich nicht gefunden. Im Ablauf auf GitHub ist nur die Zeitgrenze von 45 auf 75 Minuten erhöht.
+
+**Nicht gelaufen:** der Comparator an genau diesem Commit (zuletzt an a6b56e8 mit demselben Code) und das ganze `check.sh`. Beides macht der Lauf auf GitHub, er war bei Abgabe noch nicht fertig.
