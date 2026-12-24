@@ -2,6 +2,8 @@
 
 **Status: behauptet beziehungsweise vermutet, ungeprüft. Erkundung von Thema B, kein Lean.**
 
+**Fortsetzung:** [ERGEBNIS-RUNDE-2.md](ERGEBNIS-RUNDE-2.md) mit einfacherem Beispiel und Empfehlung zu Lean. Wo beide Seiten abweichen, gilt die zweite.
+
 Stand 24.12.2026, eine Runde. Nachtrag am selben Tag: Arbeit [12] im Volltext gelesen und eingearbeitet. **Nichts hier ist geprüft.** „Behauptet“ heißt: von mir hergeleitet, von niemandem gegengelesen. „Hinweis“ heißt: nur gerechnet.
 
 ## Ergebnis
@@ -39,17 +41,17 @@ Zwei Städte, Infektion im Mittel eine Woche, R0 = 5 für beide Varianten. Varia
 - **Teilweiser Kreuzschutz (nur Literatur):** Schon in einer Stadt sind Koexistenz [7] und dauerhafte Wellen [8] beschrieben. Das wäre deutlich schwerer.
 
 ## Lücken
-- Eine Suche genau nach solchen Dauerwellen hat ein Sicherheitsfilter gestoppt. Ich habe sie nicht umformuliert. **Ob der Effekt schon bekannt ist, ist also offen.** Eine Arbeit mit einschlägigem Titel [11] ist ungelesen.
+- Eine Suche genau nach solchen Dauerwellen hat ein Sicherheitsfilter gestoppt. Ich habe sie nicht umformuliert. **Ob der Effekt schon bekannt ist, ist also offen.** Die Arbeit [11] ist inzwischen gelesen, sie beschreibt einen anderen Mechanismus.
 - Eine Arbeit zu zwei Varianten in zwei Städten (SIR) [13] war im Volltext nicht erreichbar. Sie könnte Teile von Punkt 1 oder 2 enthalten.
 - In [12] wird eine Arbeit genannt, die Bedingungen für das Nebeneinander mehrerer Varianten in Städten angibt, für Krankheiten mit Überträgern wie Mücken [14]. Sie ist ungelesen und könnte Punkt 2 berühren.
 
 ## Empfehlung zu Thema B
-**Ja, aber klein und mit einer Vorbedingung.** Zuerst [11] und [13] lesen, möglichst auch [14]. Ist der Effekt dort nicht beschrieben, lohnt genau ein Paket: der Satz „beide bleiben“ und das Beispiel mit zwei Städten als Kern, der Verdrängungssatz als Beigabe. Der Verdrängungssatz allein lohnt nach [12] nicht, denn er wäre nur eine Erweiterung von Bekanntem. Die ersten beiden Beweise sind kurz, das Beispiel lässt sich exakt nachrechnen. Praktischer Kern: Unterschiedlich lange Immunität kann allein dafür sorgen, dass Varianten sich über Jahre ablösen.
+**Ja, aber klein und mit einer Vorbedingung.** Zuerst [13] lesen, möglichst auch [14] ([11] ist erledigt). Ist der Effekt dort nicht beschrieben, lohnt genau ein Paket: der Satz „beide bleiben“ und das Beispiel mit zwei Städten als Kern, der Verdrängungssatz als Beigabe. Der Verdrängungssatz allein lohnt nach [12] nicht, denn er wäre nur eine Erweiterung von Bekanntem. Die ersten beiden Beweise sind kurz, das Beispiel lässt sich exakt nachrechnen. Praktischer Kern: Unterschiedlich lange Immunität kann allein dafür sorgen, dass Varianten sich über Jahre ablösen.
 **Nicht** empfohlen: ein vollständiges Kriterium suchen oder teilweisen Kreuzschutz angehen. Ist der Effekt schon bekannt, würde ich B lassen. Den Vergleich mit Thema A macht der Koordinator.
 
 ## Literatur
 *Volltext, wesentliche Teile gelesen:* [1] Ye, Anderson, Liu, arXiv 2111.07507. [2] Ye u. a., arXiv 2111.06538. [3] Anderson, Ye, arXiv 2210.11044. [4] Doshi, Mallick, Eun, arXiv 2104.10872. [5] Doumatè, Issa, Salako, arXiv 2308.10348. [6] Poletto u. a. 2013, PLoS Comput Biol, 10.1371/journal.pcbi.1003169. [7] Gutierrez u. a., medRxiv 10.64898/2026.08.03.26359614. [8] Gavish, arXiv 2412.07536.
-*Volltext ganz gelesen (PDF nicht im Repo):* [12] Li, Wang, Xu, Rong 2022, Math Biosci Eng 19(5), 4690–4702, 10.3934/mbe.2022218.
-*Nur Kurzfassung, Beschreibung oder Titel:* [9] Bremermann, Thieme 1989. [10] facebookresearch/atlas-lean, PR 58524 (Code nicht gelesen). [11] „Epidemic cycling in a multi-strain SIRS epidemic network model“, 10.1186/s12976-016-0040-7 (nur Titel). [13] „Effects of host migration and travel loss on strain competition in a two-patch SIR model“, J Math Biol 2026, 10.1007/s00285-026-02397-z. [14] Qiu, Kong, Li, Martcheva 2013, J Math Anal Appl 405, 12–36, 10.1016/j.jmaa.2013.03.042 (nur aus [12] bekannt).
+*Volltext ganz gelesen (nicht im Repo):* [12] Li, Wang, Xu, Rong 2022, Math Biosci Eng 19(5), 4690–4702, 10.3934/mbe.2022218. [11] Zhang 2016, „Epidemic cycling in a multi-strain SIRS epidemic network model“, Theor Biol Med Model 13:14, 10.1186/s12976-016-0040-7.
+*Nur Kurzfassung, Beschreibung oder Titel:* [9] Bremermann, Thieme 1989. [10] facebookresearch/atlas-lean, PR 58524 (Code nicht gelesen). [13] „Effects of host migration and travel loss on strain competition in a two-patch SIR model“, J Math Biol 2026, 10.1007/s00285-026-02397-z. [14] Qiu, Kong, Li, Martcheva 2013, J Math Anal Appl 405, 12–36, 10.1016/j.jmaa.2013.03.042 (nur aus [12] bekannt).
 
 Rechenwege und Zahlen: [HERLEITUNGEN.md](HERLEITUNGEN.md), Programme im Ordner `code/`.

@@ -99,3 +99,46 @@ Unterschiede zu unserem Modell: Wanderung statt Ansteckung zwischen Städten, Ge
 - Im zweiten Fall braucht man eine positive untere Schranke für S_i(t). Genannt wird nur die Beschränktheit. Die Schranke folgt aus λ_i > 0 und beschränkten I.
 
 **Dort genannte, hier ungelesene Nachbararbeiten:** Qiu, Kong, Li, Martcheva 2013 (Überträger, mehrere Varianten, Städte; laut S. 4691 Persistenz- und Koexistenzbedingungen, 10.1016/j.jmaa.2013.03.042); Arino, Jordan, van den Driessche 2007 (SEIR, 10.1016/j.mbs.2005.09.002); Marvá u. a. 2012 (SIS mit schneller Wanderung, 10.1016/j.ecocom.2011.09.002).
+
+## Zweite Runde (24.12.2026)
+
+Status: behauptet, ungeprüft. In allen Beispielen dieser Runde ist γ = 1 und δ = 1/T, überall und für beide Varianten gleich. Mit r = p + q hat das System 3n Unbekannte. Die weggelassenen Richtungen (p und q ohne r) klingen mit der Rate δ ab.
+
+### Beispiel D: drei Städte, ganze Zahlen
+W = [[3,1,1],[0,2,4],[3,0,1]], M = [[2,6,0],[0,5,2],[1,0,0]], T = 100, beide irreduzibel.
+- Gleichgewicht: x = (1/6, 1/6, 1/3), u = (4, 6, 6)/1212, v = (6, 4, 2)/1212.
+- Eigenwertpaar 0,004717 ± 0,020119 i. Ohne Immunität keine Wurzel rechts.
+- Eindringzahlen mindestens 1,085 (Variante 1 in E2) und 1,034 (Variante 2 in E1).
+- Einziges gemeinsames Gleichgewicht: x erfüllt det(diag(x)W−1) = det(diag(x)M−1) = 0 und det[U, V, 1−x] = 0. Die Gröbnerbasis lässt für x_3 in (0,1) nur 1/3 und eine Zahl bei 0,2944 zu; dort wäre x_2 ≈ 2,98 > 1.
+- Bei denselben Matrizen instabil ab T ≈ 66,1 (Gleitkomma). x hängt nicht von T ab.
+- R0 allein: 4,86 (Variante 1) und 5,60 (Variante 2).
+- Simulation (Gleitkomma): Periode etwa 355. Zwei verschiedene Starts führen auf dieselben Höchst- und Tiefstwerte. LSODA und Radau weichen über 4.000 Zeiteinheiten höchstens 2·10⁻¹⁰ ab.
+
+### Beispiel C: zwei Städte
+W = [[2,994, 0,018], [0,01, 1,47]], M = [[0, 5,4], [0,002, 1,4964]], T = 1000.
+- Gleichgewicht: x = (1/3, 2/3), u = (1/6, 1/18)/1001, v = (1/2, 5/18)/1001. Einzige andere Lösung der beiden Determinantengleichungen hat x_1 < 0.
+- Eigenwertpaar 0,0004074 ± 0,0268978 i, ohne Immunität keine Wurzel rechts.
+- Eindringzahlen mindestens 1,069 und 1,006.
+- R0 allein: 2,99 und 1,50. Instabil ab T ≈ 429 (Gleitkomma).
+- Simulation (Gleitkomma): Periode etwa 259, zwei Starts mit denselben Höchst- und Tiefstwerten. LSODA und Radau weichen über 30.000 Zeiteinheiten höchstens 8·10⁻⁷ ab. Vom zweiten Start aus fällt ein Anteil zwischendurch auf 4·10⁻¹⁷; mit gröberer Toleranz verschiebt sich die Welle dort zeitlich, deshalb die strengen Toleranzen im Programm.
+- Die Null in M ist nicht wesentlich: Der instabile Eigenwert hängt stetig von den Raten ab.
+
+Damit ist die Vermutung „zwei Städte, Verlust nur von der Stadt oder nur von der Variante abhängig, also nie schwingend instabil“ widerlegt, vorbehaltlich der Prüfung. Gleiche Raten sind ein Sonderfall von beidem. Die Nullen in der Tabelle der ersten Runde (zwei Städte) sind also nur Seltenheit: In einer Million weit gestreuter Zufallswerte war es einer, bei dem das Gleichgewicht ohne Immunität stabil ist, und 55 weitere, bei denen es schon ohne Immunität instabil ist.
+
+### Exakter Nachweis, zwei Programme
+- `exakt.py` mit `beispiele_CD.py`: volle 4n×4n-Matrix, charakteristisches Polynom nach Faddejew-Leverrier, Routh-Schema. Ergebnis je 2 Wurzeln rechts.
+- `exakt2.py`: 3n×3n-Matrix, Polynom durch Interpolation von Determinanten, dann der Satz, dass ein Polynom vom Grad N eine Nullstelle im Abstand höchstens N·|p(z)/p'(z)| von z hat. Mit einem rationalen z folgt Re > 0 und Im ≠ 0. Außerdem Eindringzahlen über eine rationale Oberlösung und einen positiven Vektor.
+Beide stammen vom selben Verfasser (KI). Das ersetzt keinen Prüfer.
+
+### Warum zwei Städte fast immer stabil sind
+In relativen Abweichungen, mit a_i = u_iγ/x_i, b_i = v_iγ/x_i, Importanteilen α_i, β_i (Variante 1, 2), α = α_1+α_2, β = β_1+β_2 und h = 1 + γ/(μ+δ) lautet die Eigenwertgleichung
+
+    1 = Σ_i h·[ a_iα_i/(μ+α) + b_iβ_i/(μ+β) ] / ( μ + h(a_i+b_i) ).
+
+Ohne Immunität ist h = 1. Das Gleichgewicht ist dort stabil genau dann, wenn (a_1b_2 − a_2b_1)(α_2β_1 − α_1β_2) > 0. Meine Hoffnung war, dass μ = iω nie eine Lösung ist. Das stimmt nicht, siehe Beispiel C. Die gezielte Suche (`suche.py`) fand für T ≤ 200 keinen Fall, für T = 300 einen sehr extremen, ab T = 500 mildere.
+
+### Beispiel der Begleitsitzung
+`begleit-drei-staedte.json` (δ = 0,028 überall, γ verschieden), nachgerechnet mit `simulation.py`: eigenes Gleichgewicht mit Residuum 3·10⁻¹⁸, gleich dem angegebenen bis 10⁻¹⁶, Eigenwertpaar 0,003521 ± 0,026861 i (Ableitung numerisch und als Formel gleich), ohne Immunität stabil, Eindringzahlen 1,059 und 1,011, Periode 274, LSODA und Radau weichen über 12.000 Zeiteinheiten höchstens 10⁻⁹ ab. Nur Gleitkomma. **Bestätigt als Hinweis.**
+
+### Zhang 2016 („Epidemic cycling“, PMC4836137), im Volltext
+Eine Bevölkerung, in der jeder dieselbe Zahl κ zufälliger Kontaktpartner hat; Paarnäherung mit 35 Gleichungen; zwei gleiche Varianten, Kreuzschutz ψ von 0 bis 1, nachlassende Immunität, Geburten und Todesfälle. Nur Simulation. Dauerwellen gibt es dort schon mit einer Variante (nach Rozhnova und Nunes), zwei Varianten vergrößern den Bereich. Abwechselnde Vorherrschaft bei fehlendem und mittlerem Kreuzschutz; bei vollem Kreuzschutz (ψ = 1) laufen beide im Gleichtakt (Abb. 4f). Keine Städte, keine Unterschiede zwischen den Varianten, kein Satz. Mechanismus und Modell sind also andere als bei uns.
