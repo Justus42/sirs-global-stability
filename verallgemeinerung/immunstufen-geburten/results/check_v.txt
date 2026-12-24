@@ -1,0 +1,4 @@
+satz   births=True: networks with V' > 0: 0 of 1500, states 6000000, largest V'/(sum of |terms|) -1.09e-05, equilibrium error 1.9e-15
+satz   births=False: networks with V' > 0: 0 of 500, states 2000000, largest V'/(sum of |terms|) -2.81e-04, equilibrium error 3.9e-16
+control, weights of the theorem without births (must fail):
+old    births=True: networks with V' > 0: 28 of 500, states 2000000, largest V'/(sum of |terms|) 7.58e-01, equilibrium error 6.9e-15

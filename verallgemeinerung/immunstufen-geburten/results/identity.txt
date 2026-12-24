@@ -1,0 +1,7 @@
+equilibrium is one: [0, 0, 0, 0]
+step 1 and 2, dU/dt: 0
+weight a = (1-k) lambda + k: 0
+1 - k = d2 Z2 / (gamma Y): 0
+step 3, N ln s form: 0
+mu = 0 gives the old weights: [0, 0, 0]
+control, old weight at x with births (must not be 0): 1/66

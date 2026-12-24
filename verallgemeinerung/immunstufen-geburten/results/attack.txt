@@ -1,0 +1,8 @@
+control, three stages (must find instability):
+stages 3, cities 1: unstable in 6 of 12 searches, largest Re/|lambda| +0.0094
+stages 3, cities 2: unstable in 1 of 4 searches, largest Re/|lambda| +0.0089
+two stages:
+stages 2, cities 1: unstable in 0 of 30 searches, largest Re/|lambda| -0.0001
+stages 2, cities 2: unstable in 0 of 12 searches, largest Re/|lambda| -0.0001
+stages 2, cities 3: unstable in 0 of 6 searches, largest Re/|lambda| -0.0001
+simulation: 60 networks, largest distance from the equilibrium at the end 1.0e-11
