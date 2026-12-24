@@ -1,0 +1,46 @@
+== bound: every swinging mode decays at least at rate (min f + min(de+nu))/2 if contacts are mutual and nu <= ga
+reciprocal     de~0.30: 10000 nets, violations 0 (smallest ratio 1.0001); all modes against min(B, min(de+nu)), every city swinging alone: 0 (1.0006); slower than the slowest city alone at the same f: 53
+reciprocal     de~0.02: 10000 nets, violations 0 (smallest ratio 1.0005); all modes against min(B, min(de+nu)), every city swinging alone: 0 (1.0016); slower than the slowest city alone at the same f: 63
+one-way parts  de~0.30: 10000 nets, violations 152 (smallest ratio 0.2478); all modes against min(B, min(de+nu)), every city swinging alone: 0 (1.0017); slower than the slowest city alone at the same f: 232
+one-way parts  de~0.02: 10000 nets, violations 3 (smallest ratio 0.6652); all modes against min(B, min(de+nu)), every city swinging alone: 0 (1.0074); slower than the slowest city alone at the same f: 22
+
+== ring of 80 equal cities, each infected only by the next (one-way) or by both neighbours (mutual); ga=1, de=.01, R0=1.05
+one-way  rate / rate of one city = 0.761
+mutual   rate / rate of one city = 1.000
+
+== ten cities, one seeded; eps = share of contacts outside. half = days to halve small swings, [lo-hi] = the cities alone at the same f
+lag = days between first and last city's first wave; n = peaks of the total above 1.2x equilibrium (first included), nc = most in one city; T = years until within 20 % (total / worst city)
+mittel                 eps=1e-06 half  171 [171-171]  lag   40  n 5 nc 4  T 2.3 / 2.4  equil 1.25  peaks 20.77 10.14 3.73 2.07
+mittel                 eps=1e-04 half  171 [171-171]  lag   24  n 5 nc 4  T 2.3 / 2.4  equil 1.25  peaks 20.85 12.98 4.34 2.21
+mittel                 eps=1e-02 half  171 [171-171]  lag    7  n 4 nc 4  T 2.3 / 2.3  equil 1.25  peaks 27.16 4.88 2.29 1.61
+mittel                 eps=1e-01 half  171 [171-171]  lag    1  n 4 nc 4  T 2.3 / 2.3  equil 1.25  peaks 30.20 4.94 2.30 1.62
+mittel                 eps=1e+00 half  171 [171-171]  lag    0  n 4 nc 4  T 2.3 / 2.3  equil 1.25  peaks 30.24 4.94 2.30 1.62
+mittel, ungleich       eps=1e-06 half  328 [111-328]  lag  130  n 4 nc 4  T 1.9 / 4.6  equil 1.25  peaks 12.25 5.28 2.77 1.60
+mittel, ungleich       eps=1e-04 half  326 [111-328]  lag   78  n 3 nc 4  T 2.0 / 4.4  equil 1.25  peaks 12.81 2.84 1.67
+mittel, ungleich       eps=1e-02 half  206 [111-323]  lag   40  n 3 nc 4  T 2.3 / 2.7  equil 1.26  peaks 17.55 3.36 1.84
+mittel, ungleich       eps=1e-01 half  164 [104-280]  lag   19  n 3 nc 3  T 2.1 / 2.1  equil 1.36  peaks 21.44 4.07 2.10
+mittel, ungleich       eps=1e+00 half  138 [109-184]  lag    1  n 3 nc 3  T 1.8 / 1.8  equil 1.54  peaks 30.09 4.94 2.43
+Covid-artig            eps=1e-06 half   47 [47-47]  lag   11  n 3 nc 2  T 0.5 / 0.6  equil 2.19  peaks 42.64 31.37 3.61
+Covid-artig            eps=1e-04 half   47 [47-47]  lag    7  n 3 nc 2  T 0.5 / 0.6  equil 2.19  peaks 42.99 41.79 3.69
+Covid-artig            eps=1e-02 half   47 [47-47]  lag    3  n 2 nc 2  T 0.5 / 0.5  equil 2.19  peaks 58.47 3.74
+Covid-artig            eps=1e-01 half   47 [47-47]  lag    0  n 2 nc 2  T 0.5 / 0.5  equil 2.19  peaks 62.06 3.74
+Covid-artig            eps=1e+00 half   47 [47-47]  lag    0  n 2 nc 2  T 0.5 / 0.5  equil 2.19  peaks 62.16 3.74
+Covid-artig, ungleich  eps=1e-06 half   91 [31-91]  lag   25  n 3 nc 3  T 0.5 / 1.1  equil 2.57  peaks 36.13 22.51 3.83
+Covid-artig, ungleich  eps=1e-04 half   91 [31-91]  lag   16  n 2 nc 3  T 0.5 / 1.1  equil 2.57  peaks 37.52 4.03
+Covid-artig, ungleich  eps=1e-02 half   80 [31-90]  lag    9  n 2 nc 3  T 0.6 / 1.0  equil 2.57  peaks 50.38 4.25
+Covid-artig, ungleich  eps=1e-01 half   45 [29-79]  lag    5  n 2 nc 2  T 0.5 / 0.6  equil 2.62  peaks 55.25 4.28
+Covid-artig, ungleich  eps=1e+00 half   38 [30-51]  lag    1  n 2 nc 2  T 0.4 / 0.4  equil 2.71  peaks 61.91 4.05
+
+== uneven vaccination, eps = .01 and .1, equal cities: same number of doses per year at the equilibrium, spread over all or over half of the people
+mittel       eps=0.01 none  doses   0  half  171  n 4 nc 4  T 2.3 / 2.3  equil 1.254  peaks 28.42 4.86 2.29 1.61
+mittel       eps=0.01 all   doses  27  half  170  n 3 nc 3  T 2.5 / 2.5  equil 0.752  peaks 22.05 2.46 1.13
+mittel       eps=0.01 half  doses  27  half  169  n 4 nc 4  T 2.3 / 2.3  equil 0.757  peaks 21.14 2.50 1.28 0.92
+mittel       eps=0.10 none  doses   0  half  171  n 4 nc 4  T 2.3 / 2.3  equil 1.254  peaks 29.98 4.94 2.30 1.62
+mittel       eps=0.10 all   doses  27  half  170  n 3 nc 3  T 2.5 / 2.5  equil 0.752  peaks 24.06 2.50 1.13
+mittel       eps=0.10 half  doses  27  half  164  n 4 nc 4  T 2.4 / 2.4  equil 0.778  peaks 23.49 2.75 1.29 0.94
+Covid-artig  eps=0.01 none  doses   0  half   47  n 2 nc 2  T 0.5 / 0.5  equil 2.188  peaks 60.26 3.74
+Covid-artig  eps=0.01 all   doses  47  half   47  n 2 nc 2  T 0.5 / 0.5  equil 1.313  peaks 47.44 1.98
+Covid-artig  eps=0.01 half  doses  47  half   47  n 2 nc 2  T 0.5 / 0.5  equil 1.315  peaks 45.16 1.96
+Covid-artig  eps=0.10 none  doses   0  half   47  n 2 nc 2  T 0.5 / 0.5  equil 2.188  peaks 61.50 3.74
+Covid-artig  eps=0.10 all   doses  47  half   47  n 2 nc 2  T 0.5 / 0.5  equil 1.313  peaks 50.28 1.98
+Covid-artig  eps=0.10 half  doses  47  half   47  n 2 nc 2  T 0.4 / 0.6  equil 1.329  peaks 48.32 2.11
