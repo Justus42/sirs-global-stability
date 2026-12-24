@@ -3,6 +3,7 @@ module
 public import SIRS.FatalNetwork.DeathCert
 public import SIRS.FatalNetwork.PlainRest
 public import SIRS.FatalNetwork.PlainEarly
+public import SIRS.FatalNetwork.Interface
 
 @[expose] public section
 
@@ -28,5 +29,9 @@ theorem Ok.hasCert {C : City} (h : C.Ok) (hc : C.NoDeaths ∨ C.CondB ∨ C.δ =
     · exact absurd hc hd
     · exact h.hasCert_deaths hc hδ hd
     · exact absurd hc hδ.ne'
+
+/-- The three conditions give what the network needs. -/
+theorem Ok.good {C : City} (h : C.Ok) (hc : C.NoDeaths ∨ C.CondB ∨ C.δ = 0) : C.Good :=
+  (h.hasCert hc).good h fun hδ hd => ((hc.resolve_left hd).resolve_right hδ).1
 
 end SIRS.FatalNetwork.City
