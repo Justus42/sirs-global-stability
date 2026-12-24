@@ -1,0 +1,9 @@
+mu = 0: coefficients positive True, roots with positive real part 2
+mu = 1/10000: coefficients positive True, roots with positive real part 2
+mu = 1/1000: coefficients positive True, roots with positive real part 2
+mu = 1/100: coefficients positive True, roots with positive real part 0
+mu = 1/10: coefficients positive True, roots with positive real part 0
+Re of the kernel: 0
+border mu/delta: [1/6 + sqrt(7)/3] 0.04858377035486353
+mu = 1/25, gamma = 1000000: most roots with positive real part over 399 values of beta: 2, at beta y* = 41/7812500
+mu = 1/20, gamma = 1000000: most roots with positive real part over 399 values of beta: 0, at beta y* = None
