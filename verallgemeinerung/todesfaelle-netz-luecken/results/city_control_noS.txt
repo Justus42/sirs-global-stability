@@ -1,0 +1,1 @@
+noS      cities 40 states 19200: negative 156, smallest scaled value -5.81e-02, smallest of xi and M/s-1: 2.68e-03

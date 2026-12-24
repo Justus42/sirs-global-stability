@@ -1,0 +1,4 @@
+The solver successfully reached the end of the integration interval. steps 1816 1.2 s
+after 1 T: largest relative difference to the start shifted by 1 pairs: x_M 6.3e-06 a_M 5.1e-06 z_M 6.3e-06 x_C 2.0e-09 a_C 5.1e-06  change without shift a_M 0.88  a_M max/min 72.1
+after 2 T: largest relative difference to the start shifted by 2 pairs: x_M 9.9e-06 a_M 1.0e-05 z_M 9.9e-06 x_C 2.2e-09 a_C 1.0e-05  change without shift a_M 0.97  a_M max/min 72.1
+after 5 T: largest relative difference to the start shifted by 5 pairs: x_M 2.1e-05 a_M 2.9e-05 z_M 2.1e-05 x_C 1.9e-08 a_C 2.9e-05  change without shift a_M 0.98  a_M max/min 72.1

@@ -1,0 +1,6 @@
+condition (M) holds for 0.818 of the draws; there all new rates are >= 0: True
+control: outside (M) a new rate is negative in 1.000 of the draws
+eta <= d_a, d_y implies (M): True
+eta = 0: (I1) or (I2) 0.824, neither 0.176, of these (F) holds in 0.239; control: (F) whenever (I2) and not (I1): True
+eta <= d_a, d_y: (I1) or (I2) 0.824, neither 0.176, of these (F) holds in 0.204; control: (F) whenever (I2) and not (I1): True
+example: l = [ 1.1347  7.791  13.5744]  (F) holds for nu >= 0.958

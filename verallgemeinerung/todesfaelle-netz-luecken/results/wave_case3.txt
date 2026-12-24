@@ -1,0 +1,10 @@
+limit model, 200 pairs: T 1.0000715 residual 4e-16
+slow model, 300 pairs, a = b = 0.004: T 0.379139 c 0.010970
+full model: T 0.387153 c 0.010274 eta 995.5
+rates of net_case3.json, all fixed: grid 8 per shift, T 0.384373170 residual 6e-12
+  grid 16 per shift, T 0.384361382 residual 2e-15
+  grid 32 per shift, T 0.384359904 residual 3e-15
+infected / equilibrium in M at one moment: 0.0213 .. 1.5398
+R0 = 102.171
+cities M: (I1) holds: False, (I2+) holds: False
+cities M: f1 = 56.6, l1 = 0.0011, so condition (M) fails; (mu+f1)/(mu+l1) = 4.717e+04

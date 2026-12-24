@@ -1,0 +1,1 @@
+badF     cities 40 states 19200: negative 942, smallest scaled value -9.27e-01, smallest of xi and M/s-1: -4.82e+01
