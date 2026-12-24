@@ -24,7 +24,8 @@ There are also Lean proofs for the basic model, for SIRS with births and deaths,
 infectious stages under a condition on the recovery rates, and for any number of infectious stages that share one
 recovery rate within each population. The proofs were written by AI and reviewed by separate
 sessions of the same AI model. No mathematician has read them. For networks, no earlier proof of either result was
-found, but important papers could not be read in full, so novelty is not established. See [`STATUS.md`](STATUS.md) (German).
+found, but important papers could not be read in full, so novelty is not established. For one population with two infectious
+stages, others published Lean proofs dated 15 and 16 December 2026; they are listed in [`palomar/EXPLAINER.md`](palomar/EXPLAINER.md). See [`STATUS.md`](STATUS.md) (German).
 
 ## How this project works
 

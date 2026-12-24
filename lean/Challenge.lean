@@ -99,7 +99,9 @@ not obtain the full text and do not know the exact hypotheses. The paper may the
 contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we could not read. For one city and a special case of two stages of
 infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and Ahmad (2026, doi
 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection proportional to `x * y`, and
-convergence is taken over from a paper on a different model.
+convergence is taken over from a paper on a different model. For one city and `1 < R0`, formal proofs published by
+others, dated 15 and 16 December 2026, cover `threshold_two_stages`. They are listed in `formalization.yaml`; we
+have not checked them. A limited search of open repositories found no formal proof of the network theorems here.
 
 **Relatives of `not_every_solution_settles`.** That a stable equilibrium can coexist with lasting oscillations
 is known: Scarabel, Coldwell and Cassidy (arXiv:2511.09196) show it numerically for one population, where

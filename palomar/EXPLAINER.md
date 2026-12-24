@@ -274,13 +274,13 @@ statement with its plain-language form.
 | Death rates in any order, several cities | Equilibrium unique and stable for *R₀ > 1*: with one death rate per city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1*, and convergence if susceptible people die faster than others: no proof found. Tang, Teng and Jiang (2015) ask about the latter | `threshold_any_deaths` |
 | Death rates in any order: some infected start does not converge | no such example found for several groups with constant rates and infection proportional to *x y*. Similar behaviour in other models: yes, see below | `not_every_solution_settles` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
-| Two infection stages | latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
+| Two infection stages | one city, *R₀ > 1*: yes, in Lean proofs by others, see below. Latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
 
 **Is any of this new? Unknown.** For one population, corresponding theorems are known. For several cities (in the literature: *groups*) we know proofs only
-under additional conditions. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
+under additional conditions or for special couplings. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
 1993, for a model with births that contains the basic one. A search on 22 and 23 December 2026 found no earlier proof that we
 could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:
 
@@ -318,6 +318,20 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
 - **Fan, Hao, Sun and Wei (2018)** treat several populations with a latent period and vaccination, **Muroya, Kuniya and Enatsu
   (2015)** several populations with delays and relapse, **Yang, Draief and Yang (2017)** SIRS on network nodes. We could not
   read these three. They may contain parts of the results.
+
+**Lean proofs by others.** A limited search of public Lean repositories, which ended on 24 December 2026, found no Lean proof of our theorems for
+networks. It did find the following. We read the source text, but did not compile or check these proofs and did not use them. The dates are those of the commits (UTC).
+
+| Account | Date | What it treats | How it relates to this entry |
+|---|---|---|---|
+| CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)) | 16 December 2026, proof on paper 15 December | two infection stages with vaccination, one city, *R₀ > 1* | covers `threshold_two_stages` for one city and *R₀ > 1* |
+| 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) | 15 December 2026 | the same, for starts in the interior; builds on 769 | the same, for those starts |
+| bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)) | 15 December 2026 | the same, with births and for starts in the interior; builds on 769 | the same, for those rates and starts |
+| bigdog69-lab ([a679fb5](https://github.com/bigdog69-lab/left-to-solve-biology/tree/a679fb5669446dd307d0e0d156aaabdb03e373df)) | 16 December 2026 | malaria: humans with waning immunity and mosquitoes, *R₀ > 1* | not contained, since mosquitoes do not recover |
+| akiezun ([58530](https://github.com/facebookresearch/atlas-lean/pull/58530)) | 18 December 2026 | several groups with lifelong immunity (Guo, Li and Shuai 2006), *R₀ > 1* | not contained, since immunity is lost in all our models |
+| sntntHb ([repository](https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4)) | 17 December 2026 | one city, three *infection* stages: a numerical example violates the Hurwitz criterion | related to `three_stages_unstable`, which is about three *immune* stages |
+
+The gaps of this search are listed in [`literatur/`](../literatur/2026-12-24_lean-repos.md) (German).
 
 **What the method takes from others.** Terms of the form *G* go back to Volterra and were used systematically by
 Goh. The choice of the weights *cᵢ* for models with several populations is due to Guo, Li and Shuai. For one
