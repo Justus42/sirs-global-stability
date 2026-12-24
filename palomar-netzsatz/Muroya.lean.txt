@@ -1,0 +1,501 @@
+module
+
+public import SolutionNetworkSAIRS
+
+/-!
+# The multi-group SIRS model of Muroya, Enatsu and Kuniya is a case of the statements of the entry
+
+Model of Muroya, Enatsu, Kuniya (2013) and Muroya, Kuniya (2014), with one infectious stage and three death rates
+`μ₁ ≤ min(μ₂, μ₃)`, in numbers of people:
+
+  `S k' = b k - μ₁ k * S k - (∑ j, β k j * I j) * S k + δ k * R k`
+  `I k' = (∑ j, β k j * I j) * S k - (μ₂ k + γ k) * I k`,   `R k' = γ k * I k - (μ₃ k + δ k) * R k`.
+
+In the file `Λ = b`, `d = μ₁`, `c = μ₂ + γ`, `g = γ`, `q = δ` and `e = μ₃ - μ₁`. The stage is split into two, with the
+step from the first to the second at rate `1`, and numbers are counted in units of `Λ k / d k`. The theorem at the end is
+stated with the letters of the papers. This is `RossMacdonald.lean.txt` with one more rate, `e`, the additional death
+rate of the immune, and with the case `R0 ≤ 1`.
+-/
+
+@[expose] public section
+open NetworkSAIRS Set Filter Topology
+
+namespace Muroya
+variable {n : ℕ}
+
+structure Params (n : ℕ) where
+  Λ : Fin n → ℝ
+  d : Fin n → ℝ
+  c : Fin n → ℝ
+  g : Fin n → ℝ
+  q : Fin n → ℝ
+  e : Fin n → ℝ
+  β : Matrix (Fin n) (Fin n) ℝ
+
+namespace Params
+
+structure Ok (P : Params n) : Prop where
+  Λ_pos : ∀ k, 0 < P.Λ k
+  d_pos : ∀ k, 0 < P.d k
+  g_nonneg : ∀ k, 0 ≤ P.g k
+  q_nonneg : ∀ k, 0 ≤ P.q k
+  e_nonneg : ∀ k, 0 ≤ P.e k
+  le_c : ∀ k, P.d k + P.g k ≤ P.c k
+  irr : P.β.IsIrreducible
+  covered : ∀ k, P.q k = 0 ∨ 0 < P.g k
+
+def force (P : Params n) (I : Fin n → ℝ) (k : Fin n) : ℝ := ∑ j, P.β k j * I j
+def dS (P : Params n) (S I R : Fin n → ℝ) (k : Fin n) : ℝ := P.Λ k - P.d k * S k - P.force I k * S k + P.q k * R k
+def dI (P : Params n) (S I _R : Fin n → ℝ) (k : Fin n) : ℝ := P.force I k * S k - P.c k * I k
+def dR (P : Params n) (_S I R : Fin n → ℝ) (k : Fin n) : ℝ := P.g k * I k - (P.q k + P.d k + P.e k) * R k
+
+def Solves (P : Params n) (S I R : ℝ → Fin n → ℝ) : Prop :=
+  ∀ t, 0 ≤ t → ∀ k, HasDerivWithinAt (fun t => S t k) (P.dS (S t) (I t) (R t) k) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => I t k) (P.dI (S t) (I t) (R t) k) (Ici 0) t ∧
+    HasDerivWithinAt (fun t => R t k) (P.dR (S t) (I t) (R t) k) (Ici 0) t
+
+/-- One over the size of group `k` without infection. -/
+noncomputable def w (P : Params n) (k : Fin n) : ℝ := P.d k / P.Λ k
+
+/-- The rates of the entry. -/
+noncomputable def rates (P : Params n) : Rates n where
+  βA := Matrix.of fun i j => P.β i j / P.w j
+  βI := Matrix.of fun i j => P.β i j / P.w j
+  α := fun _ => 1
+  δA := P.g
+  δI := P.g
+  γ := P.q
+  ν := fun _ => 0
+  μ := P.d
+  p := fun _ => 0
+  mA := fun k => P.c k - P.d k - P.g k
+  mI := fun k => P.c k - P.d k - P.g k
+  mR := P.e
+
+variable {P : Params n}
+
+theorem Ok.w_pos (hP : P.Ok) (k : Fin n) : 0 < P.w k := div_pos (hP.d_pos k) (hP.Λ_pos k)
+theorem Ok.c_pos (hP : P.Ok) (k : Fin n) : 0 < P.c k := by linarith [hP.d_pos k, hP.g_nonneg k, hP.le_c k]
+
+theorem irr_congr {A B : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsIrreducible) (hB : ∀ i j, 0 ≤ B i j)
+    (h : ∀ i j, 0 < A i j ↔ 0 < B i j) : B.IsIrreducible := by
+  refine ⟨hB, ?_⟩
+  have := hA.connected
+  have e : A.toQuiver = B.toQuiver := by
+    unfold Matrix.toQuiver
+    congr 1
+    funext i j
+    rw [propext (h i j)]
+  rwa [← e]
+
+theorem rates_valid (hP : P.Ok) : P.rates.Valid := by
+  have h1 (i j) : 0 ≤ P.β i j / P.w j := div_nonneg (hP.irr.nonneg i j) (hP.w_pos j).le
+  have h2 (k) : 0 ≤ P.c k - P.d k - P.g k := by linarith [hP.le_c k]
+  refine ⟨h1, h1, irr_congr hP.irr (fun i j => add_nonneg (h1 i j) (h1 i j)) fun i j => ?_, fun _ => one_pos,
+    hP.g_nonneg, hP.g_nonneg, hP.q_nonneg, fun _ => le_rfl, fun k => (hP.d_pos k).le, fun _ => le_rfl,
+    fun _ => zero_le_one, h2, h2, hP.e_nonneg, fun k => ?_, fun k => ?_, fun k h => absurd h (hP.d_pos k).ne'⟩
+  · show _ ↔ 0 < P.β i j / P.w j + P.β i j / P.w j
+    constructor
+    · intro h; have := div_pos h (hP.w_pos j); linarith
+    · intro h
+      by_contra h3
+      have : P.β i j = 0 := le_antisymm (not_lt.1 h3) (hP.irr.nonneg i j)
+      simp [this] at h
+  · show 0 < P.g k + P.d k
+    linarith [hP.d_pos k, hP.g_nonneg k]
+  · show 0 < P.q k + P.d k * (1 - 0)
+    linarith [hP.d_pos k, hP.q_nonneg k]
+
+theorem rates_covered (hP : P.Ok) (k : Fin n) : P.rates.Covered k :=
+  (hP.covered k).elim (fun h => Or.inr (Or.inl h)) fun h => Or.inr (Or.inr ⟨h, Or.inl rfl⟩)
+
+theorem r_dS (s a y r : Fin n → ℝ) (k : Fin n) :
+    P.rates.dS s a y r k = P.d k * (1 - 0) - P.rates.force a y k * s k - (P.d k + 0) * s k + P.q k * r k := rfl
+theorem r_dA (s a y r : Fin n → ℝ) (k : Fin n) :
+    P.rates.dA s a y r k = P.rates.force a y k * s k - (1 + P.g k + P.d k + (P.c k - P.d k - P.g k)) * a k := rfl
+theorem r_dI (s a y r : Fin n → ℝ) (k : Fin n) :
+    P.rates.dI s a y r k = 1 * a k - (P.g k + P.d k + (P.c k - P.d k - P.g k)) * y k := rfl
+theorem r_dR (s a y r : Fin n → ℝ) (k : Fin n) :
+    P.rates.dR s a y r k = P.d k * 0 + P.g k * a k + P.g k * y k + 0 * s k - (P.q k + P.d k + P.e k) * r k := rfl
+
+theorem force_eq (hP : P.Ok) {I a y : Fin n → ℝ} (h : ∀ k, a k + y k = P.w k * I k) (k : Fin n) :
+    P.rates.force a y k = P.force I k := by
+  refine Finset.sum_congr rfl fun j _ => ?_
+  show P.β k j / P.w j * a j + P.β k j / P.w j * y j = _
+  rw [← mul_add, h j]
+  have := (hP.w_pos j).ne'
+  field_simp
+
+/-- Every solution lifts to a solution of the model of the entry. -/
+theorem lift (hP : P.Ok) {S I R : ℝ → Fin n → ℝ} (h : P.Solves S I R) :
+    ∃ y : ℝ → Fin n → ℝ, (∀ k, y 0 k = 1 / (1 + P.c k) * (P.w k * I 0 k)) ∧
+      P.rates.Solves (fun t k => P.w k * S t k) (fun t k => P.w k * I t k - y t k) y (fun t k => P.w k * R t k) := by
+  let f (k : Fin n) (s : ℝ) : ℝ := Real.exp ((1 + P.c k) * s) * (P.w k * I (max s 0) k)
+  have hf (k) : Continuous (f k) := by
+    have h1 : ContinuousOn (fun t => I t k) (Ici 0) := fun t ht => (h t ht k).2.1.continuousWithinAt
+    have h2 : Continuous fun s : ℝ => I (max s 0) k :=
+      h1.comp_continuous (continuous_id.max continuous_const) fun s => le_max_right _ _
+    show Continuous fun s => Real.exp ((1 + P.c k) * s) * (P.w k * I (max s 0) k)
+    exact (Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul (continuous_const.mul h2)
+  let y (t : ℝ) (k : Fin n) : ℝ := Real.exp (-((1 + P.c k) * t)) *
+    (1 / (1 + P.c k) * (P.w k * I 0 k) + ∫ s in (0:ℝ)..t, f k s)
+  have hy (t : ℝ) (ht : 0 ≤ t) (k : Fin n) :
+      HasDerivAt (fun t => y t k) (P.w k * I t k - (1 + P.c k) * y t k) t := by
+    have h1 : HasDerivAt (fun t => ∫ s in (0:ℝ)..t, f k s) (f k t) t :=
+      intervalIntegral.integral_hasDerivAt_right ((hf k).intervalIntegrable _ _)
+        ((hf k).stronglyMeasurableAtFilter _ _) (hf k).continuousAt
+    have h2 : HasDerivAt (fun t : ℝ => Real.exp (-((1 + P.c k) * t)))
+        (Real.exp (-((1 + P.c k) * t)) * -((1 + P.c k) * 1)) t :=
+      (((hasDerivAt_id t).const_mul _).neg).exp
+    convert h2.mul (h1.const_add (1 / (1 + P.c k) * (P.w k * I 0 k))) using 1
+    have h3 : Real.exp (-((1 + P.c k) * t)) * f k t = P.w k * I t k := by
+      simp only [f, max_eq_left ht]
+      rw [← mul_assoc, ← Real.exp_add]
+      simp
+    rw [h3]
+    ring
+  refine ⟨y, fun k => by simp [y], fun t ht k => ?_⟩
+  have hF := force_eq hP (I := I t) (a := fun k => P.w k * I t k - y t k) (y := y t) (fun k => by ring) k
+  have hw : P.w k * P.Λ k = P.d k := div_mul_cancel₀ _ (hP.Λ_pos k).ne'
+  have hy' := (hy t ht k).hasDerivWithinAt (s := Ici 0)
+  refine ⟨((h t ht k).1.const_mul (P.w k)).congr_deriv ?_, (((h t ht k).2.1.const_mul (P.w k)).sub hy').congr_deriv ?_,
+    hy'.congr_deriv ?_, ((h t ht k).2.2.const_mul (P.w k)).congr_deriv ?_⟩
+  · simp only [r_dS, hF, dS]; linear_combination hw
+  · simp only [r_dA, hF, dI]; ring
+  · simp only [r_dI]; ring
+  · simp only [r_dR, dR]; ring
+
+/-- `S₀ i * β i j / c j`, the next-generation matrix of the papers. -/
+noncomputable def ngm (P : Params n) : Matrix (Fin n) (Fin n) ℝ :=
+  Matrix.of fun i j => P.Λ i / P.d i * P.β i j / P.c j
+
+noncomputable def R0 (P : Params n) : ENNReal := spectralRadius ℂ (P.ngm.map (algebraMap ℝ ℂ))
+
+theorem S₀_eq (hP : P.Ok) (k : Fin n) : P.rates.S₀ k = 1 := by
+  show (if P.d k = 0 then P.q k / (P.q k + 0)
+    else P.d k * (P.q k + P.d k + P.e k - 0 * (P.d k + P.e k)) / (P.d k * (P.q k + P.d k + P.e k) + 0 * (P.d k + P.e k))) = 1
+  rw [ite_eq_right (hP.d_pos k).ne', zero_mul, sub_zero, add_zero]
+  exact div_self (mul_pos (hP.d_pos k) (by linarith [hP.d_pos k, hP.q_nonneg k, hP.e_nonneg k])).ne'
+
+theorem R₀_eq (k : Fin n) : P.rates.R₀ k = 0 := by
+  show (P.d k * 0 + 0 * P.rates.S₀ k) / (P.q k + P.d k + P.e k) = 0
+  simp
+
+theorem rates_nextGen (hP : P.Ok) (i j : Fin n) : P.rates.nextGen i j = P.w i * P.ngm i j * (P.w j)⁻¹ := by
+  show P.rates.S₀ i * (P.β i j / P.w j / (1 + P.g j + P.d j + (P.c j - P.d j - P.g j)) +
+    P.β i j / P.w j * 1 / ((1 + P.g j + P.d j + (P.c j - P.d j - P.g j)) * (P.g j + P.d j + (P.c j - P.d j - P.g j)))) =
+    P.w i * (P.Λ i / P.d i * P.β i j / P.c j) * (P.w j)⁻¹
+  have h1 : 1 + P.g j + P.d j + (P.c j - P.d j - P.g j) = 1 + P.c j := by ring
+  have h2 : P.g j + P.d j + (P.c j - P.d j - P.g j) = P.c j := by ring
+  have h3 : P.w i * (P.Λ i / P.d i) = 1 := by
+    have h1 := (hP.d_pos i).ne'
+    have h2 := (hP.Λ_pos i).ne'
+    unfold w; field_simp
+  have hc := (hP.c_pos j).ne'
+  have hc1 : 1 + P.c j ≠ 0 := by linarith [hP.c_pos j]
+  have hw := (hP.w_pos j).ne'
+  rw [S₀_eq hP, h1, h2]
+  calc _ = P.β i j / P.c j * (P.w j)⁻¹ := by field_simp; ring
+    _ = P.w i * (P.Λ i / P.d i) * (P.β i j / P.c j * (P.w j)⁻¹) := by rw [h3, one_mul]
+    _ = _ := by ring
+
+/-- The threshold of the papers is the one of the entry. -/
+theorem rates_R0 (hP : P.Ok) : P.rates.R0 = P.R0 := by
+  have hb (i) : (P.w i : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (hP.w_pos i).ne'
+  let u : (Matrix (Fin n) (Fin n) ℂ)ˣ :=
+    ⟨Matrix.diagonal fun i => (P.w i : ℂ), Matrix.diagonal fun i => (P.w i : ℂ)⁻¹,
+      by rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; funext i; exact mul_inv_cancel₀ (hb i),
+      by rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; funext i; exact inv_mul_cancel₀ (hb i)⟩
+  have h : P.rates.nextGen.map (algebraMap ℝ ℂ) =
+      (u : Matrix (Fin n) (Fin n) ℂ) * P.ngm.map (algebraMap ℝ ℂ) * ((u⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) :
+        Matrix (Fin n) (Fin n) ℂ) := by
+    ext i j
+    rw [Matrix.map_apply, rates_nextGen hP]
+    show _ = (Matrix.diagonal (fun i => (P.w i : ℂ)) * P.ngm.map (algebraMap ℝ ℂ) * Matrix.diagonal fun i => (P.w i : ℂ)⁻¹) i j
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.map_apply]
+    simp
+  unfold Rates.R0 R0
+  rw [h, spectralRadius_eq_of_unital, spectralRadius_eq_of_unital, spectrum.units_conjugate]
+
+/-- An equilibrium with infection. -/
+def Endemic (P : Params n) (S I R : Fin n → ℝ) : Prop :=
+  (∀ k, 0 ≤ S k ∧ 0 ≤ I k ∧ 0 ≤ R k) ∧ (∃ k, I k ≠ 0) ∧ ∀ k, P.dS S I R k = 0 ∧ P.dI S I R k = 0 ∧ P.dR S I R k = 0
+
+/-- Starts with nonnegative numbers. -/
+def Start (S I R : Fin n → ℝ) : Prop := ∀ k, 0 ≤ S k ∧ 0 ≤ I k ∧ 0 ≤ R k
+
+theorem Endemic.lift (hP : P.Ok) {S I R : Fin n → ℝ} (h : P.Endemic S I R) :
+    P.rates.Endemic (fun k => P.w k * S k) (fun k => P.c k / (1 + P.c k) * (P.w k * I k))
+      (fun k => 1 / (1 + P.c k) * (P.w k * I k)) (fun k => P.w k * R k) := by
+  have hq := hP.w_pos
+  have hc1 (k) : 0 < 1 + P.c k := by linarith [hP.c_pos k]
+  refine ⟨fun k => ⟨mul_nonneg (hq k).le (h.1 k).1, ?_, ?_, mul_nonneg (hq k).le (h.1 k).2.2,
+    fun h => absurd h (hP.d_pos k).ne'⟩, fun k => ?_, ?_⟩
+  · exact mul_nonneg (div_pos (hP.c_pos k) (hc1 k)).le (mul_nonneg (hq k).le (h.1 k).2.1)
+  · exact mul_nonneg (one_div_pos.2 (hc1 k)).le (mul_nonneg (hq k).le (h.1 k).2.1)
+  · have hF := force_eq hP (I := I) (a := fun k => P.c k / (1 + P.c k) * (P.w k * I k))
+      (y := fun k => 1 / (1 + P.c k) * (P.w k * I k)) (fun k => by have := (hc1 k).ne'; field_simp; ring) k
+    obtain ⟨e1, e2, e3⟩ := h.2.2 k
+    simp only [dS, dI, dR] at e1 e2 e3
+    have hc := (hc1 k).ne'
+    have hw : P.w k * P.Λ k = P.d k := div_mul_cancel₀ _ (hP.Λ_pos k).ne'
+    have z : P.c k / (1 + P.c k) = 1 - 1 / (1 + P.c k) := by field_simp; ring
+    have z' : 1 / (1 + P.c k) * (1 + P.c k) = 1 := by field_simp
+    simp only [r_dS, r_dA, r_dI, r_dR, hF, z]
+    generalize 1 / (1 + P.c k) = o at z'
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · linear_combination P.w k * e1 - hw
+    · linear_combination P.w k * e2 + (P.w k * I k) * z'
+    · linear_combination -(P.w k * I k) * z'
+    · linear_combination P.w k * e3
+  · obtain ⟨k, hk⟩ := h.2.1
+    exact ⟨k, Or.inr (mul_ne_zero (one_div_pos.2 (hc1 k)).ne' (mul_ne_zero (hq k).ne' hk))⟩
+
+/-- The start of a lifted solution. -/
+theorem lift_start (hP : P.Ok) (S' I' R' : ℝ → Fin n → ℝ) (h : P.Solves S' I' R') (hn : Start (S' 0) (I' 0) (R' 0)) :
+    ∃ y' : ℝ → Fin n → ℝ, (∀ k, y' 0 k = 1 / (1 + P.c k) * (P.w k * I' 0 k)) ∧
+      (∀ k, P.w k * I' 0 k - y' 0 k = P.c k / (1 + P.c k) * (P.w k * I' 0 k)) ∧
+      P.rates.Solves (fun t k => P.w k * S' t k) (fun t k => P.w k * I' t k - y' t k) y' (fun t k => P.w k * R' t k) ∧
+      P.rates.Admissible (fun k => P.w k * S' 0 k) (fun k => P.w k * I' 0 k - y' 0 k) (y' 0)
+        (fun k => P.w k * R' 0 k) := by
+  have hq := hP.w_pos
+  have hc1 (k) : 0 < 1 + P.c k := by linarith [hP.c_pos k]
+  obtain ⟨y', hy, hs⟩ := lift hP h
+  have h1 (k) : P.w k * I' 0 k - y' 0 k = P.c k / (1 + P.c k) * (P.w k * I' 0 k) := by
+    rw [hy]; have := (hc1 k).ne'; field_simp; ring
+  refine ⟨y', hy, h1, hs, fun k => ⟨mul_nonneg (hq k).le (hn k).1, ?_, ?_, mul_nonneg (hq k).le (hn k).2.2,
+    fun h => absurd h (hP.d_pos k).ne'⟩⟩
+  · show 0 ≤ P.w k * I' 0 k - y' 0 k
+    rw [h1]
+    exact mul_nonneg (div_pos (hP.c_pos k) (hc1 k)).le (mul_nonneg (hq k).le (hn k).2.1)
+  · rw [hy]
+    exact mul_nonneg (one_div_pos.2 (hc1 k)).le (mul_nonneg (hq k).le (hn k).2.1)
+
+/-- Stability of a state, in the sense of the entry. -/
+def Stable (P : Params n) (S I R : Fin n → ℝ) : Prop :=
+  ∀ ε > 0, ∃ η > 0, ∀ S' I' R' : ℝ → Fin n → ℝ, P.Solves S' I' R' → Start (S' 0) (I' 0) (R' 0) →
+    (∀ k, |S' 0 k - S k| < η ∧ |I' 0 k - I k| < η ∧ |R' 0 k - R k| < η) →
+    ∀ t, 0 ≤ t → ∀ k, |S' t k - S k| < ε ∧ |I' t k - I k| < ε ∧ |R' t k - R k| < ε
+
+/-- Stability of the lifted state gives stability of the state. -/
+theorem stable_down (hP : P.Ok) {S I R : Fin n → ℝ}
+    (hst : P.rates.Stable (fun k => P.w k * S k) (fun k => P.c k / (1 + P.c k) * (P.w k * I k))
+      (fun k => 1 / (1 + P.c k) * (P.w k * I k)) (fun k => P.w k * R k)) : P.Stable S I R := by
+  have hq := hP.w_pos
+  have hB (k) : 0 < (P.w k)⁻¹ := inv_pos.2 (hq k)
+  have hqb (k) (x : ℝ) : (P.w k)⁻¹ * (P.w k * x) = x := inv_mul_cancel_left₀ (hq k).ne' x
+  have hc1 (k) : 0 < 1 + P.c k := by linarith [hP.c_pos k]
+  have hl := lift_start hP
+  intro ε hε
+  let s (k) := P.w k * S k
+  let a (k) := P.c k / (1 + P.c k) * (P.w k * I k)
+  let y (k) := 1 / (1 + P.c k) * (P.w k * I k)
+  let r (k) := P.w k * R k
+  have hay (k) : a k + y k = P.w k * I k := by
+    have := (hc1 k).ne'; simp only [a, y]; field_simp; ring
+  let B := 1 + ∑ k, 2 * (P.w k)⁻¹
+  let Q := 1 + ∑ k, P.w k
+  have hB0 : 0 < B := add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun k _ => by linarith [hB k])
+  have hQ0 : 0 < Q := add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun k _ => (hq k).le)
+  have hBk (k) : 2 * (P.w k)⁻¹ ≤ B := by
+    have := Finset.single_le_sum (f := fun k => 2 * (P.w k)⁻¹) (fun k _ => by linarith [hB k]) (Finset.mem_univ k)
+    simp only [B]; linarith
+  have hQk (k) : P.w k ≤ Q := by
+    have := Finset.single_le_sum (f := P.w) (fun k _ => (hq k).le) (Finset.mem_univ k)
+    simp only [Q]; linarith
+  obtain ⟨η, hη, H⟩ := hst (ε / B) (div_pos hε hB0)
+  refine ⟨η / Q, div_pos hη hQ0, fun S' I' R' h hn hcl t ht k => ?_⟩
+  obtain ⟨y', hy, hy1, hs, hadm⟩ := hl S' I' R' h hn
+  have hd1 (k) (x z : ℝ) (hx : |x - z| < η / Q) : |P.w k * x - P.w k * z| < η := by
+    rw [← mul_sub, abs_mul, abs_of_pos (hq k)]
+    calc P.w k * |x - z| < P.w k * (η / Q) := mul_lt_mul_of_pos_left hx (hq k)
+      _ ≤ Q * (η / Q) := mul_le_mul_of_nonneg_right (hQk k) (div_pos hη hQ0).le
+      _ = η := mul_div_cancel₀ _ hQ0.ne'
+  have hw (o x z e : ℝ) (h1 : 0 ≤ o) (h2 : o ≤ 1) (hx : |x - z| < e) : |o * x - o * z| < e := by
+    rw [← mul_sub, abs_mul, abs_of_nonneg h1]
+    exact (mul_le_of_le_one_left (abs_nonneg _) h2).trans_lt hx
+  have hstart (k) : |P.w k * S' 0 k - s k| < η ∧ |(P.w k * I' 0 k - y' 0 k) - a k| < η ∧
+      |y' 0 k - y k| < η ∧ |P.w k * R' 0 k - r k| < η := by
+    have w1 : P.c k / (1 + P.c k) ≤ 1 := (div_le_one (hc1 k)).2 (by linarith)
+    have w2 : 1 / (1 + P.c k) ≤ 1 := (div_le_one (hc1 k)).2 (by linarith [hP.c_pos k])
+    rw [hy1, hy]
+    have p2 := hd1 k _ _ (hcl k).2.1
+    exact ⟨hd1 k _ _ (hcl k).1, hw _ _ _ _ (div_pos (hP.c_pos k) (hc1 k)).le w1 p2,
+      hw _ _ _ _ (one_div_pos.2 (hc1 k)).le w2 p2, hd1 k _ _ (hcl k).2.2⟩
+  obtain ⟨q1, q2, q3, q4⟩ := H _ _ _ _ hs hadm hstart t ht k
+  have kB : (P.w k)⁻¹ * (ε / B) * 2 ≤ ε := by
+    have h1 := mul_le_mul_of_nonneg_right (hBk k) (div_pos hε hB0).le
+    rw [mul_div_cancel₀ _ hB0.ne'] at h1
+    linarith
+  have p4 := mul_pos (hB k) (div_pos hε hB0)
+  have z1 : S' t k - S k = (P.w k)⁻¹ * (P.w k * S' t k - s k) := by simp only [s]; rw [mul_sub, hqb, hqb]
+  have z3 : R' t k - R k = (P.w k)⁻¹ * (P.w k * R' t k - r k) := by simp only [r]; rw [mul_sub, hqb, hqb]
+  have z2 : I' t k - I k = (P.w k)⁻¹ * ((P.w k * I' t k - y' t k - a k) + (y' t k - y k)) := by
+    have h1 := hqb k (I' t k)
+    have h2 := hqb k (I k)
+    rw [← hay k] at h2
+    linear_combination h2 - h1
+  rw [z1, z2, z3, abs_mul, abs_mul, abs_mul, abs_of_pos (hB k)]
+  refine ⟨by linarith [mul_lt_mul_of_pos_left q1 (hB k)], ?_, by linarith [mul_lt_mul_of_pos_left q4 (hB k)]⟩
+  have := (abs_add_le (P.w k * I' t k - y' t k - a k) (y' t k - y k)).trans_lt (add_lt_add q2 q3)
+  linarith [mul_lt_mul_of_pos_left this (hB k)]
+
+/-- **Any number of groups with one infectious stage and deaths.** -/
+theorem settles (hP : P.Ok) (hR : 1 < P.R0) :
+    ∃ S I R : Fin n → ℝ, P.Endemic S I R ∧ (∀ k, 0 < S k ∧ 0 < I k ∧ (0 < P.g k → 0 < R k)) ∧
+      (∀ S' I' R' : Fin n → ℝ, P.Endemic S' I' R' → S' = S ∧ I' = I ∧ R' = R) ∧
+      P.Stable S I R ∧
+      ∀ S' I' R' : ℝ → Fin n → ℝ, P.Solves S' I' R' → Start (S' 0) (I' 0) (R' 0) → (∃ k, 0 < I' 0 k) →
+        Tendsto S' atTop (𝓝 S) ∧ Tendsto I' atTop (𝓝 I) ∧ Tendsto R' atTop (𝓝 R) := by
+  have hq := hP.w_pos
+  have hB (k) : 0 < (P.w k)⁻¹ := inv_pos.2 (hq k)
+  have hqb (k) (x : ℝ) : (P.w k)⁻¹ * (P.w k * x) = x := inv_mul_cancel_left₀ (hq k).ne' x
+  have hbq (k) (x : ℝ) : P.w k * ((P.w k)⁻¹ * x) = x := mul_inv_cancel_left₀ (hq k).ne' x
+  have hc1 (k) : 0 < 1 + P.c k := by linarith [hP.c_pos k]
+  obtain ⟨-, -, s, a, y, r, he, hu, hp, hcov⟩ := convergence _ (rates_valid hP) (by rw [rates_R0 hP]; exact hR)
+  obtain ⟨hst, hat⟩ := hcov (rates_covered hP)
+  let S (k) := (P.w k)⁻¹ * s k
+  let I (k) := (P.w k)⁻¹ * (a k + y k)
+  let R (k) := (P.w k)⁻¹ * r k
+  have hF := force_eq hP (I := I) (a := a) (y := y) (fun k => (hbq k _).symm)
+  have hE : P.Endemic S I R := by
+    refine ⟨fun k => ⟨(mul_pos (hB k) (hp k).1).le, (mul_pos (hB k) (add_pos (hp k).2.2.1 (hp k).2.2.2.1)).le,
+      mul_nonneg (hB k).le (he.1 k).2.2.2.1⟩, ?_, fun k => ?_⟩
+    · obtain ⟨k, -⟩ := he.2.2
+      exact ⟨k, (mul_pos (hB k) (add_pos (hp k).2.2.1 (hp k).2.2.2.1)).ne'⟩
+    · obtain ⟨e1, e2, e3, e4⟩ := he.2.1 k
+      have hw : (P.w k)⁻¹ * P.d k = P.Λ k := by
+        have h1 := (hP.d_pos k).ne'
+        have h2 := (hP.Λ_pos k).ne'
+        unfold w; field_simp
+      simp only [r_dS, r_dA, r_dI, r_dR, hF] at e1 e2 e3 e4
+      simp only [dS, dI, dR]
+      refine ⟨?_, ?_, ?_⟩
+      · show P.Λ k - P.d k * ((P.w k)⁻¹ * s k) - P.force I k * ((P.w k)⁻¹ * s k) + P.q k * ((P.w k)⁻¹ * r k) = 0
+        linear_combination (P.w k)⁻¹ * e1 - hw
+      · show P.force I k * ((P.w k)⁻¹ * s k) - P.c k * ((P.w k)⁻¹ * (a k + y k)) = 0
+        linear_combination (P.w k)⁻¹ * e2 + (P.w k)⁻¹ * e3
+      · show P.g k * ((P.w k)⁻¹ * (a k + y k)) - (P.q k + P.d k + P.e k) * ((P.w k)⁻¹ * r k) = 0
+        linear_combination (P.w k)⁻¹ * e4
+  obtain ⟨u1, u2, u3, u4⟩ := hu _ _ _ _ (hE.lift hP)
+  have hl := lift_start hP
+  refine ⟨S, I, R, hE, fun k => ⟨mul_pos (hB k) (hp k).1, mul_pos (hB k) (add_pos (hp k).2.2.1 (hp k).2.2.2.1),
+      fun h => mul_pos (hB k) ((hp k).2.2.2.2 (Or.inr (Or.inl h)))⟩,
+    fun S' I' R' h => ?_, fun ε hε => ?_, fun S' I' R' h hn hi => ?_⟩
+  · obtain ⟨v1, v2, v3, v4⟩ := hu _ _ _ _ (h.lift hP)
+    refine ⟨funext fun k => ?_, funext fun k => ?_, funext fun k => ?_⟩
+    · exact mul_left_cancel₀ (hq k).ne' ((congrFun v1 k).trans (congrFun u1 k).symm)
+    · have := (congrFun v3 k).trans (congrFun u3 k).symm
+      exact mul_left_cancel₀ (hq k).ne' (mul_left_cancel₀ (one_div_pos.2 (hc1 k)).ne' this)
+    · exact mul_left_cancel₀ (hq k).ne' ((congrFun v4 k).trans (congrFun u4 k).symm)
+  · refine stable_down hP ?_ ε hε
+    rw [funext fun k => congrFun u1 k, u2, u3, u4]
+    exact hst
+  · obtain ⟨y', hy, hy1, hs, hadm⟩ := hl S' I' R' h hn
+    obtain ⟨j, hj⟩ := hi
+    have hinf : P.rates.Infectious (fun k => P.w k * I' 0 k - y' 0 k) (y' 0) := by
+      refine ⟨j, Or.inl ?_⟩
+      show 0 < P.w j * I' 0 j - y' 0 j
+      rw [hy1]
+      exact mul_pos (div_pos (hP.c_pos j) (hc1 j)) (mul_pos (hq j) hj)
+    obtain ⟨t1, t2, t3, t4⟩ := hat _ _ _ _ hs hadm hinf
+    rw [tendsto_pi_nhds] at t1 t2 t3 t4
+    refine ⟨tendsto_pi_nhds.2 fun k => ?_, tendsto_pi_nhds.2 fun k => ?_, tendsto_pi_nhds.2 fun k => ?_⟩
+    · exact ((t1 k).const_mul (P.w k)⁻¹).congr fun t => hqb k _
+    · refine (((t2 k).add (t3 k)).const_mul (P.w k)⁻¹).congr fun t => ?_
+      show (P.w k)⁻¹ * (P.w k * I' t k - y' t k + y' t k) = _
+      rw [sub_add_cancel, hqb]
+    · exact ((t4 k).const_mul (P.w k)⁻¹).congr fun t => hqb k _
+
+/-- **If `R0 ≤ 1`, the infection dies out.** -/
+theorem dies_out (hP : P.Ok) (hR : P.R0 ≤ 1) :
+    (∀ S I R : Fin n → ℝ, ¬ P.Endemic S I R) ∧ P.Stable (fun k => P.Λ k / P.d k) 0 0 ∧
+      ∀ S' I' R' : ℝ → Fin n → ℝ, P.Solves S' I' R' → Start (S' 0) (I' 0) (R' 0) →
+        Tendsto S' atTop (𝓝 fun k => P.Λ k / P.d k) ∧ Tendsto I' atTop (𝓝 0) ∧ Tendsto R' atTop (𝓝 0) := by
+  have hq := hP.w_pos
+  have hqb (k) (x : ℝ) : (P.w k)⁻¹ * (P.w k * x) = x := inv_mul_cancel_left₀ (hq k).ne' x
+  have hw (k) : P.w k * (P.Λ k / P.d k) = 1 := by
+    have h1 := (hP.d_pos k).ne'
+    have h2 := (hP.Λ_pos k).ne'
+    unfold w; field_simp
+  have hwi (k) : (P.w k)⁻¹ = P.Λ k / P.d k := by unfold w; rw [inv_div]
+  have e0 : P.rates.S₀ = fun _ => 1 := funext (S₀_eq hP)
+  have e1 : P.rates.R₀ = fun _ => 0 := funext R₀_eq
+  obtain ⟨hno, h⟩ := extinction _ (rates_valid hP) (by rw [rates_R0 hP]; exact hR)
+  obtain ⟨hst, hd⟩ := h fun _ => Or.inl rfl
+  refine ⟨fun S I R h => hno _ _ _ _ (h.lift hP), stable_down hP ?_, fun S' I' R' h hn => ?_⟩
+  · rw [e0, e1] at hst
+    simp only [hw, Pi.zero_apply, mul_zero]
+    exact hst
+  · obtain ⟨y', -, -, hs, hadm⟩ := lift_start hP S' I' R' h hn
+    obtain ⟨t1, t2, t3, t4⟩ := hd _ _ _ _ hs hadm
+    rw [tendsto_pi_nhds] at t1 t2 t3 t4
+    refine ⟨tendsto_pi_nhds.2 fun k => ?_, tendsto_pi_nhds.2 fun k => ?_, tendsto_pi_nhds.2 fun k => ?_⟩
+    · have := ((t1 k).const_mul (P.w k)⁻¹).congr fun t => hqb k (S' t k)
+      rwa [e0, mul_one, hwi] at this
+    · have := ((t2 k).add (t3 k)).const_mul (P.w k)⁻¹
+      simp only [sub_add_cancel, hqb, Pi.zero_apply, add_zero, mul_zero] at this
+      exact this
+    · have := ((t4 k).const_mul (P.w k)⁻¹).congr fun t => hqb k (R' t k)
+      rwa [e1, mul_zero] at this
+
+end Params
+end Muroya
+
+/-- Assumption 1 of the paper of 2014 implies `Ok`; no condition on the rates beyond it is needed. -/
+theorem Muroya.assumption_ok {n : ℕ} (b μ₁ μ₂ μ₃ γ δ : Fin n → ℝ) (β : Matrix (Fin n) (Fin n) ℝ)
+    (hb : ∀ k, 0 < b k) (h1 : ∀ k, 0 < μ₁ k) (h2 : ∀ k, μ₁ k ≤ μ₂ k) (h3 : ∀ k, μ₁ k ≤ μ₃ k) (hγ : ∀ k, 0 < γ k)
+    (hδ : ∀ k, 0 ≤ δ k) (hβ : β.IsIrreducible) :
+    (⟨b, μ₁, fun k => μ₂ k + γ k, γ, δ, fun k => μ₃ k - μ₁ k, β⟩ : Muroya.Params n).Ok :=
+  ⟨hb, h1, fun k => (hγ k).le, hδ, fun k => sub_nonneg.2 (h3 k), fun k => add_le_add_left (h2 k) (γ k), hβ,
+    fun k => Or.inr (hγ k)⟩
+
+/-- **The results of both papers in their letters**, without the extra conditions for `1 < R0`. -/
+theorem Muroya.both_papers {n : ℕ} (b μ₁ μ₂ μ₃ γ δ : Fin n → ℝ) (β : Matrix (Fin n) (Fin n) ℝ)
+    (hb : ∀ k, 0 < b k) (h1 : ∀ k, 0 < μ₁ k) (h2 : ∀ k, μ₁ k ≤ μ₂ k) (h3 : ∀ k, μ₁ k ≤ μ₃ k) (hγ : ∀ k, 0 < γ k)
+    (hδ : ∀ k, 0 ≤ δ k) (hβ : β.IsIrreducible) :
+    let R0 := spectralRadius ℂ
+      ((Matrix.of fun i j => b i / μ₁ i * β i j / (μ₂ j + γ j) : Matrix (Fin n) (Fin n) ℝ).map (algebraMap ℝ ℂ))
+    let Solves (S I R : ℝ → Fin n → ℝ) : Prop := ∀ t, 0 ≤ t → ∀ k,
+      HasDerivWithinAt (fun t => S t k) (b k - μ₁ k * S t k - (∑ j, β k j * I t j) * S t k + δ k * R t k) (Ici 0) t ∧
+      HasDerivWithinAt (fun t => I t k) ((∑ j, β k j * I t j) * S t k - (μ₂ k + γ k) * I t k) (Ici 0) t ∧
+      HasDerivWithinAt (fun t => R t k) (γ k * I t k - (μ₃ k + δ k) * R t k) (Ici 0) t
+    let Start (S I R : ℝ → Fin n → ℝ) : Prop := ∀ k, 0 ≤ S 0 k ∧ 0 ≤ I 0 k ∧ 0 ≤ R 0 k
+    let Stable (Sₑ Iₑ Rₑ : Fin n → ℝ) : Prop := ∀ ε > 0, ∃ η > 0, ∀ S I R, Solves S I R → Start S I R →
+      (∀ k, |S 0 k - Sₑ k| < η ∧ |I 0 k - Iₑ k| < η ∧ |R 0 k - Rₑ k| < η) →
+      ∀ t, 0 ≤ t → ∀ k, |S t k - Sₑ k| < ε ∧ |I t k - Iₑ k| < ε ∧ |R t k - Rₑ k| < ε
+    let Endemic (S I R : Fin n → ℝ) : Prop := (∀ k, 0 ≤ S k ∧ 0 ≤ I k ∧ 0 ≤ R k) ∧ (∃ k, I k ≠ 0) ∧ ∀ k,
+      b k - μ₁ k * S k - (∑ j, β k j * I j) * S k + δ k * R k = 0 ∧
+      (∑ j, β k j * I j) * S k - (μ₂ k + γ k) * I k = 0 ∧ γ k * I k - (μ₃ k + δ k) * R k = 0
+    (R0 ≤ 1 → (∀ S I R, ¬ Endemic S I R) ∧ Stable (fun k => b k / μ₁ k) 0 0 ∧
+      ∀ S I R, Solves S I R → Start S I R →
+        Tendsto S atTop (𝓝 fun k => b k / μ₁ k) ∧ Tendsto I atTop (𝓝 0) ∧ Tendsto R atTop (𝓝 0)) ∧
+    (1 < R0 → ∃ Sₑ Iₑ Rₑ : Fin n → ℝ, Endemic Sₑ Iₑ Rₑ ∧ (∀ k, 0 < Sₑ k ∧ 0 < Iₑ k ∧ 0 < Rₑ k) ∧
+      (∀ S I R, Endemic S I R → S = Sₑ ∧ I = Iₑ ∧ R = Rₑ) ∧ Stable Sₑ Iₑ Rₑ ∧
+      ∀ S I R, Solves S I R → Start S I R → (∃ k, 0 < I 0 k) →
+        Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ)) := by
+  intro R0 Solves Start Stable Endemic
+  let P : Muroya.Params n := ⟨b, μ₁, fun k => μ₂ k + γ k, γ, δ, fun k => μ₃ k - μ₁ k, β⟩
+  have hP : P.Ok := Muroya.assumption_ok b μ₁ μ₂ μ₃ γ δ β hb h1 h2 h3 hγ hδ hβ
+  have hR (I R : Fin n → ℝ) (k) : P.dR I I R k = γ k * I k - (μ₃ k + δ k) * R k := by
+    show γ k * I k - (δ k + μ₁ k + (μ₃ k - μ₁ k)) * R k = _
+    ring
+  have hs (S I R) (h : Solves S I R) : P.Solves S I R := fun t ht k =>
+    ⟨(h t ht k).1, (h t ht k).2.1, (h t ht k).2.2.congr_deriv (hR _ _ k).symm⟩
+  have he (S I R) : Endemic S I R ↔ P.Endemic S I R :=
+    and_congr_right fun _ => and_congr_right fun _ => forall_congr' fun k =>
+      and_congr_right fun _ => and_congr_right fun _ => by rw [← hR]; rfl
+  have hst (S I R) (h : P.Stable S I R) : Stable S I R := fun ε hε => by
+    obtain ⟨η, hη, H⟩ := h ε hε
+    exact ⟨η, hη, fun S' I' R' h hn => H S' I' R' (hs _ _ _ h) hn⟩
+  constructor
+  · intro h
+    obtain ⟨a1, a2, a3⟩ := Muroya.Params.dies_out hP h
+    exact ⟨fun S I R h => a1 S I R ((he S I R).1 h), hst _ _ _ a2, fun S I R h hn => a3 S I R (hs _ _ _ h) hn⟩
+  · intro h
+    obtain ⟨S, I, R, a1, a2, a3, a4, a5⟩ := Muroya.Params.settles hP h
+    exact ⟨S, I, R, (he S I R).2 a1, fun k => ⟨(a2 k).1, (a2 k).2.1, (a2 k).2.2 (hγ k)⟩,
+      fun S' I' R' h => a3 S' I' R' ((he S' I' R').1 h), hst _ _ _ a4,
+      fun S' I' R' h hn hi => a5 S' I' R' (hs _ _ _ h) hn hi⟩
+
+#print axioms Muroya.both_papers

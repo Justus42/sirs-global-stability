@@ -21,7 +21,7 @@ project:
 
     Others published related Lean proofs before us (15 to 18 December 2026): three on one city without deaths, Conjecture 15 of arXiv:2109.05122, which our result contains if the rates of reaching and of leaving the second stage are positive: CaseyRDolan on GitHub to the same extent, 0thomas and bigdog69-lab for interior starts and under somewhat stronger conditions. Our result also contains, after a change of variables, the statements on the Ross-Macdonald malaria model with deaths (bigdog69-lab) and on the multi-group SIR theorem of Guo, Li and Shuai (akiezun). We have neither checked nor used these proofs (links in the metadata).
 
-    In limited searches up to 24 December 2026 we found no proof of the full result for several cities. Some older papers, most not read by us in full, may overlap with it in part: Muroya et al. (2013, 2014), with deaths and one stage, under extra conditions; Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city. For one city with deaths only in the second stage, a Lean repository (sntntHb) states local stability without our conditions; we have not checked it.
+    In limited searches up to 24 December 2026 we found no proof of the full result for several cities. Our result contains those of Muroya et al. (2013, 2014) for one stage with deaths, without their extra conditions. Other older papers, not read in full, may overlap in part: Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city. For one city with deaths only in the second stage, a Lean repository (sntntHb) states local stability without our conditions; we have not checked it.
 
     Statements, proofs and texts were written by an AI model. Lean checked the proofs; no mathematician has read them.
   authors:
@@ -77,14 +77,14 @@ sources:
     type: paper
     location: "Nonlinear Analysis: Real World Applications 14 (2013), 1693-1704"
     relationship: background
-    note: "Several groups, one infectious stage, deaths from the disease, fading immunity: global stability for R0 > 1 under conditions on the rates. Read in parts. The statements here seem to contain it without these conditions; we have not compared this with the text of the paper and do not claim it."
+    note: "Several groups, one infectious stage, deaths from the disease, fading immunity: global stability for R0 > 1 under conditions on the rates. Read in full in the authors' version. The statements here contain its results without these conditions, for positive recovery rates (the proof there divides by them). Derived in Lean for R0 <= 1 and R0 > 1, with the threshold as in the paper: palomar-netzsatz/Muroya.lean.txt. The automatic checks do not cover this file."
   - title: "Further stability analysis for a multi-group SIRS epidemic model with varying total population size"
     authors: ["Yoshiaki Muroya", "Toshikazu Kuniya"]
     id: "doi:10.1016/j.aml.2014.07.005"
     type: paper
     location: "Applied Mathematics Letters 38 (2014), 73-78"
     relationship: background
-    note: "A further sufficient condition for a related model. Read in full. The statements here seem to contain it without these conditions; we have not compared this with the text of the paper and do not claim it."
+    note: "A further sufficient condition for a related model. Read in full. The statements here contain its results on this model without the condition, derived in the same file."
   - title: "Analysis of a general multi-group reaction-diffusion epidemic model with nonlinear incidence and temporary acquired immunity"
     authors: ["Y. Luo", "L. Zhang", "Z. Teng", "T. Zheng"]
     id: "doi:10.1016/j.matcom.2020.11.002"

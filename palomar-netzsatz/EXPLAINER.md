@@ -88,12 +88,16 @@ With deaths from the disease we know these results, among others. All have one i
 | one population, two stages, deaths only in the second, fading immunity (their approximation "SAIRS-FA") | Avram, Adenane and Halanay 2022: exactly one equilibrium with infection; local stability conjectured, global stability open (read in parts) |
 | the same model | sntntHb, public [Lean repository](https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4): local stability for *R₀ > 1*, stated by eigenvalues, **without our condition on the city**. Not checked by us |
 | one population, first stage not infectious, deaths, fading immunity | Lu and Lu 2018: global stability without restrictions on immunity loss and death rate, according to the abstract. We do not know whether it is the same model |
-| several groups, one stage, deaths, fading immunity | Muroya, Enatsu and Kuniya 2013, Muroya and Kuniya 2014: global stability for *R₀ > 1* under extra conditions. The theorem seems to contain them without these conditions, but we have not compared this with the text of the papers |
+| several groups, one stage, deaths, fading immunity | Muroya, Enatsu and Kuniya 2013, Muroya and Kuniya 2014: global stability for *R₀ > 1* under extra conditions. **Contained here without these conditions**, see below |
 | several groups, one stage, three death rates, fading immunity | Tang, Teng and Jiang 2015: *R₀ > 1* under an additional condition |
 | several groups, one infectious stage, immunity at birth | a paper of 2014 on an MSIRS model: *R₀ > 1* under conditions that we do not know (abstract only) |
 | several groups, one stage, deaths, fading immunity | Li, Wang and others 2026: *R₀ > 1* only without deaths (another form of the infection term) |
 
 For vaccinated newborn on networks we found two preprints with another kind of coupling, neither with global stability of the equilibrium with infection when immunity fades after infection.
+
+The results of Muroya, Enatsu and Kuniya (2013) and Muroya and Kuniya (2014) on this model follow from ours, without their extra conditions for *R₀ > 1*. We derived this in Lean, for *R₀ ≤ 1* and *R₀ > 1* and with the
+threshold written as in the papers: [`Muroya.lean.txt`](Muroya.lean.txt). A further session of the AI model compared the model and the assumptions with the full texts. The recovery rates are positive there; the paper of 2013 does not
+say so, but its proof divides by them. The automatic checks do not cover this file.
 
 **The printed formula for *R₀*** in the paper can differ from ours if the death rates differ between the groups. It carries the death rate *μ_i* of the infected city *i*. The next-generation matrix
 *F V⁻¹* has *μ_j* of the infecting city *j*, because *V⁻¹* is multiplied from the right and its factors belong to the columns. If all death rates are equal, both
@@ -185,7 +189,7 @@ No model of another family has checked the proofs in full.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [arXiv:2202.02993](https://arxiv.org/abs/2202.02993); [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303). Read in the arXiv version; the statements used here were compared with the published article.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [arXiv:2109.05122](https://arxiv.org/abs/2109.05122); [Nonlinear Anal. Real World Appl. 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501).
 - A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Anal. Real World Appl. (2023)](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
-- Y. Muroya, Y. Enatsu, T. Kuniya. *Global stability for a multi-group SIRS epidemic model with varying population sizes.* [Nonlinear Anal. Real World Appl. (2013)](https://doi.org/10.1016/j.nonrwa.2012.11.005). Read in parts.
+- Y. Muroya, Y. Enatsu, T. Kuniya. *Global stability for a multi-group SIRS epidemic model with varying population sizes.* [Nonlinear Anal. Real World Appl. (2013)](https://doi.org/10.1016/j.nonrwa.2012.11.005). Read in full in the authors' version.
 - Y. Muroya, T. Kuniya. *Further stability analysis for a multi-group SIRS epidemic model with varying total population size.* [Appl. Math. Lett. 38 (2014), 73–78](https://doi.org/10.1016/j.aml.2014.07.005). Read in full.
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205). Read in full.
 - Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.

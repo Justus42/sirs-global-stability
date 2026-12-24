@@ -9,7 +9,7 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [ ] Pull Requests 196 (Beweis), 197 (Literatur), 198 (Prüfung) und 200 (Lesebericht zum Eintrag) auf `main`, die Texte verweisen darauf.
 - [x] Lesebericht zum Eintrag verlinkt (`pruefungen/netzsatz-eintrag-fassung-2.md`). Er gilt für Commit 14b9a15, danach nur Links, Platzhalter und der Wortlaut zu Luo.
 - [ ] Wortlaut zu Luo u. a. 2021 mit Eintrag 1 gleich halten. Er wird dort noch mit Justus geklärt. Den Volltext kennt nur ChatGPT (Dot).
-- [ ] Muroya u. a. 2013 und 2014: Modell am Volltext abgleichen. Erst dann sagen, dass sie enthalten sind.
+- [x] Muroya u. a. 2013 und 2014 sind enthalten: Modell und Annahmen vom Literaturthread am Volltext abgeglichen, in Lean hergeleitet (`Muroya.lean.txt`), auch die Gleichheit der R0 und der Fall R0 ≤ 1.
 - [ ] Lesungen dieser Fassung durch Gemini und ChatGPT (Dot), Platzhalter in Metadaten und `EXPLAINER.md` ersetzen.
 - [ ] Freigabe von Titel und Abstract durch Justus.
 
