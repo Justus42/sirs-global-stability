@@ -1,0 +1,17 @@
+ok   shift, two cities coupled: x0
+ok   shift, two cities coupled: a0
+ok   shift, two cities coupled: y0
+ok   shift, two cities coupled: z0
+ok   shift, two cities coupled: x1
+ok   shift, two cities coupled: a1
+ok   shift, two cities coupled: y1
+ok   shift, two cities coupled: z1
+ok   x0 = sigma X0
+ok   free state x
+ok   free state z
+ok   x = x0 - G0 J
+ok   closed: x = x0 - G0 J
+ok   5.4 (5)
+control (wrong rate) must be False: False
+ok   5.3 (3)
+all hold []
