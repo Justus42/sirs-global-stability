@@ -1,13 +1,13 @@
 module
 
-public import SIRS.VaccinatedNetwork.PermanentMain
+public import SIRS.VaccinatedNetwork.GeneralMain
 
 /-!
 # The proofs for `ChallengeNetworkSAIRS.lean`
 
-The proof development is the folder `SIRS/VaccinatedNetwork/` of this project. It proves the main theorem in other
+The proof development is the folder `SIRS/VaccinatedNetwork/` of this project. It proves the threshold theorem in other
 letters and for the fractions `a`, `y`, `z` (here `A`, `I`, `R`), with `x = 1 - a - y - z` (here `S`):
-`VaccinatedNetwork.lifelongUnconditionalTheorem` and `VaccinatedNetwork.lifelongThresholdTheorem`. This file repeats the definitions of
+`VaccinatedNetwork.everyNetworkTheorem`. This file repeats the definitions of
 `ChallengeNetworkSAIRS.lean` word for word and translates.
 -/
 
@@ -150,7 +150,7 @@ end Rates
 
 /-! ## Translation to the library -/
 
-open SIRS.VaccinatedNetwork (Params lifelongUnconditionalTheorem lifelongThresholdTheorem)
+open SIRS.VaccinatedNetwork (Params everyNetworkTheorem)
 open SIRS.Latency (admissible State)
 
 namespace Rates
@@ -339,7 +339,7 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : Ad
       ∀ S' A' I' R' : ℝ → Fin n → ℝ, S' 0 = s ∧ A' 0 = a ∧ I' 0 = i ∧ R' 0 = q → r.Solves S' A' I' R' →
         ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
   obtain ⟨g1, g2⟩ := h.toLibrary
-  obtain ⟨u, hu0, hu, hadm, huni⟩ := (lifelongUnconditionalTheorem n r.toParams hr.toParams).1 _ g1
+  obtain ⟨u, hu0, hu, hadm, huni⟩ := (everyNetworkTheorem n r.toParams hr.toParams).1 _ g1
   refine ⟨fun t => (u t).x, fun t => (u t).a, fun t => (u t).y, fun t => (u t).z,
     ⟨by simpa only [hu0] using g2, by simp only [hu0]; rfl, by simp only [hu0]; rfl, by simp only [hu0]; rfl⟩,
     Rates.solves_of_library hu, fun t ht => admissible_of_library (hadm t ht), ?_⟩
@@ -351,21 +351,25 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : Ad
 
 theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧ r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut := by
-  obtain ⟨h1, h2, h3⟩ := (lifelongUnconditionalTheorem n r.toParams hr.toParams).2.1 hR0
-  exact ⟨fun S A I R h => h1 _ (h.toLibrary hr), (Rates.stable_iff hr.free_admissible).2 h2,
+  obtain ⟨h1, h2, h3⟩ := (everyNetworkTheorem n r.toParams hr.toParams).2.1 hR0
+  exact ⟨fun S A I R h => h1 _ (h.toLibrary hr).1 (h.toLibrary hr).2.1 (h.toLibrary hr).2.2,
+    (Rates.stable_iff hr.free_admissible).2 h2,
     fun S A I R h h0 => Rates.tendsto_of_library hr.free_admissible h h0 (h3 _ (h.toLibrary h0) h0.toLibrary.1)⟩
 
-theorem equilibrium (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
+theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
     ¬ r.Stable r.S₀ 0 0 r.R₀ ∧
     ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧
       (∀ S' A' I' R' : Fin n → ℝ, r.Endemic S' A' I' R' → S' = S ∧ A' = A ∧ I' = I ∧ R' = R) ∧
-      ∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
-        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i) := by
+      (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
+        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i)) ∧
+      r.Stable S A I R ∧ r.Attracts S A I R := by
   have hP := hr.toParams
-  obtain ⟨h1, -, e, he, h2⟩ := (lifelongUnconditionalTheorem n r.toParams hP).2.2 hR0
-  refine ⟨fun h => h1 ((Rates.stable_iff hr.free_admissible).1 h), e.x, e.a, e.y, e.z, Rates.endemic_of_library he,
-    fun S A I R h => ?_, fun i => ?_⟩
-  · have h3 := h2 _ (h.toLibrary hr)
+  obtain ⟨h1, -, e, e1, e2, e3, h2, h4, h5⟩ := (everyNetworkTheorem n r.toParams hP).2.2 hR0
+  have he : r.toParams.IsEndemic e := ⟨e1, e2, e3⟩
+  have ha := Rates.endemic_of_library he
+  refine ⟨fun h => h1 ((Rates.stable_iff hr.free_admissible).1 h), e.x, e.a, e.y, e.z, ha,
+    fun S A I R h => ?_, fun i => ?_, (Rates.stable_iff ha.1).2 h4, fun S A I R h h0 hI => ?_⟩
+  · have h3 := h2 _ (h.toLibrary hr).1 (h.toLibrary hr).2.1 (h.toLibrary hr).2.2
     have h4 := h.1.toLibrary.2
     rw [h3] at h4
     exact ⟨h4.symm, congrArg State.a h3, congrArg State.y h3, congrArg State.z h3⟩
@@ -381,14 +385,7 @@ theorem equilibrium (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
     · linarith [mul_pos hi p2]
     · linarith [mul_pos hi p3]
     · linarith [mul_pos hi p1]
-
-theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
-    (h : ∀ i, r.δA i ≤ r.δI i ∨ r.γ i + r.ν i ≤ r.δI i ∨ r.γ i = 0) :
-    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.Stable S A I R ∧ r.Attracts S A I R := by
-  obtain ⟨-, -, e, h1, h2, h3, -, h4, h5⟩ := (lifelongThresholdTheorem n r.toParams hr.toParams h).2.2 hR0
-  have he := Rates.endemic_of_library ⟨h1, h2, h3⟩
-  refine ⟨e.x, e.a, e.y, e.z, he, (Rates.stable_iff he.1).2 h4, fun S A I R h h0 hI => ?_⟩
-  exact Rates.tendsto_of_library he.1 h h0 (h5 _ (h.toLibrary h0) h0.toLibrary.1
-    (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩))
+  · exact Rates.tendsto_of_library ha.1 h h0 (h5 _ (h.toLibrary h0) h0.toLibrary.1
+      (hI.imp fun i h => h.imp (fun h => h.ne') fun h => ⟨h.1.ne', h.2⟩))
 
 end NetworkSAIRS

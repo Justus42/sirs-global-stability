@@ -1,48 +1,46 @@
-# Do epidemics in many cities settle, with two infectious stages and vaccination? Under one of three conditions, yes
+# Do epidemics in many cities settle, with two infectious stages and vaccination? In this model, yes
 
-> **Draft of 23 December 2026, not submitted.** Text and proofs were written by an AI model (Claude Opus 5.6). Lean checks the
+> **Draft of 24 December 2026, not submitted.** Text and proofs were written by an AI model (Claude Opus 5.6). Lean checks the
 > proofs. No mathematician has read them.
 
 ## The question
 
 An infection has two stages, and people can infect others in both. People recover from either stage or are vaccinated, and are
-then immune, for a while or for life. Many cities infect each other. Does the epidemic settle at one level in every city?
+then immune, for a while or for life. Many cities infect each other. Does the epidemic settle at one level in every city, or can it swing forever?
 
 This is the multi-group SAIRS model of Ottaviano, Sensi and Sottile ([arXiv:2202.02993](https://arxiv.org/abs/2202.02993)). The equations
 are at the top of [`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean).
 
 ## The answer
 
-*R₀* is the basic reproduction number, with vaccination taken into account. All rates may differ between cities.
+**The number *R₀*.** Count how many people in city *i* one infected person of city *j* infects over both stages, as long as nobody else
+is infected and vaccination has reached its steady state. These numbers form a matrix, and *R₀* is its spectral radius. For one city it is simply
+the number of people whom one infected person infects.
 
 - **If *R₀ ≤ 1*, the infection dies out** from every start.
-- **If *R₀ > 1*, there is exactly one equilibrium with infection**, and the state without infection is not stable.
-- **If *R₀ > 1* and every city satisfies one of the following conditions**, that equilibrium is stable, and every solution that starts
-  with somebody who can still infect others converges to it:
-  1. *δ_A ≤ δ_I*: recovery from the second stage is at least as fast as from the first;
-  2. *γ + ν ≤ δ_I*: loss of immunity and vaccination together are not faster than recovery from the second stage;
-  3. *γ = 0*: immunity lasts for life.
+- **If *R₀ > 1*, it settles.** There is exactly one equilibrium with infection. It is stable, and every solution that starts with somebody who
+  can still infect others converges to it.
 
-Different cities may satisfy different conditions. The first two points need only the standing assumptions: no rate is negative, *α*, *δ_I + μ* and
-*γ + μ* are positive, and an infection can get from every city to every city.
-
-The first condition holds whenever the first stage is a latent period, because nobody recovers from it. The second one allows any first stage, but
-limits the speed of vaccination. Published ranges for four diseases are discussed, in German, in [`KRANKHEITEN.md`](KRANKHEITEN.md).
+**What is assumed:** no rate is negative; *α*, *δ_I + μ* and *γ + μ* are positive in every city; and an infection can get from every city to every city,
+directly or through others. All rates may differ between cities. Nothing else is asked of them. In particular, immunity may last for life
+where there are births, and vaccination may be as fast as one likes.
 
 ## What was known
 
-The paper takes *α, δ_A, δ_I, γ* equal in all groups.
+The paper takes *α, δ_A, δ_I, γ* equal in all groups. All its theorems in this table are contained here for the rates allowed above.
 
-| Case, for several cities unless stated | Source |
+| Case, for several cities | Source |
 |---|---|
-| one city, *R₀ > 1*, all rates | several public Lean proofs by others, older than ours, see below |
-| *R₀ < 1*; without vaccination also *R₀ = 1* | Theorems 5 and 6 of the paper; contained here |
-| *R₀ > 1*: exactly one equilibrium with infection | Theorem 9 of the paper; contained here |
-| *R₀ > 1*, lifelong immunity, *γ = 0* | Theorem 14 of the paper; contained here for *μ > 0*, **not new for equal rates** |
-| *R₀ > 1*, *δ_A = δ_I*, *ν < δ_I*, and a condition on the equilibrium | Theorem 15 of the paper; contained here without the last two conditions |
+| *R₀ < 1*; without vaccination also *R₀ = 1* | Theorems 5 and 6 of the paper |
+| *R₀ > 1*: exactly one equilibrium with infection | Theorem 9 of the paper |
+| *R₀ > 1*, lifelong immunity, *γ = 0* | Theorem 14 of the paper |
+| *R₀ > 1*, *δ_A = δ_I*, *ν < δ_I*, and a condition on the equilibrium | Theorem 15 of the paper |
+| *R₀ > 1*, *δ_A ≠ δ_I*, fading immunity | called open in the paper |
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
-| *R₀ > 1*, *β_A ≠ β_I* and *δ_A ≠ δ_I* | called open in the paper; here a **partial** answer |
+
+**The printed formula for *R₀*** in the arXiv version differs from ours if the death rates differ between the groups: it seems to carry the wrong index. This is
+our reading, and no human has checked it. If all death rates are equal, both agree.
 
 **One city.** In the public repository `lefttosolve-bio/left-to-solve-biology`, three accounts present complete Lean proofs of convergence for
 all rates: CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)), 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) and
@@ -50,24 +48,59 @@ bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pul
 before ours. We read the source text but did not compile or check the proofs, and we did not use them. The case of one city is therefore not
 new here.
 
-**Several cities.** In a limited search up to 23 December 2026 we found no such theorem for this model on networks with different recovery
-rates and fading immunity. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).
+**Several cities.** In a limited search up to 23 December 2026 we found no such theorem for SAIRS models with vaccination and fading immunity
+on networks. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).
 
-## What stays open
+## How the proof works
 
-Convergence for *R₀ > 1* and several cities if some city has *δ_I < δ_A*, *γ > 0* and *γ + ν > δ_I*. There people recover faster from the
-first stage than from the second, and immunity is very short or vaccination very fast. We know neither a proof nor a counterexample. For one
-city no condition is needed, see above and our [separate entry](../lean/ChallengeSAIRS.lean).
+**For *R₀ ≤ 1*** the proof assigns four numbers to every city. As long as there is infection, the largest of all of them falls, and it can only fall to zero.
 
-Also not contained: vaccination of the newborn; deaths from the disease; seasons, age groups, changing behaviour, chance; and how long the
-settling takes. The theorem gives no advice on any measure, and in particular none on vaccination.
+**For *R₀ > 1*** it uses a Lyapunov function, a quantity that never grows along a solution and is smallest at the equilibrium. Every city has its own
+such function. Added with suitable weights, they give one for the whole network, because what one city gains from the
+infections of the others cancels in the sum. Which function a city needs depends on its rates. There are four cases, and every city falls into one of them:
+
+| Case | File in `lean/SIRS/VaccinatedNetwork/` |
+|---|---|
+| immunity lasts for life | `PermanentCert.lean` |
+| immunity fades, *δ_A ≤ δ_I* | `LateCert.lean` |
+| immunity fades, *δ_A > δ_I*, and one of two inequalities between the rates | `EarlyCert.lean` |
+| immunity fades, *δ_A > δ_I*, otherwise | `RestCert.lean` |
+
+`GeneralMain.lean` puts the parts together. A detailed account in German is in
+[`verallgemeinerung/`](../verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md).
 
 ## How to check it
 
-[`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean) contains the definitions and the four statements and needs only Mathlib.
+[`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean) contains the definitions and the three statements and needs only Mathlib.
 [`SolutionNetworkSAIRS.lean`](../lean/SolutionNetworkSAIRS.lean) repeats them, translates them to the library `SIRS` and proves them.
 `lean/scripts/check.sh` compares the two files and checks the axioms.
 
-## To be written after the review
+## Where the theorem stops
 
-How the proof works; who did what; references.
+- Not contained: cities with neither births nor loss of immunity; cities where nobody reaches the second stage; networks that fall into parts.
+- The model leaves out the seasons, age groups, new variants, changing behaviour, chance, deaths from the disease and vaccination of the newborn. Real
+  waves of influenza or RSV follow the seasons. The theorem only says that the model settles **without** them.
+- Immunity in the model is complete and then lost at once, equally fast after infection and vaccination. Real protection fades gradually.
+- Nothing is said about how long the settling takes or how large the waves before are. The theorem gives no advice on any measure, and in particular
+  none on vaccination.
+
+## Who did what
+
+The main work was done by an AI model.
+
+- **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the Lyapunov functions, the proofs on paper and in Lean, the literature
+  search, the reviews and the texts.
+- **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
+  from him.
+
+No model of another family has read anything of this entry.
+
+## References
+
+- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [arXiv:2202.02993](https://arxiv.org/abs/2202.02993); [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303). Read in the arXiv version.
+- S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [arXiv:2109.05122](https://arxiv.org/abs/2109.05122); [Nonlinear Anal. Real World Appl. 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501).
+- Fan, Hao, Sun, Wei. *Global stability of multi-group SEIRS epidemic models with vaccination.* [Int. J. Biomath. (2018)](https://doi.org/10.1142/S1793524518500067). Abstract only.
+- H. R. Thieme. *Global asymptotic stability in epidemic models.* [Lecture Notes in Mathematics 1017 (1983), 608–615](https://doi.org/10.1007/BFb0103284). Known to us only from a review.
+- Somnic, Gasparyan, Rao. *Stability analysis of a multistage compartmental model of infection.* [J. Biol. Dyn. 20 (2026), 2728357](https://doi.org/10.1080/17513758.2026.2728357). Abstract only.
+- Avram, Adenane, Halanay, Horvath, Khong. [arXiv:2605.24629](https://arxiv.org/abs/2605.24629), 2026. General bilinear epidemic models; for *R₀ > 1* one class of susceptible people without return from immunity.
+- B. S. Goh. *Global stability in many-species systems.* [American Naturalist 111 (1977), 135–143](https://doi.org/10.1086/283144).

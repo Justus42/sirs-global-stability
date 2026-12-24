@@ -4,7 +4,6 @@
   "theorem_names": [
     "NetworkSAIRS.solutions",
     "NetworkSAIRS.extinction",
-    "NetworkSAIRS.equilibrium",
     "NetworkSAIRS.convergence"
   ],
   "definition_names": [],

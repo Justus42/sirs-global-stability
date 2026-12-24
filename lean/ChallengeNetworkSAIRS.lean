@@ -3,14 +3,13 @@ module
 public import Mathlib
 
 /-!
-# Networks of cities, two infectious stages, vaccination: the threshold, and convergence under a condition
+# Networks of cities, two infectious stages, vaccination: the epidemic threshold and global stability
 
-DRAFT of 23 December 2026, not submitted.
+DRAFT of 24 December 2026, not submitted.
 
 **The question.** An infection runs through two stages, and people can infect others in both. Immunity comes from
 recovery or from vaccination, and it may fade. Many cities infect each other. Does such an epidemic settle at one level
-in every city, or can it swing forever? Here it is proved that it settles **if every city satisfies one of three
-conditions** on its rates. Without them the question is open to our knowledge if there are several cities.
+in every city, or can it swing forever? Here it is proved that it settles in this model.
 
 **The model** is the multi-group SAIRS model of S. Ottaviano, M. Sensi and S. Sottile, *Global stability of
 multi-group SAIRS epidemic models* (Math. Methods Appl. Sci. 2023, arXiv:2202.02993). `S i`, `A i`, `I i`, `R i` are the
@@ -22,32 +21,31 @@ stage (symptomatic) and immune:
   `I i' = α i * A i - (δI i + μ i) * I i`
   `R i' = δA i * A i + δI i * I i + ν i * S i - (γ i + μ i) * R i`
 
-**The results.** `R0` is the basic reproduction number and takes vaccination into account.
+**The assumptions** (`Rates.Valid`): no rate is negative; `α`, `δI + μ` and `γ + μ` are positive in every city; and an
+infection can get from every city to every city, directly or through others. There is no further condition on the
+rates. All of them may differ between cities.
+
+**The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the average
+number of people in city `i` whom one infected person from city `j` infects over both stages, as long as nobody else is
+infected and vaccination has reached its steady state (up to the factor for the sizes of the cities, as in the paper).
+
+**The results.**
 
 * `solutions`: every start with fractions has exactly one solution for `t ≥ 0`.
 * `extinction`: if `R0 ≤ 1`, the infection dies out from every start.
-* `equilibrium`: if `1 < R0`, there is exactly one equilibrium with infection, and the state without infection is not stable.
-* `convergence`: if `1 < R0` and **every city satisfies `δA ≤ δI` or `γ + ν ≤ δI` or `γ = 0`**, the equilibrium with
-  infection is stable, and every solution that starts with somebody who can still infect others converges to it.
+* `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. It is stable, and every solution that
+  starts with somebody who can still infect others converges to it. The state without infection is not stable.
 
-The first three hold for all rates allowed by `Rates.Valid`: `α`, `δI + μ` and `γ + μ` are positive, no rate is negative,
-and the network is irreducible.
-
-**Comparison with the source.** The paper takes `α`, `δA`, `δI`, `γ` equal in all groups. For such rates it proves that the
-infection dies out if `R0 < 1` (Theorem 5), and without vaccination also if `R0 = 1` (Theorem 6), and that there is exactly
-one equilibrium with infection if `1 < R0` (Theorem 9). For `1 < R0` it proves global stability if immunity lasts for life
-(Theorem 14), and if `δA = δI` under a condition on the equilibrium (Theorem 15). All this is contained here for the rates
-allowed by `Rates.Valid`, and is not new for equal rates. The paper leaves the case `δA ≠ δI` with fading immunity open.
-`convergence` answers a part of it, not all. Here all rates may differ between cities, and only `βA + βI` has to be
-irreducible.
-
-**What stays open.** Convergence for `1 < R0` if some city has `δI < δA`, `0 < γ` and `δI < γ + ν`: people recover faster
-from the first stage than from the second, and immunity is very short or vaccination very fast. We know neither a proof nor a
-counterexample for several cities. For one city no such condition is needed: see `ChallengeSAIRS.lean`, and
-older proofs by others, listed in `palomar-netzsatz/formalization.yaml`.
+**What was known.** The paper takes `α`, `δA`, `δI`, `γ` equal in all groups. For such rates it proves that the infection
+dies out if `R0 < 1` (Theorem 5), and without vaccination also if `R0 = 1` (Theorem 6), and that there is exactly one
+equilibrium with infection if `1 < R0` (Theorem 9). For `1 < R0` it proves global stability if immunity lasts for life
+(Theorem 14), and if `δA = δI` under a condition on the equilibrium (Theorem 15). It leaves the case `δA ≠ δI` with fading
+immunity open. The statements here contain all this for rates allowed by `Rates.Valid`, and that case too. The formula for
+`R0` printed there differs from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`.
+For one city, others published proofs before us. They are listed there as well.
 
 **Not contained.** Vaccination of the newborn; deaths from the disease; rates that change with time; chance; and any
-statement on how long the convergence takes.
+statement on how long the convergence takes. Waves may come before it.
 
 All proofs are gaps in this file, on purpose. They are in `SolutionNetworkSAIRS.lean`. Statements and proofs were
 written by an AI model, and no mathematician has read them.
@@ -207,28 +205,17 @@ theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧ r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut := by
   sorry
 
-/-- **If `1 < R0`, there is exactly one equilibrium with infection**, for all rates, and the state without infection
-is not stable. At the equilibrium with infection all cities have susceptible people and people in both stages, and
-immune people if anybody there ever becomes immune. -/
-theorem equilibrium (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
+/-- **If `1 < R0`, the infection settles**, for all rates. The state without infection is not stable. There is exactly
+one equilibrium with infection. There all cities have susceptible people and people in both stages, and immune people
+if anybody there ever becomes immune. It is stable, and every solution that starts in `Γ̄` with somebody who can still
+infect others converges to it. -/
+theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
     ¬ r.Stable r.S₀ 0 0 r.R₀ ∧
     ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧
       (∀ S' A' I' R' : Fin n → ℝ, r.Endemic S' A' I' R' → S' = S ∧ A' = A ∧ I' = I ∧ R' = R) ∧
-      ∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
-        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i) := by
-  sorry
-
-/-- **The main result.** Let `1 < R0`, and let every city satisfy one of three conditions:
-
-* `δA i ≤ δI i`: recovery from stage `I` is at least as fast as from stage `A`;
-* `γ i + ν i ≤ δI i`: loss of immunity and vaccination together are not faster than recovery from stage `I`;
-* `γ i = 0`: immunity lasts for life.
-
-Then the equilibrium with infection is stable, and every solution that starts in `Γ̄` with somebody who can still
-infect others converges to it. Different cities may satisfy different conditions. -/
-theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0)
-    (h : ∀ i, r.δA i ≤ r.δI i ∨ r.γ i + r.ν i ≤ r.δI i ∨ r.γ i = 0) :
-    ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧ r.Stable S A I R ∧ r.Attracts S A I R := by
+      (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
+        (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i)) ∧
+      r.Stable S A I R ∧ r.Attracts S A I R := by
   sorry
 
 end NetworkSAIRS

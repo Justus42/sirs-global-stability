@@ -1,6 +1,6 @@
 # Checkliste für den dritten Palomar-Eintrag: Netzsatz
 
-Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage noch nicht endgültig, siehe „Offen“.
+Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut Koordinator endgültig: `everyNetworkTheorem`, ohne Bedingung an die Raten.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 
@@ -13,23 +13,24 @@ Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage noch
 
 ## Fertig
 
-- [x] `lean/ChallengeNetworkSAIRS.lean` (vier Aussagen, nur Mathlib) und `lean/SolutionNetworkSAIRS.lean` bauen, Kernel-Nachprüfung der Lösungsdatei bestanden. Grundlage: `lifelongUnconditionalTheorem` und `lifelongThresholdTheorem`, Commit 1a5b763 (Pull Request 165).
+- [x] `lean/ChallengeNetworkSAIRS.lean` (drei Aussagen, nur Mathlib) und `lean/SolutionNetworkSAIRS.lean` bauen, Kernel-Nachprüfung der Lösungsdatei bestanden. Grundlage: `everyNetworkTheorem`, Commit f2943a0 (Pull Request 165), geprüft in Pull Request 174.
 - [x] Prüfskripte um das dritte Paar erweitert, mit eigenen Negativkontrollen. Alte Prüfungen unverändert.
-- [x] Entwurf der Metadaten und des englischen Textes, Krankheitstabelle.
+- [x] Entwurf der Metadaten und des englischen Textes.
+- [x] Krankheitstabelle gestrichen: Sie prüfte Bedingungen, die es nicht mehr gibt. Letzter Stand in Commit e67654e. Was das Modell weglässt, steht jetzt in `EXPLAINER.md`.
+- [x] Mit der unabhängigen Fassung `ChallengeN` aus Pull Request 174 verglichen, siehe unten.
 
 ## Offen
 
-- [ ] **Prüfung des Satzes in der Bibliothek** mit γ = 0 (Commit 1a5b763) abwarten. Ohne γ = 0 bestanden, Bericht in Pull Request 170.
 - [x] **Nicht als neu dargestellt:** lebenslange Immunität bei gleichen Raten (Theorem 14 in arXiv 2202.02993), ebenso Aussterben und genau ein Gleichgewicht bei gleichen Raten (Theoreme 5, 6, 9).
 - [x] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen.
 - [x] **Eine Stadt nicht als neu dargestellt:** drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8).
-- [ ] **Endfassung voraussichtlich ohne Bedingungen** bei R0 > 1. Handbeweis in Pull Request 171, Prüfung in 172, Lean wird gebaut. Danach Aussagen und Texte noch einmal umstellen. Dann ist SEIRS ganz enthalten, die Lücke bei Fan u. a. 2018 und Thieme 1983 wiegt schwerer.
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [ ] Andere Sitzung liest Aussagen gegen das Original, Übersetzung, Texte und Skripte.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
-- [ ] Abstract Justus im Wortlaut zeigen, erst wenn die Prüfung bestanden ist.
+- [ ] Abstract Justus im Wortlaut zeigen, erst wenn die andere Sitzung fertig ist.
 - [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines den Netzsatz gelesen.
 - [ ] atlas-lean 41738 vor der Einreichung noch einmal ansehen.
+- [ ] Mergen erst nach 165, 171, 172, 173 und 174, die Texte verweisen darauf.
 - [ ] Einreichen: nur Justus, erst nach Eintrag 1.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
@@ -40,13 +41,22 @@ Stand 23.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage noch
 | β_A und β_I beide irreduzibel, Diagonale positiv | nur β_A + β_I irreduzibel | allgemeiner |
 | γ ≥ 0 | γ + μ > 0 | lebenslange Immunität nur mit Geburten |
 | Theoreme 5, 6: R0 < 1, ohne Impfung auch R0 = 1 | `extinction`: R0 ≤ 1 | allgemeiner |
-| Theorem 9, zweiter Teil von Theorem 4 | `equilibrium` | allgemeiner (Raten je Stadt) |
-| Theorem 14: γ = 0 | `convergence`, dritte Bedingung | allgemeiner (Raten je Stadt), für μ > 0 |
-| Theorem 15: δ_A = δ_I, δ > ν_i, (μ_i + ν_i)S_i* ≥ γR_i* | `convergence`, erste Bedingung: δ_A ≤ δ_I | allgemeiner |
-| Theorem 10: örtliche Stabilität unter anderen Bedingungen | fehlt | **nicht enthalten** |
-| offene Frage: β_A ≠ β_I, δ_A ≠ δ_I | `convergence` | nur unter einer der drei Bedingungen |
+| Theoreme 9, 14, 15, zweiter Teil von Theorem 4 | `convergence`: R0 > 1 | allgemeiner (Raten je Stadt, keine Bedingung an das Gleichgewicht), für γ + μ > 0 |
+| Theorem 10: örtliche Stabilität unter anderen Bedingungen | in `convergence` enthalten, soweit unsere Voraussetzungen gelten | allgemeiner |
+| offene Frage: β_A ≠ β_I, δ_A ≠ δ_I | `convergence` | enthalten |
+| Starts im Inneren | alle Starts, bei denen noch jemand andere anstecken kann | allgemeiner |
 
-**R0 im Original [unsere Lesart, ungeprüft]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j.
+**R0 im Original [unsere Lesart, in Pull Request 174 von einer zweiten Sitzung nachgerechnet, von keinem Menschen]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j.
+
+## Vergleich mit `ChallengeN` aus Pull Request 174
+
+| Punkt | dort | hier |
+|---|---|---|
+| Voraussetzungen | jede Stadt erreicht jede in einem oder mehreren Schritten | `IsIrreducible` von β_A + β_I, dasselbe |
+| Verlauf | stetig für t ≥ 0, Ableitung nur für t > 0 | Ableitung für t ≥ 0, bei 0 einseitig. Dort formal etwas schwächer verlangt, gleichwertig, weil die rechten Seiten stetig sind |
+| R0 | Eigenwerte der 2n×2n-Matrix F V⁻¹ | Spektralradius der n×n-Matrix der nächsten Generation. Dass beides dieselbe Schwelle gibt, ist dort in Lean bewiesen |
+| R0 ≤ 1, R0 > 1 | `dies_out`, `settles` | `extinction`, `convergence`, derselbe Inhalt. Hier zusätzlich S < S₀ und R > 0, falls in der Stadt jemand immun wird |
+| Vermutung 15 | eigener Satz | fehlt hier, sie ist Eintrag 2 |
 
 ## Namen
 
