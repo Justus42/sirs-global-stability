@@ -78,15 +78,17 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. It has no additional d
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
 
-With deaths from the disease we know these results, all with one infectious stage or for one population:
+With deaths from the disease we know these results. All have one infectious stage or one population:
 
 | Case | Source |
 |---|---|
 | one population, two stages, both kinds of vaccination, deaths, fading immunity | Essak and Boukanjime 2023, "under certain conditions" that we do not know (abstract and excerpts only) |
-| one population, deaths, fading immunity, a model with constant inflow among others | Avram, Adenane and Halanay 2022: global stability for *R₀ > 1* called hard, supported by computations (read in parts) |
+| one population, two stages, deaths only in the second, fading immunity (their approximation "SAIRS-FA") | Avram, Adenane and Halanay 2022: exactly one equilibrium with infection; local stability conjectured, global stability open (read in parts) |
+| the same model | sntntHb, public [Lean repository](https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4): local stability for *R₀ > 1*, stated by eigenvalues, **without our condition on the city**. Not checked by us |
+| one population, first stage not infectious, deaths, fading immunity | Lu and Lu 2018: global stability without restrictions on immunity loss and death rate, according to the abstract. We do not know whether it is the same model |
 | several groups, one stage, deaths, fading immunity | Li, Wang and others 2026: *R₀ > 1* only without deaths (another form of the infection term) |
 
-**[TO BE COMPLETED: a search for models with deaths and vaccinated newborn has not been made yet.]**
+For vaccinated newborn on networks we found two preprints with another kind of coupling, neither with global stability of the equilibrium with infection when immunity fades after infection.
 
 **The printed formula for *R₀*** in the paper can differ from ours if the death rates differ between the groups. It carries the death rate *μ_i* of the infected city *i*. The next-generation matrix
 *F V⁻¹* has *μ_j* of the infecting city *j*, because *V⁻¹* is multiplied from the right and its factors belong to the columns. If all death rates are equal, both
@@ -121,8 +123,7 @@ Both concern *R₀ > 1*. We derived both from ours in Lean, for the statements a
 checked the two foreign proofs either**; we read the statements and parts of the source text, and did not use them.
 
 **Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
-vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in two reports in German, on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md)
-(ended on 23 December 2026) and on [public Lean repositories](../literatur/2026-12-24_lean-repos.md) (ended on 24 December 2026).
+vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in reports in German: on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md), on [public Lean repositories](../literatur/2026-12-24_lean-repos.md), and on the model with deaths [LINK TO THE THIRD REPORT WHEN IT IS IN THE REPOSITORY] (all ended by 24 December 2026).
 
 ## How the proof works
 
@@ -176,6 +177,8 @@ No model of another family has checked the proofs in full.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of multi-group SAIRS epidemic models.* [arXiv:2202.02993](https://arxiv.org/abs/2202.02993); [Math. Methods Appl. Sci. (2023)](https://doi.org/10.1002/mma.9303). Read in the arXiv version; the statements used here were compared with the published article.
 - S. Ottaviano, M. Sensi, S. Sottile. *Global stability of SAIRS epidemic models.* [arXiv:2109.05122](https://arxiv.org/abs/2109.05122); [Nonlinear Anal. Real World Appl. 65 (2022), 103501](https://doi.org/10.1016/j.nonrwa.2021.103501).
 - A. A. Essak, B. Boukanjime. *Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment.* [Nonlinear Anal. Real World Appl. (2023)](https://doi.org/10.1016/j.nonrwa.2023.103887). Abstract and excerpts only.
+- G. Lu, Z. Lu. *Geometric approach to global asymptotic stability for the SEIRS models in epidemiology.* [Nonlinear Anal. Real World Appl. 36 (2017), 20–43](https://doi.org/10.1016/j.nonrwa.2016.12.005). Abstract only; ChatGPT (Dot) read parts of the full text for another review.
+- G. Lu, Z. Lu, a second paper on SEIRS models. [Math. Biosci. 296 (2018), 17–25](https://doi.org/10.1016/j.mbs.2017.11.010). Abstract only.
 - F. Avram, R. Adenane, A. Halanay. *New results and open questions for SIR-PH epidemic models …* [arXiv:2205.03700](https://arxiv.org/abs/2205.03700), [Symmetry 14 (2022), 995](https://doi.org/10.3390/sym14050995). Read in parts.
 - S. Li, Y. Wang and others. *Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor.* [J. Appl. Math. Comput. 72 (2026), 212](https://doi.org/10.1007/s12190-026-02864-2).
 - Fan, Hao, Sun, Wei. *Global stability of multi-group SEIRS epidemic models with vaccination.* [Int. J. Biomath. (2018)](https://doi.org/10.1142/S1793524518500067). Abstract only.
