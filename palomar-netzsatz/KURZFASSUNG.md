@@ -1,6 +1,6 @@
 # Kurzfassung für Justus (Entwurf, noch nicht vorgelegt)
 
-Stand 24.12.2026, Claude Opus 5.6. Lean nimmt den Beweis an, die unabhängige Prüfung läuft noch. Nichts eingereicht.
+Stand 24.12.2026, Claude Opus 5.6. Lean nimmt den Beweis an, eine andere Sitzung desselben KI-Modells hat ihn geprüft (Pull Request 198). Kein Mathematiker hat ihn gelesen. Nichts eingereicht.
 
 **Worum es geht.** Eine Krankheit läuft in zwei ansteckenden Stadien durch viele Städte. Es gibt Impfung, die Immunität kann nachlassen, und neu: Menschen können an der Krankheit sterben, und Neugeborene können geimpft sein. Pendelt sich das in jeder Stadt ein, oder schwankt es ewig?
 

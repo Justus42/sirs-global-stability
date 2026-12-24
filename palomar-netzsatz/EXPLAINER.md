@@ -1,7 +1,7 @@
 # Do epidemics in many cities settle if the disease may kill? In this model, yes, under conditions on the cities with deaths
 
 > Text and proofs were written by an AI model (Claude Opus 5.6). Lean checks the
-> proofs. No mathematician has read them.
+> proofs. No mathematician has read them, or checked that the statements in Lean match this text.
 
 ## The question
 
@@ -20,9 +20,9 @@ finitely many cities, at least one, let *S, A, I, R ≥ 0* be the numbers of peo
 Here *β_A* and *β_I* are the matrices of the infection rates of the two stages (from city *j* to city *i*), *α* is the rate of the step from the first to the
 second stage, *δ_A* and *δ_I* are the recovery rates, *γ* is the rate at which immunity is lost, *ν* the vaccination rate of the susceptible, and *μ* the birth rate and the natural death rate.
 Added to the source are the vaccinated fraction *p* of the newborn and the additional death rates *m_A*, *m_I* of the two stages and *m_R* of the immune
-(who are the recovered and the vaccinated together).
+(who are the recovered and the vaccinated together). The rate *m_R* allows for deaths after the infection, for example from late effects; since the model does not separate the recovered from the vaccinated, it applies to both. It may be zero.
 
-**What is counted.** The numbers are counted in units of the size that a city has if nobody dies from the additional causes. People are born at a constant rate, also while the disease kills.
+**What is counted.** The numbers are counted in units of the size that a city has if nobody dies from the additional causes. At this size births and natural deaths balance: both have the rate *μ*. People are born at a constant rate, also while the disease kills.
 So a city may shrink, and a city with births may start with any size. A new infection depends on the *number* of infected people, not on their share of the present population. Without additional deaths and with
 starts of size 1, the numbers are the fractions of the source. In a city without births nobody dies, and its size is always 1.
 The groups need not be cities. They can be any groups of people that nobody leaves for another group.
@@ -99,7 +99,7 @@ The results of Muroya, Enatsu and Kuniya (2013) and Muroya and Kuniya (2014) on 
 threshold written as in the papers: [`Muroya.lean.txt`](Muroya.lean.txt). A further session of the AI model compared the model and the assumptions with the full texts. The recovery rates are positive there; the paper of 2013 does not
 say so, but its proof divides by them. The automatic checks do not cover this file.
 
-**The printed formula for *R₀*** in the paper can differ from ours if the death rates differ between the groups. It carries the death rate *μ_i* of the infected city *i*. The next-generation matrix
+**The printed formula for *R₀*** in the paper can differ from ours if the death rates differ between the groups: see Lemma 2 and the formulas (6), (9) and (10) there. It carries the death rate *μ_i* of the infected city *i*. The next-generation matrix
 *F V⁻¹* has *μ_j* of the infecting city *j*, because *V⁻¹* is multiplied from the right and its factors belong to the columns. If all death rates are equal, both
 agree. A public Lean file with statements about the same model [makes the same correction](https://github.com/facebookresearch/atlas-lean/blob/78e7157566bf8bf5c48c9d3f27944e8856f940ea/WantedExt/Biology/Epidemiology/MultiGroupSAIRSGlobalStabilityWanted.lean).
 We know of no human who has checked this. The arXiv version and the published article have the same formula.
@@ -174,8 +174,8 @@ The main work was done by an AI model.
 - **Two further sessions of Claude Opus 5.6**, which took no part in the writing: one reviewed the main theorem in the library
   ([report](../pruefungen/pr-196.md), in German), the other the statements of this entry, their translation to the library, the comparison files and these texts
   ([report](../pruefungen/netzsatz-eintrag-fassung-2.md), in German).
-- **[TO BE UPDATED: Gemini and ChatGPT (Dot) read only the earlier version without deaths.]**
-- **Gemini 4 Neon** (Google): comments on the title and an earlier version of the abstract. It read nothing else.
+- **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths. The wording was changed after that. It read nothing else.
+- **[TO BE UPDATED: ChatGPT (Dot) read only the earlier version without deaths.]**
 - **ChatGPT (Dot)** (OpenAI, model version not verified): a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
   Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
