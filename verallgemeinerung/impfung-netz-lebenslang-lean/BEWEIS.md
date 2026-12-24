@@ -29,7 +29,7 @@ Diese drei Sätze enthalten `simpleThresholdTheorem`, `coveredThresholdTheorem` 
 
 ## 2. Was schon bekannt war
 
-Für δ = 0 in allen Gruppen und **gleiche** Raten α, κ, γ in allen Gruppen (μ, ν und die Ansteckung dürfen verschieden sein) ist die globale Stabilität bei R0 > 1 bekannt: Ottaviano, Sensi, Sottile, arXiv 2202.02993v2, Theorem 14, mit Impfung und beliebigem Netz. Dieser Fall ist hier **nicht neu** und muss zitiert werden. Darüber hinaus gehen die verschiedenen Raten je Stadt und die Mischung mit Städten, in denen die Immunität nachlässt. Ob das anderswo steht, wurde nicht gesucht.
+Für δ = 0 in allen Gruppen und **gleiche** Raten α, κ, γ in allen Gruppen (μ, ν und die Ansteckung dürfen verschieden sein) ist die globale Stabilität bei R0 > 1 bekannt: Ottaviano, Sensi, Sottile, arXiv 2202.02993v2, Theorem 14, mit Impfung und beliebigem Netz. Dieser Fall ist hier **nicht neu** und muss zitiert werden. Zur R0-Formel dort und zu den übrigen bekannten Sätzen derselben Arbeit siehe `impfung-netz-alle-raten-lean/BEWEIS.md`, Abschnitt 2. Darüber hinaus gehen die verschiedenen Raten je Stadt und die Mischung mit Städten, in denen die Immunität nachlässt. Ob das anderswo steht, wurde nicht gesucht.
 
 ## 3. R0 ≤ 1 (`exists_barrier_zero` in `Extinction.lean`)
 
