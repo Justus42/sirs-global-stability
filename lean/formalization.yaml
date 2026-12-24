@@ -56,9 +56,11 @@ project:
     proofs only under additional conditions or for special couplings. For one city and R0 > 1, others published Lean proofs
     of theorem (2) about a week before this entry, one of them for all starts covered here (links and scope in the metadata;
     we have not checked them). A limited search of public Lean repositories up to 24 December 2026 found no Lean proof of our
-    theorems for networks. A paper by Luo, Zhang, Teng and Zheng (2021), whose full text we could not obtain, may anticipate
-    these results in whole or in part. Definitions, statements and proofs were written by an AI model. Lean checked the
-    proofs; no mathematician has read any of this.
+    theorems for networks. Luo, Zhang, Teng and Zheng (2021) treat a related multi-group model with a latent stage and
+    diffusion. Their global stability theorem for R0 > 1 assumes permanent immunity, which our theorems exclude. With
+    temporary immunity they prove, under conditions, extinction for R0 <= 1, and existence of an equilibrium with infection
+    for R0 > 1; this covers part of theorem (2). Our literature search had gaps. Definitions, statements and proofs were
+    written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -189,11 +191,14 @@ sources:
     location: "Math. Comput. Simul. 182 (2021), 428-455"
     relationship: background
     note: >-
-      We could not obtain the full text and read only the abstract. It states global asymptotic stability of the endemic steady state for R0 > 1 and
-      no further condition. The exact hypotheses are not known to us. An outside reading by ChatGPT (Dot) saw the model equations
-      in the publisher's preview: a reaction-diffusion model with a latent compartment (SEIRS) and without vaccination. It found no
-      special case there that is directly the model of this entry, but could not exclude one. We could not check this ourselves. The paper may
-      anticipate SIRS.threshold and SIRS.threshold_any_deaths in whole or in part.
+      Full text read. A reaction-diffusion model with a latent compartment (SEIRS), without vaccination. Theorem 7 (p. 443), global stability of
+      the endemic equilibrium for R0 > 1, assumes permanent immunity (eta = 0), constant rates, and condition (31) on the incidence, strict except at
+      the equilibrium, which incidence proportional to I does not satisfy. All theorems of this entry for R0 > 1 require that immunity is lost, so
+      Theorem 7 does not contain them. For temporary immunity and R0 > 1 the paper shows persistence and at least one endemic equilibrium (Theorem 6).
+      Theorem 5 states extinction for R0 <= 1, also with temporary immunity if the four diffusion rates of a group are equal and the susceptible die at most
+      as fast as the others. For starts that are constant in space, Theorem 5 covers the part R0 <= 1 of SIRS.threshold_two_stages for a latent
+      period with births, Theorem 5 also the instability of the state without infection for R0 > 1, and
+      Theorem 6 the existence of the equilibrium for R0 > 1, not its uniqueness or stability (our reading; proofs not recalculated). The model of SIRS.threshold has no latent compartment.
   - title: "Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity"
     authors: ["Nemat Nyamoradi", "Karam Allali", "Bashir Ahmad"]
     id: "doi:10.22034/cmde.2025.64267.2901"
@@ -448,13 +453,14 @@ review:
     texts, among them what the example says about the question of Tang, Teng and Jiang; the texts were corrected (pruefungen/gegenlesen-dot-3.md, in German). It did not run
     Lean, did not check the nine earlier theorems again and has not read these last changes. The abstract was then replaced by a shorter one,
     written by Claude Opus 5.6 in a separate chat. A further session compared it with Challenge.lean, and three passages were corrected. A passage on Lean proofs by others was added on 24 December 2026 by
-    another session, read by a further one (pruefungen/pr-179.md, in German) and then shortened in that separate chat. None of the readings by
+    another session, read by a further one (pruefungen/pr-179.md, in German) and then shortened in that separate chat. The sentences
+    on Luo, Zhang, Teng and Zheng (2021) were written after two sessions had read the full text of that paper, which ChatGPT (Dot) had pointed out. None of the readings by
     other models listed above covers it.
 
 alignment:
   namespace: SIRS
   statements:
-    - source: "One population: partly known, Thieme and van den Driessche 1999, and Tang, Teng and Abdurahman 2017 with vaccination below a bound. Several cities: no source found without additional conditions; see Luo, Zhang, Teng and Zheng 2021 above, and Tang, Teng and Jiang 2015 for a condition"
+    - source: "One population: partly known, Thieme and van den Driessche 1999, and Tang, Teng and Abdurahman 2017 with vaccination below a bound. Several cities: no source found without additional conditions; see Tang, Teng and Jiang 2015 for a condition, and Luo, Zhang, Teng and Zheng 2021 for a related model with a latent stage"
       lean: SIRS.threshold
       module: Challenge
       status: proved
@@ -491,7 +497,7 @@ alignment:
       module: Challenge
       status: proved
       note: "The recovery rate is the same in all stages of a city."
-    - source: "One city, R0 > 1: Lean proofs by others, see related_formalizations. No source known in this generality for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023"
+    - source: "One city, R0 > 1: Lean proofs by others, see related_formalizations. No source known in this generality for several cities; see Fan and others 2018, Lu and Lu 2017, Nyamoradi and others 2026. Several cities, latent period with births: extinction for R0 <= 1 and existence of the equilibrium for R0 > 1 are covered by Luo, Zhang, Teng and Zheng 2021. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023"
       lean: SIRS.threshold_two_stages
       module: Challenge
       status: proved
