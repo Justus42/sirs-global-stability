@@ -1,0 +1,12 @@
+model
+  w^0: 37 terms, negative 0 []
+  w^2: 52 terms, negative 0 []
+  w^4: 14 terms, negative 0 []
+      al*m1 + al*nu + dl**2 + 2*dl*e1 + dl*ka + dl*nu + e1**2 + ga**2 + 2*ga*rho1 + ka*m1 + ka*nu + m1*r1 + nu*r1 + rho1**2
+  w^6: 1 terms, negative 0 []
+      1
+control, wrong sign of the vaccination term
+  w^0: 46 terms, negative 0 []
+  w^2: 55 terms, negative 3 ['-dl*ga**2*nu', '-2*dl*ga*nu*rho1', '-dl*nu*rho1**2']
+  w^4: 14 terms, negative 1 ['-dl*nu']
+  w^6: 1 terms, negative 0 []

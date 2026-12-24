@@ -1,0 +1,25 @@
+B: {'mu': 0.02, 'nu': 0.0, 'dl': 20.0, 'al': 0.2, 'ka': 0.0, 'ga': 0.05, 'da': 20.0, 'dy': 0.0, 'eta': 0.0} b 0.05
+   threshold number at the turning point 0.0395 (F 0.197); limit F -> 0: 0.999992
+   threshold number 0.5198:
+   equilibrium shares [9.88126e-01 2.42600e-03 9.42500e-03 2.40000e-05] residual 6.9e-17, growth rate of the population -0.0185
+   equilibrium shares [0.019474 0.004949 0.973138 0.002439] residual 3.3e-16, growth rate of the population -0.0690
+   start at 0.8 times the smaller equilibrium: shares a, y at the end 1.948e-36 7.480e-36
+   start at 1.2 times the smaller equilibrium: shares a, y at the end 4.949e-03 9.731e-01
+rule for small prevalence: random cities 3000, sign agrees in 2994, equilibria below threshold in 346; where it disagrees, |threshold number - 1| is at most 1e-06 (rounding)
+carriers after an acute illness:
+   deaths 15%, carriers 3%, immunity 1 y, infections from carriers 100%: rule +40.8, smallest threshold number 0.6727, there carriers 31.0% of all, disease deaths per year 1.82% of all
+   deaths 15%, carriers 3%, immunity 1 y, infections from carriers 30%: rule -4.7, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 15%, carriers 3%, immunity 10 y, infections from carriers 100%: rule -30.9, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 15%, carriers 3%, immunity 10 y, infections from carriers 30%: rule -76.4, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 1%, carriers 3%, immunity 1 y, infections from carriers 100%: rule -21.8, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 1%, carriers 3%, immunity 1 y, infections from carriers 30%: rule -24.8, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 1%, carriers 3%, immunity 10 y, infections from carriers 100%: rule -105.7, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+   deaths 1%, carriers 3%, immunity 10 y, infections from carriers 30%: rule -108.7, smallest threshold number 1.0000, there carriers 0.0% of all, disease deaths per year 0.00% of all
+C: {'mu': 0.05, 'nu': 0.0, 'dl': 30.0, 'al': 0.02, 'ka': 0.1, 'ga': 9.0, 'da': 30.0, 'dy': 0.5, 'eta': 0.0} F 2.5, ring of 60, beta 15607.1, threshold number 1.083
+   largest response 1.06366; residual 1.1e-16; eigenvalue with largest real part 0.45454 +- 3.3547 i, positive 12
+   time 0 to 18: y in city 1 / equilibrium from 0.4695 to 1.6586
+   time 18 to 35: y in city 1 / equilibrium from 0.3007 to 4.5679
+   time 35 to 53: y in city 1 / equilibrium from 0.3140 to 3.7764
+   time 53 to 70: y in city 1 / equilibrium from 0.3147 to 3.7336
+   time 70 to 88: y in city 1 / equilibrium from 0.3148 to 3.7323
+   smallest unstable ring of this kind: 10

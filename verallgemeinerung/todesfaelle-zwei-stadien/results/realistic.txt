@@ -1,0 +1,30 @@
+COVID-19, 0.3 % of the infected die
+   R0  1.5: response I 0.985389 C 0.985372 B 0.985377; population 94.0%; waves every 1.41 y, damped in 1.31 y (without deaths 1.28 y, 1.23 y); slowest part 57.6 y (70.0 y)
+   R0  3.0: response I 0.964975 C 0.964941 B 0.964957; population 88.1%; waves every 0.70 y, damped in 0.72 y (without deaths 0.64 y, 0.63 y); slowest part 57.6 y (70.0 y)
+   R0 10.0: response I 0.890352 C 0.890314 B 0.890338; population 83.9%; waves every 0.34 y, damped in 0.23 y (without deaths 0.31 y, 0.19 y); slowest part 57.6 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -73.6, -73.6
+COVID-19 at age 90, 20 % of the infected die
+   R0  1.5: response I 0.996528 C 0.996410 B 0.996419; population 68.5%; waves every 5.62 y, damped in 2.17 y (without deaths 1.28 y, 1.23 y); slowest part 4.1 y (70.0 y)
+   R0  3.0: response I 0.992785 C 0.992343 B 0.992414; population 36.9%; waves every 2.53 y, damped in 1.91 y (without deaths 0.64 y, 0.63 y); slowest part 4.6 y (70.0 y)
+   R0 10.0: response I 0.982925 C 0.981478 B 0.981988; population 14.9%; waves every 1.16 y, damped in 1.30 y (without deaths 0.31 y, 0.19 y); slowest part 4.7 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -58.8, -58.7
+cholera, treated, 1 % of the ill die
+   R0  1.5: response I 0.990910 C 0.990897 B 0.990899; population 95.0%; waves every 1.14 y, damped in 1.22 y (without deaths 1.05 y, 1.16 y); slowest part 59.7 y (70.0 y)
+   R0  3.0: response I 0.977881 C 0.977855 B 0.977863; population 90.0%; waves every 0.57 y, damped in 0.62 y (without deaths 0.53 y, 0.56 y); slowest part 59.7 y (70.0 y)
+   R0 10.0: response I 0.928141 C 0.928113 B 0.928126; population 86.6%; waves every 0.27 y, damped in 0.19 y (without deaths 0.25 y, 0.16 y); slowest part 59.7 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -121.2, -121.2
+cholera, untreated, 50 % of the ill die
+   R0  1.5: response I 0.997239 C 0.997124 B 0.997132; population 69.7%; waves every 3.42 y, damped in 1.91 y (without deaths 1.05 y, 1.16 y); slowest part 7.0 y (70.0 y)
+   R0  3.0: response I 0.994234 C 0.993834 B 0.993887; population 39.4%; waves every 1.65 y, damped in 1.61 y (without deaths 0.53 y, 0.56 y); slowest part 7.2 y (70.0 y)
+   R0 10.0: response I 0.985823 C 0.984711 B 0.985010; population 18.2%; waves every 0.77 y, damped in 0.93 y (without deaths 0.25 y, 0.16 y); slowest part 7.2 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -106.3, -106.1
+typhoid-like, 2.5 % die, then 3 % carriers for 10 years
+   R0  1.5: response I 0.967606 C 0.967613 B 0.967659; population 85.3%; waves every 444.65 y, damped in 39.91 y (without deaths inf y, 70.00 y); slowest part 39.9 y (70.0 y)
+   R0  3.0: response I 0.927144 C 0.927151 B 0.927343; population 70.7%; waves every inf y, damped in 36.87 y (without deaths inf y, 70.00 y); slowest part 36.9 y (70.0 y)
+   R0 10.0: response I 0.801189 C 0.801193 B 0.801459; population 60.4%; waves every inf y, damped in 39.88 y (without deaths 1.99 y, 0.13 y); slowest part 39.9 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -27.5, -26.1
+first stage kills 50 %, second stage 10 times longer
+   R0  1.5: response I 0.998219 C 0.998233 B 0.998238; population 67.2%; waves every 24.50 y, damped in 20.60 y (without deaths 3.05 y, 1.14 y); slowest part 20.6 y (70.0 y)
+   R0  3.0: response I 0.996374 C 0.996412 B 0.996456; population 34.3%; waves every 11.39 y, damped in 5.74 y (without deaths 1.54 y, 0.54 y); slowest part 5.7 y (70.0 y)
+   R0 10.0: response I 0.991881 C 0.992052 B 0.992455; population 11.4%; waves every 4.35 y, damped in 2.22 y (without deaths 0.88 y, 0.15 y); slowest part 2.2 y (70.0 y)
+   model B without vaccination, smallest threshold number with infection: half of the infections from the second stage 1.0000, all 1.0000; rule -36.5, -34.0

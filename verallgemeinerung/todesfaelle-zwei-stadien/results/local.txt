@@ -1,0 +1,7 @@
+no disease deaths: cities 20000, Re G < 0 somewhere in 286, |H| > 1 in 0, largest |H|^2 1.000000
+disease deaths da, dy >= 0: cities 20000, Re G < 0 somewhere in 213, |H| > 1 in 0, largest |H|^2 1.000000
+disease deaths, wide range: cities 20000, Re G < 0 somewhere in 575, |H| > 1 in 0, largest |H|^2 1.000000
+no order: susceptible people die fastest: cities 20000, Re G < 0 somewhere in 267, |H| > 1 in 0, largest |H|^2 1.000000
+also extra deaths among the immune: cities 20000, Re G < 0 somewhere in 182, |H| > 1 in 0, largest |H|^2 1.000000
+control: three immune stages: cities 20000, Re G < 0 somewhere in 6154, |H| > 1 in 1662, largest |H|^2 1.000399
+    {'mu': 0.01901, 'nu': 0.0, 'dl': 8.76419, 'al': 20.68517, 'ka': 20685.17057, 'ga': 20685.17057, 'da': 0.03538, 'dy': 1.30519, 'eta': 0.0} w 64.22012435147408 F 1.2360908100359242

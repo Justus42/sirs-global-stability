@@ -1,0 +1,15 @@
+1. model I, one city, R0 = 3, years
+   COVID-19, 0.3 % of the infected die: oscillation damped in 0.72, slowest part 57.6, infected within 5 % for good after 87.3 (without deaths 2.9); distance at the end 1e-06, 8e-08
+   COVID-19 at age 90, 20 % of the infected die: oscillation damped in 1.91, slowest part 4.6, infected within 5 % for good after 25.2 (without deaths 2.9); distance at the end 8e-05, 8e-08
+   cholera, treated, 1 % of the ill die: oscillation damped in 0.62, slowest part 59.7, infected within 5 % for good after 78.4 (without deaths 2.9); distance at the end 1e-06, 8e-08
+   cholera, untreated, 50 % of the ill die: oscillation damped in 1.61, slowest part 7.2, infected within 5 % for good after 36.4 (without deaths 2.9); distance at the end 5e-05, 8e-08
+   typhoid-like, 2.5 % die, then 3 % carriers for 10 years: oscillation damped in 36.87, slowest part 36.9, infected within 5 % for good after 127.1 (without deaths 35.7); distance at the end 1e-05, 9e-08
+   first stage kills 50 %, second stage 10 times longer: oscillation damped in 5.74, slowest part 5.7, infected within 5 % for good after 9.3 (without deaths 2.0); distance at the end 1e-06, 8e-08
+2. B, two cities: threshold number 3.622, residual 2e-15, response of a/N 1.173, largest real part 0.2879
+   LSODA: shares x a y z at the end [[0.3959, 0.0489, 0.5536, 0.0015], [0.1452, 0.0305, 0.8218, 0.0025]] rest 4e-16
+   Radau: shares x a y z at the end [[0.3959, 0.0489, 0.5536, 0.0015], [0.1452, 0.0305, 0.8218, 0.0025]] rest 1e-15
+3. C, ring: share that reaches the second stage 6.63e-04, dies in the first 99.44%, infections per person in the second stage 1634, threshold number 1.083
+   small disturbance, time 200 to 250: y / equilibrium from 0.315 to 3.732
+   small disturbance, time 250 to 300: y / equilibrium from 0.315 to 3.732
+   outbreak in one city, time 200 to 250: y / equilibrium from 0.361 to 6.160
+   outbreak in one city, time 250 to 300: y / equilibrium from 0.361 to 6.160
