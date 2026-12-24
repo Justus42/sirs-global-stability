@@ -1,0 +1,1 @@
+{'R0<1': {'networks': 12, 'different ends': np.int64(0), 'with infection': np.int64(0)}, 'import': {'networks': 24, 'different ends': np.int64(0), 'with infection': np.int64(24)}, 'R0>1': {'networks': 33, 'different ends': np.int64(0), 'with infection': np.int64(33)}}

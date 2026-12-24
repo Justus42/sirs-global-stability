@@ -1,0 +1,5 @@
+shift exact: [0, 0, 0, 0]
+control (births unchanged): True
+state without infection: 0 0
+newborns only: new births / mu = -(dZ*p - dZ - delta + mu*p - mu)/(dZ + delta + mu) ; x0 consistent: 0
+rescaled to births mu: [0, 0, 0, 0]
