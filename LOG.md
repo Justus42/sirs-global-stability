@@ -127,3 +127,9 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Palomar:** Das automatische Gutachten zu Eintrag 2 fand nach unserer Kenntnis keine Probleme, registriert war er um 22:24 Uhr laut Justus noch nicht. Eintrag 3 zum Netzsatz ist als Entwurf angelegt (164). Der Gegenleser fand vier mittlere Textfehler, behoben, an den Lean-Aussagen keinen (`pr-164`, Pull Request 175). Er wartet darauf, dass Justus das Abstract liest.
 - **Eingriffe von Justus, 3:** Frage nach offenen, möglichst praktisch nützlichen Fragen samt Zustimmung zu Wellen und Impfen, den Netzsatz als Eintrag vorbereiten, ihn stärker und runder machen und die Bedingungen loswerden. Zusammen sind es 33. Kein eigener Beweisschritt.
 - **Verweigert:** kein Merge. **Sicherheitsfilter:** in dieser Sitzung keiner bemerkt, bei den anderen Threads nicht nachgefragt.
+
+## 24.12.2026, Nachtrag zu Runde 10 (Eintrag 2 zurückgezogen)
+
+- **Entscheidung von Justus** (über den Begleitchat): Eintrag 2 ist zurückgezogen, laut Statusseite von Palomar um 6:40 Uhr Berliner Zeit, und wird nicht neu eingereicht. Eine Registrierung zeigt die Seite nicht, nur dass sie am 23.12. um 18:55 Uhr angefordert war. An seine Stelle tritt der Netzsatz (164). Dass Eintrag 1 (179) erst danach folgt, hat Justus zehn Minuten später wieder offen gelassen. Der frühere Commit `f152cfa` von Eintrag 1 ist damit überholt.
+- **Aufträge daraus:** 164 auf den Stand von `main` bringen und noch einmal prüfen, die drei früheren Beweise für eine Stadt mit Link, Datum und dem Zusatz „nicht nachgeprüft“ nennen, öffentliche Repos auch zu Eintrag 1 nach früheren Lean-Beweisen durchsuchen.
+- **Eingriffe von Justus, 1:** diese Entscheidung, samt der Frage, ob die fremden Repos noch anderes vorwegnehmen. Zusammen sind es 34. Kein eigener Beweisschritt.
