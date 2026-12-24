@@ -1,0 +1,8 @@
+SIRS 1 cities, share 0.000, R0 1.3, eps 0.05: period x starts 1x55,5x5; in step 60 of 60
+SIRS 2 cities, share 0.001, R0 1.3, eps 0.05: period x starts 1x60; in step 60 of 60
+SIRS 2 cities, share 0.003, R0 1.3, eps 0.05: period x starts 1x57,5x3; in step 60 of 60
+SIRS 2 cities, share 0.010, R0 1.3, eps 0.05: period x starts 1x59,5x1; in step 60 of 60
+SIRS 2 cities, share 0.100, R0 1.3, eps 0.05: period x starts 1x57,5x3; in step 60 of 60
+SIRS 4 cities, share 0.001, R0 1.3, eps 0.05: period x starts 1x60; in step 60 of 60
+SIRS 4 cities, share 0.010, R0 1.3, eps 0.05: period x starts 1x60; in step 60 of 60
+SIRS 4 cities, share 0.100, R0 1.3, eps 0.05: period x starts 1x58,5x2; in step 60 of 60

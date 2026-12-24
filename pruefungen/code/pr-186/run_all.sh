@@ -1,5 +1,5 @@
 #!/bin/sh
-# Recomputes results/ (about 15 minutes on four cores).  usage: run_all.sh FOLDER, the folder
+# Recomputes results/ (about ten minutes on four cores).  usage: run_all.sh FOLDER, the folder
 # verallgemeinerung/jahreszeiten of PR 186.  Needs g++ with OpenMP; cross.py also numpy and numba.
 set -e
 PR=$(cd "$1" && pwd)

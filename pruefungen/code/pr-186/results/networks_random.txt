@@ -1,0 +1,3 @@
+eps 0.05: 201 cities, alone not only yearly 20 (10 %); 60 networks: with at least one such city 18, network itself not only yearly 1 (2 %); all cities alone yearly 42, of these network not yearly 0; networks with several periods 1, with two yearly rhythms 0
+eps 0.15: 201 cities, alone not only yearly 58 (29 %); 60 networks: with at least one such city 41, network itself not only yearly 8 (13 %); all cities alone yearly 19, of these network not yearly 0; networks with several periods 8, with two yearly rhythms 0
+eps 0.30: 201 cities, alone not only yearly 91 (45 %); 60 networks: with at least one such city 50, network itself not only yearly 13 (22 %); all cities alone yearly 10, of these network not yearly 0; networks with several periods 13, with two yearly rhythms 0

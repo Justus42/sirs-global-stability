@@ -1,0 +1,21 @@
+starts with infected from 1e-12:
+  period 1: 459 of 500, mean 0.0303 %, peak 0.0521 %, trough 0.014489 %, multiplier over the period 0.9371
+  period 5: 41 of 500, mean 0.0303 %, peak 0.2631 %, trough 0.000440 %, multiplier over the period 0.7223
+starts with infected from 1e-40:
+  period 1: 459 of 500, mean 0.0303 %, peak 0.0521 %, trough 0.014489 %, multiplier over the period 0.9371
+  period 5: 41 of 500, mean 0.0303 %, peak 0.2631 %, trough 0.000440 %, multiplier over the period 0.7223
+accuracy: cycle points with tolerance 1e-10 and 1e-13
+  period 1: difference in log y 3.0e-11, in x 3.1e-13, multipliers 0.937081 0.937081
+  period 5: difference in log y 2.0e-10, in x 2.6e-12, multipliers 0.722343 0.722343
+5-year rhythm stable down to eps = 0.0461
+5-year rhythm stable up to eps = 0.0660
+Katriel 2013: SIR, 2 weeks, births 4 %, b = 20 g
+  eps 0.10: period 1 x16  Lyapunov -0.401
+  eps 0.21: period 2 x16  Lyapunov -0.125
+  eps 0.30: period 2 x16  Lyapunov -0.482
+  eps 0.45: period 2 x16  Lyapunov -0.133
+  eps 0.60: period 4 x16  Lyapunov -0.523
+  eps 0.70: period 4 x16  Lyapunov -0.047
+  eps 0.75: period 8 x16  Lyapunov -0.345
+  eps 0.80: period 0 x16  Lyapunov 0.094
+  eps 0.90: period 0 x16  Lyapunov 0.235

@@ -1,0 +1,32 @@
+eps: period x starts (96), 0 = none up to 48
+  0.030: 1x96
+  0.040: 1x86 6x8 7x2
+  0.044: 1x91 12x5
+  0.046: 1x95 18x1
+  0.048: 1x90 5x6
+  0.050: 1x82 5x14
+  0.055: 1x86 5x10
+  0.060: 1x75 5x21
+  0.065: 1x89 5x6 24x1
+  0.067: 1x93 10x3
+  0.068: 1x89 10x7
+  0.069: 1x86 10x10
+  0.070: 1x91 10x5
+  0.072: 1x96
+  0.075: 1x96
+  0.080: 1x96
+  0.090: 1x96
+  0.100: 1x96
+  0.120: 1x96
+  0.140: 1x96
+  0.150: 1x96
+  0.160: 0x2 1x94
+  0.170: 0x3 1x93
+  0.180: 0x2 1x94
+  0.200: 0x3 1x75 4x18
+one push at new year in a random year of the 5-year rhythm: infected changed by a random factor up to (1 +- a), susceptible unchanged; 200 pushes
+  a = 0.02: still 5-year in 200 of 200
+  a = 0.05: still 5-year in 200 of 200
+  a = 0.10: still 5-year in 188 of 200
+  a = 0.20: still 5-year in 176 of 200
+  a = 0.50: still 5-year in 164 of 200
