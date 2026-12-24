@@ -1,0 +1,11 @@
+1. 40 networks, one variant with left-over immunity, largest distance from E1 at the end 3.6637359812630166e-15
+2. 200 networks, violated inequalities 0  largest residual of the equilibrium 8.326672684688674e-16
+3. matrices with eigenvalues 0 and +-2i besides unstable ones: smallest eigenvalue of P (relative) 4.7260495541870796e-08
+4. unstable dimension 2  an admissible r0 is 1.53435960777892e-10  violations of the growth inequality in 20000 pairs 0
+5. one case each, one city each, nobody immune | late min 0.000438 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+5. variant 2 in one city only at 1e-100, E1 | late min 0.000437 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+5. variant 1 in one city only at 1e-100, E2 | late min 0.000437 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+5. 99.9 % immune after 1, both at 1e-50 | late min 0.000437 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+5. city 1 everybody infected, others empty | late min 0.000438 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+5. next to c | late min 0.000438 7.1e-05 | late max - min [0.0072 0.0069 0.008  0.008  0.0072 0.0035]
+6. invasion number of variant 2 below 0.95: 30 of 30 runs lose variant 2
