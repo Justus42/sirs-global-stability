@@ -10,7 +10,7 @@
 |---|---|
 | Bei jeder Genesung entscheidet der Zufall neu, ob der Schutz schnell oder langsam nachlässt, danach bleibt das Risiko gleich (beliebig viele Möglichkeiten je Stadt) | Jedes Netz pendelt sich ein, bei allen Raten mit R0 > 1. **Handbeweis** |
 | Jeder Mensch gehört dauerhaft zu einer Gruppe, die den Schutz schnell oder langsam verliert | Folgt schon aus dem Hauptsatz im Repo: Jede Gruppe zählt dort als eigene Stadt |
-| Das Risiko, den Schutz zu verlieren, sinkt mit der Zeit oder bleibt gleich | Gilt vermutlich auch. **Nur Skizze** |
+| Das Risiko, den Schutz zu verlieren, sinkt mit der Zeit oder bleibt gleich | Gilt auch, nachträglich ausgeführt in `../schutzkurven-logkonvex/BERICHT.md`. **Handbeweis, ungeprüft** |
 | Eine Stadt verletzt die Bedingung | Dann gibt es Raten und ein Netz, in dem das Gleichgewicht instabil ist. **Handbeweis**, für eine Stadt im Kern lange bekannt |
 | Phase sicheren Schutzes, auch eine sehr kurze | Verletzt die Bedingung immer. **Handbeweis** |
 | Alle übrigen Kurven, die die Bedingung erfüllen | **Offen.** Kein Gegenbeispiel gefunden |

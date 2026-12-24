@@ -1,0 +1,1 @@
+falling seed 2: 500 networks of 3 cities, horizon 25000, gamma T from 0.1 to 2577, relative swing in the last tenth > 1e-3: 0, of these not shrinking: 0, largest 5.49e-07, lowest y 1.1e-88, smallest x 0.0e+00, invalid 0

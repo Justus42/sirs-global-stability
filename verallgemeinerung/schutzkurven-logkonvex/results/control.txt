@@ -1,0 +1,6 @@
+control seed 1: 40 networks of 3 cities, horizon 5000, gamma T from 17.4 to 227, relative swing in the last tenth > 1e-3: 40, of these not shrinking: 40, largest 1.00e+00, lowest y 5.3e-18, smallest x 0.0e+00, invalid 0
+   net 0 R0 1.95 swings [1. 1. 1.] gamma T [107.3 118.   38.3]
+   net 1 R0 1.90 swings [1. 1. 1.] gamma T [90.4 44.8 73.6]
+   net 2 R0 2.00 swings [0.9999 1.     1.    ] gamma T [157.7  86.6 120.7]
+   net 3 R0 2.23 swings [1. 1. 1.] gamma T [ 38.7 105.4  44.2]
+   net 4 R0 1.80 swings [1. 1. 1.] gamma T [ 79.3 148.5  32.9]

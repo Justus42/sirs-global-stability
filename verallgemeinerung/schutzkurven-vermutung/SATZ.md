@@ -21,7 +21,7 @@ P_i ist die Schutzkurve: fallend, integrierbar, P_i(0) = 1. T_i = ∫P_i, P̂_i(
 | Satz A | **Hinrichtung für Mischungen:** Ist jedes P_i eine Mischung P_i(t) = Σ_k p_ik e^{−δ_ik t} (endlich viele Klassen, je Stadt verschieden, p_ik, δ_ik > 0, Σ_k p_ik = 1), dann läuft für alle γ, W mit R0 > 1 jeder infizierte Start ins endemische Gleichgewicht | behauptet |
 | Satz B | **Rückrichtung:** Ist Re P̂_i(iω) < 0 für eine Stadt und ein ω, dann gibt es γ, W, bei denen die Linearisierung im Gleichgewicht eine wachsende Lösung hat. Für endlich viele Stufen folgt: Nicht jeder Start läuft ins Gleichgewicht | behauptet, im Kern [I] Satz 3 |
 | Satz C | Jede Phase sicheren Schutzes (P = 1 auf [0, s], s > 0) verletzt die Bedingung. Schärfer: Die Bedingung erzwingt 1 − P(t) ≥ c t² für kleine t, mit c > 0 | behauptet |
-| Zusatz D | Satz A für jede Kurve mit 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du), α > 0, ν ≥ 0 (Klasse N). Dazu sollte jede log-konvexe Kurve gehören: Das Risiko, den Schutz gerade jetzt zu verlieren, steigt nie mit der Zeit seit der Genesung | **nur Skizze** |
+| Zusatz D | Satz A für jede Kurve mit 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du), α > 0, ν ≥ 0 (Klasse N). Dazu sollte jede log-konvexe Kurve gehören: Das Risiko, den Schutz gerade jetzt zu verlieren, steigt nie mit der Zeit seit der Genesung | hier **nur Skizze**, ausgeführt in `../schutzkurven-logkonvex/SATZ.md` (behauptet, ungeprüft) |
 | Rest | Hinrichtung für Kurven mit Re P̂ ≥ 0 außerhalb der Klasse N | **offen**, bis auf zwei Stufen ([I] Satz 1) |
 
 Für Mischungen ist Re P̂(iω) = Σ_k p_k δ_k/(δ_k² + ω²) > 0. Satz A ist also ein Teil der Hinrichtung, nicht die ganze Vermutung.
@@ -174,6 +174,8 @@ P(t) = (2/π) ∫_0^∞ Re P̂(iω) cos(ωt) dω .
 **Grenze der Aussage:** Verletzt heißt, dass es passende Raten und ein Netz mit instabilem Gleichgewicht gibt, nicht dass jedes Netz schwingt. Für 0,1 Zeiteinheiten sicheren Schutz und danach exponentiellen Verlust mit Rate 1 ist min Re P̂ = −0,00124, instabil wird das Gleichgewicht einer Stadt nach 7 also erst ab γ ≈ 806 (Genesungsrate je Zeiteinheit). Bei 0,01 Zeiteinheiten sind es rund 78.000. Das ist nur die Schwelle für die Instabilität **am Gleichgewicht**. Eine große Dauerwelle kann es auch neben einem stabilen Gleichgewicht geben (Nevermann, Gros für eine Stadt; `../schutzkurven-netz/` für zwei Städte, beides numerisch), also womöglich schon bei kleinerem γ.
 
 ## 9. Zusatz D (Skizze, nicht bewiesen)
+
+Nachtrag: vollständig ausgeführt in `../schutzkurven-logkonvex/SATZ.md` (behauptet, ungeprüft).
 
 4.1 und 4.2 benutzen P gar nicht. 4.3 braucht nur r ≥ 0. 4.4 braucht nur 1/P̂(λ) = λ + α + ∫(1−e^{−λu})ν(du) mit einem Maß ν ≥ 0 (Klasse N), denn dann ersetzt Z(t−u) die Mittelwerte a_j. r ≥ 0 folgt daraus von selbst: r̂ = γ/(γ + 1/P̂), und der Kehrwert einer Bernstein-Funktion ist die Laplace-Transformierte eines Maßes ≥ 0. Jede log-konvexe Kurve sollte zur Klasse N gehören (Gegenstück von Kaluzas Satz über log-konvexe Folgen, siehe Gripenberg, Londen, Staffans 1990). Die Klasse ist größer: 1/P̂ = λ + 0,7 + 0,3(1−e^{−λ/2}) gibt ein fallendes P, dessen Verlustrisiko bei t = 1/2 springt und danach wieder steigt (Beispiel des Prüfers, numerisch nachgerechnet). **Die Sätze zu log-konvexen Kurven habe ich aus dem Gedächtnis benutzt und nur in Suchtreffern zitiert gesehen, das Buch ist nicht gelesen.** Damit wären für die Klasse N nichtkonstante periodische Verläufe ausgeschlossen. Für Konvergenz fehlen dann noch Kompaktheit und lokale Stabilität mit unendlich vielen Größen.
 
