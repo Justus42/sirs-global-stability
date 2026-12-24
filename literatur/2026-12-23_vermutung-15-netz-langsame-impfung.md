@@ -133,8 +133,8 @@ Im öffentlichen GitHub-Repo [`lefttosolve-bio/left-to-solve-biology`](https://g
 | Konto | Datum (Commit, deutsche Zeit) | Voraussetzungen, dazu R0 > 1 | Fundstelle |
 |---|---|---|---|
 | CaseyRDolan, allgemeiner Beweis von Hand | 15.12., 4:55 Uhr | μ, α, β_I > 0, übrige Raten ≥ 0 | [Pull Request 769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769), Commit `66df8ee` |
-| 0thomas, Lean | 15.12., 16:19 Uhr | alle Raten ≥ 0, α > 0, δ_I + μ > 0, γ + μ > 0, β_A + β_I > 0, δ_A + δ_I + ν > 0 | Commit `51fa2e1` im Fork, Aussage in [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
-| bigdog69-lab, Lean | 16.12., 0:12 Uhr | μ, α > 0, übrige Raten ≥ 0 | Commit `59e1e76` im Fork, Aussage in [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
+| 0thomas, Lean | 15.12., 16:19 Uhr | alle Raten ≥ 0, α > 0, δ_I + μ > 0, γ + μ > 0, β_A + β_I > 0, δ_A + δ_I + ν > 0 | Beweis: Commit [`51fa2e1`](https://github.com/0thomas/left-to-solve-biology/blob/51fa2e1f95d30f9e0a250075b3309c216386d4da/proofs/sairs-global-stability-conjecture.lean) im Fork, nur für Starts im Inneren. Im Pull Request steht nur die Aussage mit `sorry`: [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
+| bigdog69-lab, Lean | 16.12., 0:12 Uhr | μ, α > 0, übrige Raten ≥ 0 | Beweis: Commit [`59e1e76`](https://github.com/bigdog69-lab/left-to-solve-biology/blob/59e1e766efa52aaf37888f8e6986a83c40439f5a/proofs/sairs-global-stability-conjecture.lean) im Fork, nur für Starts im Inneren. Im Pull Request steht nur die Aussage mit `sorry`: [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
 | CaseyRDolan, Lean | 16.12., 5:55 Uhr, erweitert am 16.12., 23:25 Uhr | alle Raten ≥ 0, α > 0, δ_I + μ > 0 | 769, Commits `1efa156` und `e24d06d`, Endsatz `SAIRS.global_result` |
 
 **Aussage** jeweils: ein eindeutiges Gleichgewicht mit Infizierten, es gibt zu jedem Start einen Verlauf, jeder läuft dorthin, und das Gleichgewicht ist stabil gegen kleine Störungen. 0thomas und bigdog69-lab starten im Inneren (alle vier Anteile positiv). CaseyRDolan erlaubt auch den Rand mit A + I > 0, bei β_I = 0 mit A > 0. Eine Bedingung zwischen β_A und δ_I gibt es nirgends.
@@ -148,7 +148,7 @@ Im öffentlichen GitHub-Repo [`lefttosolve-bio/left-to-solve-biology`](https://g
 
 **Vergleich mit uns:** Die ersten Lean-Commits zu Vermutung 15 in unserem Repo tragen den 23.12.2026 (`9d35adb`). Die fremden Beweise sind also etwa eine Woche älter.
 
-**Keine Netzfassung gefunden:** Durchgesehen sind die Dateinamen in allen 1260 Pull Requests des Repos, dazu im Text alle `.md`- und `.lean`-Dateien der Epidemie-Aufgaben und der hier genannten Forks, nach Stichworten für mehrere Gruppen, Orte und Netze. **Berichtigt am 24.12.2026:** Eine Aufgabe dort betrifft doch zwei gekoppelte Gruppen, das Malaria-Modell Ross-Macdonald. Ein Fork enthält dafür einen vollständigen Lean-Beweis, wohl einen Sonderfall unseres Netzsatzes. Siehe `2026-12-24_lean-repos.md`.
+**Keine Netzfassung gefunden:** Durchgesehen sind die Dateinamen in allen 1260 Pull Requests des Repos, dazu im Text alle `.md`- und `.lean`-Dateien der Epidemie-Aufgaben und der hier genannten Forks, nach Stichworten für mehrere Gruppen, Orte und Netze. **Berichtigt am 24.12.2026:** Eine Aufgabe dort betrifft doch zwei gekoppelte Gruppen, das Malaria-Modell Ross-Macdonald. Ein Fork enthält dafür einen vollständigen Lean-Beweis, zum Teil in unserem Netzsatz enthalten. Siehe `2026-12-24_lean-repos.md`.
 
 Anderswo:
 

@@ -15,27 +15,28 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 | Beliebige positive Sterberaten | **Nicht gefunden** |
 | Gegenbeispiel mit 400 Städten | **Nicht gefunden** |
 | Stufenmodell (1), beliebig viele ansteckende Stufen, gleiche Genesungsrate | **Nicht gefunden** |
-| Stufenmodell (2), zwei ansteckende Stufen, ohne Impfung | **Für eine Stadt: ja**, enthalten in den Beweisen zu Vermutung 15 (15. und 16.12.2026) [E]. **Für mehrere Städte nicht gefunden**, bis auf Sonderfälle wie (1) |
+| Stufenmodell (2), zwei ansteckende Stufen, ohne Impfung | **Für eine Stadt: ja**, bei R0 > 1 ganz enthalten im Beweis 769 (16.12.2026). Zwei weitere Beweise in Forks gelten nur für Starts im Inneren, `51fa2e1` zur Aussage 1133 und `59e1e76` zur Aussage 989, letzterer nur mit Geburten (`pruefungen/pr-179.md`). **Für mehrere Städte nicht gefunden**, bis auf Sonderfälle wie (1) |
 | Stufenmodell (3), zwei Immunstufen | **Nicht gefunden** |
 | Instabiles Beispiel mit drei Immunstufen | **Nicht gefunden.** Ein ähnliches Beispiel mit drei **ansteckenden** Stufen gibt es, siehe (3) |
-| **Netzsatz SAIRS**, alle Raten | Der ganze Satz: **nicht gefunden.** Sonderfälle sind bewiesen: eine Stadt, (1) und (2) |
+| **Netzsatz SAIRS**, alle Raten | Der ganze Satz: **nicht gefunden.** Sonderfälle sind bewiesen: eine Stadt und (2). Mit (1) überschneidet er sich |
 
 ## 2. Die nächsten Funde
 
 **(1) Malaria-Modell Ross-Macdonald, zwei gekoppelte Gruppen** [T]
 
-- Konto bigdog69-lab, Commit [`a679fb5`](https://github.com/bigdog69-lab/left-to-solve-biology/tree/oma/biology-ross-macdonald-proof), 16.12.2026, 6:38 Uhr. Fork-Zweig, kein Pull Request gefunden. 1104 Zeilen, kein `sorry`, kein `axiom`. Ein beigelegtes Protokoll des Autors meldet „accepted“.
+- Konto bigdog69-lab, Commit [`a679fb5`](https://github.com/bigdog69-lab/left-to-solve-biology/tree/oma/biology-ross-macdonald-proof), 16.12.2026, 6:38 Uhr. Fork-Zweig, kein Pull Request gefunden. 1104 Zeilen, kein `sorry`, kein `axiom`. Ein Protokoll desselben Kontos meldet „accepted“, es liegt im Zweig `oma/biology-ross-macdonald-review`, `verification/ross-macdonald/`.
 - **Aussage:** Menschen mit nachlassender Immunität (SIRS) und Mücken (SI) stecken einander an. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und alle Verläufe mit positivem Start laufen dorthin.
 - **Voraussetzungen:** alle Raten positiv, Todesfälle durch die Krankheit erlaubt (Rate ≥ 0). Keine weitere Bedingung.
-- **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und für Starts mit Gesamtzahlen im Gleichgewicht ist es ein Sonderfall (Rechnung im Anhang): n = 2, WA = WI, κ = γ, bei den Mücken κ = γ = 0, Ansteckung nur zwischen den Gruppen. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
+- **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und für Starts, bei denen die Zahl der Menschen im Gleichgewicht ist, ist es ein Sonderfall (Rechnung im Anhang): n = 2, WA = WI, κ = γ, Ansteckung nur zwischen den Gruppen. Die Zahl der Mücken ist beliebig. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
 - **Verhältnis zu Eintrag 1 [E]:** nicht enthalten, weil Mücken nicht genesen und Eintrag 1 in jeder Stadt γ > 0 verlangt.
+- **Herkunft:** Die Aufgabe stützt sich auf Djaoue, Richard, Perasso und Damakoa 2026 ([arXiv 2603.15201](https://arxiv.org/abs/2603.15201), hier nicht gelesen) und führt die globale Stabilität bei nachlassender Immunität als offen.
 - Vorarbeiten im selben Repo: Pull Requests 38 (Aussage), 214, 217, 220, 381, 399, 402, 697 (Teilergebnisse). Eine Übertragung auf beliebig viele Gruppen habe ich dort nicht gefunden.
 
 **(2) SIR mit beliebig vielen Gruppen, lebenslange Immunität** [T]
 
-- `facebookresearch/atlas-lean`, [Pull Request 58530](https://github.com/facebookresearch/atlas-lean/pull/58530), akiezun, Commit `93cf593`, 18.12.2026, 11:07 Uhr. 864 Zeilen, kein `sorry`. Auf dem Hauptzweig vom 17.12. steht der Satz noch als offenes Ziel.
+- `facebookresearch/atlas-lean`, [Pull Request 58530](https://github.com/facebookresearch/atlas-lean/pull/58530), akiezun, Commit `93cf593`, 18.12.2026, 11:07 Uhr. 864 Zeilen, kein `sorry`. Auf dem Hauptzweig (Commit `59c1512`, eingetragen am 23.12.) steht der Satz noch als offenes Ziel.
 - **Aussage:** der Satz von Guo, Li und Shuai (2006, Theorem 3.3), mit Geburten, Impfung und Todesfällen. Bei R0 > 1 und unzerlegbarem Netz ist das Gleichgewicht eindeutig, stabil und zieht alle Verläufe aus dem Inneren an.
-- **Verhältnis [E]:** Eintrag 1 verlangt Immunitätsverlust (δ > 0) und enthält ihn nicht. Der Netzsatz enthält ihn für δ = 0, κ = γ, WA = WI, wenn in jeder Gruppe dS ≤ dI + ε + γ gilt, und nur für einen Teil der Starts, siehe Anhang. Mathematisch ist das seit 2006 bekannt.
+- **Verhältnis [E]:** Eintrag 1 verlangt Immunitätsverlust (δ > 0) und enthält ihn nicht. Der Netzsatz enthält ihn ganz (δ = 0, κ = γ, WA = WI), siehe Anhang. Das hat die Gegenlese gefunden (`pruefungen/pr-183.md`), eine frühere Fassung sagte „nur zum Teil“. Mathematisch ist das seit 2006 bekannt.
 
 **(3) Drei ansteckende Stufen: instabiles Gleichgewicht** [T]
 
@@ -51,7 +52,7 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 
 **(5) Nur ausgesprochen, nicht bewiesen** [T]
 
-- `NetworkSIRSWanted.lean`, auf dem Hauptzweig von atlas-lean: **unser Grundmodell** auf ungerichteten Netzen mit gleichen Raten und Impfung, nach Ottaviano und Bonaccorsi (arXiv 1912.11287). Verlangt werden Aussterben bei R0 ≤ 1, Eindeutigkeit und lokale Stabilität. Konvergenz bei R0 > 1 wird nur für reguläre Netze mit überall gleichem Start verlangt. Die Vermutung von Gatti und Como steht dort nicht.
+- `NetworkSIRSWanted.lean`, auf dem Hauptzweig von atlas-lean: **unser Grundmodell** auf ungerichteten Netzen mit gleichen Raten und Impfung, nach Ottaviano und Bonaccorsi (arXiv 1912.11287). Verlangt werden Aussterben bei R0 ≤ 1, Eindeutigkeit, gleichmäßiges Fortbestehen der Infektion und lokale Stabilität, letztere nur, wenn die Impfrate höchstens so groß ist wie die Genesungsrate. Konvergenz bei R0 > 1 wird nur für reguläre Netze mit überall gleichem Start verlangt. Die Vermutung von Gatti und Como steht dort nicht.
 - `MultiGroupSAIRSGlobalStabilityWanted.lean`, Pull Request 41738: siehe Bericht vom 23.12., Abschnitt 8.3.
 - `NetworkedSEIRSFlowsWanted.lean`, Pull Request 41485: SEIRS mit Reisenden, nur Gleichgewichte.
 
@@ -70,7 +71,7 @@ Zum Einsetzen nach „For several populations, we know of proofs only under addi
 |---|---|---|
 | `lefttosolve-bio/left-to-solve-biology` | 1264 Pull Requests, alle Zweige, 95 Aufgaben | Alle Dateinamen und Aufgabentitel. Texte zu SIRS, SAIRS, SIS und Ross-Macdonald nach Stichworten, die Funde gelesen |
 | Forks davon | 0thomas, bigdog69-lab, CaseyRDolan, keiichisince1986-bot | Alle Zweignamen, die Epidemie-Zweige im Text |
-| `facebookresearch/atlas-lean`, Hauptzweig vom 17.12.2026 | 4293 Dateien zu Biologie, Dynamik und Differentialgleichungen | Volltext nach Stichworten, rund 20 Dateien in Teilen gelesen |
+| `facebookresearch/atlas-lean`, Hauptzweig, Commit `59c1512` (verfasst 17.12., eingetragen 23.12.2026) | 4293 Dateien zu Biologie, Dynamik und Differentialgleichungen | Volltext nach Stichworten, rund 20 Dateien in Teilen gelesen |
 | atlas-lean, Vorschläge und Zweige | 57.793 Pull Requests, 22.665 Zweige, jeweils letzter Stand | Dieselben Ordner nach Stichworten, dazu 5668 Begleitseiten zur Epidemiologie |
 | Palomar | 4190 Einträge über die öffentliche Suche | 24 Stichworte. Treffer zu „SIR“ und „epidemic“ betreffen Zufallsbäume und Räuber-Beute-Modelle |
 | GitHub allgemein, andere Beweissysteme | 11 Websuchen | Nur Auszüge, drei Repos geholt, eines davon gelesen (3) |
@@ -110,10 +111,11 @@ Die Menschen haben S, I und R. Genesene gehen nach R und von dort mit Rate r2 zu
 
 **Aussage** bei R0 > 1, mit R0 = √(betah·betav·Lamh·Lamv / (muh·muv²·(muh + delt + r1))): genau ein Gleichgewicht mit allen Werten > 0, Lyapunov-stabil, und jeder solche Verlauf läuft dorthin. Zu R0 ≤ 1 sagt der Satz nichts.
 
-**Umrechnung [E]:** nur für delt = 0 und Starts mit S_h + I_h + R_h = Lamh/muh und S_v + I_v = Lamv/muv. Jede Gruppe durch ihre Gesamtzahl teilen, infiziert = a + y, α beliebig > 0.
-Menschen: μ = muh, κ = γ = r1, δ = r2, ν = 0. Mücken: μ = muv, κ = γ = 0, ν = 0, δ beliebig ≥ 0, z = 0.
-WA = WI, Einträge betav·Lamv/muv (Mücke zu Mensch) und betah·Lamh/muh (Mensch zu Mücke), Diagonale 0. Das ist unzerlegbar, und R0 stimmt überein.
-**Nicht enthalten:** andere Gesamtzahlen am Start und delt > 0. Als ganzer Satz ist er also kein Sonderfall.
+**Umrechnung [E]:** nur für delt = 0 und Starts mit S_h + I_h + R_h = Lamh/muh. Infiziert = a + y, α beliebig > 0.
+Menschen, geteilt durch Lamh/muh: μ = muh, κ = γ = r1, δ = r2, ν = 0.
+Mücken, geteilt durch Lamv/m mit einer frei gewählten Zahl 0 < m ≤ muv: μ = m, κ = γ = ν = muv − m, δ = 0. Ist m klein genug, passt jede Zahl von Mücken am Start.
+WA = WI, Einträge betav·Lamv/m (Mücke zu Mensch) und betah·Lamh/muh (Mensch zu Mücke), Diagonale 0. Das ist unzerlegbar, und R0 stimmt überein.
+**Nicht enthalten:** andere Gesamtzahlen der Menschen am Start und delt > 0. Als ganzer Satz ist er also kein Sonderfall.
 
 ### (2) Guo, Li und Shuai
 
@@ -134,7 +136,15 @@ Der Zustand hat nur S und I. Genesene und Geimpfte verlassen das System und komm
 
 **Aussage** bei R0 > 1, mit R0 als Spektralradius von F·V⁻¹, F = (β_ij·S⁰_i), V = diag(dI + ε + γ): Es gibt genau ein Gleichgewicht mit allen Werten > 0, es ist Lyapunov-stabil, und jeder solche Verlauf läuft dorthin. Zu R0 ≤ 1 sagt der Satz nichts.
 
-**Umrechnung [E]:** M_k = (1 − p_k)Λ_k/dS_k, x = S/M, a + y = I/M, z = 1 − x − a − y, α beliebig > 0.
-μ = dS, ν = θ, δ = 0, κ = γ(unser) = dI + ε + γ − dS, W_kj = β_kj·M_j für WA und WI.
-Das passt, sobald **dS ≤ dI + ε + γ** in jeder Gruppe gilt, gleiche Sterberaten sind nicht nötig. Erlaubt sind dann Starts mit **S + I ≤ (1 − p)Λ/dS** in jeder Gruppe.
-**Nicht enthalten:** Gruppen mit dS > dI + ε + γ und Starts mit größerem S + I, die der fremde Satz zulässt.
+**Umrechnung** (aus der Gegenlese, in Lean bestätigt: `pruefungen/code/pr-183/GuoLiShuai.lean.txt`): Weil niemand nach S zurückkehrt, ist unsere Rate μ frei wählbar.
+Man nehme eine Zahl m mit 0 < m ≤ min(dS + θ, dI + ε + γ) in allen Gruppen und teile durch M_k = (1 − p_k)Λ_k/m. In den Buchstaben unseres Netzsatzes, α beliebig > 0:
+
+| Netzsatz | Wert |
+|---|---|
+| μ | m |
+| ν | dS + θ − m |
+| κ = γ | dI + ε + γ − m |
+| δ | 0 |
+| WA = WI | β_kj·M_j |
+
+R0 ist für jedes m gleich. Ist m klein genug, passt jeder Start. **Der Netzsatz enthält den fremden Satz also ganz.**
