@@ -1,6 +1,6 @@
 # Status
 
-Eine Bildschirmseite. Führt der Koordinator. Stand 23.12.2026, Runde 9 von 12. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
+Eine Bildschirmseite. Führt der Koordinator. Stand 24.12.2026, Runde 10 von 12. Die Kriterien aller Stufen bis 4 sind seit Runde 3 erfüllt.
 
 **Vorgeschlagene Kernergebnisse** (von Justus noch nicht bestätigt), in Lean bewiesen und geprüft, soweit nicht anders vermerkt:
 
@@ -9,9 +9,10 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 23.12.2026, Runde 9 von 12. 
    **Ganz ohne Bedingung ist das falsch**, seit Runde 8 auch in Lean bewiesen und geprüft: In einem Netz aus 400 Städten mit medizinisch sinnlos extremen Raten gibt es einen Verlauf mit Infektion, der nie zur Ruhe kommt. Geprüft hat das bisher nur dasselbe KI-Modell. Auch dass wenigstens **fast jeder** Verlauf ins Gleichgewicht läuft, stimmt ohne Bedingung wohl nicht. Das ist nur gerechnet, nicht bewiesen (siehe unten).
 2. **Die Grenze bei den Immunstufen:** Mit zwei Stufen gilt der Satz in jedem Netz (ohne Geburten). Mit drei Stufen ist er im Allgemeinen falsch, schon in einer Stadt.
    **Für eine Stadt ist diese Grenze laut Literatur seit Langem bekannt** (Beleg: eine Arbeit von 1999, von nur einer KI-Sitzung als ausgelesener Text gelesen). Neu sein könnte nur die Aussage für Netze: Zwei Stufen reichen auch bei beliebig vielen verbundenen Städten.
-3. **Vermutung 15** (Ottaviano, Sensi, Sottile, arXiv 2109.05122), neu in Runde 7: In einer Stadt mit Impfung und zwei ansteckenden Stadien läuft bei R0 > 1 jeder Verlauf mit Infektion in das eine Gleichgewicht, auch bei lebenslanger Immunität.
-   Vorausgesetzt ist, dass man beide Stadien auch verlässt (α > 0, γ + μ > 0). Bis zum 23.12. fanden wir keine frühere Lösung, belegt ist die Neuheit nicht.
-   **Neu in Runde 9, für beliebig viele Städte, aber nur unter Bedingungen:** Bei R0 > 1 läuft jeder Verlauf mit Infektion in das eine Gleichgewicht, auch bei beliebig langsamer Impfung. Verlangt wird, dass man aus dem zweiten Stadium mindestens so schnell genest wie aus dem ersten und die Immunität nicht zu kurz ist (Bedingung (d) oder (e)). Ohne diese Bedingungen bleibt die Frage für Städtenetze offen.
+3. **Vermutung 15** (Ottaviano, Sensi, Sottile, arXiv 2109.05122) **für beliebig viele verbundene Städte, ohne Bedingung an die Raten**, neu in Runde 10: das ganze Schwellenverhalten mit Impfung und zwei ansteckenden Stadien. Alle Raten dürfen je Stadt verschieden sein, auch lebenslange Immunität ist erlaubt.
+   Vorausgesetzt ist nur, dass man beide Stadien verlässt (α > 0, γ + μ > 0), dass in jeder Stadt neue Empfängliche nachkommen (δ + μ > 0), dass das Netz zusammenhängt (jede Stadt kann jede erreichen) und dass Neugeborene nicht geimpft werden. Bei R0 > 1 gilt es für jeden Verlauf, bei dem am Anfang noch jemand andere anstecken kann. Wie lange das Einpendeln dauert, sagt der Satz nicht, vorher können Wellen kommen.
+   **Für eine einzelne Stadt waren andere vor uns:** Drei GitHub-Konten haben dafür öffentlich Lean-Beweise vorgelegt, nach eigener Angabe vollständig und unter ähnlichen Voraussetzungen, laut Commit-Daten am 15. und 16.12.2026. Unsere ersten Lean-Commits dazu sind vom 23.12. Wir haben ihren Quelltext durchgesehen, ihn aber weder übersetzt noch nachgeprüft (`literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md`, Abschnitt 8.3).
+   Für Netze fanden wir in einer begrenzten Suche keinen Satz für alle Raten. Teile sind bekannt, bei gleichen Raten in allen Städten etwa lebenslange Immunität, und gleich schnelle Genesung in beiden Stadien unter zwei Bedingungen. Belegt ist die Neuheit nicht.
 
 „Schwellenverhalten“ heißt: Bei R0 ≤ 1 stirbt die Infektion aus. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und jede Lösung, die mit Infektion startet, läuft dorthin.
 
@@ -23,7 +24,7 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 23.12.2026, Runde 9 von 12. 
 | **Hauptsatz mit beliebigen Sterberaten**, alle Verläufe nur unter Bedingung (Z) oder (B) | `Unordered/` | `verallgemeinerung/ohne-ordnung/LEAN.md` | `pr-126`, engere Fassung `pr-114` |
 | **Gegenbeispiel ohne Bedingung**, 400 Städte | `Unordered/Counterexample/` | `verallgemeinerung/ohne-ordnung/grenzuebergang/BEWEIS.md`, `zertifikat/ZERTIFIKAT.md` | `pr-146`, Teile `pr-140`, `pr-140-lean` |
 | **Vermutung 15**, eine Stadt | `VaccinatedStages/` | `verallgemeinerung/vermutung-15-ganz-lean/LEAN.md` | `pr-125`, Teilfall `pr-113` |
-| **Vermutung 15 für Städtenetze, nur unter (d) oder (e)**, nur R0 > 1 | `VaccinatedNetwork/` | `verallgemeinerung/impfung-netz-langsam-lean/BEWEIS.md` | `pr-160`, Aussage `pr-158` |
+| **Vermutung 15 für Städtenetze, alle Raten** (`everyNetworkTheorem`) | `VaccinatedNetwork/` | `verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md` | `netzsatz-ohne-bedingungen-lean`, Vorstufen `netzsatz-lebenslang-lean`, `netzsatz-einfach-lean`, `pr-165`, `pr-160` |
 | **Zwei Immunstufen**, dazu Gegenbeispiel mit drei Stufen | `ImmuneStages/` | `verallgemeinerung/IMMUNSTUFEN_LEAN.md` | `pr-062` |
 | Zwei ansteckende Stadien (κ ≤ γ), dazu Gegenbeispiel mit drei Stadien | `TwoStage/` | `verallgemeinerung/LEAN.md` | `pr-048` |
 | Beliebig viele Infektionsstadien, gleiche Genesungsrate in allen Stadien einer Stadt | `Stages/` | `verallgemeinerung/STADIEN_LEAN.md` | `pr-054` |
@@ -31,7 +32,7 @@ Eine Bildschirmseite. Führt der Koordinator. Stand 23.12.2026, Runde 9 von 12. 
 
 - Die genauen Voraussetzungen stehen im Klartext. Beim gemeinsamen Hauptsatz (`Unified/`) sterben Empfängliche höchstens so schnell wie Infizierte und Immune. Wo schneller geimpft als genesen wird, sterben Immune zudem höchstens so schnell wie Infizierte.
 - Die Gegenbeispiele mit drei Stufen oder Stadien zeigen in Lean nur, dass das Gleichgewicht nicht stabil ist. Beim Gegenbeispiel mit 400 Städten ist es umgekehrt: Das Gleichgewicht ist stabil, aber mindestens ein Verlauf läuft gegen keinen Zustand. Wie viele Starts das tun, sagt der Satz nicht.
-- Bei Vermutung 15 für Städtenetze ist ein zweites Beispiel (`Mixed.lean`) nicht unabhängig gelesen, es stammt vom Prüfer selbst. Die beiden Hauptsätze benutzen es nicht. Geimpfte Neugeborene kommen im Modell nicht vor.
+- Bei Vermutung 15 für Städtenetze ist ein zweites Beispiel (`Mixed.lean`) nicht unabhängig gelesen, es stammt vom Prüfer selbst. Kein Hauptsatz benutzt es.
 - Ältere Sonderfälle und Bausteine: `pr-002`, `pr-009`, `pr-010`, `pr-013`, `pr-014`, `pr-019`, `pr-026`.
 
 ## Dasselbe Gegenbeispiel, außerhalb von Lean
@@ -44,14 +45,16 @@ Dass eine Infektion trotz stabilen Gleichgewichts dauerhaft schwingen kann, ist 
 **Stabile Welle in 600 Städten** (`verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md`, `pr-154`), neu in Runde 9: Bei festen, medizinisch sinnlosen Raten kehren kleine Störungen zur Welle zurück. Trifft das zu, läuft dort nicht einmal fast jeder Verlauf ins Gleichgewicht. Eine zweite Sitzung fand dieselbe Welle mit eigenen Programmen.
 Der Einzugsbereich ist klein: Nach 10 % Störung kam die Welle in 11 von 11 Läufen zurück, nach 30 % in 2 von 11. Status „vermutet“.
 
+**Impfen und Dauerwellen** (`wellen-impfung/BERICHT.md`), neu in Runde 10: In allen Rechnungen senkte Impfen im Mittel die Zahl der Infizierten. Dass es Dauerwellen erst auslöst, kam nur in wenigen, empfindlichen Beispielen vor. Für Impfpläne taugt das nicht.
+
 ## Von Hand bewiesen und gegengelesen, Status „behauptet“
 
 Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das nach Protokoll nicht als geprüft. Ordner in `verallgemeinerung/`, wo nicht anders genannt.
 
 - **Infektionsverläufe** (`infektionsverlauf`, `pr-046`), **Immunstufen** mit der genauen Grenze für eine Stadt (`immunstufen`, `pr-047`), **Sättigung** mit schwächeren Bedingungen (`saettigung`, `pr-052`).
 - **Geschwindigkeit** des Einpendelns (`geschwindigkeit`, `pr-055`), **Impfung** (`impfung`, `pr-056`), **Todesfälle** durch die Krankheit (`todesfaelle`, `pr-057`), Hauptsatz unter schwächerer Bedingung (`hauptsatz`, `hauptsatz-handbeweis`, `pr-093-handbeweis`).
-- **Impfung mit zwei ansteckenden Stadien in mehreren Städten**, neu in Runde 7 (`impfung-netz`, `pr-123`): zum Teil bewiesen. Hält die Immunität deutlich länger als die Infektion, reicht es im üblichen Fall, wenn mindestens halb so schnell geimpft wird, wie sie verloren geht.
-  Die Erweiterung auf jede Impfrate (`impfung-netz-langsam`, `pr-153`) steht unter (d) oder (e) in Lean. Behauptet bleibt der Teil, der auch die älteren Bedingungen zulässt.
+- **Impfung mit zwei ansteckenden Stadien in mehreren Städten:** Handbeweise für alle Raten (`impfung-netz-alle-raten`, `pr-166`, und `impfung-netz-kappa-gross`, `netz-kappa-gross`), aufgebaut auf `impfung-netz` (`pr-123`) und `impfung-netz-langsam` (`pr-153`). Der Satz selbst steht in Lean.
+- **Impfen und wiederkehrende Wellen**, neu in Runde 10 (`wellen-impfung`, `pr-163`), ein Modell ohne Jahreszeiten und neue Varianten: Macht der Schutz nach Infektion das Gleichgewicht nie instabil, dann tut es Impfen in einer Stadt auch nicht. Das betrifft nur kleine Störungen. Der Beweis ist kurz und vielleicht bekannt.
 - **Hauptsatz für eine Stadt mit beliebigen Sterberaten**, ohne Zusatzbedingung (`literatur/2026-12-23_volltexte-huang-thieme.md`, Abschnitt 4, `pr-111`). Die Methode dahinter ist bekannt.
 - Handbeweise zu den neuen Lean-Sätzen: `ohne-ordnung` (`pr-102`, `pr-121`), `vermutung-15-ganz` (`pr-117`).
 - **Aus Runde 6, für Netze:**
@@ -63,14 +66,14 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
 ## Offen
 
 - **Hauptsatz bei beliebigen Sterberaten, R0 > 1, mehrere Städte:** Offen ist, wo zwischen (Z), (B) und den extremen Raten des Gegenbeispiels die Grenze liegt. Die stabile Welle in 600 Städten ist nicht bewiesen.
-- **Mehrere Städte mit Impfung und zwei Stadien:** vor allem Fälle mit kurzer Immunität und Restfälle mit κ > γ. Außerdem: zwei Immunstufen mit Geburten.
+- **Nicht vom Netzsatz erfasst:** Todesfälle durch die Krankheit, geimpfte Neugeborene, Reisende, Jahreszeiten, Immunität, die nicht mit fester Rate nachlässt. Außerdem offen: zwei Immunstufen mit Geburten.
 - **Neuheit ist für kein Ergebnis belegt** (`literatur/2026-12-22_kernergebnisse.md`). Der Hauptsatz ist für eine Stadt teilweise bekannt. Für Netze fanden wir nur Sätze unter Zusatzbedingungen.
-  Im Volltext ungelesen und möglicherweise vorwegnehmend, zum Hauptsatz: Luo u. a. 2021 (wichtigste Lücke), Lahrouz u. a. 2012, Fan u. a. 2018 (auch zu Impfung in mehreren Städten), Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15 nur in Auszügen gelesen: Essak und Boukanjime 2023, Li, Chen und Zhang 2024. Zu Runde 6: Hethcote und Thieme 1985, Thieme 1985 (`2026-12-22_gruppengroesse.md`, `2026-12-22_ohne-ordnung.md`).
+  Im Volltext ungelesen und möglicherweise vorwegnehmend, zum Hauptsatz: Luo u. a. 2021 (wichtigste Lücke), Lahrouz u. a. 2012, Fan u. a. 2018 (auch zum Netzsatz, ebenso Thieme 1983, beide zum Sonderfall mit nicht ansteckendem erstem Stadium), Muroya u. a. 2015, Yang u. a. 2017. Zu Vermutung 15 nur in Auszügen gelesen: Essak und Boukanjime 2023, Li, Chen und Zhang 2024. Zu Runde 6: Hethcote und Thieme 1985, Thieme 1985 (`2026-12-22_gruppengroesse.md`, `2026-12-22_ohne-ordnung.md`).
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
 - **Palomar:** Einreichen kann nur Justus. Palomar nimmt laut Justus nur eine Einreichung je Repo auf einmal.
-  **Eintrag 2**, Vermutung 15 für eine Stadt (`pr-128`): von Justus am 23.12. eingereicht, Commit `8624fd51a1c9712e2ee529c13a3f6198f68f66aa`. Registriert ist er nach unserer Kenntnis noch nicht.
-  **Eintrag 1**, viele Städte mit dem Gegenbeispiel als zehntem Satz (`pr-129`, `palomar-eintrag1-gegenbeispiel`): einreichfertig am Commit `f152cfa704b5d0237d7baa9aac4c9ff2766c37dd`, beide GitHub-Prüfungen sind dort grün. Er wird erst eingereicht, wenn Eintrag 2 registriert ist. Der neue Satz für Städtenetze und die Welle stehen in keinem Eintrag.
+  **Eintrag 2**, Vermutung 15 für eine Stadt (`pr-128`): von Justus am 23.12. eingereicht, Commit `8624fd51a1c9712e2ee529c13a3f6198f68f66aa`. Das automatische Gutachten fand nach unserer Kenntnis keine Probleme. Im Abstract steht aber noch, wir hätten keine frühere Lösung gefunden. **Das ist überholt**, siehe oben. Der Koordinator hat Justus deshalb geraten, die Registrierung anzuhalten und den Text zu berichtigen. Die Entscheidung steht aus, bis dahin bleiben die Dateien unverändert.
+  **Eintrag 1**, viele Städte mit dem Gegenbeispiel als zehntem Satz (`pr-129`, `palomar-eintrag1-gegenbeispiel`): einreichfertig am Commit `f152cfa704b5d0237d7baa9aac4c9ff2766c37dd`, beide GitHub-Prüfungen sind dort grün. Er wird erst eingereicht, wenn Eintrag 2 registriert ist. **Eintrag 3**, der Netzsatz, ist auf Wunsch von Justus in Vorbereitung (Entwurf, Pull Request 164).
   Dot las den zehnten Satz (`gegenlesen-dot-3`), prüfte nach eigener Angabe die Zahlen mit einem eigenen Programm und fand keinen mathematischen Fehler, nur Textpunkte. Lean lief dort nicht.
   Dot las zuvor den Satz mit beliebigen Sterberaten samt Handbeweis (`gegenlesen-dot-2`) und Vermutung 15 (`gegenlesen-dot-vermutung-15`), ohne Lean-Lauf. Eine kleine Lücke im Handbeweis zu Eintrag 1 ist geschlossen, der Lean-Beweis war nicht betroffen. Gemini las jeweils nur die Metadaten.
   Dot (ChatGPT) las die acht Aussagen und Texte der Grundfassung (`gegenlesen-dot`), Gemini 4 Neon nur Titel und Abstract (`gegenlesen-gemini`). Beide verlangten nur Änderungen am Text, sie sind eingearbeitet.
