@@ -66,8 +66,19 @@ rates *≥ 0*: the remaining assumptions follow from *R₀ > 1*. The starts are 
 The authors describe the proofs as complete, and the other two state that they build on that of CaseyRDolan. **We have not checked them.** We read the source
 text, did not compile it and did not use it. Our own Lean proof is about a week later (23 December 2026).
 
+**Earlier proofs for several groups.** Two public Lean proofs overlap with the theorem. It covers each of them only in part:
+
+| Model | Account, date (commit, UTC) | Covered here | Not covered here |
+|---|---|---|---|
+| Ross-Macdonald model of malaria, humans with fading immunity and mosquitoes | bigdog69-lab, 16 December 2026, [link](https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean) | no deaths from the disease, group sizes constant from the start | deaths from the disease, any other initial group sizes |
+| SIR with any number of groups and lifelong immunity, Theorem 3.3 of Guo, Li and Shuai 2006 | akiezun, 18 December 2026, [58530](https://github.com/facebookresearch/atlas-lean/pull/58530) | in every group *d_S ≤ d_I + ε + γ* and at the start *S + I ≤ (1 − p)Λ/d_S*, in the notation there | all other rates and starts allowed there |
+
+Both concern *R₀ > 1*. To compare, one sets *β_A = β_I* and *δ_A = δ_I* here and divides by the size of each group. We made this comparison by hand, not in Lean. **We have not
+checked these two proofs either**; we read the statements and parts of the source text, and did not use them.
+
 **Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
-vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).
+vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in two reports in German, on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md)
+(ended on 23 December 2026) and on [public Lean repositories](../literatur/2026-12-24_lean-repos.md) (ended on 24 December 2026).
 
 ## How the proof works
 

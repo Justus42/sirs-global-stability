@@ -29,10 +29,11 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
 - [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
 - [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines den Netzsatz gelesen.
-- [ ] atlas-lean 41738 vor der Einreichung noch einmal ansehen.
+- [ ] Vor der Einreichung kurz nachsehen, ob in den fremden Lean-Repos etwas dazugekommen ist, auch in atlas-lean 41738.
 - [x] 165, 174 und 175 sind auf `main`.
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
-- [ ] Der Satz „we found no theorem“ samt Suchdatum ist vorläufig, eine genauere Suche läuft.
+- [x] Genauere Suche in öffentlichen Lean-Repos eingearbeitet (Pull Request 183, `literatur/2026-12-24_lean-repos.md`): der ganze Satz nicht gefunden, zwei fremde Beweise mit mehreren Gruppen überschneiden sich mit ihm, siehe unten.
+- [ ] 181 und 183 vor diesem Pull Request mergen, die Texte verweisen darauf.
 - [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
 - [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet.
 - [ ] Einreichen: nur Justus. Die Reihenfolge mit Eintrag 1 entscheidet er. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
@@ -75,6 +76,23 @@ In Lean aus den drei Aussagen des Eintrags hergeleitet, `EineStadt.lean.txt`, nu
 | Starts | alle in Γ̄ mit A > 0, oder mit I > 0 und β_I > 0. Das Innere ist enthalten |
 | Gegenüber `lean/ChallengeSAIRS.lean` | dieselben Voraussetzungen und Starts |
 | R0 ≤ 1 | `extinction` gilt auch für eine Stadt, braucht aber γ + μ > 0 und β_A + β_I > 0 |
+
+## Fremde Beweise mit mehreren Gruppen: was der Netzsatz davon enthält
+
+Von Hand gerechnet, erst im Literaturthread, dann hier unabhängig nachgerechnet, nicht in Lean. Gleichungen und Voraussetzungen der fremden Sätze stammen aus dem Anhang von `literatur/2026-12-24_lean-repos.md`, die fremden Repos wurden hier nicht gelesen. Links die Buchstaben des Eintrags, rechts die fremden. Immer β_A = β_I = W, δ_A = δ_I, α beliebig > 0, dann verhält sich A + I wie eine einzige Stufe.
+
+| | Ross-Macdonald (a679fb5) | Guo, Li, Shuai (93cf593) |
+|---|---|---|
+| Geteilt durch | Menschen N_h = Lamh/muh, Mücken N_v = Lamv/muv | M_k = (1 − p_k)Λ_k/dS_k |
+| μ, ν | muh und muv, ν = 0 | dS, θ |
+| δ_A = δ_I | r1 bei Menschen, 0 bei Mücken | dI + ε + γ − dS, muss ≥ 0 sein |
+| γ | r2 bei Menschen, beliebig bei Mücken (dort ist R = 0) | 0 |
+| W | Mensch durch Mücke betav·N_v, Mücke durch Mensch betah·N_h, sonst 0 | β_kj·M_j |
+| R | R_h/N_h, 0 | 1 − (S + I)/M, muss ≥ 0 sein, also S + I ≤ M |
+| Probe | R0² = betah·betav·N_h·N_v/((muh + r1)·muv), wie dort für delt = 0 | R' = ν·S + δ·(A + I) − μ·R, wie im Modell. R0 gleich, die Matrizen sind bis auf die Skalierung mit M dieselben |
+| Nicht enthalten | delt > 0, andere Gesamtzahlen am Start | dS > dI + ε + γ, Starts mit S + I > M |
+
+Deshalb steht überall „overlap“ und „only in part“, nicht „special case“.
 
 ## Namen
 

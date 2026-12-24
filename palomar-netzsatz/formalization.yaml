@@ -22,7 +22,9 @@ project:
 
     One city is included. For it, irreducible means betaA + betaI > 0, and R0 is the number printed in arXiv:2109.05122. The result then contains Conjecture 15 of that paper whenever alpha > 0, deltaI + mu > 0 and all other rates are nonnegative. Three earlier public Lean proofs for one city are known to us: by the GitHub accounts 0thomas (15 December 2026, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133), bigdog69-lab (15 December 2026, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) and CaseyRDolan (16 December 2026, after a proof on paper of 15 December, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769). The dates are those of the commits, in UTC. The authors describe the proofs as complete, and the first two state that they build on that of CaseyRDolan. We have not checked them. Our proof is about a week later and does not use them.
 
-    For several cities, apart from Theorem 15, we found no theorem on global stability for R0 > 1 in SAIRS models with vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. If the first stage is not infectious, the result may overlap with Fan, Hao, Sun and Wei (2018) and, without vaccination, with Thieme (1983). We know these two only from an abstract and a review, which do not state their conditions. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+    Two earlier public Lean proofs for models with several groups overlap with the result: for the Ross-Macdonald malaria model with humans and mosquitoes (bigdog69-lab, 16 December 2026, https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean) and for the multi-group SIR model with lifelong immunity, a theorem of Guo, Li and Shuai of 2006 (akiezun, 18 December 2026, https://github.com/facebookresearch/atlas-lean/pull/58530). Our result covers each of them only in part, for restricted rates and starts. We have not checked these proofs either, and do not use them.
+
+    For several cities, apart from Theorem 15, we found no theorem on global stability for R0 > 1 in SAIRS models with vaccination and fading immunity on networks. The searches were limited; that of papers ended on 23 December 2026, that of public Lean repositories on 24 December 2026. If the first stage is not infectious, the result may overlap with Fan, Hao, Sun and Wei (2018) and, without vaccination, with Thieme (1983). We know these two only from an abstract and a review, which do not state their conditions. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -79,6 +81,12 @@ sources:
     location: "American Naturalist 111 (1977), 135-143"
     relationship: background
     note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
+  - title: "Global stability of the endemic equilibrium of multigroup SIR epidemic models"
+    authors: ["Hongbin Guo", "Michael Y. Li", "Zhisheng Shuai"]
+    type: paper
+    location: "Canadian Applied Mathematics Quarterly 14 (2006), 259-284"
+    relationship: background
+    note: "Lifelong immunity, one infectious stage, several groups. The statements here cover its Theorem 3.3, as it is stated in atlas-lean pull request 58530, only in part; see related_formalizations."
   - title: "Stability analysis of a multistage compartmental model of infection"
     authors: ["Somnic", "Gasparyan", "Rao"]
     id: "doi:10.1080/17513758.2026.2728357"
@@ -104,6 +112,15 @@ related_formalizations:
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989"
     relationship: independent
     note: "Account bigdog69-lab: the case of one city. Assumptions: mu > 0, alpha > 0, all other rates nonnegative, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 59e1e76 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean"
+    relationship: independent
+    note: "Account bigdog69-lab, commit a679fb5, 16 December 2026 (UTC): Ross-Macdonald malaria model, humans with fading immunity and mosquitoes, R0 > 1, exactly one equilibrium with infection, stable, all positive starts converge. It allows deaths from the disease and any initial group sizes. The statements here cover only the case without deaths from the disease and with group sizes that are constant from the start (two cities, betaA = betaI, deltaA = deltaI, infections only between the two). This comparison was made by the AI model by hand, not in Lean. Source text read in part on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/58530"
+    relationship: independent
+    note: "Account akiezun, commit 93cf593, 18 December 2026 (UTC), an open pull request: Theorem 3.3 of Guo, Li and Shuai (2006), SIR with any number of groups, lifelong immunity and vaccination, R0 > 1, exactly one equilibrium with infection, stable, convergence from the interior. In its notation, the statements here cover only groups with dS <= dI + epsilon + gamma and starts with S + I <= (1 - p) Lambda / dS (betaA = betaI, deltaA = deltaI, gamma = 0 here). This comparison was made by the AI model by hand, not in Lean. Source text read in part on 24 December 2026, not compiled, not checked and not used here."
+  - id: "https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4"
+    relationship: independent
+    note: "First commit 17 December 2026. One population: stability criterion for the characteristic polynomial at the equilibrium (local, not for solutions), for two infectious stages at all rates, and an example with three stages where it fails. Source text read in part on 24 December 2026, not compiled, not checked and not used here."
   - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
     relationship: independent
     note: "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups, on the published theorems only."

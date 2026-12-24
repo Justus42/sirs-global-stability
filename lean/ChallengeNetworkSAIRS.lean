@@ -47,7 +47,8 @@ lasts for life (Theorem 14), and if `δA = δI`, under the condition `ν i < δI
 (Theorem 15). It leaves the case `δA ≠ δI` with fading immunity open. With `R0` as defined here, the statements
 contain all this for rates allowed by `Rates.Valid`, and that case too. The formula for `R0` printed there differs
 from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`. For one city, three others
-published proofs before ours, which we have not checked. They are listed there as well.
+published proofs before ours. Two more proofs by others, for models with several groups, overlap with the statements
+here. We have checked none of them. All are listed there as well.
 
 **Not contained.** Vaccination of the newborn; deaths from the disease; rates that change with time; chance; and any
 statement on how long the convergence takes. Waves may come before it.
