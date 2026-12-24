@@ -13,7 +13,7 @@ for name, sub in (('eta=0', {et: 0}), ('nu=0', {nu: 0})):
     x = A.LUsolve(sp.Matrix([-1, 1, 0, 0]))[0]
     ok('G, ' + name, (-1 / x - (p + R) * (p + P) * p * (p + E + nu) / N).subs(E, dl + et).subs(sub))
 
-# section 4: partial fractions; m, l, L are the roots l1, l2, l3, their sum is E+R+P
+# section 5: partial fractions; m, l, L are the roots l1, l2, l3, their sum is E+R+P
 con = {E: m + l + L - R - P}
 NN = (p + m) * (p + l) * (p + L)
 b = [q * (R - q) * (P - q) / sp.prod([o - q for o in (m, l, L) if o != q]) for q in (m, l, L)]
@@ -43,7 +43,7 @@ ok("M' ", ((l + m) * B - l * m / k * (xi - 1) - mu * (M - be * xi - 1) + be * dx
 ok("S' ", -(S1 / k * dxi + k / (l * m) * (1 - d / M) * dM) - (S1 * B + (d / M - 1) * (B / q - (xi - 1)) + mu * S1 * (xi - 1) / k
    + mu * k / (l * m) * (M - d) ** 2 / M))
 
-# section 5
+# section 6
 qq = R * (p + P) * (p + E) - dl * (ka * (p + P) + al * ga)
 n1, n2 = sp.symbols('n1 n2', positive=True)
 ok('A, elimination', (p + (R - dl * (ka * (p + P) + al * ga) / ((p + P) * (p + E))) - p) - qq / ((p + P) * (p + E)))

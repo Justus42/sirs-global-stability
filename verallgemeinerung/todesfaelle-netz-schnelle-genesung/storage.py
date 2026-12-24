@@ -1,4 +1,4 @@
-"""One city in the original rates: storage function U and its derivative along the flow (SATZ.md, sections 4 and 5).
+"""One city in the original rates: storage function U and its derivative along the flow (SATZ.md, sections 5 and 6).
 
 x' = Lam-(mu+nu)x+dl z-J, a' = J-r a, y' = al a-rho y, z' = ka a+ga y+nu x-ez z.   Units: J* = 1, l = x*.
 All filters are evaluated as affine functions of the state; that this is possible is itself checked (`defect`)."""

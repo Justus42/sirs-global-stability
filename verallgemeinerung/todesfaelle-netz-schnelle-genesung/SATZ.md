@@ -1,13 +1,13 @@
 # Netzsatz mit Todesfällen: schnelle Genesung im ersten Stadium
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, noch von niemandem geprüft, auch von keinem Mathematiker. Neuheit: **unbekannt**, hier nicht gesucht.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von einer zweiten Sitzung desselben KI-Modells nachgeleitet und nachgerechnet (Fassung sha256 5f7d2ac0…, Bericht `pruefungen/netzsatz-todesfaelle-schnelle-genesung.md`; danach nur Wortlaut geändert, siehe Abschnitt 11), von keinem Mathematiker geprüft. Neuheit: **unbekannt**, hier nicht gesucht.
 Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, Verweise gelten für die Fassung mit sha256 66593c24…, Prüfstand siehe dort, Kopf und Abschnitt 12), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
 
 ## 1. Antwort
 
 [T] ließ offen: Läuft im Netz jeder Verlauf mit Infizierten ins Gleichgewicht, wenn Menschen an der Krankheit sterben **und** man aus dem ersten Stadium schneller genest, genau: κ(α + κ + d_a) > κ(γ + d_y) + αγ?
 
-**Ja, ohne Impfung immer. Mit Impfung (und η = 0) auch, außer wenn die Immunität kürzer hält als das zweite Krankheitsstadium.** Zusammen mit [T]:
+**Ja bei R0 > 1, ohne Impfung immer. Mit Impfung (und η = 0) auch, außer wenn die Immunität kürzer hält als das zweite Krankheitsstadium.** Zusammen mit [T], immer bei R0 > 1:
 
 | Stadt | Ergebnis |
 |---|---|
@@ -15,7 +15,7 @@ Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit
 | ν > 0, η = 0 | alle Raten, außer wenn zugleich κ(α + κ + d_a) > κ(γ + d_y) + αγ, κ(δ − γ − d_y) > αγ und jemand an der Krankheit stirbt. Das geht nur mit δ > γ + d_y |
 | ν > 0, η > 0 | offen (wie in [T]), außer δ = 0 |
 
-Verschiedene Städte dürfen verschiedene Zeilen erfüllen. Vorausgesetzt ist γ > 0 in Städten mit Todesfällen und δ > 0.
+Verschiedene Städte dürfen verschiedene Zeilen erfüllen. Vorausgesetzt ist α > 0 überall, und γ > 0 in Städten, in denen es zusätzliche Todesfälle gibt und die Immunität nachlässt (δ > 0).
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Sterberate ohne Krankheit, d_a, d_y, η zusätzliche Sterberaten im ersten Stadium, im zweiten, bei Immunen.
 
@@ -87,13 +87,13 @@ j − 1 = ℓ G g ,     G = (p + r̂)(p + ρ̂) p (p + E)/N ,     N(p) = (p + ê
 
 *Beweis.* (X − q)H(q) = (X − q)(H(q) − H(X)) + (X − q)H(X). Das Erste ist ≥ 0, das Zweite ist −(1/λ)X'H(X). ∎
 
-**Lemma 2 (Kern, [K], Abschnitt 5).** Für β, ξ > 0, 0 < s ≤ M, d = 1 + β, q = max(1, β), B = s − M + βξ, W = d/M − 1 und σ(ξ) = (1 − χ(ξ)²)/q, χ = ξ^(−1/2) für ξ ≥ 1, χ = 1 − ½ ln ξ für ξ ≤ 1, ist
+**Lemma 2 (Kern, [K], Abschnitt 5).** Für β, ξ > 0, 0 < s ≤ M, d = 1 + β, q = max(1, β), B = s − M + βξ, W = d/M − 1 und ω(ξ) = (1 − χ(ξ)²)/q, χ = ξ^(−1/2) für ξ ≥ 1, χ = 1 − ½ ln ξ für ξ ≤ 1, ist
 
 ```
-ln s + ξ/s − ξ + σB + W[ B/q − (ξ − 1) ] ≥ 0 ,        Gleichheit nur für s = ξ = 1 , M = d .
+ln s + ξ/s − ξ + ωB + W[ B/q − (ξ − 1) ] ≥ 0 ,        Gleichheit nur für s = ξ = 1 , M = d .
 ```
 
-(In [K] steht ζ statt ξ, und h(ζ/s) − h(ζ) = ln s + ζ/s − ζ. Der Beweis dort benutzt nur die hier genannten Voraussetzungen.)
+(In [K] steht ζ statt ξ und σ statt ω, und h(ζ/s) − h(ζ) = ln s + ζ/s − ζ. Der Beweis dort benutzt nur die hier genannten Voraussetzungen.)
 
 ## 5. Fall II
 
@@ -146,10 +146,10 @@ h(1/s) + (1/s − 1)(ℓpg + ξ − 1) = [ ln s + ξ/s − ξ ] + μℓ(1 − s)
 M' = (lm/k)[ B/q − (ξ − 1) ] − μ(M − d) .
 ```
 
-**Speicher.** Für S = (1/k)∫₁^ξ σ + (k/(lm)) d h(M/d) ≥ 0 ist damit
+**Speicher.** Für S = (1/k)∫₁^ξ ω + (k/(lm)) d h(M/d) ≥ 0 ist damit
 
 ```
-−S' = σB + W[ B/q − (ξ − 1) ] + μσ(ξ − 1)/k + μ(k/(lm))(M − d)²/M .
+−S' = ωB + W[ B/q − (ξ − 1) ] + μω(ξ − 1)/k + μ(k/(lm))(M − d)²/M .
 ```
 
 Die beiden letzten Glieder sind ≥ 0. Mit Lemma 2 und (7) folgt h(1/s) + (1/s − 1)(ℓpg + ξ − 1) ≥ ℓh(s)' + S', **falls ξ > 0 und M ≥ s ist**.
@@ -280,7 +280,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa eine Minute
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `identities.py` | exakt: (3), (5), Gewichte, G₁, ξ, M₀, ihre Bewegung, β, S', (8), P, Θ, Zerlegung in 6 (ii) | stimmt | absichtlich falsche fällt auf |
-| `city.py` | (1) aus dem Modell in den ursprünglichen Raten, 5.000 Städte, 12,3 Millionen Zustände auf echten Verläufen mit zufällig wechselnder Ansteckung, auch mit dem ungünstigsten J, mit Impfung (2,6 Millionen) und im Bereich σ < ε + ϖ (28.000) | nie verletzt; Reihenfolge der Nullstellen, ξ > 0, M > s immer erfüllt | je ein Glied weggelassen (P, 𝓗, σ, M, Impfung): jedes Mal verletzt |
+| `city.py` | (1) aus dem Modell in den ursprünglichen Raten, 5.000 Städte, 12,3 Millionen Zustände auf echten Verläufen mit zufällig wechselnder Ansteckung, auch mit dem ungünstigsten J, mit Impfung (2,6 Millionen) und im Bereich σ < ε + ϖ (28.000) | nie verletzt; Reihenfolge der Nullstellen, ξ > 0, M > s immer erfüllt | je ein Glied weggelassen (P, 𝓗, ω, M, Impfung): jedes Mal verletzt |
 | `network.py` | V' ≤ 0 auf 1.400 Netzen mit 1 bis 4 Städten, Fall I, II und δ = 0 gemischt | nie positiv, V ≥ 0 | ohne U: 253 von 700 Netzen positiv |
 | `network.py` | 80 simulierte Netze, auch mit Städten, für die kein Satz gilt | alle im Gleichgewicht | keine |
 
@@ -294,6 +294,10 @@ Ein Gegenbeispiel wurde in einer Stadt auch gezielt gesucht (periodische Verläu
 
 ## 10. Schwache Stellen
 
-1. **Niemand außer dem Verfasser hat den Beweis gelesen.** Am heikelsten: die Vorzeichen in 5c (ξ > 0, M > s), die Übertragung des Kerns aus [K] mit ξ statt ζ, in Abschnitt 6 der Bereich σ < ε + ϖ, und in Abschnitt 7, dass U von der Vergangenheit abhängt.
+1. **Kein Mathematiker hat den Beweis gelesen**, nur eine zweite Sitzung desselben KI-Modells. Am heikelsten: die Vorzeichen in 5c (ξ > 0, M > s), die Übertragung des Kerns aus [K] mit ξ statt ζ, in Abschnitt 6 der Bereich σ < ε + ϖ, und in Abschnitt 7, dass U von der Vergangenheit abhängt.
 2. Der Satz stützt sich auf [T], Abschnitt 2, 2a, 2b und 9 (Prüfstand siehe dort; 2b, geschlossene Städte, ist dort als noch nicht nachgelesen vermerkt), auf den Kern in [K], Abschnitt 5, und auf [E], Aussage L. Netze mit Städten nach (A) oder (B) brauchen zusätzlich deren Beweise.
 3. In `network.py` ist V' nur für Städte nach (D) und (C) gerechnet.
+
+## 11. Änderungen
+
+24.12.2026, nach den Befunden der Prüfung, nur Wortlaut: In Abschnitt 1 stehen R0 > 1 und die Voraussetzungen α > 0, γ > 0 jetzt genau. Die Funktion im Kern heißt ω statt σ, damit σ nur noch die Größe aus Abschnitt 6 ist. Abschnittsnummern in den Kommentaren von `identities.py` und `storage.py` berichtigt.
