@@ -1,0 +1,1 @@
+model, (1),(3),(4), M>=s, rho: 3000 rational cities, 1000 of them with equality in (0); split of (7), Phi: 6000 cases, Phi>=0 exact in 3011 with s<=M; wrong sign accepted: 2 (only nu=1 or Z=0)

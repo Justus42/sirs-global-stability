@@ -1,0 +1,1 @@
+seed 1: 60 mixed networks simulated, not at equilibrium: 0, kinds {'new': 80, 'Na': 28, 'eq': 32, 'B': 20, 'd0': 26, 'A': 14} []
