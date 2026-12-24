@@ -1,6 +1,6 @@
 # Netzsatz mit geimpften Neugeborenen und mit Reisenden: was trägt und was nicht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keiner anderen Sitzung und keinem Mathematiker gelesen. Neuheit: nicht belegt, kurze Suche in Abschnitt 8.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweise von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 71a012d2…) geprüft, ohne schweren Befund; ihre drei mittleren und fünf leichten Befunde sind hier eingearbeitet, diese Fassung ist nicht nachgelesen. Neuheit: nicht belegt, kurze Suche in Abschnitt 8.
 Grundlage: `EveryNetworkTheorem` (`impfung-netz-alle-raten-lean/BEWEIS.md`), hier **der Netzsatz**, und seine Handbeweise **[I]** = `impfung/SATZ.md`, **[N]** = `impfung-netz/SATZ.md`, **[A]** = `impfung-netz-alle-raten/SATZ.md`, **[K]** = `impfung-netz-kappa-gross/SATZ.md`.
 
 ## 1. Antwort
@@ -8,8 +8,8 @@ Grundlage: `EveryNetworkTheorem` (`impfung-netz-alle-raten-lean/BEWEIS.md`), hie
 | Fall | Ergebnis | Aufwand in Lean (Schätzung) |
 |---|---|---|
 | **1. Ein Teil der Neugeborenen wird geimpft**, je Stadt verschieden | **Geht, ohne neue Bedingung.** Nur Umrechnen der Raten (Satz A) | klein |
-| **2. Pendler**, die in ihre Stadt zurückkehren und deren Reisen nicht vom Gesundheitszustand abhängen | **Geht, steckt schon im Netzsatz** (Abschnitt 3) | keiner |
-| **3. Die Infektion wird von außen eingeschleppt**, durch Kontakt mit Fremden oder durch infizierte Zuwanderer | **Geht, ohne Bedingung an die Raten.** Keine Schwelle mehr: Jeder Verlauf läuft in dasselbe Gleichgewicht mit Infizierten (Sätze B und C) | mittel |
+| **2. Pendler**, die in ihre Stadt zurückkehren und deren Reisen fest sind und nicht vom Gesundheitszustand abhängen | **Geht, steckt schon im Netzsatz** (Abschnitt 3) | keiner |
+| **3. Die Infektion wird von außen eingeschleppt**, durch Kontakt mit Fremden oder durch infizierte Zuwanderer | **Geht**, wenn die Einschleppung jede Stadt erreichen kann, direkt oder über andere Städte (Q), und überall neue Empfängliche entstehen (3). Sonst keine Bedingung an die Raten. Keine Schwelle mehr: Jeder Verlauf läuft in dasselbe Gleichgewicht mit Infizierten (Sätze B und C) | mittel |
 | **4. Menschen ziehen zwischen den Städten um** | **Geht im Allgemeinen nicht.** Fünf Städte genügen für ein instabiles Gleichgewicht (Abschnitt 6) | entfällt |
 | Zugabe: Netze, die nicht zusammenhängen oder nur in einer Richtung verbunden sind | **Geht** (Satz D, folgt aus B) | mittel |
 
@@ -49,7 +49,7 @@ Der Handbeweis [I] hatte p für δ > 0 schon im Modell, [A] auch für δ = 0. In
 W_ij = Σ_k β_k m_ik m_jk N_j / Σ_l m_lk N_l ,
 ```
 
-also fest und ≥ 0. Das ist der Netzsatz, solange der Zeitanteil nicht davon abhängt, ob man krank ist, und niemand an der Krankheit stirbt. Bichara und Iggidr (arXiv 1703.04554v2) nennen die globale Stabilität des Gleichgewichts mit Infizierten für ihr SEIRS-Modell mit solchen Pendlern noch in Arbeit. Der Fall gleicher Reisen ohne Krankheitstod (dort Modell (7)) gehört zum Netzsatz (κ = 0, W^A = 0, konstante Bevölkerung), falls das Netz zusammenhängt.
+also fest und ≥ 0. Das ist der Netzsatz unter diesen Bedingungen: Die Zeitanteile ändern sich nicht mit der Zeit und sind für Gesunde und für Infizierte beider Stadien gleich, niemand stirbt an der Krankheit, und das so entstehende Netz W hängt zusammen (sonst Satz D). Bichara und Iggidr (arXiv 1703.04554v2) nennen die globale Stabilität des Gleichgewichts mit Infizierten für ihr SEIRS-Modell mit solchen Pendlern noch in Arbeit. Der Fall gleicher Reisen ohne Krankheitstod (dort Modell (7)) gehört zum Netzsatz (κ = 0, W^A = 0, konstante Bevölkerung), falls das Netz zusammenhängt.
 
 ## 4. Satz B: feste Ansteckung von außen
 
@@ -88,7 +88,8 @@ Weiter ist φ_i = [ x_i*h_i · 1 + Σ_j x_i*(W^A_ij a_j* e_j + W^I_ij y_j* v_j) 
 V' ≤ Σ_i {…}_i − Σ_i q_i h(e_i/v_i) − Σ_i h(e_i) ≤ 0 .
 ```
 
-**Schritt 4, Konvergenz.** Der Fluss zur Zeit 1 bildet die kompakte Menge aller Zustände in eine kompakte Menge ab, auf der nach (Q) alle x, a, y > 0 sind, ebenso die Rechengröße z der Handbeweise (dort sind Geburten eingerechnet, in ihrer Gleichung steht (γ + μ)y mit γ + μ > 0). Also ist die ω-Limesmenge Ω jedes Verlaufs kompakt, invariant und dort V endlich und konstant. Dann ist V' = 0, also e = 1 in allen Städten und jede Klammer null. Ω ist das Gleichgewicht. Für ein zweites Gleichgewicht wäre Ω dieses selbst, es gibt also nur eines.
+**Schritt 4, Konvergenz.** Der Fluss zur Zeit 1 bildet die kompakte Menge aller Zustände in eine kompakte Menge ab, auf der nach (Q) alle x, a, y > 0 sind. Die ω-Limesmenge Ω jedes Verlaufs ist also kompakt und invariant mit x, a, y > 0. Auch die Rechengröße z der Handbeweise ist auf Ω positiv (dort sind Geburten eingerechnet, in ihrer Gleichung steht (γ + μ)y mit γ + μ > 0; auf dem Verlauf selbst kann sie bei Städten nach [I], Teil B, anfangs negativ sein). V ist damit auf Ω stetig und beschränkt.
+Schritt 3 gilt auf Ω, nicht unbedingt auf dem Verlauf selbst. Dass V auf Ω konstant ist, folgt deshalb nicht sofort, sondern so: Nimm einen Verlauf in Ω, er besteht für alle Zeiten. V fällt auf ihm und ist beschränkt. Auf seiner Limesmenge für t → −∞ ist V also konstant. Diese Menge liegt in Ω und ist invariant, dort ist V' = 0, also e = 1 in allen Städten und jede Klammer null: Sie ist {E}. V startet demnach bei V(E) = 0, fällt und ist ≥ 0, ist also überall 0. Damit ist V' = 0 auf dem ganzen Verlauf und er ist E. Also Ω = {E}. Für ein zweites Gleichgewicht wäre Ω dieses selbst, es gibt also nur eines.
 
 **Stabil:** wie [I], Schritt 6. Mit den Bezeichnungen dort steht links λ + r + F*H(λ) mit der ganzen Kraft F* = f* + h und Re H > 0, rechts für die Stadt mit größtem |â_i|/a_i* höchstens (J_i* − x_i*h_i)/a_i* · |â_i| ≤ r|â_i|. Also ist kein Eigenwert mit Re λ ≥ 0 möglich. Für δ = 0 gilt dasselbe H mit δ = 0. ∎
 
@@ -125,7 +126,8 @@ Das gilt immer, wenn μ(1 − p − ε) > 0 ist, also wenn unter den Neuen auch 
 *Beweis.* Nach der Umrechnung sei ε = 0. Zerlege das Netz in seine größten unzerlegbaren Teile C und ordne sie so, dass Ansteckung nur von früheren auf spätere geht. Zeige der Reihe nach, dass C konvergiert. Auf Ω sind die früheren Teile konstant, also löst C dort das Modell mit fester Kraft h^∞ ≥ 0.
 - h^∞ ≠ 0: Satz B gilt für C, und Ω ist dort wie eben ein Punkt.
 - h^∞ = 0, R0(C) ≤ 1: Netzsatz (für eine Stadt ohne Ansteckung in sich: linear). Der krankheitsfreie Zustand ist stabil und zieht alles an, Ω ist dort wie eben ein Punkt.
-- h^∞ = 0, R0(C) > 1: Liegt in Ω ein Zustand, in dem C Infizierte hat, die noch anstecken, dann enthält Ω das Gleichgewicht E_C. Dieses ist mit den früheren Teilen zusammen stabil (die Linearisierung ist blockweise dreieckig, jeder Block stabil), also läuft C dorthin. Sonst läuft C in den krankheitsfreien Zustand. Das geht nur, wenn C nie solche Infizierten hatte: Sonst wäre die Größe L aus [I], (6), positiv und ab einem Zeitpunkt nicht mehr fallend, denn L' ≥ Σℓ_i f_i(R0 x_i − 1) mit x_i → 1. ∎
+- h^∞ = 0, R0(C) > 1: Liegt in Ω ein Zustand, in dem C Infizierte hat, die noch anstecken, dann enthält Ω das Gleichgewicht E_C. Der Verlauf kommt E_C also zu beliebig späten Zeiten beliebig nahe. Die früheren Teile konvergieren schon, C löst deshalb das Modell ohne Kraft von außen mit einer Störung, die gegen 0 geht. Für dieses ist E_C exponentiell stabil, also läuft C dorthin. (Die früheren Teile selbst müssen dafür nicht stabil sein, sie sind es bei R0 = 1 oder ohne Infizierte auch nicht immer.) Sonst läuft C in den krankheitsfreien Zustand. Das geht nur, wenn C nie solche Infizierten hatte: Sonst wäre die Größe L aus [I], (6), positiv und ab einem Zeitpunkt nicht mehr fallend, denn L' ≥ Σℓ_i f_i(R0 x_i − 1) mit x_i → 1.
+  L ≥ 0 gilt, obwohl ã und ỹ nach der Umrechnung anfangs negativ sein können: Wegen h^∞ = 0 ist in C a_m = 0, und y_m > 0 kommt nur in Städten vor, deren zweites Stadium in C niemanden ansteckt, also in L nicht zählt. Die Kraft aus früheren Teilen ist, mit deren a_m und y_m zusammengezählt, ebenfalls ≥ 0. ∎
 
 Welches Gleichgewicht es wird, hängt nur davon ab, welche Teile am Anfang oder über frühere Teile Infizierte bekommen.
 
@@ -133,7 +135,7 @@ Welches Gleichgewicht es wird, hängt nur davon ab, welche Teile am Anfang oder 
 
 ## 6. Umzug zwischen den Städten: im Allgemeinen falsch
 
-Ziehen Menschen mit Raten um, die nicht vom Gesundheitszustand abhängen, dann kommen für die Anteile Glieder Σ_j M_ij(x_j − x_i) dazu, ebenso für a, y, z. Schon das einfache SIRS-Modell verliert dann die Stabilität.
+Ziehen Menschen mit Raten um, die nicht vom Gesundheitszustand abhängen, dann kommen für die Anteile Glieder Σ_j M_ij(x_j − x_i) dazu, ebenso für a, y, z. Schon das einfache SIRS-Modell verliert dann die Stabilität, und damit auch das Modell mit zwei Stadien: Bei κ = γ und W^A = W^I erfüllen x, a + y, z genau das SIRS-Modell mit demselben Umzug.
 
 **Grund.** Zieht eine Gruppe im Kreis durch Städte mit verschiedener Ansteckung, erlebt sie wechselnde Ansteckungsraten, als gäbe es Jahreszeiten. Von solchen Modellen sind dauerhafte Wellen bekannt.
 
@@ -147,7 +149,7 @@ Ziehen Menschen mit Raten um, die nicht vom Gesundheitszustand abhängen, dann k
 | führendes Paar | 0,00072 ± 0,0337 i | 0,00995 ± 0,0466 i |
 | Kontrolle: gleiche Städte | 0 | |
 
-Die y_i* sind vorgegebene Brüche, x*, z* und β folgen exakt. Die Zahl der instabilen Eigenwerte kommt aus dem Routh-Schema in Brüchen und unabhängig aus Fehlerschranken für alle Eigenwerte. **Damit ist das Gleichgewicht mit Infizierten instabil, der Netzsatz überträgt sich nicht.** Beide Wege stehen in einem Programm vom selben Verfasser, das genügt für „geprüft“ noch nicht.
+Die y_i* sind vorgegebene Brüche, x*, z* und β folgen exakt. Die Zahl der instabilen Eigenwerte kommt aus dem Routh-Schema in Brüchen und unabhängig aus Fehlerschranken für alle Eigenwerte. **Damit ist das Gleichgewicht mit Infizierten instabil, der Netzsatz überträgt sich nicht.** Beide Wege stehen in einem Programm vom selben Verfasser. Der Prüfer hat das Beispiel mit fünf Städten mit einem unabhängig geschriebenen Programm und strengem Nachweis bestätigt. Den Status setzt der Koordinator.
 
 - Für 20 Städte zeigt eine eigene Simulation in absoluten Zahlen (`movement_simulate.py`, β genau nach der Kosinusformel) dauerhafte Wellen. Mit gleichen Städten, mit 10 Städten oder mit 50-mal schnellerem Umzug läuft derselbe Start ins Gleichgewicht. Numerik, kein Beweis.
 - In echten Einheiten wäre das zweite Beispiel: eine Woche krank, gut 8 Jahre immun, 2 bis 3 Wochen je Stadt, etwa ein Jahr für die ganze Runde. Die Raten sind nicht extrem, aber dass alle im Kreis ziehen, ist es.
@@ -157,15 +159,16 @@ Die y_i* sind vorgegebene Brüche, x*, z* und β folgen exakt. Die Zahl der inst
 
 ## 7. Nachgerechnet
 
-`sh run_all.sh`, etwa 20 Sekunden, Ausgaben in `results/`. Programme vom selben Verfasser wie der Beweis.
+`sh run_all.sh`, rund eine Minute, Ausgaben in `results/`. Programme vom selben Verfasser wie der Beweis.
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `identities.py` | (2) und die Umrechnung in Abschnitt 5, exakt | stimmt | κ, γ nicht mit umgerechnet: stimmt nicht |
 | `lyapunov_import.py` | V' ≤ 0 mit den Gewichten aus Schritt 2, direkt aus dem Modell, 1.500 Netze, 1 bis 4 Städte, nur κ = γ und ν < γ | nie > 0 | c = 1/J* statt b/J*: 17 Netze > 0 |
 | `simulate_import.py` | (1) mit allem zugleich, 180 Netze, auch zerlegbare, h > 0 überall, je drei Starts | immer dasselbe Ende | keine |
+| `simulate_import.py SEED one` | Einschleppung nur durch h = 10^(−6) bis 10^(−1) in **einer** Stadt, 180 zusammenhängende Netze, ein Start ganz ohne Infizierte | immer dasselbe Ende; 2 Netze (R0 fast genau 1) brauchten die 16-fache Zeit | h = 0: verschiedene Enden in 59 Netzen |
 
-Die Ungleichung je Stadt ist hier für κ ≠ γ nicht neu gerechnet, dafür gibt es die Programme und Prüfberichte der vier Handbeweise.
+Für κ ≠ γ, sehr kleines h und h in nur einer Stadt hat der Prüfer V' ≤ 0 mit einem eigenen Programm gerechnet (800 Netze, nie > 0). Städte nach [N] (a) und [I], Teil B, sind auch dort nicht enthalten.
 
 ## 8. Was bekannt ist (kurze Suche am 24.12.2026)
 
@@ -186,6 +189,6 @@ Die Ungleichung je Stadt ist hier für κ ≠ γ nicht neu gerechnet, dafür gib
 
 ## 10. Schwache Stellen
 
-1. Schritt 3 übernimmt die Ungleichung je Stadt aus vier Handbeweisen. Ob dort irgendwo doch f* = J*/x* aus dem Netz allein oder R0 > 1 benutzt wird, sollte ein Prüfer gezielt suchen. Ich habe es an den Formeln [I] (3) bis (5), [A] (2) und [K] (2) nachgesehen, nicht Zeile für Zeile. Städte aus [N] (a) benutzen Mittel über die Vergangenheit, dort gilt Schritt 4 nur auf vollständigen Verläufen in Ω.
+1. Schritt 3 übernimmt die Ungleichung je Stadt aus vier Handbeweisen und braucht sie für beliebige Ansteckung J(t). Der Prüfer leitet das aus Lean ab: Bettet man die Stadt in ein Netz aus zwei Städten ein, in dem sie nur von der anderen angesteckt wird, ist `Cert.le` genau diese Ungleichung, auch für [N] (a) und [I], Teil B. Das ist ein Argument auf Papier, kein neuer Lean-Beweis. Städte aus [N] (a) benutzen Mittel über die Vergangenheit, dort gilt Schritt 4 nur auf vollständigen Verläufen in Ω.
 2. Städte mit κ = γ = ν = p = 0 haben z* = 0 am Rand. Das Argument in Satz C braucht das nicht gesondert, ist dort aber nicht eigens gerechnet.
 3. (3) und Satz D sind am wenigsten durchdacht.

@@ -8,4 +8,5 @@ python3 movement_exact.py > results/movement_exact.txt &
 python3 movement_simulate.py > results/movement_simulate.txt &
 wait
 for s in 1 2 3; do python3 simulate_import.py $s > results/simulate_import_$s.txt & done; wait
+for s in 1 2 3; do python3 simulate_import.py $s one > results/simulate_import_one_$s.txt & done; wait
 for s in 1 2 3; do python3 simulate_deaths.py $s > results/simulate_deaths_$s.txt & done; wait
