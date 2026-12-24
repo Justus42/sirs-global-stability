@@ -6,7 +6,7 @@ sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `5ec6dd8fb2bf4f1a54eb3e383597
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien des Eintrags und der Bibliothek nur der Kopfkommentar der Challenge geändert.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist an den Lean-Dateien, die der Eintrag benutzt, nur der Kopfkommentar der Challenge geändert. In der Bibliothek kam der Ordner `lean/SIRS/TwoVariants/` dazu, den der Eintrag nicht benutzt.
 - **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
