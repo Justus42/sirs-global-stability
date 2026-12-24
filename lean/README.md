@@ -30,8 +30,8 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
 | `Solution.lean` | the same statements, proved from `SIRS/` |
 | `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
-| `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for a second, separate entry: Conjecture 15 of arXiv 2109.05122. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
-| `ChallengeNetworkSAIRS.lean`, `SolutionNetworkSAIRS.lean`, `comparator-network-sairs.json` | a third, separate entry: `everyNetworkTheorem` of `SIRS/VaccinatedNetwork/GeneralMain.lean` in the letters of arXiv 2202.02993. See [`../palomar-netzsatz/`](../palomar-netzsatz/CHECKLISTE.md) |
+| `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for Conjecture 15 of arXiv 2109.05122, one city. Not submitted as an entry of its own any more; the network theorem below contains it. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
+| `ChallengeNetworkSAIRS.lean`, `SolutionNetworkSAIRS.lean`, `comparator-network-sairs.json` | a separate entry: `everyNetworkTheorem` of `SIRS/VaccinatedNetwork/GeneralMain.lean` in the letters of arXiv 2202.02993. See [`../palomar-netzsatz/`](../palomar-netzsatz/CHECKLISTE.md) |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |

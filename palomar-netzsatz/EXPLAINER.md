@@ -44,12 +44,21 @@ the rates allowed above.
 **The printed formula for *R₀*** in the arXiv version differs from ours if the death rates differ between the groups: it seems to carry the wrong index. This is
 our reading, and no human has checked it. If all death rates are equal, both agree.
 
-**One city.** In the public repository `lefttosolve-bio/left-to-solve-biology`, three accounts present Lean proofs of convergence that they
-describe as complete, under assumptions on the rates close to ours: CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)), 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) and
-bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)). The last two state that they build on the first.
-Their commits are dated 15 and 16 December 2026 (German time), about a week
-before ours. We read the source text but did not compile or check the proofs, and we did not use them. The case of one city is therefore not
-new here.
+**One city is included.** For one city, the assumption on the network just says *β_A + β_I > 0*, and *R₀* is the number printed in
+[arXiv:2109.05122](https://arxiv.org/abs/2109.05122). The theorem then contains Conjecture 15 of that paper, for *α > 0*, *δ_I + μ > 0* and all other
+rates *≥ 0*: the remaining assumptions follow from *R₀ > 1*. The starts are all those with *A > 0*, or with *I > 0* if the second stage infects.
+[`EineStadt.lean.txt`](EineStadt.lean.txt) derives this from the statements of the entry; Lean accepts it, but the automatic checks do not cover this file.
+
+**Earlier proofs for one city.** Three GitHub accounts published Lean proofs before us, in the repository `lefttosolve-bio/left-to-solve-biology`:
+
+| Account | Date of the Lean proof (commit, UTC) | Assumptions besides *R₀ > 1* | Link |
+|---|---|---|---|
+| 0thomas | 15 December 2026 | all rates *≥ 0*; *α*, *δ_I + μ*, *γ + μ*, *β_A + β_I*, *δ_A + δ_I + ν* positive; start in the interior | [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
+| bigdog69-lab | 15 December 2026 | *μ, α > 0*, all other rates *≥ 0*; start in the interior | [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
+| CaseyRDolan | 16 December 2026, proof on paper 15 December | *α > 0*, *δ_I + μ > 0*, all other rates *≥ 0* | [769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769) |
+
+The authors describe the proofs as complete, and the other two state that they build on that of CaseyRDolan. **We have not checked them.** We read the source
+text, did not compile it and did not use it. Our own Lean proof is about a week later (23 December 2026).
 
 **Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
 vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).

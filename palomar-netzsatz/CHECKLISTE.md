@@ -1,4 +1,4 @@
-# Checkliste für den dritten Palomar-Eintrag: Netzsatz
+# Checkliste für den Palomar-Eintrag zum Netzsatz
 
 Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut Koordinator endgültig: `everyNetworkTheorem`, ohne Bedingung an die Raten.
 
@@ -23,15 +23,18 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 
 - [x] **Nicht als neu dargestellt:** lebenslange Immunität bei gleichen Raten (Theorem 14 in arXiv 2202.02993), ebenso Aussterben und genau ein Gleichgewicht bei gleichen Raten (Theoreme 5, 6, 9).
 - [x] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen.
-- [x] **Eine Stadt nicht als neu dargestellt:** drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8).
+- [x] **Frühere Beweise für eine Stadt genannt**, mit Link, Datum (UTC) und dem Zusatz, dass wir sie nicht geprüft haben: drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8).
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
 - [x] Andere Sitzung hat Aussagen, Übersetzung, Texte und Skripte gelesen (Pull Request 175, `pruefungen/pr-164.md`): Lean bestanden, vier mittlere und neun kleine Textbefunde, alle am Original oder am Beweis nachgesehen und eingearbeitet.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
 - [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
 - [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines den Netzsatz gelesen.
 - [ ] atlas-lean 41738 vor der Einreichung noch einmal ansehen.
-- [ ] Mergen erst nach 165, 174 und 175, die Texte verweisen darauf.
-- [ ] Einreichen: nur Justus, erst nach Eintrag 1.
+- [x] 165, 174 und 175 sind auf `main`.
+- [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
+- [ ] Der Satz „we found no theorem“ samt Suchdatum ist vorläufig, eine genauere Suche läuft.
+- [ ] Änderungen seit 36086e5 liest eine andere Sitzung.
+- [ ] Einreichen: nur Justus. Nach seiner Entscheidung vom 24.12.2026 **vor** Eintrag 1. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
 
@@ -56,7 +59,21 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 | Verlauf | stetig für t ≥ 0, Ableitung nur für t > 0 | Ableitung für t ≥ 0, bei 0 einseitig. Dort formal etwas schwächer verlangt, gleichwertig, weil die rechten Seiten stetig sind |
 | R0 | Eigenwerte der 2n×2n-Matrix F V⁻¹ | Spektralradius der n×n-Matrix der nächsten Generation. Dass beides dieselbe Schwelle gibt, ist dort in Lean bewiesen |
 | R0 ≤ 1, R0 > 1 | `dies_out`, `settles` | `extinction`, `convergence`, derselbe Inhalt. Hier zusätzlich S < S₀ und R > 0, falls in der Stadt jemand immun wird |
-| Vermutung 15 | eigener Satz | fehlt hier, sie ist Eintrag 2 |
+| Vermutung 15 | eigener Satz | in `convergence` mit n = 1 enthalten, siehe unten |
+
+## Eine einzelne Stadt (n = 1)
+
+In Lean aus den drei Aussagen des Eintrags hergeleitet, `EineStadt.lean.txt`, nur die drei Standardaxiome. Nachmachen: Datei als `lean/EineStadt.lean` ablegen, `lake build SolutionNetworkSAIRS`, dann `lake env lean EineStadt.lean`.
+
+| Frage | Ergebnis |
+|---|---|
+| Was heißt „unzerlegbar“? | genau β_A + β_I > 0 (`irreducible_iff`, `valid_iff`) |
+| β_A = β_I = 0 | **ausgeschlossen**, R0 wäre 0. Dort steckt sich niemand an, die Vermutung betrifft den Fall nicht |
+| R0 | genau die Formel aus arXiv 2109.05122, Lemma 2 (`R0_eq`) |
+| Vermutung 15 | folgt aus `convergence` für α > 0, δ_I + μ > 0, übrige Raten ≥ 0. γ + μ > 0 und β_A + β_I > 0 folgen aus R0 > 1 (`valid_of_one_lt`, `conjecture15`) |
+| Starts | alle in Γ̄ mit A > 0, oder mit I > 0 und β_I > 0. Das Innere ist enthalten |
+| Gegenüber `lean/ChallengeSAIRS.lean` | dieselben Voraussetzungen und Starts |
+| R0 ≤ 1 | `extinction` gilt auch für eine Stadt, braucht aber γ + μ > 0 und β_A + β_I > 0 |
 
 ## Namen
 

@@ -21,7 +21,8 @@ stage (symptomatic) and immune:
 
 **The assumptions** (`Rates.Valid`): no rate is negative; `α`, `δI + μ` and `γ + μ` are positive in every city; and an
 infection can get from every city to every city, directly or through others. There is no further condition on the
-rates. All of them may differ between cities.
+rates. All of them may differ between cities. One city is included, `n = 1`. Then the assumption on the network says
+`0 < βA + βI`, and the results contain Conjecture 15 of arXiv:2109.05122.
 
 **The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the
 average number of people in city `i` whom one infected person from city `j` infects over both stages, as long as
@@ -41,8 +42,8 @@ exactly one equilibrium with infection if `1 < R0` (Theorem 9). For `1 < R0` it 
 lasts for life (Theorem 14), and if `δA = δI`, under the condition `ν i < δI` and another one on the equilibrium
 (Theorem 15). It leaves the case `δA ≠ δI` with fading immunity open. With `R0` as defined here, the statements
 contain all this for rates allowed by `Rates.Valid`, and that case too. The formula for `R0` printed there differs
-from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`. For one city, others
-published proofs before us. They are listed there as well.
+from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`. For one city, three others
+published proofs before ours, which we have not checked. They are listed there as well.
 
 **Not contained.** Vaccination of the newborn; deaths from the disease; rates that change with time; chance; and any
 statement on how long the convergence takes. Waves may come before it.

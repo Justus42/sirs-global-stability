@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Comparator configuration: lean/comparator-network-sairs.json. The other two entries of this repository have their own files.
+# Comparator configuration: lean/comparator-network-sairs.json. The repository contains two further sets of such files, which do not belong to this entry.
 version: "v0.4"
 
 project:
@@ -16,9 +16,11 @@ project:
 
     If R0 <= 1, the infection dies out from every start. If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution that starts with somebody who can still infect others converges to it. The state without infection is then not stable. Nothing is said about how long this takes, and waves may come before.
 
-    What was known: for alpha, deltaA, deltaI and gamma equal in all cities, the source proves extinction for R0 < 1 (Theorem 5) and without vaccination for R0 = 1 (Theorem 6), exactly one equilibrium with infection for R0 > 1 (Theorem 9), its global stability for lifelong immunity (Theorem 14), and its global stability for deltaA = deltaI if nu_i < deltaI and (mu_i + nu_i) S_i* >= gamma R_i* in every city, where the star marks the equilibrium (Theorem 15). It leaves different recovery rates with fading immunity as an open problem, which the result here covers. For one city, three others published Lean proofs about a week before ours (from 15 December 2026, see related_formalizations). They describe them as complete. Their assumptions on the rates are close to ours. We have not checked them. So the case of one city is not new here.
+    What was known: for alpha, deltaA, deltaI and gamma equal in all cities, the source proves extinction for R0 < 1 (Theorem 5) and without vaccination for R0 = 1 (Theorem 6), exactly one equilibrium with infection for R0 > 1 (Theorem 9), its global stability for lifelong immunity (Theorem 14), and its global stability for deltaA = deltaI if nu_i < deltaI and (mu_i + nu_i) S_i* >= gamma R_i* in every city, where the star marks the equilibrium (Theorem 15). It leaves different recovery rates with fading immunity as an open problem, which the result here covers.
 
-    Apart from Theorem 15, we found no theorem on global stability for R0 > 1 in SAIRS models with vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. If the first stage is not infectious, the result may overlap with Fan, Hao, Sun and Wei (2018) and, without vaccination, with Thieme (1983). We know these two only from an abstract and a review, which do not state their conditions. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
+    One city is included. For it, irreducible means betaA + betaI > 0, and R0 is the number printed in arXiv:2109.05122. The result then contains Conjecture 15 of that paper whenever alpha > 0, deltaI + mu > 0 and all other rates are nonnegative. Three earlier public Lean proofs for one city are known to us: by the GitHub accounts 0thomas (15 December 2026, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133), bigdog69-lab (15 December 2026, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) and CaseyRDolan (16 December 2026, after a proof on paper of 15 December, https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769). The dates are those of the commits, in UTC. The authors describe the proofs as complete. We have not checked them. Our proof is about a week later and does not use them.
+
+    For several cities, apart from Theorem 15, we found no theorem on global stability for R0 > 1 in SAIRS models with vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. If the first stage is not infectious, the result may overlap with Fan, Hao, Sun and Wei (2018) and, without vaccination, with Thieme (1983). We know these two only from an abstract and a review, which do not state their conditions. Definitions, statements and proofs were written by an AI model. Lean checked the proofs; no mathematician has read any of this.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -53,7 +55,7 @@ sources:
     type: paper
     location: "Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501"
     relationship: background
-    note: "The same model for one population. Its Conjecture 15 is the subject of a separate entry (lean/ChallengeSAIRS.lean). It is the case of one city of the statements here (for gamma + mu > 0; checked in Lean by a reviewing session, pruefungen/netzsatz-ohne-bedingungen-lean.md). Others published proofs of it before us, see related_formalizations."
+    note: "The same model for one population. Its Conjecture 15 follows from the statements here with one city, for alpha > 0, deltaI + mu > 0 and all other rates nonnegative; gamma + mu > 0 and betaA + betaI > 0 follow from R0 > 1. This is carried out in Lean in palomar-netzsatz/EineStadt.lean.txt. The repository also contains a separate proof of the conjecture (lean/ChallengeSAIRS.lean), which does not belong to this entry. Others published proofs of it before us, see related_formalizations."
   - title: "Global stability of multi-group SEIRS epidemic models with vaccination"
     authors: ["Fan", "Hao", "Sun", "Wei"]
     id: "doi:10.1142/S1793524518500067"
@@ -75,7 +77,6 @@ sources:
     location: "American Naturalist 111 (1977), 135-143"
     relationship: background
     note: "Lyapunov functions with terms a - a* - a* log(a/a*), which go back to Volterra."
-
   - title: "Stability analysis of a multistage compartmental model of infection"
     authors: ["Somnic", "Gasparyan", "Rao"]
     id: "doi:10.1080/17513758.2026.2728357"
@@ -94,13 +95,13 @@ sources:
 related_formalizations:
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769"
     relationship: independent
-    note: "Account CaseyRDolan: the case of one city (Conjecture 15 of arXiv:2109.05122). General proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (German time; commits 1efa156, e24d06d), for nonnegative rates with alpha > 0 and deltaI + mu > 0. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+    note: "Account CaseyRDolan: the case of one city (Conjecture 15 of arXiv:2109.05122), for all nonnegative rates with alpha > 0 and deltaI + mu > 0, all starts with A > 0 or I > 0 (only A > 0 if betaI = 0). Proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (UTC; commits 1efa156, e24d06d). Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133"
     relationship: independent
-    note: "Account 0thomas: the case of one city. Lean proof dated 15 December 2026 (German time), commit 51fa2e1 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+    note: "Account 0thomas: the case of one city. Assumptions: all rates nonnegative, alpha, deltaI + mu, gamma + mu, betaA + betaI and deltaA + deltaI + nu positive, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 51fa2e1 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989"
     relationship: independent
-    note: "Account bigdog69-lab: the case of one city. Lean proof dated 16 December 2026 (German time), commit 59e1e76 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
+    note: "Account bigdog69-lab: the case of one city. Assumptions: mu > 0, alpha > 0, all other rates nonnegative, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 59e1e76 in the author's fork, which states that it builds on pull request 769. Older than our work on it. Source text read on 23 December 2026, not compiled, not checked and not used here."
   - id: "https://github.com/facebookresearch/atlas-lean/pull/41738"
     relationship: independent
     note: "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups, on the published theorems only."
@@ -150,7 +151,7 @@ review:
     Reviewed by sessions that did not write the proofs, with reports in German under pruefungen/: the final theorem in the library
     (netzsatz-ohne-bedingungen-lean.md). That session also wrote its own statement with Mathlib only and derived it from the theorem. The paper proof
     was reviewed too (netz-kappa-gross.md). A further session read ChallengeNetworkSAIRS.lean, its translation, these texts and the check scripts
-    (pr-164.md) and asked for changes in the texts.
+    (pr-164.md) and asked for changes in the texts. The texts were changed again after that.
     No human mathematician and no model of another family has read anything of this entry.
 
 alignment:
@@ -170,6 +171,6 @@ alignment:
       lean: NetworkSAIRS.convergence
       module: ChallengeNetworkSAIRS
       status: proved
-      note: "For rates that differ between cities, without the two conditions of Theorem 15. The case gamma = 0 with equal rates is Theorem 14 of the source, not a new result."
+      note: "For rates that differ between cities, without the two conditions of Theorem 15. The case gamma = 0 with equal rates is Theorem 14 of the source. With one city it contains Conjecture 15 of arXiv:2109.05122."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."
