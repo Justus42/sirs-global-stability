@@ -1,0 +1,3 @@
+F V^-1 mit mu_j: True
+mit mu_i: False
+Personen: charpoly gleich True True
