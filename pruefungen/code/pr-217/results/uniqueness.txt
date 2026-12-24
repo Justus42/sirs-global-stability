@@ -48,3 +48,8 @@ B2500 (E3b) | univariate degree 8 | real roots: [-0.24588115, 0, 1.0000000, 6.16
     v = [109345., -1.08224e+6, 663483.]
     v = [3.67577, -578256., 1.40308e+6]
     equilibria with y > 0 everywhere: 1
+E1c | univariate degree 3 | real roots: [0, 1.0000000, 5.0885293]
+    v = [0, 0]
+    v = [1.00000, 1.00000]
+    v = [-31.9382, 5.08853]
+    equilibria with y > 0 everywhere: 1

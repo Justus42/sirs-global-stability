@@ -1,0 +1,8 @@
+== E1c
+   P admissible, irreducible: True | city sizes N = [0.5, 0.5] | balanced N_i P_ij = N_j P_ji: True | P symmetric: True
+   mean stay 1/m = [2500.0, 2500.0]  1/delta = 500
+   equilibrium of the full 3n equations: exact, all x, y, z > 0 | W = [[1.0184, 0.00025328], [52.087, 0.012954]]
+   R0 > 1 exact: R0 >= 1.049312; numerically R0 = 1.0518 | own R of each city W_ii/gamma = [1.0184, 0.013] all > 1: False
+   infection only at home: False | W_ii(1 - z*) = [0.9743, 0.01] (condition A: all >= 1)
+   share of new cases in a city that was infected in the city by its own people: [0.9739, 0.01]
+   eigenvalues with Re > 0 (exact Sturm count): 2 of 4 | rightmost 0.00054101 +- 0.00667274 i, root within 2.2e-17 (exact bound), disc in Re > 0: True
