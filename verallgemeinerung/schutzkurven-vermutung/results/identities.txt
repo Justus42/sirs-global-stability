@@ -1,0 +1,4 @@
+step 1 identity : 0 0
+step 2 R(m)=0   : 0   R' - (y-m)/(x^2 y) = 0
+step 3 (y l)''  : 0   tangent at m: 0
+step 3 slope    : 0

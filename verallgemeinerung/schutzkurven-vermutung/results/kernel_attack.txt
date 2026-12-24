@@ -1,0 +1,18 @@
+bound Re P^ >= -0.95: 40 runs, negative gap: 12
+  gap(1+kappa)/(Q kappa) -1.7324 seed 10 gap -6.527e-03 Q(y) 1.29 kappa 0.00292 period 182 tmax 245 hf 2.9e-14 min Re P^ on fine grid -1.14e+00
+  gap(1+kappa)/(Q kappa) -1.6652 seed 31 gap -4.594e-03 Q(y) 1.19 kappa 0.00232 period 193 tmax 192 hf 6.6e-16 min Re P^ on fine grid -1.12e+00
+  gap(1+kappa)/(Q kappa) -1.0915 seed 28 gap -3.610e-01 Q(y) 3.47 kappa 0.105 period 28.4 tmax 152 hf 8.0e-10 min Re P^ on fine grid -1.03e+00
+  gap(1+kappa)/(Q kappa) -0.9230 seed 4 gap -2.010e-02 Q(y) 1.14 kappa 0.0195 period 64.1 tmax 231 hf 1.3e-16 min Re P^ on fine grid -1.06e+00
+  gap(1+kappa)/(Q kappa) -0.8213 seed 27 gap -7.618e-03 Q(y) 0.969 kappa 0.00967 period 80.7 tmax 74.6 hf 7.5e-22 min Re P^ on fine grid -1.04e+00
+bound Re P^ >= -0.7: 40 runs, negative gap: 3
+  gap(1+kappa)/(Q kappa) -0.7342 seed 31 gap -2.406e-03 Q(y) 1.45 kappa 0.00226 period 194 tmax 192 hf 3.6e-15 min Re P^ on fine grid -8.61e-01
+  gap(1+kappa)/(Q kappa) -0.6214 seed 10 gap -3.183e-03 Q(y) 1.53 kappa 0.00337 period 155 tmax 245 hf 1.1e-14 min Re P^ on fine grid -7.76e-01
+  gap(1+kappa)/(Q kappa) -0.0142 seed 21 gap -4.903e-04 Q(y) 1.41 kappa 0.0251 period 52.3 tmax 109 hf 1.2e-18 min Re P^ on fine grid -7.23e-01
+  gap(1+kappa)/(Q kappa) 0.0322 seed 13 gap 2.441e-03 Q(y) 0.978 kappa 0.084 period 24.8 tmax 161 hf 9.0e-27 min Re P^ on fine grid -8.54e-01
+  gap(1+kappa)/(Q kappa) 0.0389 seed 7 gap 9.214e-04 Q(y) 1.19 kappa 0.0203 period 53.7 tmax 53.4 hf 4.4e-22 min Re P^ on fine grid -7.51e-01
+bound Re P^ >= 0.0: 40 runs, negative gap: 0
+  gap(1+kappa)/(Q kappa) 0.1811 seed 34 gap 7.854e-01 Q(y) 15.5 kappa 0.388 period 200 tmax 3.06 hf 6.2e-09 min Re P^ on fine grid 1.12e-13
+  gap(1+kappa)/(Q kappa) 0.1843 seed 29 gap 6.774e-01 Q(y) 15.8 kappa 0.303 period 200 tmax 3.78 hf 3.8e-09 min Re P^ on fine grid 1.39e-13
+  gap(1+kappa)/(Q kappa) 0.1846 seed 12 gap 7.922e-01 Q(y) 15.6 kappa 0.378 period 200 tmax 9.52 hf 6.4e-09 min Re P^ on fine grid 3.49e-13
+  gap(1+kappa)/(Q kappa) 0.1856 seed 32 gap 6.848e-01 Q(y) 15.9 kappa 0.303 period 200 tmax 6.27 hf 3.9e-09 min Re P^ on fine grid 2.30e-13
+  gap(1+kappa)/(Q kappa) 0.1867 seed 8 gap 7.952e-01 Q(y) 15.6 kappa 0.374 period 200 tmax 13.5 hf 6.5e-09 min Re P^ on fine grid 4.96e-13
