@@ -1,0 +1,12 @@
+960000 networks inside the hypotheses (0 without converged equilibrium dropped); smallest value of
+  beta(1-z*)/gamma = 1.000000 (A needs >= 1); slack in (b) = 0.9822 (needs >= 0)
+  y*/lower bound = 1.000000; upper bound/max y* = 1.000530; 1/(rho x*) = 1.000000 (all need >= 1)
+  table: rho 1.2: mu up to 0.0232, stay at least 43.06 immunity durations
+  table: rho 1.5: mu up to 0.0940, stay at least 10.64 immunity durations
+  table: rho 2: mu up to 0.2368, stay at least 4.22 immunity durations
+  table: rho 3: mu up to 0.5439, stay at least 1.84 immunity durations
+  table: rho 4: mu up to 0.8583, stay at least 1.17 immunity durations
+  table: rho 4.45: mu up to 1.0000, stay at least 1.00 immunity durations
+960000 networks inside the hypotheses (0 without converged equilibrium dropped); smallest value of
+  beta(1-z*)/gamma = 1.000000 (A needs >= 1); slack in (b) = 0.9821 (needs >= 0)
+  y*/lower bound = 1.000000; upper bound/max y* = 1.000297; 1/(rho x*) = 1.000000 (all need >= 1)

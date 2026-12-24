@@ -1,0 +1,16 @@
+== B3000
+   P admissible, irreducible: True | city sizes N = [0.71307, 0.28603, 0.0009] | balanced N_i P_ij = N_j P_ji: True | P symmetric: False
+   mean stay 1/m = [206.667, 43.008, 0.281]  1/delta = 3000
+   equilibrium of the full 3n equations: exact, all x, y, z > 0 | W = [[1.0152, 0.0, 0.0], [0.0, 0.019827, 0.0], [0.0, 0.0, 4.5676]]
+   R0 > 1 exact: R0 >= 1.011812; numerically R0 = 1.0118 | own R of each city W_ii/gamma = [1.0152, 0.0198, 4.5676] all > 1: False
+   infection only at home: True | W_ii(1 - z*) = [1.0034, 0.0196, 4.5149] (condition A: all >= 1)
+   share of new cases in a city that was infected in the city by its own people: [0.9985, 0.0192, 0.9909]
+   eigenvalues with Re > 0 (exact Sturm count): 2 of 6 | rightmost 0.00003522 +- 0.00279271 i, root within 3.0e-17 (exact bound), disc in Re > 0: True
+== B2500
+   P admissible, irreducible: True | city sizes N = [0.71486, 0.28394, 0.0012] | balanced N_i P_ij = N_j P_ji: True | P symmetric: False
+   mean stay 1/m = [172.289, 34.847, 0.3]  1/delta = 2500
+   equilibrium of the full 3n equations: exact, all x, y, z > 0 | W = [[1.0201, 0.0, 0.0], [0.0, 0.011031, 0.0], [0.0, 0.0, 4.3541]]
+   R0 > 1 exact: R0 >= 1.016115; numerically R0 = 1.0161 | own R of each city W_ii/gamma = [1.0201, 0.011, 4.3541] all > 1: False
+   infection only at home: True | W_ii(1 - z*) = [1.004, 0.0109, 4.2858] (condition A: all >= 1)
+   share of new cases in a city that was infected in the city by its own people: [0.9982, 0.0106, 0.9889]
+   eigenvalues with Re > 0 (exact Sturm count): 2 of 6 | rightmost 0.00001070 +- 0.00348730 i, root within 1.7e-17 (exact bound), disc in Re > 0: True

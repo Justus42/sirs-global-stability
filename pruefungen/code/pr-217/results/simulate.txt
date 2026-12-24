@@ -1,0 +1,12 @@
+E1b 1% off        R0 1.194 | t in [30000, 40000]: max y/y* [97.1911 46.0502] min y/y* ['3.67e-29', '4.13e-29'] | wave, period 1430.4
+E1b outbreak      R0 1.194 | t in [30000, 40000]: max y/y* [97.1911 46.0502] min y/y* ['3.67e-29', '4.13e-29'] | wave, period 1430.4
+E1b movement 20x  R0 2.138 | t in [30000, 40000]: max y/y* [4.1259 2.45  ] min y/y* ['4.13e+00', '2.45e+00'] | at rest or extinct
+E1b no movement   R0 1.139 | t in [30000, 40000]: max y/y* [4.9791 1.8368] min y/y* ['4.98e+00', '1.84e+00'] | at rest or extinct
+E2  1% off        R0 1.090 | t in [30000, 40000]: max y/y* [ 6.7903 10.0073  6.79  ] min y/y* ['3.38e-03', '2.02e-03', '3.38e-03'] | wave, period 556.1
+E2  outbreak      R0 1.090 | t in [30000, 40000]: max y/y* [ 6.7903 10.0073  6.79  ] min y/y* ['3.38e-03', '2.02e-03', '3.38e-03'] | wave, period 556.1
+E2  movement 20x  R0 0.992 | t in [30000, 40000]: max y/y* [0. 0. 0.] min y/y* ['7.12e-154', '4.34e-156', '4.96e-155'] | at rest or extinct
+E2  no movement   R0 2.172 | t in [30000, 40000]: max y/y* [0.     1.3137 0.6537] min y/y* ['6.71e-13', '1.31e+00', '6.54e-01'] | at rest or extinct
+E4  1% off        R0 1.481 | t in [30000, 40000]: max y/y* [3.0826 3.6081 3.0065] min y/y* ['1.63e-01', '1.24e-01', '1.65e-01'] | wave, period 176.8
+E4  outbreak      R0 1.481 | t in [30000, 40000]: max y/y* [3.0826 3.6081 3.0065] min y/y* ['1.63e-01', '1.24e-01', '1.65e-01'] | wave, period 176.8
+E4  movement 20x  R0 1.395 | t in [30000, 40000]: max y/y* [5.1042 0.1252 0.7408] min y/y* ['5.10e+00', '1.25e-01', '7.41e-01'] | at rest or extinct
+E4  no movement   R0 8.649 | t in [30000, 40000]: max y/y* [1.4006 0.4771 0.7669] min y/y* ['1.40e+00', '4.77e-01', '7.67e-01'] | at rest or extinct
