@@ -1,0 +1,3 @@
+control seed 1: 40 networks, horizon 1600, gamma T 76.4..270, smallest x 0.0e+00, lowest positive y 7e-70, all cities infected at the end False
+   largest / median distance from y* in windows: 4.3e+01/2.2e+01 4.3e+01/2.2e+01 4.3e+01/2.1e+01 4.3e+01/2.2e+01 | last window not below the first: 25 (their largest distance 4.3e+01)
+   distance from the slowly moving equilibrium (memory cut at t), largest/median, at 0.3 and 1.0 of the horizon: 1.9e+01/1.0e+00 1.3e+01/1.0e+00 | in the networks of the last count, at the end: 1.3e+01

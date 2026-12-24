@@ -1,0 +1,3 @@
+logconvex seed 2: 40 networks, horizon 1600, gamma T 0.1..57, smallest x 0.0e+00, lowest positive y 2e-16, all cities infected at the end True
+   largest / median distance from y* in windows: 2.5e-01/1.1e-02 1.7e-01/2.3e-03 1.5e-01/1.3e-03 1.3e-01/1.0e-03 | last window not below the first: 1 (their largest distance 4.9e-12)
+   distance from the slowly moving equilibrium (memory cut at t), largest/median, at 0.3 and 1.0 of the horizon: 3.2e-02/4.1e-04 4.5e-03/1.5e-05 | in the networks of the last count, at the end: 7.5e-15
