@@ -1,7 +1,7 @@
 # Netzsatz mit Todesfällen durch die Krankheit
 
 Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Berichtigt am 24.12.2026 (Liste in Abschnitt 13). Beweis von Hand, nicht in Lean. Von einer unabhängigen KI-Sitzung nachgeleitet und nachgerechnet (Bericht `pruefungen/netzsatz-todesfaelle.md`), von keinem Mathematiker geprüft. Neuheit: **unbekannt**, hier nicht gesucht.
-Vorgänger: **[R]** = `verallgemeinerung/impfung-netz-alle-raten/SATZ.md`, **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184, Abschnitt 4 dort, Prüfung in Pull Request 187).
+Vorgänger: **[R]** = `verallgemeinerung/impfung-netz-alle-raten/SATZ.md`, **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[N]** = `verallgemeinerung/impfung-netz/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Abschnitt 4 dort, Prüfung in Pull Request 187).
 
 ## 1. Antwort
 
@@ -19,7 +19,7 @@ Gefragt war: Läuft im Netz aus n Städten mit zwei ansteckenden Stadien, nachla
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Sterberate ohne Krankheit, d_a, d_y und η zusätzliche Sterberaten im ersten Stadium, im zweiten und bei Immunen.
 
-**Offen:** (1) Todesfälle, wenn (B) verletzt ist. (2) Impfung und zusätzliche Todesfälle bei Immunen in derselben Stadt.
+**Hier offen:** (1) Todesfälle, wenn (B) verletzt ist. Das ist inzwischen zum größten Teil erledigt, durch die weitere Bedingung **(D)** in `verallgemeinerung/todesfaelle-netz-schnelle-genesung/SATZ.md` (Pull Request 195, Status behauptet). (2) Impfung und zusätzliche Todesfälle bei Immunen in derselben Stadt. Alle Bedingungen zusammen stehen in `verallgemeinerung/todesfaelle-netz-gesamt/SATZ.md`.
 
 **Was die Idee ist.** Erstens lässt sich jede Stadt so umrechnen, dass alle Todesfälle in einer einzigen Zahl ψ stecken, der Wahrscheinlichkeit, nach einer Ansteckung an der Krankheit zu sterben, statt wieder empfänglich zu werden (Abschnitt 3).
 Zweitens macht eine Umskalierung aus einer Hilfsfunktion U für die Stadt ohne Todesfälle eine für die Stadt mit Todesfällen (Abschnitt 5). Drittens ist die Ungleichung, die dann bleibt, in der natürlichen Sterberate μ linear, sodass man nur die Enden prüfen muss.
@@ -524,7 +524,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 
 ## 11. Was offen bleibt
 
-1. **Todesfälle, wenn (B) verletzt ist**, also im Wesentlichen schnellere Genesung im ersten Stadium zusammen mit Todesfällen. Benutzt wird κ̂ ≤ γ̂ in Lemma 1. Ein Gegenbeispiel ist nicht bekannt. Siehe `versuche/todesfaelle-netz-schnelle-erste-genesung.md`.
+1. **Todesfälle, wenn (B) verletzt ist**, also im Wesentlichen schnellere Genesung im ersten Stadium zusammen mit Todesfällen. Dieser Text benutzt κ̂ ≤ γ̂ in Lemma 1. **Nicht mehr offen** ist das für γ > 0, wenn ν = 0 ist, und ebenso, wenn η = 0 und κ(δ − γ − d_y) ≤ αγ ist: Das ist Bedingung (D) in `verallgemeinerung/todesfaelle-netz-schnelle-genesung/SATZ.md` (Pull Request 195, behauptet). Offen bleiben, jeweils nur für δ > 0, der Fall γ = 0, und ν > 0 mit η = 0, wenn auch diese Ungleichung verletzt ist. Ein Gegenbeispiel ist nicht bekannt. Siehe auch `versuche/todesfaelle-netz-schnelle-erste-genesung.md`.
 2. **ν > 0 und η > 0 in derselben Stadt.** Dann hat (2) ein weiteres Glied. Eine frühere Fassung dieser Funktion war dort bei sehr starker Impfung verletzt.
 3. Modelle mit Ansteckung nach Anteilen. Dafür gibt es Gegenbeispiele oder andere Bedingungen, siehe [E].
 4. Mehr als zwei Stadien, mehr als eine Immunstufe.
@@ -532,7 +532,7 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 ## 12. Schwache Stellen
 
 1. **Kein Mathematiker hat den Beweis gelesen**, nur eine weitere KI-Sitzung. Am heikelsten: Lemma 3 (die Umskalierung), der Schluss „linear in μ, also genügen die Enden“ samt (9), 8a Fall 3 und Fall 5 und 7d (ii).
-2. Der Satz stützt sich für (A) auf [R] und [K] und für Eindeutigkeit, lokale Stabilität und R0 ≤ 1 auf [E]. [E] ist noch nicht auf `main`, und die dort zuletzt ergänzten Textstellen sind noch nicht nachgelesen.
+2. Der Satz stützt sich für (A) auf [R] und [K] und für Eindeutigkeit, lokale Stabilität und R0 ≤ 1 auf [E]. [E] ist ebenfalls „behauptet“.
 3. In `network.py` ist V' nur für Städte mit (B) und (C) gerechnet. Netze mit Städten nach (A) sind nur simuliert.
 
 ## 13. Berichtigungen
@@ -544,3 +544,4 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa zwei Minute
 - **Abschnitt 8:** ζ = 1 erwähnt, zwei gerundete Tabellenwerte berichtigt.
 - **Abschnitt 2, R0 ≤ 1:** Städte mit δ = 0 ergänzt. Kopf und Abschnitt 12: Hinweis auf die Prüfung.
 - **Abschnitte 2, 2b (neu) und 9, Punkte 1, 3, 4 und 6:** Geschlossene Städte (Λ = μ = 0) sind jetzt zugelassen, auch neben Städten mit Todesfällen, nach einem Hinweis des Lesers der Lean-Aussage. Außerdem genügt außerhalb von (B) γ + μ > 0 statt γ > 0. Vom selben Prüfer nachgelesen (Bericht, Abschnitt 8), danach nur noch X_i für geschlossene Städte bei R0 dazugeschrieben und z_i > 0 in Abschnitt 9 auf Städte nach (B) beschränkt.
+- **Kopf, Abschnitte 1, 11 und 12:** Verweis auf Bedingung (D) und auf den Gesamttext, veraltete Angabe zu [E] entfernt. An Satz und Beweis ist nichts geändert.

@@ -1,0 +1,6 @@
+1. other networks, R0 < 1: 14 networks, 0 with a start that ends elsewhere, largest distance 2.4e-11
+1. other networks, R0 > 1: 17 networks, 0 with a start that ends elsewhere, largest distance 4.5e-12
+1. with a (D) city and p > 0, R0 < 1: 39 networks, 0 with a start that ends elsewhere, largest distance 1.0e-10
+1. with a (D) city and p > 0, R0 > 1: 50 networks, 0 with a start that ends elsewhere, largest distance 8.4e-11
+2. 4000 networks with arbitrary rates: L' >= lam L violated 0, L' = sum u F (R0 x - x0) violated 0
+   control, growth rate 5 % too large: violated 1307 (must be > 0)
