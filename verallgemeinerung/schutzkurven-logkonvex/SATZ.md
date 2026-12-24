@@ -1,6 +1,6 @@
 # Schutzkurven mit nie steigendem Verlustrisiko: Beweis für jedes Netz
 
-24.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von keiner anderen Sitzung gelesen. Kurzfassung: `BERICHT.md`.
+24.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Stand der Gegenlese: `pruefungen/`. Kurzfassung: `BERICHT.md`.
 [S] = `../schutzkurven-vermutung/SATZ.md`. Dieser Text ersetzt dort die Skizze „Zusatz D“ und enthält [S] Satz A als Sonderfall.
 
 **Herkunft.** Den Weg hat Dot (ein anderes KI-Modell) vorgeschlagen, übermittelt von Justus: Mao und Tian, Lemma 2.1, für die Darstellung von 1/P̂ und ein Paley-Wiener-Argument für unendlich viel Gedächtnis. Dots eigene Beweisskizze lag mir nicht vor. Die Ausführung hier ist von mir. Paley-Wiener wird nur im letzten Schritt gebraucht (7).
@@ -19,7 +19,7 @@ W ≥ 0 irreduzibel, γ_i > 0, R0 = Spektralradius von diag(γ)^(−1)W > 1. P_i
 
 Log-konvex heißt: Das Risiko −P'/P, den Schutz gerade jetzt zu verlieren, steigt nie mit der Zeit seit der Genesung. Erlaubt sind ein Sprung bei 0 (P(0+) = c < 1, ein Anteil 1−c ist sofort wieder empfänglich) und ein senkrechter Abfall bei 0 (P'(0+) = −∞).
 
-**Zugelassene Starts (Z).** x_i(0), y_i(0) ≥ 0, y(0) ≠ 0. A_i ist stetig, nicht wachsend, A_i(0) = 1 − x_i(0) − y_i(0), und **A_i(t) → 0**. Das gilt von selbst, wenn die anfangs Immunen vor Zeiten a ≥ 0 genesen sind, verteilt nach einem Maß ζ_i, und derselben Kurve folgen: A_i(t) = ∫ P_i(t+a)/P_i(a) ζ_i(da) → 0 nach majorisierter Konvergenz. Ausgeschlossen sind nur Menschen, die von Anfang an lebenslang geschützt sind.
+**Zugelassene Starts (Z).** x_i(0), y_i(0) ≥ 0, y(0) ≠ 0. A_i ist stetig, nicht wachsend, A_i(0) = 1 − x_i(0) − y_i(0), und **A_i(t) → 0**. Das gilt von selbst, wenn die anfangs Immunen vor Zeiten a > 0 genesen sind, verteilt nach einem Maß ζ_i, und derselben Kurve folgen: A_i(t) = ∫ P_i(t+a)/P_i(a) ζ_i(da) ist stetig (P_i ist auf (0,∞) stetig) und geht nach majorisierter Konvergenz gegen 0. Wer genau zur Zeit 0 genesen ist, verliert bei P_i(0+) < 1 den Schutz mit Wahrscheinlichkeit 1 − P_i(0+) sofort. Dieser Teil zählt gleich zu x_i(0). Ausgeschlossen sind nur Menschen, die von Anfang an lebenslang geschützt sind.
 
 **Satz.** Unter (K) und R0 > 1 gibt es genau ein endemisches Gleichgewicht (x*, y*) mit y* > 0. Jeder zugelassene Start läuft dagegen: y(t) → y*, x(t) → x*.
 
@@ -74,7 +74,7 @@ Ersetze zunächst in der Gleichung für y das x durch max(x,0). Dann bleibt y �
 A_i(t) + γ_i ∫_0^t P_i(u) y_i(t−u) du ≤ A_i(t) + γ_i T_i e^{γ_i ℓ} y_i(t) + γ_i ∫_ℓ^∞ P_i .
 ```
 
-Zu ε > 0 wähle erst ℓ groß, dann t groß und y_i(t) klein: Dann ist x_i(t) ≥ 1−ε. Der Rest wie in [S] 3: Wähle ε so, dass ((1−ε)W − diag γ)φ = sφ mit s > 0, φ > 0. Für w = min_i y_i/φ_i gilt w' ≥ s w, solange w ≤ w0 und t ≥ t0. Also ist **lim inf y_i(t) ≥ η > 0** für alle i, mit einem festen η.
+Zu ε > 0 wähle erst ℓ groß, dann t groß und y_i(t) klein: Dann ist x_i(t) ≥ 1−ε. Der Rest wie in [S] 3: Wähle ε so, dass ((1−ε)W − diag γ)p = sp mit s > 0 und einem Vektor p > 0. Für w = min_i y_i/p_i gilt w' ≥ s w, solange w ≤ w0 und t ≥ t0. Also ist **lim inf y_i(t) ≥ η > 0** für alle i, mit einem festen η.
 
 ## 4. Kompaktheit: vollständige Verläufe statt endlich vieler Größen
 
@@ -149,7 +149,7 @@ Davon gibt es genau eines ([S] 5, die Gleichung hängt nur von T_i ab). Existenz
 
 Für endlich viele Größen folgte der Schluss aus Eigenwerten. Mit unendlichem Gedächtnis muss man auch das Abklingen der Vorgeschichte abschätzen. Hier wird Paley-Wiener gebraucht.
 
-**Satz (Paley-Wiener, Matrixfassung).** *Ist k ∈ L¹([0,∞), ℂ^{n×n}) und det(I − k̂(λ)) ≠ 0 für alle Re λ ≥ 0, dann hat v = g + k∗v die Lösung v = g + ϱ∗g mit einem ϱ ∈ L¹.* Fundstelle: als Theorem C.2 in Coti Zelati, Ertzbischoff, Gérard-Varet, [arXiv 2512.17649](https://arxiv.org/abs/2512.17649) (dort mit K = −k und für g ∈ L¹). ϱ hängt nur von k ab, also gilt die Formel für jedes lokal beschränkte g, weil bis zur Zeit t nur g auf [0,t] eingeht. Der Satz steht auch im Buch von Gripenberg, Londen, Staffans (1990), das ich nicht gelesen habe.
+**Satz (Paley-Wiener, Matrixfassung).** *Ist k ∈ L¹([0,∞), ℂ^{n×n}) und det(I − k̂(λ)) ≠ 0 für alle Re λ ≥ 0, dann liegt die Resolvente ϱ von k in L¹. Für jedes lokal integrierbare g ist v = g + ϱ∗g die einzige lokal integrierbare Lösung von v = g + k∗v.* Fundstelle: Coti Zelati, Ertzbischoff, Gérard-Varet, [arXiv 2512.17649](https://arxiv.org/abs/2512.17649), dort mit K = −k und Resolvente −ϱ. Theorem C.2 gibt die Integrierbarkeit, Theorem C.1 die Lösungsformel für lokal integrierbares g. Beide stehen dort **ohne Beweis**, übernommen aus dem Buch von Gripenberg, Londen, Staffans (1990), das ich nicht gelesen habe.
 
 **Störung.** Weil y* ∈ Ω liegt, gibt es zu jedem δ > 0 und ℓ > 0 beliebig große t0 mit |y − y*| ≤ δ auf [t0−ℓ, t0]. Setze v = y − y*. Für t ≥ t0 ist
 
@@ -195,7 +195,7 @@ C0 hängt nicht von t0 ab.
 | Lemma 2.1 | (K), nach Umskalieren mit P(0+) | Mao, Tian, im Quelltext gelesen, Beweis nachvollzogen |
 | Bernstein-Funktionen: Darstellung, Grenzwerte, e^{−sφ} vollständig monoton | φ = 1/P̂ | Schilling, Song, Vondraček, *Bernstein Functions* (2012), Thm. 3.2 und Cor. 3.9 laut Mao und Tian, nicht selbst gelesen. Lehrbuchwissen |
 | Satz von Bernstein | r̂ vollständig monoton | ebenda, Lehrbuchwissen |
-| Paley-Wiener | k ∈ L¹, det Δ ≠ 0 | arXiv 2512.17649, Theorem C.2, nur die Aussage gelesen |
+| Paley-Wiener | k ∈ L¹, det Δ ≠ 0 | arXiv 2512.17649, Theoreme C.1 und C.2, dort ohne Beweis aus dem Buch von Gripenberg, Londen, Staffans |
 | Arzelà-Ascoli, Krylov-Bogoljubow, Perron-Frobenius | Lipschitz-Schranke, Ω kompakt, W irreduzibel | Lehrbuchwissen, nicht nachgeschlagen |
 
 ## 10. Angriff (Gleitkomma, nur Hinweis)
@@ -208,12 +208,12 @@ Vor dem Ausschreiben des Beweises begonnen, `run_all.sh` erzeugt `results/` neu.
 | `../schutzkurven-vermutung/stationary.py` | Gilt 5.1 für zufällige periodische Verläufe? | aus der vorigen Runde: 4.000 Verläufe mit stückweise konstantem, nie steigendem Risiko, nie verletzt | `chain3_control.py` dort |
 | `delay_networks.py` | Schwingen Netze mit solchen Kurven? Simulation mit echter Verzögerung, je drei Städte, γT von 0,1 bis rund 2.600, y(0) von 10⁻¹³ bis 0,04, Verläufe mit Tälern bis unter 10⁻⁸⁰ | 1.000 Netze mit 4 Stücken und 600 Netze mit 12 Stücken nahe exp(−(t/s)^q), 0,25 < q < 0,9: alle eingependelt (letzter Zehntelabschnitt schwankt um höchstens 2·10⁻⁶ relativ) | erst sicherer Schutz, dann festes Risiko: 40 von 40 schwingen weiter |
 
-In kürzeren Läufen (Zeit 5.000 statt 25.000) waren 44 von 1.900 Netzen noch nicht ganz ruhig, die Schwankung nahm aber überall ab. Solche Kurven klingen langsam ab, das passt zu 7 („Tempo“).
+**Grenzen dieser Läufe:** `delay_networks.py` misst nur, ob die Schwankung aufhört, nicht den Abstand zu y*. Kein Lauf startet mit infektionsfreien Städten, und keine Kurve hat einen Sprung bei 0.
 
 ## 11. Offen und schwache Stellen, für den Prüfer
 
 1. **Gleichung (3)** und ihr Grenzübergang S → ∞, besonders bei unendlicher Masse von μ nahe 0.
-2. **7:** Paley-Wiener ist nur als Zitat geprüft. Die Übertragung von g ∈ L¹ auf beschränktes g steht oben in einem Satz.
+2. **7:** Paley-Wiener ist nur als Zitat geprüft, auch die Quelle beweist es nicht.
 3. **3:** Anfangsphase mit x_i(0) = 0 und nur anfangs Immunen in einer Stadt.
 4. **Offen bleibt** die Vermutung für Kurven mit Re P̂ ≥ 0, für die 1/P̂ keine Bernstein-Funktion ist, etwa zwei Stufen mit anderen gemischt. Zwei Stufen allein erledigt `../immunstufen/SATZ.md`, Satz 1.
 5. **Neuheit:** nicht belegt. Eine erneute Suche über alphaXiv nach SIRS-Netzen mit log-konvexer oder allgemeiner Schutzdauer fand keinen solchen Satz. Für eine Stadt ist das Kriterium von Stech und Williams (1981) bekannt, das Original ist weiter nicht zugänglich.
