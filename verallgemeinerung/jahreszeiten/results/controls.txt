@@ -1,0 +1,19 @@
+1. Katriel 2013 (arXiv 1307.5050, Fig. 1): SIR, R0 = 19.97, 2 weeks, births 4 % a year
+   expected: 0.1 yearly; 0.21, 0.3, 0.45 two years; 0.6 four years; 0.7 chaotic
+   eps=0.1: periods found (0 = none up to 24) {1: 24}, Lyapunov exponent -0.401 a year
+   eps=0.21: periods found (0 = none up to 24) {2: 24}, Lyapunov exponent -0.125 a year
+   eps=0.3: periods found (0 = none up to 24) {2: 24}, Lyapunov exponent -0.482 a year
+   eps=0.45: periods found (0 = none up to 24) {2: 24}, Lyapunov exponent -0.133 a year
+   eps=0.6: periods found (0 = none up to 24) {4: 24}, Lyapunov exponent -0.524 a year
+   eps=0.68: periods found (0 = none up to 24) {4: 24}, Lyapunov exponent -0.103 a year
+   eps=0.7: periods found (0 = none up to 24) {4: 24}, Lyapunov exponent -0.047 a year
+   eps=0.72: periods found (0 = none up to 24) {4: 24}, Lyapunov exponent -0.001 a year
+   eps=0.75: periods found (0 = none up to 24) {8: 24}, Lyapunov exponent -0.346 a year
+   chaos further up: largest Lyapunov exponent for eps = 0.76 ... 1.00, step 0.02
+   -0.08 -0.01 +0.09 +0.12 +0.17 +0.18 +0.20 +0.24 +0.25 +0.27 +0.30 +0.33 +0.32
+2. No season (eps = 0): every start must reach the equilibrium
+   200 random parameter sets, 4 starts each: 0 failures
+3. RK4 against DOP853 (scipy, tolerance 1e-11, in log y), 40 random cases, 20 years
+   largest difference in log y or z: 1.9e-03
+4. Network kernel with one city against the fast kernel, and two equal cities
+   largest difference 9.5e-15
