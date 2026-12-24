@@ -18,7 +18,7 @@ Zeichen: [V] Volltext, [T] Teile, [A] nur Abstract oder Suchauszug, [E] eigene, 
 6. **Welche Aussage wäre erreichbar?** Für ganz schwache Schwankung: genau ein Jahresrhythmus, der alle Starts anzieht, für das ganze Netz. Der Weg ist ein bekanntes Rezept.
    Wie schwach „schwach“ sein muss, sagt der Satz nicht, und bei grippeähnlichen Raten sind es laut Rechnung höchstens 1 bis 5 %.
 
-**Empfehlung: Nein** zu einem vollen Beweis oder einem Lean-Bau. Der erreichbare Satz ist richtig, aber absehbar, und deckt gerade die interessanten Krankheiten nicht ab. Nützlich ist die Einsicht selbst: Vor einer Aussage „die Welle kommt jedes Jahr“ sollte man T0 ausrechnen.
+**Empfehlung: Nein** zu einem vollen Beweis oder einem Lean-Bau. Der erreichbare Satz stimmt vermutlich, ist aber absehbar und deckt gerade die interessanten Krankheiten nicht ab. Nützlich ist die Einsicht selbst: Vor einer Aussage „die Welle kommt jedes Jahr“ sollte man T0 ausrechnen.
 
 ![Jahreszeiten](results/jahreszeiten.png)
 
