@@ -15,6 +15,7 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Suche in fremden Lean-Repos am Nachmittag des 24.12.2026 wiederholt: der ganze Satz nicht gefunden, zwei weitere Beweise zu Ross-Macdonald (wzwzwz9394, Bakeas) ergänzt.
 - [x] Die vier geänderten Stellen im Abstract (Zeitraum, vier Beweise, Zusatz zu Ross-Macdonald, „we do not prove“ statt „open“) von Justus freigegeben (24.12.2026, Stand e6ac501).
 - [x] Gegenbeispiel für Impfung nach der Geburt mit zusätzlich sterbenden Immunen (`verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, 7b und 7c, Pull Request 219) im Abstract, in den Texten und im Kommentar der Challenge genannt, ebenso der Satz zu Lean im letzten Absatz angepasst. Von einer anderen Sitzung gelesen, von Justus freigegeben (24.12.2026, Stand e0fdb1d vor dem Umsetzen auf `main`).
+- [x] Gegenbeispiel als vierter Satz aufgenommen (`not_every_solution_converges`, Grundlage `lean/SIRS/FatalNetwork/Counterexample/`, Pull Request 232, geprüft in 234). Ersetzt den Hinweis auf den informellen Beweis. Von einer anderen Sitzung gelesen, Wortlaut von Justus freigegeben (24.12.2026, Stand 6db7b54).
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
 - [x] Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Danach keine Änderung mehr ohne neue Freigabe.
 

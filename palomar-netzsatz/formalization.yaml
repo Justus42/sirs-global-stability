@@ -15,7 +15,7 @@ project:
     (C) lifelong immunity.
     Solutions starting without anyone who can still infect others always converge to the infection-free state, which is then unstable. If R0 <= 1, there is no equilibrium with infection. The infection-free state is Lyapunov stable and every solution converges to it; both are unproved if in some city the susceptible are vaccinated, the immune have additional deaths and immunity fades.
 
-    So under these conditions waves that do not die down cannot occur; damped waves are not excluded. For R0 > 1, we do not prove stability if a city satisfies none of (A)-(C). If the susceptible of such cities are vaccinated and the immune have additional deaths, not every solution need converge: an informal proof by an AI model, not in Lean, shows that networks with a periodic solution exist, at unrealistic rates; a numerical example with 600 cities is floating-point only. If no such city has both this vaccination and these deaths, we know of no counterexample.
+    So under these conditions waves that do not die down cannot occur; damped waves are not excluded. For R0 > 1, we do not prove stability if a city satisfies none of (A)-(C). The conditions cannot simply be dropped: we also prove that there is a network in which some solution with infection never converges (the rates in our example are unrealistic). There, every city outside (A)-(C) has vaccination of the susceptible and additional deaths among the immune. For networks in which no city outside (A)-(C) has both, we know of no counterexample.
 
     Without additional deaths, for the rates allowed above, the result contains the theorems of the source on extinction, the number of equilibria and global stability (its printed R0 differs from ours in one index), and the case it leaves open, different recovery rates in the two stages with fading immunity.
 
@@ -23,7 +23,7 @@ project:
 
     In limited searches up to 24 December 2026 we found no proof of the full result. Older papers, not read in full, may overlap: Fan et al. (2018) and Thieme (1983) if the first stage is not infectious; Essak and Boukanjime (2023) and Lu and Lu (2017, 2018) for one city. The Lean repository sntntHb, unchecked by us, states local stability without our conditions for one city with deaths only in the second stage.
 
-    An AI model wrote statements, proofs and texts. Lean accepts the proofs, except the informal one, without sorry, with standard axioms only. No mathematician has read them or checked that the statements match this text.
+    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has read them or checked that the statements match this text.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -182,9 +182,9 @@ related_formalizations:
 
 status:
   scope: >-
-    The three theorems of ChallengeNetworkSAIRS.lean. Existence, the number of equilibria and the instability of the state without infection for R0 > 1 need no condition on the cities; stability and convergence for R0 > 1 need Rates.Covered in every city; stability of the state without infection and convergence to it for R0 <= 1 need nu = 0 or mR = 0 or gamma = 0 in every city. Not included: a proof or a counterexample for cities that are not Covered (deltaI = 0; or nu > 0 and mR > 0; or nu > 0 and both inequalities violated; each with additional deaths and gamma > 0), infection by the fraction of infected people in a changing population, alpha = 0 or gamma + mu (1 - p) = 0 in a city, networks that are not irreducible, travel, rates that change with time, chance, speed of convergence. The count of 0
+    The four theorems of ChallengeNetworkSAIRS.lean. Existence, the number of equilibria and the instability of the state without infection for R0 > 1 need no condition on the cities; stability and convergence for R0 > 1 need Rates.Covered in every city; stability of the state without infection and convergence to it for R0 <= 1 need nu = 0 or mR = 0 or gamma = 0 in every city. The fourth theorem gives one network with R0 > 1 and a solution with infection that converges to no state; every city there that is not Covered has gamma > 0, nu > 0 and mR > 0. Its rates are unrealistic, and it says nothing about how many starts behave like this. Not included: for which other networks stability or convergence holds if some city is not Covered (deltaI = 0; or nu > 0 and mR > 0; or nu > 0 and both inequalities violated; each with additional deaths and gamma > 0), infection by the fraction of infected people in a changing population, alpha = 0 or gamma + mu (1 - p) = 0 in a city, networks that are not irreducible, travel, rates that change with time, chance, speed of convergence. The count of 0
     below refers to the proofs, that is, to SolutionNetworkSAIRS.lean and the modules of the library SIRS that it imports. ChallengeNetworkSAIRS.lean
-    contains three deliberate gaps, one for each statement, as the format requires.
+    contains four deliberate gaps, one for each statement, as the format requires.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -228,11 +228,12 @@ review:
     false; the reviewer proved both in Lean. No error was found in the statement or the proof in Lean. The reviewer compared samples of the intermediate steps with the
     written proof, not every line, and did not check the written proof itself.
     Second review, 24 December 2026 (pruefungen/netzsatz-eintrag-fassung-2.md, in German): no error in the definitions and statements of ChallengeNetworkSAIRS.lean; the Lean comparator accepted the solution with three kernels; the reviewer
-    copied the two statements of other authors on networks from their originals again and derived them. Four errors in the texts were found and corrected.
+    copied the two statements of other authors on networks from their originals again and derived them. Errors in the texts were found and corrected.
     It did not review the main proof in the library, the proofs of others or the simulations.
-    Gemini, 24 December 2026: comments on the title and the abstract of this version, not on the Lean files or the proofs. It asked for clearer wording on the units, on cities without births, on what is
+    Counterexample, 24 December 2026 (pruefungen/pr-232.md, in German), by a session that took no part in writing it: the library theorem behind not_every_solution_converges was built from a clean clone, its new files were re-checked with leanchecker, and its statement was written out without the definitions of the author and derived. No error was found in the statement or the proof in Lean. The estimates in the middle of the proof were only skimmed.
+    Gemini, 24 December 2026: comments on the title and the abstract of this version before the fourth theorem was added, not on the Lean files or the proofs. It asked for clearer wording on the units, on cities without births, on what is
     unproved for R0 <= 1, on which contained results are derived in Lean, and on what no mathematician has checked. The abstract was changed after that, and Gemini has not read the changed wording.
-    ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
+    ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version before the fourth theorem was added, and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
     It asked for two clarifications, on the solutions that start with nobody who can still infect others and on the rates at which the second stage is left. Both agree with the statement in Lean and were made.
     Gemini and ChatGPT (Dot) had also read the earlier version without deaths from the disease. Those readings do not cover the present statements.
 
@@ -254,5 +255,10 @@ alignment:
       module: ChallengeNetworkSAIRS
       status: proved
       note: "For rates that differ between cities, without the two conditions of Theorem 15, and with additional deaths if every city is Covered. The case gamma = 0 with equal rates is Theorem 14 of the source. The part on starts with nobody who can still infect others is an addition. With one city it contains Conjecture 15 of arXiv:2109.05122."
+    - source: "Not in the source. The conditions on the cities cannot simply be dropped"
+      lean: NetworkSAIRS.not_every_solution_converges
+      module: ChallengeNetworkSAIRS
+      status: proved
+      note: "A network with R0 > 1 and a solution with infection that converges to no state. The statement does not name the rates; the network behind it has 400 cities and rates that no disease has. It uses an approximate wave of a simpler limit model, with error bounds checked by Lean, that is also behind SIRS.not_every_solution_settles in lean/Challenge.lean."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

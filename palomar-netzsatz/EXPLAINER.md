@@ -51,7 +51,7 @@ If the first stage lasts on average at least as long as the second, the first in
 
 **What is not proved here.** Only cities in which people die from additional causes and immunity fades. There, stability and convergence for *R₀ > 1* are not proved in three cases:
 nobody recovers from the second stage; the susceptible are vaccinated and the immune die from additional causes; the susceptible are vaccinated and both inequalities fail (then the first stage and immunity are
-both shorter on average than the second stage). In the second case not every solution need converge. An informal proof by an AI model, not in Lean, shows that there are networks of 400 cities with a periodic solution; it uses extreme rates and does not name them. For one set of rates, with 600 cities, such a wave was computed, in floating-point arithmetic only; in these computations small disturbances of the wave grow. We know of no disease with such rates (see [the proof and the example](../verallgemeinerung/todesfaelle-netz-luecken/SATZ.md), Section 7, in German). If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. Also not proved is that the infection always dies out for *R₀ ≤ 1* if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
+both shorter on average than the second stage). In the second case not every solution need converge: `not_every_solution_converges` proves that there is a network with *R₀ > 1* in which some solution with infection converges to no state at all. In every city there that does not satisfy the condition, immunity fades, the susceptible are vaccinated and the immune die from additional causes. So the condition cannot simply be dropped. The network behind it has 400 cities and rates that no disease has, and the theorem does not say how many starts behave in this way. If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. Also not proved is that the infection always dies out for *R₀ ≤ 1* if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
 
 **What this means in the model.** If every city satisfies the condition, every solution converges to an equilibrium, so waves that do not die down cannot occur. With constant rates, fading immunity, vaccination, infections between
 cities and, under the condition, deaths cannot by themselves keep waves going forever. Waves that do not die down need something outside this model, its assumptions or the condition. Candidates
@@ -149,15 +149,19 @@ Vaccination of the newborn is removed by a change of variables.
 The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts together. A detailed account in German is in
 `verallgemeinerung/netzsatz-todesfaelle-lean/BEWEIS.md`.
 
+The network in which a solution never converges is in `lean/SIRS/FatalNetwork/Counterexample/`. For extreme rates its cities closely follow a simpler limit model in which a wave runs around a ring forever.
+An approximate wave of the limit model, with error bounds that Lean checks, is in `lean/SIRS/Unordered/Counterexample/`; the new part derives from it a solution of the full model that never converges. A detailed account in German is in
+`verallgemeinerung/todesfaelle-gegenbeispiel-lean/BEWEIS.md`.
+
 ## How to check it
 
-[`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean) contains the definitions and the three statements and needs only Mathlib.
+[`ChallengeNetworkSAIRS.lean`](../lean/ChallengeNetworkSAIRS.lean) contains the definitions and the four statements and needs only Mathlib.
 [`SolutionNetworkSAIRS.lean`](../lean/SolutionNetworkSAIRS.lean) repeats them, translates them to the library `SIRS` and proves them.
 `lean/scripts/check.sh` compares the two files and checks the axioms.
 
 ## Where the theorem stops
 
-- Not proved here: the cases named above, three for *R₀ > 1* and one for *R₀ ≤ 1*.
+- Not proved here: the cases named above, three for *R₀ > 1* and one for *R₀ ≤ 1*. In one of the three, convergence fails for some networks.
 - Not contained: cities where nobody ever becomes susceptible again and nobody is born susceptible; cities where nobody reaches the second stage, or nobody leaves it by recovery or natural death; networks in which
   an infection cannot get from every city to every other city.
 - The model leaves out the seasons, ageing and moving from one group to another, new variants, changing behaviour, and chance. Infection depends on the number of infected people. If it depends on their share of a shrinking population, the statement can fail: computations in this repository show lasting waves for extreme rates (not proved). Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
@@ -172,11 +176,11 @@ The main work was done by an AI model.
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the Lyapunov functions, the proofs on paper and in Lean, the literature
   search, the reviews and the texts.
 - **Claude Opus 5.6** in a separate chat: a short version of the abstract, on which the present one is based.
-- **Two further sessions of Claude Opus 5.6**, which took no part in the writing: one reviewed the main theorem in the library
-  ([report](../pruefungen/pr-196.md), in German), the other the statements of this entry, their translation to the library, the comparison files and these texts
+- **Three further sessions of Claude Opus 5.6**, which took no part in the writing: one reviewed the main theorem in the library
+  ([report](../pruefungen/pr-196.md), in German), one the network in which a solution never converges ([report](../pruefungen/pr-232.md), in German), the third the statements of this entry, their translation to the library, the comparison files and these texts
   ([report](../pruefungen/netzsatz-eintrag-fassung-2.md), in German).
-- **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths. The wording was changed after that. It read nothing else.
-- **ChatGPT (Dot)** (OpenAI, model version not verified): for this version, a reading of the title and the abstract, compared with the statement of the main theorem in the library, without running Lean. For the earlier version without deaths, a reading of the three statements, their translation to the library, the way the cases of the proof are put
+- **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths, both before the fourth theorem was added. The wording was changed after that. It read nothing else.
+- **ChatGPT (Dot)** (OpenAI, model version not verified): for this version, before the fourth theorem was added, a reading of the title and the abstract, compared with the statement of the main theorem in the library, without running Lean. For the earlier version without deaths, a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
   Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came

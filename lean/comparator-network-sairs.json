@@ -4,7 +4,8 @@
   "theorem_names": [
     "NetworkSAIRS.solutions",
     "NetworkSAIRS.extinction",
-    "NetworkSAIRS.convergence"
+    "NetworkSAIRS.convergence",
+    "NetworkSAIRS.not_every_solution_converges"
   ],
   "definition_names": [],
   "permitted_axioms": [
