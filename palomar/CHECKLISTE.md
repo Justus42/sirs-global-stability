@@ -6,7 +6,7 @@ Dazu kommt als zehnter Satz `not_every_solution_settles` (Gegenbeispiel ohne Bed
 **Noch nicht einreichen.** Alle zehn Sätze sind in Lean bewiesen und von anderen Sitzungen desselben Modells geprüft. Den neuen Satz hat auch ChatGPT (Dot) geprüft, ohne Lean-Lauf. Was fehlt, steht unter „Offen“.
 Eine Ersatzfassung mit neun Sätzen und einem bloßen Hinweis auf das Gegenbeispiel ist der Commit `913ab45` in der Geschichte dieses Zweigs.
 
-**Reihenfolge seit dem 24.12.2026 (Entscheidung von Justus):** Der Eintrag zu Vermutung 15 für eine Stadt ist zurückgezogen und wird nicht neu eingereicht. An seine Stelle tritt der Netzsatz (`palomar-netzsatz/`). Er wird zuerst eingereicht, danach dieser Eintrag. Der früher eingefrorene Commit `f152cfa` gilt nicht mehr.
+**Stand 24.12.2026 (Entscheidung von Justus):** Der Eintrag zu Vermutung 15 für eine Stadt ist zurückgezogen und wird nicht neu eingereicht. An seine Stelle tritt der Netzsatz (`palomar-netzsatz/`). Welcher der beiden zuerst eingereicht wird, entscheidet Justus. Der früher eingefrorene Commit `f152cfa` gilt nicht mehr.
 48, 54, 62 und 71 sind auf `main`. Prüfberichte: `pr-034`, `pr-037`, `pr-048`, `pr-054`, `pr-062`, `pr-071` und für diese Fassung `pr-036`.
 
 Gelesen an der Quelle: [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/c5f30d3/CONTRIBUTING.md) in der Fassung vom 22.12.2026.
@@ -137,7 +137,8 @@ Offen:
 - [x] Eine andere Sitzung hat den Unterschied von `e7f6a3d` zu `eaec0f5` gelesen, bestanden. Danach ist nur ein Satz der KURZFASSUNG nach ihrem Vorschlag geändert und diese Liste ergänzt.
 - [x] Justus hat am 23.12.2026 ein kürzeres Abstract geschickt, geschrieben vom Begleitchat (Claude Opus 5.6). Es ist übernommen, mit drei von Justus freigegebenen Korrekturen. Was dort wegfällt (Tang, Teng und Abdurahman 2017, Scarabel u. a. 2025, Li u. a. 2026, die genauen Voraussetzungen der Stufenmodelle), steht weiter unter `sources` in `formalization.yaml` oder in `Challenge.lean`.
 - [x] Eine andere Sitzung hat jeden Satz des neuen Abstracts gegen `Challenge.lean` gelesen. Ihre drei Befunde sind die genannten Korrekturen.
-- [ ] Der Netzsatz ist auf `main` und eingereicht. Diese Texte verweisen auf `palomar-netzsatz/`, sie dürfen also erst danach gemergt werden.
+- [ ] Die Pull Requests 164 (Netzsatz) und 183 (Suche in Lean-Repos) sind auf `main`. Diese Texte verweisen auf ihre Dateien, sie dürfen also erst danach gemergt werden.
+- [ ] Justus hat die Reihenfolge der beiden Einträge festgelegt.
 - [x] Öffentliche Repos sind nach früheren Lean-Beweisen durchsucht (`literatur/2026-12-24_lean-repos.md`), der Neuheitssatz ist angepasst.
 - [ ] Justus hat die Änderung im letzten Absatz des Abstracts freigegeben (24.12.2026).
 - [ ] Kurz vor dem Einreichen ist die Suche in den Lean-Repos wiederholt, denn sie wachsen täglich.

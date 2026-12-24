@@ -101,13 +101,13 @@ that every solution with an infection converges to it.
 
 **Without a condition, not every solution does.** The theorem `not_every_solution_settles` says: there is a network with positive death
 rates, without vaccination and saturation (*ν = 0*, *g(y) = y*) and with *R₀ > 1*, in which some solution with an infection approaches no state at all.
-In the proof this is a wave that runs forever round a ring of 400 cities. Four points limit the result:
+In the proof this is a wave that runs forever round a ring of 400 cities. Five points limit the result:
 
 - It refutes the assertion that *every* start with an infection converges. Whether *almost every* such start converges remains open. The proof gives one precisely chosen
   solution. It does not show that the wave is stable, or that starts near it also fail to converge.
 - Computations suggest that not even almost every start converges. This is not proved. In a ring of 600 cities with *R₀* about 59 a wave was found that is stable:
   after small disturbances the solution returns to it. A second session confirmed this with other programs. The rates are still far from any real disease, and
-  only starts close to the wave are drawn to it: after large disturbances most solutions ended at the equilibrium, and so did all starts chosen without knowing the wave. See the [report](../verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md) (German).
+  in the computed runs only starts close to the wave were drawn to it: after large disturbances most solutions ended at the equilibrium, and so did all starts chosen without knowing the wave. See the [report](../verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md) (German).
   In a milder example with 800 cities and *R₀* about 30, computed numerically without a proof, the wave is unstable: after a disturbance all computed runs ended at the equilibrium.
 - The rates in the proof are extreme. In half of the cities susceptible people die about 5·10⁶⁴ times as fast as the others, at the endemic equilibrium these
   cities are about 5·10³² times as large as without the infection, and *R₀* is about 5·10¹⁴. No real disease is like that.
@@ -320,13 +320,13 @@ could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by ti
   read these three. They may contain parts of the results.
 
 **Lean proofs by others.** A limited search of public Lean repositories, which ended on 24 December 2026, found no Lean proof of our theorems for
-networks. It did find the following. We read the source text, but did not compile or check these proofs and did not use them. The dates are those of the commits (UTC).
+networks. It did find the following. We read the statements and parts of the source text, but did not compile or check these proofs and did not use them. The dates are those of the commits (UTC).
 
 | Account | Date | What it treats | How it relates to this entry |
 |---|---|---|---|
 | CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)) | 16 December 2026, proof on paper 15 December | two infection stages with vaccination, one city, *R₀ > 1* | covers `threshold_two_stages` for one city and *R₀ > 1* |
-| 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) | 15 December 2026 | the same, for starts in the interior; builds on 769 | the same, for those starts |
-| bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)) | 15 December 2026 | the same, with births and for starts in the interior; builds on 769 | the same, for those rates and starts |
+| 0thomas (proof: commit [51fa2e1](https://github.com/0thomas/left-to-solve-biology/commit/51fa2e1), statement: [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) | 15 December 2026 | the same, for starts in the interior; builds on 769 | the same, for those starts |
+| bigdog69-lab (proof: commit [59e1e76](https://github.com/bigdog69-lab/left-to-solve-biology/commit/59e1e76), statement: [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)) | 15 December 2026 | the same, with births and for starts in the interior; builds on 769 | the same, for those rates and starts |
 | bigdog69-lab ([a679fb5](https://github.com/bigdog69-lab/left-to-solve-biology/tree/a679fb5669446dd307d0e0d156aaabdb03e373df)) | 16 December 2026 | malaria: humans with waning immunity and mosquitoes, *R₀ > 1* | not contained, since mosquitoes do not recover |
 | akiezun ([58530](https://github.com/facebookresearch/atlas-lean/pull/58530)) | 18 December 2026 | several groups with lifelong immunity (Guo, Li and Shuai 2006), *R₀ > 1* | not contained, since immunity is lost in all our models |
 | sntntHb ([repository](https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4)) | 17 December 2026 | one city, three *infection* stages: a numerical example violates the Hurwitz criterion | related to `three_stages_unstable`, which is about three *immune* stages |
