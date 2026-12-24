@@ -54,4 +54,7 @@ if __name__ == '__main__':
     a, b, c, e = Q(22, 10**4), Q(3, 10**3), Q(31, 10**4), Q(6)
     example('E3: 3 cities in a line, balanced traffic, infection only at home, delta = 1/10000',
             [[-a, a, Q(0)], [b, -b-c, c], [Q(0), e, -e]], Q(1, 10**4), [Q(26, 10**8), Q(9, 10**8), Q(201, 10**7)], I(3))
+    N, F1, F2 = [Q(715, 1000), Q(284, 1000), Q(12, 10**4)], Q(415, 10**5), Q(4, 1000)      # found by the reviewer (pruefungen/pr-217.md)
+    example('E3b: as E3 with delta = 1/2500, city sizes proportional to 0.715 : 0.284 : 0.0012',
+            [[-F1/N[0], F1/N[0], Q(0)], [F1/N[1], -(F1+F2)/N[1], F2/N[1]], [Q(0), F2/N[2], -F2/N[2]]], Q(1, 2500), [Q(76, 10**7), Q(242, 10**8), Q(167, 10**6)], I(3))
     example('control: ring of E2, equal prevalence in all cities', ring([Q(1, 48), Q(1), Q(1, 156)]), Q(1, 500), [Q(1, 1000)]*3, I(3))
