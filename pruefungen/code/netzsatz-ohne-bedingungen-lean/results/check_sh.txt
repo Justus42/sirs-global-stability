@@ -1,0 +1,36 @@
+# check.sh verify
+SIRS.VaccinatedNetwork.GeneralExample: 14 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.GeneralMain: 3 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.GeneralStatement: 1 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.Kernel: 18 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.KernelOne: 13 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.KernelTwo: 36 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.RestCert: 10 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.VaccinatedNetwork.RestCity: 33 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+kernel accepts SIRS.VaccinatedNetwork.GeneralExample
+kernel accepts SIRS.VaccinatedNetwork.GeneralMain
+kernel accepts SIRS.VaccinatedNetwork.GeneralStatement
+kernel accepts SIRS.VaccinatedNetwork.Kernel
+kernel accepts SIRS.VaccinatedNetwork.KernelOne
+kernel accepts SIRS.VaccinatedNetwork.KernelTwo
+kernel accepts SIRS.VaccinatedNetwork.RestCert
+kernel accepts SIRS.VaccinatedNetwork.RestCity
+kernel accepts: 239 modules
+controls rejected: 76
+ALL CHECKS PASSED
+
+# check.sh compare
+ok, accepted: the admissible pair
+ok, rejected: s/^  rfl/  sorry/ (error: Illegal axiom detected: 'sorryAx')
+ok, rejected: s/^theorem main : 1 + 1 = two/theorem main : 2 = two/ (error: Challenge and solution theorem statement do not match: 'main')
+ok, rejected: s/^def two : Nat := 2/def two : Nat := 1 + 1/ (error: Const does not match between challenge and target 'two')
+ok, rejected: s/^@/import Extra.HiddenAxiom\n\n@/; s/^  rfl/  exact absurd Controls.byHiddenAxiom (by decide)/ (error: Illegal axiom detected: '_private.Extra.HiddenAxiom.0.secret')
+ok, rejected: s/^@/import Extra.CycleBack\n\n@/; s/^  rfl/  exact Controls.cycle.elim/ (con-ron kernel rejected the solution)
+con-ron kernel accepts the solution
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+COMPARISON PASSED
+con-ron kernel accepts the solution
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+COMPARISON OF THE SECOND ENTRY PASSED

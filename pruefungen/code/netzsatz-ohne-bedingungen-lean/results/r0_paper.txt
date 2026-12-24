@@ -1,0 +1,6 @@
+gamma=0.1 mu=[0.01 1.  ]  F V^-1 1.7512  repo 1.7512  paper 0.4235  growth rate +0.1050
+gamma=0.1 mu=[1.   0.01]  F V^-1 0.4235  repo 0.4235  paper 1.7512  growth rate -0.0594
+gamma=0.1 mu=[0.3 0.3]  F V^-1 0.9042  repo 0.9042  paper 0.9042  growth rate -0.0479
+gamma=0.0 mu=[0.01 1.  ]  F V^-1 2.4094  repo 2.4094  paper 0.5835  growth rate +0.2192
+gamma=0.0 mu=[1.   0.01]  F V^-1 0.5835  repo 0.5835  paper 2.4094  growth rate -0.0586
+gamma=0.0 mu=[0.3 0.3]  F V^-1 1.1265  repo 1.1265  paper 1.1265  growth rate +0.0640

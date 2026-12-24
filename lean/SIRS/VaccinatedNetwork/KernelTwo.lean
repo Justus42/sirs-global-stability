@@ -69,7 +69,7 @@ theorem log_254 : 0.9318 ≤ log 2.54 := by
   norm_num at h1 h2 h3 h4 ⊢
   linarith
 
-/-- The closest estimate of the whole proof: the difference gets as small as `0.0082`. -/
+/-- The closest estimate of the whole proof: the difference gets as small as `0.0081`. -/
 theorem Y_lt_log {z : ℝ} (hz : 0 < z) (hz1 : z ≤ 1) : (1 - log z / 2) ^ 2 * z < log (2 + z) := by
   rcases le_total 0.72 z with h0 | h0
   · refine (Y_le_one hz hz1).trans_lt ?_
