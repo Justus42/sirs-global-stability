@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdio>
+#include <cstdlib>
 #include <map>
 #include <set>
 struct Par { double R, g, d, eps, nu = 0, mu = 0; };
@@ -59,7 +60,9 @@ void flow(const Par& p, double* s, int years, Stat* st = nullptr) {
                 double q = 0;
                 for (int j = 0; j < 7; j++) q += E[j] * k[j][l];
                 double sc = l < 2 ? 1.0 : std::max(1.0, std::fabs(s[l])) * 100;
-                err = std::max(err, std::fabs(hh * q) / (TOL() * sc));
+                double v = std::fabs(hh * q) / (TOL() * sc);
+                if (!(v < 1e300)) { err = INFINITY; break; }   // std::max alone would swallow NaN
+                err = std::max(err, v);
             }
             if (!(err < 1e300)) { h = hh / 10; continue; }
             if (err <= 1) {
@@ -129,6 +132,7 @@ inline Res settle(const Par& p, double u, double x, int tmax, int K = 48) {
             return r;
         }
     }
+    if (!(std::fabs(s[0]) < 1e300 && std::fabs(s[1]) < 1e300)) { std::fprintf(stderr, "run broke down\n"); std::exit(1); }
     Res r; r.k = 0; Stat t; double q[2] = {s[0], s[1]}; flow<2>(p, q, 200, &t);
     r.u = s[0]; r.x = s[1]; r.top = t.top; r.low = t.low; r.mean = t.sum / 200; r.m = NAN; r.years = done;
     return r;

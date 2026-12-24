@@ -17,5 +17,5 @@ Katriel 2013: SIR, 2 weeks, births 4 %, b = 20 g
   eps 0.60: period 4 x16  Lyapunov -0.523
   eps 0.70: period 4 x16  Lyapunov -0.047
   eps 0.75: period 8 x16  Lyapunov -0.345
-  eps 0.80: period 0 x16  Lyapunov 0.094
-  eps 0.90: period 0 x16  Lyapunov 0.235
+  eps 0.80: period 0 x16  Lyapunov 0.093
+  eps 0.90: period 0 x16  Lyapunov 0.233

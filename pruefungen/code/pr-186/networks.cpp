@@ -4,15 +4,17 @@
 struct Net { int m; bool two = false; double R[5], g[5], d[5], ph[5] = {0}, W[5][5], eps; double al = 0, ka = 0, ga = 0; };
 static int dim(const Net& n) { return n.m * (n.two ? 3 : 2); }
 static void f(const Net& n, double t, const double* s, double* o) {
-    int m = n.m; double y[5];
-    for (int i = 0; i < m; i++) y[i] = std::exp(s[i]) + (n.two ? std::exp(s[2 * m + i]) : 0);
+    int m = n.m; double y[5], top = s[0];   // y in units of exp(top): only ratios matter below, and exp(s) alone would underflow in deep troughs
+    for (int i = 0; i < m; i++) { top = std::max(top, s[i]); if (n.two) top = std::max(top, s[2 * m + i]); }
+    double unit = std::exp(top);
+    for (int i = 0; i < m; i++) y[i] = std::exp(s[i] - top) + (n.two ? std::exp(s[2 * m + i] - top) : 0);
     for (int i = 0; i < m; i++) {
         double q = 0; for (int j = 0; j < m; j++) q += n.W[i][j] * y[j];
         q *= n.R[i] * n.g[i] * (1 + n.eps * std::cos(2 * M_PI * (t - n.ph[i])));
         double x = s[m + i];
         if (!n.two) o[i] = x * q / y[i] - n.g[i];
-        else { double a = std::exp(s[i]); o[i] = x * q / a - n.al - n.ka; o[2 * m + i] = n.al * a / (y[i] - a) - n.ga; }
-        o[m + i] = n.d[i] * (1 - x - y[i]) - x * q;
+        else { double a = std::exp(s[i] - top); o[i] = x * q / a - n.al - n.ka; o[2 * m + i] = n.al * a / (y[i] - a) - n.ga; }
+        o[m + i] = n.d[i] * (1 - x - y[i] * unit) - x * q * unit;
     }
 }
 static void yearn(const Net& n, double* s, double tol, double& h) {
@@ -22,15 +24,16 @@ static void yearn(const Net& n, double* s, double tol, double& h) {
     int N = dim(n); double k[7][15], w[15], t = 0; f(n, 0, s, k[0]);
     while (t < 1) { bool end = false; double hh = std::min(h, 0.02); if (t + hh >= 1 - 1e-13) { hh = 1 - t; end = true; }
         for (int i = 1; i < 7; i++) { for (int l = 0; l < N; l++) { double q = 0; for (int j = 0; j < i; j++) q += A[i][j] * k[j][l]; w[l] = s[l] + hh * q; } f(n, t + C[i] * hh, w, k[i]); }
-        double err = 0; for (int l = 0; l < N; l++) { double q = 0; for (int j = 0; j < 7; j++) q += E[j] * k[j][l]; err = std::max(err, std::fabs(hh * q) / tol); }
-        if (!(err < 1e300)) { h = hh / 10; continue; }
+        double err = 0; for (int l = 0; l < N; l++) { double q = 0; for (int j = 0; j < 7; j++) q += E[j] * k[j][l]; double v = std::fabs(hh * q) / tol; if (!(v < 1e300)) { err = INFINITY; break; } err = std::max(err, v); }   // std::max alone would swallow NaN
+        if (!(err < 1e300)) { h = hh / 10; if (h < 1e-15) { s[0] = NAN; return; } continue; }
         if (err <= 1) { for (int l = 0; l < N; l++) { s[l] = w[l]; k[0][l] = k[6][l]; } t = end ? 1 : t + hh; }
         if (!end || err > 1) h = hh * std::min(5., std::max(.2, .9 * std::pow(std::max(err, 1e-10), -.2))); }
 }
 // smallest period k <= 48; settled when successive repeats agree to 1e-6, at the end 1e-4
+// returns -1 for a run that broke down (never counted as a rhythm)
 static int run(const Net& n, double* s, int T, double tol = 1e-9) {
     int N = dim(n), K = 48; std::vector<std::vector<double>> H; double h = 1e-4;
-    for (int t = 0; t < T; t++) { yearn(n, s, tol, h); H.emplace_back(s, s + N);
+    for (int t = 0; t < T; t++) { yearn(n, s, tol, h); for (int l = 0; l < N; l++) if (!(std::fabs(s[l]) < 1e300)) return -1; H.emplace_back(s, s + N);
         if ((t + 1) % 150 == 0 || t == T - 1) for (int k = 1; k <= K; k++) { double w = 0; int L = H.size();
             for (int i = L - 2 * k; i < L && w < 1e-3; i++) for (int l = 0; l < N; l++) w = std::max(w, std::fabs(H[i][l] - H[i - k][l]));
             if (w < (t == T - 1 ? 1e-4 : 1e-6)) {   // a fading swing around a shorter rhythm must not count as a k-year rhythm
