@@ -32,3 +32,5 @@ public import SIRS.VaccinatedNetwork.ThresholdExample
 public import SIRS.VaccinatedNetwork.CoveredExample
 public import SIRS.VaccinatedNetwork.PermanentExample
 public import SIRS.VaccinatedNetwork.GeneralExample
+public import SIRS.FatalNetwork.Example
+public import SIRS.FatalNetwork.SpecialCase
