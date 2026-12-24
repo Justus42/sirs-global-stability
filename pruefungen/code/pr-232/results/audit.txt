@@ -1,0 +1,15 @@
+audit exit 0 modules 242
+SIRS.FatalNetwork.Counterexample.Difference: 51 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.FastSlow: 115 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Final: 2 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Main: 4 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Network: 97 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Newton: 31 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Reduced: 47 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Remainder: 52 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Shadow: 18 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Statement: 1 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.Counterexample.Step: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+FORBIDDEN AXIOM: Controls.byAxiom depends on Controls.assumed
+FORBIDDEN AXIOM: Controls.bySorry depends on sorryAx
+FORBIDDEN AXIOM: Controls.byNativeDecide depends on _private.Controls.NativeDecide.0.Controls.byNativeDecide._native.native_decide.ax_1_1

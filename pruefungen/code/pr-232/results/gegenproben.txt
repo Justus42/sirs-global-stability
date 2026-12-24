@@ -1,0 +1,11 @@
+rate-vaccination-K3: Network FAILS: Network.lean:220:2: error: unsolved goals
+law-with-conditions: Final FAILS: Final.lean:35:41: error: Invalid projection: Projections cannot be used on functions, and
+statement-no-deaths-of-immune: Statement ok; Network ok; Main FAILS: Main.lean:75:32: error: Application type mismatch: The argument
+unchanged: Statement ok; Reduced ok; Network ok; Main ok; Final ok;
+unchanged: 'SIRS.FatalNetwork.Counterexample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+unchanged: 'SIRS.FatalNetwork.Counterexample.not_thresholdLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+statement-vaccinated-newborn: Statement ok; Network ok; Main FAILS: Main.lean:74:101: error: Application type mismatch: The argument
+rate-no-deaths-of-immune: Network FAILS: Network.lean:192:92: error: failed to prove strict positivity, but it would be possible to prove non
+sorry: Reduced ok; Network ok; Main ok; Final ok;
+sorry: 'SIRS.FatalNetwork.Counterexample.counterexample' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+sorry: 'SIRS.FatalNetwork.Counterexample.not_thresholdLaw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

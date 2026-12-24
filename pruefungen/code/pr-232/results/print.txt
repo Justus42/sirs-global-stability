@@ -1,0 +1,21 @@
+'SIRS.FatalNetwork.Counterexample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.FatalNetwork.Counterexample.not_thresholdLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.FatalNetwork.Counterexample.counterexample : SIRS.FatalNetwork.CounterexampleStatement
+SIRS.FatalNetwork.Counterexample.not_thresholdLaw : ¬∀ (n : ℕ) (P : SIRS.FatalNetwork.Params (Fin n)),
+    P.Valid → SIRS.ThresholdLaw P.field P.admissible P.infected P.diseaseFree P.R0
+def SIRS.FatalNetwork.CounterexampleStatement : Prop :=
+∃ n P,
+  P.Valid ∧
+    1 < P.R0 ∧
+      (∀ (i : Fin n), 0 < P.μ i ∧ P.p i = 0 ∧ P.dA i = 0 ∧ P.dY i = 0 ∧ 0 < P.γ i ∧ P.κ i = P.γ i) ∧
+        P.WA = P.WI ∧
+          (∀ (i : Fin n), 0 < P.δ i ∧ 0 < P.ν i ∧ 0 < P.dZ i ∨ P.δ i = 0 ∧ P.ν i = 0 ∧ P.dZ i = 0) ∧
+            ∃ u,
+              SIRS.Solves P.field u ∧
+                u 0 ∈ P.admissible ∧
+                  u 0 ∈ P.infected ∧ ∀ (e : SIRS.FatalNetwork.State (Fin n)), ¬Filter.Tendsto u Filter.atTop (nhds e)
+def SIRS.FatalNetwork.FatalTheorem : Prop :=
+∀ (n : ℕ) (P : SIRS.FatalNetwork.Params (Fin n)),
+  P.Valid →
+    (∀ (i : Fin n), P.CondA i ∨ P.CondB i ∨ P.CondC i) →
+      SIRS.ThresholdLaw P.field P.admissible P.infected P.diseaseFree P.R0
