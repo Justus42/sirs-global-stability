@@ -89,19 +89,20 @@ known (Hethcote 1976; Stech and Williams 1981, doi 10.1007/BF00275827).
 can arise from three stages of immunity on has been known since Hethcote, Stech and van den Driessche (1981,
 doi 10.1137/0140001). The theorem here is a formal proof for one concrete choice of the rates.
 
-For several cities ("groups" in the literature) we know proofs only under additional conditions. Those that
-allow different death rates and whose hypotheses we know let the susceptible die at most as fast as the
-others. Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with several
-groups, diffusion, nonlinear incidence and temporary immunity. According to the abstract, the endemic steady
-state is globally asymptotically stable when `1 < R0`; the abstract states no further condition. We could
-not obtain the full text and do not know the exact hypotheses. The paper may therefore anticipate
-`threshold` and `threshold_any_deaths`, in whole or in part. The stability in `threshold_any_deaths` may be
-contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we could not read. For one city and a special case of two stages of
-infection (`κ = 0`), global stability is stated by Nyamoradi, Allali and Ahmad (2026, doi
-10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection proportional to `x * y`, and
-convergence is taken over from a paper on a different model. For one city and `1 < R0`, formal proofs published by
-others, dated 15 and 16 December 2026, cover `threshold_two_stages`. They are listed in `formalization.yaml`; we
-have not checked them. A limited search of open repositories found no formal proof of the network theorems here.
+For several cities ("groups" in the literature) we know proofs only under additional conditions. The convergence
+theorems for temporary immunity that allow different death rates and whose hypotheses we know let the susceptible die
+at most as fast as the others. Luo, Zhang, Teng and Zheng (2021, doi 10.1016/j.matcom.2020.11.002) study a model with
+several groups, a latent stage, diffusion and nonlinear incidence. For `1 < R0` their global stability theorem assumes
+permanent immunity, which all theorems here exclude. With temporary immunity they state extinction for `R0 ≤ 1`, if
+the susceptible die at most as fast as the others and all classes diffuse equally fast, and existence of an
+equilibrium with infection for `1 < R0`. For a latent period with births this covers part of `threshold_two_stages`.
+The stability in `threshold_any_deaths` may be contained in Thieme (1985, Lect. Notes Biomath. 57, 185-189), which we
+could not read. For one city and a special case of two stages of infection (`κ = 0`), global stability is stated by
+Nyamoradi, Allali and Ahmad (2026, doi 10.22034/cmde.2025.64267.2901). Their printed hypotheses do not cover infection
+proportional to `x * y`, and convergence is taken over from a paper on a different model. For one city and `1 < R0`,
+formal proofs published by others, dated 15 and 16 December 2026, cover `threshold_two_stages`. They are listed in
+`formalization.yaml`; we have not checked them. A limited search of open repositories found no formal proof of the
+network theorems here.
 
 **Relatives of `not_every_solution_settles`.** That a stable equilibrium can coexist with lasting oscillations
 is known: Scarabel, Coldwell and Cassidy (arXiv:2511.09196) show it numerically for one population, where
