@@ -1,0 +1,5 @@
+steep seed 1: 40 networks, largest gamma*T 29.6 to 282, lowest y 1e-17; swing > 1e-3 in the last tenth: 19, of these not shrinking: 16; the others: swing <= 2.0e-05, distance from equilibrium <= 8.2e-04
+   network 0: 3 cities, R0 2.97, gamma*T 205, swings [0.8618 0.8618 0.8618]
+   network 1: 1 cities, R0 2.59, gamma*T 92, swings [0.9987 0.9987 0.9987]
+   network 2: 1 cities, R0 2.18, gamma*T 41, swings [0.9877 0.9877 0.9877]
+   network 5: 5 cities, R0 1.96, gamma*T 137, swings [0.9978 0.9978 0.9978]

@@ -1,0 +1,1 @@
+states seed 1: 500 networks, largest gamma*T 1.0 to 398, lowest y 2e-69; swing > 1e-3 in the last tenth: 0, of these not shrinking: 0; the others: swing <= 6.7e-04, distance from equilibrium <= 7.9e-05
