@@ -14,7 +14,9 @@ project:
     R_i' = deltaA_i A_i + deltaI_i I_i + nu_i S_i - (gamma_i + mu_i) R_i.
     All rates may differ between cities. We assume that no rate is negative, that alpha_i, deltaI_i + mu_i and gamma_i + mu_i are positive, and that betaA + betaI is irreducible, that is, an infection can get from every city to every city. There is no further condition on the rates. The basic reproduction number R0 is the spectral radius of the next-generation matrix, whose entries say how many infections in city i one infected person of city j causes over both stages; it takes vaccination into account.
 
-    If R0 <= 1, the infection dies out from every start. If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution that starts with somebody who can still infect others converges to it. The state without infection is then not stable. Nothing is said about how long this takes, and waves may come before.
+    If R0 <= 1, the infection dies out from every start. If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution that starts with somebody who can still infect others converges to it. All other solutions converge to the state without infection, which is then not stable.
+
+    So in this model every solution converges to an equilibrium: with constant rates, fading immunity, vaccination and infections between cities cannot by themselves keep waves going forever. Waves that do not die down need something the model leaves out; candidates are seasons, new variants, changing behaviour, chance, or immunity that lasts about equally long for almost everybody. Waves that die down are not excluded, and nothing is said about how long that takes.
 
     What was known: for alpha, deltaA, deltaI and gamma equal in all cities, the source proves extinction for R0 < 1 (Theorem 5) and without vaccination for R0 = 1 (Theorem 6), exactly one equilibrium with infection for R0 > 1 (Theorem 9), its global stability for lifelong immunity (Theorem 14), and its global stability for deltaA = deltaI if nu_i < deltaI and (mu_i + nu_i) S_i* >= gamma R_i* in every city, where the star marks the equilibrium (Theorem 15). It leaves different recovery rates with fading immunity as an open problem, which the result here covers.
 
@@ -141,7 +143,7 @@ fidelity:
     Rates use the symbols of the source, but alpha, deltaA, deltaI and gamma may differ between cities; the source keeps them equal. Only betaA + betaI
     has to be irreducible; the source asks this of both matrices and positive diagonals. Here gamma + mu > 0 is required, so lifelong immunity needs births.
     R0 is the spectral radius of the next-generation matrix, see the remark on the printed formula under sources. Convergence is stated for all starts with
-    somebody who can still infect others, and stability in epsilon-delta form for admissible starts. For R0 > 1 the source starts in the interior.
+    somebody who can still infect others, the other starts are treated separately, and stability is stated in epsilon-delta form for admissible starts. For R0 > 1 the source starts in the interior.
 
 review:
   status: "agent-reviewed"
@@ -171,6 +173,6 @@ alignment:
       lean: NetworkSAIRS.convergence
       module: ChallengeNetworkSAIRS
       status: proved
-      note: "For rates that differ between cities, without the two conditions of Theorem 15. The case gamma = 0 with equal rates is Theorem 14 of the source. With one city it contains Conjecture 15 of arXiv:2109.05122."
+      note: "For rates that differ between cities, without the two conditions of Theorem 15. The case gamma = 0 with equal rates is Theorem 14 of the source. The part on starts with nobody who can still infect others is an addition. With one city it contains Conjecture 15 of arXiv:2109.05122."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

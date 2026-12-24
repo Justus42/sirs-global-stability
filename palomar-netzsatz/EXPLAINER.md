@@ -19,7 +19,13 @@ the number of people whom one infected person infects.
 
 - **If *R₀ ≤ 1*, the infection dies out** from every start.
 - **If *R₀ > 1*, it settles.** There is exactly one equilibrium with infection. It is stable, and every solution that starts with somebody who
-  can still infect others converges to it.
+  can still infect others converges to it. All other solutions converge to the state without infection.
+
+**What this means in the model.** Every solution converges to an equilibrium. With constant rates, fading immunity, vaccination and infections between
+cities cannot by themselves keep waves going forever. Waves that do not die down need something the model leaves out. Candidates are seasons, new
+variants, changing behaviour, chance, or immunity that lasts about equally long for almost everybody (for
+the last, see Hethcote, Stech and van den Driessche 1981). The theorem does not say which of them is at
+work in a real epidemic, and it does not exclude waves that die down.
 
 **What is assumed:** no rate is negative; *α*, *δ_I + μ* and *γ + μ* are positive in every city; and an infection can get from every city to every city,
 directly or through others. All rates may differ between cities. Nothing else is asked of them. In particular, immunity may last for life
@@ -117,4 +123,5 @@ No model of another family has read anything of this entry.
 - H. R. Thieme. *Global asymptotic stability in epidemic models.* [Lecture Notes in Mathematics 1017 (1983), 608–615](https://doi.org/10.1007/BFb0103284). Known to us only from a review.
 - Somnic, Gasparyan, Rao. *Stability analysis of a multistage compartmental model of infection.* [J. Biol. Dyn. 20 (2026), 2728357](https://doi.org/10.1080/17513758.2026.2728357). Abstract only.
 - Avram, Adenane, Halanay, Horvath, Khong. [arXiv:2605.24629](https://arxiv.org/abs/2605.24629), 2026. General bilinear epidemic models; for *R₀ > 1* one class of susceptible people without return from immunity.
+- H. W. Hethcote, H. W. Stech, P. van den Driessche. *Nonlinear oscillations in epidemic models.* [SIAM J. Appl. Math. 40 (1981), 1–9](https://doi.org/10.1137/0140001). Not read, as reported by others.
 - B. S. Goh. *Global stability in many-species systems.* [American Naturalist 111 (1977), 135–143](https://doi.org/10.1086/283144).

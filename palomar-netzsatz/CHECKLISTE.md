@@ -33,7 +33,8 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] 165, 174 und 175 sind auf `main`.
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
 - [ ] Der Satz „we found no theorem“ samt Suchdatum ist vorläufig, eine genauere Suche läuft.
-- [ ] Änderungen seit 36086e5 liest eine andere Sitzung.
+- [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
+- [ ] Änderungen seit 36086e5 liest eine andere Sitzung, auch die geänderte Aussage `convergence`.
 - [ ] Einreichen: nur Justus. Nach seiner Entscheidung vom 24.12.2026 **vor** Eintrag 1. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
@@ -47,7 +48,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 | Theoreme 9, 14, 15, zweiter Teil von Theorem 4 | `convergence`: R0 > 1 | allgemeiner (Raten je Stadt, keine Bedingung an das Gleichgewicht), für γ + μ > 0 |
 | Theorem 10: örtliche Stabilität unter anderen Bedingungen | in `convergence` enthalten, soweit unsere Voraussetzungen gelten | allgemeiner |
 | offene Frage: β_A ≠ β_I, δ_A ≠ δ_I | `convergence` | enthalten |
-| Starts bei R0 > 1 im Inneren (Theoreme 5 und 6: ganz Γ) | alle Starts, bei denen noch jemand andere anstecken kann | allgemeiner |
+| Starts bei R0 > 1 im Inneren (Theoreme 5 und 6: ganz Γ) | alle Starts in Γ̄: wo noch jemand andere anstecken kann (`Attracts`), und die übrigen (`Fades`, genau die Verneinung) | allgemeiner |
 
 **R0 im Original [unsere Lesart, in Pull Request 174 von einer zweiten Sitzung nachgerechnet, von keinem Menschen]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j.
 
@@ -58,7 +59,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 | Voraussetzungen | jede Stadt erreicht jede in einem oder mehreren Schritten | `IsIrreducible` von β_A + β_I, dasselbe |
 | Verlauf | stetig für t ≥ 0, Ableitung nur für t > 0 | Ableitung für t ≥ 0, bei 0 einseitig. Dort formal etwas schwächer verlangt, gleichwertig, weil die rechten Seiten stetig sind |
 | R0 | Eigenwerte der 2n×2n-Matrix F V⁻¹ | Spektralradius der n×n-Matrix der nächsten Generation. Dass beides dieselbe Schwelle gibt, ist dort in Lean bewiesen |
-| R0 ≤ 1, R0 > 1 | `dies_out`, `settles` | `extinction`, `convergence`, derselbe Inhalt. Hier zusätzlich S < S₀ und R > 0, falls in der Stadt jemand immun wird |
+| R0 ≤ 1, R0 > 1 | `dies_out`, `settles` | `extinction`, `convergence`, derselbe Inhalt. Hier zusätzlich die Starts ohne Ansteckungsfähige, S < S₀ und R > 0, falls in der Stadt jemand immun wird |
 | Vermutung 15 | eigener Satz | in `convergence` mit n = 1 enthalten, siehe unten |
 
 ## Eine einzelne Stadt (n = 1)

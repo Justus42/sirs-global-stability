@@ -117,7 +117,7 @@ theorem conjecture15 (hA : 0 ≤ βA) (hI : 0 ≤ βI) (hα : 0 < α) (h1 : 0 �
   have hR : 1 < (city βA βI α δA δI γ ν μ).R0 := by
     rw [R0_eq hv, ← ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 h
-  obtain ⟨-, s, a, i, q, he, -, hp, hs, hc⟩ := convergence _ hv hR
+  obtain ⟨-, -, s, a, i, q, he, -, hp, hs, hc⟩ := convergence _ hv hR
   have hf : ∀ g : Fin 1 → ℝ, (fun _ => g 0) = g := fun g => funext fun j => by rw [Subsingleton.elim j 0]
   obtain ⟨p1, -, p2, p3, p4⟩ := hp 0
   refine ⟨s 0, a 0, i 0, q 0, p1, p2, p3, p4, (he.1 0).2.2.2.2, by rwa [hf, hf, hf, hf], ?_⟩

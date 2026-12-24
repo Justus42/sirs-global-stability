@@ -34,7 +34,11 @@ city, as in the paper; this does not change `R0`).
 * `solutions`: every start with fractions has exactly one solution for `t ≥ 0`.
 * `extinction`: if `R0 ≤ 1`, the infection dies out from every start.
 * `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. It is stable, and every solution that
-  starts with somebody who can still infect others converges to it. The state without infection is not stable.
+  starts with somebody who can still infect others converges to it. All other solutions converge to the state without
+  infection, which is not stable.
+
+Together these cover every start with fractions: **every solution converges to an equilibrium.** So in this model, with
+its constant rates, no solution has waves that go on forever. Waves that die down are not excluded.
 
 **What was known.** The paper takes `α`, `δA`, `δI`, `γ` equal in all groups. For such rates it proves that the
 infection dies out if `R0 < 1` (Theorem 5), and without vaccination also if `R0 = 1` (Theorem 6), and that there is
@@ -182,6 +186,13 @@ def Attracts (r : Rates n) (Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ) : Prop :=
     r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) → r.Infectious (A 0) (I 0) →
     Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto A atTop (𝓝 Aₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ)
 
+/-- **The other starts**: every solution that starts in `Γ̄` with nobody who can still infect others converges to the
+state without infection. The starts here and in `Attracts` are together all starts in `Γ̄`. -/
+def Fades (r : Rates n) : Prop :=
+  ∀ S A I R : ℝ → Fin n → ℝ,
+    r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) → ¬ r.Infectious (A 0) (I 0) →
+    Tendsto S atTop (𝓝 r.S₀) ∧ Tendsto A atTop (𝓝 0) ∧ Tendsto I atTop (𝓝 0) ∧ Tendsto R atTop (𝓝 r.R₀)
+
 /-- **Extinction**: every solution that starts in `Γ̄` converges to the state without infection. -/
 def DiesOut (r : Rates n) : Prop :=
   ∀ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) →
@@ -209,9 +220,9 @@ theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
 /-- **If `1 < R0`, the infection settles**, for all rates. The state without infection is not stable. There is exactly
 one equilibrium with infection. There all cities have susceptible people and people in both stages, and immune people
 if anybody there ever becomes immune. It is stable, and every solution that starts in `Γ̄` with somebody who can still
-infect others converges to it. -/
+infect others converges to it. All other solutions that start in `Γ̄` converge to the state without infection. -/
 theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
-    ¬ r.Stable r.S₀ 0 0 r.R₀ ∧
+    ¬ r.Stable r.S₀ 0 0 r.R₀ ∧ r.Fades ∧
     ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧
       (∀ S' A' I' R' : Fin n → ℝ, r.Endemic S' A' I' R' → S' = S ∧ A' = A ∧ I' = I ∧ R' = R) ∧
       (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧

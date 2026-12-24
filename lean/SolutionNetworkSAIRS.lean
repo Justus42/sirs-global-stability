@@ -141,6 +141,13 @@ def Attracts (r : Rates n) (Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ) : Prop :=
     r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) → r.Infectious (A 0) (I 0) →
     Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto A atTop (𝓝 Aₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ)
 
+/-- **The other starts**: every solution that starts in `Γ̄` with nobody who can still infect others converges to the
+state without infection. The starts here and in `Attracts` are together all starts in `Γ̄`. -/
+def Fades (r : Rates n) : Prop :=
+  ∀ S A I R : ℝ → Fin n → ℝ,
+    r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) → ¬ r.Infectious (A 0) (I 0) →
+    Tendsto S atTop (𝓝 r.S₀) ∧ Tendsto A atTop (𝓝 0) ∧ Tendsto I atTop (𝓝 0) ∧ Tendsto R atTop (𝓝 r.R₀)
+
 /-- **Extinction**: every solution that starts in `Γ̄` converges to the state without infection. -/
 def DiesOut (r : Rates n) : Prop :=
   ∀ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R → Admissible (S 0) (A 0) (I 0) (R 0) →
@@ -357,18 +364,20 @@ theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     fun S A I R h h0 => Rates.tendsto_of_library hr.free_admissible h h0 (h3 _ (h.toLibrary h0) h0.toLibrary.1)⟩
 
 theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
-    ¬ r.Stable r.S₀ 0 0 r.R₀ ∧
+    ¬ r.Stable r.S₀ 0 0 r.R₀ ∧ r.Fades ∧
     ∃ S A I R : Fin n → ℝ, r.Endemic S A I R ∧
       (∀ S' A' I' R' : Fin n → ℝ, r.Endemic S' A' I' R' → S' = S ∧ A' = A ∧ I' = I ∧ R' = R) ∧
       (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
         (0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i)) ∧
       r.Stable S A I R ∧ r.Attracts S A I R := by
   have hP := hr.toParams
-  obtain ⟨h1, -, e, e1, e2, e3, h2, h4, h5⟩ := (everyNetworkTheorem n r.toParams hP).2.2 hR0
+  obtain ⟨h1, h6, e, e1, e2, e3, h2, h4, h5⟩ := (everyNetworkTheorem n r.toParams hP).2.2 hR0
   have he : r.toParams.IsEndemic e := ⟨e1, e2, e3⟩
   have ha := Rates.endemic_of_library he
-  refine ⟨fun h => h1 ((Rates.stable_iff hr.free_admissible).1 h), e.x, e.a, e.y, e.z, ha,
+  refine ⟨fun h => h1 ((Rates.stable_iff hr.free_admissible).1 h), fun S A I R h h0 hI => ?_, e.x, e.a, e.y, e.z, ha,
     fun S A I R h => ?_, fun i => ?_, (Rates.stable_iff ha.1).2 h4, fun S A I R h h0 hI => ?_⟩
+  · exact Rates.tendsto_of_library hr.free_admissible h h0 (h6 _ (h.toLibrary h0) h0.toLibrary.1 fun ⟨i, hi⟩ =>
+      hI ⟨i, hi.imp (fun k => (h0 i).2.1.lt_of_ne' k) fun k => ⟨(h0 i).2.2.1.lt_of_ne' k.1, k.2⟩⟩)
   · have h3 := h2 _ (h.toLibrary hr).1 (h.toLibrary hr).2.1 (h.toLibrary hr).2.2
     have h4 := h.1.toLibrary.2
     rw [h3] at h4
