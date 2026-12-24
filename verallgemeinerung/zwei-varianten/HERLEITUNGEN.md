@@ -128,7 +128,7 @@ Damit ist die Vermutung „zwei Städte, Verlust nur von der Stadt oder nur von 
 ### Exakter Nachweis, zwei Programme
 - `exakt.py` mit `beispiele_CD.py`: volle 4n×4n-Matrix, charakteristisches Polynom nach Faddejew-Leverrier, Routh-Schema. Ergebnis je 2 Wurzeln rechts.
 - `exakt2.py`: 3n×3n-Matrix, Polynom durch Interpolation von Determinanten, dann der Satz, dass ein Polynom vom Grad N eine Nullstelle im Abstand höchstens N·|p(z)/p'(z)| von z hat. Mit einem rationalen z folgt Re > 0 und Im ≠ 0. Außerdem Eindringzahlen über eine rationale Oberlösung und einen positiven Vektor.
-Beide stammen vom selben Verfasser (KI). Das ersetzt keinen Prüfer.
+Die Eindringzahlen und die Eindeutigkeit (`eindeutig_CD.py`) hat nur je ein Programm exakt geprüft, ebenso die Stabilität ohne Immunität. Alle Programme stammen vom selben Verfasser (KI). Das ersetzt keinen Prüfer.
 
 ### Warum zwei Städte fast immer stabil sind
 In relativen Abweichungen, mit a_i = u_iγ/x_i, b_i = v_iγ/x_i, Importanteilen α_i, β_i (Variante 1, 2), α = α_1+α_2, β = β_1+β_2 und h = 1 + γ/(μ+δ) lautet die Eigenwertgleichung
@@ -138,7 +138,7 @@ In relativen Abweichungen, mit a_i = u_iγ/x_i, b_i = v_iγ/x_i, Importanteilen 
 Ohne Immunität ist h = 1. Das Gleichgewicht ist dort stabil genau dann, wenn (a_1b_2 − a_2b_1)(α_2β_1 − α_1β_2) > 0. Meine Hoffnung war, dass μ = iω nie eine Lösung ist. Das stimmt nicht, siehe Beispiel C. Die gezielte Suche (`suche.py`) fand für T ≤ 200 keinen Fall, für T = 300 einen sehr extremen, ab T = 500 mildere.
 
 ### Beispiel der Begleitsitzung
-`begleit-drei-staedte.json` (δ = 0,028 überall, γ verschieden), nachgerechnet mit `simulation.py`: eigenes Gleichgewicht mit Residuum 3·10⁻¹⁸, gleich dem angegebenen bis 10⁻¹⁶, Eigenwertpaar 0,003521 ± 0,026861 i (Ableitung numerisch und als Formel gleich), ohne Immunität stabil, Eindringzahlen 1,059 und 1,011, Periode 274, LSODA und Radau weichen über 12.000 Zeiteinheiten höchstens 10⁻⁹ ab. Nur Gleitkomma. **Bestätigt als Hinweis.**
+`begleit-drei-staedte.json` (δ = 0,028 überall, γ verschieden), nachgerechnet mit `simulation.py`: eigenes Gleichgewicht mit Residuum 3·10⁻¹⁸, gleich dem angegebenen bis 10⁻¹⁶, Eigenwertpaar 0,003521 ± 0,026861 i (Ableitung numerisch und als Formel gleich), Periode 274, ohne Immunität stabil und Eindringzahlen 1,059 und 1,011 (beides gesondert gerechnet, nicht im Skript), LSODA und Radau weichen über 12.000 Zeiteinheiten höchstens 10⁻⁹ ab. Nur Gleitkomma. **Bestätigt als Hinweis.**
 
 ### Zhang 2016 („Epidemic cycling“, PMC4836137), im Volltext
 Eine Bevölkerung, in der jeder dieselbe Zahl κ zufälliger Kontaktpartner hat; Paarnäherung mit 35 Gleichungen; zwei gleiche Varianten, Kreuzschutz ψ von 0 bis 1, nachlassende Immunität, Geburten und Todesfälle. Nur Simulation. Dauerwellen gibt es dort schon mit einer Variante (nach Rozhnova und Nunes), zwei Varianten vergrößern den Bereich. Abwechselnde Vorherrschaft bei fehlendem und mittlerem Kreuzschutz; bei vollem Kreuzschutz (ψ = 1) laufen beide im Gleichtakt (Abb. 4f). Keine Städte, keine Unterschiede zwischen den Varianten, kein Satz. Mechanismus und Modell sind also andere als bei uns.

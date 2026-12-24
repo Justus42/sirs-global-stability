@@ -18,7 +18,7 @@ Drei Städte, Genesungsrate 1 und Rate des Immunitätsverlusts 1/100, überall u
 
 **Satz (behauptet).** In diesem Netz pendelt sich jede Variante allein ein, das sagt unser Hauptsatz. Jede kann in das Gleichgewicht der anderen eindringen. Es gibt genau ein gemeinsames Gleichgewicht, und es ist **instabil**: Beliebig nahe daran gibt es Verläufe, die sich davon entfernen.
 
-Instabilität und Eindringen sind exakt mit Brüchen nachgewiesen, mit zwei Programmen, die verschiedene Verfahren benutzen und keinen Code teilen. Dass es genau ein gemeinsames Gleichgewicht gibt, ist mit einem Programm exakt gerechnet.
+Die Instabilität ist exakt mit Brüchen nachgewiesen, mit zwei Programmen, die verschiedene Verfahren benutzen und keinen Code teilen. Das Eindringen und dass es genau ein gemeinsames Gleichgewicht gibt, ist bisher nur mit je einem Programm exakt gerechnet.
 
 ![Zwei Varianten in drei Städten](drei_staedte.png)
 
