@@ -1,0 +1,30 @@
+steps, E h(D) = 1.2 h0: Re P^ < 0 for 0 of 1500, below the bound for 0, smallest (w^2+h0^2) Re P^/h0 = 0.8000
+steps, E h(D) = 1.9 h0: Re P^ < 0 for 0 of 1500, below the bound for 0, smallest (w^2+h0^2) Re P^/h0 = 0.1000
+steps, E h(D) = 2.0 h0: Re P^ < 0 for 0 of 1500, below the bound for 0, smallest (w^2+h0^2) Re P^/h0 = 0.0000
+steps, E h(D) = 2.05 h0: Re P^ < 0 for 1372 of 1500, below the bound for 0, smallest (w^2+h0^2) Re P^/h0 = -0.0500
+steps, E h(D) = 3.0 h0: Re P^ < 0 for 1499 of 1500, below the bound for 0, smallest (w^2+h0^2) Re P^/h0 = -1.0000
+single jump, E h(D) = 2 h0: Re P^ < 0 for 0 of 300
+single jump, E h(D) = 2.0001 h0: Re P^ < 0 for 300 of 300
+single jump, E h(D) = 2.01 h0: Re P^ < 0 for 300 of 300
+P = (1-t)^2.0 on [0,1]: E h(D)/h0 = 2.0, min Re P^ on grid 0.00020101, bound holds: True
+P = (1-t)^2.5 on [0,1]: E h(D)/h0 = 1.66667, min Re P^ on grid 0.0002503, bound holds: True
+P = (1-t)^3.0 on [0,1]: E h(D)/h0 = 1.5, min Re P^ on grid 0.00029999, bound holds: True
+Gompertz h = exp(0.5 t): E h(D)/h0 = 1.5, min Re P^ on grid 0.0001, bound holds: True
+Gompertz h = exp(1.0 t): E h(D)/h0 = 2.0, min Re P^ on grid 0.00010001, bound holds: True
+Gompertz h = exp(1.6 t): E h(D)/h0 = 2.6, min Re P^ on grid 0.00010001, bound holds: True
+h = 1 + 0.5 t: E h(D)/h0 = 1.37894, min Re P^ on grid 0.0001, bound holds: True
+h = 1 + 1.0 t: E h(D)/h0 = 1.65568, min Re P^ on grid 0.00010002, bound holds: True
+h = 1 + 2.0 t: E h(D)/h0 = 2.09128, min Re P^ on grid 0.00010005, bound holds: True
+gamma shape 2: threshold none
+gamma shape 2.5: threshold 2005.9
+gamma shape 3: threshold 324.0
+gamma shape 4: threshold 75.9
+gamma shape 5: threshold 38.8
+gamma shape 10: threshold 12.6
+gamma shape 20: threshold 7.6
+certain for 0.1 of the mean, then constant risk: threshold 727.4
+certain for 0.25 of the mean, then constant risk: threshold 104.1
+certain for 0.5 of the mean, then constant risk: threshold 21.2
+risk jumps 3-fold at half loss: threshold none
+risk jumps 5-fold at half loss: threshold 38.5
+risk jumps 10-fold at half loss: threshold 15.4

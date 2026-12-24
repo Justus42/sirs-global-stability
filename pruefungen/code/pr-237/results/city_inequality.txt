@@ -1,0 +1,5 @@
+U'/(gamma Y) minus claimed expression: 0
+random: 3999999 points, 30 not clearly positive in floating point, F_1 or F_2 <= 0 with 80 digits: 0
+control e > delta: 1500613 points with F < 0
+attack: 150 runs, smallest F/distance 1.896e-27, F <= 0: 0
+attack (control e > delta): 30 runs, smallest F/distance -1.116e+40, F <= 0: 30

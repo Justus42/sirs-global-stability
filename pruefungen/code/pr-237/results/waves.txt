@@ -1,0 +1,5 @@
+states seed 1: 33 waves minimised (22 with Q(y) >= 0.1), smallest (Q(f)-Q(y))/Q(y) = -2.768e-13, violations: 0
+states seed 2: 87 waves minimised (46 with Q(y) >= 0.1), smallest (Q(f)-Q(y))/Q(y) = -2.811e-13, violations: 0
+step2 seed 1: 33 waves minimised (22 with Q(y) >= 0.1), smallest (Q(f)-Q(y))/Q(y) = -3.584e-13, violations: 0
+step2 seed 2: 87 waves minimised (46 with Q(y) >= 0.1), smallest (Q(f)-Q(y))/Q(y) = -1.718e-12, violations: 0
+three seed 1: 37 waves minimised (21 with Q(y) >= 0.1), smallest (Q(f)-Q(y))/Q(y) = -4.173e-04, violations: 19
