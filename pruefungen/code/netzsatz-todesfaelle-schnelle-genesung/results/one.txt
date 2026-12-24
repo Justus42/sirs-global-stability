@@ -1,0 +1,2 @@
+DOP853 True t 300.0 evaluations 404246 end: x/x*-1 1.6e-12, ln a/a* 1.6e-10, y/y*-1 7.2e-11, z/z*-1 -1.9e-09 deepest ln(a/a*) -8085.8
+LSODA True t 300.0 evaluations 172783 end: x/x*-1 1.3e-12, ln a/a* 2.1e-10, y/y*-1 1.3e-10, z/z*-1 -1.9e-09 deepest ln(a/a*) -8085.8

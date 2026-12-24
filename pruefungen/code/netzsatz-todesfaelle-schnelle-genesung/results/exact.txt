@@ -1,0 +1,24 @@
+ok   (3) general: x/J=-N/(R P (p(p+E)+nu eta))
+ok   N(0)
+ok   N(-rho)
+ok   N(-r)
+ok   N(-e)
+p^2 coefficient True
+ok   c2+c3
+ok   c2 l3+c3 l2=A0
+ok   A0
+ok   c2 via b
+ok   c3 via b
+ok   G1
+ok   -S' k<=l
+ok   -S' k>=l
+ok   q~
+ok   q~(0)=N(0)
+ok   q~(-rho)
+ok   q~(-e)=N(-e)
+ok   partial fractions I
+ok   g0=G(mu)
+ok   (8)
+ok   frozen region
+Re P numerator: powers [6, 4, 2, 0] all coefficients positive: True
+all identities hold []
