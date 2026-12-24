@@ -63,11 +63,11 @@ equal death rates `μS i = μI i = μR i`. The theorems on stages are separate: 
 saturation, no vaccination and no deaths from the disease, and `threshold_immune_stages` also no births.
 
 **What `not_every_solution_settles` does not say.** It refutes that *every* infected start converges. Whether
-*almost every* one does is open. Computations for another network, with 600 cities and equally unrealistic rates, show a
+*almost every* one does is open. Computations for another network, with 600 cities and rates that are unrealistic too, show a
 stable wave that attracts the starts close to it. If that is right, the answer is no, but it is not proved. The
-equilibrium of the network of the theorem is stable, by `threshold_any_deaths`. The proof uses 400
-cities and rates that no disease has: `R0` is about `5 * 10 ^ 14`, and in half of the cities the susceptible die about `5 * 10 ^ 64` times as fast as the others. The theorem does not show that (Z) or (B) is
-the best possible condition. It says nothing about the basic model, where nobody is born or dies.
+equilibrium of the network of the theorem is stable, by `threshold_any_deaths`. The proof uses 400 cities and
+rates that no disease has: `R0` is about `5 * 10 ^ 14`, and in half of the cities the susceptible die about
+`5 * 10 ^ 64` times as fast as the others. The theorem does not show that (Z) or (B) is the best possible condition. It says nothing about the basic model, where nobody is born or dies.
 
 **What no model contains.** Nobody moves between cities, rates do not change with time, and there is no
 chance. Nothing is said about how long the convergence takes.
