@@ -80,7 +80,7 @@ Beim Netzsatz ist die Stadtgröße fest. Mit Todesfällen muss man festlegen, wo
 3. Also ist |λ + r + FP| > r und damit |â| < |f̂|, sobald f̂ ≠ 0 ist. Außerdem ist |ŷ| = |ρ/(λ + ρ)|·|â| ≤ |â|.
 4. f̂ einer Stadt ist ein gewichtetes Mittel der â und ŷ aller Städte. In der Stadt mit dem größten |f̂| ist das ein Widerspruch, außer alle f̂ sind null. Dann sind auch â, ŷ und wegen D(λ) ≠ 0 auch x̂, ẑ null. ∎
 
-**Aussage A.** Ist η = 0 (Immune sterben nicht zusätzlich) und R0 ≤ 1, dann stirbt die Infektion aus. Grund: N' ≤ Λ − μN, also N ≤ Λ/μ und dann x ≤ Λ(μ + δ)/(μ(μ + ν + δ)) = x-Wert ohne Infektion, jeweils im Grenzwert. Bei R0 < 1 fällt damit die übliche gewichtete Summe V der Infizierten (Gewichte aus dem positiven Links-Eigenvektor) auf Dauer gegen null.
+**Aussage A.** Voraussetzungen wie bei L, nur ohne R0 > 1. Ist η = 0 (Immune sterben nicht zusätzlich) und R0 ≤ 1, dann stirbt die Infektion aus. Grund: N' ≤ Λ − μN, also N ≤ Λ/μ und dann x ≤ Λ(μ + δ)/(μ(μ + ν + δ)) = x-Wert ohne Infektion, jeweils im Grenzwert. Bei R0 < 1 fällt damit die übliche gewichtete Summe V der Infizierten (Gewichte aus dem positiven Links-Eigenvektor) auf Dauer gegen null.
 *R0 = 1* (Schritt vom Prüfer ergänzt): Auf der ω-Grenzmenge laufen Lösungen für alle Zeiten vor und zurück und bleiben beschränkt. Dort gilt x ≤ X immer, nicht nur im Grenzwert, und V steigt nicht. V' = 0 verlangt (X_i − x_i)f_i = 0 in jeder Stadt. Ist x_i = X_i, dann ist das ein Höchstwert, also 0 = x_i' ≤ −J_i und damit f_i = 0. V' = 0 heißt also f = 0 überall. Läuft man auf einer solchen Lösung in der Zeit zurück, wird V konstant, dort ist f ≡ 0, und a und y müssen null sein, weil sie sonst rückwärts unbeschränkt wären. V beginnt also bei null, steigt nicht und ist nie negativ, folglich V ≡ 0. ∎
 Für η > 0 greift die Abschätzung von x nur ohne Impfung (ν = 0), dann ist X = Λ/μ.
 
@@ -137,7 +137,7 @@ Auch diese Raten sind extrem: Das zweite Stadium dauert rund fünfmal so lang wi
 |---|---|---|
 | 10-mal so lang wie das erste | 50 % | **70 %** (1,009) |
 | 100-mal | 10 % | **20 %** (1,013) |
-| 1000-mal | 2 % | **10 %** (1,082). Der Prüfer fand schon bei 2 % 1,007 |
+| 1000-mal | 0,5 % | **2 %** (1,007 beim Prüfer, 1,005 in meiner ersten Suche, Ausgabe am Stand `7dbb044`). Die jetzige Suche verpasst die Stelle und zeigt erst 10 % (1,082) |
 
 - Heikel ist also das Muster **„tödliche akute Krankheit, danach wenige sehr lange ansteckende Dauerausscheider, die fast alle Ansteckungen verursachen“**. Beispiel in B: 15 % Tod, 3 % Dauerausscheider auf Lebenszeit, Immunität ein Jahr, alle Ansteckungen durch sie: Infektion möglich ab Schwellenzahl 0,67. Verursachen sie nur 30 % der Ansteckungen, hält die Immunität zehn Jahre oder sterben nur 1 %, verschwindet der Effekt.
 
@@ -193,7 +193,7 @@ Alle Werte liegen unter 1, dann ist nach dem Argument aus Abschnitt 4 kein Netz 
 
 ## 11. Änderungen nach der Prüfung des Stands `7dbb044`
 
-Alle Befunde habe ich nachgerechnet, keiner war falsch. Die neuen Textstellen hat noch niemand gelesen.
+Alle Befunde habe ich nachgerechnet, keiner war falsch. Den berichtigten Stand `a834e65` hat dieselbe Prüfsitzung nachgelesen (Abschnitt 8 ihres Berichts). Danach geändert: die Zeile „1000-mal“ in Abschnitt 6, die Voraussetzungen von Aussage A und dieser Absatz.
 
 - **Befund 1:** Die Behauptung, Todesfälle änderten das Einpendeln nicht, war beim Tempo falsch. Abschnitte 1, 7 und 8 berichtigt, zwei Spalten dazu.
 - **Befund 2:** Die „einzige Ausnahme“ in B ist ein Gegenbeispiel. Abschnitte 1, 6 und 8.
