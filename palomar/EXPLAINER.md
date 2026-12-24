@@ -125,8 +125,8 @@ give the same conclusion, but without vaccination, saturation and deaths from th
 - **Two stages of infection, one after the other**, both possibly infectious. Direct recovery from the first stage
   is at most as fast as recovery from the second. A latent period, during which people are infected but not yet
   infectious, is a special case. The condition on recovery belongs to this proof, not to the result: a later theorem in this repository
-  does without it and also allows vaccination, for equal birth and death rates in each city. It is a separate entry, see
-  [`palomar-netzsatz/`](../palomar-netzsatz/EXPLAINER.md).
+  does without it and also allows vaccination, for equal birth and death rates in each city. It is not part of this entry, see
+  the [detailed account](../verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md) (German).
 - **Two stages of immunity, one after the other**, without births and deaths. For a single city this is known.
 
 All three models keep some basic assumptions. No rate is negative, and immunity is lost at a positive rate. In the two models with
@@ -367,7 +367,7 @@ particular disease. They give no advice on any measure, and in particular none o
 ## Where the theorems stop
 
 - **Stages together with vaccination, saturation or deaths from the disease**, and two immune stages with births. For two stages of
-  infection with vaccination, without saturation and deaths from the disease, see the [separate entry](../palomar-netzsatz/EXPLAINER.md). If both stages have
+  infection with vaccination, without saturation and deaths from the disease, see the [later theorem](../verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md) in this repository (German), which is not part of this entry. If both stages have
   the same rates there, adding them gives a model with one stage. In this way that theorem also contains the main model with *g(y) = y* and equal
   death rates, for starts at the normal size of the city. This last step is an argument on paper, not checked in Lean.
 - **Convergence for *R₀ > 1* if a city violates both (Z) and (B)**, for example some cases in which susceptible people die more than twice

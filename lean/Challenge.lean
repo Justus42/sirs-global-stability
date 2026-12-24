@@ -52,8 +52,8 @@ and never falls, and `g i j y / y` never rises. All rates may differ between the
   infectiousness in each stage, **as long as the recovery rate is the same in all stages of a city**.
 * `threshold_two_stages`: two stages, one after the other, with different recovery rates `κ i ≤ γ i`. With
   no infection from the first stage and `κ i = 0` this is the model with a latent period. The condition
-  `κ i ≤ γ i` belongs to this proof, not to the result: a later theorem of the same repository, a separate
-  entry (`ChallengeNetworkSAIRS`), does without it and allows vaccination.
+  `κ i ≤ γ i` belongs to this proof, not to the result: a later theorem of the same repository
+  (`SIRS/VaccinatedNetwork/GeneralStatement.lean`), not part of this entry, does without it and allows vaccination.
 * `threshold_immune_stages`: immunity is lost in two steps, one after the other.
 * `three_stages_unstable`: with three such steps the behaviour can fail, already in one city.
 

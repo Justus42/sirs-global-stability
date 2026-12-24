@@ -323,7 +323,7 @@ related_formalizations:
     note: "Account CaseyRDolan: two stages of infection for one city, with vaccination and without a condition on the recovery rates (Conjecture 15 of arXiv:2109.05122). For R0 > 1 it covers SIRS.threshold_two_stages with one city. Proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (commits 1efa156, e24d06d). Statement and parts of the source text read, not compiled, not checked and not used here."
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133"
     relationship: independent
-    note: "Account 0thomas: the same model for one city and R0 > 1, for starts in the interior. Lean proof dated 15 December 2026 (commit 51fa2e1 in the author's fork), which states that it builds on pull request 769. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
+    note: "Account 0thomas: the same model for one city and R0 > 1, for starts in the interior. Lean proof dated 15 December 2026 (commit 51fa2e1 in the author's fork), which states that it builds on pull request 769. It also assumes deltaA + deltaI + nu > 0, which always holds in SIRS.threshold_two_stages. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989"
     relationship: independent
     note: "Account bigdog69-lab: the same model for one city and R0 > 1, with positive birth rate, for starts in the interior. Lean proof dated 15 December 2026, UTC (commit 59e1e76 in the author's fork), which states that it builds on pull request 769. The pull request itself contains only the statement. Statement and parts of the source text read, not compiled, not checked and not used here."
@@ -345,8 +345,9 @@ status:
     (computations for a network of 600 cities, confirmed by a second session but not proved, suggest that this fails: verallgemeinerung/ohne-ordnung/fast-jeder/BERICHT.md, in German),
     migration, rates that change with time, stochastic versions. The count of 0 below refers to the proofs, that is to
     Solution.lean and the library SIRS. Challenge.lean contains ten deliberate gaps, one for each statement, as the format requires.
-    Every other file lean/Challenge*.lean, with further deliberate gaps, is not part of this entry. ChallengeNetworkSAIRS.lean belongs to a separate entry on networks with
-    two stages of infection and vaccination. Its theorem contains SIRS.threshold_two_stages and does not need the condition on the recovery rates.
+    Every other file lean/Challenge*.lean, with further deliberate gaps, is not part of this entry. The library SIRS also contains
+    later results that are not part of it. One of them, SIRS.VaccinatedNetwork.everyNetworkTheorem, on networks with two stages of infection and
+    vaccination, contains SIRS.threshold_two_stages and does not need the condition on the recovery rates.
     The folder controls contains deliberately invalid files (a custom axiom, a bypassed kernel check and others), which test that the
     checks reject them. No proof imports them.
   sorry_count: 0

@@ -47,7 +47,7 @@ Die Raten im Beweis sind extrem: R0 ist rund 5·10¹⁴, und in der Hälfte der 
 | Zwei Infektionsstadien nacheinander, Latenzzeit ist ein Sonderfall | Aus dem ersten genest man direkt höchstens so schnell wie aus dem zweiten |
 | Zwei Immunstufen nacheinander | Keine Geburten und Todesfälle |
 
-Die Einschränkung bei zwei Infektionsstadien liegt am Beweis, nicht am Ergebnis. Ein späterer Satz im selben Repo kommt ohne sie aus und erlaubt auch Impfung. Er ist ein eigener Eintrag (`palomar-netzsatz/`).
+Die Einschränkung bei zwei Infektionsstadien liegt am Beweis, nicht am Ergebnis. Ein späterer Satz im selben Repo kommt ohne sie aus und erlaubt auch Impfung. Er gehört nicht zu diesem Eintrag (`verallgemeinerung/impfung-netz-alle-raten-lean/BEWEIS.md`).
 
 Bei mehreren Infektionsstadien zählt als „Start mit Infektion“ nur, wenn jemand in einem Stadium ist, aus dem noch Ansteckungen möglich sind, jetzt oder in einem späteren Stadium.
 Sind alle Infizierten darüber hinaus, erlischt die Infektion auch bei R0 > 1.
