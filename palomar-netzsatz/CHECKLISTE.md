@@ -25,12 +25,12 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] **Wortlaut in allen Texten:** nicht „jeder Verlauf mit Infizierten“, sondern jeder Verlauf, bei dem am Anfang noch jemand andere anstecken kann. „Für alle Raten“ nur zusammen mit den Voraussetzungen.
 - [x] **Eine Stadt nicht als neu dargestellt:** drei fremde öffentliche Lean-Beweise, laut Commit-Daten rund eine Woche älter als unserer, sind in Metadaten und Text genannt (Grundlage: Literaturbericht in Pull Request 173, Abschnitt 8).
 - [x] Laufzeit bei GitHub: Der dritte Vergleich beginnt mit frischem `.lake`. Grenze des Schritts Build deshalb von 45 auf 75 Minuten erhöht. Erster Lauf mit drei Vergleichen: 24 Minuten, die alte Grenze hätte also gereicht. Die Laufzeit schwankt aber (vorher rund 28 Minuten mit zwei).
-- [ ] Andere Sitzung liest Aussagen gegen das Original, Übersetzung, Texte und Skripte.
+- [x] Andere Sitzung hat Aussagen, Übersetzung, Texte und Skripte gelesen (Pull Request 175, `pruefungen/pr-164.md`): Lean bestanden, vier mittlere und neun kleine Textbefunde, alle am Original oder am Beweis nachgesehen und eingearbeitet.
 - [ ] Veröffentlichte Fassung von Ottaviano u. a. 2023 vergleichen, soweit zugänglich. Bisher nur arXiv v2.
-- [ ] Abstract Justus im Wortlaut zeigen, erst wenn die andere Sitzung fertig ist.
+- [ ] Abstract Justus im Wortlaut zeigen, übernimmt der Koordinator. Danach keine Änderung mehr ohne neue Freigabe.
 - [ ] Gegenlese durch ein fremdes Modell, falls Justus das möchte. Bisher hat keines den Netzsatz gelesen.
 - [ ] atlas-lean 41738 vor der Einreichung noch einmal ansehen.
-- [ ] Mergen erst nach 165, 171, 172, 173 und 174, die Texte verweisen darauf.
+- [ ] Mergen erst nach 165, 174 und 175, die Texte verweisen darauf.
 - [ ] Einreichen: nur Justus, erst nach Eintrag 1.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
@@ -44,7 +44,7 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 | Theoreme 9, 14, 15, zweiter Teil von Theorem 4 | `convergence`: R0 > 1 | allgemeiner (Raten je Stadt, keine Bedingung an das Gleichgewicht), für γ + μ > 0 |
 | Theorem 10: örtliche Stabilität unter anderen Bedingungen | in `convergence` enthalten, soweit unsere Voraussetzungen gelten | allgemeiner |
 | offene Frage: β_A ≠ β_I, δ_A ≠ δ_I | `convergence` | enthalten |
-| Starts im Inneren | alle Starts, bei denen noch jemand andere anstecken kann | allgemeiner |
+| Starts bei R0 > 1 im Inneren (Theoreme 5 und 6: ganz Γ) | alle Starts, bei denen noch jemand andere anstecken kann | allgemeiner |
 
 **R0 im Original [unsere Lesart, in Pull Request 174 von einer zweiten Sitzung nachgerechnet, von keinem Menschen]:** Die gedruckte Matrix trägt die Sterberate der angesteckten Gruppe i, die Matrix der nächsten Generation braucht die der ansteckenden Gruppe j. Bei gleichen Sterberaten ist beides gleich. In 2000 zufälligen Beispielen mit zwei Gruppen wich die gedruckte Formel um bis zu 45 % ab. Wir verwenden j. Der Beweis zum Gleichgewicht im Original rechnet ebenfalls mit j.
 

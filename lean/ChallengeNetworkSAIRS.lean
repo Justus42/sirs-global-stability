@@ -5,8 +5,6 @@ public import Mathlib
 /-!
 # Networks of cities, two infectious stages, vaccination: the epidemic threshold and global stability
 
-DRAFT of 24 December 2026, not submitted.
-
 **The question.** An infection runs through two stages, and people can infect others in both. Immunity comes from
 recovery or from vaccination, and it may fade. Many cities infect each other. Does such an epidemic settle at one level
 in every city, or can it swing forever? Here it is proved that it settles in this model.
@@ -25,9 +23,10 @@ stage (symptomatic) and immune:
 infection can get from every city to every city, directly or through others. There is no further condition on the
 rates. All of them may differ between cities.
 
-**The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the average
-number of people in city `i` whom one infected person from city `j` infects over both stages, as long as nobody else is
-infected and vaccination has reached its steady state (up to the factor for the sizes of the cities, as in the paper).
+**The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the
+average number of people in city `i` whom one infected person from city `j` infects over both stages, as long as
+nobody else is infected and vaccination has reached its steady state (counted in fractions of the population of each
+city, as in the paper; this does not change `R0`).
 
 **The results.**
 
@@ -36,13 +35,14 @@ infected and vaccination has reached its steady state (up to the factor for the 
 * `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. It is stable, and every solution that
   starts with somebody who can still infect others converges to it. The state without infection is not stable.
 
-**What was known.** The paper takes `α`, `δA`, `δI`, `γ` equal in all groups. For such rates it proves that the infection
-dies out if `R0 < 1` (Theorem 5), and without vaccination also if `R0 = 1` (Theorem 6), and that there is exactly one
-equilibrium with infection if `1 < R0` (Theorem 9). For `1 < R0` it proves global stability if immunity lasts for life
-(Theorem 14), and if `δA = δI` under a condition on the equilibrium (Theorem 15). It leaves the case `δA ≠ δI` with fading
-immunity open. The statements here contain all this for rates allowed by `Rates.Valid`, and that case too. The formula for
-`R0` printed there differs from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`.
-For one city, others published proofs before us. They are listed there as well.
+**What was known.** The paper takes `α`, `δA`, `δI`, `γ` equal in all groups. For such rates it proves that the
+infection dies out if `R0 < 1` (Theorem 5), and without vaccination also if `R0 = 1` (Theorem 6), and that there is
+exactly one equilibrium with infection if `1 < R0` (Theorem 9). For `1 < R0` it proves global stability if immunity
+lasts for life (Theorem 14), and if `δA = δI`, under the condition `ν i < δI` and another one on the equilibrium
+(Theorem 15). It leaves the case `δA ≠ δI` with fading immunity open. With `R0` as defined here, the statements
+contain all this for rates allowed by `Rates.Valid`, and that case too. The formula for `R0` printed there differs
+from ours if death rates differ between groups; see `palomar-netzsatz/formalization.yaml`. For one city, others
+published proofs before us. They are listed there as well.
 
 **Not contained.** Vaccination of the newborn; deaths from the disease; rates that change with time; chance; and any
 statement on how long the convergence takes. Waves may come before it.

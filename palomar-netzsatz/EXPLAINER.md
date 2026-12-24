@@ -1,6 +1,6 @@
 # Do epidemics in many cities settle, with two infectious stages and vaccination? In this model, yes
 
-> **Draft of 24 December 2026, not submitted.** Text and proofs were written by an AI model (Claude Opus 5.6). Lean checks the
+> Text and proofs were written by an AI model (Claude Opus 5.6). Lean checks the
 > proofs. No mathematician has read them.
 
 ## The question
@@ -27,7 +27,8 @@ where there are births, and vaccination may be as fast as one likes.
 
 ## What was known
 
-The paper takes *α, δ_A, δ_I, γ* equal in all groups. All its theorems in this table are contained here for the rates allowed above.
+The paper takes *α, δ_A, δ_I, γ* equal in all groups. With *R₀* as defined above, all its theorems in this table are contained here for
+the rates allowed above.
 
 | Case, for several cities | Source |
 |---|---|
@@ -35,6 +36,7 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. All its theorems in th
 | *R₀ > 1*: exactly one equilibrium with infection | Theorem 9 of the paper |
 | *R₀ > 1*, lifelong immunity, *γ = 0* | Theorem 14 of the paper |
 | *R₀ > 1*, *δ_A = δ_I*, *ν < δ_I*, and a condition on the equilibrium | Theorem 15 of the paper |
+| *R₀ > 1*, *δ_A = δ_I*, fading immunity, without these two conditions | not covered by the theorems of the paper |
 | *R₀ > 1*, *δ_A ≠ δ_I*, fading immunity | called open in the paper |
 | first stage not infectious, vaccination | Fan, Hao, Sun and Wei 2018, conditions unknown to us |
 | first stage not infectious, no vaccination | Thieme 1983, under restrictions unknown to us |
@@ -42,22 +44,25 @@ The paper takes *α, δ_A, δ_I, γ* equal in all groups. All its theorems in th
 **The printed formula for *R₀*** in the arXiv version differs from ours if the death rates differ between the groups: it seems to carry the wrong index. This is
 our reading, and no human has checked it. If all death rates are equal, both agree.
 
-**One city.** In the public repository `lefttosolve-bio/left-to-solve-biology`, three accounts present complete Lean proofs of convergence for
-all rates: CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)), 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) and
-bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)). Their commits are dated 15 and 16 December 2026, about a week
+**One city.** In the public repository `lefttosolve-bio/left-to-solve-biology`, three accounts present Lean proofs of convergence that they
+describe as complete, under assumptions on the rates close to ours: CaseyRDolan ([769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769)), 0thomas ([1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133)) and
+bigdog69-lab ([989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989)). The last two state that they build on the first.
+Their commits are dated 15 and 16 December 2026 (German time), about a week
 before ours. We read the source text but did not compile or check the proofs, and we did not use them. The case of one city is therefore not
 new here.
 
-**Several cities.** In a limited search up to 23 December 2026 we found no such theorem for SAIRS models with vaccination and fading immunity
-on networks. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).
+**Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
+vaccination and fading immunity on networks. The search was limited and ended on 23 December 2026. The gaps of the search are listed in [`literatur/`](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md) (German).
 
 ## How the proof works
 
-**For *R₀ ≤ 1*** the proof assigns four numbers to every city. As long as there is infection, the largest of all of them falls, and it can only fall to zero.
+**For *R₀ ≤ 1*** the proof assigns four numbers to every city. Two of them measure the two stages of the infection, two
+measure how far the susceptible are from their level without infection. The largest of all of them falls until the state without infection is
+reached, and it tends to zero.
 
-**For *R₀ > 1*** it uses a Lyapunov function, a quantity that never grows along a solution and is smallest at the equilibrium. Every city has its own
-such function. Added with suitable weights, they give one for the whole network, because what one city gains from the
-infections of the others cancels in the sum. Which function a city needs depends on its rates. There are four cases, and every city falls into one of them:
+**For *R₀ > 1*** it uses a Lyapunov function, a quantity that is smallest at the equilibrium and, from some time on, never grows along a
+solution. It is a sum with one part for every city. A single part may grow because of infections from other cities, but with suitable weights
+these gains cancel in the sum. In the third of the cases below, the part of a city also contains two averages over its past. Which part a city needs depends on its rates. There are four cases, and every city falls into one of them:
 
 | Case | File in `lean/SIRS/VaccinatedNetwork/` |
 |---|---|
@@ -77,9 +82,9 @@ infections of the others cancels in the sum. Which function a city needs depends
 
 ## Where the theorem stops
 
-- Not contained: cities with neither births nor loss of immunity; cities where nobody reaches the second stage; networks that fall into parts.
-- The model leaves out the seasons, age groups, new variants, changing behaviour, chance, deaths from the disease and vaccination of the newborn. Real
-  waves of influenza or RSV follow the seasons. The theorem only says that the model settles **without** them.
+- Not contained: cities with neither births nor loss of immunity; cities where nobody reaches the second stage; networks in which
+  an infection cannot get from every city to every other city.
+- The model leaves out the seasons, age groups, new variants, changing behaviour, chance, deaths from the disease and vaccination of the newborn. Real epidemics can be driven by the seasons. The theorem only says that the model settles **without** them.
 - Immunity in the model is complete and then lost at once, equally fast after infection and vaccination. Real protection fades gradually.
 - Nothing is said about how long the settling takes or how large the waves before are. The theorem gives no advice on any measure, and in particular
   none on vaccination.
