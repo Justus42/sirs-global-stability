@@ -7,6 +7,7 @@ Vorgänger, hier **[I]**: `verallgemeinerung/impfung/SATZ.md` (Modell in Abschni
 
 Gefragt war: SAIRS mit Impfung auf mehreren verbundenen Städten, jede mit eigenen Raten. Läuft bei R0 > 1 jeder Verlauf mit Infizierten in dasselbe Gleichgewicht?
 **Teilweise beantwortet: Ja in den Fällen der Tabelle, sonst offen. Ein Gegenbeispiel wurde nicht gefunden.**
+**Nachtrag 24.12.2026:** Inzwischen für alle Raten mit Ja beantwortet, siehe `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md` (behauptet). Der Beweis dort benutzt Zeile (a) von hier.
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Geburten und Sterbefälle. Γ = (γ + μ)(α + κ + μ)/(α + γ + μ), 1/Γ ist die mittlere Dauer der Infektion.
 Jede Stadt muss **eine** der Zeilen erfüllen, verschiedene Städte dürfen verschiedene Zeilen erfüllen.
@@ -273,13 +274,13 @@ Programme vom selben Verfasser wie der Beweis. `sh run_all.sh`, etwa 25 Sekunden
 
 Für mehrere Städte, in den Raten aus Abschnitt 1:
 
-1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
+1. **κ < γ und κ < ν, wenn die Impfung zu langsam ist** oder κ + δ > α + γ, soweit (M) nicht greift. (Nachtrag 23.12.2026: Für κ ≤ γ erledigt durch `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet).) Der realistische Fall ist eine Latenzzeit mit einer Impfung, die **weniger als halb so schnell** läuft wie der Verlust der Immunität.
    Mit (M) kommt man numerisch noch etwas weiter, bei langer Immunität und gleich langen Stadien bis etwa ν = 0,36 δ, aber nicht bis 0. Für den Rest fehlt weiter die „Offene Ungleichung“ aus [I], Abschnitt 7.
-2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (a) kann nur verletzt sein, wenn κ > ν + Γ ist. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
+2. **κ > γ, wenn (a) und die alte Bedingung verletzt sind, soweit (M) nicht greift.** (Nachtrag 24.12.2026: erledigt durch `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md` (behauptet).) (a) kann nur verletzt sein, wenn κ > ν + Γ ist. Kurze Immunität oder langsame Impfung sind dafür nicht nötig.
    Beispiel des Prüfers: α = 10, κ = 100, γ = ν = 1, δ = 0,12, μ = 0 verletzt beide Bedingungen, obwohl die Immunität 83-mal so lange hält wie die Infektion. (M) ist dort numerisch erfüllt.
 3. Mehr als zwei Stadien, mehr als eine Immunstufe, Todesfälle durch die Krankheit.
 
-δ = 0 ist hier ausgelassen, dafür gibt es Theorem 14 der Originalarbeit bei gleichen Raten. Ansätze für den Rest stehen in `versuche/impfung-netz.md`.
+δ = 0 ist hier ausgelassen, dafür gibt es Theorem 14 der Originalarbeit bei gleichen Raten (Nachtrag: bei verschiedenen Raten `verallgemeinerung/impfung-netz-alle-raten/SATZ.md` (behauptet)). Ansätze für den Rest stehen in `versuche/impfung-netz.md`.
 
 ## 11. Schwache Stellen
 

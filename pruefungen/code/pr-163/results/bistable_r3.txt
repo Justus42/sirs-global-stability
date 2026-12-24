@@ -1,0 +1,9 @@
+last peaks % after outbreak start: [1.2579, 1.2579, 1.2579] period 806.101430787136
+  start i = 1.10 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 2.00 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.50 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.30 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.20 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.10 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.05 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)
+  start i = 0.01 i*, rest at equilibrium: last peak 1.2579 % (i* = 1.2579 %)

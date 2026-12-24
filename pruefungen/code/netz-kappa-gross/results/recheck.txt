@@ -1,0 +1,8 @@
+descent candidate in 80 digits: (-29.369, -1.2198e-08, 6.4102e-11) 2.04329e-21
+descent candidate in 80 digits: (-22.04, 29.73, -4.5884e-06) 5.85982e-7
+descent candidate in 80 digits: (-23.575, 27.746, -0.00010777) 9.54848e-9
+descent candidate in 80 digits: (-24.166, 28.002, 0.00017475) 1.67494e-8
+descent candidate in 80 digits: (-29.998, 27.177, -1.058e-07) 1.11801e-14
+24000 states, logs up to 300 and down to 1e-6, 700 digits: nonpositive: 0  smallest value 1.328e-16
+step 7(ii): positive J-prime after a negative one (must be 0): 0 left end positive: True
+step 5, beta>=1: (9) at beta but not at larger beta: 0

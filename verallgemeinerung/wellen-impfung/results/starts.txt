@@ -1,0 +1,34 @@
+1. Replacement example, many starts
+ R0=3 T=52 K=16 p=0.00000 equilibrium 1.258 % | 200 starts: calm 200, waves 0, undecided 0
+ R0=3 T=52 K=16 p=0.02326 equilibrium 0.497 % | 200 starts: calm 0, waves 200, undecided 0 | peaks 3.094 to 3.094 %, troughs 3.9e-03 to 3.9e-03 %, mean 0.488 to 0.499 %, period 65.3 to 65.3
+ R0=3 T=52 K=16 p=0.03571 equilibrium 0.090 % | 200 starts: calm 200, waves 0, undecided 0
+2. Waves with p = 1/43, then vaccination lowered step by step: where does the wave end?
+   p = 1.00/43: WAVES, peak 3.094 %, trough 3.9e-03 %
+   p = 0.95/43: WAVES, peak 3.593 %, trough 2.6e-03 %
+   p = 0.90/43: WAVES, peak 4.114 %, trough 1.9e-03 %
+   p = 0.85/43: WAVES, peak 4.653 %, trough 1.4e-03 %
+   p = 0.80/43: WAVES, peak 5.200 %, trough 1.1e-03 %
+   p = 0.75/43: WAVES, peak 5.740 %, trough 8.7e-04 %
+   p = 0.70/43: WAVES, peak 6.238 %, trough 8.1e-04 %
+   p = 0.65/43: WAVES, peak 6.467 %, trough 1.2e-03 %
+   p = 0.60/43: calm, peak 0.802 %, trough 8.0e-01 %
+   vaccination stopped at 24 phases of the wave:
+   R0=3 T=52 K=16 p=0.00000 equilibrium 1.258 % | 24 starts: calm 24, waves 0, undecided 0
+3. The first example (R0 = 2, 10 stages, mean 50) and the former figure
+  near equilibrium: R0=2 T=50 K=10 p=0.00000 equilibrium 0.980 % | 1 starts: calm 1, waves 0, undecided 0
+  many: R0=2 T=50 K=10 p=0.00000 equilibrium 0.980 % | 60 starts: calm 1, waves 59, undecided 0 | peaks 11.901 to 11.902 %, troughs 4.0e-06 to 4.0e-06 %, mean 0.963 to 1.011 %, period 73.7 to 73.8
+  near equilibrium: R0=2 T=50 K=10 p=0.00500 equilibrium 0.735 % | 1 starts: calm 0, waves 1, undecided 0 | peaks 6.286 to 6.286 %, troughs 2.5e-04 to 2.5e-04 %, mean 0.743 to 0.743 %, period 72.2 to 72.2
+  many: R0=2 T=50 K=10 p=0.00500 equilibrium 0.735 % | 60 starts: calm 0, waves 60, undecided 0 | peaks 6.285 to 6.286 %, troughs 2.5e-04 to 2.5e-04 %, mean 0.710 to 0.743 %, period 72.2 to 72.2
+  near equilibrium: R0=2 T=50 K=10 p=0.01800 equilibrium 0.098 % | 1 starts: calm 1, waves 0, undecided 0
+  many: R0=2 T=50 K=10 p=0.01800 equilibrium 0.098 % | 60 starts: calm 60, waves 0, undecided 0
+  near equilibrium: R0=2 T=52 K=9 p=0.00000 equilibrium 0.943 % | 1 starts: calm 1, waves 0, undecided 0
+  many: R0=2 T=52 K=9 p=0.00000 equilibrium 0.943 % | 60 starts: calm 3, waves 57, undecided 0 | peaks 10.768 to 10.812 %, troughs 1.4e-05 to 1.4e-05 %, mean 0.935 to 0.978 %, period 73.6 to 73.7
+  near equilibrium: R0=2 T=52 K=9 p=0.00577 equilibrium 0.660 % | 1 starts: calm 0, waves 1, undecided 0 | peaks 4.902 to 4.902 %, troughs 1.0e-03 to 1.0e-03 %, mean 0.643 to 0.643 %, period 72.4 to 72.4
+  many: R0=2 T=52 K=9 p=0.00577 equilibrium 0.660 % | 60 starts: calm 0, waves 60, undecided 0 | peaks 4.901 to 4.907 %, troughs 1.0e-03 to 1.0e-03 %, mean 0.643 to 0.673 %, period 72.3 to 72.4
+  near equilibrium: R0=2 T=52 K=9 p=0.01154 equilibrium 0.377 % | 1 starts: calm 0, waves 1, undecided 0 | peaks 1.251 to 1.251 %, troughs 4.3e-02 to 4.3e-02 %, mean 0.377 to 0.377 %, period 72.5 to 72.5
+  many: R0=2 T=52 K=9 p=0.01154 equilibrium 0.377 % | 60 starts: calm 0, waves 60, undecided 0 | peaks 1.250 to 1.251 %, troughs 4.3e-02 to 4.3e-02 %, mean 0.370 to 0.384 %, period 72.5 to 72.6
+  near equilibrium: R0=2 T=52 K=9 p=0.01731 equilibrium 0.094 % | 1 starts: calm 1, waves 0, undecided 0
+  many: R0=2 T=52 K=9 p=0.01731 equilibrium 0.094 % | 60 starts: calm 60, waves 0, undecided 0
+4. The two grid cases of cases.py without waves in 12 starts, no vaccination, 150 starts
+   R0=8.2 T=52 K=100 p=0.00000 equilibrium 1.657 % | 150 starts: calm 150, waves 0, undecided 0
+   R0=8.2 T=380 K=100 p=0.00000 equilibrium 0.230 % | 150 starts: calm 150, waves 0, undecided 0

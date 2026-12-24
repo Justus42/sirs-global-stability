@@ -1,0 +1,8 @@
+rates up to e^1.5: states 3801172  violated 0  min F/scale 3.6e-03
+rates up to e^4: states 3774545  violated 0  min F/scale 2.7e-03
+rates up to e^8: states 3753147  violated 0  min F/scale 2.7e-04
+controls (violations expected):
+  g = 0 for Q > 0                  violated 43287 of 1881637
+  half of g for Q > 0              violated 13884 of 1881637
+  no L                             violated 56678 of 1881637
+  old L, theta = min(1, gamma/r)   violated 179 of 1881637

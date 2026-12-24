@@ -1,0 +1,3 @@
+seed 1: 6258 random city/state pairs, negative 0; 55 descents over rates and state, lowest relative F 1.319e-05
+   the 25 lowest re-evaluated in 80 digits: nonpositive 0, lowest relative value 1.319e-5
+   931 further random states in 80 digits, rates up to e^10, down to 1e-6 from equilibrium: nonpositive 0, lowest relative 0.000854

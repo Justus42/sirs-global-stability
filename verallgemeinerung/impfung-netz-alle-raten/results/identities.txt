@@ -1,0 +1,19 @@
+a* + y* = 1                                                            ok
+kappa a* + gamma y* = 1                                                ok
+r (gamma - 1) = gamma - kappa                                          ok
+z' = N - 1 + D - (1-kappa) a* v T  for N = a + y                       ok
+N = v (1 + a* T)                                                       ok
+gamma - 1 + kappa - gamma/r = kappa (1 - 1/r)                          ok
+the same with a wrong sign (control)                                   ok
+nu >= 1: closed form                                                   ok
+g l = (1-p) theta                                                      ok
+nu <= 1: closed form                                                   ok
+p (1 + 1/P) = 1                                                        ok
+1/P - n = (1-nu) delta/((nu+delta) P)                                  ok
+p = 1: derivative in y                                                 ok
+p = 1: value at y = theta                                              ok
+n = (1-p)/p: closed form                                               ok
+last bracket                                                           ok
+last bracket, p = 1, x = theta                                         ok
+reserve: w + ln(1-w) + w t = t - ln(1+t)                               ok
+failed: 0

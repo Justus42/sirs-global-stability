@@ -1,0 +1,1 @@
+10000 random cases, largest real part -0.0010001671802502153
