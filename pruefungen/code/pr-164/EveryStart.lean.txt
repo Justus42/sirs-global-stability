@@ -1,0 +1,107 @@
+module
+
+public import SolutionNetworkSAIRS
+
+@[expose] public section
+open NetworkSAIRS Set Filter Topology
+
+namespace NetworkSAIRS
+variable {n : ℕ}
+
+/-- An equilibrium in `Γ̄`, with or without infection. -/
+def Rates.Rest (r : Rates n) (S A I R : Fin n → ℝ) : Prop :=
+  Admissible S A I R ∧ ∀ i, r.dS S A I R i = 0 ∧ r.dA S A I R i = 0 ∧ r.dI S A I R i = 0 ∧ r.dR S A I R i = 0
+
+theorem rest_free (r : Rates n) (hr : r.Valid) : r.Rest r.S₀ 0 0 r.R₀ := by
+  have h (i) : 0 < r.γ i + r.μ i + r.ν i := add_pos_of_pos_of_nonneg (hr.leave_R i) (hr.ν_nonneg i)
+  refine ⟨fun i => ⟨div_nonneg (hr.leave_R i).le (h i).le, le_rfl, le_rfl,
+    div_nonneg (hr.ν_nonneg i) (h i).le, ?_⟩, fun i => ⟨?_, ?_, ?_, ?_⟩⟩ <;> have := (h i).ne' <;>
+    simp [Rates.S₀, Rates.R₀, Rates.dS, Rates.dA, Rates.dI, Rates.dR, Rates.force] <;> field_simp <;> ring
+
+/-- "Every solution converges to an equilibrium", from the statements of the entry alone. -/
+theorem every_start (r : Rates n) (hr : r.Valid) (S A I R : ℝ → Fin n → ℝ) (h : r.Solves S A I R)
+    (h0 : Admissible (S 0) (A 0) (I 0) (R 0)) :
+    ∃ s a i q, r.Rest s a i q ∧ Tendsto S atTop (𝓝 s) ∧ Tendsto A atTop (𝓝 a) ∧ Tendsto I atTop (𝓝 i) ∧
+      Tendsto R atTop (𝓝 q) := by
+  rcases le_or_gt r.R0 1 with hR | hR
+  · exact ⟨_, _, _, _, rest_free r hr, (extinction r hr hR).2.2 S A I R h h0⟩
+  · obtain ⟨-, h1, s, a, i, q, h2, -, -, -, h3⟩ := convergence r hr hR
+    by_cases hI : r.Infectious (A 0) (I 0)
+    · exact ⟨s, a, i, q, ⟨h2.1, h2.2.1⟩, h3 S A I R h h0 hI⟩
+    · exact ⟨_, _, _, _, rest_free r hr, h1 S A I R h h0 hI⟩
+
+theorem const_of_periodic {X : Type*} [TopologicalSpace X] [T2Space X] {f : ℝ → X} {x : X} {T : ℝ} (hT : 0 < T)
+    (hp : ∀ t, 0 ≤ t → f (t + T) = f t) (h : Tendsto f atTop (𝓝 x)) {t : ℝ} (ht : 0 ≤ t) : f t = x := by
+  have h1 : ∀ k : ℕ, f (t + k * T) = f t := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [show t + ((k + 1 : ℕ) : ℝ) * T = t + k * T + T by push_cast; ring, hp _ (by positivity), ih]
+  have h2 : Tendsto (fun k : ℕ => t + k * T) atTop atTop :=
+    tendsto_atTop_add_const_left _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const hT)
+  exact tendsto_nhds_unique (tendsto_const_nhds.congr fun k => (h1 k).symm) (h.comp h2)
+
+/-- "No waves that go on forever": a periodic solution is constant. -/
+theorem no_periodic (r : Rates n) (hr : r.Valid) (S A I R : ℝ → Fin n → ℝ) (h : r.Solves S A I R)
+    (h0 : Admissible (S 0) (A 0) (I 0) (R 0)) (T : ℝ) (hT : 0 < T)
+    (hp : ∀ t, 0 ≤ t → S (t + T) = S t ∧ A (t + T) = A t ∧ I (t + T) = I t ∧ R (t + T) = R t) :
+    ∀ t, 0 ≤ t → S t = S 0 ∧ A t = A 0 ∧ I t = I 0 ∧ R t = R 0 := by
+  obtain ⟨s, a, i, q, -, h1, h2, h3, h4⟩ := every_start r hr S A I R h h0
+  have k1 := @const_of_periodic _ _ _ _ _ _ hT (fun t ht => (hp t ht).1) h1
+  have k2 := @const_of_periodic _ _ _ _ _ _ hT (fun t ht => (hp t ht).2.1) h2
+  have k3 := @const_of_periodic _ _ _ _ _ _ hT (fun t ht => (hp t ht).2.2.1) h3
+  have k4 := @const_of_periodic _ _ _ _ _ _ hT (fun t ht => (hp t ht).2.2.2) h4
+  exact fun t ht => ⟨(k1 ht).trans (k1 le_rfl).symm, (k2 ht).trans (k2 le_rfl).symm,
+    (k3 ht).trans (k3 le_rfl).symm, (k4 ht).trans (k4 le_rfl).symm⟩
+
+/-- The starts of `Fades`: nobody in stage `A`, and stage `I` only in cities where it infects nobody. -/
+theorem not_infectious_iff (r : Rates n) (hr : r.Valid) {S A I R : Fin n → ℝ} (h : Admissible S A I R) :
+    ¬ r.Infectious A I ↔ ∀ i, A i = 0 ∧ (I i = 0 ∨ ∀ k, r.βI k i = 0) := by
+  constructor
+  · refine fun hn i => ⟨((h i).2.1.eq_or_lt.resolve_right fun k => hn ⟨i, Or.inl k⟩).symm, ?_⟩
+    refine (h i).2.2.1.eq_or_lt.imp Eq.symm fun k j => ?_
+    exact ((hr.βI_nonneg j i).eq_or_lt.resolve_right fun m => hn ⟨i, Or.inr ⟨k, j, m⟩⟩).symm
+  · rintro hn ⟨i, k | ⟨k, j, m⟩⟩
+    · exact k.ne' (hn i).1
+    · exact (hn i).2.elim k.ne' fun z => m.ne' (z j)
+
+/-- If stage `I` infects from no city, then `Infectious` just says that somebody is in stage `A`. -/
+theorem infectious_of_zero (r : Rates n) (h : r.βI = 0) (A I : Fin n → ℝ) : r.Infectious A I ↔ ∃ i, 0 < A i := by
+  simp [Rates.Infectious, h]
+
+/-- Two cities: stage `I` infects only from city `1`. -/
+noncomputable def two : Rates 2 :=
+  ⟨fun _ _ => 3, fun _ j => if j = 0 then 0 else 3, 1, 1, 1, 1, 1, 1⟩
+
+theorem two_valid : two.Valid := by
+  refine ⟨fun _ _ => by simp [two], fun i j => ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp only [two]; split <;> norm_num
+  · have h : ∀ i j, 0 < (two.βA + two.βI) i j := fun i j => by
+      show (0 : ℝ) < 3 + (if j = 0 then 0 else 3)
+      split <;> norm_num
+    generalize two.βA + two.βI = M at h
+    exact (Matrix.isIrreducible_iff_exists_pow_pos fun i j => (h i j).le).2 fun i j =>
+      ⟨1, one_pos, by rw [pow_one]; exact h i j⟩
+  all_goals intro i; simp [two] <;> norm_num
+
+/-- Not empty, with infected people: everybody of city `0` in stage `I`. The same in city `1` is `Infectious`. -/
+theorem two_starts :
+    Admissible ![0, 1] 0 ![1, 0] (0 : Fin 2 → ℝ) ∧ ¬ two.Infectious 0 ![1, 0] ∧
+    Admissible ![1, 0] 0 ![0, 1] (0 : Fin 2 → ℝ) ∧ two.Infectious 0 ![0, 1] := by
+  refine ⟨fun i => ?_, ?_, fun i => ?_, 1, Or.inr ⟨by simp, 0, by simp [two]⟩⟩
+  · fin_cases i <;> simp
+  · rintro ⟨i, h | ⟨h, k, h'⟩⟩
+    · simp at h
+    · fin_cases i <;> simp [two] at h h'
+  · fin_cases i <;> simp
+
+end NetworkSAIRS
+
+#print axioms NetworkSAIRS.every_start
+#print axioms NetworkSAIRS.no_periodic
+#print axioms NetworkSAIRS.not_infectious_iff
+#print axioms NetworkSAIRS.infectious_of_zero
+#print axioms NetworkSAIRS.two_valid
+#print axioms NetworkSAIRS.two_starts
+#print axioms NetworkSAIRS.convergence
