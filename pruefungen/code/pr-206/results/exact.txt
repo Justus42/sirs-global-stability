@@ -1,0 +1,22 @@
+=== example D
+1 irreducible W, M: True True
+1 R0 > 1 for W : True ['857143/1000000', '1', '357143/500000']
+1 R0 > 1 for M : True ['1', '888889/1000000', '111111/500000']
+2 equilibrium residual zero: True
+3 degree 12  c0 != 0: True  roots with Re>0: 2  positive real roots: 0  squarefree: False
+4 no immunity: residual zero: True  u,v = ['1/3', '1/2', '1/2', '1/2', '1/3', '1/6']  roots with Re>0: 0 of 6
+5 M into W : x in [(0.20074927410749283, 0.20074929009250717), (0.17586810545868115, 0.17586812194131887), (0.24054616830546177, 0.24054618349453824)]  radius > 1: True
+   exact lower bound 1.0068642289008591
+5 W into M : x in [(0.1288523708885238, 0.1288523883114762), (0.16357935933579368, 0.16357937606420633), (0.5344313727443137, 0.5344313820556862)]  radius > 1: True
+   exact lower bound 1.008875353487763
+=== example C
+1 irreducible W, M: True True
+1 R0 > 1 for W : True ['1', '309073/500000']
+1 R0 > 1 for M : True ['1', '3123/8000']
+2 equilibrium residual zero: True
+3 degree 8  c0 != 0: True  roots with Re>0: 2  positive real roots: 0  squarefree: False
+4 no immunity: residual zero: True  u,v = ['1/6', '1/18', '1/2', '5/18']  roots with Re>0: 0 of 4
+5 M into W : x in [(0.3330138250301383, 0.3330138383698617), (0.6710174461101744, 0.6710174526898255)]  radius > 1: True
+   exact lower bound 1.0059830914113743
+5 W into M : x in [(0.3570644234706443, 0.3570644363293557), (0.6665527735655278, 0.6665527802344723)]  radius > 1: True
+   exact lower bound 1.0001372224265592
