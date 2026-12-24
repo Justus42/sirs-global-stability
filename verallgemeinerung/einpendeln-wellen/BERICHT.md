@@ -165,7 +165,6 @@ P hat Zeilensummen 1. Mit B_i = γ_i y_i*² q_i/(x_i* p_i) ist B_iP_ij = q_iy_i*
 
 - **Kopplung gleicht an.** Ungleiche, kaum verbundene Städte warten auf die langsamste. Mehr Kontakt lässt alle etwa gleich schnell zur Ruhe kommen, dafür fallen die ersten Wellen zusammen und der gemeinsame Gipfel wird höher.
 - **Die Lage zählt.** 40 gleich große, gleiche Städte, Start in der ersten, Tage zwischen dem ersten Gipfel der ersten und der letzten Stadt: trifft jede jede, 19 bei ε = 1 % und 8 bei 10 %. Treffen sich nur Nachbarn in einer Kette, 398 und 193. Eine Welle dauert hier 227 Tage.
-  Der Prüfbericht nennt für die Kette bei 1 % rund 200 Tage. Dort (wie in meinem ersten Lauf) starten die übrigen Städte mit einer winzigen künstlichen Zahl Infizierter, die von selbst wächst, bevor die Welle ankommt. Ohne sie sind es 398, und das passt zu den 91 Tagen, die der Prüfbericht für zehn Städte in einer Kette hat (rund 10 je Schritt).
 - **Gleich viele Dosen auf alle oder nur auf die halbe Region:** Am Tempo ändert das fast nichts (170 gegen 164 bis 169 Tage). Im Gleichgewicht sind bei Verteilung auf alle bis zu 3 % weniger infiziert (10 % Kontakte nach außen). Nur zwei Beispiele, je zwei Kopplungen.
 
 ## 6. Was bekannt ist
@@ -194,7 +193,7 @@ Kurze Suche mit alphaXiv, Websuche, PubMed und Palomar, kein MathSciNet, zbMATH 
 
 ## 8. Nachrechnung
 
-`sh run_all.sh`, etwa eine Minute, Ausgaben in `results/`. Vom selben Verfasser wie die Beweise. Den Stand nach Fassung 1 hat noch niemand sonst gelesen.
+`sh run_all.sh`, etwa eine Minute, Ausgaben in `results/`. Vom selben Verfasser wie die Beweise. Fassung 2 hat die prüfende Sitzung nachgelesen (`pruefungen/pr-182.md`, Abschnitt 8).
 
 - `one_city.py`: Kontrolle (Modell mit zwei gleichen Stadien gibt das SIRS-Spektrum auf 2·10⁻¹⁴), Formel (2) auch mit Vorlaufzeit, Tabelle, Schwingungen je nach Dauer des Impfschutzes, Gipfelvergleich (SIRS: 2.951 Paare, keines steigend).
 - `network.py`: Satz 2 an 40.000 Netzen samt Gegenprobe mit einseitigen Wegen, Ring, zehn Städte, ungleiche Impfung.
