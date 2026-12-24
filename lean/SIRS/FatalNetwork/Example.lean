@@ -79,4 +79,10 @@ theorem ringFatal_R0 : 1 < ringFatal.R0 := by
   norm_num [Params.x₀, Params.σ, Params.e, ringFatal, ringW, Fin.sum_univ_three] at a0 a1 a2
   linarith
 
+/-- The whole threshold behaviour of `ringFatal`. Since `1 < R0`, all solutions with infection converge to the only
+equilibrium with infection. -/
+theorem ringFatal_thresholdLaw :
+    ThresholdLaw ringFatal.field ringFatal.admissible ringFatal.infected ringFatal.diseaseFree ringFatal.R0 :=
+  fatalTheorem 3 _ ringFatal_valid ringFatal_cond.1
+
 end SIRS.FatalNetwork.Examples

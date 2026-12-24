@@ -78,7 +78,7 @@ theorem toFatal_valid : P.toFatal.Valid where
     rw [sub_zero, mul_one]; exact hP.δμ_pos i
   closed _ _ := ⟨rfl, rfl, rfl⟩
 
-theorem x₀_eq (i : ι) : P.toFatal.x₀ i = P.x₀ i := by
+theorem toFatal_x₀ (i : ι) : P.toFatal.x₀ i = P.x₀ i := by
   have h1 := hP.δμ_pos i
   have h2 := hP.ν_nonneg i
   change (if P.μ i = 0 then P.δ i / (P.δ i + P.ν i) else P.μ i * (P.δ i + P.μ i + 0 - 0 * (P.μ i + 0))
@@ -94,13 +94,13 @@ theorem embed_free : embed P.diseaseFree = P.toFatal.diseaseFree := FatalNetwork
   have h2 := hP.ν_nonneg i
   have h3 : P.δ i + P.μ i + P.ν i ≠ 0 := by linarith
   refine ⟨?_, rfl, rfl, ?_⟩
-  · refine Eq.trans ?_ (hP.x₀_eq i).symm
+  · refine Eq.trans ?_ (hP.toFatal_x₀ i).symm
     change 1 - 0 - 0 - P.ν i / (P.δ i + P.μ i + P.ν i) = (P.δ i + P.μ i) / (P.δ i + P.μ i + P.ν i)
     field_simp
     ring
   · change P.ν i / (P.δ i + P.μ i + P.ν i) = (P.μ i * 0 + P.ν i * P.toFatal.x₀ i) / (P.δ i + P.μ i + 0)
     have h4 : P.δ i + P.μ i + 0 ≠ 0 := by linarith
-    rw [hP.x₀_eq i, x₀]
+    rw [hP.toFatal_x₀ i, x₀]
     field_simp
     ring
 
@@ -112,12 +112,12 @@ theorem embed_mem {s : State ι} (hs : s ∈ admissible ι) : embed s ∈ P.toFa
 
 variable [Fintype ι]
 
-theorem R0_eq [DecidableEq ι] : P.toFatal.R0 = P.R0 := by
+theorem toFatal_R0 [DecidableEq ι] : P.toFatal.R0 = P.R0 := by
   have h : P.toFatal.nextGen = P.nextGen := by
     ext i j
     change P.toFatal.x₀ i * (P.WA i j / (P.α j + P.κ j + P.μ j + 0)
       + P.WI i j * P.α j / ((P.α j + P.κ j + P.μ j + 0) * (P.γ j + P.μ j + 0))) = _
-    rw [hP.x₀_eq i, add_zero, add_zero]
+    rw [hP.toFatal_x₀ i, add_zero, add_zero]
     rfl
   rw [FatalNetwork.Params.R0, h, R0]
 
@@ -202,7 +202,7 @@ theorem thresholdLaw_of_fatal [DecidableEq ι]
     (h : ThresholdLaw P.toFatal.field P.toFatal.admissible P.toFatal.infected P.toFatal.diseaseFree P.toFatal.R0) :
     ThresholdLaw P.field (admissible ι) P.toParams.infected P.diseaseFree P.R0 := by
   obtain ⟨h1, h2, h3⟩ := h
-  rw [hP.R0_eq] at h2 h3
+  rw [hP.toFatal_R0] at h2 h3
   have size : ∀ s : State ι, ∀ i, FatalNetwork.Net.size (embed s) i = 1 := fun s i => by
     change 1 - s.a i - s.y i - s.z i + s.a i + s.y i + s.z i = 1
     ring

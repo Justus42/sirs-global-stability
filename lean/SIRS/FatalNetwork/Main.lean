@@ -1,6 +1,7 @@
 module
 
 public import SIRS.FatalNetwork.CityMain
+public import SIRS.FatalNetwork.FastRecovery.Main
 public import SIRS.FatalNetwork.NetConverge
 public import SIRS.FatalNetwork.NetExtinction
 public import SIRS.FatalNetwork.Newborn
@@ -13,6 +14,7 @@ public import SIRS.FatalNetwork.Newborn
 * `Params.Valid.solutions`, `Params.Valid.of_R0_le_one`, `Params.Valid.of_one_lt_R0`: what holds without (A), (B), (C).
 * `Params.Valid.globallyStable`: the equilibrium with infection is stable and attracts all solutions with infection, if
   every city is good (`City.Good`).
+* `fatalTheorem`, `unconditionalTheorem`: the two statements.
 -/
 
 open Set Filter Topology
@@ -99,12 +101,29 @@ end Valid
 
 end Params
 
-/-- **Good cities**: nobody dies from the disease; or `0 < γ i` and an inequality holds, and there is no vaccination or no
-additional death of the immune; or immunity lasts for life. -/
+/-- **A city with (A), (B) or (C) is good.** -/
 theorem Params.Valid.good {ι : Type*} [Fintype ι] {P : Params ι} (hP : P.Valid) {e : State ι} (he : P.toNet.IsEndemic e)
-    {i : ι} (hc : P.CondA i ∨ (0 < P.γ i ∧ P.κ i * (P.α i + P.κ i + P.dA i) ≤ P.κ i * (P.γ i + P.dY i) + P.α i * P.γ i ∧
-      (P.ν i = 0 ∨ P.dZ i = 0)) ∨ P.CondC i) : (P.toNet.cityAt e i).Good :=
-  (hP.toNet_valid.cityAt_ok he i).good hc
+    {i : ι} (hc : P.CondA i ∨ P.CondB i ∨ P.CondC i) : (P.toNet.cityAt e i).Good := by
+  have h := hP.toNet_valid.cityAt_ok he i
+  by_cases hA : P.CondA i
+  · exact h.good (Or.inl hA)
+  rcases (hP.δ_nonneg i).eq_or_lt with hδ | hδ
+  · exact h.good (Or.inr (Or.inr hδ.symm))
+  obtain ⟨hγ, hB⟩ := (hc.resolve_left hA).resolve_right hδ.ne'
+  rcases le_or_gt (P.κ i * (P.α i + P.κ i + P.dA i)) (P.κ i * (P.γ i + P.dY i) + P.α i * P.γ i) with h1 | h1
+  · exact h.good (Or.inr (Or.inl ⟨hγ, h1, hB.imp_right And.left⟩))
+  · exact h.good_fast ⟨hγ, h1, hB.imp_right fun h2 => ⟨h2.1, by
+      have h3 := h2.2.resolve_left h1.not_ge
+      change P.κ i * (P.δ i - (P.γ i + P.dY i)) ≤ P.α i * P.γ i
+      linarith⟩⟩ hδ hA
+
+/-- **The theorem**, exactly as stated in `SIRS/FatalNetwork/Statement.lean`. -/
+theorem fatalTheorem : FatalTheorem := fun _ _ hP hc =>
+  hP.thresholdLaw (fun i => by
+    rcases hc i with h | h | h
+    · exact Or.inr (Or.inl h.2.2)
+    · exact h.2.imp_right fun h1 => Or.inl h1.1
+    · exact Or.inr (Or.inr h)) fun _ he i => hP.good he (hc i)
 
 /-- **What holds without (A), (B), (C)**, exactly as stated in `SIRS/FatalNetwork/Statement.lean`. -/
 theorem unconditionalTheorem : UnconditionalTheorem := fun _ _ hP =>
