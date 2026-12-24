@@ -1,0 +1,5 @@
+1. networks 60 largest residual 6.661338147750939e-16 corners lead to different equilibria 0
+2. variant 2 longest doubling time 388.05356536054114 deepest dip before 1.6405815289924808e-05
+2. variant 1 longest doubling time 309.0993828540762 deepest dip before 9.94382252047998e-07
+3. eigenvalues with largest real part [np.complex128(0.004716505978909742+0.020118783532287212j), np.complex128(0.004716505978909742-0.020118783532287212j), np.complex128(-0.009999999999999962+0j)]
+   exact: J'S + SJ - 2kS positive definite True  e'Se > 0 True  signs of S (floating point) 2 positive
