@@ -133,3 +133,24 @@ Abschnitte 1 und 3 bis 6 von `BEWEIS.md` mit dem Code verglichen: Modell, Voraus
 - Den Beweis Zeile für Zeile. Dass die Schlüsse stimmen, bestätigt der Kernel. Gelesen habe ich Aussage, Definitionen, Zusammenbau und die neuen Ungleichungen im Überblick.
 
 **Nachmachen:** In einem frischen Klon des geprüften Stands `ChallengeN.lean`, `SolutionN.lean` und `Edge.lean` nach `lean/` legen, als `lean_lib` in `lakefile.toml` eintragen, in `comparatorN.json` die Pfade einsetzen, dann `lake exe cache get`, `lake comparator --config comparatorN.json`, `lake build Edge`.
+
+## 9. Nachtrag, 24.12.2026: Text-Änderungen in Pull Request 177
+
+Geprüft am Commit `c4583ff5244369d92a574504145f8d91b6d68048` gegen `main` (`9a80e2c`). Nur gelesen und verglichen, nichts neu gebaut und nichts neu gesucht. Prüfer: Claude Opus 5.6 (KI), dieselbe Sitzung wie oben.
+
+**Urteil: bestanden. Inhaltlich ist vor dem Merge nichts zwingend zu ändern.** Die Prüfungen auf GitHub liefen beim Lesen noch und müssen vorher grün sein.
+
+| Teil | Verglichen mit | Ergebnis |
+|---|---|---|
+| Umfang | Unterschied zu `main` | drei Dateien. In Lean nur ein Kommentar (0,0081 statt 0,0082), er stimmt |
+| `impfung-netz-alle-raten-lean/BEWEIS.md`, Abschnitt 1 | `Params.nextGen`, `Params.R0`, `Params.Basic` | Matrix K, X_i, „unzerlegbar“ für die Summe, Fall einer Stadt und erlaubter Start stimmen |
+| Abschnitt 2, Theoreme 5, 6, 9, 14, 15 | Quelltext von arXiv 2202.02993v2 | Nummern und Aussagen stimmen, auch die Übersetzung der Bedingungen von Theorem 15 |
+| Abschnitt 2, R0-Formel | wie oben, Abschnitt 4 | stimmt und ist vorsichtig genug |
+| Abschnitt 2, fremde Beweise für eine Stadt | Literaturbericht, Abschnitt 8.3 | Konten, Daten, Commits und Pull Requests stimmen überein. Die fremden Repos habe ich nicht selbst geöffnet |
+| Abschnitte 5 und 7 | Befunde aus Abschnitt 2 oben | eingearbeitet |
+
+**Freiwillig, kann auch später kommen:**
+
+1. Abschnitt 2: Der Artikel setzt voraus, dass beide Ansteckungsmatrizen **einzeln** unzerlegbar sind und keine Null auf der Diagonale haben. Hier reicht die Summe. Das fehlt in der Liste „Darüber hinaus gehen hier“.
+2. Abschnitt 2: Laut Literaturbericht bauen 0thomas und bigdog69-lab nach eigener Angabe auf Pull Request 769 auf, und Commit-Daten setzen die Autoren selbst. Die drei Beweise sind also nicht unabhängig voneinander. Beides steht nicht im Text.
+3. `impfung-netz-lebenslang-lean/BEWEIS.md`, Abschnitt 2, endet noch mit „Ob das anderswo steht, wurde nicht gesucht“. Das ist seit Abschnitt 8 des Literaturberichts überholt.
