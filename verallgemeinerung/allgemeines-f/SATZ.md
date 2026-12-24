@@ -178,7 +178,7 @@ Instabile Gleichgewichte sind schon durch [S], Satz 5(a), ausgeschlossen, darum 
 ## 6. Was bekannt ist
 
 - **Seit 2015:** Zwei weitere Websuchen und die vier bei Semantic Scholar gelisteten zitierenden Arbeiten (Titel und Abstracts, 22.12.2026) ergaben keine Antwort auf Remark 3. Das ist dünn. MathSciNet, zbMATH und Google Scholar sind nicht durchsucht.
-- **Ungelesen und möglicherweise vorwegnehmend:** Luo, Zhang, Teng, Zheng 2021 (`literatur/2026-12-22_luo-2021.md`). Teng ist Mitautor beider Arbeiten.
+- **Luo, Zhang, Teng, Zheng 2021**, seit 24.12.2026 im Volltext gelesen (`literatur/2026-12-24_luo-2021-volltext.md`): Modell mit Latenzzeit. Die Konvergenz bei R0 > 1 steht dort nur für dauerhafte Immunität. Teng ist Mitautor beider Arbeiten.
 - **Eine Stadt: Tang, Teng, Abdurahman 2017** (Bull. Malays. Math. Sci. Soc. 40, 237–258, doi 10.1007/s40840-016-0315-5) [Volltext]. Modell mit βf(S)g(I), drei Sterberaten und Impfung mit Rate η. Einzelheiten in `literatur/2026-12-22_volltexte-li-tang.md`.
   - *f(S) = S, Corollary 3.1:* globale Stabilität für R0 ≤ 1 und R0 > 1, wenn (d₁ + d₃)γ > (d₂ + d₃)η ist. Ohne Impfung ist das immer erfüllt. Der Beweis braucht δ > 0. (6) wird **nicht** verlangt, (A) und (D) auch nicht. Für eine Stadt mit f(S) = S ist dieser Fall also bekannt.
   - *Allgemeines f, Theorem 3.2:* nur unter einer Bedingung (H₃) an die Steigungen von f. Sie schließt aus, dass f irgendwo beliebig flach wird [eigene Überlegung]. Teil 1 hier kommt bei gleichen Sterberaten und ohne Impfung ohne (H₃) aus.
