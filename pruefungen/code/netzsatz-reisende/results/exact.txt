@@ -1,0 +1,8 @@
+mass conserved       True
+1: same vector field True   control False
+1: X unchanged       True   durations True
+1: X is the infection-free equilibrium True
+3: shift             True   condition (3) True
+3: mu(1-T) = mu*eps - delta*z_m True
+3: formula for V'    True
+3: Re H              True

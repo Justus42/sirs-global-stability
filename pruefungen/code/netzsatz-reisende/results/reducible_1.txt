@@ -1,0 +1,1 @@
+R0 = 1 exactly, infected -> 2 (not hyperbolic)             worst distance to the predicted equilibrium 7.7e-08 at t = 1e+07  ok  infected parts [0, 1]

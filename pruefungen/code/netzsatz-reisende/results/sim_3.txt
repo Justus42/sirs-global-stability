@@ -1,0 +1,6 @@
+all newborns vaccinated        networks 12, starts 5 each, not at the equilibrium: 0, worst distance 3.7e-12, two iterations differ by 2.8e-16, largest Re eigenvalue -2.8e-01, smallest a* 1.8e-03
+h in one city                  networks 12, starts 5 each, not at the equilibrium: 0, worst distance 1.8e-11, two iterations differ by 6.7e-16, largest Re eigenvalue -8.1e-02, smallest a* 8.8e-05
+tiny h, one city               networks 12, starts 5 each, not at the equilibrium: 0, worst distance 4.8e-11, two iterations differ by 1.4e-15, largest Re eigenvalue -4.9e-02, smallest a* 1.3e-09
+infected arrivals, one city    networks 12, starts 5 each, not at the equilibrium: 0, worst distance 1.1e-11, two iterations differ by 5.6e-16, largest Re eigenvalue -2.0e-01, smallest a* 3.2e-03
+all arrivals infected          networks 12, starts 5 each, not at the equilibrium: 0, worst distance 5.2e-12, two iterations differ by 1.7e-16, largest Re eigenvalue -3.4e-01, smallest a* 9.1e-05
+tiny h, R0 = 1                 networks 12, starts 5 each, not at the equilibrium: 0, worst distance 4.5e-12, two iterations differ by 1.2e-15, largest Re eigenvalue -3.0e-04, smallest a* 2.3e-07

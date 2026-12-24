@@ -1,0 +1,1 @@
+noTheta: networks with V' > 0: 5 of 400, states 739652, largest V'/scale 4.1e-01, cities delta=0 / kappa<=gamma / kappa>gamma: [77, 577, 294]
