@@ -1,0 +1,1 @@
+2 gen all 500 30 0 14 1 | 787 starts, best 0.2202, base -0.0447, leading 0.00338+0.01498j | W_ii [1.213e+00 3.283e-06] | UNSTABLE

@@ -1,0 +1,30 @@
+E1: 2 equal cities, symmetric movement, people staying in city 2 infect nobody
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00230870 +- 0.01319583 i
+   W = [[1.1368, 0.0], [23.355, 0.0]]
+   x* = [0.8441, 0.73707]  y* = [4.6e-05, 0.00079]  z* = [0.15586, 0.26214]
+   W_ii (1 - z_i*) = [0.95962, 0.0]  (condition A of the theorem: all >= 1)
+E1b: the same with a little infection from everywhere to everywhere
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00218374 +- 0.01339376 i
+   W = [[1.1254, 0.00066193], [23.122, 0.013599]]
+   x* = [0.8441, 0.73707]  y* = [4.6e-05, 0.00079]  z* = [0.15586, 0.26214]
+   W_ii (1 - z_i*) = [0.95002, 0.010034]  (condition A of the theorem: all >= 1)
+E2: 3 cities in a ring, infection only at home
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00093661 +- 0.01501664 i
+   W = [[0.049656, 0.0, 0.0], [0.0, 2.1725, 0.0], [0.0, 0.0, 1.0776]]
+   x* = [0.91945, 0.91798, 0.91173]  y* = [4.7e-06, 0.00082, 0.00022]  z* = [0.080542, 0.0812, 0.088049]
+   W_ii (1 - z_i*) = [0.045656, 1.996, 0.98275]  (condition A of the theorem: all >= 1)
+E4: 3 cities in a ring, infection only at home, every city keeps the infection going by itself (W_ii > 1)
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00081069 +- 0.03796765 i
+   W = [[1.0642, 0.0, 0.0], [0.0, 8.6495, 0.0], [0.0, 0.0, 1.4518]]
+   x* = [0.68447, 0.68025, 0.66686]  y* = [8.6e-05, 0.0037, 0.00081]  z* = [0.31544, 0.31605, 0.33233]
+   W_ii (1 - z_i*) = [0.72852, 5.9158, 0.96932]  (condition A of the theorem: all >= 1)
+E3: 3 cities in a line, balanced traffic, infection only at home, delta = 1/10000
+   unstable eigenvalues: Routh 2, enclosures 2; leading 0.00003790 +- 0.00085196 i
+   W = [[1.0034, 0.0, 0.0], [0.0, 0.30568, 0.0], [0.0, 0.0, 6.9866]]
+   x* = [0.99806, 0.99809, 0.99807]  y* = [2.6e-07, 9e-08, 2.01e-05]  z* = [0.001937, 0.0019069, 0.0019102]
+   W_ii (1 - z_i*) = [1.0014, 0.3051, 6.9733]  (condition A of the theorem: all >= 1)
+control: ring of E2, equal prevalence in all cities
+   unstable eigenvalues: Routh 0, enclosures 0; leading -0.00200200 +- 0.04476615 i
+   W = [[2.004, 0.0, 0.0], [0.0, 2.004, 0.0], [0.0, 0.0, 2.004]]
+   x* = [0.499, 0.499, 0.499]  y* = [0.001, 0.001, 0.001]  z* = [0.5, 0.5, 0.5]
+   W_ii (1 - z_i*) = [1.002, 1.002, 1.002]  (condition A of the theorem: all >= 1)

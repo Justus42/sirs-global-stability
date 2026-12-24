@@ -1,0 +1,1 @@
+max rel error of formula 4.413069404913608e-14 | nets neither/b only/a only/both [2043, 883, 124, 938] | states with V1>0 when both hold: 0 | control, random weights: formula fails in 3171 of 3171 networks

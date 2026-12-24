@@ -1,0 +1,2 @@
+2831345 networks meet the hypotheses (86695 close to the limit); smallest beta(1-z*) = 1.0000 (needed 1), smallest slack in (b) = 0.9980 (needed 0), violations 0
+bounds used in the proof: y_i*/lower bound >= 1.000, upper bound/y_max >= 1.019 (both must be >= 1)
