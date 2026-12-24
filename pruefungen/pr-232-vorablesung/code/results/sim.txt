@@ -1,0 +1,2 @@
+K=1e+03 0 moved: 2.036e-02 (K*d = 20.4), not moved: 1.20
+K=3e+03 0 moved: 6.851e-03 (K*d = 20.6), not moved: 1.22

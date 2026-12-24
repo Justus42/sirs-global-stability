@@ -1,0 +1,68 @@
+# 1 model
+ok   rates nonnegative, first kind strictly 
+ok   equilibrium of all 1600 equations is exact, all entries positive 
+ok   R0^2 = product around one pair > 1 R0 = 5.33573e+14
+ok   disease-free value x0 solves x' = z' = 0 
+ok   (2.1)-(2.5), (5.1), (5.2) from the true field, n = 200, K = 10^32, arbitrary split a : y 
+ok   the same for 40 random K and n = 5 
+ok   control: without the term G_ q 
+ok   control: nu doubled 
+# 2 inequalities from the ranges
+ok   phi in [0.067, 1.77] 
+ok   0 < q < 23.9 
+ok   W 
+ok   E 
+ok   f 
+ok   H 9.564679104477612
+ok   Y = 5: H < -4 -4.808953389830508
+ok   Y = 5: inward 
+ok   Y = -5: H > 0.38 0.43532089552238806
+ok   Y = -5: inward 
+ok   G = 6 5.504247724
+ok   Z = 1 
+ok   p, u, V > 0 at the start 
+ok   Q <= 2S, 10^8 Q/K <= 10^-6 
+ok   dphi 2.7000000000005
+ok   dq 977.2777901538933
+ok   dE, df 0.0076869
+ok   dH at the Y wall <= -1700 Q -1805.033080864298
+ok   d(phi H) <= -80 Q -95.11258283581363
+ok   |bY| <= 18K 16.929482014925373
+ok   Y wall <= -50 K Q -68.67184253730689
+ok   Y wall beats the slope 
+ok   dbG -294.9850461325
+ok   bG 11.504247724
+ok   G wall <= -1 -253.98229379525
+ok   G wall beats the slope 
+     text, section 4: 0.9*140 > 125 + 1 is False (both sides 126)
+ok   Z wall <= -0.7 A4 Q -0.8
+ok   Z wall beats the slope 
+ok   D0 
+ok   N 797.4302350189352
+ok   rho zeta 2357.973861278186
+ok   rho P 
+ok   dN 120401.1217486968
+ok   d rho 450127.5777306091
+ok   (5.3) 
+ok   (5.4) 6420896.389524243
+ok   b in step 1 1.385750102e-12
+ok   disturbance in step 1 
+ok   (7.1) 
+ok   tube is not left 
+ok   v and P strictly inside 
+ok   b in step 2 2.771500204e-05
+ok   a0 bounds the disturbance 
+ok   its integral 
+ok   (7.2) 
+ok   5D and 20D are not reached 
+ok   start of step 2 
+ok   Phi maps into Omega 4.0960000216e-08
+ok   contraction 3/4 0.71192
+ok   closing of the certificate in logarithms 
+ok   not all v equal 
+# 3 attack with the true field, n = 5, K = 10^32
+ok   Lemma 1: always inward {'G': -0.496538048, 'Y': -0.03176625, 'Z': -1.0}
+ok   Lemma 2: always inward {'Y': -117.01724441611755, 'Z': -0.8, 'G': -254.00016886214925}
+ok   control: 20 instead of 2000 for Y breaks Lemma 2 8 of 600
+ok   control: 1500 instead of 2500 for G breaks Lemma 2 104 of 600
+failed: []
