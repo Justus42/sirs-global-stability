@@ -119,9 +119,9 @@ noncomputable def units (P : Params ι) (i : ι) (ξ : ℝ) : Units where
   P := (1 - ξ) / ξ
   θ := min 1 ((P.γ i + P.μ i) / (P.α i + P.κ i + P.μ i))
 
-namespace Valid
+namespace Basic
 
-variable {P : Params ι} (hP : P.Valid) (i : ι)
+variable {P : Params ι} (hP : P.Basic) (i : ι)
 
 include hP
 
@@ -132,6 +132,14 @@ theorem m_pos : 0 < P.α i + P.γ i + P.μ i := by linarith [hP.α_pos i, hP.γ�
 
 theorem Γ_pos : 0 < P.Γ i :=
   div_pos (mul_pos (hP.γμ_pos i) (hP.r_pos i)) (hP.m_pos i)
+
+end Basic
+
+namespace Valid
+
+variable {P : Params ι} (hP : P.Valid) (i : ι)
+
+include hP
 
 theorem units_valid (hκ : P.κ i ≤ P.γ i) (hν : P.ν i + P.μ i ≤ P.Γ i) {ξ : ℝ} (h0 : 0 < ξ)
     (h1 : ξ < 1) : (P.units i ξ).Valid := by

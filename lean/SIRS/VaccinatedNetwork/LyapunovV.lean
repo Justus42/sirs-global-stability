@@ -50,37 +50,37 @@ variable [Fintype ι] {P : Params ι} {e s : State ι}
 
 section AtEquilibrium
 
-variable (hP : P.Valid) (he : P.IsEndemic e) (i : ι)
+variable (hP : P.Basic) (he : P.IsEndemic e) {i : ι}
 
 include hP he
 
-theorem size_pos : 0 < size e i :=
+theorem size_pos (i : ι) : 0 < size e i :=
   add_pos (hP.endemic_mem_domain he i).2.1 (hP.endemic_mem_domain he i).2.2.1
 
-theorem a_units : (P.unitsAt e i).a * size e i = e.a i := by
-  have h2 := (Valid.field_eq_zero_iff.1 he.2.2 i).2.1
+theorem a_units (i : ι) : (P.unitsAt e i).a * size e i = e.a i := by
+  have h2 := (Basic.field_eq_zero_iff.1 he.2.2 i).2.1
   have := (hP.m_pos i).ne'
   simp only [unitsAt, units, size]
   field_simp
   linear_combination -h2
 
-theorem y_units : (P.unitsAt e i).y * size e i = e.y i := by
-  have h2 := (Valid.field_eq_zero_iff.1 he.2.2 i).2.1
+theorem y_units (i : ι) : (P.unitsAt e i).y * size e i = e.y i := by
+  have h2 := (Basic.field_eq_zero_iff.1 he.2.2 i).2.1
   have := (hP.m_pos i).ne'
   simp only [unitsAt, units, size]
   field_simp
   linear_combination h2
 
 /-- The new infections at the equilibrium. -/
-theorem flow_units : P.Γ i * size e i = (P.α i + P.κ i + P.μ i) * e.a i := by
-  have h2 := (Valid.field_eq_zero_iff.1 he.2.2 i).2.1
+theorem flow_units (i : ι) : P.Γ i * size e i = (P.α i + P.κ i + P.μ i) * e.a i := by
+  have h2 := (Basic.field_eq_zero_iff.1 he.2.2 i).2.1
   have := (hP.m_pos i).ne'
   simp only [Γ, size]
   field_simp
   linear_combination -(P.α i + P.κ i + P.μ i) * h2
 
-theorem ℓ_units : (P.unitsAt e i).ℓ * size e i = e.x i := by
-  have h1 := Valid.balance he.2.2 i
+theorem ℓ_units (i : ι) : (P.unitsAt e i).ℓ * size e i = e.x i := by
+  have h1 := Basic.balance he.2.2 i
   have h2 := hP.x₀_eq i
   have h3 := flow_units hP he i
   have hx := hP.x_lt_x₀ he i
@@ -99,11 +99,10 @@ theorem ℓ_units : (P.unitsAt e i).ℓ * size e i = e.x i := by
   rw [h6, div_mul_eq_mul_div, div_eq_iff (mul_pos hA h5).ne']
   linear_combination e.x i * h4
 
-theorem zs_units : (P.unitsAt e i).zs = P.zt e e i := by
+theorem zs_units (hδ : 0 < P.δ i) : (P.unitsAt e i).zs = P.zt e e i := by
   have hS := size_pos hP he i
   have hΓ := hP.Γ_pos i
-  have hδ := hP.δ_pos i
-  have h1 := Valid.balance he.2.2 i
+  have h1 := Basic.balance he.2.2 i
   have h3 := flow_units hP he i
   have h4 := ℓ_units hP he i
   have h5 := e.sum_eq_one i
@@ -118,7 +117,7 @@ theorem zs_units : (P.unitsAt e i).zs = P.zt e e i := by
   field_simp
   linear_combination -h1 - P.δ i * h5
 
-theorem drift_units (s : State ι) : P.Γ i * size e i * (P.unitsAt e i).drift (s.x i / e.x i) (P.zt e s i)
+theorem drift_units (hδ : 0 < P.δ i) (s : State ι) : P.Γ i * size e i * (P.unitsAt e i).drift (s.x i / e.x i) (P.zt e s i)
     = (P.ν i + P.μ i) * (s.x i - e.x i) - P.δ i * (s.z i - e.z i) := by
   have hS := (size_pos hP he i).ne'
   have hΓ := (hP.Γ_pos i).ne'
@@ -132,22 +131,22 @@ theorem drift_units (s : State ι) : P.Γ i * size e i * (P.unitsAt e i).drift (
   have h7 : size e i * (P.zt e s i - P.zt e e i) = s.z i - e.z i := by
     simp only [zt]; field_simp; ring
   have h8 : e.x i * (s.x i / e.x i - 1) = s.x i - e.x i := by field_simp
-  rw [Units.drift, zs_units hP he i]
+  rw [Units.drift, zs_units hP he hδ]
   linear_combination size e i * (s.x i / e.x i - 1) * h5 + (P.ν i + P.μ i) * (s.x i / e.x i - 1) * h4
     + (P.ν i + P.μ i) * h8 - size e i * (P.zt e s i - P.zt e e i) * h6 - P.δ i * h7
 
-theorem dz_units (s : State ι) : P.Γ i * size e i
+theorem dz_units (hδ : 0 < P.δ i) (s : State ι) : P.Γ i * size e i
     * (P.unitsAt e i).dz (s.x i / e.x i) (s.a i / e.a i) (s.y i / e.y i) (P.zt e s i) = P.dz s i := by
   obtain ⟨-, a0, y0, -⟩ := hP.endemic_mem_domain he i
   have hΓ := (hP.Γ_pos i).ne'
-  have h1 := drift_units hP he i s
+  have h1 := drift_units hP he hδ s
   have h2 := a_units hP he i
   have h3 := y_units hP he i
   have h4 : P.Γ i * (P.unitsAt e i).κ = P.κ i + P.μ i := by simp only [unitsAt, units]; field_simp
   have h5 : P.Γ i * (P.unitsAt e i).γ = P.γ i + P.μ i := by simp only [unitsAt, units]; field_simp
   have h6 : e.a i * (s.a i / e.a i) = s.a i := mul_div_cancel₀ _ a0.ne'
   have h7 : e.y i * (s.y i / e.y i) = s.y i := mul_div_cancel₀ _ y0.ne'
-  have h8 := Valid.balance he.2.2 i
+  have h8 := Basic.balance he.2.2 i
   have h9 := flow_units hP he i
   have h10 := e.sum_eq_one i
   have h11 := s.sum_eq_one i
@@ -162,7 +161,7 @@ theorem dz_units (s : State ι) : P.Γ i * size e i
   simp only [Units.dz, Params.dz]
   linear_combination h12 + h13 + h1 - h9 + h8 + P.δ i * h10 + P.μ i * h11
 
-theorem sum_units (s : State ι) : (P.unitsAt e i).a * (s.a i / e.a i)
+theorem sum_units (hδ : 0 < P.δ i) (s : State ι) : (P.unitsAt e i).a * (s.a i / e.a i)
       + (P.unitsAt e i).y * (s.y i / e.y i)
     = 1 - (P.unitsAt e i).ℓ * (s.x i / e.x i - 1) - (P.zt e s i - (P.unitsAt e i).zs) := by
   obtain ⟨x0, a0, y0, -⟩ := hP.endemic_mem_domain he i
@@ -178,7 +177,7 @@ theorem sum_units (s : State ι) : (P.unitsAt e i).a * (s.a i / e.a i)
   have h10 := e.sum_eq_one i
   have h11 := s.sum_eq_one i
   have h12 : size e i = e.a i + e.y i := rfl
-  rw [zs_units hP he i]
+  rw [zs_units hP he hδ]
   refine mul_left_cancel₀ hS ?_
   linear_combination (s.a i / e.a i) * h2 + h6 + (s.y i / e.y i) * h3 + h7
     + (s.x i / e.x i - 1) * h4 + h8 + h9 - h12 + h11 - h10
@@ -333,10 +332,10 @@ theorem cityDot_le (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (hs
   have hd := hP.endemic_mem_domain he
   obtain ⟨X0, A0, Y0, -⟩ := hd i
   obtain ⟨x0, a0, y0, -⟩ := hs i
-  obtain ⟨hda, hdy, -⟩ := Params.Valid.field_eq_zero_iff.1 he.2.2 i
-  have hflow := Params.flow_units hP he i
-  have hdrift := Params.drift_units hP he i s
-  have hdz := Params.dz_units hP he i s
+  obtain ⟨hda, hdy, -⟩ := Params.Basic.field_eq_zero_iff.1 he.2.2 i
+  have hflow := Params.flow_units hP.toBasic he i
+  have hdrift := Params.drift_units hP.toBasic he (hP.δ_pos i) s
+  have hdz := Params.dz_units hP.toBasic he (hP.δ_pos i) s
   have hr := hP.r_pos i
   have hg := hP.γμ_pos i
   have hα := hP.α_pos i
@@ -380,7 +379,7 @@ theorem cityDot_le (hP : P.Valid) (he : P.IsEndemic e) (hc : ∀ i, 0 < c i) (hs
   have h1 : -(P.toParams.da s i + P.toParams.dy s i + B * Z)
       = B - s.x i * P.toParams.force s i - B * D := by
     rw [hdz, P.dx_eq, hdrift, hBa]
-    have k1 := Params.Valid.balance he.2.2 i
+    have k1 := Params.Basic.balance he.2.2 i
     have k2 := e.sum_eq_one i
     linear_combination k1 + P.δ i * k2
   have h2 : P.toParams.da s i = s.x i * P.toParams.force s i - B * ε := by
