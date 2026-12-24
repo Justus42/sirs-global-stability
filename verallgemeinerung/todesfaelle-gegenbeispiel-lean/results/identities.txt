@@ -1,0 +1,15 @@
+equilibrium x 0
+equilibrium b 0
+equilibrium z 0
+v' 0
+size' 0
+P' 0
+G' 0
+q' 0
+Y' 0
+Z' 0
+a + y = b 0
+R0 at K = 10^32: 5.33573e+14  R0^2 > 1 exactly: True
+rates of the cities M at K = 10^32: [1.000e+128, 1.995e+63, 1.000e+160]
+control, wrong nu: True
+control, Y' without G_ q: True

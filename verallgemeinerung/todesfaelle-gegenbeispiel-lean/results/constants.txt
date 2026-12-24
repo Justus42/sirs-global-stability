@@ -1,0 +1,36 @@
+# Lemma 1: values
+ok  phi below: 0.067 < 0.0675
+ok  phi above: 1.76 < 1.77
+ok  q: 23.8806 < 24
+ok  E = q - v: 23.925 < 24
+ok  W: 5 < 5.000001
+ok  |f_P|: 0.002847 < 0.003
+ok  Y at +5: -3.216334e+31 < 0
+ok  Y at -5: 0 < 2.757043e+30
+ok  G: 5.504801 < 6
+ok  |H|: 9.788001 < 9.8
+ok  Z: 2.5e+97 < 1e+128
+# Lemma 2: differences
+ok  dphi: 2.700001 < 2.8
+ok  dq: 1017.91 < 1050
+ok  Y wall, factor K phi: -1790.525 < -1700
+ok  Y wall, inside: -86.46 < -80
+ok  |bY|/K: 17.346 < 18
+ok  Y wall: -59.814 < -50
+ok  dfP: 0.0076869 < 0.009
+ok  G wall: 140 < 294.9826
+ok  |bG|: 11.5048 < 125
+ok  Z wall: -8e+127 < -7e+127
+# Lemma 3: remainder
+ok  N: 806.6 < 810
+ok  N/D: 12089.55 < 12100
+ok  rz: 2416.149 < 2500
+ok  rP: 0.1751608 < 1
+ok  dN: 125393.4 < 130000
+ok  d(N/D): 2445970 < 2500000
+ok  drz: 498751.5 < 500000
+ok  drP: 4.359745 < 5
+ok  dR, a: 7149094 < 1.2e+07
+ok  dR, b: 135.8025 < 1.2e+07
+ok  R: 33377.84 < 100000
+bad: 0
