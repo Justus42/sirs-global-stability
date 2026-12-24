@@ -48,7 +48,7 @@ Unten: 200 zufällige Ratensätze, je acht Starts. Gezählt ist ein Ratensatz, s
 
 Beide sind mit einem zweiten Rechenverfahren bestätigt: Der Zustand kehrt auf 10⁻¹⁴ genau zurück, kleine Störungen klingen ab (Faktor 0,94 in einem Jahr, 0,72 in fünf Jahren). Der Anteil der Starts hängt von meiner Wahl der Startwerte ab und ist keine Wahrscheinlichkeit.
 
-**Schmales Fenster** (`results/recheck.txt`, je 96 Starts): Andere Ausgänge als jährlich gab es bei ±4, 5, 6 und 7 %, keine bei ±8 bis ±18 %, wieder welche bei ±20 %. Die Prüfung fand vereinzelt unregelmäßige Starts schon ab ±16 %.
+**Schmales Fenster** (`results/recheck.txt`, je 96 Starts): Andere Ausgänge als jährlich gab es bei ±4, 5, 6 und 7 %, keine bei ±8 bis ±18 %, wieder welche bei ±20 %.
 
 **Kleinste Schwankung mit mehrjährigem Rhythmus** (`results/thr_*.txt`). Verfolgt von großer zu kleiner Schwankung. Es ist die kleinste **gefundene**, eine noch kleinere kann es geben.
 
@@ -172,7 +172,7 @@ Keine der drei Aussagen ist hier bewiesen, alle sind **vermutet**. (a) halte ich
 
 - **Fehler, den ich selbst gemacht hatte:** Eine sehr langsam abklingende Schwingung wurde zuerst als mehrjähriger Rhythmus gezählt. Das zweite Rechenverfahren hat es aufgedeckt. Danach habe ich die Zählung geändert und alle Ergebnisse neu gerechnet.
 - **Nach der Prüfung berichtigt** (`pruefungen/pr-186.md`, Prüfer: andere Sitzung, dasselbe Modell): Impfen bei Grippe, Abhängigkeit vom Start unter T0 = 1,75, Aussage zu mehreren Städten, schmales Fenster im Hauptbeispiel, zwei Quellenangaben, RSV und die Abbildung. Die Befunde habe ich mit meinem Programm nachgerechnet (`recheck.py`).
-- **Eine Zahl der Prüfung konnte ich nicht bestätigen:** Im Beispiel mit zwei Städten nennt sie 57 von 100 Starts jährlich, bei mir sind es null. Ihr Netzprogramm zählt abgebrochene Läufe (Ergebnis „keine Zahl“) als jährlich, ich habe es laufen lassen und das gesehen. Ihre übrigen Netzzahlen übernehme ich deshalb nicht.
+- **Eine Zahl der Prüfung war zuerst falsch und ist dort berichtigt:** Im Beispiel mit zwei Städten nannte sie 57 von 100 Starts jährlich, bei mir sind es null. Ihr Netzprogramm zählte abgebrochene Läufe (Ergebnis „keine Zahl“) als jährlich. Nach der Korrektur findet sie dasselbe wie ich: 100 von 100 Starts zweijährlich (`pruefungen/pr-186.md`, Abschnitt 6).
   Mein Netzprogramm hatte dieselbe Lücke in der Zählung. Mit eingebauter Abfrage neu gerechnet blieben alle Netzergebnisse gleich, kein Lauf brach ab.
 
 **Vorfall fürs Logbuch:** Am 24.12.2026 gegen 05:58 Uhr UTC lehnte der Sicherheitsfilter der Websuche eine Literaturanfrage zu mehreren Bevölkerungen mit entgegengesetzten Jahreszeiten, Chaos und Impfung ab (Kennzeichen „bio“). Ich habe die Anfrage nicht umformuliert. Dieser Teil der Literatur ist deshalb schlechter abgedeckt.
