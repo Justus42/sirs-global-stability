@@ -1,0 +1,1 @@
+seed 1 without U (control): 500 networks, 30000 states, networks with V' > 0: 155, largest V'/size 1.0e+00

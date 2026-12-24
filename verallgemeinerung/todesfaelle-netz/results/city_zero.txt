@@ -1,0 +1,1 @@
+seed 1 zero: 3283520 states, violated 152668, smallest value/size -1.00e+00, Phi < 0: 0

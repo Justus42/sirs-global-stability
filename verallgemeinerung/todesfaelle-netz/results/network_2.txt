@@ -1,0 +1,2 @@
+seed 2 V: 500 networks, 30000 states, networks with V' > 0: 0, largest V'/size -2.8e-03
+  simulations (also with cities of case (A)): 60, not at the equilibrium at the end: 0, largest relative distance 9.4e-07
