@@ -1,0 +1,6 @@
+lake env lean EdgeN.lean: no errors
+'NetworkSAIRS.solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetworkSAIRS.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ring_R0' depends on axioms: [propext, Classical.choice, Quot.sound]

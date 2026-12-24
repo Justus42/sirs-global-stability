@@ -1,0 +1,1 @@
+max rel diff printed vs ours 0.44168328052344474 | Thm9 proof matrix vs ours 3.552713678800501e-15 | betaI proportional:  3.552713678800501e-15
