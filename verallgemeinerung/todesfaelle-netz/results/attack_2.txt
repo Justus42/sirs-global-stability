@@ -1,0 +1,1 @@
+seed 2 theorem: smallest values 3.8e-04 3.8e-04 3.8e-04 3.8e-04

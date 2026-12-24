@@ -1,0 +1,43 @@
+0 < g <= 1 - 1/ze                               1500000       0    7.98e-15
+0 < be <= 1/ze - 1                              1500000       0   -1.07e-16
+7 E0, ze>1, nu<1, s<1, cost X^2/2                749108       0    1.41e-05
+7 E0, ze>1, nu>=1, s<1, cost phi                 750892       0    3.09e-01
+7 E0, ze>1, nu>=1, s<1, l<=1 or s>1, X^2/2       250302       0    3.09e-01
+7 E0, ze>1, nu<1, s>1, cost X^2/2                421406       0    1.19e-08
+7 E0, ze>1, nu>=1, s>1, cost phi                 466675       0    6.88e-04
+7 E0, ze>1, nu>=1, s>1, l<=1 or s>1, X^2/2       466675       0    5.87e-04
+7 E0, ze<1, s<1                                 1500000       0    1.30e-04
+7 E0, ze<1, s>1                                 1500000       0    1.56e-06
+8a corner, ze>1, nu<1, s<1                       454637       0    1.19e-08
+8a corner, ze>1, nu>=1, s<1, X^2/2               250302       0    1.01e-03
+8a corner, ze>1, nu>=1, s<1, tangent             500590       0    4.99e-01
+8a corner, ze>1, nu<1, s>1                       212245       0    1.99e-08
+8a corner, ze>1, nu>=1, s>1, X^2/2               466675       0    7.22e-04
+8a corner, ze>1, nu>=1, s>1, tangent                  0       0         inf
+8a corner, ze<1, s<1                            1500000       0    3.31e-08
+8a corner, ze<1, s>1                            1500000       0    5.55e-08
+8b T0, ze>1, s>1                                 888081       0    2.82e-04
+8b T0, ze>1, s<1                                1500000       0    2.51e-01
+8b T0, ze<1, s>1                                1500000       0    2.50e-01
+8b T0, ze<1, s<1                                1500000       0    2.50e-01
+8b T0 with tangent rest, nu>=1, s<1              500590       0    1.04e+00
+(1-g)/q^2 + 2q/sqrt(1-g) >= 3                   1500000       0    5.63e-14
+2(1-q)^2/q >= w^2/2                             1474062       0    2.38e-05
+theta: b P >= g theta/2                          749108       0    2.50e-01
+theta: b(xi - ze g) = g l (1 - nu + m)           749108       0    1.00e-09
+2nd: g <= 1 - 1/ze                               277633       0    1.16e-01
+2nd: b P >= 0.41 g                               277633       0    3.27e-01
+2nd: J >= 1 - nu + 0.732                         277633       0    1.83e-04
+sqrt(2(c + 0.732)) - c >= 0.86                  1500000       0    1.18e-03
+8b m(V - f) <= V^2/2                            1500000       0    1.47e-08
+8b m(V - theta) <= V^2                          1500000       0    8.52e-03
+7 second branch, sigma<1                        1500000       0    4.24e-04
+polynomial (3q-1-q^2)(1+q)^2 <= 6q^3            1500000       0    1.62e-01
+8a T >= 0                                       1172773       0    8.07e-01
+table for de >= 1: True last A <= 0: True
+4 (1-ka)/(ga-Th) <= sqrt(1-ka) for Th <= 1      1008724       0    6.41e-05
+4 (1-ka)/(ga-Th) <= 1                           1500000       0    7.15e-05
+control 8b T0 with theta for all m                       421406    1369   -7.36e-02
+control 8a corner with be = 1/ze - 1 for nu<1            365796     193   -1.03e+03
+control 7 E0 with g/2                                    421406  146665   -6.86e+04
+control 7 E0 with first branch only                      749108   20718   -7.18e+04

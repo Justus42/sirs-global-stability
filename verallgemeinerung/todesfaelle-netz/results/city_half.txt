@@ -1,0 +1,1 @@
+seed 1 half: 3283520 states, violated 19433, smallest value/size -9.96e-01, Phi < 0: 0
