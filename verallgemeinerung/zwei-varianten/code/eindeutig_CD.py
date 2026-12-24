@@ -13,4 +13,6 @@ print('D: x3 = 1/3 gives', sp.solve([e.subs(x3, R(1, 3)) for e in eqs], [x1, x2]
 g = next(sp.Poly(f, x3) for f, _ in sp.factor_list(G.exprs[-1])[1] if sp.degree(f, x3) == 8); print('D: other roots in (0,1):', g.count_roots(0, 1))
 (lo, hi), = [r[0] for r in g.intervals(eps=R(1, 10**8)) if r[0][0] > 0]
 h = next(e for e in G.exprs if e.has(x2) and not e.has(x1) and sp.degree(e, x2) == 1); a, b = sp.Poly(h, x2).all_coeffs()
-print('D: there x3 is in', (float(lo), float(hi)), 'and x2 =', [float((-b/a).subs(x3, z)) for z in (lo, hi)], '> 1, so not admissible')
+# h = a(x3)*x2 + b(x3) = 0. Exact (Sturm): neither a nor -b-a = a*(x2-1) has a root on [lo, hi], and x2 > 1 at lo, so x2 > 1 on all of it.
+a, top = sp.Poly(a, x3), sp.Poly(-b-a, x3); assert a.count_roots(lo, hi) == 0 and top.count_roots(lo, hi) == 0 and top.eval(lo)/a.eval(lo) > 0
+print('D: there x3 is in', (float(lo), float(hi)), 'and x2 > 1 on this whole interval (exact), so not admissible; x2 is about', float(top.eval(lo)/a.eval(lo)+1))

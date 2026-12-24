@@ -67,7 +67,7 @@ Instabil mit Immunität / stabil ohne, zufällig gezogene Koexistenzgleichgewich
 | gleich | frei | 2306/77842 | 3235/67158 | 2365/35554 |
 | frei | frei | 2004/77790 | 2572/67009 | 1879/35513 |
 
-Umgekehrt war keines von 42.320 Gleichgewichten, die ohne Immunität instabil sind, mit Immunität stabil (zwei Städte).
+Umgekehrt war keines von 42.320 Gleichgewichten, die ohne Immunität instabil sind, mit Immunität stabil (zwei Städte, `suche_zufall.py`).
 Die Häufigkeiten hängen an der gewählten Ziehung und sagen nichts über die Wirklichkeit.
 
 ## Vorfall fürs Logbuch
@@ -102,17 +102,18 @@ Unterschiede zu unserem Modell: Wanderung statt Ansteckung zwischen Städten, Ge
 
 ## Zweite Runde (24.12.2026)
 
-Status: behauptet, ungeprüft. In allen Beispielen dieser Runde ist γ = 1 und δ = 1/T, überall und für beide Varianten gleich. Mit r = p + q hat das System 3n Unbekannte. Die weggelassenen Richtungen (p und q ohne r) klingen mit der Rate δ ab.
+Status: Zu den Beispielen C und D sind Gleichgewicht, Eindeutigkeit, Instabilität, Stabilität ohne Immunität und Eindringzahlen **geprüft** ([Prüfbericht](../../pruefungen/pr-206.md), Pull Request 208; Prüfer ist dasselbe KI-Modell in einer anderen Sitzung). Alles andere ist behauptet, Gleitkommazahlen sind Hinweise. In allen Beispielen dieser Runde ist γ = 1 und δ = 1/T, überall und für beide Varianten gleich. Mit r = p + q hat das System 3n Unbekannte. Die weggelassenen Richtungen (p und q ohne r) klingen mit der Rate δ ab. „Ohne Immunität“ heißt: dasselbe x, U = (1+T)u und V = (1+T)v im System ohne Immunität. Gleich sind dort also die Empfänglichen, nicht die Infizierten.
 
 ### Beispiel D: drei Städte, ganze Zahlen
 W = [[3,1,1],[0,2,4],[3,0,1]], M = [[2,6,0],[0,5,2],[1,0,0]], T = 100, beide irreduzibel.
 - Gleichgewicht: x = (1/6, 1/6, 1/3), u = (4, 6, 6)/1212, v = (6, 4, 2)/1212.
 - Eigenwertpaar 0,004717 ± 0,020119 i. Ohne Immunität keine Wurzel rechts.
 - Eindringzahlen mindestens 1,085 (Variante 1 in E2) und 1,034 (Variante 2 in E1).
-- Einziges gemeinsames Gleichgewicht: x erfüllt det(diag(x)W−1) = det(diag(x)M−1) = 0 und det[U, V, 1−x] = 0. Die Gröbnerbasis lässt für x_3 in (0,1) nur 1/3 und eine Zahl bei 0,2944 zu; dort wäre x_2 ≈ 2,98 > 1.
+- Einziges gemeinsames Gleichgewicht: x erfüllt det(diag(x)W−1) = det(diag(x)M−1) = 0 und det[U, V, 1−x] = 0. Die Gröbnerbasis lässt für x_3 in (0,1) nur 1/3 und eine Zahl bei 0,2944 zu; dort wäre x_2 ≈ 2,98 > 1 (auf dem ganzen Intervall für x_3 exakt gezeigt).
 - Bei denselben Matrizen instabil ab T ≈ 66,1 (Gleitkomma). x hängt nicht von T ab.
 - R0 allein: 4,86 (Variante 1) und 5,60 (Variante 2).
-- Simulation (Gleitkomma): Periode etwa 355. Zwei verschiedene Starts führen auf dieselben Höchst- und Tiefstwerte. LSODA und Radau weichen über 4.000 Zeiteinheiten höchstens 2·10⁻¹⁰ ab.
+- Simulation (Gleitkomma): Periode etwa 355. Zwei verschiedene Starts führen auf dieselben Höchst- und Tiefstwerte. LSODA und Radau weichen über 4.000 Zeiteinheiten höchstens 2·10⁻¹⁰ ab. Die Höchst- und Tiefstwerte stammen aus dem letzten Fünftel von 20.000 Zeiteinheiten und nur von LSODA; der Prüfer hat sie mit DOP853 bestätigt.
+- Abbildung `drei_staedte.png`: `code/bild_drei_staedte.py` zeichnet dieselben Kurven (Gestaltung minimal anders als im abgelegten Bild).
 
 ### Beispiel C: zwei Städte
 W = [[2,994, 0,018], [0,01, 1,47]], M = [[0, 5,4], [0,002, 1,4964]], T = 1000.
@@ -120,22 +121,22 @@ W = [[2,994, 0,018], [0,01, 1,47]], M = [[0, 5,4], [0,002, 1,4964]], T = 1000.
 - Eigenwertpaar 0,0004074 ± 0,0268978 i, ohne Immunität keine Wurzel rechts.
 - Eindringzahlen mindestens 1,069 und 1,006.
 - R0 allein: 2,99 und 1,50. Instabil ab T ≈ 429 (Gleitkomma).
-- Simulation (Gleitkomma): Periode etwa 259, zwei Starts mit denselben Höchst- und Tiefstwerten. LSODA und Radau weichen über 30.000 Zeiteinheiten höchstens 8·10⁻⁷ ab. Vom zweiten Start aus fällt ein Anteil zwischendurch auf 4·10⁻¹⁷; mit gröberer Toleranz verschiebt sich die Welle dort zeitlich, deshalb die strengen Toleranzen im Programm.
+- Simulation (Gleitkomma): Periode etwa 259, zwei Starts mit denselben Höchst- und Tiefstwerten. LSODA und Radau weichen über 30.000 Zeiteinheiten höchstens 8·10⁻⁷ ab. Die Höchst- und Tiefstwerte stammen aus dem letzten Fünftel von 150.000 Zeiteinheiten und nur von LSODA; auch hier vom Prüfer bestätigt. Vom zweiten Start aus fällt ein Anteil zwischendurch auf 4·10⁻¹⁷; mit gröberer Toleranz verschiebt sich die Welle dort zeitlich, deshalb die strengen Toleranzen im Programm.
 - Die Null in M ist nicht wesentlich: Der instabile Eigenwert hängt stetig von den Raten ab.
 
-Damit ist die Vermutung „zwei Städte, Verlust nur von der Stadt oder nur von der Variante abhängig, also nie schwingend instabil“ widerlegt, vorbehaltlich der Prüfung. Gleiche Raten sind ein Sonderfall von beidem. Die Nullen in der Tabelle der ersten Runde (zwei Städte) sind also nur Seltenheit: In einer Million weit gestreuter Zufallswerte war es einer, bei dem das Gleichgewicht ohne Immunität stabil ist, und 55 weitere, bei denen es schon ohne Immunität instabil ist.
+Damit ist die Vermutung „zwei Städte, Verlust nur von der Stadt oder nur von der Variante abhängig, also nie schwingend instabil“ widerlegt (Beispiel C, geprüft). Gleiche Raten sind ein Sonderfall von beidem. Die Nullen in der Tabelle der ersten Runde (zwei Städte) sind also nur Seltenheit: In einer Million weit gestreuter Zufallsziehungen war es einer, bei dem das Gleichgewicht ohne Immunität stabil ist. In einer zweiten Million waren es 55, bei denen es schon ohne Immunität instabil ist. Gezogen wurden relative Größen, keine Netze (`suche_zufall.py`).
 
 ### Exakter Nachweis, zwei Programme
 - `exakt.py` mit `beispiele_CD.py`: volle 4n×4n-Matrix, charakteristisches Polynom nach Faddejew-Leverrier, Routh-Schema. Ergebnis je 2 Wurzeln rechts.
 - `exakt2.py`: 3n×3n-Matrix, Polynom durch Interpolation von Determinanten, dann der Satz, dass ein Polynom vom Grad N eine Nullstelle im Abstand höchstens N·|p(z)/p'(z)| von z hat. Mit einem rationalen z folgt Re > 0 und Im ≠ 0. Außerdem Eindringzahlen über eine rationale Oberlösung und einen positiven Vektor.
-Die Eindringzahlen und die Eindeutigkeit (`eindeutig_CD.py`) hat nur je ein Programm exakt geprüft, ebenso die Stabilität ohne Immunität. Alle Programme stammen vom selben Verfasser (KI). Das ersetzt keinen Prüfer.
+Dazu `eindeutig_CD.py` für die Eindeutigkeit. Der Prüfer hat alle fünf Aussagen mit eigenen Programmen bestätigt, damit liegen für jede zwei unabhängig geschriebene Programme vor. Eine Folgerung des Prüfers (fast alle Verläufe mit beiden Varianten pendeln sich in C und D nicht ein, Bericht Abschnitt 4) ist nur behauptet.
 
 ### Warum zwei Städte fast immer stabil sind
 In relativen Abweichungen, mit a_i = u_iγ/x_i, b_i = v_iγ/x_i, Importanteilen α_i, β_i (Variante 1, 2), α = α_1+α_2, β = β_1+β_2 und h = 1 + γ/(μ+δ) lautet die Eigenwertgleichung
 
     1 = Σ_i h·[ a_iα_i/(μ+α) + b_iβ_i/(μ+β) ] / ( μ + h(a_i+b_i) ).
 
-Ohne Immunität ist h = 1. Das Gleichgewicht ist dort stabil genau dann, wenn (a_1b_2 − a_2b_1)(α_2β_1 − α_1β_2) > 0. Meine Hoffnung war, dass μ = iω nie eine Lösung ist. Das stimmt nicht, siehe Beispiel C. Die gezielte Suche (`suche.py`) fand für T ≤ 200 keinen Fall, für T = 300 einen sehr extremen, ab T = 500 mildere.
+Ohne Immunität ist h = 1. Das Gleichgewicht ist dort stabil genau dann, wenn (a_1b_2 − a_2b_1)(α_2β_1 − α_1β_2) > 0. Meine Hoffnung war, dass μ = iω nie eine Lösung ist. Das stimmt nicht, siehe Beispiel C. Die gezielte Suche (`suche.py`) fand für T = 50, 100 und 200 keinen Fall, für T = 300 einen sehr extremen, für T = 500 und 1000 mildere. Je T war es ein Lauf mit einem Startwert, und mehrere beste Treffer liegen am Rand des Suchbereichs. Für andere T sagt das nichts.
 
 ### Beispiel der Begleitsitzung
 `begleit-drei-staedte.json` (δ = 0,028 überall, γ verschieden), nachgerechnet mit `simulation.py`: eigenes Gleichgewicht mit Residuum 3·10⁻¹⁸, gleich dem angegebenen bis 10⁻¹⁶, Eigenwertpaar 0,003521 ± 0,026861 i (Ableitung numerisch und als Formel gleich), Periode 274, ohne Immunität stabil und Eindringzahlen 1,059 und 1,011 (beides gesondert gerechnet, nicht im Skript), LSODA und Radau weichen über 12.000 Zeiteinheiten höchstens 10⁻⁹ ab. Nur Gleitkomma. **Bestätigt als Hinweis.**
