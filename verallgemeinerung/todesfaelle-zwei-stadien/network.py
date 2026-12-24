@@ -34,6 +34,8 @@ def field(p, kind):
 
     def f(t, u):
         x, a, y, z = u.reshape(4, n)
+        if kind == "B":  # stay on the set of shares, which repels rounding errors when the population shrinks
+            x, a, y, z = u.reshape(4, n) / u.reshape(4, n).sum(0)
         N = x + a + y + z
         q = N if kind == "C" else 1.0
         J = x * (p["WA"] @ (a / q) + p["WI"] @ (y / q))

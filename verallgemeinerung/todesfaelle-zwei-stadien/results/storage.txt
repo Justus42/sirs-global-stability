@@ -1,0 +1,6 @@
+known example: residual 0.0 mean h(phi) 0.984 mean h(e) 2.359 (expected 0.98 and 2.36)
+none: cities 1000, C < -1e-6 in 0, smallest C 1.923e-11, ended at the equilibrium (amplitude < 1e-2) in 983
+deaths: cities 1000, C < -1e-6 in 0, smallest C 2.392e-12, ended at the equilibrium (amplitude < 1e-2) in 971
+immune: cities 1000, C < -1e-6 in 0, smallest C 3.742e-12, ended at the equilibrium (amplitude < 1e-2) in 965
+control: cities 1000, C < -1e-6 in 429, smallest C -2.365e+00, ended at the equilibrium (amplitude < 1e-2) in 452
+    {'mu': 0.02532, 'nu': 0.0, 'dl': 0.7591, 'al': 1.318, 'ka': 0.0, 'ga': 15.38, 'da': -0.0253, 'dy': -0.0253, 'eta': -0.0253} F 977.5 T 251.9 amplitude 2.99
