@@ -32,8 +32,8 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [ ] Vor der Einreichung kurz nachsehen, ob in den fremden Lean-Repos etwas dazugekommen ist, auch in atlas-lean 41738.
 - [x] 165, 174 und 175 sind auf `main`.
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
-- [x] Genauere Suche in öffentlichen Lean-Repos eingearbeitet (Pull Request 183, `literatur/2026-12-24_lean-repos.md`): der ganze Satz nicht gefunden, zwei fremde Beweise mit mehreren Gruppen überschneiden sich mit ihm, siehe unten.
-- [ ] 181 und 183 vor diesem Pull Request mergen, die Texte verweisen darauf.
+- [x] Genauere Suche in öffentlichen Lean-Repos eingearbeitet (Pull Request 183, `literatur/2026-12-24_lean-repos.md`): der ganze Satz nicht gefunden, zwei fremde Beweise mit mehreren Gruppen überschneiden sich mit ihm, einen davon enthält er ganz, siehe unten.
+- [ ] 181 (mit `GuoLiShuai.lean.txt`) und 183 vor diesem Pull Request mergen, die Texte verweisen darauf.
 - [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
 - [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet.
 - [ ] Einreichen: nur Justus. Die Reihenfolge mit Eintrag 1 entscheidet er. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
@@ -79,20 +79,24 @@ In Lean aus den drei Aussagen des Eintrags hergeleitet, `EineStadt.lean.txt`, nu
 
 ## Fremde Beweise mit mehreren Gruppen: was der Netzsatz davon enthält
 
-Von Hand gerechnet, erst im Literaturthread, dann hier unabhängig nachgerechnet, nicht in Lean. Gleichungen und Voraussetzungen der fremden Sätze stammen aus dem Anhang von `literatur/2026-12-24_lean-repos.md`, die fremden Repos wurden hier nicht gelesen. Links die Buchstaben des Eintrags, rechts die fremden. Immer β_A = β_I = W, δ_A = δ_I, α beliebig > 0, dann verhält sich A + I wie eine einzige Stufe.
+**Guo, Li, Shuai (93cf593): ganz. Ross-Macdonald (a679fb5): nur zum Teil.** Eine frühere Fassung dieser Tabelle legte μ = dS fest und kam deshalb auch beim ersten nur auf einen Teil. Berichtigt nach dem Gegenlesen: Kehrt in einer Gruppe niemand aus der Immunität zurück, ist μ dort frei wählbar. Der Teil zu Guo, Li, Shuai ist von der Gegenlese-Sitzung in Lean aus `convergence` hergeleitet (`pruefungen/code/pr-183/GuoLiShuai.lean.txt`) und hier von Hand nachgerechnet. Ross-Macdonald ist nur von Hand gerechnet.
 
-| | Ross-Macdonald (a679fb5) | Guo, Li, Shuai (93cf593) |
-|---|---|---|
-| Geteilt durch | Menschen N_h = Lamh/muh, Mücken N_v = Lamv/muv | M_k = (1 − p_k)Λ_k/dS_k |
-| μ, ν | muh und muv, ν = 0 | dS, θ |
-| δ_A = δ_I | r1 bei Menschen, 0 bei Mücken | dI + ε + γ − dS, muss ≥ 0 sein |
-| γ | r2 bei Menschen, beliebig bei Mücken (dort ist R = 0) | 0 |
-| W | Mensch durch Mücke betav·N_v, Mücke durch Mensch betah·N_h, sonst 0 | β_kj·M_j |
-| R | R_h/N_h, 0 | 1 − (S + I)/M, muss ≥ 0 sein, also S + I ≤ M |
-| Probe | R0² = betah·betav·N_h·N_v/((muh + r1)·muv), wie dort für delt = 0 | R' = ν·S + δ·(A + I) − μ·R, wie im Modell. R0 gleich, die Matrizen sind bis auf die Skalierung mit M dieselben |
-| Nicht enthalten | delt > 0, andere Gesamtzahlen am Start | dS > dI + ε + γ, Starts mit S + I > M |
+Gleichungen und Voraussetzungen der fremden Sätze stammen aus dem Anhang von `literatur/2026-12-24_lean-repos.md`, dessen Umrechnungen ebenfalls die engere Wahl treffen. Links die Buchstaben des Eintrags, rechts die fremden. Immer β_A = β_I = W, δ_A = δ_I, α beliebig > 0, dann verhält sich A + I wie eine einzige Stufe.
 
-Deshalb steht überall „overlap“ und „only in part“, nicht „special case“.
+| | Ross-Macdonald, Menschen | Ross-Macdonald, Mücken | Guo, Li, Shuai, Gruppe k |
+|---|---|---|---|
+| Freie Zahl | keine | 0 < m ≤ muv | 0 < m ≤ min(dS + θ, dI + ε + γ) |
+| Geteilt durch | N_h = Lamh/muh | N_v = Lamv/m | M = (1 − p)Λ/m |
+| μ | muh | m | m |
+| ν | 0 | muv − m | dS + θ − m |
+| δ_A = δ_I | r1 | muv − m | dI + ε + γ − m |
+| γ | r2 | 0 | 0 |
+| W | durch Mücken: betav·N_v | durch Menschen: betah·N_h | durch Gruppe j: β_kj·M_j |
+| R | R_h/N_h | 1 − (S_v + I_v)/N_v | 1 − (S + I)/M |
+| Erlaubte Starts | nur Gesamtzahl N_h | alle, m klein genug wählen | alle, m klein genug wählen |
+| Nicht enthalten | delt > 0, andere Gesamtzahlen am Start | nichts | nichts |
+
+Probe für die Gruppen ohne Rückkehr: Mit R = 1 − S − (A + I) folgt R' = ν·S + δ_A·(A + I) − μ·R, wie im Modell. R0 hängt nicht von m ab.
 
 ## Namen
 
