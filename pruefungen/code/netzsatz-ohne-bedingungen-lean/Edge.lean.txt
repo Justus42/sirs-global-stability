@@ -1,0 +1,139 @@
+module
+
+public import SIRS.VaccinatedNetwork.GeneralExample
+public import SIRS.VaccinatedNetwork.Main
+public import SIRS.VaccinatedStages.Main
+public import SolutionN
+
+@[expose] public section
+
+open Set Filter Topology
+
+/-! ### Older theorems are special cases -/
+section Old
+open SIRS.VaccinatedNetwork
+
+example : LifelongThresholdTheorem := fun n P h _ => everyNetworkTheorem n P h
+example : CoveredLifelongTheorem := fun n P h _ => everyNetworkTheorem n P h
+example : SimpleThresholdTheorem := fun n P h _ => everyNetworkTheorem n P h.toBasic
+example : CoveredThresholdTheorem := fun n P h _ => everyNetworkTheorem n P h.toBasic
+example : ThresholdTheorem := fun n P h _ => everyNetworkTheorem n P h.toBasic
+theorem stable_of_law {n : ℕ} {P : Params (Fin n)} (h : P.Basic) (hR : 1 < P.R0) :
+    ∃ e, P.IsEndemic e ∧ P.GloballyStable e := by
+  obtain ⟨-, -, e, h1, h2, h3, h4, h5, h6⟩ := (everyNetworkTheorem n P h).2.2 hR
+  exact ⟨e, ⟨h1, h2, h3⟩, fun e' he => h4 e' he.1 he.2.1 he.2.2, h5, h6⟩
+example : RatesTheorem := fun _ _ h _ hR => stable_of_law h.toBasic hR
+example : NetworkTheorem := fun n P h => ⟨(everyNetworkTheorem n P h.toBasic).1, fun hR => by
+  obtain ⟨e, he, hs⟩ := stable_of_law h.toBasic hR
+  exact ⟨⟨e, he⟩, fun e' he' _ => by rw [hs.1 e' he']; exact hs⟩⟩
+example : UnconditionalTheorem := fun n P h => by
+  obtain ⟨h1, h2, h3⟩ := everyNetworkTheorem n P h.toBasic
+  refine ⟨h1, fun hR => ?_, fun hR => ?_⟩
+  · obtain ⟨a, b, c⟩ := h2 hR
+    exact ⟨fun e he => a e he.1 he.2.1 he.2.2, b, c⟩
+  · obtain ⟨a, b, e, c1, c2, c3, c4, -⟩ := h3 hR
+    exact ⟨a, b, e, ⟨c1, c2, c3⟩, fun e' he => c4 e' he.1 he.2.1 he.2.2⟩
+
+/-- No city of the kind that is new satisfies any older condition. -/
+example {n : ℕ} (P : Params (Fin n)) (i : Fin n) (h : P.γ i < P.κ i) (ξ : ℝ) :
+    ¬ P.CondD i ∧ ¬ P.CondE i ξ ∧ ¬ P.CondE' i :=
+  ⟨fun h' => h.not_ge h'.1, fun h' => h.not_ge h'.1, fun h' => h.not_ge h'.1⟩
+
+/-- The text: for a new city `γ < δ + ν`. -/
+example {n : ℕ} (P : Params (Fin n)) (hP : P.Basic) (i : Fin n) (h : P.γ i < P.κ i) (h2 : ¬ P.CondA i) :
+    0 < P.δ i ∧ P.ν i < P.κ i ∧ P.γ i < P.δ i + P.ν i := by
+  have a1 := hP.α_pos i
+  have a2 := hP.δ_nonneg i
+  have a3 := hP.ν_nonneg i
+  have a4 := hP.μ_nonneg i
+  have a5 := hP.Γ_pos i
+  have k1 : ¬ P.δ i * (P.κ i - P.ν i) ≤ P.Γ i * (P.ν i + P.μ i + P.δ i) := fun h3 => h2 ⟨h, Or.inl h3⟩
+  have k2 : ¬ (P.ν i ≤ P.γ i ∧ P.δ i * (P.κ i - P.ν i) ≤ (P.γ i - P.ν i) * (P.α i + P.κ i - P.ν i)) :=
+    fun h3 => h2 ⟨h, Or.inr h3⟩
+  push Not at k1 k2
+  have k3 : 0 < P.δ i * (P.κ i - P.ν i) := lt_of_le_of_lt (by positivity) k1
+  have k4 : 0 < P.δ i := a2.lt_of_ne' fun h0 => by rw [h0, zero_mul] at k3; exact k3.false
+  have k5 : 0 < P.κ i - P.ν i := pos_of_mul_pos_right k3 a2
+  refine ⟨k4, by linarith, ?_⟩
+  by_contra! h3
+  have := k2 (by linarith)
+  have : (P.δ i) * (P.κ i - P.ν i) ≤ (P.γ i - P.ν i) * (P.κ i - P.ν i) :=
+    mul_le_mul_of_nonneg_right (by linarith) k5.le
+  have : 0 ≤ (P.γ i - P.ν i) * P.α i := mul_nonneg (by linarith) a1.le
+  linarith
+
+end Old
+
+/-! ### Boundary cases: one city, the exact threshold -/
+section Edge
+open ReviewN
+
+/-- One city, any nonnegative rates: the number of the paper decides, `R0 = 1` belongs to extinction. -/
+theorem one_dies {βA βI α δA δI γ ν μ : ℝ} (hP : (one βA βI α δA δI γ ν μ).Ok)
+    (h0 : 0 ≤ oneR0 βA βI α δA δI γ ν μ) (h : oneR0 βA βI α δA δI γ ν μ ≤ 1) :
+    ∀ r, (one βA βI α δA δI γ ν μ).Eigen r → ‖r‖ ≤ 1 := fun r hr => by
+  by_cases h1 : r = 0
+  · simp [h1]
+  · rw [(one_eigen hP h1).1 hr, Complex.norm_real, Real.norm_of_nonneg h0]; exact h
+
+theorem one_lives {βA βI α δA δI γ ν μ : ℝ} (hP : (one βA βI α δA δI γ ν μ).Ok)
+    (h : 1 < oneR0 βA βI α δA δI γ ν μ) : ∃ r, (one βA βI α δA δI γ ν μ).Eigen r ∧ 1 < ‖r‖ :=
+  ⟨_, (one_eigen hP (Complex.ofReal_ne_zero.2 (by linarith))).2 rfl, by
+    rwa [Complex.norm_real, Real.norm_of_nonneg (by linarith)]⟩
+
+macro "rates" : tactic => `(tactic| exact ⟨fun _ _ => by norm_num [one], fun _ => by norm_num [one],
+  fun _ _ => .single (by norm_num [one])⟩)
+
+/-- `R0 = 1` exactly, with vaccination and births: `S₀ = 2/3`, infections `4 * (2/3) * ...`. -/
+example : oneR0 1 2 1 1 1 1 1 1 = 4 / 9 ∧ oneR0 (9 / 4) (9 / 2) 1 1 1 1 1 1 = 1 ∧
+    ∀ S A I R, (one (9 / 4) (9 / 2) 1 1 1 1 1 1).Course S A I R →
+      Limit S A I R (one (9 / 4) (9 / 2) 1 1 1 1 1 1).S₀ 0 0
+        (fun i => 1 - (one (9 / 4) (9 / 2) 1 1 1 1 1 1).S₀ i) := by
+  have h : oneR0 (9 / 4) (9 / 2) 1 1 1 1 1 1 = 1 := by norm_num [oneR0]
+  have hP : (one (9 / 4) (9 / 2) 1 1 1 1 1 1).Ok := by rates
+  exact ⟨by norm_num [oneR0], h, (dies_out _ hP (one_dies hP (by rw [h]; norm_num) h.le)).2.2⟩
+
+/-- Data of a case: admissible, and `1 < R0`. Then `settles` applies. -/
+def Lives (βA βI α δA δI γ ν μ : ℝ) : Prop :=
+  (one βA βI α δA δI γ ν μ).Ok ∧ ∃ r, (one βA βI α δA δI γ ν μ).Eigen r ∧ 1 < ‖r‖
+
+-- order: βA βI α δA δI γ ν μ
+example : Lives 9 9 1 1 1 0 1 1 := by have hP : (one 9 9 1 1 1 0 1 1).Ok := by rates
+                                      exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- lifelong immunity
+example : Lives 9 9 1 1 1 1 1 0 := by have hP : (one 9 9 1 1 1 1 1 0).Ok := by rates
+                                      exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- no births
+example : Lives 9 9 1 1 1 1 0 1 := by have hP : (one 9 9 1 1 1 1 0 1).Ok := by rates
+                                      exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- no vaccination
+example : Lives 9 0 1 1 1 1 1 1 := by have hP : (one 9 0 1 1 1 1 1 1).Ok := by rates
+                                      exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- only stage one infects
+example : Lives 0 19 1 1 1 1 1 1 := by have hP : (one 0 19 1 1 1 1 1 1).Ok := by rates
+                                       exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- only stage two infects
+example : Lives 9 9 1 0 0 0 0 1 := by have hP : (one 9 9 1 0 0 0 0 1).Ok := by rates
+                                      exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩ -- only births and deaths
+
+/-- With `κ = γ = ν = 0` nobody ever becomes immune: the equilibrium lies on the boundary `R = 0`, not in the
+interior as in the paper. -/
+example {S A I R : Fin 1 → ℝ} (h : (one 9 9 1 0 0 0 0 1).Endemic S A I R) : R 0 = 0 := by
+  have := (h.2.2 0).2.2.2
+  simp only [Rates.fR, one] at this
+  linarith
+
+/-- The new case alone: `δA > δI`, short immunity, `Params.CondA` fails. -/
+example : Lives 9 9 (1 / 5) (1 / 3) (1 / 7) (1 / 4) (1 / 1825) (1 / 29200) := by
+  have hP : (one 9 9 (1 / 5) (1 / 3) (1 / 7) (1 / 4) (1 / 1825) (1 / 29200)).Ok := by rates
+  exact ⟨hP, one_lives hP (by norm_num [oneR0])⟩
+
+/-- The empty network: no city, nothing to prove, and `R0 ≤ 1`. -/
+example (P : SIRS.VaccinatedNetwork.Params (Fin 0)) : P.R0 = 0 := by
+  rw [SIRS.VaccinatedNetwork.Params.R0, spectralRadius_eq_of_unital]
+  simp [spectrum.of_subsingleton]
+
+/-- Without births and with lifelong immunity the assumption fails, as the text says. -/
+example : ¬ (one 9 9 1 1 1 0 1 0).Ok := fun h => by have := (h.2.1 0).2.2.2.2.2.2.2; norm_num [one] at this
+end Edge
+
+#print axioms SIRS.VaccinatedNetwork.everyNetworkTheorem
+#print axioms ReviewN.courses
+#print axioms ReviewN.dies_out
+#print axioms ReviewN.settles
+#print axioms ReviewN.conjecture15

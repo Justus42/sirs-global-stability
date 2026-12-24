@@ -1,0 +1,4 @@
+{"challenge_module": "ChallengeN", "solution_module": "SolutionN",
+ "theorem_names": ["ReviewN.courses", "ReviewN.dies_out", "ReviewN.settles", "ReviewN.conjecture15"],
+ "definition_names": [], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["<lean --print-prefix>/bin/nanoda_bin"], "con-ron": ["<lean --print-prefix>/bin/con-ron"]}}
