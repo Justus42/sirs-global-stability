@@ -1,6 +1,6 @@
 # Geimpfte Neugeborene und Einschleppung zusammen mit Todesfällen
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 42ff3a0d…) geprüft: Neugeborene bestanden, Einschleppung nur eingeschätzt („trägt voraussichtlich“). Ihre fünf kleinen Befunde sind hier eingearbeitet, diese Fassung ist nicht nachgelesen. Setzt zudem den Satz in
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 42ff3a0d…) geprüft: Neugeborene bestanden, Einschleppung nur eingeschätzt („trägt voraussichtlich“). Ihre fünf kleinen Befunde sind hier eingearbeitet und von derselben Sitzung nachgelesen (Stand 4877ea91…, Prüfbericht Abschnitt 7). Setzt zudem den Satz in
 `netzsatz-todesfaelle/B/SATZ.md` (hier **[B]**) voraus, für den der Status dort gilt. Literatur wurde für diese Verbindung nicht eigens gesucht.
 
 ## 1. Antwort
@@ -33,7 +33,7 @@ Gleichgewicht mit x, a, y ≥ 0 ist e₀(z − z_m) = κa + γy + νx ≥ 0.
 - *Danach* spielt alles auf vollen Verläufen in Ω. Die lokale Stabilität (Aussage L) gilt in einer vollen Umgebung des Gleichgewichts.
 - *R0 ≤ 1:* Auf Ω ist Z ≥ 0 und x höchstens so groß wie ohne Infektion, bei ν = 0 (auch mit η > 0), bei η = 0 und bei δ = 0. Mehr wird nicht benutzt. Die Zusatzbedingung bleibt also dieselbe.
 
-**Der Zustand ohne Infektion** (`ThresholdLaw` verlangt auch dazu eine Aussage; Begründung vom Prüfer, hier nachvollzogen, kurz):
+**Der Zustand ohne Infektion** (`ThresholdLaw` verlangt auch dazu eine Aussage; Begründung vom Prüfer, vom Verfasser nachvollzogen, sonst nicht unabhängig geprüft):
 - *R0 ≤ 1: stabil.* Sei x° der Wert ohne Infektion und d der Abstand des Starts. Dann ist x_i ≤ x°_i + Cd·e^(−ct). Bei ν = 0 und bei η = 0 folgt das aus der Ungleichung für die Summe, bei δ = 0 direkt aus der Gleichung für x. Für die gewichtete Summe L der Infizierten,
   die noch anstecken, ist dann L' ≤ C'd·e^(−ct)·L, also L(t) ≤ L(0)·e^(C'd/c). L bleibt klein, damit die Ansteckung, dann a, y und zuletzt x und z.
 - *R0 > 1: nicht stabil.* Starts mit wenigen Infizierten beliebig nahe daran laufen in das andere Gleichgewicht.
