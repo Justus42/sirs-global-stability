@@ -61,8 +61,8 @@ susceptible are vaccinated and the immune die from additional causes; or the sus
 inequalities fail. In the last case the first stage and immunity both last shorter on average than the second stage.
 For the first case we know one formal proof by others in a special case, a malaria model; we have not checked it. In the
 second case not every solution need converge: an informal proof by an AI model, not a formal one, shows that networks
-with a periodic solution exist, at unrealistic rates; a numerical example with 600 cities is floating-point only. For the
-other two cases we know no counterexample. Also not proved: that the infection always dies out for `R0 ≤ 1` if in some
+with a periodic solution exist, at unrealistic rates; a numerical example with 600 cities is floating-point only. If no
+city is of this second kind, we know no counterexample. Also not proved: that the infection always dies out for `R0 ≤ 1` if in some
 city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
