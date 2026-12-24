@@ -34,3 +34,4 @@ public import SIRS.VaccinatedNetwork.PermanentExample
 public import SIRS.VaccinatedNetwork.GeneralExample
 public import SIRS.FatalNetwork.Example
 public import SIRS.FatalNetwork.SpecialCase
+public import SIRS.TwoVariants.Main
