@@ -1,0 +1,28 @@
+True   (2)  J = -G x, G = R D / N
+True   (3)  D = p^2 + (eta+de+nu)p + eta nu
+True   (3)  D(-eta) = -de eta, D(-nu) = -de nu
+True        N(-eta) = de[(al+da-eta)(ga+dy-eta) - al ga]
+True        N = (p+eta)R + de[(p+al+da)(p+ro) - al ga]
+True   Lemma 1: same G after p -> p+f
+True   Lemma 1: new d_y times al~ de~ equals N(-f)
+True   Lemma 1: (I1) is unchanged
+True   Lemma 1: (I2) reads kappa(de+eta-ro) <= al ga
+True   Lemma 1: equation for x' in the new units
+True   Lemma 1: equation for a' in the new units
+True   Lemma 1: equation for y' in the new units
+True   Lemma 1: equation for z' in the new units
+True   gamma=0: (p+E)(p+r)-c = (p+m)(p+l)
+True   (4)  G = p + c p/((p+m)(p+l)) + nt[1 - b1/(p+m) - b2/(p+l)]
+True   (6)  decomposition
+True   (6)  value of the constant part
+True   (7)  c3 l2 = r1 r2 l2 - l1 l2 l3 + (e-l2) l2 l3
+True   pair: xi' = -kB - mu(xi-1)
+True   pair: M0' = (l+m)B - (lm/k)(xi-1) - mu(M0-1)
+True   7c: theta(phi)/theta(1)
+True   7c: beta
+True   7c: H(s), for d(phi)/phi = 1
+True   7c: |denominator|^2
+controls (must be False):
+False  Lemma 1 with nu instead of nu-f
+False  (6) with n1 = E2 - e
+False  Lemma 1, equation for z' with de instead of de~
