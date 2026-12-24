@@ -31,7 +31,7 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | Keine Submodule, kein Git LFS, keine Baudateien, höchstens 500 MiB | erfüllt |
 | Höchstens 10.000 Zeilen je Lean-Datei | erfüllt |
 | Kopfzeile `module` in jeder Lean-Datei | erfüllt |
-| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 936 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
+| Aussagedatei, möglichst nur Mathlib, unter 300 Zeilen | `Challenge.lean`, nur Mathlib, 937 Zeilen, 45 KiB. Erlaubt sind 1.000 Zeilen und 100 KiB, **über den empfohlenen 300 Zeilen und 32 KiB, das gibt eine Warnung**, siehe unten |
 | Beweisdatei mit denselben Aussagen | `Solution.lean` |
 | `comparator.json` | vorhanden |
 | `formalization.yaml` | ausgefüllt, keine offene Stelle |
@@ -40,22 +40,22 @@ Laut `pruefungen/pr-129.md` gilt inzwischen der Stand `47eb9e8`, für diesen Ein
 | Beweisidee, falls angegeben, muss zum Lean-Beweis passen | vorhanden, von einer anderen Sitzung gelesen (`pr-036`) |
 | Ehrliche Angaben zu KI und Prüfung | vorhanden |
 | Autor und Verantwortlicher sind Menschen | erfüllt, Justus mit ORCID in einem eigenen Feld. KI-Beiträge stehen unter `automation` und `review` |
-| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. Luo u. a. 2021 steht als möglicherweise vorwegnehmend und ungelesen darin. MathSciNet und Google Scholar fehlen, ebenso die Volltexte von Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017 |
+| Neuheit nur mit guter Suche behaupten | Text sagt „unbekannt“. Luo u. a. 2021 ist seit dem 24.12.2026 im Volltext gelesen und abgegrenzt. MathSciNet und Google Scholar fehlen, ebenso die Volltexte von Fan u. a. 2018, Muroya u. a. 2015 und Yang u. a. 2017 |
 
 ## Aufbau der Aussagedatei
 
 | Satz in `Challenge.lean` | Zeile | Inhalt | Quelle in `lean/SIRS/` |
 |---|---|---|---|
-| `threshold` | 298 | **Hauptsatz** | `Unified/` |
-| `lyapunov` | 306 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
-| `threshold_any_deaths` | 368 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
-| `not_every_solution_settles` | 392 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/` |
-| `threshold_basic` | 484 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
-| `lyapunov_basic` | 491 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
-| `threshold_stages` | 636 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
-| `threshold_two_stages` | 768 | zwei Infektionsstadien | `TwoStage/` |
-| `threshold_immune_stages` | 865 | zwei Immunstufen | `ImmuneStages/` |
-| `three_stages_unstable` | 927 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
+| `threshold` | 299 | **Hauptsatz** | `Unified/` |
+| `lyapunov` | 307 | Funktion V dazu | in `Solution.lean` aus `Unified/` hergeleitet, steht nur hier |
+| `threshold_any_deaths` | 369 | Hauptmodell mit beliebigen positiven Sterberaten, bei R0 > 1 Konvergenz unter (Z) oder (B) je Stadt | `Unordered/` |
+| `not_every_solution_settles` | 393 | Es gibt ein Netz mit positiven Sterberaten und R0 > 1, in dem ein Verlauf mit Infektion auf keinen Zustand zuläuft | `Unordered/Counterexample/` |
+| `threshold_basic` | 485 | Gatti und Como in ihrer Form | Sonderfall, hergeleitet aus `Unified/` |
+| `lyapunov_basic` | 492 | V mit ausdrücklichem Gewicht y* bei den Immunen, die Gewichte zwischen den Städten existieren nur | `Demography/`, Fall μ = 0 |
+| `threshold_stages` | 637 | beliebig viele Infektionsstadien, gleiche Genesungsrate je Stadt | `Stages/` |
+| `threshold_two_stages` | 769 | zwei Infektionsstadien | `TwoStage/` |
+| `threshold_immune_stages` | 866 | zwei Immunstufen | `ImmuneStages/` |
+| `three_stages_unstable` | 928 | Gegenbeispiel mit drei Stufen | `ImmuneStages/ThreeStages.lean` |
 
 Entscheidungen, die Justus oder der Koordinator noch ändern können:
 
@@ -71,12 +71,12 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 
 | Frage | Antwort | Stelle |
 |---|---|---|
-| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 289, 460, 587, 759, 856, 915 |
-| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 224, 420, 600, 718, 793 |
+| Ist R0 der Spektralradius der Next-Generation-Matrix? | **Ja**, über den komplexen Zahlen. Im einfachen Modell steht W_ij/γ_i wie bei Gatti und Como, das hat denselben Spektralradius. Im Gegenbeispiel mit einer Stadt ist es β/γ | 290, 461, 588, 760, 857, 916 |
+| Darf die Ansteckungsmatrix unsymmetrisch sein? | **Ja.** Verlangt sind keine negativen Einträge und ein Weg von jeder Stadt zu jeder | 225, 421, 601, 719, 794 |
 | Sind alle Raten je Stadt verschieden und unabhängig? | **Im Hauptsatz bis auf die genannten Ordnungen der Sterberaten**, in `threshold_any_deaths` ohne sie. Bei mehreren Stadien sind Geburten- und Sterberate gleich, bei beliebig vielen auch die Genesungsraten der Stadien einer Stadt | wie oben |
-| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 259 |
-| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 593, 734 |
-| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 178 |
+| Ist die Größe einer Stadt frei? | **Nur im Hauptsatz und in `threshold_any_deaths`.** Sonst sind es Anteile mit Summe 1 | 260 |
+| Welcher Start zählt als „mit Infektion“ bei mehreren Stadien? | Jemand ist in einem Stadium, aus dem noch Ansteckungen möglich sind | 594, 735 |
+| Fällt V streng? | **Ja**, zu jeder Zeit t > 0, solange das Gleichgewicht nicht erreicht ist | 179 |
 
 ## Hinweise für die Texte aus den Prüfberichten und der Literatur
 
@@ -107,7 +107,7 @@ Geantwortet habe ich, der Verfasser der Datei. Eine andere Sitzung hat die acht 
 
 `check.sh` mit seinen Kontrollen lief lokal nicht, das macht GitHub.
 
-**Grenzen von Palomar mit dem Zahlenteil** (`CONTRIBUTING.md`, am 23.12.2026 gelesen): längste Lean-Datei 1.213 von 10.000 Zeilen, Repo rund 15 von 500 MiB, `Challenge.lean` 936 von 1.000 Zeilen und 45 von 100 KiB, Abstract unter 10.000 Zeichen. Die Grenzen für Bauzeit und Speicher stehen in `PalomarSubmission` (nach `pruefungen/palomar-eintrag1-gegenbeispiel.md`): 16 Kerne, 32 GiB, 5,5 Stunden für alles zusammen, `con-ron` beim ersten Versuch höchstens eine Stunde, `nanoda` höchstens eine halbe Stunde und 60 % des Speichers.
+**Grenzen von Palomar mit dem Zahlenteil** (`CONTRIBUTING.md`, am 23.12.2026 gelesen): längste Lean-Datei 1.213 von 10.000 Zeilen, Repo rund 15 von 500 MiB, `Challenge.lean` 937 von 1.000 Zeilen und 45 von 100 KiB, Abstract unter 10.000 Zeichen. Die Grenzen für Bauzeit und Speicher stehen in `PalomarSubmission` (nach `pruefungen/palomar-eintrag1-gegenbeispiel.md`): 16 Kerne, 32 GiB, 5,5 Stunden für alles zusammen, `con-ron` beim ersten Versuch höchstens eine Stunde, `nanoda` höchstens eine halbe Stunde und 60 % des Speichers.
 Kommt `con-ron` an eine Grenze, wiederholt Palomar den Lauf mit mehr Spielraum. Hier brauchte er das nicht.
 
 Zwei Fallen, bitte nicht wieder ändern: `Challenge.lean` importiert ganz Mathlib, und die Definitionen stehen dort Wort für Wort wie in `SIRS`, auch die Zeilen mit `variable`. Sonst meldet der Vergleich ungleiche Aussagen.
@@ -139,7 +139,7 @@ Offen:
 - [x] Eine andere Sitzung hat jeden Satz des neuen Abstracts gegen `Challenge.lean` gelesen. Ihre drei Befunde sind die genannten Korrekturen.
 - [ ] Die Pull Requests 183 (Suche in Lean-Repos) und 185 (Prüfbericht) sind auf `main`. Diese Texte verweisen auf ihre Dateien, sie dürfen also erst danach gemergt werden.
 - [x] Öffentliche Repos sind nach früheren Lean-Beweisen durchsucht (`literatur/2026-12-24_lean-repos.md`), der Neuheitssatz ist angepasst.
-- [x] Justus hat den letzten Absatz des Abstracts am 24.12.2026 in einer kürzeren Fassung freigegeben, sie ist wörtlich übernommen und gegen `related_formalizations` gehalten.
+- [x] Justus hat den letzten Absatz des Abstracts am 24.12.2026 in einer kürzeren Fassung freigegeben, sie ist wörtlich übernommen und gegen `related_formalizations` gehalten. Den Satz zu Luo u. a. (2021) hat Justus am selben Tag nach dem Lesen des Volltexts in neuer Fassung freigegeben.
 - [ ] Kurz vor dem Einreichen ist die Suche in den Lean-Repos wiederholt, denn sie wachsen täglich.
 - [ ] GitHub-Prüfungen am Stand, der eingereicht wird.
 

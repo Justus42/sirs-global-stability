@@ -269,29 +269,30 @@ statement with its plain-language form.
 | Basic model, *R₀ > 1*: every start with an infection converges | for one city; for several under extra conditions. In general conjectured by Gatti and Como | `threshold_basic` |
 | Basic model: the function *V* | *G(x)*, *G(y)* and the weights *c*: known technique. *G(z)*: known for one population (d'Onofrio and others 2019) | `lyapunov_basic` |
 | Main model, one city | with births and deaths from the disease: yes (Thieme and van den Driessche 1999). With a continuously differentiable infection function, positive starts and *ν < γ(μS + μR)/(μI + μR)*: yes (Tang, Teng and Abdurahman 2017, Corollary 3.1; without vaccination there is no bound), and there without any order of the death rates, which `threshold` needs. A related theorem with vaccination: Lahrouz and others 2012 (abstract only; the vaccination may enter differently, see below) | `threshold`, under assumption 3 |
-| Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). **Possibly in general** by Luo and others 2021, see below | `threshold`, `lyapunov` |
+| Main model, several cities | under extra conditions (Tang, Teng and Jiang 2015; Muroya and others 2013, 2014; Li and others 2026). A related model with a latent stage: Luo and others 2021, see below | `threshold`, `lyapunov` |
 | Death rates in any order, one city | under the same bound on vaccination and with a continuously differentiable infection function: yes (Tang, Teng and Abdurahman 2017), even without (Z) or (B) | contained in `threshold_any_deaths`, for *R₀ > 1* convergence under (Z) or (B) |
 | Death rates in any order, several cities | Equilibrium unique and stable for *R₀ > 1*: with one death rate per city yes (Hethcote and Thieme 1985, as reported by Lin and So 1993); with different ones **possibly** in Thieme 1985, which we could not read. *R₀ ≤ 1*, and convergence if susceptible people die faster than others: no proof found. Tang, Teng and Jiang (2015) ask about the latter | `threshold_any_deaths` |
 | Death rates in any order: some infected start does not converge | no such example found for several groups with constant rates and infection proportional to *x y*. Similar behaviour in other models: yes, see below | `not_every_solution_settles` |
 | Any number of infection stages, same recovery rate | not searched thoroughly; none found in this generality. Two stages, several groups, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_stages` |
-| Two infection stages | one city, *R₀ > 1*: yes, in Lean proofs by others, see below. Latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
+| Two infection stages | one city, *R₀ > 1*: yes, in Lean proofs by others, see below. Latent period, one city: Lu and Lu 2017. For one city without direct recovery from the first stage stated by Nyamoradi and others 2026. Several cities with a latent period: with births, extinction for *R₀ ≤ 1* and existence of the equilibrium for *R₀ > 1*: yes (Luo and others 2021, see below). Its stability: unclear, see Fan and others 2018. Several cities, equal recovery rates in both stages, under extra conditions: Ottaviano, Sensi and Sottile 2023 | `threshold_two_stages` |
 | Two immune stages, one city | yes, even with births and deaths (Stech and Williams 1981; Thieme and van den Driessche 1999) | contained in `threshold_immune_stages` |
 | Two immune stages, several cities | no proof found | `threshold_immune_stages` |
 | Three stages can be unstable | **yes, known since 1981** (Hethcote, Stech and van den Driessche) | formal proof of an example, `three_stages_unstable` |
 
 **Is any of this new? Unknown.** For one population, corresponding theorems are known. For several cities (in the literature: *groups*) we know proofs only
 under additional conditions or for special couplings. "No proof found" does not mean "new". The question is old: Lin and So called it an outstanding open problem in
-1993, for a model with births that contains the basic one. A search on 22 and 23 December 2026 found no earlier proof that we
+1993, for a model with births that contains the basic one. A search on 22 and 23 December 2026 found no earlier proof of the main theorem that we
 could read. But it did not cover MathSciNet or Google Scholar, zbMATH only by title, and these papers matter:
 
-- **Luo, Zhang, Teng and Zheng (2021)** study a multi-group model with diffusion, nonlinear incidence and temporary immunity.
-  According to the abstract, the endemic steady state is globally asymptotically stable when *R₀ > 1*; the abstract states no
-  further condition. We could not obtain the full text and do not know the exact hypotheses. The paper may therefore
-  anticipate our main theorem and `threshold_any_deaths`, in whole or in part, and we make no claim of novelty. An outside reading by ChatGPT (Dot) saw the model
-  equations in the publisher's preview: newly infected people pass through a latent stage there (SEIRS), and vaccination does not appear. It found no special case that is
-  directly our model, but could not exclude one. We could not check this ourselves.
+- **Luo, Zhang, Teng and Zheng (2021)** study a related multi-group model with diffusion, nonlinear incidence, temporary immunity and a latent stage (SEIRS), without
+  vaccination. We have read the full text. For *R₀ > 1* their global stability theorem (Theorem 7) assumes permanent immunity and a strict condition on the infection
+  function, which infection proportional to *I* does not satisfy. Our theorems require that immunity is lost, so it does not contain them. With temporary immunity they show for
+  *R₀ > 1* that the infection persists and that there is at least one equilibrium with infection. For *R₀ ≤ 1* they state extinction, also with temporary immunity, if susceptible people die at most
+  as fast as the others and all four classes diffuse equally fast, for starts with *Sᵢ ≤ Sᵢ⁰*, the level without infection. In our model with two stages this level is 1 and *xᵢ ≤ 1*
+  always holds, so the restriction excludes no start there. By our reading, the statements for *R₀ ≤ 1* and on existence cover part
+  of `threshold_two_stages`, namely for a latent period with births. We did not recalculate the proofs.
 - **Lahrouz, Omari, Kiouach and Belmaâti (2012)** prove global stability for one population with vaccination. We know only the abstract.
-  The same outside reading reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at
+  An outside reading by ChatGPT (Dot) of the publisher's preview reports that a fraction of the newborn is vaccinated there, while in our model susceptible people are vaccinated at
   a constant rate. We could not check this either, and do not know how far the two theorems overlap.
 - **Tang, Teng and Jiang (2015)** study a more general model with several groups, births, deaths and nonlinear incidence. They prove
   global stability of the endemic equilibrium under an additional condition and pose as an open problem whether such a condition
@@ -403,6 +404,8 @@ The main work was done by AI models.
   `threshold_any_deaths`, recalculated the paper proof of the step from the limiting model to the full model, checked the numbers stored in the Lean proof with a program
   of its own, and read the changed texts and three cited papers. It found no mathematical error and asked for more precise texts. It followed
   the chain of Lean files but did not run Lean, and it did not check the nine earlier theorems again.
+- **ChatGPT (Dot)**, fourth reading: only the comparison with Luo and others (2021), against the full text of that paper. It found the comparison correct and asked for
+  the restriction on the starts, which was added. It did not run Lean.
 - **Not read by any of the other models:** the changes made after these readings.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, supplied several papers, decided on goals
   and decides on publication. No idea for a proof came from him.
@@ -432,7 +435,7 @@ The main work was done by AI models.
 - Q. Tang, Z. Teng, X. Abdurahman. *A new Lyapunov function for SIRS epidemic models.* [Bull. Malays. Math. Sci. Soc. 40 (2017), 237–258](https://doi.org/10.1007/s40840-016-0315-5). One population.
 - Q. Tang, Z. Teng, H. Jiang. *Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate.* [Taiwanese J. Math. 19 (2015), 1509–1532](https://doi.org/10.11650/tjm.19.2015.4205).
 - S. Li, Y. Wang, Z. Jin, X. Yan, X. Zhao. *Analysis of a multigroup SIRS model with structured mixing and disease-induced mortality factor.* [J. Appl. Math. Comput. 72 (2026), 212](https://doi.org/10.1007/s12190-026-02864-2).
-- Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002). Abstract only.
+- Y. Luo, L. Zhang, Z. Teng, T. Zheng. *Analysis of a general multi-group reaction–diffusion epidemic model with nonlinear incidence and temporary acquired immunity.* [Math. Comput. Simul. 182 (2021), 428–455](https://doi.org/10.1016/j.matcom.2020.11.002).
 - F. Scarabel, H. Coldwell, T. Cassidy. *Genuine and spurious bistability in a simple epidemic model with waning immunity.* [arXiv:2511.09196](https://arxiv.org/abs/2511.09196), 2025. Read in parts.
 - F. Li, P. Song, K. Zhang, M. Zhou. *Time-periodic solutions of an SIS epidemic model.* [arXiv:2610.29062](https://arxiv.org/abs/2610.29062), 2026. Preprint, read in parts.
 - N. Nyamoradi, K. Allali, B. Ahmad. *Stability analysis of SAIR mathematical model with general incidence rates and temporary immunity.* [Comput. Methods Differ. Equ. 14 (2026), 908–918](https://doi.org/10.22034/cmde.2025.64267.2901).
