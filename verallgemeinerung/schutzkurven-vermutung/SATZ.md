@@ -1,6 +1,6 @@
 # Schutzkurven-Vermutung: Herleitungen
 
-24.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, von keiner anderen Sitzung gelesen, kein Lean. Kurzfassung für Nichtmathematiker: `BERICHT.md`.
+24.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, von einer anderen Sitzung desselben KI-Modells gelesen (`pruefungen/pr-222.md`), kein Lean. Kurzfassung für Nichtmathematiker: `BERICHT.md`.
 [I] = `../immunstufen/SATZ.md`.
 
 ## 1. Aussagen

@@ -41,7 +41,9 @@ In den Zeilen 3 und 4 muss man außerdem aus dem zweiten Stadium genesen können
 - Es wird nach der Geburt geimpft, **und** sowohl das erste Stadium als auch die Immunität sind im Mittel kürzer als das zweite Stadium, und zwar so deutlich, dass beide Ungleichungen (I₁) und (I₂) in Abschnitt 3 verletzt sind.
 - Aus dem zweiten Stadium genest niemand (γ = 0).
 
-Ein Gegenbeispiel ist in keinem dieser Fälle bekannt. Auch dort gibt es bei R0 über 1 genau einen Dauerzustand mit Infektion. Offen ist, ob alles dorthin läuft. Im ersten Fall ist auch für R0 höchstens 1 noch nicht gezeigt, dass die Infektion immer verschwindet.
+**Nachtrag 24.12.2026:** Diese Fälle sind inzwischen teilweise geklärt (`../todesfaelle-netz-luecken/SATZ.md`, `pruefungen/pr-219.md`, behauptet, kein Lean). Werden Empfängliche geimpft und sterben Immune zusätzlich, gibt es Netze mit einer dauerhaften Welle, bei unrealistischen Raten. Die Fälle überschneiden sich, das kann also in jedem von ihnen vorkommen. Kein Gegenbeispiel ist bekannt, wenn in keiner Stadt, die (A), (B) und (C) verletzt, beides zusammenkommt.
+
+In allen drei Fällen gibt es bei R0 über 1 genau einen Dauerzustand mit Infektion. Wann alles dorthin läuft und wann die Infektion bei R0 höchstens 1 verschwindet, steht mit dem Rest, der offen bleibt, im neuen Text.
 
 ## 2. Modell
 
