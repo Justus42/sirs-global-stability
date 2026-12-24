@@ -1,0 +1,8 @@
+400 of 400 chains with a usable result; smallest gap/unevenness, stages, size, frequency: 4.51348e-07 3 0.002 0.00820049
+violations (< -1e-7): 0
+size 0.002 58 min gap/unevenness 4.51348e-07, scaled by (omega/gamma)^2 0.00432967
+size 0.02 71 min gap/unevenness 1.18036e-06, scaled by (omega/gamma)^2 0.0142852
+size 0.1 69 min gap/unevenness 3.35371e-06, scaled by (omega/gamma)^2 0.0250885
+size 0.3 72 min gap/unevenness 3.98532e-06, scaled by (omega/gamma)^2 0.0259215
+size 1.0 60 min gap/unevenness 1.18523e-06, scaled by (omega/gamma)^2 0.0288891
+size 2.0 70 min gap/unevenness 3.77524e-06, scaled by (omega/gamma)^2 0.0332148

@@ -1,0 +1,5 @@
+orders 2,3: 0 0
+J4 = A**2/64 + A*d*omega/2 + A/32 + B**2/64 - B*omega/16 + c**2*(A**2/4 + A/2 + B**2/4 + B*omega + omega**2) + c*(A**2/8 + A/4 + B**2/8 - omega**2/2) + d**2*(A**2/4 + A/2 + B**2/4 + B*omega + omega**2)
+Hessian Matrix([[A**2/2 + A + B**2/2 + 2*B*omega + 2*omega**2, 0], [0, A**2/2 + A + B**2/2 + 2*B*omega + 2*omega**2]]) det (A**2 + 2*A + B**2 + 4*B*omega + 4*omega**2)**2/4
+min over c,d: -omega**2*(A**2 - 6*A + B**2 + 4*B*omega + 4*omega**2)/(16*(A**2 + 2*A + B**2 + 4*B*omega + 4*omega**2))
+A->0: -omega**2/16
