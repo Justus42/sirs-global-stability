@@ -1,0 +1,1 @@
+heavy, main, seed 2: 100 kernels, 91249 courses: smallest correlation -1.15e-14, kernels with a negative value 0, smallest min N/m at the optimum 1.001379, skipped 0

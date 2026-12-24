@@ -1,0 +1,8 @@
+A c=1.0: largest error of (3) at six times 1.2e-11; error if mu is left out 1.1e-02
+A c=0.6: largest error of (3) at six times 1.2e-11; error if mu is left out 1.1e-02
+B exp(-2.5 sqrt t), h=0.01: smallest c_n 1.3e-11, mass of mu_h away from drift 19.0, (1-sum c)/h=3.0723 vs c/T=3.1250, error of (3) 8.6e-03, with drift taken from c_1 as well 1.5e-02
+B exp(-2.5 sqrt t), h=0.0025: smallest c_n 8.1e-13, mass of mu_h away from drift 43.9, (1-sum c)/h=3.1122 vs c/T=3.1250, error of (3) 6.4e-03, with drift taken from c_1 as well 3.6e-03
+B exp(-2.5 sqrt t), h=0.000625: smallest c_n 5.1e-14, mass of mu_h away from drift 93.8, (1-sum c)/h=3.1219 vs c/T=3.1250, error of (3) 3.7e-03, with drift taken from c_1 as well 8.8e-04
+B piecewise hazard, h=0.04: smallest c_n -1.1e-16, mass of mu_h away from drift 0.6, (1-sum c)/h=1.2977 vs c/T=1.3328, error of (3) 2.5e-03, with drift taken from c_1 as well 2.6e-02
+B piecewise hazard, h=0.01: smallest c_n -1.1e-16, mass of mu_h away from drift 0.7, (1-sum c)/h=1.3239 vs c/T=1.3328, error of (3) 6.2e-04, with drift taken from c_1 as well 6.5e-03
+B piecewise hazard, h=0.0025: smallest c_n -2.2e-16, mass of mu_h away from drift 0.7, (1-sum c)/h=1.3305 vs c/T=1.3328, error of (3) 1.6e-04, with drift taken from c_1 as well 1.6e-03

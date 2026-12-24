@@ -1,0 +1,1 @@
+control, main, seed 1: 100 kernels, 106700 courses: smallest correlation -9.93e-01, kernels with a negative value 14, smallest min N/m at the optimum 0.054375, skipped 0
