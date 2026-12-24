@@ -1,0 +1,30 @@
+== one city, vaccine protection longer than protection after infection, start with many vaccinated
+runs 250, with a later peak more than 0.1 % higher than the one before: 196; best (ratio,R0,days,imm,fac,q,v0,i0) [1.1257200e+00 5.6589300e+00 1.0136230e+01 4.2787986e+02 5.3151400e+00
+ 0.0000000e+00 8.1222000e-01 1.8600000e-03]
+R0=3.0, vaccinated at start 60 %, q=0.0: peaks % 1.2319 0.9015 0.8214 0.8266 0.8617 0.9055 | days 118 492 818 1121 1413 1705 | equilibrium 1.254
+R0=3.0, vaccinated at start 60 %, q=0.0: peaks % 1.2319 0.9015 0.8214 0.8266 0.8617 0.9055 | days 118 492 818 1121 1413 1705 | equilibrium 1.254
+R0=3.0, vaccinated at start 60 %, q=0.3: peaks % 1.0123 0.6815 0.6121 0.6157 0.6416 0.6729 | days 118 547 920 1270 1609 1956 | equilibrium 0.878
+R0=3.0, vaccinated at start 60 %, q=0.3: peaks % 1.0123 0.6815 0.6121 0.6157 0.6416 0.6729 | days 118 547 920 1270 1609 1956 | equilibrium 0.878
+R0=8.2, vaccinated at start 85 %, q=0.5: peaks % 0.4157 0.2381 0.1764 0.1535 0.1465 0.1466 0.1501 | days 144 755 1266 1735 2180 2609 3026 | equilibrium 0.261
+R0=8.2, vaccinated at start 85 %, q=0.5: peaks % 0.4157 0.2381 0.1764 0.1535 0.1465 0.1466 0.1501 | days 144 755 1266 1735 2180 2609 3026 | equilibrium 0.261
+
+== latent stage (E -> I, only I infectious): total infected E+I peaks where x = 1/R0; start E = 0, I = 1.02 (E*+I*), x slightly above 1/R0
+R0=3.0 nu=0.0000/day: E+I in units of the equilibrium at successive peaks: 1.0200 1.0257 1.0119 1.0055 1.0026  (days 0.2 182.8 409.4 635.9 862.5)
+R0=8.2 nu=0.0000/day: E+I in units of the equilibrium at successive peaks: 1.0201 1.0282 1.0157 1.0088 1.0049  (days 0.4 174.3 387.2 600.2 813.2)
+R0=8.2 nu=0.0000/day: E+I in units of the equilibrium at successive peaks: 1.0201 1.0186 1.0147 1.0117  (days 1.1 486.7 1016.6 1546.6)
+
+== network, reciprocal contacts, first case in the SMALL city: total over both cities
+eps=1e-06 peaks of the total %: 1.51 28.75 4.75 2.25 (days 40 90 393 630)
+eps=1e-04 peaks of the total %: 1.53 28.81 4.80 2.27 (days 41 74 377 613)
+eps=1e-03 peaks of the total %: 28.91 4.84 2.28 (days 66 368 605)
+eps=1e-02 peaks of the total %: 29.19 4.88 2.29 (days 58 360 597)
+
+== equal cities, R0=3, 7 days, 1 year, 1 % resp. 10 % of contacts outside, first case in city 1: everyone mixes / only neighbours in a chain
+ 10 cities everyone eps=0.01: first wave reaches 10 % between day   34 and   48; total peaks % 28.4 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
+ 10 cities everyone eps=0.10: first wave reaches 10 % between day   38 and   42; total peaks % 30.0 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
+ 10 cities chain    eps=0.01: first wave reaches 10 % between day   34 and  125; total peaks % 6.5 6.6 6.6 6.6 6.6; within 20 % after 2.3 (first) to 2.5 (last city) years
+ 10 cities chain    eps=0.10: first wave reaches 10 % between day   36 and   74; total peaks % 13.8 4.2 2.2 1.6 1.4; within 20 % after 2.3 (first) to 2.4 (last city) years
+ 40 cities everyone eps=0.01: first wave reaches 10 % between day   34 and   53; total peaks % 29.7 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
+ 40 cities everyone eps=0.10: first wave reaches 10 % between day   39 and   47; total peaks % 30.1 4.9 2.3 1.6 1.4; within 20 % after 2.3 (first) to 2.3 (last city) years
+ 40 cities chain    eps=0.01: first wave reaches 10 % between day   34 and  235; total peaks % 1.6 1.6 1.7 1.7 1.7; within 20 % after 2.3 (first) to 2.8 (last city) years
+ 40 cities chain    eps=0.10: first wave reaches 10 % between day   36 and  227; total peaks % 3.4 3.4 1.6 1.4 1.3; within 20 % after 2.3 (first) to 2.8 (last city) years

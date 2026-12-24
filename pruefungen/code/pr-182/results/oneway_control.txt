@@ -1,0 +1,5 @@
+one-way parts  nets with swinging modes 5830, below the bound 103, smallest 0.1799
+  worst: n=4 f=[23.4704 22.8888 15.6962 16.2041] de+nu=[0.2913 0.2823 0.3556 0.2866] ga=[1.12  1.124 1.069 1.17 ]
+  W=[[10.014, 89.039, 9.479, 7.231], [0.0, 18.552, 68.003, 12.959], [0.0, 4.17, 0.0, 76.666], [68.003, 11.6, 0.0, 0.0]]
+  rightmost swinging eigenvalue (-1.43764+0.05474j)
+reciprocal     nets with swinging modes 5673, below the bound 0, smallest 1.0001
