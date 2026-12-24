@@ -7,6 +7,8 @@ Verglichen mit den Aussagen von Palomar-Eintrag 1 (Commit `f152cfa`) und dem Net
 Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] eigene, ungeprüfte Überlegung.
 **Kein fremder Code wurde übersetzt oder nachgerechnet.** Commit-Daten setzen die Autoren selbst. Uhrzeiten in deutscher Zeit.
 
+**Nachtrag vom Nachmittag des 24.12.2026:** Die Suche ist wiederholt, siehe Abschnitt 6. Zwei weitere Lean-Beweise zum Modell Ross-Macdonald kamen dazu, einer davon ist früher als der unter (1) genannte.
+
 ## 1. Antwort, Aussage für Aussage
 
 | Unsere Aussage | Fremder Lean-Beweis gefunden? |
@@ -24,13 +26,14 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 
 **(1) Malaria-Modell Ross-Macdonald, zwei gekoppelte Gruppen** [T]
 
+- **Nicht der früheste gefundene Beweis:** siehe Abschnitt 6, Punkt 1.
 - Konto bigdog69-lab, Commit [`a679fb5`](https://github.com/bigdog69-lab/left-to-solve-biology/tree/oma/biology-ross-macdonald-proof), 16.12.2026, 6:38 Uhr. Fork-Zweig, kein Pull Request gefunden. 1104 Zeilen, kein `sorry`, kein `axiom`. Ein Protokoll desselben Kontos meldet „accepted“, es liegt im Zweig `oma/biology-ross-macdonald-review`, `verification/ross-macdonald/`.
 - **Aussage:** Menschen mit nachlassender Immunität (SIRS) und Mücken (SI) stecken einander an. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und alle Verläufe mit positivem Start laufen dorthin.
 - **Voraussetzungen:** alle Raten positiv, Todesfälle durch die Krankheit erlaubt (Rate ≥ 0). Keine weitere Bedingung.
 - **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und für Starts, bei denen die Zahl der Menschen im Gleichgewicht ist, ist es ein Sonderfall (Rechnung im Anhang): n = 2, WA = WI, κ = γ, Ansteckung nur zwischen den Gruppen. Die Zahl der Mücken ist beliebig. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
 - **Verhältnis zu Eintrag 1 [E]:** nicht enthalten, weil Mücken nicht genesen und Eintrag 1 in jeder Stadt γ > 0 verlangt.
 - **Herkunft:** Die Aufgabe stützt sich auf Djaoue, Richard, Perasso und Damakoa 2026 ([arXiv 2603.15201](https://arxiv.org/abs/2603.15201), hier nicht gelesen) und führt die globale Stabilität bei nachlassender Immunität als offen.
-- **Nachtrag vom 24.12.2026, zur erweiterten Netzaussage:** Die Punkte „Verhältnis zum Netzsatz“ oben und im Anhang gelten der Fassung ohne Todesfälle. Die erweiterte Fassung (Pull Request 196, `lean/SIRS/FatalNetwork/Statement.lean`) erlaubt Todesfälle durch die Krankheit und **enthält den Satz ganz**, auch für mehr als zwei Gruppen mit einem Stadium. Dazu wird das Stadium in zwei geteilt und jede Gruppe in Einheiten ihrer Größe ohne Infektion gezählt. Beleg: `RossMacdonald.lean`, eine Lean-Herleitung zum Palomar-Entwurf des Netzsatzes (Pull Request 164, dort noch nicht hochgeladen). Eine andere Sitzung hat daraus die fremde Originalaussage in Lean hergeleitet. Ich selbst habe beides nur gelesen. Der fremde Beweis bleibt der frühere und gehört weiter genannt.
+- **Nachtrag vom 24.12.2026, zur erweiterten Netzaussage:** Die Punkte „Verhältnis zum Netzsatz“ oben und im Anhang gelten der Fassung ohne Todesfälle. Die erweiterte Fassung (Pull Request 196, `lean/SIRS/FatalNetwork/Statement.lean`) erlaubt Todesfälle durch die Krankheit und **enthält den Satz ganz**, auch für mehr als zwei Gruppen mit einem Stadium. Dazu wird das Stadium in zwei geteilt und jede Gruppe in Einheiten ihrer Größe ohne Infektion gezählt. Beleg: `RossMacdonald.lean`, eine Lean-Herleitung zum Palomar-Entwurf des Netzsatzes (Pull Request 164, inzwischen hochgeladen als `RossMacdonald.lean.txt`). Eine andere Sitzung hat daraus die fremde Originalaussage in Lean hergeleitet. Ich selbst habe beides nur gelesen. Der fremde Beweis bleibt der frühere und gehört weiter genannt.
 - **Nachtrag zur Herkunft:** Die Quelle ist inzwischen in Teilen gelesen, siehe `2026-12-24_netz-todesfaelle.md`, Abschnitt 5 (Pull Request 197).
 - Vorarbeiten im selben Repo: Pull Requests 38 (Aussage), 214, 217, 220, 381, 399, 402, 697 (Teilergebnisse). Eine Übertragung auf beliebig viele Gruppen habe ich dort nicht gefunden.
 
@@ -81,11 +84,38 @@ Zum Einsetzen nach „For several populations, we know of proofs only under addi
 ## 5. Lücken
 
 - Die GitHub-Codesuche über alle fremden Repos steht dieser Sitzung nicht offen. Ein Repo, das die Websuche nicht kennt, sehen wir nicht. Private Repos ohnehin nicht.
-- Forks anderer Konten sind nicht durchsucht. Bei (1) lag der Beweis nur in einem Fork, das kann also wieder vorkommen.
+- Forks anderer Konten waren am Vormittag nicht durchsucht (Nachtrag: Abschnitt 6). Bei (1) lag der Beweis nur in einem Fork, das kann also wieder vorkommen.
 - In atlas-lean zählen nur die genannten Ordner. Ein Beweis an ungewohnter Stelle oder in einer früheren, wieder gelöschten Fassung fällt durch.
 - Kommentare und Entscheidungen auf den Seiten der Pull Requests sind nicht gelesen.
 - Die Suche galt Lean-Repos. Die Lücken bei Fachartikeln (Luo u. a. 2021, Fan u. a. 2018, Thieme 1983) bestehen unverändert.
 - Beide Repos wachsen täglich. Vor dem Einreichen lohnt eine kurze Wiederholung.
+
+## 6. Wiederholung am Nachmittag des 24.12.2026
+
+Anlass: Kontrolle vor dem Einreichen des Netzsatzes. Verglichen mit der erweiterten Netzaussage auf `main` (`lean/SIRS/FatalNetwork/Statement.lean`) und dem Palomar-Entwurf in Pull Request 164. Fremder Code wurde nur gelesen, nicht übersetzt.
+
+**Ergebnis:** Einen Lean-Beweis des ganzen Netzsatzes oder der globalen Stabilität des SAIRS-Modells in mehreren Städten habe ich **nicht gefunden**. Zum Modell Ross-Macdonald gibt es zwei weitere Beweise.
+
+1. **wzwzwz9394**, Commit [`d8d4c93`](https://github.com/wzwzwz9394/left-to-solve-biology/blob/d8d4c93fd6b0a9f26174a928059fa356e1f55419/proofs/ross-macdonald-waning-immunity-global-stability.lean), 11.12.2026, 22:17 Uhr UTC [T]
+   - Zweig in einem Fork, kein Pull Request gefunden. 1901 Zeilen, kein `sorry`, kein `axiom`.
+   - Dieselbe Aussage aus Pull Request 38 wie bei bigdog69-lab, gut vier Tage früher. Die Forkliste von GitHub nennt als letzte Änderung des Forks ebenfalls den 11.12.
+   - Verhältnis: in der erweiterten Netzaussage enthalten, denn `palomar-netzsatz/RossMacdonald.lean.txt` (Pull Request 164) leitet genau diese Aussage her.
+2. **Bakeas**, [`ross-macdonald-global-stability`](https://github.com/Bakeas/ross-macdonald-global-stability), Commit `c357a80` (Version 3.1.0, [Zenodo](https://doi.org/10.5281/zenodo.25362395)), 17.12.2026, 23:41 Uhr UTC, neueste Version 3.2.0 vom 22.12. [T]
+   - `lean/RossMacdonaldMain.lean`, 9234 Zeilen, kein `sorry`, kein `axiom`. Das Repo nennt den Beweis von bigdog69-lab als früheren.
+   - Satz `statement_T2`: wie oben, aber auch für r1 = 0 (niemand genest) oder r2 = 0 (Immunität bleibt) und für alle Starts ≥ 0 mit Infektion.
+   - Verhältnis [E]: **nicht ganz enthalten.** Für r1, r2 > 0 deckt ihn dieselbe Datei ab. Bei r1 = 0, r2 > 0 und delt > 0 erfüllen die Menschen keine der Bedingungen (A), (B), (C). Die übrigen Fälle passen zu (C) (r2 = 0) oder (A) (delt = 0), sind für diesen Satz aber nicht in Lean hergeleitet.
+
+**Ohne neuen Beweis für unsere Aussagen:**
+
+- atlas-lean: Hauptzweig unverändert `59c1512`, seit dem Vormittag kein neuer oder geänderter Zweig oder Vorschlag. 41738 steht weiter bei `78e7157`, ist offen und enthält nur Aussagen. 33137 (SAIRS, eine Stadt) beweist Existenz und Eindeutigkeit des Gleichgewichts, die globale Stabilität ist nur ausgesprochen. Die Seiten beider Vorschläge kenne ich nur über eine automatische Zusammenfassung.
+- wirewedoingthis, Fork von left-to-solve-biology, Commit `c416197`, 21.12.2026: SAIRS in einer Stadt für einen kleinen Bereich von Zahlenwerten, mit einem Python-Programm, kein Lean.
+- Palomar, 4291 Einträge, 24 Stichworte: kein Treffer zu SAIRS, SIRS, Impfung oder endemischem Gleichgewicht.
+
+**Umfang:** left-to-solve-biology mit seiner Forkliste (8 Seiten, rund 185 Konten), dazu 10 Websuchen. Keine Suche wurde von einem Sicherheitsfilter gestoppt.
+
+**Lücken:** Die Forks wurden nur nach Zweignamen durchsucht, ein Beweis unter unpassendem Namen fällt durch. Von den Forks von atlas-lean sind nur drei Konten durchgesehen (neelsomani, akiezun, CharlesArnal). Die GitHub-Codesuche über fremde Repos steht weiter nicht offen.
+
+**Folge für den Netzsatz:** Beide Beweise in Abstract, Erklärtext und Metadaten nennen. Der Zeitraum der fremden Beweise beginnt am 11.12., nicht am 15.12. (UTC). Nicht schreiben, der Netzsatz enthalte alle drei Beweise zu Ross-Macdonald ganz.
 
 ## Anhang: genaue Aussagen zu (1) und (2)
 
