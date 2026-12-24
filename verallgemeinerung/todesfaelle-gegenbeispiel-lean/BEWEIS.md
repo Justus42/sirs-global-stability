@@ -7,6 +7,8 @@ Kürzel: **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`, **[L]** `../todesfa
 
 > **Satz.** Es gibt ein Netz aus 400 Städten mit zulässigen Raten und R0 > 1 und eine Lösung mit Infizierten, die gegen keinen Zustand konvergiert. In 200 Städten lässt die Immunität nach, Empfängliche werden geimpft, und Immune sterben zusätzlich. In den anderen 200 ist die Immunität lebenslang, niemand wird geimpft oder stirbt zusätzlich. An der Infektion selbst stirbt nirgends jemand.
 
+Die Lean-Aussage ist knapper, siehe Abschnitt 11.
+
 **Einordnung.** Die Raten sind medizinisch sinnlos: K = 10³², in 200 Städten wird mit Rate 10¹²⁸ geimpft, Immune sterben mit Rate 2·10⁶³ und verlieren den Schutz mit Rate 10¹⁶⁰, eine Infektion dauert 10⁻³². R0 ist rund 5·10¹⁴. Der Satz sagt nichts über Netze mit realistischen Raten und nicht, wie viele Verläufe sich so verhalten.
 
 **Was benutzt wird.** Aus Lean, unverändert: das Zertifikat der Welle im Grenzmodell (`exists_certificate`), die Rechnungen im Grenzmodell (`Certificate.linearise`, `Certificate.newton`) und `UnconditionalTheorem` (Lösungen, Eindeutigkeit, kein Gleichgewicht mit Infektion bei R0 ≤ 1).
@@ -153,7 +155,7 @@ Die Aufteilung in a und y und die Zahl der Immunen in C kommen im Schluss nicht 
 
 ## 9. Kein Widerspruch zu den Sätzen in Lean
 
-Die Städte M erfüllen weder (A) noch (C). Von (B) ist nur „ν = 0 oder η = 0“ verletzt: Die erste Ungleichung κ(α + κ + d_a) ≤ κ(γ + d_y) + αγ gilt mit Gleichheit. `UnconditionalTheorem` behauptet für R0 > 1 keine Konvergenz.
+Die Städte M erfüllen weder (A) noch (C). Von (B) ist nur „ν = 0 oder η = 0“ verletzt: Die erste Ungleichung κ(α + κ + d_a) ≤ κ(γ + d_y) + αγ gilt mit Gleichheit. `UnconditionalTheorem` behauptet für R0 > 1 Konvergenz nur für Verläufe ohne Infizierte.
 Damit liegt das Beispiel in Fall 1 aus [L]. Fall 2 und 3 (dort Zusatz in 7c) sind hier nicht behandelt.
 
 ## 10. Unterschiede zu [L], 7c, und [Z]
@@ -164,6 +166,8 @@ Damit liegt das Beispiel in Fall 1 aus [L]. Fall 2 und 3 (dort Zusatz in 7c) sin
 ## 11. In Lean
 
 `SIRS.FatalNetwork.Counterexample.counterexample : CounterexampleStatement`, ohne Lücke und nur mit den drei Standardaxiomen. `not_thresholdLaw` folgert daraus: `FatalTheorem` ohne die Voraussetzung (A), (B) oder (C) ist falsch.
+
+Die Aussage sagt nur, dass es ein Netz mit diesen zwei Arten von Städten gibt. Die Zahl der Städte, die Aufteilung 200/200 und die Raten stehen nicht darin, sondern in der Konstruktion (`net`, Zertifikat auf `Fin 200`). R0 ≈ 5·10¹⁴ hat nur `identities.py` gerechnet, Lean beweist R0 > 1.
 
 | Datei | Abschnitt hier | Inhalt |
 |---|---|---|

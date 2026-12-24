@@ -29,9 +29,9 @@ with infection.
   die from the additional causes. In the second kind immunity is lifelong, nobody is vaccinated, and nobody dies
   from the additional causes.
 
-Cities of the second kind satisfy (A), (B) and (C). Cities of the first kind satisfy the first inequality of (B), with
-equality. What they violate is only `ν i = 0 ∨ dZ i = 0`. The statement does not say that both kinds occur, but at
-least one city must be of the first kind, because otherwise `FatalTheorem` gives convergence.
+Cities of the second kind satisfy (A), (B) and (C). Cities of the first kind violate (A) and (C), and of (B) only
+`ν i = 0 ∨ dZ i = 0`: the first inequality of (B) holds with equality. The statement does not say that both kinds occur,
+but at least one city must be of the first kind, because otherwise `FatalTheorem` gives convergence.
 
 The statement refutes that *every* solution with infection converges. It leaves open whether almost every solution
 does. It does not mention the size of the rates; in the network behind it they are extreme, and no disease has them. -/

@@ -15,7 +15,8 @@ susceptible, `r 1` the infected and `r 2` the immune of the first city, `r 3` th
 the second city.
 
 * `isTraj_chart`: its solutions, in the coordinates of `FastSlow.lean`.
-* `not_tendsto_of_turn`: a solution that is after some time its own start, moved by one pair, does not converge.
+* `start_eq_of_tendsto`: if a solution is after some time its own start, moved by one pair, and it converges, then all
+  pairs start in the same state.
 -/
 
 @[expose] public section
