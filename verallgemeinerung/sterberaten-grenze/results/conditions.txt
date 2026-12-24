@@ -1,0 +1,9 @@
+A: cities M: loss rate without infection 2400.0, with immediate reinfection 0.2, k = 12000.0, beta = 0.0120, a = 28.916
+   immunity lasts 1/1 of the infection; in the slow limit (K) and (M) need k <= 1, (Z) needs k <= 1 + del/(del+nu) = 2
+   R0 = 29.2568  (R0^2 exact fraction, > 1: True)
+B: cities M: loss rate without infection 2400.02, with immediate reinfection 0.19598811, k = 12245.7, beta = 0.0121, a = 28.977
+   immunity lasts 1/15000 of the infection; in the slow limit (K) and (M) need k <= 1, (Z) needs k <= 1 + del/(del+nu) = 1.091
+   R0 = 29.2692  (R0^2 exact fraction, > 1: True)
+C: cities M: loss rate without infection 1740.0, with immediate reinfection 0.29, k = 6000.0, beta = 0.0152, a = 26.364
+   immunity lasts 1/1 of the infection; in the slow limit (K) and (M) need k <= 1, (Z) needs k <= 1 + del/(del+nu) = 2
+   R0 = 61.9936  (R0^3 exact fraction, > 1: True)

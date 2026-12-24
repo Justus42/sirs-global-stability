@@ -1,0 +1,4 @@
+M C^1: k 6299.4  n 1345  a 43.37 beta 0.0175 sum c 0.618  largest derivative of ln k 1e-04  tail 3e-09
+M C^2: k 4885.7  n 1083  a 33.41 beta 0.0172 sum c 0.799  largest derivative of ln k 4e-03  tail 1e-07
+M C^6: k 3939.1  n 908  a 26.70 beta 0.0169 sum c 0.996  largest derivative of ln k 1e-03  tail 6e-08
+M C^12: k 3701.6  n 864  a 25.02 beta 0.0168 sum c 1.062  largest derivative of ln k 3e-04  tail 2e-08

@@ -1,0 +1,5 @@
+pressure as in the slow limit: k=20: -0.0485 k=22: -0.0109 k=23: +0.0066 k=24: +0.0234 k=30: +0.1108
+start 1: smallest k with gain 22.579   gamma/muS 2.91e+06 delta/gamma 31.6 F*/gamma 47.9 on 83 % T muS 0.322 levels 0.915 8.3e-07
+start 2: smallest k with gain 22.579   gamma/muS 2.91e+06 delta/gamma 1.19 F*/gamma 26.9 on 83 % T muS 0.325 levels 0.915 8.3e-07
+start 3: smallest k with gain 22.579   gamma/muS 2.91e+06 delta/gamma 1 F*/gamma 24.7 on 83 % T muS 0.325 levels 0.915 8.3e-07
+start 4: smallest k with gain 22.579   gamma/muS 2.91e+06 delta/gamma 2.46 F*/gamma 35.1 on 83 % T muS 0.321 levels 0.915 8.3e-07

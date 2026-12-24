@@ -1,0 +1,15 @@
+beta 1e-06  k_c 61.7157
+beta 0.0001  k_c 40.5612
+beta 0.001  k_c 30.6193
+beta 0.01  k_c 23.2699
+beta 0.02  k_c 22.5694
+beta 0.05  k_c 25.0881
+beta 0.1  k_c 36.7114
+beta 0.2  k_c 146.832
+beta 0.3  k_c 7546.6
+beta 0.33  k_c 7.15401e+06
+beta 0.333333  k_c inf
+beta 0.4  k_c inf
+beta 0.7  k_c inf
+minimum: k_c = 22.569251 at beta = 0.01985; critical pressure: phi = 0.9152 for 83.0 % of the time, 0 otherwise
+k = 22.5: largest G over 460 values of beta: -9.876544027065393e-13

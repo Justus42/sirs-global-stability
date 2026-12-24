@@ -1,0 +1,12 @@
+M C^1  n 1000  cities 2000  k 6409.5  derivative 6e-05  tail 1e-07  phi 1.7e-03 .. 1.66  a 39.7 beta 0.017
+M C^1  n 800  cities 1600  k 6695.9  derivative 5e-04  tail 5e-07  phi 3.0e-03 .. 1.65  a 36.8 beta 0.016
+M C^1  n 600  cities 1200  k 7522.6  derivative 3e-04  tail 2e-07  phi 5.6e-03 .. 1.63  a 33.3 beta 0.015
+M C^1  n 500  cities 1000  k 8528.9  derivative 2e-04  tail 2e-07  phi 7.9e-03 .. 1.62  a 31.2 beta 0.014
+M C^1  n 400  cities 800  k 10826  derivative 5e-05  tail 1e-07  phi 1.2e-02 .. 1.60  a 28.8 beta 0.012
+M C^1  n 300  cities 600  k 18751  derivative 9e-05  tail 4e-09  phi 1.8e-02 .. 1.59  a 26.1 beta 0.0094
+M C^1  n 250  cities 500  k 35526  derivative 9e-04  tail 2e-07  phi 2.4e-02 .. 1.57  a 24.6 beta 0.0069
+M C^1  n 220  cities 440  k 76674  derivative 8e-04  tail 2e-08  phi 2.9e-02 .. 1.56  a 23.7 beta 0.0048
+M C^1  n 200  cities 400  k 2.119e+05  derivative 4e-04  tail 8e-09  phi 3.3e-02 .. 1.56  a 23 beta 0.0029
+M C^1  n 190  cities 380  k 5.6443e+05  derivative 1e-03  tail 7e-09  phi 3.6e-02 .. 1.55  a 22.7 beta 0.0018
+M C^1  n 180  cities 360  k 6.5446e+06  derivative 7e-04  tail 3e-09  phi 3.9e-02 .. 1.55  a 22.4 beta 0.00053
+no wave found below n = 177.3
