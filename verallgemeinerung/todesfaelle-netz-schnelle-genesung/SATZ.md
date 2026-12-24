@@ -1,7 +1,7 @@
 # Netzsatz mit Todesfällen: schnelle Genesung im ersten Stadium
 
 Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, noch von niemandem geprüft, auch von keinem Mathematiker. Neuheit: **unbekannt**, hier nicht gesucht.
-Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, ebenfalls ungeprüft), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
+Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit Todesfällen, Bedingung (B) (gleichzeitig entstandener Handbeweis, Verweise gelten für die Fassung mit sha256 66593c24…, Prüfstand siehe dort, Kopf und Abschnitt 12), **[K]** = `verallgemeinerung/impfung-netz-kappa-gross/SATZ.md`, **[E]** = `verallgemeinerung/todesfaelle-zwei-stadien/BERICHT.md` (Pull Request 184).
 
 ## 1. Antwort
 
@@ -15,7 +15,7 @@ Vorgänger: **[T]** = `verallgemeinerung/todesfaelle-netz/SATZ.md`, Netzsatz mit
 | ν > 0, η = 0 | alle Raten, außer wenn zugleich κ(α + κ + d_a) > κ(γ + d_y) + αγ, κ(δ − γ − d_y) > αγ und jemand an der Krankheit stirbt. Das geht nur mit δ > γ + d_y |
 | ν > 0, η > 0 | offen (wie in [T]), außer δ = 0 |
 
-Verschiedene Städte dürfen verschiedene Zeilen erfüllen.
+Verschiedene Städte dürfen verschiedene Zeilen erfüllen. Vorausgesetzt ist γ > 0 in Städten mit Todesfällen und δ > 0.
 
 α Übergang ins zweite Stadium, κ und γ Genesung im ersten und zweiten, δ Verlust der Immunität, ν Impfung, μ Sterberate ohne Krankheit, d_a, d_y, η zusätzliche Sterberaten im ersten Stadium, im zweiten, bei Immunen.
 
@@ -31,7 +31,7 @@ x' = Λ − (μ + ν)x + δz − J ,   a' = J − ra ,   y' = αa − ρy ,   z'
 r = r̂ + μ ,  ρ = ρ̂ + μ ,  e_z = ê + μ ,      r̂ = α + κ + d_a ,   ρ̂ = γ + d_y ,   ê = δ + η ,
 ```
 
-Λ, μ, α, γ > 0 in Städten nach (D), übrige Raten ≥ 0 (andere Städte wie in [T]), J_i = x_i Σ_j(W^A_ij a_j + W^I_ij y_j), W^A + W^I irreduzibel.
+Λ, μ, α, γ > 0 in Städten nach (D), übrige Raten ≥ 0 (andere Städte wie in [T], auch geschlossene), J_i = x_i Σ_j(W^A_ij a_j + W^I_ij y_j), W^A + W^I irreduzibel.
 
 > **Satz.** Sei R0 > 1, und jede Stadt erfülle (A), (B) oder (C) aus [T] oder
 >
@@ -295,5 +295,5 @@ Ein Gegenbeispiel wurde in einer Stadt auch gezielt gesucht (periodische Verläu
 ## 10. Schwache Stellen
 
 1. **Niemand außer dem Verfasser hat den Beweis gelesen.** Am heikelsten: die Vorzeichen in 5c (ξ > 0, M > s), die Übertragung des Kerns aus [K] mit ξ statt ζ, in Abschnitt 6 der Bereich σ < ε + ϖ, und in Abschnitt 7, dass U von der Vergangenheit abhängt.
-2. Der Satz stützt sich auf [T], Abschnitt 2a und 9 (ungeprüft), auf den Kern in [K], Abschnitt 5, und auf [E], Aussage L. Netze mit Städten nach (A) oder (B) brauchen zusätzlich deren Beweise.
+2. Der Satz stützt sich auf [T], Abschnitt 2, 2a, 2b und 9 (Prüfstand siehe dort; 2b, geschlossene Städte, ist dort als noch nicht nachgelesen vermerkt), auf den Kern in [K], Abschnitt 5, und auf [E], Aussage L. Netze mit Städten nach (A) oder (B) brauchen zusätzlich deren Beweise.
 3. In `network.py` ist V' nur für Städte nach (D) und (C) gerechnet.
