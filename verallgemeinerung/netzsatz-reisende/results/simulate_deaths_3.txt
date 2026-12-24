@@ -1,0 +1,1 @@
+{'R0>1': {'networks': 28, 'different ends or failed runs': 0, 'with infection': 28}, 'import': {'networks': 29, 'different ends or failed runs': 0, 'with infection': 29}, 'R0<1': {'networks': 16, 'different ends or failed runs': 0, 'with infection': 0}}

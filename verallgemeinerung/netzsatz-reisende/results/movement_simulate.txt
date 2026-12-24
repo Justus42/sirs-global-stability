@@ -1,0 +1,4 @@
+n=20 R=2.68 a=0.36 d=0.0023 T=54.2: last 20%: city 1 infected min 0.00000 max 0.02683; mean over cities min 0.00000 max 0.00675; pop 1.000000
+n=10 R=2.68 a=0.36 d=0.0023 T=54.2: last 20%: city 1 infected min 0.00469 max 0.00469; mean over cities min 0.00157 max 0.00157; pop 1.000000
+n=20 R=2.68 a=0.0 d=0.0023 T=54.2: last 20%: city 1 infected min 0.00144 max 0.00144; mean over cities min 0.00144 max 0.00144; pop 1.000000
+n=20 R=2.68 a=0.36 d=0.0023 T=1.084: last 20%: city 1 infected min 0.00145 max 0.00145; mean over cities min 0.00144 max 0.00144; pop 1.000000

@@ -1,0 +1,6 @@
+5 cities: unstable eigenvalues, Routh 2, enclosures 2; leading 0.000722 +- 0.033657 i
+   beta = [0.0164, 3.0305, 2.9026, 2.741, 1.1735]
+20 cities: unstable eigenvalues, Routh 2, enclosures 2; leading 0.009953 +- 0.046619 i
+   beta = [3.644, 3.5971, 3.4602, 3.2468, 2.9776, 2.6796, 2.3815, 2.1132, 1.8974, 1.7684, 1.7181, 1.7409, 1.9127, 2.0469, 2.3511, 2.7874, 2.8879, 3.2601, 3.4782, 3.5948]
+control, 5 equal cities: unstable eigenvalues, Routh 0, enclosures 0; leading -0.003042 +- 0.061516 i
+   beta = [2.6493, 2.6493, 2.6493, 2.6493, 2.6493]
