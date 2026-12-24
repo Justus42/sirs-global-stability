@@ -27,7 +27,7 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 - Konto bigdog69-lab, Commit [`a679fb5`](https://github.com/bigdog69-lab/left-to-solve-biology/tree/oma/biology-ross-macdonald-proof), 16.12.2026, 6:38 Uhr. Fork-Zweig, kein Pull Request gefunden. 1104 Zeilen, kein `sorry`, kein `axiom`. Ein beigelegtes Protokoll des Autors meldet „accepted“.
 - **Aussage:** Menschen mit nachlassender Immunität (SIRS) und Mücken (SI) stecken einander an. Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, es ist stabil, und alle Verläufe mit positivem Start laufen dorthin.
 - **Voraussetzungen:** alle Raten positiv, Todesfälle durch die Krankheit erlaubt (Rate ≥ 0). Keine weitere Bedingung.
-- **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und mit Gesamtzahlen im Gleichgewicht ist es ein Sonderfall: n = 2, WA = WI, κ = γ, bei den Mücken κ = γ = 0, Ansteckung nur zwischen den Gruppen. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
+- **Verhältnis zum Netzsatz [E]:** Ohne Todesfälle durch die Krankheit und für Starts mit Gesamtzahlen im Gleichgewicht ist es ein Sonderfall (Rechnung im Anhang): n = 2, WA = WI, κ = γ, bei den Mücken κ = γ = 0, Ansteckung nur zwischen den Gruppen. Mit Todesfällen durch die Krankheit geht der fremde Satz über unseren hinaus.
 - **Verhältnis zu Eintrag 1 [E]:** nicht enthalten, weil Mücken nicht genesen und Eintrag 1 in jeder Stadt γ > 0 verlangt.
 - Vorarbeiten im selben Repo: Pull Requests 38 (Aussage), 214, 217, 220, 381, 399, 402, 697 (Teilergebnisse). Eine Übertragung auf beliebig viele Gruppen habe ich dort nicht gefunden.
 
@@ -35,7 +35,7 @@ Zeichen: [T] Quelltext der Aussage oder Teile gelesen, [A] nur Suchauszug, [E] e
 
 - `facebookresearch/atlas-lean`, [Pull Request 58530](https://github.com/facebookresearch/atlas-lean/pull/58530), akiezun, Commit `93cf593`, 18.12.2026, 11:07 Uhr. 864 Zeilen, kein `sorry`. Auf dem Hauptzweig vom 17.12. steht der Satz noch als offenes Ziel.
 - **Aussage:** der Satz von Guo, Li und Shuai (2006, Theorem 3.3), mit Geburten, Impfung und Todesfällen. Bei R0 > 1 und unzerlegbarem Netz ist das Gleichgewicht eindeutig, stabil und zieht alle Verläufe aus dem Inneren an.
-- **Verhältnis [E]:** Eintrag 1 verlangt Immunitätsverlust (δ > 0) und enthält ihn nicht. Der Netzsatz enthält den Fall gleicher Sterberaten je Gruppe ohne geimpfte Neugeborene (δ = 0, κ = γ, WA = WI). Mathematisch ist das seit 2006 bekannt.
+- **Verhältnis [E]:** Eintrag 1 verlangt Immunitätsverlust (δ > 0) und enthält ihn nicht. Der Netzsatz enthält ihn für δ = 0, κ = γ, WA = WI, wenn in jeder Gruppe dS ≤ dI + ε + γ gilt, und nur für einen Teil der Starts, siehe Anhang. Mathematisch ist das seit 2006 bekannt.
 
 **(3) Drei ansteckende Stufen: instabiles Gleichgewicht** [T]
 
@@ -83,3 +83,58 @@ Zum Einsetzen nach „For several populations, we know of proofs only under addi
 - Kommentare und Entscheidungen auf den Seiten der Pull Requests sind nicht gelesen.
 - Die Suche galt Lean-Repos. Die Lücken bei Fachartikeln (Luo u. a. 2021, Fan u. a. 2018, Thieme 1983) bestehen unverändert.
 - Beide Repos wachsen täglich. Vor dem Einreichen lohnt eine kurze Wiederholung.
+
+## Anhang: genaue Aussagen zu (1) und (2)
+
+Aus dem Quelltext übertragen [T]. Die Umrechnungen am Ende jedes Teils sind [E] und müssen nachgerechnet werden.
+
+### (1) Ross-Macdonald
+
+**Fundstelle:** Konto bigdog69-lab, Commit `a679fb5669446dd307d0e0d156aaabdb03e373df`, 2026-12-16 05:38:38 UTC, [Datei im Fork](https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean). Die bewiesene Aussage stammt aus [Pull Request 38](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/38) (theopavlove).
+
+**Gleichungen**, in Anzahlen, durch keine Gesamtzahl geteilt:
+
+```
+S_h' = Lamh - betav*I_v*S_h - muh*S_h + r2*R_h
+I_h' = betav*I_v*S_h - (muh + delt + r1)*I_h
+R_h' = r1*I_h - (r2 + muh)*R_h
+S_v' = Lamv - betah*S_v*I_h - muv*S_v
+I_v' = betah*S_v*I_h - muv*I_v
+```
+
+Die Menschen haben S, I und R. Genesene gehen nach R und von dort mit Rate r2 zurück nach S. Mücken genesen nicht.
+
+**Raten:** Lamh, Lamv, betah, betav, muh, muv, r1, r2 > 0, delt ≥ 0. Das Netz ist fest: Ansteckung nur zwischen Menschen und Mücken.
+
+**Starts:** alle fünf Werte > 0, Gesamtzahlen beliebig. Verläufe werden als auf [0, ∞) definiert und positiv bleibend vorausgesetzt. Existenz wird nicht behauptet.
+
+**Aussage** bei R0 > 1, mit R0 = √(betah·betav·Lamh·Lamv / (muh·muv²·(muh + delt + r1))): genau ein Gleichgewicht mit allen Werten > 0, Lyapunov-stabil, und jeder solche Verlauf läuft dorthin. Zu R0 ≤ 1 sagt der Satz nichts.
+
+**Umrechnung [E]:** nur für delt = 0 und Starts mit S_h + I_h + R_h = Lamh/muh und S_v + I_v = Lamv/muv. Jede Gruppe durch ihre Gesamtzahl teilen, infiziert = a + y, α beliebig > 0.
+Menschen: μ = muh, κ = γ = r1, δ = r2, ν = 0. Mücken: μ = muv, κ = γ = 0, ν = 0, δ beliebig ≥ 0, z = 0.
+WA = WI, Einträge betav·Lamv/muv (Mücke zu Mensch) und betah·Lamh/muh (Mensch zu Mücke), Diagonale 0. Das ist unzerlegbar, und R0 stimmt überein.
+**Nicht enthalten:** andere Gesamtzahlen am Start und delt > 0. Als ganzer Satz ist er also kein Sonderfall.
+
+### (2) Guo, Li und Shuai
+
+**Fundstelle:** Konto akiezun, Commit `93cf593972071ba4c311a0d4f348be74f40d6b54`, 2026-12-18 10:07:55 UTC, [Pull Request 58530](https://github.com/facebookresearch/atlas-lean/pull/58530), Datei `Domains/Biology/Epidemiology/MultigroupSIRGlobalStability.lean`, Satz `exists_endemic_globallyStable`.
+
+**Gleichungen**, in Anzahlen, durch keine Gesamtzahl geteilt:
+
+```
+S_k' = (1 - p_k)*Λ_k - (dS_k + θ_k)*S_k - Σ_j β_kj*S_k*I_j
+I_k' = Σ_j β_kj*S_k*I_j - (dI_k + ε_k + γ_k)*I_k
+```
+
+Der Zustand hat nur S und I. Genesene und Geimpfte verlassen das System und kommen nicht zurück. dR kommt nur in der Menge der Starts vor.
+
+**Raten und Netz:** Λ, dS, dI, dR > 0, 0 ≤ p < 1, θ, ε, γ ≥ 0, β ≥ 0 und unzerlegbar, mindestens eine Gruppe, endlich viele.
+
+**Starts**, in jeder Gruppe: S, I > 0, S < S⁰ = (1 − p)Λ/(dS + θ) und S + I < Λ / min(dS, dI + ε, dR). Verläufe auf [0, ∞) werden vorausgesetzt.
+
+**Aussage** bei R0 > 1, mit R0 als Spektralradius von F·V⁻¹, F = (β_ij·S⁰_i), V = diag(dI + ε + γ): Es gibt genau ein Gleichgewicht mit allen Werten > 0, es ist Lyapunov-stabil, und jeder solche Verlauf läuft dorthin. Zu R0 ≤ 1 sagt der Satz nichts.
+
+**Umrechnung [E]:** M_k = (1 − p_k)Λ_k/dS_k, x = S/M, a + y = I/M, z = 1 − x − a − y, α beliebig > 0.
+μ = dS, ν = θ, δ = 0, κ = γ(unser) = dI + ε + γ − dS, W_kj = β_kj·M_j für WA und WI.
+Das passt, sobald **dS ≤ dI + ε + γ** in jeder Gruppe gilt, gleiche Sterberaten sind nicht nötig. Erlaubt sind dann Starts mit **S + I ≤ (1 − p)Λ/dS** in jeder Gruppe.
+**Nicht enthalten:** Gruppen mit dS > dI + ε + γ und Starts mit größerem S + I, die der fremde Satz zulässt.
