@@ -32,12 +32,13 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `Challenge.lean` | the statements selected for the Palomar registry, with Mathlib as the only import and without proofs |
 | `Solution.lean` | the same statements, proved from `SIRS/` |
 | `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
-| `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for Conjecture 15 of arXiv 2109.05122. This was meant as a second entry and was withdrawn on 24 December 2026. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
+| `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for Conjecture 15 of arXiv 2109.05122. This was meant as a second entry and was withdrawn on 24 December 2026. It is still built and audited, but `scripts/check.sh` no longer compares the statements with the proofs. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
 | `ChallengeNetworkSAIRS.lean`, `SolutionNetworkSAIRS.lean`, `comparator-network-sairs.json` | a separate entry: `fatalTheorem` and `unconditionalTheorem` of `SIRS/FatalNetwork/Main.lean`, with names close to those of arXiv 2202.02993. With one city it contains Conjecture 15. See [`../palomar-netzsatz/`](../palomar-netzsatz/CHECKLISTE.md) |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
 | `scripts/check.sh` | the acceptance check run by GitHub Actions |
+| `scripts/scope.py` | decides whether a change needs that check at all |
 | `MATHLIB.md` | what Mathlib offers and what is missing (German) |
 
 ```sh
@@ -56,11 +57,18 @@ A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.
 - The words `public`, `expose`, `meta` and `import` may not occur elsewhere, not even in comments.
 - `Challenge.lean`, `ChallengeSAIRS.lean` and `ChallengeNetworkSAIRS.lean` may only import Mathlib. They are the only files with gaps, each as the
   whole proof of a theorem that is listed in the `comparator*.json` of the same entry. Nothing may import them.
-- `scripts/check.sh compare` checks that the three solution files prove exactly these statements, with the Lean kernel and two
+- `scripts/check.sh compare` checks that `Solution.lean` and `SolutionNetworkSAIRS.lean` prove exactly these statements, with the Lean kernel and two
   independent ones. It needs `bwrap` and a checkout in which nothing was built. Each entry gets its own fresh `.lake`:
   between two comparisons the script deletes that folder and downloads Mathlib's files again.
 
 ## What a green check means
+
+The full check runs unless only files outside `lean/` and `.github/` changed; Lean files and `.git…` files count
+everywhere. Then the log says `LEAN CHECK NOT RUN` and names the commit of `main` with the same Lean files.
+On `main` this needs a successful run for the state before, so a green check there always goes back to a full
+one. In a pull request it only says that the Lean files are those of `main`. In doubt everything runs.
+
+After a full check:
 
 - `SIRS/` has no gap and depends on no axiom except `propext`, `Classical.choice`, `Quot.sound`.
 - The Lean kernel accepted every declaration again, on a machine that never ran code from proof files.

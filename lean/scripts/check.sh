@@ -2,11 +2,11 @@
 # Acceptance check for the Lean part. Run from anywhere; needs `lake` and the Mathlib cache.
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
-#                     Solution.lean prove the statements in Challenge.lean? The same for the second
-#                     entry, SolutionSAIRS.lean and ChallengeSAIRS.lean, and for the third,
-#                     SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean. Needs `bwrap`, and a
-#                     machine on which no proof file was built before. Between two entries it
-#                     deletes lean/.lake and downloads Mathlib's files again
+#                     Solution.lean prove the statements in Challenge.lean? The same for the third
+#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, but not for the
+#                     second, SolutionSAIRS.lean and ChallengeSAIRS.lean, which was withdrawn. Needs
+#                     `bwrap`, and a machine on which no proof file was built before. Between two
+#                     entries it deletes lean/.lake and downloads Mathlib's files again
 #   check.sh build    source check, then build SIRS/, the controls, and all pairs of statements and proofs
 #   check.sh verify   source check and its controls, axiom audit, kernel replay, negative controls
 #   check.sh          build and verify
@@ -54,7 +54,7 @@ if [ -e ChallengeSAIRS.lean ]; then
   modules+=(SolutionSAIRS)
   names=$(python3 -I scripts/source_check.py --targets . comparator-sairs.json)
   mapfile -t sairs <<<"$names"
-  echo "Compared theorems, second entry: ${sairs[*]}"
+  echo "Theorems of the second entry, withdrawn, checked but not compared: ${sairs[*]}"
 else
   text="lean/ has no ChallengeSAIRS.lean, so the second entry was not checked"
   echo "NOT RUN: $text"
@@ -186,6 +186,21 @@ broken 'Solution.lean:8: `sorry`: gap in a proof' Solution.lean 's/^  rfl/  sorr
 broken 'SIRS/Model.lean:11: `sorry`: gap in a proof' SIRS/Model.lean '$a theorem gap : 1 = 1 := by\n  sorry'
 broken 'Challenge.lean:9: `sorry`: gap in a proof' Challenge.lean '$a def SIRS.gap : Nat := sorry'
 broken 'runs or replaces code' Challenge.lean '$a run_cmd pure ()'
+broken 'reads another file' SIRS/Model.lean '$a def SIRS.text : String := include_str "../../LOG.md"'
+broken 'reads another file' SIRS/Model.lean '$a example (x : BitVec 8) : x = x := by bv_check "../../x.lrat"'
+# leaves <file> <line that would lead Lake out of lean/>. The real file must pass, and with this line it must not.
+leaves() {
+  small
+  cp "$1" "$tmp/t/"
+  source_check "$tmp/t" || fail "the real $1 is rejected"
+  echo "$2" >> "$tmp/t/$1"
+  expect_rejection 'path that may lead out of lean/' small_check "$1: $2"
+}
+leaves lakefile.toml 'srcDir = "../elsewhere"'
+leaves lakefile.toml "path = '/home/elsewhere'"
+leaves lakefile.toml 'git = "file:elsewhere"'
+leaves lakefile.toml 'srcDir = "\u002e\u002e/elsewhere"'
+leaves lake-manifest.json '"dir": "../elsewhere"'
 small; rm "$tmp/t/Solution.lean"
 expect_rejection 'Challenge.lean, comparator.json: only complete with' source_check "$tmp/t"
 small; rm "$tmp/t/Challenge.lean" "$tmp/t/comparator.json"
