@@ -1,10 +1,10 @@
 # Zwei Immunstufen mit Geburten: Pendelt es sich ein?
 
-25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Handbeweis, kein Lean, noch von keiner anderen Sitzung geprüft, kein Mathematiker hat ihn gelesen. Herleitung: `SATZ.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Handbeweis, kein Lean, kein Mathematiker hat ihn gelesen. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Herleitung: `SATZ.md`.
 
 **Frage.** Die Immunität geht in zwei Stufen nacheinander verloren. Ohne Geburten ist bewiesen, dass sich die Infektion in jedem Städtenetz einpendelt. Gilt das auch, wenn Menschen geboren werden und sterben?
 
-**Antwort: Ja, ohne zusätzliche Bedingung**, für eine Stadt und für jedes zusammenhängende Netz.
+**Antwort: Ja, ohne zusätzliche Bedingung**, für eine Stadt und für jedes Netz, in dem die Infektion von jeder Stadt in jede andere gelangen kann, auch auf Umwegen. (Führt eine Verbindung nur in eine Richtung, kann eine Stadt dauerhaft frei bleiben.)
 
 - Bei R0 über 1 läuft jeder Verlauf, der mit Infektion startet, in dasselbe feste Gleichgewicht. Bei R0 bis 1 stirbt die Infektion aus.
 - Genesung, Dauer beider Immunstufen und Geburtenrate dürfen in jeder Stadt anders sein. Städte mit und ohne Geburten dürfen gemischt vorkommen.
@@ -25,7 +25,7 @@ Der schwere Teil ist damit der alte Satz ohne Geburten, und der ist in Lean bewi
 
 ## Nebenergebnis: drei Stufen
 
-Mit drei Stufen bleibt es falsch, auch mit Geburten: Ein Beispiel mit einer Stadt ist instabil (exakt gerechnet, nur ein Programm). Geburten dämpfen aber. Bei drei gleich langen Stufen und einer Lebenserwartung von 80 Jahren kann eine einzelne Stadt nur schwingen, wenn die Immunität im Mittel kürzer als etwa 11,7 Jahre hält (Handbeweis, ungeprüft).
+Mit drei Stufen bleibt es falsch, auch mit Geburten: Ein Beispiel mit einer Stadt ist instabil (exakt gerechnet, nur ein Programm). Geburten dämpfen aber. Bei drei gleich langen Stufen und einer Lebenserwartung von 80 Jahren kann eine einzelne Stadt nur schwingen, wenn die drei Stufen zusammen im Mittel kürzer als etwa 11,7 Jahre dauern (Handbeweis). Das Kriterium dahinter ist bekannt, die Zahl haben wir selbst ausgerechnet.
 
 ## Neuheit
 
@@ -34,6 +34,5 @@ Mit drei Stufen bleibt es falsch, auch mit Geburten: Ein Beispiel mit einer Stad
 
 ## Empfehlung
 
-1. **Prüfen lassen.** Der Beweis ist kurz, eine Sitzung genügt.
-2. **Danach Lean: ja.** Der schwere Teil liegt schon vor (`city_pos`), der Aufwand ist deshalb klein. Der Satz ohne Geburten wäre dann ein Sonderfall, und die Lücke „ohne Geburten“ beim zweiten Kernergebnis in `STATUS.md` wäre geschlossen.
-3. **Nicht weiter ausbauen.** Der praktische Nutzen ist begrenzt: Geburten ändern an der Antwort nichts. Tod durch die Krankheit wäre ein eigenes Thema, dort ist schon mit einer Immunstufe nicht alles richtig.
+1. **Lean: ja.** Der schwere Teil liegt schon vor (`city_pos`), der Aufwand ist deshalb klein. Der Satz ohne Geburten wäre dann ein Sonderfall, und die Lücke „ohne Geburten“ beim zweiten Kernergebnis in `STATUS.md` wäre geschlossen.
+2. **Nicht weiter ausbauen.** Der praktische Nutzen ist begrenzt: Geburten ändern an der Antwort nichts. Tod durch die Krankheit wäre ein eigenes Thema, dort ist schon mit einer Immunstufe nicht alles richtig.

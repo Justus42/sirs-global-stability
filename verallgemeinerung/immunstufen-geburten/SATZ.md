@@ -1,6 +1,6 @@
 # Zwei Immunstufen mit Geburten: Beweis für jedes Netz
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von keiner anderen Sitzung gelesen. Kurzfassung: `BERICHT.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Kurzfassung: `BERICHT.md`.
 [I] = `../immunstufen/SATZ.md` (zwei Stufen ohne Geburten). Der Beweis hier benutzt daraus nur die Ungleichung (P), Abschnitt 3.4, die in Lean bewiesen und geprüft ist (`city_pos` in `lean/SIRS/ImmuneStages/OneCity.lean`, `pruefungen/pr-062.md`).
 
 ## 1. Aussage
@@ -109,7 +109,8 @@ Die Grenze zwischen zwei und drei Stufen bleibt bestehen, Geburten dämpfen aber
 1 + γ Re P̂(μ + iω) > 0   für alle ω                                                            (3)
 ```
 
-wörtlich weiter: eine Stadt läuft global ins Gleichgewicht, ein Netz, in dem jede Stadt (3) erfüllt, ist lokal stabil. Global im Netz bleibt für drei Stufen **offen**, wie ohne Geburten.
+wörtlich weiter: Bei R0 > 1 läuft in einer Stadt jeder Start mit Infektion ins Gleichgewicht, und bei einem Netz, in dem jede Stadt (3) erfüllt, ist das Gleichgewicht mit Infektion lokal stabil. Global im Netz bleibt für drei Stufen **offen**, wie ohne Geburten.
+**Für eine Stadt ist das Kriterium (3) bekannt:** Thieme und van den Driessche 1999, Theorem 3.1 (S. 9 der Autorenfassung), dort auch mit Tod durch die Krankheit. Dass es scharf ist, schreiben sie Stech und Williams 1981, Theorem 3.1, zu. (Fundstelle vom Prüfer, von mir nicht selbst nachgelesen.) Eigen sind hier nur der Grenzwert unten und der lokale Teil für Netze.
 
 **Schwingt weiter (exakt, `three_stages.py`).** β = 152, γ = 133, δ = (1, 1, 1): bei μ = 0 und bei μ = 1/1000 hat das Gleichgewicht genau zwei Eigenwerte mit positivem Realteil, bei μ = 1/100 keinen. (Nur ein Programm.)
 
@@ -132,14 +133,14 @@ Mit `sh run_all.sh`, Ausgaben in `results/`. Programme von derselben Sitzung wie
 |---|---|---|---|
 | `identity.py` | Schritt 1 und 3 und die Gewichte exakt symbolisch | stimmen | altes Gewicht bei x: Differenz ≠ 0 |
 | `check_v.py` | V' direkt aus den Differentialgleichungen, 1.500 Netze mit 1 bis 6 Städten, je 4.000 Zustände, auch nahe am Rand, auch δ_2 = 0 und gemischt mit μ = 0 | nie V' > 0 | Gewichte aus [I] ohne Anpassung: in 28 von 500 Netzen V' > 0 |
-| `attack.py` (abgelegt: Startwert 1) | gezielte Suche nach instabilem Gleichgewicht mit 1 bis 3 Städten, Simulation von 60 Netzen | nichts gefunden in je 48 Suchen mit zwei Startwerten, alle Simulationen liefen ins Gleichgewicht | drei Stufen: Instabilität gefunden (7 und 6 von 16 Suchen) |
+| `attack.py`, Startwerte 1 und 2 | gezielte Suche nach instabilem Gleichgewicht mit 1 bis 3 Städten, Simulation von je 60 Netzen | nichts gefunden in je 48 Suchen mit zwei Startwerten, alle Simulationen liefen ins Gleichgewicht | drei Stufen: Instabilität gefunden (7 und 6 von 16 Suchen) |
 | `three_stages.py` | Abschnitt 6 in exakten Brüchen | wie behauptet | |
 
 **Vor dem Beweis** wurde angegriffen: Für je sechs zufällige Städte ohne und mit Geburten gab es passende Gewichte (lineare Optimierung, Programm nicht abgelegt). Die unveränderten Gewichte aus [I] scheitern dagegen, siehe `../../versuche/immunstufen-geburten.md`.
 
 ## 8. Schwache Stellen und Grenzen
 
-1. **Alles hängt an (P).** F_0 ist nach meinem Vergleich Zeichen für Zeichen `cityLoss` in `OneCity.lean`, und `city_pos` gibt dafür c_0 > 0 und F_0 > 0 ohne jede Voraussetzung an Raten. Ein Prüfer sollte dort beginnen.
+1. **Alles hängt an (P).** F_0 ist nach meinem Vergleich Zeichen für Zeichen `cityLoss` in `OneCity.lean`, und `city_pos` gibt dafür c_0 > 0 und F_0 > 0 ohne jede Voraussetzung an Raten.
 2. Der Fall δ_2 = 0 benutzt LaSalle, der Rest nur eine streng fallende Funktion.
 3. **Nicht enthalten:** Tod durch die Krankheit oder verschiedene Sterberaten, Impfung, geimpfte Neugeborene, Latenzzeit, Umzug, direkter Ausstieg aus der ersten Stufe in die Empfänglichkeit.
 4. In Abschnitt 6 ist die Rückführung knapp geführt.
@@ -147,5 +148,6 @@ Mit `sh run_all.sh`, Ausgaben in `results/`. Programme von derselben Sitzung wie
 ## 9. Was bekannt ist
 
 - **Eine Stadt: bekannt.** Thieme und van den Driessche 1999, Theorem 6.1: zwei Stufen mit Geburten, sogar mit Tod in jeder Stufe, ohne Bedingung an die Raten (Leseart und Vorbehalt: `../../literatur/2026-12-22_kernergebnisse.md`, Abschnitt 2.1). Unser Satz bringt für eine Stadt nichts Neues, höchstens die Funktion V.
+- **Mehr Stufen, eine Stadt:** Das Kriterium (3) ist bekannt, siehe Abschnitt 6. Saad-Roy, Boots, van den Driessche 2025, [doi 10.1371/journal.pcsy.0000075](https://doi.org/10.1371/journal.pcsy.0000075), behandeln n Stufen mit Geburten und Tod: für zwei Stufen lokale Stabilität, ab drei Stufen Rechnungen mit Schwingungen (nach unserer Literaturnotiz, dort in Teilen gelesen).
 - **Netz: nichts gefunden.** Kurze Nachsuche am 24.12.2026 (alphaXiv, Websuche, sieben Titelsuchen bei zbMATH), dazu die frühere Suche in derselben Datei. Am nächsten kommen Mehrgruppenmodelle mit nur einer Immunstufe, etwa Ottaviano, Sensi, Sottile, [arXiv 2202.02993](https://arxiv.org/abs/2202.02993), und Gatti, Como, [arXiv 2604.21065](https://arxiv.org/abs/2604.21065) (Vergleich in den früheren Literaturnotizen). Neuheit ist damit **nicht** belegt.
-- **Ungelesen, nur Titel:** van den Driessche 1983, „A cyclic epidemic model with temporary immunity and vital dynamics“ (Lect. Notes Biomath. 52, 433–440). Dem Titel nach eine Stadt mit Geburten. Könnte Teile von Abschnitt 6 vorwegnehmen. Den Grenzwert (2√7 − 5)/6 haben wir nicht eigens gesucht.
+- **Ungelesen, nur Titel:** van den Driessche 1983, „A cyclic epidemic model with temporary immunity and vital dynamics“ (Lect. Notes Biomath. 52, 433–440). Dem Titel nach eine Stadt mit Geburten. Könnte Teile von Abschnitt 6 vorwegnehmen. Der Grenzwert (2√7 − 5)/6 steht laut Prüfer in keiner von ihm gesehenen Quelle, eigens gesucht haben wir ihn nicht.
