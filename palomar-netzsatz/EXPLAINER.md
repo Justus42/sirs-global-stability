@@ -55,16 +55,16 @@ our reading, and no human has checked it. If all death rates are equal, both agr
 rates *≥ 0*: the remaining assumptions follow from *R₀ > 1*. The starts are all those with *A > 0*, or with *I > 0* if the second stage infects.
 [`EineStadt.lean.txt`](EineStadt.lean.txt) derives this from the statements of the entry; Lean accepts it, but the automatic checks do not cover this file.
 
-**Earlier proofs for one city.** Three GitHub accounts published Lean proofs before us, in the repository `lefttosolve-bio/left-to-solve-biology`:
+**Earlier proofs for one city.** Three GitHub accounts published Lean proofs before us. The one by CaseyRDolan covers all the rates and starts above:
 
 | Account | Date of the Lean proof (commit, UTC) | Assumptions besides *R₀ > 1* | Link |
 |---|---|---|---|
-| 0thomas | 15 December 2026 | all rates *≥ 0*; *α*, *δ_I + μ*, *γ + μ*, *β_A + β_I*, *δ_A + δ_I + ν* positive; start in the interior | [1133](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
-| bigdog69-lab | 15 December 2026 | *μ, α > 0*, all other rates *≥ 0*; start in the interior | [989](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
-| CaseyRDolan | 16 December 2026, proof on paper 15 December | *α > 0*, *δ_I + μ > 0*, all other rates *≥ 0* | [769](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769) |
+| 0thomas | 15 December 2026 | all rates *≥ 0*; *α*, *δ_I + μ*, *γ + μ*, *β_A + β_I*, *δ_A + δ_I + ν* positive; start in the interior | [proof, commit 51fa2e1](https://github.com/0thomas/left-to-solve-biology/blob/51fa2e1f95d30f9e0a250075b3309c216386d4da/proofs/sairs-global-stability-conjecture.lean), [statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1133) |
+| bigdog69-lab | 15 December 2026 | *μ, α > 0*, all other rates *≥ 0*; start in the interior | [proof, commit 59e1e76](https://github.com/bigdog69-lab/left-to-solve-biology/blob/59e1e766efa52aaf37888f8e6986a83c40439f5a/proofs/sairs-global-stability-conjecture.lean), [statement](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/989) |
+| CaseyRDolan | 16 December 2026, proof on paper 15 December | *α > 0*, *δ_I + μ > 0*, all other rates *≥ 0* | [proof](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769) |
 
-The authors describe the proofs as complete, and the other two state that they build on that of CaseyRDolan. **We have not checked them.** We read the source
-text, did not compile it and did not use it. Our own Lean proof is about a week later (23 December 2026).
+The authors describe the proofs as complete, and the other two state that they build on that of CaseyRDolan. **We have not checked them.** We read the statements
+and parts of the source text, did not compile them and did not use them. Our own Lean proof is about a week later (23 December 2026).
 
 **Earlier proofs for several groups.** Two public Lean proofs overlap with the theorem. It covers each of them only in part:
 
