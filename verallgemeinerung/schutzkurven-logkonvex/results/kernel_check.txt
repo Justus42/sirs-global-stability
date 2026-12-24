@@ -1,0 +1,4 @@
+falling: 400 curves, curves with a negative c_n: 0, smallest c_n -4.44e-16, largest sum c_n 0.999938, smallest r_n -1.64e-16
+stretched: 400 curves, curves with a negative c_n: 0, smallest c_n -4.94e-324, largest sum c_n 0.999793, smallest r_n 0.00e+00
+rising once: 400 curves, curves with a negative c_n: 313, smallest c_n -3.29e-02, largest sum c_n 0.999931, smallest r_n -1.49e-03
+sure protection first: 400 curves, curves with a negative c_n: 374, smallest c_n -5.17e-01, largest sum c_n 1.000000, smallest r_n -1.00e-01

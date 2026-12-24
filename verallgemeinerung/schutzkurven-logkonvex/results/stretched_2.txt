@@ -1,0 +1,1 @@
+stretched seed 2: 300 networks of 3 cities, horizon 25000, gamma T from 1.8 to 935, relative swing in the last tenth > 1e-3: 0, of these not shrinking: 0, largest 2.64e-10, lowest y 3.3e-87, smallest x 0.0e+00, invalid 0
