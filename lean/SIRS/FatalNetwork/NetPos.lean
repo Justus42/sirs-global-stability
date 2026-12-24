@@ -180,6 +180,31 @@ theorem pos_of_infected (hI : u 0 ∈ N.infected) {t : ℝ} (ht : 0 < t) (i : ι
 
 end
 
+omit [Fintype ι] in
+/-- Every city is infected by some city. -/
+theorem exists_edge (i : ι) : ∃ j, 0 < N.WA i j + N.WI i j := by
+  let _ := Matrix.toQuiver (N.WA + N.WI)
+  obtain ⟨p, hp⟩ := hN.irreducible.connected i i
+  have key : ∀ {b : ι} (p : Quiver.Path i b), 0 < p.length → ∃ j, 0 < N.WA i j + N.WI i j := by
+    intro b p
+    induction p with
+    | nil => exact fun h => absurd h (lt_irrefl 0)
+    | cons q a ih =>
+      intro _
+      cases q with
+      | nil => exact ⟨_, a.down⟩
+      | cons _ _ => exact ih (Nat.succ_pos _)
+  exact key p hp
+
+theorem force_pos {s : State ι} (ha : ∀ j, 0 < s.a j) (hy : ∀ j, 0 < s.y j) (i : ι) : 0 < N.force s i := by
+  obtain ⟨j, hj⟩ := hN.exists_edge i
+  refine Finset.sum_pos' (fun k _ => add_nonneg (mul_nonneg (hN.WA_nonneg i k) (ha k).le)
+    (mul_nonneg (hN.WI_nonneg i k) (hy k).le)) ⟨j, Finset.mem_univ j, ?_⟩
+  rcases (hN.WA_nonneg i j).eq_or_lt with h | h
+  · rw [← h, zero_mul, zero_add]
+    exact mul_pos (by linarith) (hy j)
+  · exact add_pos_of_pos_of_nonneg (mul_pos h (ha j)) (mul_nonneg (hN.WI_nonneg i j) (hy j).le)
+
 /-- **A lower bound for the susceptible** from time `1` on, the same for all solutions in a box. -/
 theorem exists_x_lower {M : ℝ} (hM : 1 ≤ M) (hM' : ∀ i, N.μ i + N.dZ i * N.ζ i ≤ N.μ i * M) :
     ∃ ξ > 0, ∀ u : ℝ → State ι, Solves N.field u → u 0 ∈ N.box M → ∀ t, 1 ≤ t → ∀ i, ξ ≤ (u t).x i := by

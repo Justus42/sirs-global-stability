@@ -143,10 +143,12 @@ variable [Fintype ι] {u : ℝ → State ι}
 
 /-! ### An upper bound for the susceptible -/
 
-/-- **A function that bounds `x i - x₀ i` and decays.** -/
+/-- **A function that bounds `x i - x₀ i` and decays.** If it vanishes and immunity is lost, the city is not larger than
+without infection. -/
 theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
     ∃ E : State ι → ℝ, ∃ c > 0, Continuous E ∧ (∀ s, 0 ≤ E s) ∧ E N.free = 0 ∧
       (∀ s ∈ N.adm, s.x i - N.x₀ i ≤ E s) ∧
+      (∀ s ∈ N.adm, E s = 0 → N.δ i = 0 ∨ size s i ≤ N.x₀ i + N.free.z i) ∧
       ∀ u : ℝ → State ι, Solves N.field u → u 0 ∈ N.adm → ∀ t, 0 < t →
         LDini (fun τ => E (u τ)) t (-(c * E (u t))) := by
   have hν := hN.ν_nonneg i
@@ -167,7 +169,8 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
   · -- a closed city
     have hδ0 : 0 < N.δ i := by linarith [hN.δμ_pos i]
     refine ⟨fun s => max (s.x i - N.x₀ i) 0, N.δ i + N.ν i, by positivity, by fun_prop,
-      fun s => le_max_right _ _, zero, fun s _ => le_max_left _ _, fun u hu h0 t ht => ?_⟩
+      fun s => le_max_right _ _, zero, fun s _ => le_max_left _ _,
+      fun s hs _ => Or.inr (((hs i).2.2.2.2 hμ.symm).trans (hN.free_closed hμ.symm).symm).le, fun u hu h0 t ht => ?_⟩
     have hs := hN.stays hu h0 ht.le
     have h1 := (hs i).2.2.2.2 hμ.symm
     have h2 := hN.free_closed hμ.symm
@@ -203,7 +206,7 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
       ⟨(N.dZ i + 1) / N.e i + 1, by linarith [div_nonneg (by linarith : 0 ≤ N.dZ i + 1) he.le], by
         rw [add_mul, div_mul_cancel₀ _ he.ne']; linarith⟩
     refine ⟨fun s => max (size s i - 1) 0 + k * max (-s.z i) 0, min (N.μ i) (1 / k), by positivity,
-      by fun_prop, fun s => ?_, ?_, fun s hs => ?_, fun u hu h0 t ht => ?_⟩
+      by fun_prop, fun s => ?_, ?_, fun s hs => ?_, fun s _ h => Or.inr ?_, fun u hu h0 t ht => ?_⟩
     · exact add_nonneg (le_max_right _ _) (mul_nonneg (by linarith) (le_max_right _ _))
     · have h1 : size N.free i - 1 = 0 := by
         change N.x₀ i + 0 + 0 + N.free.z i - 1 = 0
@@ -217,6 +220,10 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
       unfold size at h1
       rw [hx1]
       change _ ≤ max (s.x i + s.a i + s.y i + s.z i - 1) 0 + _
+      linarith
+    · have h1 := le_max_left (size s i - 1) 0
+      have h2 := mul_nonneg (by linarith : 0 ≤ k) (le_max_right (-s.z i) 0)
+      rw [hx1, hz0]
       linarith
     · have hs := hN.stays hu h0 ht.le
       have h1 := ld (hsz u hu h0 t ht) ht (g' := N.dZ i * max (-(u t).z i) 0) (by
@@ -251,7 +258,7 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
       have : N.μ i * (N.x₀ i + N.free.z i - 1) = 0 := by linear_combination -hbal - hfz
       linarith [(mul_eq_zero.1 this).resolve_left hμ.ne']
     refine ⟨fun s => max (s.x i - N.x₀ i) 0 + k * max (size s i - 1) 0, min (N.δ i + N.μ i + N.ν i) (1 / k),
-      by positivity, by fun_prop, fun s => ?_, ?_, fun s hs => ?_, fun u hu h0 t ht => ?_⟩
+      by positivity, by fun_prop, fun s => ?_, ?_, fun s hs => ?_, fun s _ h => Or.inr ?_, fun u hu h0 t ht => ?_⟩
     · exact add_nonneg (le_max_right _ _) (mul_nonneg hk0.le (le_max_right _ _))
     · have h1 : size N.free i - 1 = 0 := by
         change N.x₀ i + 0 + 0 + N.free.z i - 1 = 0
@@ -259,6 +266,10 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
       simp only [zero, h1]; simp
     · have := mul_nonneg hk0.le (le_max_right (size s i - 1) 0)
       linarith [le_max_left (s.x i - N.x₀ i) 0]
+    · have h1 := le_max_right (s.x i - N.x₀ i) 0
+      have h2 := le_max_right (size s i - 1) 0
+      have h3 := (mul_eq_zero.1 (by linarith [mul_nonneg hk0.le h2] : k * max (size s i - 1) 0 = 0)).resolve_left hk0.ne'
+      linarith [le_max_left (size s i - 1) 0]
     · have hs := hN.stays hu h0 ht.le
       have m0 := le_max_right (size (u t) i - 1) 0
       have h1 := ld (hsz u hu h0 t ht) ht (g' := 0) (by
@@ -283,7 +294,7 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
       linarith
   · -- lifelong immunity
     refine ⟨fun s => max (s.x i - N.x₀ i) 0, N.μ i + N.ν i, by positivity, by fun_prop,
-      fun s => le_max_right _ _, zero, fun s _ => le_max_left _ _, fun u hu h0 t ht => ?_⟩
+      fun s => le_max_right _ _, zero, fun s _ => le_max_left _ _, fun _ _ _ => Or.inl hc, fun u hu h0 t ht => ?_⟩
     have hs := hN.stays hu h0 ht.le
     have h3 := (State.deriv_x (hu t ht.le) i).sub_const (N.x₀ i)
     have h4 := ld (c := N.μ i + N.ν i) (g := -((u t).x i * N.force (u t) i))
@@ -294,7 +305,7 @@ theorem exists_excess {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) :
 /-- So `x i` ends up below every number above `x₀ i`. -/
 theorem eventually_x_lt {i : ι} (hc : N.ν i = 0 ∨ N.dZ i = 0 ∨ N.δ i = 0) (hu : Solves N.field u)
     (h0 : u 0 ∈ N.adm) {b : ℝ} (hb : N.x₀ i < b) : ∀ᶠ t in atTop, (u t).x i < b := by
-  obtain ⟨E, c, hcp, hE, hE0, -, hle, hd⟩ := hN.exists_excess hc
+  obtain ⟨E, c, hcp, hE, hE0, -, hle, -, hd⟩ := hN.exists_excess hc
   have h1 := tendsto_of_filter (f := fun t => E (u t)) (g := fun _ => 0) hcp
     (hE.comp_continuousOn hu.continuousOn) (fun t _ => hE0 _) tendsto_const_nhds
     fun t ht => (hd u hu h0 t ht).mono (by simp)
@@ -328,7 +339,7 @@ theorem deriv_free_closed (hu : Solves N.field u) (h0 : u 0 ∈ N.adm) {i : ι} 
   rw [hμ]; linear_combination N.δ i * h1 - N.δ i * h2
 
 omit [Fintype ι] in
-/-- A bound for `x`, `a`, `y` in a box. -/
+/-- A bound for the numbers of a state in a box. -/
 theorem coord_le {M : ℝ} {s : State ι} (hs : s ∈ N.box M) (i : ι) :
     s.x i ≤ M + N.ζ i ∧ s.a i ≤ M + N.ζ i ∧ s.y i ≤ M + N.ζ i ∧ s.z i ≤ M := by
   have h1 := hs.1 i
@@ -377,6 +388,120 @@ theorem tendsto_free (hu : Solves N.field u) (h0 : u 0 ∈ N.adm) (ha : ∀ i, T
     exact this
   · have := (key i).2.add_const (N.free.z i)
     simpa using this
+
+/-- **If all `a i` stay small, a solution that starts near the state without infection stays near it.** -/
+theorem close_free {M : ℝ} (hM : 1 ≤ M) (hM' : ∀ i, N.μ i + N.dZ i * N.ζ i ≤ N.μ i * M) :
+    ∃ C > 0, ∀ u : ℝ → State ι, Solves N.field u → u 0 ∈ N.box M → ∀ η > 0,
+      (∀ i, |(u 0).x i - N.x₀ i| ≤ η ∧ (u 0).y i ≤ η ∧ |(u 0).z i - N.free.z i| ≤ η) →
+      (∀ t, 0 ≤ t → ∀ i, (u t).a i ≤ η) → ∀ t, 0 ≤ t → ∀ i, |(u t).x i - N.x₀ i| ≤ C * η ∧ |(u t).a i| ≤ C * η ∧
+        |(u t).y i| ≤ C * η ∧ |(u t).z i - N.free.z i| ≤ C * η := by
+  let q : ι → ℝ := fun i => 1 + N.α i / N.g i
+  have hq : ∀ i, 0 < q i := fun i => by have := div_pos (hN.α_pos i) (hN.g_pos i); simp only [q]; linarith
+  let Φ : ι → ℝ := fun i => (M + N.ζ i) * ∑ j, (N.WA i j + N.WI i j * q j) + N.κ i + N.γ i * q i + N.δ i * (1 + q i)
+  have key : ∀ i, ∃ C, 0 < C ∧ ∀ u : ℝ → State ι, Solves N.field u → u 0 ∈ N.box M → ∀ η > 0,
+      (∀ i, |(u 0).x i - N.x₀ i| ≤ η ∧ (u 0).y i ≤ η ∧ |(u 0).z i - N.free.z i| ≤ η) →
+      (∀ t, 0 ≤ t → ∀ i, (u t).a i ≤ η) → ∀ t, 0 ≤ t → |(u t).x i - N.x₀ i| ≤ C * η ∧ |(u t).a i| ≤ C * η ∧
+        |(u t).y i| ≤ C * η ∧ |(u t).z i - N.free.z i| ≤ C * η := fun i => by
+    -- bounds that hold in both cases
+    have hs0 : 0 ≤ ∑ j, (N.WA i j + N.WI i j * q j) := Finset.sum_nonneg fun j _ =>
+      add_nonneg (hN.WA_nonneg i j) (mul_nonneg (hN.WI_nonneg i j) (hq j).le)
+    have k1 := mul_nonneg (by linarith [hN.ζ_nonneg i] : 0 ≤ M + N.ζ i) hs0
+    have k2 := mul_nonneg (hN.γ_nonneg i) (hq i).le
+    have k3 := mul_nonneg (hN.δ_nonneg i) (by linarith [hq i] : 0 ≤ 1 + q i)
+    have hκ := hN.κ_nonneg i
+    have hΦ : 0 ≤ Φ i := by simp only [Φ]; linarith
+    have common : ∀ u : ℝ → State ι, Solves N.field u → u 0 ∈ N.box M → ∀ η > 0,
+        (∀ i, |(u 0).x i - N.x₀ i| ≤ η ∧ (u 0).y i ≤ η ∧ |(u 0).z i - N.free.z i| ≤ η) →
+        (∀ t, 0 ≤ t → ∀ i, (u t).a i ≤ η) → ∀ t, 0 ≤ t → |(u t).a i| ≤ η ∧ |(u t).y i| ≤ q i * η ∧
+          |(u t).x i * N.force (u t) i| ≤ (M + N.ζ i) * ∑ j, (N.WA i j + N.WI i j * q j) * η := fun u hu h0 η hη hst ha t ht => by
+      have hbox := hN.stays_box hu hM hM' h0 ht
+      have hy : ∀ j, |(u t).y j| ≤ q j * η := fun j => by
+        have hg := hN.g_pos j
+        refine abs_le_of_filter (m := fun t => (u t).y j) (g := fun t => N.α j * (u t).a j) hg ht ?_ (fun s hs _ => ?_)
+          fun s hs => (State.deriv_y (hu s hs) j).congr_deriv (by rw [field_y]; ring)
+        · rw [abs_of_nonneg (h0.1 j).2.2.1]
+          have := mul_pos (div_pos (hN.α_pos j) hg) hη
+          simp only [q]; linarith [(hst j).2.1]
+        · have h1 := (hN.stays_box hu hM hM' h0 hs.le).1 j
+          rw [abs_of_nonneg (mul_nonneg (hN.α_pos j).le h1.2.1)]
+          have h2 := mul_le_mul_of_nonneg_left (ha s hs.le j) (hN.α_pos j).le
+          have h3 : N.g j * (q j * η) = N.g j * η + N.α j * η := by simp only [q]; field_simp
+          have := mul_pos hg hη
+          linarith
+      refine ⟨by rw [abs_of_nonneg (hbox.1 i).2.1]; exact ha t ht i, hy i, ?_⟩
+      have hF := hN.force_nonneg (fun j => (hbox.1 j).2.1) (fun j => (hbox.1 j).2.2.1) i
+      rw [abs_of_nonneg (mul_nonneg (hbox.1 i).1 hF)]
+      refine mul_le_mul (hN.coord_le hbox i).1 (Finset.sum_le_sum fun j _ => ?_) hF (by linarith [hN.ζ_nonneg i])
+      have h1 := mul_le_mul_of_nonneg_left (ha t ht j) (hN.WA_nonneg i j)
+      have h2 := mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hy j)) (hN.WI_nonneg i j)
+      linarith
+    rcases (hN.μ_nonneg i).eq_or_lt with hμ | hμ
+    · -- a closed city
+      have hδ : 0 < N.δ i + N.ν i := by linarith [hN.δμ_pos i, hN.ν_nonneg i]
+      have k4 := div_nonneg hΦ hδ.le
+      refine ⟨Φ i / (N.δ i + N.ν i) + 2 + q i, by linarith [hq i], fun u hu h0 η hη hst ha t ht => ?_⟩
+      obtain ⟨h1, h2, -⟩ := common u hu h0 η hη hst ha t ht
+      have h4 : |(u t).x i - N.x₀ i| ≤ (Φ i / (N.δ i + N.ν i) + 1) * η := by
+        refine abs_le_of_filter (m := fun t => (u t).x i - N.x₀ i) hδ ht ?_ (fun s hs _ => ?_)
+          fun s hs => (hN.deriv_free_closed hu h0.1 hμ.symm hs).1
+        · have := mul_nonneg k4 hη.le
+          linarith [(hst i).1]
+        · obtain ⟨c1, c2, c3⟩ := common u hu h0 η hη hst ha s hs.le
+          rw [← Finset.sum_mul] at c3
+          have e1 : (N.δ i + N.ν i) * ((Φ i / (N.δ i + N.ν i) + 1) * η) = Φ i * η + (N.δ i + N.ν i) * η := by field_simp
+          have h5 := (abs_add_le ((u s).a i) ((u s).y i)).trans (add_le_add c1 c2)
+          have h6 := mul_le_mul_of_nonneg_left h5 (hN.δ_nonneg i)
+          rw [abs_neg, e1]
+          refine (abs_add_le _ _).trans ?_
+          rw [abs_mul, abs_of_nonneg (hN.δ_nonneg i)]
+          have := mul_pos hδ hη
+          have := mul_nonneg hκ hη.le
+          have := mul_nonneg k2 hη.le
+          simp only [Φ]
+          linarith
+      have h5 := (hN.deriv_free_closed hu h0.1 hμ.symm ht).2
+      have h6 : |(u t).z i - N.free.z i| ≤ |(u t).x i - N.x₀ i| + |(u t).a i| + |(u t).y i| := by
+        rw [h5]
+        have a1 := abs_sub (-((u t).x i - N.x₀ i) - (u t).a i) ((u t).y i)
+        have a2 := abs_sub (-((u t).x i - N.x₀ i)) ((u t).a i)
+        rw [abs_neg] at a2
+        linarith
+      have := mul_pos (hq i) hη
+      have := mul_nonneg k4 hη.le
+      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    · -- a city with births
+      have k4 := div_nonneg hΦ hμ.le
+      refine ⟨Φ i / N.μ i + 2 + q i, by linarith [hq i], fun u hu h0 η hη hst ha t ht => ?_⟩
+      obtain ⟨h1, h2, -⟩ := common u hu h0 η hη hst ha t ht
+      have h4 := bound_pair (b := (Φ i / N.μ i + 2) * η) hμ (hN.ν_nonneg i) (hN.δ_nonneg i) (hN.dZ_nonneg i)
+        (fun t ht => (hN.deriv_free hu i ht).1) (fun t ht => (hN.deriv_free hu i ht).2) (by
+          have := mul_nonneg k4 hη.le
+          linarith [(hst i).1, (hst i).2.2]) (fun s hs => by
+          obtain ⟨c1, c2, c3⟩ := common u hu h0 η hη hst ha s hs
+          rw [← Finset.sum_mul] at c3
+          have e1 : N.μ i * ((Φ i / N.μ i + 2) * η) = Φ i * η + 2 * (N.μ i * η) := by field_simp
+          rw [abs_neg, e1]
+          have h5 := abs_add_le (N.κ i * (u s).a i) (N.γ i * (u s).y i)
+          rw [abs_mul, abs_mul, abs_of_nonneg hκ, abs_of_nonneg (hN.γ_nonneg i)] at h5
+          have h6 := mul_le_mul_of_nonneg_left c1 hκ
+          have h7 := mul_le_mul_of_nonneg_left c2 (hN.γ_nonneg i)
+          have := mul_pos hμ hη
+          have := mul_nonneg k3 hη.le
+          simp only [Φ]
+          linarith) ht
+      have := mul_pos (hq i) hη
+      have := mul_nonneg k4 hη.le
+      have := abs_nonneg ((u t).x i - N.x₀ i)
+      have := abs_nonneg ((u t).z i - N.free.z i)
+      exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  choose C hC hCu using key
+  refine ⟨1 + ∑ i, C i, by linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (hC i).le],
+    fun u hu h0 η hη hst ha t ht i => ?_⟩
+  have h1 : C i ≤ 1 + ∑ i, C i := by
+    linarith [Finset.single_le_sum (fun i _ => (hC i).le) (Finset.mem_univ i)]
+  have h2 := mul_le_mul_of_nonneg_right h1 hη.le
+  obtain ⟨c1, c2, c3, c4⟩ := hCu i u hu h0 η hη hst ha t ht
+  exact ⟨c1.trans h2, c2.trans h2, c3.trans h2, c4.trans h2⟩
 
 end Net.Valid
 
