@@ -1,13 +1,13 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in vier Runden, zuletzt **Commit cdd3e2e**.
+24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in fünf Runden, zuletzt **Commit dc3ca33**.
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `b4c92799950ed9d0d682c1b8dd3a7bc88bfd243b5d86705fbd81cb548e32513e`, `formalization.yaml` `76e5ee884e71644864e30ffac6a5afe00c0e1b724b90346f2946415bcb82294c`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `dd8a62185ff970cd3f99a2c6365564dcc1ce605fd812b082c47a55afe30367f0`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `7c250cfda408731bf44760e1fc3e5e4411e1635c330e8b999226c42de9f197e4`, `SolutionNetworkSAIRS.lean` `282e9f4a89de19940da776f8d30e62c5d1b5475162761f4bf17e50627ac1c3e1`, `EXPLAINER.md` `6b556273b1edb0729789ed2724b56a7fefe5b7ec00bf0a0dcac9bb9ab09c4fee`, `formalization.yaml` `04de45f2e61bd12b754a92d6688a715df455ef7831a4e6389679ea376069443d`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `a7708d842529bf20b6d7de557baf7ae550b07a03c5d243702601567348abdff2`.
 
 ## Ergebnis
 
 - **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief an a6b56e8. Seitdem ist unter `lean/` nur der Kopfkommentar der Challenge geändert.
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind seit 14b9a15 behoben.** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3), sind seit 14b9a15 behoben. Zum Abstract in dc3ca33 gibt es einen neuen Punkt (A1 in Teil 5).** Offen sind nur die Platzhalter und die Punkte, die in `palomar-netzsatz/CHECKLISTE.md` stehen.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
@@ -187,3 +187,26 @@ Keine neuen Befunde.
 - **Abstract:** „Our result contains those of Muroya et al. (2013, 2014) for one stage with deaths, without their extra conditions“ ist damit gedeckt. Metadaten und EXPLAINER sagen dasselbe und nennen die Einschränkung auf positive Genesungsraten und dass die automatischen Prüfungen die Datei nicht abdecken.
 
 **Grenze:** Dass Modell, Annahmen und Schwelle so in den beiden Arbeiten stehen, hat eine andere Sitzung an den Volltexten abgeglichen. Ich habe ihren Abgleich gelesen, die Arbeiten selbst nicht. Der Abruf der freien Fassung von 2013 ist bei mir gescheitert.
+
+## Teil 5: fünfte Lesung, neuer Titel und Abstract (dc3ca33)
+
+Gelesen: Titel und Abstract ganz, dazu alle Änderungen seit cdd3e2e, die Rückmeldung von Gemini und der Bericht zum Volltext von Luo u. a. `lean/` ist unverändert.
+
+**Mathematisch stimmt der Abstract mit `ChallengeNetworkSAIRS.lean` überein. Ein Satz ist missverständlich und sollte geändert werden.**
+
+**A1, vor der Einreichung ändern.** „additional deaths: … among the immune (recovered or vaccinated), e.g. from late effects“ kann man so lesen, als stürben Geimpfte an Spätfolgen der Impfung. Gemeint sind Spätfolgen der Infektion. Der EXPLAINER sagt es richtig. Vorschlag: „from the disease in both stages, and among the immune, e.g. from late effects of the infection (the model has one rate for recovered and vaccinated)“. Wird der Satz so ersetzt, ist dafür keine weitere Lesung nötig.
+
+| Stelle | Befund |
+|---|---|
+| Einheiten, Stadt ohne Geburten | stimmt. Geburten und natürliche Todesfälle haben dieselbe Rate μ, ohne zusätzliche Todesfälle läuft die Größe gegen 1. `closed` und `Admissible` geben für μ = 0 keine Todesfälle und Größe 1 |
+| „immunity fades or some newborn are not vaccinated“ | genau γ + μ(1 − p) > 0. Ohne Geburten gibt es keine Neugeborenen, dann bleibt γ > 0 |
+| R0 ≤ 1, „both are unproved if …“ | bezieht sich auf Stabilität und Konvergenz. Dass es kein Gleichgewicht mit Infektion gibt, steht in einem eigenen Satz davor, wie in `extinction` |
+| „additional deaths“ in (A), (B) und beim offenen Fall | stimmt mit `Covered` und `extinction` überein. „weaker inequalities suffice“ passt zu den zwei Ungleichungen |
+| „We derived all these results from ours in Lean“ | stimmt für Vermutung 15 bei den genannten Raten, Ross-Macdonald, Guo/Li/Shuai und Muroya u. a. Die Aussagen von 0thomas und bigdog69-lab sind Sonderfälle der hergeleiteten Vermutung 15, nicht einzeln abgeschrieben |
+| „without sorry and with standard axioms only“, letzter Satz | stimmt für die Beweise. Die drei absichtlichen Lücken der Challenge stehen in den Metadaten |
+| „interior starts under somewhat stronger conditions“ | stimmt mit der Tabelle im EXPLAINER überein: μ > 0 bei bigdog69-lab, δ_A + δ_I + ν > 0 bei 0thomas |
+| Formelnummern (6), (9), (10), Lemma 2 | stimmen mit arXiv v2 überein |
+| Luo u. a. in Metadaten und EXPLAINER | stimmt mit dem Bericht zum Volltext überein. Die Übertragung in unser Modell (d1 = μ, übrige Raten als zusätzliche Todesfälle, keine Impfung, γ > 0, also Bedingung (B)) habe ich von Hand nachvollzogen. Die Arbeit selbst habe ich nicht gelesen |
+| Gemini unter `review` | stimmt mit der Rückmeldung überein: nur Titel und Abstract, geänderter Wortlaut nicht gelesen |
+
+**Vorschlag:** Im EXPLAINER steht Luo u. a. in der Tabelle ohne Todesfälle. Das Modell dort hat vier Sterberaten, also gehört die Zeile eher in die Tabelle „With deaths from the disease“, oder „different death rates“ wird ergänzt.
