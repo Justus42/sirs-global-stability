@@ -22,8 +22,8 @@ the number of people whom one infected person infects.
   can still infect others converges to it. All other solutions converge to the state without infection.
 
 **What this means in the model.** Every solution converges to an equilibrium. With constant rates, fading immunity, vaccination and infections between
-cities cannot by themselves keep waves going forever. Waves that do not die down need something the model leaves out. Candidates are seasons, new
-variants, changing behaviour, chance, or immunity that lasts about equally long for almost everybody (for
+cities cannot by themselves keep waves going forever. Waves that do not die down need something outside this model and its assumptions. Candidates
+are seasons, new variants, changing behaviour, chance, deaths from the disease, or immunity that lasts about equally long for almost everybody (for
 the last, see Hethcote, Stech and van den Driessche 1981). The theorem does not say which of them is at
 work in a real epidemic, and it does not exclude waves that die down.
 

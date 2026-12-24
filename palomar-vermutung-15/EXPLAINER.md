@@ -1,5 +1,9 @@
 # Does an epidemic with two infectious stages and vaccination always settle?
 
+> **Withdrawn on 24 December 2026, not registered.** The [network theorem](../palomar-netzsatz/EXPLAINER.md) takes the place of this entry and contains it.
+> What this text says about earlier work is outdated: three earlier public Lean proofs by others are known to us. They are
+> [listed there](../palomar-netzsatz/EXPLAINER.md#what-was-known); we have not checked them. The rest of the text is kept as a record.
+
 > **Version of 23 December 2026.** The text and all proofs were written by an AI model (Claude Opus 5.6). Lean checks the
 > proofs. No mathematician has read them. Other sessions of the same model have
 > reviewed the main theorem, and an earlier version of this text and of the statements submitted here.

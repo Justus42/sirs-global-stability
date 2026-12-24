@@ -34,8 +34,8 @@ Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Aussage laut
 - [x] **Eine einzelne Stadt ist eingeschlossen**, an den Lean-Aussagen geprüft, siehe unten.
 - [ ] Der Satz „we found no theorem“ samt Suchdatum ist vorläufig, eine genauere Suche läuft.
 - [x] Auf Wunsch von Justus (24.12.2026) ergänzt: die übrigen Starts bei R0 > 1 als Teil von `convergence`, und ein Absatz dazu, was der Satz für Dauerwellen im Modell heißt.
-- [ ] Änderungen seit 36086e5 liest eine andere Sitzung, auch die geänderte Aussage `convergence`.
-- [ ] Einreichen: nur Justus. Nach seiner Entscheidung vom 24.12.2026 **vor** Eintrag 1. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
+- [x] Andere Sitzung hat die Änderungen bis efa54da gelesen, auch die geänderte Aussage `convergence` (`pruefungen/pr-164.md`, Abschnitte 8 und 9): bestanden, eine empfohlene und vier kleine Änderungen, alle eingearbeitet.
+- [ ] Einreichen: nur Justus. Die Reihenfolge mit Eintrag 1 entscheidet er. Der eigene Eintrag zu Vermutung 15 (`palomar-vermutung-15/`) ist zurückgezogen, dieser hier tritt an seine Stelle.
 
 ## Lean gegen das Original (arXiv 2202.02993v2)
 
