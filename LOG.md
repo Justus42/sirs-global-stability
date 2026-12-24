@@ -130,6 +130,6 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 
 ## 24.12.2026, Nachtrag zu Runde 10 (Eintrag 2 zurückgezogen)
 
-- **Entscheidung von Justus** (über den Begleitchat): Eintrag 2 ist zurückgezogen, laut Statusseite von Palomar um 6:40 Uhr Berliner Zeit, und wird nicht neu eingereicht. Eine Registrierung zeigt die Seite nicht, nur dass sie am 23.12. um 18:55 Uhr angefordert war. An seine Stelle tritt der Netzsatz (164), danach folgt Eintrag 1 (179). Der frühere Commit `f152cfa` von Eintrag 1 ist damit überholt.
+- **Entscheidung von Justus** (über den Begleitchat): Eintrag 2 ist zurückgezogen, laut Statusseite von Palomar um 6:40 Uhr Berliner Zeit, und wird nicht neu eingereicht. Eine Registrierung zeigt die Seite nicht, nur dass sie am 23.12. um 18:55 Uhr angefordert war. An seine Stelle tritt der Netzsatz (164). Dass Eintrag 1 (179) erst danach folgt, hat Justus zehn Minuten später wieder offen gelassen. Der frühere Commit `f152cfa` von Eintrag 1 ist damit überholt.
 - **Aufträge daraus:** 164 auf den Stand von `main` bringen und noch einmal prüfen, die drei früheren Beweise für eine Stadt mit Link, Datum und dem Zusatz „nicht nachgeprüft“ nennen, öffentliche Repos auch zu Eintrag 1 nach früheren Lean-Beweisen durchsuchen.
 - **Eingriffe von Justus, 1:** diese Entscheidung, samt der Frage, ob die fremden Repos noch anderes vorwegnehmen. Zusammen sind es 34. Kein eigener Beweisschritt.

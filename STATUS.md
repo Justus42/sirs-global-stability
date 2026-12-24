@@ -72,7 +72,7 @@ Kein Prüfer fand einen Fehler, der einen Kernbeweis umwirft. Ohne Lean gilt das
   Teile sind bekannt, etwa die Funktion für die Immunen bei einer Population und Wellen durch viele Stufen.
 - **Kein Mathematiker hat etwas davon gelesen.** Beweise, Prüfungen und Texte stammen von KI. Verfasser und Prüfer sind dasselbe Modell (Claude Opus 5.6) und können dieselben blinden Flecken haben.
 - **Palomar:** Einreichen kann nur Justus. Palomar nimmt laut Justus nur eine Einreichung je Repo auf einmal.
-  **Reihenfolge nach Entscheidung von Justus vom 24.12.:** zuerst der Netzsatz, dann Eintrag 1. Eingereicht ist zurzeit nichts.
+  **Reihenfolge offen:** Ob zuerst der Netzsatz oder Eintrag 1 eingereicht wird, entscheidet Justus später (Stand 24.12.). Eingereicht ist zurzeit nichts.
   **Netzsatz**, Vermutung 15 für beliebig viele Städte (Pull Request 164, `pr-164`): wird fertig gemacht. Er tritt an die Stelle von Eintrag 2. Justus bekommt Titel, Abstract und Commit vorher zur Freigabe.
   **Eintrag 1**, viele Städte mit dem Gegenbeispiel als zehntem Satz (`pr-129`, `palomar-eintrag1-gegenbeispiel`): wird überarbeitet (Pull Request 179), der frühere Commit `f152cfa` soll nicht mehr eingereicht werden. Ob andere etwas daraus schon in Lean bewiesen haben, wird gerade in öffentlichen Repos gesucht. Danach wird der Satz zur Neuheit angepasst.
   **Eintrag 2**, Vermutung 15 für eine Stadt (`pr-128`): von Justus am 24.12. um 6:40 Uhr zurückgezogen, bevor er registriert war. Er wird nicht neu eingereicht. Grund sind die früheren fremden Beweise, siehe oben: Im Abstract stand, wir hätten keine frühere Lösung gefunden.
