@@ -17,7 +17,7 @@ y_i' = x_i Σ_j W_ij y_j − γ_i y_i ,   x_i = 1 − y_i − γ_i ∫_0^∞ P_i
 Für eine Stadt ja (Stech und Williams 1981, für Stufen auch [I], Satz 3), in Netzen lokal ja ([I], Satz 4).
 
 **Antwort nach der Rechnung: Nein, schon bei zwei Städten.** Beide Städte erfüllen das Kriterium, das Gleichgewicht ist nach [I], Satz 4, lokal stabil, und daneben gibt es eine Welle, die in der Rechnung bestehen bleibt.
-Der Netzsatz und Eintrag 1 sind nicht betroffen, dort klingt die Immunität in einer Stufe ab.
+Der Netzsatz und Eintrag 1 sind nicht betroffen: Ihre Konvergenzsätze setzen voraus, dass die Immunität in einer oder zwei Stufen abklingt, und dafür ist die Konvergenz in jedem irreduziblen Netz in Lean bewiesen (zwei Stufen: `threshold_immune_stages`, `pruefungen/pr-062.md`). Der Satz mit drei Stufen in Eintrag 1 (`three_stages_unstable`) behauptet keine Konvergenz, er ist selbst ein Gegenbeispiel.
 
 ## 2. Das Beispiel
 
@@ -62,7 +62,7 @@ Er ist negativ, sobald A² + (B + 2ω)² > 6A. Bei B ≠ −2ω tritt das für A
 
 - **Stufen hintereinander, ab drei Stufen:** 400 Ketten mit 3 bis 20 meist ungleichen Stufen, Abstand 0,002 zum Rand, je eine von sechs Wellengrößen (Q(y) mindestens 0,002 bis 2). Keine verletzt Q(y) ≤ Q(f) (`results/stage_attack.txt`).
   Aussagekräftig sind nur die 270 Ketten mit Größen bis 0,3: Dort findet dieselbe Suche außerhalb des Kriteriums (Abstand −0,2) Verletzungen. **Bei den Größen 1 und 2 findet sie auch dort keine, die Positivkontrolle ist also nicht bestanden** (`results/stage_attack_control.txt`).
-  Gerade bei solchen großen Wellen liegen die Verletzungen des nächsten Punkts. Für zwei Stufen konvergiert jedes Netz ([I], Satz 1).
+  Gerade bei solchen großen Wellen liegen die Verletzungen des nächsten Punkts. Für zwei Stufen konvergiert jedes Netz ([I], Satz 1, in Lean geprüft).
 - **Mehr Abstand zum Rand rettet die Ungleichung für eine Stadt nicht.** Die Suche über alle Schutzkurven findet Verletzungen von Q(y) ≤ Q(f) bei Abstand 0,02, 0,05 und auch 0,15, dort bei großen Wellen (`results/margin_attack.txt`, 40 Zufallsstarts je Größe).
   Bei 0,4 und 1,0 (Re P̂ ≥ 0) fand sie keine, endete aber im Grenzfall ohne Immunität. Das sagt wenig. Ob es bei größerem Abstand auch im **Netz** eine Dauerwelle gibt, ist nicht untersucht.
 - Damit bleibt der offene Punkt aus [I] für Netze mit drei und mehr Stufen und γ_i T_i < Θ_m offen.
