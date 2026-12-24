@@ -1,6 +1,6 @@
 # Netzsatz mit Todesfällen: die drei offenen Fälle
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, alles hier. Von keiner anderen Sitzung geprüft, von keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht gesucht. Kein Lean.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, alles hier. Eine andere Sitzung desselben KI-Modells hat den Stand `903ac2c` nachgeleitet und nachgerechnet und keine Lücke gefunden (`pruefungen/pr-219.md`, Pull Request 223). Ihre Befunde sind hier eingearbeitet (Abschnitt 11). Von keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht gesucht. Kein Lean.
 
 Eine Seite in einfachem Deutsch: `KURZ.md`. Gescheiterte Ansätze: `versuche/todesfaelle-netz-luecken.md`.
 Kürzel: **[G]** `../todesfaelle-netz-gesamt/SATZ.md`, **[T]** `../todesfaelle-netz/SATZ.md`, **[D]** `../todesfaelle-netz-schnelle-genesung/SATZ.md`, **[K]** `../impfung-netz-kappa-gross/SATZ.md`, **[E]** `../todesfaelle-zwei-stadien/BERICHT.md`, **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`.
@@ -12,10 +12,12 @@ In allen drei Fällen lässt die Immunität nach (δ > 0), und es gibt Todesfäl
 | Offener Fall ([G], Abschnitt 1) | Ergebnis | Wo |
 |---|---|---|
 | **1. Impfung nach der Geburt, und Immune sterben häufiger als Gesunde** (ν > 0, η > 0) | Sterben Immune **nicht häufiger als Kranke**, dann ist das nur eine andere Schreibweise für eine Stadt mit η = 0. Der Netzsatz gilt dann wie dort, auch das Aussterben bei R0 ≤ 1. Ohne eine solche Bedingung ist er **falsch**: Es gibt Netze, in denen eine Welle ewig umläuft | 3, 7 |
-| **2. Impfung nach der Geburt, erstes Stadium und Immunität beide deutlich kürzer als das zweite Stadium** ((I₁) und (I₂) verletzt) | Der Satz gilt, wenn **schnell genug geimpft** wird (Bedingung (F), Schwelle ν* ausdrücklich). Offen bleibt 0 < ν < ν* | 5 |
-| **3. Aus dem zweiten Stadium genest niemand** (γ = 0) | Der Satz gilt, wenn ν = 0 oder η = 0 ist, oder wenn Immune nicht häufiger sterben als Kranke im ersten Stadium. Keine Bedingung an die übrigen Raten | 4 |
+| **2. Impfung nach der Geburt, erstes Stadium und Immunität beide deutlich kürzer als das zweite Stadium** ((I₁) und (I₂) verletzt) | Der Satz gilt, wenn **schnell genug geimpft** wird (Bedingung (F), Schwelle ν* ausdrücklich) **und (M) gilt**, zum Beispiel weil Immune nicht häufiger sterben als Kranke. Offen bleibt unter (M) 0 < ν < ν*. Ohne (M) ist er im Allgemeinen falsch | 5 |
+| **3. Aus dem zweiten Stadium genest niemand** (γ = 0) | Der Satz gilt, wenn ν = 0 oder η = 0 ist, oder wenn Immune nicht häufiger sterben als Kranke im ersten Stadium. Keine Bedingung an die übrigen Raten. Ohne eine solche Voraussetzung ist er im Allgemeinen falsch | 4 |
 
-**Das Gegenbeispiel widerspricht keinem Satz in Lean.** `FatalTheorem` verlangt in Städten mit nachlassender Immunität und Impfung nach der Geburt η = 0, `UnconditionalTheorem` behauptet für R0 > 1 kein Einpendeln. Hinfällig wäre nur der Begleitsatz, man kenne kein Gegenbeispiel.
+**Die drei Fälle überschneiden sich.** Eine Stadt mit ν > 0 und η > 0 kann zugleich (I₁) und (I₂) verletzen oder γ = 0 haben. Mit leicht geänderten Raten liegen die Städte M des Gegenbeispiels also auch in Fall 2 oder in Fall 3, und der Beweis geht unverändert durch (Zusatz in 7c). **Kein Gegenbeispiel bekannt** ist nur für Netze, in denen jede Stadt mit δ > 0 und Todesfällen (M) erfüllt, für γ = 0 stattdessen f₁ < m, insbesondere für ν = 0 oder η = 0. Offen ist davon nach Abschnitt 6 nur noch: γ > 0, (M), (I₁) und (I₂⁺) verletzt, 0 < ν < ν* (und der Rand f₁ = m bei γ = 0).
+
+**Das Gegenbeispiel widerspricht keinem Satz in Lean.** `FatalTheorem` verlangt in Städten mit nachlassender Immunität und Impfung nach der Geburt η = 0, `UnconditionalTheorem` behauptet für R0 > 1 kein Einpendeln. Hinfällig ist damit der Begleitsatz, man kenne kein Gegenbeispiel. Er steht an vier Stellen: `palomar-netzsatz/formalization.yaml` Zeile 18, `palomar-netzsatz/EXPLAINER.md` Zeile 54, `palomar-netzsatz/KURZFASSUNG.md` Zeile 16 und im Kommentar von `lean/ChallengeNetworkSAIRS.lean` Zeile 61 bis 62. Ebenso in [G], Abschnitt 1. Hier ist nichts davon geändert.
 
 **Wie sicher ist das Gegenbeispiel?** Der Beweis in 7c zeigt, dass es solche Netze gibt, nennt aber keine Raten. Das Zahlenbeispiel in 7b ist Gleitkommarechnung, von zwei getrennt geschriebenen Programmen. Einen strengen Nachweis **für bestimmte Raten**, wie ihn das Protokoll für ein Gegenbeispiel verlangt, gibt es nicht.
 
@@ -134,7 +136,10 @@ Sei γ > 0, δ > 0, (M), und (I₁), (I₂⁺) seien verletzt. Nach Lemma 1 darf
 ν ≥ ν* := (δ − l₂)[ (l₂ − l₁)(l₃ − l₁)/((r̂ − l₁)(ρ̂ − l₁)) − 1 ] .
 ```
 
-Gilt (I₂), aber nicht (I₁), dann ist δ + η ≤ l₂ und (F) von selbst erfüllt. Beispiel: α = 10, κ = 2, γ = 1, δ = 8, d_y = 3/2, d_a = η = 0 gibt ν* ≈ 0,958 (gerundet).
+Gilt (I₂⁺), aber nicht (I₁), dann ist (F) von selbst erfüllt.
+*Denn* dann ist δ + η ≤ l₂ ([D], Abschnitt 3, Fall II). Setze P₁ = (r̂ − l₁)(ρ̂ − l₁) und P₂ = (l₂ − l₁)(l₃ − l₁). Der Bruch R/((p + l₂)(p + l₃)) wächst für p > −ρ̂ und geht für p → ∞ gegen 1, bei p = −l₁ ist er P₁/P₂. Also 0 < P₁ < P₂. Mit f₂ ≥ δ + η folgt (δ + η − l₂)P₂ ≤ (δ + η − l₂)P₁ ≤ (f₂ − l₂)P₁. ∎
+
+Beispiel: α = 10, κ = 2, γ = 1, δ = 8, d_y = 3/2, d_a = η = 0 gibt ν* ≈ 0,958 (gerundet).
 
 **Beweis der Stadtungleichung unter (F).** Setze n₁ = E − l₂ > 0, c₃ = (l₃ − r̂)(l₃ − ρ̂) > 0 und b_i = l_i(r̂ − l_i)(ρ̂ − l_i)/Π_{k≠i}(l_k − l_i) > 0. Dann ist
 
@@ -200,7 +205,7 @@ W^A(M_j, C_{j−1}) = 3·10¹⁶, W^A(C_j, M_j) = 20,88. R0 ≈ 102,2.
 
 - `wave.py` findet eine Lösung, bei der nach T ≈ 0,38587 jedes Paar genau dort steht, wo vorher das vorige stand (Rest unter 10⁻¹⁰, T auf drei Gittern 0,385884, 0,385873, 0,385872). Die Infiziertenzahl in den Städten M schwankt dabei zwischen dem 0,0215- und dem 1,54-Fachen des Gleichgewichts, Faktor 72.
 - `forward.py`, getrennt geschrieben, rechnet die 2.400 ursprünglichen Gleichungen von diesem Start aus vorwärts. Nach 1, 2 und 5 T stimmt der Zustand mit dem um 1, 2, 5 Paare verschobenen Start überein (größter relativer Unterschied 6·10⁻⁶, 1·10⁻⁵, 3·10⁻⁵).
-- Über einen ganzen Umlauf (300 T) blieb die Übereinstimmung **nicht** erhalten, Unterschiede bis zum 14-Fachen. Ob die Welle instabil ist oder sich Rechenfehler summieren, ist ungeklärt. Eingependelt hatte sich das Netz auch dann nicht (größte Infiziertenzahl in den Städten M geteilt durch die kleinste: 68, `results/forward_long.txt`).
+- **Die Welle ist instabil (nur Gleitkomma).** Es gibt eine kleine Störung, die je Schritt T um den Faktor 1,032 wächst, also um rund 3 %, und über 300 T auf mehr als das 10.000-Fache. Das hat die Prüfung gefunden (`pruefungen/pr-219.md`, Befund 5, Pull Request 223). `multiplier.py` gibt im langsamen Modell (8) mit den Raten von hier 1,033. Dazu passt, dass die Übereinstimmung mit dem verschobenen Start nach einem ganzen Umlauf (300 T) verloren war, Unterschiede bis zum 14-Fachen. Eingependelt hatte sich das Netz bis dahin nicht (größte Infiziertenzahl in den Städten M geteilt durch die kleinste: 68, `results/forward_long.txt`). Was danach aus solchen Verläufen wird, ist nicht untersucht. Dass die Welle selbst eine Lösung ist, berührt die Instabilität nicht.
 - (M) ist weit verfehlt: f₁ ≈ 56,6, l₁ ≈ 0,001.
 
 **Keine Krankheit hat solche Raten.** Dauert eine Infektion im Mittel eine Woche, dann hält in M die Immunität etwa eine halbe Sekunde, und jeder Empfängliche wird im Schnitt nach zehn Sekunden geimpft.
@@ -251,12 +256,20 @@ Nach dem Satz von Fenichel über normal anziehende Mannigfaltigkeiten hat das vo
 n_j' = m(1 − n_j/(P_{j−1}n_{j−1})) ,       P_j' = c(1 − P_jn_j) :      genau das Grenzmodell aus [Z] mit ζ = n .
 ```
 
-**Schritt 3, die Welle ist nicht entartet.** In Lean steht für m = 399/2000, c = 2847/10⁶ und 200 Paare ein Zertifikat (`lean/SIRS/Unordered/Counterexample/Certificate.lean`, `exists_certificate`). Mit ihm zeigt [Z], Abschnitt 7, dass die Newton-Abbildung (ξ, τ) ↦ (ξ, τ) − A·F(ξ, τ), F = (Endzustand − Rξ, ℓ(ξ − X̄(0))), auf einer kleinen Kugel in sich geht und Abstände mindestens halbiert. (Dort steht das mit den schnellen Größen des dortigen Modells. Für das Grenzmodell allein fallen deren Beiträge weg, die Schranken werden nur besser.) Es gibt also eine Welle mit F = 0, und dort ist ‖1 − A·DF‖ ≤ ½, somit **DF umkehrbar**.
+**Schritt 3, die Welle ist nicht entartet.** In Lean steht für m = 399/2000, c = 2847/10⁶ und 200 Paare ein Zertifikat (`lean/SIRS/Unordered/Counterexample/Certificate.lean`, `exists_certificate`). Mit einem solchen Zertifikat zeigt [Z], Abschnitt 7, dass die Newton-Abbildung (ξ, τ) ↦ (ξ, τ) − A·F(ξ, τ), F = (Endzustand − Rξ, ℓ(ξ − X̄(0))), auf einer kleinen Kugel in sich geht und Abstände verkleinert. (Dort steht das mit den schnellen Größen des dortigen Modells. Für das Grenzmodell allein fallen deren Beiträge weg, die Schranken werden nur besser.)
+Der Faktor ½ in [Z] benutzt in (Z3) die Schranke 10⁻⁶. Lean beweist nur 10⁻⁵ (`V_defect`). Mit den Schranken aus Lean ist der Faktor höchstens 0,7 (exakt mit Brüchen gerechnet in der Prüfung, `pruefungen/code/pr-219/grenz.py`: 0,699), und die Kugel vom Radius 5·10⁻⁸ geht weiter in sich. Gebraucht wird nur ein Faktor unter 1. Es gibt also eine Welle mit F = 0, und dort ist ‖1 − A·DF‖ ≤ 0,7, somit **DF umkehrbar**.
 
 **Schritt 4, zurück.** F hängt in C¹ stetig von b ab. Nach dem Satz über implizite Funktionen hat (8) für ein kleines b > 0 eine Nullstelle von F nahe der Welle, wieder mit umkehrbarem DF, und auf ihr bleibt φ > 0. Dieses b hält man fest. Wegen Schritt 1 gilt dasselbe für das volle System bei großem K. Das ist eine Lösung, deren Zustand nach einer Zeit T die Drehung des Anfangs ist. Sie hat also die Periode 200T.
 *Nicht konstant:* Sonst wären alle n_j(0) gleich, nach (Z6) in [Z] liegen sie aber um mehr als 10⁻³ auseinander (in ln), und die Störung ist klein. *Positiv:* n, P, φ sind positiv, also auch x, a, z in M und x, a in C. y in M und y, z in C lösen lineare Gleichungen mit positivem periodischem Antrieb und positiver Abklingrate, haben also genau eine periodische Lösung, und die ist positiv. ∎
 
 Dass (M) hier verletzt ist, folgt aus Abschnitt 6, denn (I₁) gilt: κ(r̂ − ρ̂) = K·1 = αγ.
+
+**Zusatz: dasselbe in Fall 2 und Fall 3.** Das zweite Stadium spielt im Beweis keine Rolle. Es genügt, dass y in M mit einer Rate der Größe K abklingt und S durch y nur O(1/K) verliert.
+
+- *Fall 2:* γ = K/2 statt K in M, sonst alles gleich. y klingt mit K/2 ab, S verliert durch y nichts. Jetzt ist κ(r̂ − ρ̂) = K(K/2 + 1) > K/2 = αγ und κ(δ − ρ̂) = K(D₀K − K/2) > αγ. (I₁) und (I₂) sind also beide verletzt.
+- *Fall 3:* γ = 0, d_y = K und α = 1/K in M, sonst alles gleich. y klingt mit K ab, es ist y = O(1/K²), und S verliert durch y nur d_y·y = O(1/K).
+
+Die schnellen Gleichungen im Grenzwert K → ∞, das langsame Modell (8) und H bleiben dieselben, ebenso die Schritte 2 bis 4 und R0 > 1. Bei festen Raten, nur Gleitkomma: 7b mit γ = 5·10³ in M (`net_case2.json`) und mit γ = 0, d_y = 10⁴, α = 10⁻⁴ in M (`net_case3.json`) haben fast dieselbe Welle, T ≈ 0,38589 und 0,38436.
 
 ### 7d. Wo die Grenze liegt
 
@@ -264,14 +277,14 @@ Offen. (M) ist hinreichend, wahrscheinlich nicht nötig: Bei der Suche in einer 
 
 ## 8. Nachgerechnet, mit Kontrollen
 
-Programme vom selben Verfasser wie die Beweise. `sh run_all.sh` (unter einer Minute) und `sh run_search.sh` (rund zwei Minuten). Bis auf `identities.py` Gleitkommarechnung, also Prüfung und kein Beweis.
+Programme vom selben Verfasser wie die Beweise. `sh run_all.sh` (rund zwei Minuten) und `sh run_search.sh` (rund zwei Minuten). Bis auf `identities.py` Gleitkommarechnung, also Prüfung und kein Beweis.
 
 | Programm | Prüft | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `identities.py` | exakt: (2), (3), Lemma 1 mit allen vier Gleichungen, (4), (6), (7), ξ' und M₀', in 7c θ, β, H und der Nenner | stimmt | drei absichtlich falsche fallen auf |
 | `params.py` | 400.000 Raten-Sätze: neue Raten ≥ 0 unter (M), η ≤ d_a, d_y gibt (M), (I₂) gibt (F) | stimmt | ohne (M) immer eine negative Rate |
 | `city.py` | (1) mit den neuen U auf echten Verläufen in den ursprünglichen Raten: 100 Städte, 48.000 Zustände, dazu ein längerer Lauf (`results/city_long.txt`): 450 Städte, 216.000 Zustände | nie verletzt, ξ > 0 und M > s immer | S weg, Impfteil weg, (F) verletzt: jedes Mal schlägt es an |
-| `wave.py`, `forward.py` | Zahlenbeispiel 7b | siehe 7b | ohne Verschiebung ist der Unterschied rund 1 |
+| `wave.py`, `forward.py`, `multiplier.py` | Zahlenbeispiel 7b | siehe 7b | ohne Verschiebung ist der Unterschied rund 1; der Faktor 1 für die Zeitverschiebung kommt heraus |
 | `search.py` | sucht in einer Stadt Raten und periodische Drücke mit ∮h(e) > ∮h(j/s) | (M) über η ≤ d_a, d_y, γ = 0, (I₁) und (I₂) verletzt: nichts gefunden | findet es bei übersterblichen Empfänglichen und nahe 7b |
 
 Von den zufälligen Raten-Sätzen mit η = 0 verletzen 18 % beide Ungleichungen, von diesen erfüllt etwa ein Viertel (F). Die Zahlen hängen von der willkürlichen Verteilung ab.
@@ -280,7 +293,7 @@ Von den zufälligen Raten-Sätzen mit η = 0 verletzen 18 % beide Ungleichungen,
 
 ## 9. Schwache Stellen
 
-1. Niemand hat das gegengelesen. Am heikelsten: in 5 die Vorzeichen von C und (7), in 4 und 5 die Übernahme von [D], 5c, und in 7c Schritt 1 (Fenichel mit Drehsymmetrie) und Schritt 3 (Umkehrbarkeit aus [Z] herausgelesen, nicht als eigener Satz in Lean).
+1. Gegengelesen hat es nur eine andere Sitzung desselben KI-Modells. Am heikelsten: in 5 die Vorzeichen von C und (7), in 4 und 5 die Übernahme von [D], 5c, und in 7c Schritt 1 (Fenichel mit Drehsymmetrie) und Schritt 3 (Umkehrbarkeit aus [Z] herausgelesen, nicht als eigener Satz in Lean).
 2. 7c nennt keine Raten. Für bestimmte Raten wäre ein neues Zertifikat und eine Abschätzung wie in [Z], Abschnitt 3 bis 7, nötig.
 3. Der Satz in 6 stützt sich auf [G], 4c, [D], [K], Abschnitt 5, und [E], Aussage L. Die Folgerung in 3 braucht nur Lemma 1 und die Sätze in Lean.
 
@@ -288,3 +301,14 @@ Von den zufälligen Raten-Sätzen mit η = 0 verletzen 18 % beide Ungleichungen,
 
 Gelesen, nicht nachgeprüft: `Bakeas/ross-macdonald-global-stability`, `main.tex` v3.2.0 vom 22.12.2026, Abschnitt „No recovery: ρ₁ = 0“. Ist dort eine Genesungsrate null, dann nimmt die Zahl der Immunen nur noch exponentiell ab. Ihr Rückfluss ist also insgesamt endlich, und die klassische Logarithmus-Funktion mit einem Zusatz genügt.
 **Übertragbar ist das auf Fall 3 nur, wenn auch κ = 0 und ν = 0 ist.** Dann entstehen gar keine Immunen, und der Fall ist ohnehin einfach. Für κ > 0 genesen Menschen aus dem ersten Stadium und werden wieder empfänglich, der Rückfluss hört nie auf. Der Beweis in Abschnitt 4 benutzt die Idee nicht.
+
+## 11. Änderungen nach der Prüfung
+
+24.12.2026, nach `pruefungen/pr-219.md` (Pull Request 223). Alle sieben Befunde waren berechtigt, keiner betrifft ein Ergebnis.
+
+- **Befund 1, 6 und 7:** `KURZ.md` berichtigt (Fall 2 nur „teilweise“, die Raten im Beispiel gelten nur für die Hälfte der Städte, Bedingung für „ohne Lücke“ genau gesagt).
+- **Befund 2:** alle Stellen mit dem überholten Begleitsatz genannt (Abschnitt 1 und `KURZ.md`).
+- **Befund 3:** 7c, Schritt 3, mit den Schranken aus Lean, Faktor 0,7 statt ½.
+- **Befund 4:** Begründung in Abschnitt 5 ergänzt.
+- **Befund 5:** 7b, die Welle ist instabil (Gleitkomma). `multiplier.py` ist neu.
+- **Zwei Nachträge der Prüfsitzung:** Die drei Fälle überschneiden sich (Abschnitt 1, Zusatz in 7c mit zwei neuen Zahlenbeispielen), und in der Tabelle in Abschnitt 1 stand (M) in Zeile 2 nicht.

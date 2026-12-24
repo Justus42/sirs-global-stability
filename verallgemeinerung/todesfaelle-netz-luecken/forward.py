@@ -1,7 +1,8 @@
-"""Second, separately written calculation: the raw model with 600 cities (2400 equations), forward in time, scipy Radau (order 5)."""
+"""Second, separately written calculation: the raw model with 600 cities (2400 equations), forward in time, scipy Radau (order 5).
+usage: forward.py tolerance steps [name]"""
 import numpy as np, json, scipy.sparse as sp, sys, time
 from scipy.integrate import solve_ivp
-N=json.load(open('net.json')); d=np.load('state.npz'); n=N['pairs']; tol=float(sys.argv[1]); turns=int(sys.argv[2]); T=float(d['T'])
+nm=sys.argv[3] if len(sys.argv)>3 else 'net'; N=json.load(open(nm+'.json')); d=np.load('state_'+nm+'.npz'); n=N['pairs']; tol=float(sys.argv[1]); turns=int(sys.argv[2]); T=float(d['T'])
 rt={k:np.r_[np.full(n,N['M'][k]),np.full(n,N['C'][k])] for k in N['M']}
 # city i<n: M_i, city n+i: C_i. W[M_i, C_{i-1}], W[C_i, M_i]
 i=np.arange(n); W=sp.csr_matrix((np.r_[np.full(n,N['WMC']),np.full(n,N['WCM'])],(np.r_[i,n+i],np.r_[n+(i-1)%n,i])),shape=(2*n,2*n))

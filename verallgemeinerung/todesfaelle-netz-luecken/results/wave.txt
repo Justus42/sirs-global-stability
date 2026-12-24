@@ -6,4 +6,5 @@ rates of net.json, all fixed: grid 8 per shift, T 0.385884121 residual 4e-11
   grid 32 per shift, T 0.385872009 residual 3e-15
 infected / equilibrium in M at one moment: 0.0215 .. 1.5414
 R0 = 102.166
+cities M: (I1) holds: True, (I2+) holds: False
 cities M: f1 = 56.6, l1 = 0.001, so condition (M) fails; (mu+f1)/(mu+l1) = 5.146e+04

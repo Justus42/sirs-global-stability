@@ -1,8 +1,9 @@
 """Rotating wave in a ring of 300 pairs of cities (M_j, C_j), section 7 of SATZ.md. Floating point, no proof.
 M: vaccination, extra deaths of the immune, waning immunity. C: lifelong immunity. C_{j-1} infects M_j, M_j infects C_j.
 Every city runs the same periodic curve, shifted by T per pair; the unknowns are the curves of M and C and T.
+usage: wave.py [name], rates from name.json (default net), start for forward.py in state_name.npz.
 Route: limit model (start from ../ohne-ordnung/grenzuebergang) -> 300 pairs -> slow model -> full model -> rounded rates."""
-import json, os, numpy as np
+import json, os, sys, numpy as np
 from scipy.integrate import solve_ivp
 from collocation import solve
 here = os.path.dirname(os.path.abspath(__file__)); per = 8; m = .1995; cs = [1/3, 1.]
@@ -36,7 +37,7 @@ def full(M, F, muC, K):
     """variables a, x, y, z of M and P = x, V = a of C, all relative to equilibrium; ph = V of the preceding C; parameter c = force on C"""
     X, A, Y, Z = equilibrium(M, F); i = [1, 0, 2, 3, 4, 5]
     def f(U, ph, c):
-        U = U[:, i]; B = np.zeros((6, 6)); B[0, 0] = -(M['mu']+M['nu']); B[0, 3] = M['de']*Z/X; B[1, 1] = -(M['ka']+M['al']+M['mu']); B[2, 1] = M['al']*A/Y; B[2, 2] = -(M['ga']+M['mu'])
+        U = U[:, i]; B = np.zeros((6, 6)); B[0, 0] = -(M['mu']+M['nu']); B[0, 3] = M['de']*Z/X; B[1, 1] = -(M['ka']+M['al']+M['mu']+M['da']); B[2, 1] = M['al']*A/Y; B[2, 2] = -(M['ga']+M['mu']+M['dy'])
         B[3, 0] = M['nu']*X/Z; B[3, 1] = M['ka']*A/Z; B[3, 2] = M['ga']*Y/Z; B[3, 3] = -(M['de']+M['mu']+M['eta']); B[4, 4] = -muC; B[5, 5] = -K
         R = U@B.T+np.array([M['mu']/X, 0, 0, 0, c+muC, 0]); G = F*X/A; q = U[:, 4]*U[:, 1]; R[:, 0] -= F*ph*U[:, 0]; R[:, 1] += G*ph*U[:, 0]; R[:, 4] -= c*q; R[:, 5] += K*q
         J = np.tile(B, (len(U), 1, 1)); Jp = np.zeros((len(U), 6)); J[:, 0, 0] -= F*ph; J[:, 1, 0] += G*ph; Jp[:, 0] = -F*U[:, 0]; Jp[:, 1] = G*U[:, 0]
@@ -57,13 +58,14 @@ def refine(S):
     return out
 
 if __name__ == '__main__':
+    name = sys.argv[1] if len(sys.argv) > 1 else 'net'
     quiet = dict(verb=False, clip=.4, itmax=15); S, T, c = np.stack([limit_wave(x) for x in cs], 1), 1.0000468, .002847
     S, T, h = solve(lambda U, ph: slow(0, 0)(U, ph, c), [1, 1, 0], S, T, per, 2, **quiet); print('limit model, 200 pairs: T %.7f residual %.0e' % (T, h[-1])); A = (S[:, 1, 0]**2).mean()
     go = lambda S, T, c, a, b: solve(slow(a, b), [1, 1, 0], S, T, per, 2, par=c, amp=A, **quiet)
     for n in (220, 240, 264, 284, 300): S, T, h, c = go(stretch(S, n), T, c*.99 if n > 220 else c/1.1, 0, 0)    # start values for c found by trial
     for x in np.linspace(0, .004, 9)[1:]: S, T, h, c = go(S, T, c, x, x)
     print('slow model, 300 pairs, a = b = 0.004: T %.6f c %.6f' % (T, c))
-    N = json.load(open(os.path.join(here, 'net.json'))); G = {**N['M']}; C = N['C']; K = C['ka']+C['al']+C['mu']; first = True
+    N = json.load(open(os.path.join(here, name+'.json'))); G = {**N['M']}; C = N['C']; K = C['ka']+C['al']+C['mu']; first = True
     for x in (0, .25, .5, .75, 1):              # from milder limits of the full model to the rates of net.json
         g = lambda u, v: u**(1-x)*v**x
         G.update(mu=g(1e-6, N['M']['mu']), nu=g(6.25e8, N['M']['nu'])); F = g(2.65625e6, 3e6); muC = g(1e-8, C['mu'])
@@ -76,13 +78,13 @@ if __name__ == '__main__':
     M, F = N['M'], 3e6
     for _ in range(5000): F = np.sqrt(F*N['WMC']*equilibrium(C, N['WCM']*equilibrium(M, F)[1])[1])
     sM = equilibrium(M, F); c = N['WCM']*sM[1]; sC = equilibrium(C, c); f = full(M, F, C['mu'], K); fix = lambda U, ph: f(U, ph, c)
-    S, T, h = solve(fix, [1]*6, S, T, per, 5, **quiet); print('rates of net.json, all fixed: grid %d per shift, T %.9f residual %.0e' % (per, T, h[-1]))
+    S, T, h = solve(fix, [1]*6, S, T, per, 5, **quiet); print('rates of %s.json, all fixed: grid %d per shift, T %.9f residual %.0e' % (name, per, T, h[-1]))
     for _ in range(2): S = refine(S); per *= 2; S, T, h = solve(fix, [1]*6, S, T, per, 5, **quiet); print('  grid %d per shift, T %.9f residual %.0e' % (per, T, h[-1]))
     n = N['pairs']; a, x, y, z, P, V = S[[(-j*per-1) % len(S) for j in range(n)], 1].T
-    f1 = lambda r: 2*r['eta']*r['nu']/((b := r['de']+r['eta']+r['nu'])+np.sqrt(b*b-4*r['eta']*r['nu'])); rM = M['ka']+M['al']+M['mu']
+    f1 = lambda r: 2*r['eta']*r['nu']/((b := r['de']+r['eta']+r['nu'])+np.sqrt(b*b-4*r['eta']*r['nu'])); rM = M['ka']+M['al']+M['mu']+M['da']
     print('infected / equilibrium in M at one moment: %.4f .. %.4f' % (a.min(), a.max())); print('R0 = %.3f' % np.sqrt(equilibrium(M, 0)[0]*N['WMC']*N['WCM']/(K*rM)))
     d, ga = M['de']+M['eta'], M['ga']; L = [0.]                                                                    # l1 by Newton from 0, monotone
-    rh, ro = M['al']+M['ka'], ga; c0 = M['eta']*rh*ro; c1 = M['eta']*(rh+ro)+rh*ro+M['de']*(ro+M['al']); c2 = d+rh+ro
+    rh, ro = M['al']+M['ka']+M['da'], ga+M['dy']; c0 = M['eta']*rh*ro+M['de']*(M['da']*ro+M['al']*M['dy']); c1 = M['eta']*(rh+ro)+rh*ro+M['de']*(ro+M['al']+M['da']); c2 = d+rh+ro
     for _ in range(60): q = L[-1]; L.append(q+(c0-c1*q+c2*q*q-q**3)/(c1-2*c2*q+3*q*q))
-    print('cities M: f1 = %.4g, l1 = %.4g, so condition (M) fails; (mu+f1)/(mu+l1) = %.4g' % (f1(M), L[-1], (M['mu']+f1(M))/(M['mu']+L[-1])))
-    np.savez(os.path.join(here, 'state.npz'), Mx=x*sM[0], Ma=a*sM[1], My=y*sM[2], Mz=z*sM[3], Cx=P*sC[0], Ca=V*sC[1], T=T)
+    print('cities M: (I1) holds: %s, (I2+) holds: %s' % (M['ka']*(rh-ro) <= M['al']*ga, M['ka']*(d-ro) <= M['al']*ga)); print('cities M: f1 = %.4g, l1 = %.4g, so condition (M) fails; (mu+f1)/(mu+l1) = %.4g' % (f1(M), L[-1], (M['mu']+f1(M))/(M['mu']+L[-1])))
+    np.savez(os.path.join(here, 'state_'+name+'.npz'), Mx=x*sM[0], Ma=a*sM[1], My=y*sM[2], Mz=z*sM[3], Cx=P*sC[0], Ca=V*sC[1], T=T)
