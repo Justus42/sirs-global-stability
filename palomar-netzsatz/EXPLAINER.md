@@ -119,16 +119,18 @@ rates *≥ 0*: the remaining assumptions follow from *R₀ > 1*. The starts are 
 The authors describe the proofs as complete, and the other two state that they build on that of CaseyRDolan. **We have not checked them.** We read the statements
 and parts of the source text, did not compile them and did not use them. Our own Lean proof is about a week later (23 December 2026).
 
-**Earlier proofs for several groups.** Two public Lean proofs are on models with several groups. After a change of variables, the theorem contains both statements:
+**Earlier proofs for several groups.** Four public Lean proofs are on models with several groups. After a change of variables, the theorem contains the statements as far as the last column says:
 
 | Model | Account, date (commit, UTC) | Covered here |
 |---|---|---|
-| Ross-Macdonald model of malaria, humans with fading immunity and deaths from the disease, and mosquitoes | bigdog69-lab, 16 December 2026, [link](https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean) | all rates and starts allowed there |
+| Ross-Macdonald model of malaria, humans with fading immunity and deaths from the disease, and mosquitoes | wzwzwz9394, 11 December 2026, [link](https://github.com/wzwzwz9394/left-to-solve-biology/blob/d8d4c93fd6b0a9f26174a928059fa356e1f55419/proofs/ross-macdonald-waning-immunity-global-stability.lean) | all rates and starts allowed there |
+| the same statement | bigdog69-lab, 16 December 2026, [link](https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean) | all rates and starts allowed there |
+| the same model, also if nobody recovers or immunity lasts for life | Bakeas, 17 December 2026, [link](https://github.com/Bakeas/ross-macdonald-global-stability/tree/c357a80) | derived if people recover and immunity fades. Not covered if nobody recovers, immunity fades and people die from the disease |
 | SIR with any number of groups and lifelong immunity, Theorem 3.3 of Guo, Li and Shuai 2006 | akiezun, 18 December 2026, [58530](https://github.com/facebookresearch/atlas-lean/pull/58530) | all rates and starts allowed there |
 
-Both concern *R₀ > 1*. We derived both from ours in Lean, for the statements as we transcribed them:
+All four concern *R₀ > 1*. We derived two statements from ours in Lean, as we transcribed them: the one that wzwzwz9394 and bigdog69-lab share, and the one of akiezun. See
 [`RossMacdonald.lean.txt`](RossMacdonald.lean.txt) and [`GuoLiShuai.lean.txt`](GuoLiShuai.lean.txt). These files use our own definitions. A further session of the AI model copied both statements anew from the originals and derived them from these files in Lean; that file is not included, because it contains code of others. Lean accepts these files, but the automatic checks do not cover them. **We have not
-checked the two foreign proofs either**; we read the statements and parts of the source text, and did not use them.
+checked the four foreign proofs either**; we read the statements and parts of the source text, and did not use them.
 
 **Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
 vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in reports in German: on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md), on [public Lean repositories](../literatur/2026-12-24_lean-repos.md), and on the [model with deaths](../literatur/2026-12-24_netz-todesfaelle.md) (all ended by 24 December 2026).
