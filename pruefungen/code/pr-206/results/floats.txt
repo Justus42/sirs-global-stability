@@ -1,0 +1,6 @@
+D leading eigenvalues [ 0.00471651+2.01187835e-02j  0.00471651-2.01187835e-02j
+ -0.01      +0.00000000e+00j -0.01      +8.55634055e-17j] period 312.30443416701166
+D sign changes in T from 1e-3 to 1e6: [(np.float64(66.148058), 'unstable above')]
+C leading eigenvalues [ 0.00040739+0.02689781j  0.00040739-0.02689781j -0.001     +0.j
+ -0.001     +0.j        ] period 233.59464146741948
+C sign changes in T from 1e-3 to 1e6: [(np.float64(429.461504), 'unstable above')]

@@ -1,0 +1,8 @@
+D T = 10 roots with positive real part: 0
+D T = 66 roots with positive real part: 0
+D T = 67 roots with positive real part: 2
+D T = 1000 roots with positive real part: 2
+C T = 100 roots with positive real part: 0
+C T = 429 roots with positive real part: 0
+C T = 430 roots with positive real part: 2
+C T = 5000 roots with positive real part: 2
