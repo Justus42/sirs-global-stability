@@ -53,7 +53,7 @@ for name, R0, d, im in SC:
         nu = q * (R0 - 1) / im
         s = sirs(R0, d, im, nu)
         e = s.eig()
-        o = e[np.abs(e.imag) > 0]      # swinging modes; the others are a mere exchange between the two immune compartments
+        o = e[np.abs(e.imag) > 0]      # swinging modes; with equal protection the third is a mere exchange between the immune compartments; otherwise see checks.py
         l = o[np.argmax(o.real)] if len(o) else e[np.argmax(e.real)]
         per = 2 * np.pi / abs(l.imag) if l.imag else np.inf
         t, I, Is, k = peaks(s, s.run(40 * Y if im < 5 * Y else 120 * Y))
@@ -77,7 +77,7 @@ for name, R0, d, im in SC[1:3]:
         print("%-24s q=%.2f  later peaks above 1.2x: %d  T20 %.1f years  peaks %s  low %.1e" % (name, q, (I[k2] > 1.2 * Is).sum(), t[off[-1]] / Y,
               " ".join("%.2f(day %d)" % (100 * I[j], t[j]) for j in k2[:4]), 100 * I.min()))
 
-print("\n== vaccine protection lasts shorter / longer than protection after infection: days until small swings halve")
+print("\n== vaccine protection lasts shorter / longer than protection after infection: days until small swings halve (swings only; the slower rest is in checks.py)")
 for name, R0, d, im in SC[1:]:
     for fac in (.5, 1, 2, 5):
         out = []

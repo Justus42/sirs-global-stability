@@ -42,7 +42,7 @@ Covid-artig, 9 Monate    q=0.50  later peaks above 1.2x: 1  T20 0.5 years  peaks
 Covid-artig, 9 Monate    q=0.75  later peaks above 1.2x: 0  T20 0.5 years  peaks 0.65(day 238) 0.55(day 471) 0.55(day 705) 0.55(day 940)  low 1.3e-01
 Covid-artig, 9 Monate    q=0.90  later peaks above 1.2x: 0  T20 0.8 years  peaks 0.22(day 458) 0.22(day 966) 0.22(day 1475) 0.22(day 1982)  low 7.2e-02
 
-== vaccine protection lasts shorter / longer than protection after infection: days until small swings halve
+== vaccine protection lasts shorter / longer than protection after infection: days until small swings halve (swings only; the slower rest is in checks.py)
 mittel                   vaccine x0.5: q=0,.25,.5,.75 ->   171   147   130   122
 mittel                   vaccine x1.0: q=0,.25,.5,.75 ->   171   170   170   169
 mittel                   vaccine x2.0: q=0,.25,.5,.75 ->   171   186   204   225
