@@ -1,7 +1,7 @@
 # Geimpfte Neugeborene und Einschleppung zusammen mit Todesfällen
 
 Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (gleiches Modell) hat die erste Fassung (sha256 42ff3a0d…) geprüft: Neugeborene bestanden, Einschleppung nur eingeschätzt („trägt voraussichtlich“). Ihre fünf kleinen Befunde sind hier eingearbeitet und von derselben Sitzung nachgelesen (Stand 4877ea91…, Prüfbericht Abschnitt 7). Setzt zudem den Satz in
-`netzsatz-todesfaelle/B/SATZ.md` (hier **[B]**) voraus, für den der Status dort gilt. Literatur wurde für diese Verbindung nicht eigens gesucht.
+`verallgemeinerung/todesfaelle-netz/SATZ.md` aus PR 189 (hier **[B]**) voraus, für den der Status dort gilt. Literatur wurde für diese Verbindung nicht eigens gesucht.
 
 ## 1. Antwort
 
