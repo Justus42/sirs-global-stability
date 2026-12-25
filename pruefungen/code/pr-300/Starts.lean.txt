@@ -1,0 +1,126 @@
+module
+
+public import SIRS.AgeStructure.LevelStartsMain
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory SIRS.AgeStructure
+
+namespace Pruefer300
+
+/-- Own proof of the second point: the total number of infected people differs. -/
+theorem other_total (P : Params) (hV : P.Valid) {S' I' R' : ℝ → ℝ} (E' : P.IsEndemicAE S' I' R') {ε : ℝ}
+    (hε : 0 < ε) : ∃ S₀ I₀ R₀ : ℝ → ℝ, P.IsStart S₀ I₀ R₀ ∧ P.NearStart ε S₀ I₀ R₀ S' I' R' ∧
+      ∫ a in 0..P.ω, I₀ a ≠ ∫ a in 0..P.ω, I' a := by
+  obtain ⟨e, x, hx, hIx⟩ := id E'
+  have hω := hV.ω_pos
+  have c := e.continuous.2.1
+  have pos : 0 < ∫ a in 0..P.ω, I' a :=
+    intervalIntegral.integral_pos hω c (fun a ha => (e.nonneg a (Ioc_subset_Icc_self ha)).2.1)
+      ⟨x, Ioo_subset_Icc_self hx, hIx⟩
+  obtain ⟨θ, h0, h1, h2⟩ : ∃ θ : ℝ, 0 < θ ∧ θ ≤ ε ∧ θ ≤ 1 :=
+    ⟨min ε 1, lt_min hε one_pos, min_le_left _ _, min_le_right _ _⟩
+  have e' := (Params.isEquilibriumAE_iff P S' I' R').1 e
+  have hm := e'.measurable 1 one_pos
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  refine ⟨fun a => (1 - θ) * S' a + θ * P.pop a, fun a => (1 - θ) * I' a, fun a => (1 - θ) * R' a,
+    ⟨⟨(hm.1.const_mul _).add (hpm.const_mul _), hm.2.1.const_mul _, hm.2.2.const_mul _⟩, fun a ha => ?_,
+      fun a ha => ?_⟩, fun a ha => ?_, ?_⟩
+  · obtain ⟨n1, n2, n3⟩ := e.nonneg a (Ico_subset_Icc_self ha)
+    have h3 : 0 ≤ 1 - θ := by linarith
+    exact ⟨add_nonneg (mul_nonneg h3 n1) (mul_nonneg h0.le (pop_nonneg hV a)), mul_nonneg h3 n2, mul_nonneg h3 n3⟩
+  · linear_combination (1 - θ) * e.total a (Ico_subset_Icc_self ha)
+  · obtain ⟨n1, n2, n3⟩ := e.nonneg a (Ico_subset_Icc_self ha)
+    have h3 := e.total a (Ico_subset_Icc_self ha)
+    have key : ∀ y : ℝ, 0 ≤ y → y ≤ P.pop a → θ * y ≤ ε * P.pop a := fun y hy hy' =>
+      mul_le_mul h1 hy' hy hε.le
+    have k1 := key (P.pop a - S' a) (by linarith) (by linarith)
+    have k2 := key _ n2 (by linarith)
+    have k3 := key _ n3 (by linarith)
+    have p1 := mul_nonneg h0.le (show 0 ≤ P.pop a - S' a by linarith)
+    have p2 := mul_nonneg h0.le n2
+    have p3 := mul_nonneg h0.le n3
+    refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith
+  · rw [intervalIntegral.integral_const_mul]
+    have := mul_pos h0 pos
+    intro h; linarith
+
+/-- Why `HasOtherStart` compares total numbers: there is always a near state that differs from the equilibrium at
+ONE age only. By `almostEqual` its solution agrees with the equilibrium at each time at almost every age. -/
+theorem one_age (P : Params) (hV : P.Valid) {S' I' R' : ℝ → ℝ} (E' : P.IsEndemicAE S' I' R') {ε : ℝ}
+    (hε : 0 < ε) : ∃ S₀ I₀ R₀ : ℝ → ℝ, P.IsStart S₀ I₀ R₀ ∧ P.NearStart ε S₀ I₀ R₀ S' I' R' ∧
+      (∃ a ∈ Ico 0 P.ω, I₀ a ≠ I' a) ∧ ∃ x, ∀ a ≠ x, S₀ a = S' a ∧ I₀ a = I' a ∧ R₀ a = R' a := by
+  classical
+  obtain ⟨S₁, I₁, R₁, h, hn, hint⟩ := other_total P hV E' hε
+  obtain ⟨x, hx, hne⟩ : ∃ x ∈ Ico 0 P.ω, I₁ x ≠ I' x := by
+    by_contra hc
+    push Not at hc
+    refine hint ?_
+    rw [intervalIntegral.integral_of_le hV.ω_pos.le, intervalIntegral.integral_of_le hV.ω_pos.le,
+      integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+    exact setIntegral_congr_fun measurableSet_Ioo fun a ha => hc a (Ioo_subset_Ico_self ha)
+  have e := (Params.isEquilibriumAE_iff P S' I' R').1 E'.1
+  have hm := e.measurable 1 one_pos
+  have nn := e.nonneg 1 one_pos
+  have tt := e.total 1 one_pos
+  have ae : ∀ f g : ℝ → ℝ, AEMeasurable f (volume.restrict (Ioo 0 P.ω)) →
+      AEMeasurable (Function.update f x (g x)) (volume.restrict (Ioo 0 P.ω)) := fun f g hf => by
+    refine hf.congr ?_
+    filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume x)] with a ha
+    rw [Function.update_of_ne ha]
+  refine ⟨Function.update S' x (S₁ x), Function.update I' x (I₁ x), Function.update R' x (R₁ x),
+    ⟨⟨ae _ _ hm.1, ae _ _ hm.2.1, ae _ _ hm.2.2⟩, fun a ha => ?_, fun a ha => ?_⟩, fun a ha => ?_,
+    ⟨x, hx, by simpa using hne⟩, x, fun a ha => by simp [Function.update_of_ne ha]⟩
+  · by_cases hax : a = x
+    · subst hax; simpa using h.nonneg a ha
+    · simpa [Function.update_of_ne hax] using nn a (Ico_subset_Icc_self ha)
+  · by_cases hax : a = x
+    · subst hax; simpa using h.total a ha
+    · simpa [Function.update_of_ne hax] using tt a (Ico_subset_Icc_self ha)
+  · by_cases hax : a = x
+    · subst hax; simpa using hn a ha
+    · have := mul_nonneg hε.le (pop_nonneg hV a)
+      simpa [Function.update_of_ne hax] using this
+
+/-- A consequence of `level_starts`: at both levels there are solutions that tend to the equilibrium and are not
+the equilibrium. -/
+theorem other_solution (B : ℝ) (hB : 0 < B) : ∃ S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ,
+    (level B I₁ ∈ Ioo (1 / 50) (1 / 20) ∧ (levelRates B).IsEndemicAE S₁ I₁ R₁ ∧ ∃ S I R : ℝ → ℝ → ℝ,
+      (levelRates B).IsSolutionAE S I R ∧ (levelRates B).TendsTo S I R S₁ I₁ R₁ ∧
+        ∃ t > 0, ¬ EqOn (I t) I₁ (Icc 0 (levelRates B).ω)) ∧
+    (level B I₂ ∈ Ioo 3 5 ∧ (levelRates B).IsEndemicAE S₂ I₂ R₂ ∧ ∃ S I R : ℝ → ℝ → ℝ,
+      (levelRates B).IsSolutionAE S I R ∧ (levelRates B).TendsTo S I R S₂ I₂ R₂ ∧
+        ∃ t > 0, ¬ EqOn (I t) I₂ (Icc 0 (levelRates B).ω)) := by
+  have hω : 0 < (levelRates B).ω := (two_levels B hB).1.ω_pos
+  obtain ⟨S₁, I₁, R₁, S₂, I₂, R₂, ⟨e₁, l₁, h₁⟩, ⟨e₂, l₂, h₂⟩⟩ := level_starts B hB
+  have key : ∀ {S' I' R' : ℝ → ℝ} {ε : ℝ}, (levelRates B).IsEndemicAE S' I' R' →
+      (levelRates B).AttractsStarts ε S' I' R' ∧ (levelRates B).HasOtherStart ε S' I' R' →
+      ∃ S I R : ℝ → ℝ → ℝ, (levelRates B).IsSolutionAE S I R ∧ (levelRates B).TendsTo S I R S' I' R' ∧
+        ∃ t > 0, ¬ EqOn (I t) I' (Icc 0 (levelRates B).ω) := by
+    rintro S' I' R' ε e ⟨hA, S₀, I₀, R₀, st, near, hne⟩
+    obtain ⟨S, I, R, E, s, -, T⟩ := hA S₀ I₀ R₀ st near
+    refine ⟨S, I, R, E, T, ?_⟩
+    by_contra hc
+    push Not at hc
+    refine hne ?_
+    rw [intervalIntegral.integral_of_le hω.le, intervalIntegral.integral_of_le hω.le,
+      integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+    refine setIntegral_congr_fun measurableSet_Ioo fun a ha => ?_
+    have h1 : Tendsto (fun t => a + t) (𝓝[>] 0) (𝓝[Icc 0 (levelRates B).ω] a) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
+      · exact ((continuous_const_add a).tendsto' 0 a (add_zero a)).mono_left nhdsWithin_le_nhds
+      · filter_upwards [Ioo_mem_nhdsGT (sub_pos.2 ha.2)] with t ht
+        exact ⟨by linarith [ha.1, ht.1], by linarith [ht.2]⟩
+    refine tendsto_nhds_unique (s a (Ioo_subset_Ico_self ha)).2.1
+      (((e.1.continuous.2.1 a (Ioo_subset_Icc_self ha)).tendsto.comp h1).congr' ?_)
+    filter_upwards [Ioo_mem_nhdsGT (sub_pos.2 ha.2)] with t ht
+    exact (hc t ht.1 ⟨by linarith [ha.1, ht.1], by linarith [ht.2]⟩).symm
+  exact ⟨S₁, I₁, R₁, S₂, I₂, R₂, ⟨l₁, e₁, key e₁ (h₁ (1 / 1200) (by norm_num) (by norm_num))⟩,
+    ⟨l₂, e₂, key e₂ (h₂ (1 / 8) (by norm_num) (by norm_num))⟩⟩
+
+end Pruefer300
+#print axioms SIRS.AgeStructure.level_starts
+#print axioms Pruefer300.one_age
+#print axioms Pruefer300.other_total
+#print axioms Pruefer300.other_solution
