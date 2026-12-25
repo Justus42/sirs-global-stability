@@ -24,7 +24,7 @@ Geprüft ist nur die Aussage. Alle vier Aussagen bleiben „behauptet“.
    - Im Alter 0 ist jeder Wert erlaubt. Das betrifft nur den einen Jahrgang, der genau zur Zeit 0 geboren ist.
 
 4. **Beginnt in.** Richtig. Der Grenzwert wird entlang jedes Jahrgangs genommen. Bei festem Alter wäre es falsch, denn der Anfang darf springen.
-   - *Nicht zu eng:* Jeder Verlauf hat einen solchen Grenzwert, weil die Raten nahe der Zeit 0 entlang des Jahrgangs integrierbar sind (Überlegung, das ist Aussage 2). Konkret in Lean geprüft: Gleichgewichte beginnen in sich selbst, und Verläufe ohne Infizierte mit beliebig springendem Anteil Immuner beginnen im passenden Anfang.
+   - *Nicht zu eng:* Jeder Verlauf hat einen solchen Grenzwert, weil die Raten nahe der Zeit 0 entlang des Jahrgangs integrierbar sind (Überlegung, das ist Aussage 2). Konkret in Lean geprüft: Gleichgewichte beginnen in sich selbst, und Verläufe ohne Infizierte, deren Anteil Immuner im Alter springt, beginnen im passenden Anfang.
    - *Nicht zu weit:* Ein Verlauf beginnt in höchstens einem Anfang. Aus dem Grenzwert entlang der Jahrgänge folgt auch u(0) = u₀ im Sinn der Arbeit, also in L¹ (Überlegung).
 
 5. **In welchem Sinn „genau ein“?** Überall, nicht nur fast überall: zu jeder Zeit t > 0 und in jedem Alter von 0 bis ω. Außerhalb davon dürfen die Funktionen beliebig sein, das ist ohne Bedeutung. Möglich ist die starke Fassung, weil auch der Anfang in jedem Alter unter ω festliegt. Weichen Anfänge nur auf einer Nullmenge ab, gilt „fast jedes Alter“ (Aussage 3), und mehr geht dort nicht (`null_set_visible`).
@@ -62,7 +62,7 @@ Die Aussage baut ohne Fehler und Warnung (Lean 4.37.1, lokal). `code/PrueferChec
 | `point_start` | Infizierte in einem einzigen Alter: zulässig, aber ∫ I₀ = 0 |
 | `start_unique` | Ein Verlauf beginnt in höchstens einem Anfang (der zweite Teil von Aussage 2) |
 | `equilibrium_starts` | Ein Gleichgewicht ist ein zulässiger Anfang, und der konstante Verlauf beginnt dort |
-| `family`, `family_starts` | Verläufe ohne Infizierte mit beliebigem messbarem Anteil Immuner, auch mit Sprüngen, beginnen im passenden Anfang |
+| `family`, `family_starts` | Bei konstantem δ und ohne Infizierte: Verläufe mit messbarem Anteil Immuner (im Alter 0 gleich 0), auch mit Sprüngen, beginnen im passenden Anfang |
 | `null_set_visible` | Zwei Anfänge, die sich nur im Alter 5 unterscheiden: Die Verläufe unterscheiden sich zur Zeit 1 im Alter 6 |
 | `infected_later` | Aus ∫ I₀ > 0 folgt ∫ I(t,·) > 0 zu einer Zeit t > 0 |
 | `settling_of_existence` | Aussage 4 folgt aus Aussage 1 und dem bewiesenen `convergence` |
