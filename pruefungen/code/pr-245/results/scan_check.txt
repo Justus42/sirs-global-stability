@@ -1,0 +1,18 @@
+False 0.1 endemic 166
+False 0.1 unstable 31
+False 0.25 endemic 172
+False 0.25 unstable 12
+False 0.5 endemic 185
+False 0.5 unstable 9
+False 1 endemic 213
+False 1 unstable 11
+True 0.1 endemic 166
+True 0.1 unstable 94
+True 0.25 endemic 172
+True 0.25 unstable 46
+True 0.5 endemic 185
+True 0.5 unstable 27
+True 1 endemic 213
+True 1 unstable 25
+fewer infected with cv .1: ratio median 0.7731817984002427 below 1/2: 38 of 166 max 0.9967256170743437
+largest difference in infected %: 0.00042712447683435073 | ambiguous counts: 0 | disagreements: 0

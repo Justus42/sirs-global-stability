@@ -1,0 +1,6 @@
+ifr  all-or-nothing  comparisons 1800: S_fixed > S_V in 0, worst relative excess 1.34e-06  | S_fixed rising in F: 0 
+any  gradual         comparisons 1800: S_fixed > S_V in 0, worst relative excess 1.04e-06  | S_fixed rising in F: 0 
+ifr  gradual         comparisons 600: S_fixed > S_V in 0, worst relative excess 7.31e-07  | S_fixed rising in F: 0 
+condition dropped (positive control):
+dfr  all-or-nothing  comparisons 1800: S_fixed > S_V in 480, worst relative excess 1.18e+00 (162.74168222183124, 0.016032409194470746, np.float64(1.2000251154018962), np.float64(0.05493634275790819), np.float64(0.02519604073011168)) | S_fixed rising in F: 0 
+any  all-or-nothing  comparisons 1800: S_fixed > S_V in 326, worst relative excess 1.23e+00 (10.804685479425233, 0.04916659219374773, np.float64(0.5028827000349895), np.float64(0.22868316143146372), np.float64(0.10267871838309273)) | S_fixed rising in F: 0 

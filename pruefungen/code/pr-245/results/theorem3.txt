@@ -1,0 +1,20 @@
+systems: 40 | unstable equilibria: {30: 10, 100: 17, 300: 21, 1000: 26, 3000: 27}
+T=30: 8 predicted zeros with q0 in (.05,.95), median distance*M 0.781, times w0 M 7.43, right of the axis 2; with q0 in [.4,.6]: 4, right 1
+T=100: 14 predicted zeros with q0 in (.05,.95), median distance*M 0.422, times w0 M 9.26, right of the axis 10; with q0 in [.4,.6]: 3, right 3
+T=300: 24 predicted zeros with q0 in (.05,.95), median distance*M 0.437, times w0 M 12.36, right of the axis 22; with q0 in [.4,.6]: 4, right 4
+T=1000: 44 predicted zeros with q0 in (.05,.95), median distance*M 0.206, times w0 M 16.21, right of the axis 40; with q0 in [.4,.6]: 5, right 5
+T=3000: 77 predicted zeros with q0 in (.05,.95), median distance*M 0.163, times w0 M 15.56, right of the axis 74; with q0 in [.4,.6]: 14, right 14
+still stable at the largest T (gradual, R0, R0*S0, M/T, F*T, Q_M, E_M, zeros):
+   False 34.72 3.672 0.2064 39.12 0.03294 0.7858 [0, 0, 0, 0, 0]
+   False 8.91 5.14 2.284 7.792 0.008266 0.04789 [0, 0, 0, 0, 0]
+   True 2.843 1.989 3.237 3.209 0.0006779 0.0006985 [0, 0, 0, 0, 0]
+   True 6.27 2.163 0.9454 16.07 0.003496 0.005303 [0, 0, 0, 0, 0]
+   True 132.3 5.111 0.5 609.4 1.032e-06 7.725e-06 [0, 0, 0, 0, 0]
+   True 8.432 6.082 3.577 20.24 2.065e-23 2.078e-23 [0, 0, 0, 0, 0]
+   False 9.099 6.522 3.523 8.064 0.001529 0.006399 [0, 0, 0, 0, 0]
+   True 6.502 5.082 4.581 7.542 1.867e-12 1.867e-12 [0, 0, 0, 0, 0]
+   True 42.05 6.743 0.8452 132.7 7.054e-09 1.542e-08 [0, 0, 0, 0, 0]
+   True 34.44 4.956 0.6838 144.2 2.775e-07 6.924e-07 [0, 0, 0, 0, 0]
+   False 116.8 6.732 0.5064 52.41 0.02229 0.784 [0, 0, 0, 0, 0]
+   True 3.177 2.09 2.804 4.218 0.000397 0.0004171 [0, 0, 0, 0, 0]
+   True 20.5 3.524 0.5483 98.88 3.618e-05 8.986e-05 [0, 0, 0, 0, 0]
