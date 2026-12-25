@@ -1,0 +1,18 @@
+MALARIA MODEL (Djaoue et al. 2026), ages 0..infinity, mu = 0.01
+-- no transmission after age 6.6: R = kappa V F'(0)/mu_v = 1.3219202, R0 of the paper (square root) = 1.1497479
+   signs of G at ['0.01', '1', '10', '1000'] : ['+', '-', '+', '-']
+   equilibrium J = 0.523474041828
+   equilibrium J = 2.32181269180
+   equilibrium J = 23.2909041088
+-- last stage continues forever: R = kappa V F'(0)/mu_v = 1.3225107, R0 of the paper (square root) = 1.1500046
+   signs of G at ['0.01', '1', '10', '1000'] : ['+', '-', '+', '-']
+   equilibrium J = 0.525223481162
+   equilibrium J = 2.31276575774
+   equilibrium J = 23.3233659481
+
+MODEL WITHOUT MOSQUITOES (Okuwa, Inaba, Kuniya 2019), J = kappa int h i N da
+maximal age 7; on (6.6, 7) any mu with infinite integral, h = 1e-5, so the tail adds at most 4e-6
+Phi(0+) (without tail) = 0.0042459054
+kappa = 305: R0 = 1.2950 (tail adds < 2e-05), signs: ['+', '-', '+', '-']
+kappa = 310: R0 = 1.3162 (tail adds < 2e-05), signs: ['+', '-', '+', '-']
+kappa = 320: R0 = 1.3587 (tail adds < 3e-05), signs: ['+', '-', '+', '-']
