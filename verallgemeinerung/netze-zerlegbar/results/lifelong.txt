@@ -1,0 +1,2 @@
+156 runs: largest distance to the prediction in cities with waning immunity 4.7e-07, largest y left in cities without 1.6e-07; 4 runs needed more than the usual time
+runs in which the spark had to come through other cities: 12

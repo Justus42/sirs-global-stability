@@ -1,0 +1,5 @@
+infected at the start: B    limit of y in percent (A, B, C): [0. 0. 0.]  simulation differs by 2e-15
+infected at the start: A    limit of y in percent (A, B, C): [4.55 2.55 0.  ]  simulation differs by 1e-13
+infected at the start: C    limit of y in percent (A, B, C): [0.   1.96 3.03]  simulation differs by 2e-13
+infected at the start: AC   limit of y in percent (A, B, C): [4.55 3.43 3.03]  simulation differs by 2e-13
+infected at the start: ABC  limit of y in percent (A, B, C): [4.55 3.43 3.03]  simulation differs by 2e-13

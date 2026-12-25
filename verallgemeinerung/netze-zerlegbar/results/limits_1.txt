@@ -1,0 +1,4 @@
+60 networks, 240 runs: largest distance to the predicted limit 7.4e-08, more than 1e-6 in 0 runs (1 runs needed ten times the usual time)
+runs with infection in the end in some cities but not in all: 161; networks by number of different limits seen (by size): {1: 21, 2: 26, 3: 13}
+control, wrong rule 'only parts infected at the start': 36 of 240 runs differ
+control, wrong rule 'no inflow': 85 of 240 runs differ
