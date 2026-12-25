@@ -1,0 +1,2 @@
+section 4: 2000 states (501 with SB < 0), largest relative deviation of U' 5.7e-25
+control, weight of G(R) wrong by 1 %: noticed in 1999 of 2000 states

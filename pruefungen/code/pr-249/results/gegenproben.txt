@@ -1,0 +1,20 @@
+ok     unchanged copy, rebuilt: passes  
+ok     region without the bound on surplus₂: fails  SIRS/LateWaning/LyapunovV.lean:113:38: error: linarith failed to find a contradiction
+ok     early_quad without d <= e: fails  SIRS/LateWaning/City.lean:200:33: error: Application type mismatch: The argument
+ok     Box: drift condition only <= γ X: fails  SIRS/LateWaning/Box.lean:72:27: error: Application type mismatch: The argument
+ok     earlyRate_lt with weight 1/(c+d) instead of e/(c+d): fails  SIRS/LateWaning/City.lean:391:46: error: unsolved goals
+ok     Box: h < k not required: fails  SIRS/LateWaning/Box.lean:72:19: error: Application type mismatch: The argument
+ok     Main: weights c i = 1: fails  SIRS/LateWaning/Main.lean:46:40: error: unsolved goals
+ok     singleLoss_nonneg without the sum 1: fails  SIRS/LateWaning/City.lean:43:29: error: linarith failed to find a contradiction
+ok     Main: extinction up to R0 <= 2: fails  SIRS/LateWaning/Main.lean:123:75: error: Type mismatch
+ok     earlyV_pos without R > 0: fails  SIRS/LateWaning/City.lean:295:45: error: Application type mismatch: The argument
+ok     wrong derivative in earlyRate: fails  SIRS/LateWaning/City.lean:264:55: error: unsolved goals
+ok     statement with δ₂ ≥ 0: fails  error: SIRS/LateWaning/Reduction.lean:37:50: Application type mismatch: The argument
+ok     statement with threshold 2: fails  error: SIRS/LateWaning/Reduction.lean:50:2: Type mismatch
+ok     statement for all starts, also without infection: fails  error: SIRS/LateWaning/Main.lean:303:61: Type mismatch
+ok     gap: source check: fails  error: REJECTED SIRS/LateWaning/Main.lean:303: `sorry`: gap in a proof
+ok     gap: compiles: passes  
+ok     gap: axiom audit: fails  error: FORBIDDEN AXIOM: SIRS.LateWaning.thresholdTheorem depends on sorryAx
+ok     ax: source check: passes  error: 
+ok     ax: compiles: passes  
+ok     ax: axiom audit: fails  error: FORBIDDEN AXIOM: SIRS.LateWaning.thresholdTheorem depends on SIRS.LateWaning.gap

@@ -1,0 +1,6 @@
+A: 3000 equilibria, R0>1, largest real part -0.0018533458886716234 largest residual 2.5777990853015353e-15
+B: R0>1 : 150 runs, largest final distance 7.771575050163904e-12 most negative fraction -1.1102230246251565e-16
+C: R0<=1 : 150 runs, largest final distance 4.558075271587731e-31 most negative fraction -1.249000902703301e-16
+D: R0=1, largest distance at t=1e3, 1e5 [1.42032865e-03 1.95492901e-05]
+E: delta1=0 in some cities, eps>0: largest final distance to equilibrium 2.380873276308648e-13
+F: delta2=0 in city 0, R0>1: largest y_0 at t=1e6 1.2432293844041778e-21
