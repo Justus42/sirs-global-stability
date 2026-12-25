@@ -1,0 +1,17 @@
+g = 2w, b early, h late window, w = 0.05             R0 1.0200  Phi falls True  J>0 for all t>0.00  M first 3.62e+00 last 4.68e-02  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 0.05             R0 3.0000  Phi falls True  J>0 for all t>0.00  M first 5.73e+00 last 2.22e-16  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 0.05             R0 30.0000  Phi falls True  J>0 for all t>0.00  M first 3.50e+00 last 4.44e-16  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 1.0              R0 1.0200  Phi falls True  J>0 for all t>0.00  M first 3.31e+00 last 1.64e-02  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 1.0              R0 3.0000  Phi falls True  J>0 for all t>0.00  M first 5.37e+00 last 0.00e+00  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 1.0              R0 30.0000  Phi falls True  J>0 for all t>0.00  M first 3.08e+00 last 2.22e-16  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 10.0             R0 1.0200  Phi falls True  J>0 for all t>0.00  M first 3.23e+00 last 9.85e-04  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 10.0             R0 3.0000  Phi falls True  J>0 for all t>0.00  M first 2.40e+00 last 8.88e-16  largest rise of M 0.0e+00
+g = 2w, b early, h late window, w = 10.0             R0 30.0000  Phi falls True  J>0 for all t>0.00  M first 7.20e-01 last 2.22e-16  largest rise of M 0.0e+00
+w = g = 0 until 0.4, then w = 30, g = 60             R0 8.0000  Phi falls True  J>0 for all t>0.00  M first 2.66e-13 last 2.22e-16  largest rise of M 0.0e+00
+three windows of b, w = 20, g = 40                   R0 10.0000  Phi falls True  J>0 for all t>0.00  M first 1.53e-11 last 1.33e-15  largest rise of M 0.0e+00
+same, start with 95 % infected or immune             R0 10.0000  Phi falls True  J>0 for all t>0.00  M first 4.14e-10 last 1.33e-15  largest rise of M 0.0e+00
+start: only ages .90-.92 infected; b (0,.1), h (.9,1) R0 5.0000  Phi falls True  J>0 for all t>3.21  M first 6.21e+00 last 2.22e-16  largest rise of M 0.0e+00
+R0 = 1, T = 40                                       R0 1.0000  no J*;  J at T/2 3.72e-03, at T 3.35e-03
+R0 = 1, T = 160                                      R0 1.0000  no J*;  J at T/2 2.79e-03, at T 2.10e-03
+R0 = 0.9                                             R0 0.9000  no J*;  J at T/2 7.64e-07, at T 1.52e-10
+CONTROL g = 100 w: Phi rises by 1.3e-02, equilibria J near [ 1.72  7.28 40.42], two starts end at J = 1.745 and 41.481

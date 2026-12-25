@@ -1,0 +1,15 @@
+A g/w=10: Phi(3)/Phi(1/4) = [1.01318642623416 +/- 3.29e-15]  rises: True
+   three roots of Phi = level, J in ['0.12439771', '0.79800740', '7.8222379']  R0 = Phi(0+)/level = 1.3672373
+B g/w=4: Phi(1)/Phi(1/2) = [1.00001215027400 +/- 1.86e-15]  rises: True
+   three roots of Phi = level, J in ['0.21108425', '0.54559077', '1.0768276']  R0 = Phi(0+)/level = 1.0080825
+C g/w=100: Phi(20)/Phi(5) = [1.01325012058845 +/- 8.55e-16]  rises: True
+   three roots of Phi = level, J in ['1.8168211', '8.4902364', '46.176034']  R0 = Phi(0+)/level = 9.6437403
+D disease deaths: Phi(4)/Phi(1) = [3.21495282952688 +/- 9.32e-16]  rises: True
+   three roots of Phi = level, J in ['0.27107220', '2.3321987', '136.85738']  R0 = Phi(0+)/level = 13.343049
+own examples, w = 1, g = c, J = 1:
+  c = 21/10, pause 90: Phi'(1)/Phi(1) = [6.34579e-41 +/- 6.70e-48]  positive: True  negative: False
+  c = 201/100, pause 1200: Phi'(1)/Phi(1) = [5.93769e-523 +/- 2.22e-529]  positive: True  negative: False
+  c = 2, pause 90: Phi'(1)/Phi(1) = [-4.13764e-39 +/- 1.83e-45]  positive: False  negative: True
+  c = 2, pause 1200: Phi'(1)/Phi(1) = [-3.54631e-521 +/- 4.76e-528]  positive: False  negative: True
+  c = 19/10, pause 90: Phi'(1)/Phi(1) = [-3.09969e-35 +/- 4.64e-41]  positive: False  negative: True
+D with mosquitoes, V = 1000: signs of Phi(J)(V-J) - mu_v/kappa at 0+, 1, 4, V-: ['+', '-', '+', '-']
