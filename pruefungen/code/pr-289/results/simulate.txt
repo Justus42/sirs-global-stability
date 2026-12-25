@@ -1,0 +1,29 @@
+R0 = 14.5367
+equilibrium levels: [0.02882, 0.32191, 3.82545]
+sign changes of G(J)-J on (0,5]: 3
+control: start at the equilibrium 0.02882, level after 70 years 0.02882, largest drift 7.6e-06
+control: start at the equilibrium 3.82545, level after 70 years 3.82548, largest drift 2.2e-04
+low, fewer infected, now immune: level in [0.0252, 0.0288], inside window True, at the end 0.02882
+low, fewer infected, now susceptible: level in [0.0252, 0.0288], inside window True, at the end 0.02882
+low, more infected: level in [0.0288, 0.0325], inside window True, at the end 0.02882
+low, more infected, from the immune: level in [0.0288, 0.0326], inside window True, at the end 0.02882
+low, random 0: level in [0.0286, 0.0292], inside window True, at the end 0.02882
+low, random 1: level in [0.0287, 0.0290], inside window True, at the end 0.02882
+low, random 2: level in [0.0288, 0.0293], inside window True, at the end 0.02882
+low, random 3: level in [0.0288, 0.0295], inside window True, at the end 0.02882
+high, fewer infected, now immune: level in [3.2221, 3.8254], inside window True, at the end 3.82545
+high, fewer infected, now susceptible: level in [3.2535, 3.8254], inside window True, at the end 3.82545
+high, more infected: level in [3.7713, 4.0041], inside window True, at the end 3.82545
+high, more infected, from the immune: level in [3.8174, 4.0041], inside window True, at the end 3.82545
+high, random 0: level in [3.7788, 3.8315], inside window True, at the end 3.82545
+high, random 1: level in [3.7505, 3.8409], inside window True, at the end 3.82545
+high, random 2: level in [3.7438, 3.8305], inside window True, at the end 3.82545
+high, random 3: level in [3.7120, 3.8274], inside window True, at the end 3.82545
+control, low with deviation 0.3, fewer infected, now immune: level at the end 0.02882
+control, low with deviation 0.3, fewer infected, now susceptible: level at the end 0.02882
+control, low with deviation 0.3, more infected: level at the end 3.82545
+control, low with deviation 0.3, more infected, from the immune: level at the end 3.82545
+control, high with deviation 0.95, fewer infected, now immune: level at the end 0.02882
+control, high with deviation 0.95, fewer infected, now susceptible: level at the end 0.02882
+control, high with deviation 0.95, more infected: level at the end 3.82545
+control, high with deviation 0.95, more infected, from the immune: level at the end 3.82545

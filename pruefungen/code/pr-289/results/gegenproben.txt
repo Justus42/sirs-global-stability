@@ -1,0 +1,18 @@
+unchanged: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow ok; LevelsMain ok;
+stable-from-time-zero: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow ok; LevelsMain FAILS: LevelsMain.lean:516:32: error: Application type mismatch: The argument
+gap: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow ok; LevelsMain ok;
+unchanged: audit exit 0
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.middle_level depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.window_main depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.exists_equilibrium depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.two_levels depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.low_window depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Life.int_six depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.high_window depends on sorryAx
+level-in-window-at-one-time: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow ok; LevelsMain FAILS: LevelsMain.lean:541:12: error: Function expected at
+near-low-one-in-1000: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow FAILS: LevelsWindow.lean:47:35: error: unsolved goals
+near-high-one-in-6: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow FAILS: LevelsWindow.lean:109:28: error: unsolved goals
+no-loss-of-immunity: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates FAILS: LevelsRates.lean:306:56: error: Type mismatch
+R0-above-14.54: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates FAILS: LevelsRates.lean:567:27: error: unsolved goals
+middle-level-below-a-fifth: LevelsStatement ok; LevelsChain ok; LevelsCohort ok; LevelsRates ok; LevelsWindow ok; LevelsMain FAILS: LevelsMain.lean:558:13: error: Type mismatch

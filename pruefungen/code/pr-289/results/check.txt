@@ -1,0 +1,5 @@
+'SIRS.AgeStructure.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.middle_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer289.plain_two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer289.summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer289.no_common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
