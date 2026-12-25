@@ -384,7 +384,7 @@ theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
       (k5 _ (Rates.solves_iff.1 h) h0 ((Rates.infectious_iff h0).1 hI))⟩
 
 theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 1 < r.R0 ∧
-    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0) ∧
+    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0 ∧ 0 < r.δI i ∧ r.δA i = r.δI i) ∧
     (∀ i, r.Covered i ∨ (0 < r.γ i ∧ 0 < r.ν i ∧ 0 < r.mR i)) ∧
     ∃ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R ∧ r.Admissible (S 0) (A 0) (I 0) (R 0) ∧
       r.Infectious (A 0) (I 0) ∧ ∀ Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ,
@@ -394,7 +394,7 @@ theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 
   have ha : r.Admissible (u 0).x (u 0).a (u 0).y (u 0).z := h0
   refine ⟨n, r, ⟨hP.WA_nonneg, hP.WI_nonneg, hP.irreducible, hP.α_pos, hP.κ_nonneg, hP.γ_nonneg, hP.δ_nonneg,
     hP.ν_nonneg, hP.μ_nonneg, hP.p_nonneg, hP.p_le_one, hP.dA_nonneg, hP.dY_nonneg, hP.dZ_nonneg, hP.γμ_pos,
-    hP.δμ_pos, hP.closed⟩, hR, fun i => ⟨(hr i).2.1, (hr i).2.2.1, (hr i).2.2.2.1⟩,
+    hP.δμ_pos, hP.closed⟩, hR, fun i => ⟨(hr i).2.1, (hr i).2.2.1, (hr i).2.2.2.1, (hr i).2.2.2.2⟩,
     fun i => (hk i).elim Or.inr fun h => Or.inl (Or.inr (Or.inl h.1)), fun t => (u t).x, fun t => (u t).a,
     fun t => (u t).y, fun t => (u t).z, Rates.solves_iff.2 hu, ha, (Rates.infectious_iff ha).2 hI, ?_⟩
   rintro Sₑ Aₑ Iₑ Rₑ ⟨h1, h2, h3, h4⟩

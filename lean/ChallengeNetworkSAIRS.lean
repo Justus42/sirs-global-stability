@@ -291,10 +291,11 @@ theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
 
 /-- **The condition cannot simply be dropped.** There is a network with `1 < R0` and a solution, starting with somebody
 who can still infect others, that converges to no state at all. In every city that is not `Covered`, immunity fades, the
-susceptible are vaccinated and the immune, but not the infected, die from additional causes. The statement
-does not say how many starts behave in this way. The network behind it has 400 cities and rates that no disease has. -/
+susceptible are vaccinated and the immune, but not the infected, die from additional causes. In every city people recover
+equally fast from both stages, so the first inequality in `Covered` holds. The statement does not say how many starts
+behave in this way. The network behind it has 400 cities and rates that no disease has. -/
 theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 1 < r.R0 ∧
-    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0) ∧
+    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0 ∧ 0 < r.δI i ∧ r.δA i = r.δI i) ∧
     (∀ i, r.Covered i ∨ (0 < r.γ i ∧ 0 < r.ν i ∧ 0 < r.mR i)) ∧
     ∃ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R ∧ r.Admissible (S 0) (A 0) (I 0) (R 0) ∧
       r.Infectious (A 0) (I 0) ∧ ∀ Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ,

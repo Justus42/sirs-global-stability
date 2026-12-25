@@ -5,25 +5,25 @@ version: "v0.4"
 project:
   name: "Epidemic threshold and global stability in a multi-group SAIRS model with vaccination, waning immunity and disease-induced deaths"
   description: |-
-    An infection with two infectious stages spreads between cities. People may be vaccinated, immunity may fade, and the disease may kill, also among the immune. Does the epidemic settle, or can it swing forever? We prove in Lean 4 that in this model it settles, under the conditions below, if the immune have no higher additional death rate than the infected. If they have, it can fail to settle.
+    An infection with two stages spreads between cities. People may be vaccinated, immunity may fade, and the disease may kill, also among the immune. Does it settle or swing forever? We prove in Lean 4 that in this model it settles under the conditions below. The main one: the immune have no higher additional death rate than the infected. Without this condition it can fail to settle.
 
-    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of the newborn and additional deaths in both infectious stages and among the immune. Rates are constant and may differ between cities. Infection depends on the number of infected people, not their share. We assume that people enter the second stage and leave it, by recovery or natural death; that in every city immunity fades or some newborn are not vaccinated; that cities without births have no deaths; and that infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of the newborn and additional deaths in both infectious stages and among the immune (recovered and vaccinated alike). Rates are constant and may differ between cities. Infection depends on the number of infected, not their share. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborn are not vaccinated; cities without births have no deaths; and infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
 
     If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:
     (A) no additional deaths;
-    (B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average at least as long as the second;
+    (B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average at least as long as the second (weaker inequalities suffice);
     (C) lifelong immunity.
     (D) means: the additional death rate of the immune is at most that of each infectious stage.
 
-    If R0 <= 1, there is none, and the infection-free state is stable and attracts every solution, if every city satisfies (C) or (D) or does not vaccinate the susceptible.
+    If R0 <= 1, there is no equilibrium with infection. The infection-free state is stable and attracts every solution if every city satisfies (C) or (D) or does not vaccinate the susceptible.
 
-    (D) cannot simply be dropped: in some network with R0 > 1, where only the immune have additional deaths, a solution with infection never converges. (The rates in our example are unrealistic.) Other cases are not proved here; if (D) holds in every city, we know of no counterexample.
+    (D) cannot simply be dropped from (B): in some network with R0 > 1, where only the immune have additional deaths, a solution with infection never converges (our example has unrealistic rates). Other cases are not proved here; if (D) holds in every city, we know of no counterexample.
 
-    Without additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for the rates allowed here, and a case it leaves open.
+    Without additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for the rates allowed here (its printed R0 differs in one index), and a case it leaves open.
 
-    Others published related Lean proofs before us (11-18 December 2026), on one city, a malaria model with deaths, and a multi-group SIR model. We neither checked nor used them. Our result contains their statements wholly or partly; names, links and older, possibly overlapping papers are in the metadata. Limited searches up to 25 December 2026 found no proof of the full result.
+    Others published related Lean proofs before us (11-18 December 2026). We neither checked nor used them. Our result contains most of their statements, wholly or partly; details and older, possibly overlapping papers: see metadata. Limited searches up to 25 December 2026 found no proof of the full result.
 
-    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry. No mathematician has checked them.
+    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry. No mathematician has checked them or this text.
   authors:
     - name: "Justus Jeserigk"
       github: "Justus42"
@@ -208,7 +208,7 @@ automation:
 
 fidelity:
   divergences: >-
-    Rates use the symbols of the source, but alpha, deltaA, deltaI and gamma may differ between cities; the source keeps them equal. Added are the death rates mA, mI, mR and the vaccinated fraction p of the newborn. S, A, I, R are numbers in units of the size that the city has without additional deaths, not fractions; a city without births has no deaths and size 1; without additional deaths and with starts of size 1 they are the fractions of the source. Only betaA + betaI
+    Rates use the symbols of the source, but alpha, deltaA, deltaI and gamma may differ between cities; the source keeps them equal. Added are the additional death rates mA, mI, mR (mR for the recovered and the vaccinated alike) and the vaccinated fraction p of the newborn. S, A, I, R are numbers in units of the size that the city has without additional deaths, not fractions; a city without births has no deaths and size 1; without additional deaths and with starts of size 1 they are the fractions of the source. Only betaA + betaI
     has to be irreducible; the source asks this of both matrices and positive diagonals. Here gamma + mu (1 - p) > 0 is required, so lifelong immunity needs births of people who are not vaccinated at birth.
     R0 is the spectral radius of the next-generation matrix, see the remark on the printed formula under sources. Convergence is stated for all starts with
     somebody who can still infect others, the other starts are treated separately, and stability is stated in epsilon-delta form for admissible starts. For R0 > 1 the source starts in the interior.
@@ -231,8 +231,9 @@ review:
     copied the two statements of other authors on networks from their originals again and derived them. Errors in the texts were found and corrected.
     It did not review the main proof in the library, the proofs of others or the simulations.
     Counterexample, 24 December 2026 (pruefungen/pr-232.md, in German), by a session that took no part in writing it: the library theorem behind not_every_solution_converges was built from a clean clone, its new files were re-checked with leanchecker, and its statement was written out without the definitions of the author and derived. No error was found in the statement or the proof in Lean. The estimates in the middle of the proof were only skimmed.
-    Weaker condition on the deaths of the immune, 25 December 2026 (in German): one session that took no part in writing them checked the changed definition Covered and the changed statement extinction, not their proof, and found no error in them. A model run by Antigravity (pruefungen/gegenlesen-antigravity-umrechnung.md) derived by hand and by computation
-    the change of variables that removes the additional deaths of the immune, and compared the two changed conditions. It found gaps in the wording of the written proof, but no error in the change of variables. It did not check the Lean proof.
+    Weaker condition on the deaths of the immune, 25 December 2026 (in German): one session that took no part in writing them (pruefungen/pr-252-aussage/BERICHT.md) checked the changed definition Covered and the changed statement extinction, not their proof, and found no error in them. A model run by Antigravity (pruefungen/gegenlesen-antigravity-umrechnung.md) derived by hand and by computation
+    the change of variables that removes the additional deaths of the immune, and compared the two changed conditions. The report does not name the model. It found small gaps in the reasoning and the wording of the written proof, but no error in the change of variables. It did not check the Lean proof.
+    The reviews listed above that are dated 24 December 2026 and the readings below cover the version before this change.
     Gemini, 24 December 2026: comments on the title and the abstract of this version before the fourth theorem was added, not on the Lean files or the proofs. It asked for clearer wording on the units, on cities without births, on what is
     unproved for R0 <= 1, on which contained results are derived in Lean, and on what no mathematician has checked. The abstract was changed after that, and Gemini has not read the changed wording.
     ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version before the fourth theorem was added, and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
@@ -261,6 +262,6 @@ alignment:
       lean: NetworkSAIRS.not_every_solution_converges
       module: ChallengeNetworkSAIRS
       status: proved
-      note: "A network with R0 > 1 and a solution with infection that converges to no state. The statement does not name the rates; the network behind it has 400 cities and rates that no disease has. It uses an approximate wave of a simpler limit model, with error bounds checked by Lean, that is also behind SIRS.not_every_solution_settles in lean/Challenge.lean."
+      note: "A network with R0 > 1 and a solution with infection that converges to no state. No infected person dies from additional causes there, and deltaA = deltaI > 0 in every city, so the first inequality of the condition holds everywhere. The statement does not name the rates; the network behind it has 400 cities and rates that no disease has. It uses an approximate wave of a simpler limit model, with error bounds checked by Lean, that is also behind SIRS.not_every_solution_settles in lean/Challenge.lean."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

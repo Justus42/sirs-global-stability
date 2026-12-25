@@ -51,7 +51,7 @@ So, where the susceptible are vaccinated and immunity fades, the immune must hav
 
 **What is not proved here.** Only cities in which people die from additional causes and immunity fades. There, stability and convergence for *R₀ > 1* are not proved in three cases:
 nobody recovers from the second stage; the susceptible are vaccinated and the immune have a higher additional death rate than the infected of one of the two stages; the susceptible are vaccinated and both inequalities fail (then the first stage and immunity are
-both shorter on average than the second stage). In the second case not every solution need converge: `not_every_solution_converges` proves that there is a network with *R₀ > 1* in which some solution with infection converges to no state at all. In every city there that does not satisfy the condition, immunity fades, the susceptible are vaccinated and the immune, but not the infected, die from additional causes. So the comparison of the death rates cannot simply be dropped. The proof covers only networks in which the infected have no additional deaths. What happens if the infected die from additional causes too, but the immune at a higher rate, is not proved. The network behind it has 400 cities and rates that no disease has, and the theorem does not say how many starts behave in this way. If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. For *R₀ ≤ 1* only the case named above is missing.
+both shorter on average than the second stage). In the second case not every solution need converge: `not_every_solution_converges` proves that there is a network with *R₀ > 1* in which some solution with infection converges to no state at all. In every city there that does not satisfy the condition, immunity fades, the susceptible are vaccinated and the immune, but not the infected, die from additional causes. People recover equally fast from both stages there, so the first inequality holds in every city. So the comparison of the death rates cannot simply be dropped. The proof covers only networks in which the infected have no additional deaths. What happens if the infected die from additional causes too, but the immune at a higher rate, is not proved. The network behind it has 400 cities and rates that no disease has, and the theorem does not say how many starts behave in this way. If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. For *R₀ ≤ 1* only the case named above is missing.
 
 **What this means in the model.** If every city satisfies the condition, every solution converges to an equilibrium, so waves that do not die down cannot occur. With constant rates, fading immunity, vaccination, infections between
 cities and, under the condition, deaths cannot by themselves keep waves going forever. Waves that do not die down need something outside this model, its assumptions or the condition. Candidates
@@ -145,8 +145,8 @@ these gains cancel in the sum. Which part a city needs depends on its rates, and
 about a city is written in one definition, `City.Good` in `Interface.lean`: whoever proves it for further rates extends the theorem.
 
 Vaccination of the newborn is removed by a change of variables. So are the additional deaths of the immune, if their rate is at most that of the infected of each stage: counting the immune in
-another unit turns the city into one with the same equations in which the immune have no additional deaths and all rates are still nonnegative. The first proof on paper is in
-`verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, Section 3 (in German).
+another unit turns the city into one with equations of the same form and other nonnegative rates, among them a higher natural death rate and no additional deaths of the immune. The proof is described in
+[BEWEIS.md](../verallgemeinerung/todesfaelle-lockern-lean/BEWEIS.md); an earlier version on paper, which distributes the rates differently, is in [SATZ.md](../verallgemeinerung/todesfaelle-netz-luecken/SATZ.md), Section 3 (both in German).
 
 The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts together. A detailed account in German is in
 `verallgemeinerung/netzsatz-todesfaelle-lean/BEWEIS.md`.
@@ -181,6 +181,10 @@ The main work was done by an AI model.
 - **Three further sessions of Claude Opus 5.6**, which took no part in the writing: one reviewed the main theorem in the library
   ([report](../pruefungen/pr-196.md), in German), one the network in which a solution never converges ([report](../pruefungen/pr-232.md), in German), the third the statements of this entry, their translation to the library, the comparison files and these texts
   ([report](../pruefungen/netzsatz-eintrag-fassung-2.md), in German).
+- **A further session of Claude Opus 5.6**, which took no part in the writing: a check of the weaker condition on the deaths of the immune, as a statement, not of its proof
+  ([report](../pruefungen/pr-252-aussage/BERICHT.md), in German).
+- **A model run by Antigravity** (the report does not name it): a derivation by hand and by computation of the change of variables behind this condition, not of the Lean proof
+  ([report](../pruefungen/gegenlesen-antigravity-umrechnung.md), in German).
 - **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths, both before the fourth theorem was added. The wording was changed after that. It read nothing else.
 - **ChatGPT (Dot)** (OpenAI, model version not verified): for this version, before the fourth theorem was added, a reading of the title and the abstract, compared with the statement of the main theorem in the library, without running Lean. For the earlier version without deaths, a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
@@ -188,6 +192,7 @@ The main work was done by an AI model.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
   from him.
 
+The readings by Gemini and ChatGPT and the first three reviews are older than the weaker condition on the deaths of the immune and the present short abstract.
 No model of another family has checked the proofs in full.
 
 ## References
