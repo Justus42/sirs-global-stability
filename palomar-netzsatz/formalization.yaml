@@ -7,11 +7,11 @@ project:
   description: |-
     An infection with two infectious stages spreads between cities. People may be vaccinated, immunity may fade, and additional deaths may occur, even among the immune. Does it settle or swing forever? We prove in Lean 4 that this model settles under the conditions below. The main one: the immune have no higher additional death rate than the infected. Without it, settling can fail.
 
-    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered and vaccinated alike). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are not vaccinated; cities without births have no deaths at all; and infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths at all; and infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
 
     If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:
     (A) no additional deaths;
-    (B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average at least as long as the second (weaker inequalities suffice);
+    (B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average (deaths included) at least as long as the second (weaker inequalities suffice);
     (C) lifelong immunity.
     (D) means: the additional death rate of the immune is at most that of each stage.
 
@@ -105,7 +105,7 @@ sources:
     type: paper
     location: "Nonlinear Analysis: Real World Applications 36 (2017), 20-43; and Global asymptotic stability for the SEIRS models with varying total population size, by the same authors, Mathematical Biosciences 296 (2018), 17-25, doi:10.1016/j.mbs.2017.11.010"
     relationship: background
-    note: "One population, first stage not infectious, no vaccination. Of the paper of 2017 we know the abstract; ChatGPT (Dot) read parts of a full-text copy for another review and reports that its Theorem 3.3 covers such a model under the hypotheses stated there. Of the paper of 2018 we know only the abstract. It claims global stability of the equilibrium with infection, if it is unique, with deaths from the disease and without restrictions on the loss of immunity and the death rate. We do not know whether births are constant and infection depends on numbers, as here, or on fractions. If they are as here, the statements here may overlap with it for one city without vaccination, and it may go further."
+    note: "One population, first stage not infectious, no vaccination. Of the paper of 2017 we know the abstract; ChatGPT (Dot) read parts of a full-text copy for another review and reports that its Theorem 3.3 covers such a model under the hypotheses stated there. Of the paper of 2018 we know only the abstract. It claims global stability of the equilibrium with infection, if it is unique, with deaths from the disease and without restrictions on the loss of immunity and the death rate. We do not know whether births are constant and infection depends on numbers, as here, or on fractions. ChatGPT (Dot) reports a search excerpt according to which births there are proportional to the population, so not as here; we could not confirm this. If they are as here, the statements here may overlap with it for one city without vaccination, and it may go further."
   - title: "Global stability of multi-group SEIRS epidemic models with vaccination"
     authors: ["Fan", "Hao", "Sun", "Wei"]
     id: "doi:10.1142/S1793524518500067"
@@ -144,9 +144,9 @@ sources:
     authors: ["Avram", "Adenane", "Halanay", "Horvath", "Khong"]
     id: "arXiv:2605.24629v1"
     type: paper
-    location: "https://arxiv.org/abs/2605.24629v1"
+    location: "https://arxiv.org/abs/2605.24629v1; under a shorter title also in Mathematical Biosciences and Engineering 23 (2026), 2720-2770, doi:10.3934/mbe.2026098"
     relationship: background
-    note: "General bilinear epidemic models. Its global result for R0 > 1 is for one class of susceptible people without return from immunity, so it does not contain the statements here."
+    note: "General bilinear epidemic models. Its global result for R0 > 1 is for one class of susceptible people without return from immunity, so it does not contain the statements here. Read in the arXiv version; the published version was not compared with it."
 
 related_formalizations:
   - id: "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769"
@@ -242,6 +242,8 @@ review:
     ChatGPT (Dot), 24 December 2026: read the title and the abstract of this version before the fourth theorem was added, and compared the text with the statement of the main theorem in the library (lean/SIRS/FatalNetwork/Statement.lean). It did not run Lean.
     It asked for two clarifications, on the solutions that start with nobody who can still infect others and on the rates at which the second stage is left. Both agree with the statement in Lean and were made.
     Gemini and ChatGPT (Dot) had also read the earlier version without deaths from the disease. Those readings do not cover the present statements.
+    ChatGPT (Dot), 25 December 2026 (pruefungen/gegenlesen-dot-netzsatz-2.md, in German): read ChallengeNetworkSAIRS.lean, this file and EXPLAINER.md in full at commit eb08e5d, so the abstract before the latest changes of wording, and derived the change of variables for the deaths of the immune by itself. It did not run Lean and did not check SolutionNetworkSAIRS.lean or the proofs in the library.
+    It found no contradiction and asked for no change of the statements in Lean. It asked to say that the mean durations in condition (B) count deaths, and that for R0 <= 1 only stability and convergence can be unproved. Both were changed. A limited literature search by it found no counterexample and no general theorem for the cases not proved here.
 
 alignment:
   namespace: NetworkSAIRS
@@ -255,7 +257,7 @@ alignment:
       lean: NetworkSAIRS.extinction
       module: ChallengeNetworkSAIRS
       status: proved
-      note: "Also for R0 = 1 with vaccination, for rates that differ between cities, and with additional deaths; not proved if in some city nu > 0, gamma > 0 and (mR > mA or mR > mI)."
+      note: "Also for R0 = 1 with vaccination, for rates that differ between cities, and with additional deaths. That there is no equilibrium with infection is proved in every case. Stability and convergence are not proved if in some city nu > 0, gamma > 0 and (mR > mA or mR > mI)."
     - source: "Ottaviano, Sensi and Sottile, Theorems 9, 14, 15, the second part of Theorem 4, and the open problem in the conclusion"
       lean: NetworkSAIRS.convergence
       module: ChallengeNetworkSAIRS

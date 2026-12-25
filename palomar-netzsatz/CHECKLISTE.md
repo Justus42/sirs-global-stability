@@ -19,8 +19,8 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Bedingung an die zusätzlichen Todesfälle der Immunen gelockert (mR ≤ mA und mR ≤ mI statt mR = 0), Abstract auf 450 Wörter gekürzt, vierter Satz um 0 < δI und δA = δI ergänzt. Beweis: Pull Request 252, geprüft in 255 (`pruefungen/pr-252.md`). Eintrag und Texte von einer anderen Sitzung gelesen (Teil 12 des Leseberichts). Rückfall: Commit dbb9965.
 - [x] Wortlaut des neuen Abstracts von Justus freigegeben (25.12.2026, Stand eb08e5d).
 - [x] Rückmeldung von Gemini 4 Neon zum neuen Abstract und zur Übersetzung (25.12.2026), an Lean geprüft und eingearbeitet, Lean unverändert.
-- [ ] Die Änderungen danach von Justus freigegeben.
-- [ ] Lesung der neuen Aussagen und Texte durch ChatGPT (Dot) am Stand eb08e5d, also mit dem Abstract vor den Änderungen nach Gemini. Befunde einarbeiten und den gelesenen Stand in den Metadaten und im EXPLAINER nennen.
+- [ ] Die Änderungen nach Gemini und Dot von Justus freigegeben.
+- [x] Lesung der neuen Aussagen und Texte durch ChatGPT (Dot) am Stand eb08e5d, also mit dem Abstract vor den Änderungen nach Gemini (`pruefungen/gegenlesen-dot-netzsatz-2.md`). Kein Widerspruch, Befunde geprüft und eingearbeitet.
 - [ ] Suche in fremden Lean-Repos unmittelbar vor der Einreichung wiederholen, Datum im Abstract und im EXPLAINER danach festlegen.
 - [ ] Pull Requests 250, 252 und 255 sind auf `main`, die Texte verweisen darauf.
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
