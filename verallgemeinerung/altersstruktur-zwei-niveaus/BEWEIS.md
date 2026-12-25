@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: zwei stabile Niveaus bei R0 > 1
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere Sitzung desselben KI-Modells hat den Stand `0358080` geprüft und keinen falschen Schritt gefunden (`pruefungen/pr-275.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Kein Mathematiker hat ihn geprüft. Kurzfassung: `BERICHT.md`. Die Zahlenschranken im Text prüft `check_exact.py` nur mit Brüchen. Die Lage der drei Gleichgewichte kommt aus `equilibria.py` (Fehlerschranken).
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere Sitzung desselben KI-Modells hat den Stand `0358080` geprüft und keinen falschen Schritt gefunden (`pruefungen/pr-275.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Eine Gegenlese mit einem fremden Werkzeug (Antigravity, `pruefungen/gegenlesen-antigravity-alter.md`) fand kleine Lücken, sie sind danach geschlossen. Kein Mathematiker hat ihn geprüft. Kurzfassung: `BERICHT.md`. Die Zahlenschranken im Text prüft `check_exact.py` nur mit Brüchen. Die Lage der drei Gleichgewichte kommt aus `equilibria.py` (Fehlerschranken).
 
 **Die Raten sind künstlich. Aus den Sätzen folgt nichts über echte Krankheiten oder Programme.**
 
@@ -13,7 +13,7 @@ Höchstalter ω. Anteile unter den Menschen des Alters a, s + i + r = 1, Neugebo
 J(t) = V(t) := ∫_0^ω H(a) i(t,a) da
 ```
 
-b Empfänglichkeit, g Genesung, w Schutzverlust, H = Ansteckungskraft mal Zahl der Menschen im Alter a. Alle ≥ 0 und beschränkt. Kontakte sind trennbar. Zu jedem Start gibt es genau eine Lösung (Okuwa, Inaba, Kuniya 2019, Proposition 2.2; mit dem zeitabhängigen Faktor aus Abschnitt 8 geht derselbe Beweis, weil die Abbildung Lipschitz-stetig bleibt), J ist stetig. Gleichgewichte mit Infektion sind die Lösungen J > 0 von G(J) = J, wobei G(J) der Wert von V bei zeitlich konstantem Druck J ist.
+b Empfänglichkeit, g Genesung, w Schutzverlust, H = Ansteckungskraft mal Zahl der Menschen im Alter a. Alle ≥ 0 und beschränkt. Kontakte sind trennbar. Zu jedem Start gibt es genau eine Lösung (Okuwa, Inaba, Kuniya 2019, Proposition 2.2; mit einem beschränkten messbaren Faktor θ(t) wie in Abschnitt 8 geht derselbe Beweis, weil die Abbildung Lipschitz-stetig bleibt). V ist immer stetig. Damit ist J ohne Maßnahme stetig und ebenso bei J = min(V, 1/20). Springt θ, springt auch J, nach dem Ende der Maßnahme ist J = V wieder stetig. Gleichgewichte mit Infektion sind die Lösungen J > 0 von G(J) = J, wobei G(J) der Wert von V bei zeitlich konstantem Druck J ist.
 
 ## 2. Das Beispiel
 
@@ -86,7 +86,7 @@ G(J) = (1/40 + 4ε)(ε + u(1−ε−e)) + 4σ(1−u)² + 4u(1−u)e.            
 
 - **(0, 1/50]:** G(J)/J ≥ e^{−J}(1−e^{−400J})/(40J). Das fällt in J und ist bei 1/50 größer als 1,22. Also G > J.
 - **[1/20, 1/5]:** Wegen 1−u ≤ J und e ≤ e^{−20} ist G − J ≤ 1/40 + 4ε + 4J² − J + 10^{−8}. Das ist konvex und an beiden Enden kleiner als −0,013. Also G < J.
-- **[1/5, 9/5]:** G' − 1 ≥ 8σu(1−u) − 1 − (1/40+4ε)u − 10^{−6}, die Terme mit e sind kleiner als 2000e^{−80}. Der Ausdruck ist konkav in u und an beiden Enden größer als 0,09. Also wächst G − J dort streng.
+- **[1/5, 9/5]:** G' − 1 ≥ 8σu(1−u) − 1 − (1/40+4ε)u − 10^{−6}, denn von den Termen mit e ist der aus der ersten Klammer (401(1/40+4ε)ue) positiv, und der aus 4u(1−u)e ist mindestens −404e^{−80} > −10^{−6}. Der Ausdruck ist konkav in u und an beiden Enden größer als 0,09. Also wächst G − J dort streng.
 - **[9/5, 3]:** G ≥ 4σ(1−u)² ist ab 9/5 größer als 2,78 und ab 2,7 größer als 3,47. Also G > J.
 
 Zwischen 1/5 und 9/5 liegt damit genau ein weiteres Gleichgewicht J_M, und dort ist G'(J_M) > 1. Die Näherungswerte (mit Fehlerschranken) stehen in `results/equilibria.txt`. R0 = G'(0) = (ε+400)/40 + 4(ε(ε+400)+1). ∎
@@ -129,7 +129,13 @@ Es gibt also auch Beispiele mit glatten und überall positiven Raten.
 
 Zu Lemma 2: Die Ableitung von i(a) in Richtung einer Änderung des Drucks ist ∫_0^a b(τ)s(τ)κ(a,τ)·dJ(τ) dτ. Dabei ist κ(a,τ) der Unterschied der Wahrscheinlichkeiten, im Alter a infiziert zu sein, je nachdem ob man mit τ infiziert oder empfänglich war. Es ist |κ| ≤ 1, |s̃−s| ≤ η, |κ̃−κ| ≤ 2η. Mit ∫b = 402 ändert sich der Faktor q um höchstens 4,025·(1 + 3·402)·10^{−5} + (402 + 10^{−5})·10^{−5} < 0,053. Also q < 0,52. Der Rest geht wie bisher.
 
-R0 > 1: Es ist i(a;J) ≤ J∫_0^a b(τ)exp(−∫_τ^a g)dτ, weil s ≤ 1, und bei einem Gleichgewicht mit Infektion nach Integration mit H streng kleiner. Also J = G(J) < J·R0. ∎
+R0 > 1 (b, g, H stehen hier für die geänderten Raten): Sei J > 0 ein Gleichgewicht und τ_0 das größte Alter mit ∫_0^{τ_0} b = 0. Es ist
+
+```
+i(a) = J∫_0^a b(τ)s(τ)exp(−∫_τ^a g)dτ ≤ J∫_0^a b(τ)exp(−∫_τ^a g)dτ.
+```
+
+Aus s' ≥ −bJs folgt s > 0. Für jedes a > τ_0 ist ∫_0^a b > 0, also i(a) > 0 und damit s(a) < 1. Deshalb ist die Ungleichung für jedes a > τ_0 streng. Für a ≤ τ_0 ist i(a) = 0. Wegen J = ∫H i > 0 ist H auf einer Menge positiven Maßes oberhalb von τ_0 positiv, also bleibt die Ungleichung nach Integration mit H streng: J < J·R0. ∎
 
 **Okuwa, Inaba, Kuniya 2019.** Alle Voraussetzungen, auch 3.3 und 3.8, sind mit folgender Wahl erfüllt: ω = 70, g und w aus der Tabelle, b̃ = max(b, 10^{−8}). Sterberate 0 bis 44, danach 1/(70−a), also Überleben ℓ = 1 bis 44 und ℓ = (70−a)/26 danach. Geburtenrate 1/57 in jedem Alter (∫ℓ = 57). β(a,a') = b̃(a)β2(a') mit β2 = 1/(40B) auf (22, 23), β2 = 4/(13B) auf (44, 70), sonst 0, B die Geburtenzahl. Dann ist ∫H über Stufe 7 gleich 4/13·∫ℓ = 4. Die Ältesten stecken jeden an, weil b̃ ≥ 10^{−8} und β2 dort konstant positiv ist. Der Abstand ist 5·70·10^{−8} < 10^{−5}. (Zu den Voraussetzungen im Einzelnen siehe `../altersstruktur-gegenbeispiel/BEWEIS.md`, Abschnitt 5.)
 
@@ -149,7 +155,27 @@ J' = μ_v [ V(1 − J/M) − J ].                                               
 e' = μ_v [ (V−V*)(1−J/M) − e(1+V*/M) ],   also   (|e|)' ≤ μ_v ( q·sup_{[t−ω,t]}|e| − |e| ).
 ```
 
-Wegen q < 1 geht e nach der Ungleichung von Halanay exponentiell gegen 0. Kleine Störungen des Anfangs behandelt man wie in Satz 2, mit |e| ≤ max(|e(0)|, ρ/(1−q)). Weicht die Zahl der Mücken oder der Menschen anfangs etwas ab, kommt ein Störterm hinzu, der von selbst gegen 0 geht, das ändert nichts. ∎
+Wegen q < 1 geht e nach der Ungleichung von Halanay exponentiell gegen 0.
+
+*Lokale Stabilität, auch bei abweichender Zahl von Mücken und Menschen.* Die Mückenzahl ist N(t) = M + (N(0)−M)e^{−μ_v t}. In (5) steht dann N/M statt 1, rechts kommt also der Term μ_v V(N−M)/M hinzu. Bei den Menschen teile man die Dichten durch die Gleichgewichtsdichte Λ_hℓ(a). Die so normierten s, i, r erfüllen dieselben linearen Kohortengleichungen, nur ihre Summe muss bei den anfangs Lebenden nicht 1 sein. Sei Δ' = |s_0−s*| + |i_0−i*| + |r_0−r*| und ρ' wie ρ in Abschnitt 5, mit Δ' statt Δ (Integral bis 70). Wie im Beweis von Satz 2 gilt, solange J im Fenster bleibt, mit E = sup_{[0,t]}|e|:
+
+```
+|V(t) − V*| ≤ ρ' + qE   (ab t = 70 ohne ρ', weil dann alle bis Alter 70 nach der Zeit 0 geboren sind).
+```
+
+Mit φ = (4,025 + ρ')|N(0)−M|/M ist der Zusatzterm höchstens μ_v φ e^{−μ_v t}. Also (|e|)' ≤ μ_v(ρ' + qE + φ − |e|) und daher
+
+```
+E ≤ max( |e(0)|, (ρ' + φ)/(1−q) ).
+```
+
+Sind |e(0)|, ρ' und φ klein genug, ist das kleiner als der Abstand von J* zum Rand des Fensters. Dann bleibt J für immer im Fenster, und kleine Störungen bleiben klein. Ab t = 70 gilt
+
+```
+(|e|)' ≤ μ_v ( q·sup_{[t−70,t]}|e| − |e| + φe^{−μ_v t} ).
+```
+
+Wähle ζ in (0, μ_v) so klein, dass κ = q e^{70ζ} + ζ/μ_v < 1 ist. Für y = e^{ζt}|e| folgt y' ≤ μ_v( q e^{70ζ} sup_{[t−70,t]} y − (1−ζ/μ_v)y + φ ). An einer Stelle, an der y einen neuen Höchstwert erreicht, ist also y ≤ φ/(1−κ). Damit bleibt y beschränkt, und |e| geht exponentiell gegen 0. Die Altersverläufe folgen wie in Satz 1. ∎
 
 Zusammen mit b = 0 in manchen Altern sind die Voraussetzungen 1 und 2 der Arbeit erfüllt (beschränkte Raten ≥ 0, Sterberaten ≥ μ_0 > 0, Ansteckung möglich). Der Abstract dort sagt, Simulationen legten globale Stabilität bei R0 > 1 nahe. Im Allgemeinen gilt das nach Satz 4 nicht. Einem Theorem der Arbeit widerspricht das nicht.
 

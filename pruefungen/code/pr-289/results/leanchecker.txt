@@ -1,0 +1,6 @@
+kernel accepts SIRS.AgeStructure.LevelsStatement
+kernel accepts SIRS.AgeStructure.LevelsChain
+kernel accepts SIRS.AgeStructure.LevelsCohort
+kernel accepts SIRS.AgeStructure.LevelsRates
+kernel accepts SIRS.AgeStructure.LevelsWindow
+kernel accepts SIRS.AgeStructure.LevelsMain

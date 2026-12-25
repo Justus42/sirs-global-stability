@@ -1,0 +1,286 @@
+module
+
+public import SIRS.AgeStructure.LevelsMain
+public import Plain
+
+/-!
+Independent check of pull request 289. `plain_two_levels` uses no definition of `SIRS/`: the rates are written
+down again from the table, equilibria (`Equi`) and solutions (`Sol`) are integral equations and `R0` is a double
+integral, all three from `Plain.lean` of the check of pull request 273. After that: the regions are disjoint,
+and the sizes of the regions matter.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory SIRS.AgeStructure
+
+namespace Pruefer289
+
+/-! ### The table -/
+
+noncomputable def susc (a : ℝ) : ℝ :=
+  if 21 ≤ a ∧ a < 22 then 400 else if a < 20 ∨ (24 ≤ a ∧ a < 44) then 1 / 20 else 1 / 10 ^ 8
+noncomputable def inf (B a : ℝ) : ℝ := if 44 ≤ a then 4 / (13 * B) else if 22 ≤ a ∧ a < 23 then 1 / (40 * B) else 0
+noncomputable def rec (a : ℝ) : ℝ := if 20 ≤ a ∧ a < 21 then 8 else if 23 ≤ a ∧ a < 24 then 8 else 0
+noncomputable def loss (a : ℝ) : ℝ := if 22 ≤ a ∧ a < 23 then 8 else 0
+noncomputable def death (a : ℝ) : ℝ := if 44 ≤ a then 1 / (70 - a) else 0
+/-- The population at age `a`, for ages from `0` to `70`. -/
+noncomputable def people (B a : ℝ) : ℝ := if a ≤ 44 then B else B * (70 - a) / 26
+/-- The level: infected people between 22 and 23 and those over 44, weighted. -/
+noncomputable def lev (B : ℝ) (I : ℝ → ℝ) : ℝ :=
+  1 / (40 * B) * (∫ a in (22 : ℝ)..23, I a) + 4 / (13 * B) * ∫ a in (44 : ℝ)..70, I a
+
+theorem susc_eq : susc = levelSuscept := by
+  funext a; unfold susc levelSuscept; split_ifs <;> first | rfl | (exfalso; grind)
+
+theorem inf_eq (B : ℝ) : inf B = levelInfect B := by
+  funext a; unfold inf levelInfect; split_ifs <;> first | rfl | (exfalso; grind)
+
+theorem par_eq (B : ℝ) : Pruefer.par 70 B (fun _ => 1 / 57) death rec loss susc (inf B) = levelRates B := by
+  have h1 : death = (levelRates B).μ := by
+    funext a; simp only [death, levelRates]; split_ifs <;> first | rfl | (exfalso; grind)
+  have h2 : rec = (levelRates B).γ := by
+    funext a; simp only [rec, levelRates]; split_ifs <;> first | rfl | (exfalso; grind)
+  have h3 : loss = (levelRates B).δ := rfl
+  rw [Pruefer.par, h1, h2, h3, susc_eq, inf_eq]; rfl
+
+theorem people_eq (B : ℝ) {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 70) : (levelRates B).pop a = people B a := by
+  rw [levels_pop B ha.1 ha.2, people]
+  split_ifs with h
+  · rw [alive_young h, mul_one]
+  · rw [alive_old (le_of_not_ge h)]; ring
+
+/-- The level is the sum of two integrals. -/
+theorem lev_eq (B : ℝ) {I : ℝ → ℝ} (hI : IntervalIntegrable I volume 0 70) : level B I = lev B I := by
+  have sub : ∀ {a b : ℝ}, 0 ≤ a → a ≤ b → b ≤ 70 → IntervalIntegrable I volume a b := fun h1 h2 h3 =>
+    hI.mono_set (by rw [uIcc_of_le h2, uIcc_of_le (by norm_num)]; exact Icc_subset_Icc h1 h3)
+  -- on each stage the infectivity is constant
+  have piece : ∀ {a b k : ℝ}, 0 ≤ a → a ≤ b → b ≤ 70 → (∀ t ∈ Ioo a b, levelInfect B t = k) →
+      IntervalIntegrable (fun σ => levelInfect B σ * I σ) volume a b ∧
+        ∫ σ in a..b, levelInfect B σ * I σ = k * ∫ σ in a..b, I σ := fun {a b k} h1 h2 h3 h4 => by
+    refine ⟨((sub h1 h2 h3).const_mul k).congr_ae ?_, ?_⟩
+    · rw [uIoc_of_le h2, ← restrict_Ioo_eq_restrict_Ioc]
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
+      rw [h4 t ht]
+    · rw [← intervalIntegral.integral_const_mul]
+      exact integral_congr_Ioo h2 fun t ht => by rw [h4 t ht]
+  obtain ⟨i1, e1⟩ := piece (a := 0) (b := 22) (k := 0) (by norm_num) (by norm_num) (by norm_num) fun t ht => by
+    unfold levelInfect; split_ifs <;> first | rfl | (exfalso; grind)
+  obtain ⟨i2, e2⟩ := piece (a := 22) (b := 23) (k := 1 / (40 * B)) (by norm_num) (by norm_num) (by norm_num)
+    fun t ht => by unfold levelInfect; split_ifs <;> first | rfl | (exfalso; grind)
+  obtain ⟨i3, e3⟩ := piece (a := 23) (b := 44) (k := 0) (by norm_num) (by norm_num) (by norm_num) fun t ht => by
+    unfold levelInfect; split_ifs <;> first | rfl | (exfalso; grind)
+  obtain ⟨i4, e4⟩ := piece (a := 44) (b := 70) (k := 4 / (13 * B)) (by norm_num) (by norm_num) (by norm_num)
+    fun t ht => by unfold levelInfect; split_ifs <;> first | rfl | (exfalso; grind)
+  rw [level, lev, ← intervalIntegral.integral_add_adjacent_intervals i1 ((i2.trans i3).trans i4),
+    ← intervalIntegral.integral_add_adjacent_intervals (i2.trans i3) i4,
+    ← intervalIntegral.integral_add_adjacent_intervals i2 i3, e1, e2, e3, e4]
+  ring
+
+variable {B : ℝ}
+
+theorem eq_int {S I R : ℝ → ℝ} (E : (levelRates B).IsEquilibriumAE S I R) : IntervalIntegrable I volume 0 70 :=
+  ContinuousOn.intervalIntegrable (by rw [uIcc_of_le (by norm_num)]; exact E.continuous.2.1)
+
+theorem sol_int (hB : 0 < B) {S I R : ℝ → ℝ → ℝ} (E : (levelRates B).IsSolutionAE S I R) {t : ℝ} (ht : 0 < t) :
+    IntervalIntegrable (I t) volume 0 70 := by
+  have hm : AEStronglyMeasurable (I t) (volume.restrict (Ioo 0 70)) :=
+    (E.measurable t ht).2.1.aestronglyMeasurable
+  refine (intervalIntegrable_const (c := B)).mono_fun ?_ ?_ <;>
+    rw [uIoc_of_le (by norm_num), ← restrict_Ioo_eq_restrict_Ioc]
+  · exact hm
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+    have ha' : a ∈ Icc 0 (levelRates B).ω := Ioo_subset_Icc_self ha
+    obtain ⟨n1, n2, n3⟩ := E.nonneg t ht a ha'
+    have h1 := E.total t ht a ha'
+    have h2 : (levelRates B).pop a ≤ B := pop_le (levels_valid hB) ha'
+    rw [Real.norm_of_nonneg n2, Real.norm_of_nonneg hB.le]; linarith
+
+/-! ### The statement without definitions of the artefact -/
+
+abbrev IsSol (B : ℝ) := Pruefer.Sol 70 B (fun _ => 1 / 57) death rec loss susc (inf B)
+abbrev IsEqui (B : ℝ) := Pruefer.Equi 70 B (fun _ => 1 / 57) death rec loss susc (inf B)
+
+/-- `(S', I', R')` is an equilibrium with a level between `x` and `y`, it is stable, and it attracts all
+solutions that differ from it by at most the part `ε` at some time, and all with a level in `[x, y]` for 70
+years. -/
+def Claim (B x y ε : ℝ) (S' I' R' : ℝ → ℝ) : Prop :=
+  IsEqui B S' I' R' ∧ (∃ a ∈ Ioo (0 : ℝ) 70, 0 < I' a) ∧ x < lev B I' ∧ lev B I' < y ∧
+  (∀ η > 0, ∃ θ > 0, ∀ S I R, IsSol B S I R → ∀ t₀ > 0,
+    (∀ a ∈ Icc (0 : ℝ) 70, |S t₀ a - S' a| ≤ θ * people B a ∧ |I t₀ a - I' a| ≤ θ * people B a ∧
+      |R t₀ a - R' a| ≤ θ * people B a) →
+    ∀ t ≥ t₀, ∀ a ∈ Icc (0 : ℝ) 70, |S t a - S' a| ≤ η * people B a ∧ |I t a - I' a| ≤ η * people B a ∧
+      |R t a - R' a| ≤ η * people B a) ∧
+  ∀ S I R, IsSol B S I R →
+    (∃ t₀ > 0, (∀ a ∈ Icc (0 : ℝ) 70, |S t₀ a - S' a| ≤ ε * people B a ∧ |I t₀ a - I' a| ≤ ε * people B a ∧
+      |R t₀ a - R' a| ≤ ε * people B a) ∨ ∀ t, t₀ ≤ t → t ≤ t₀ + 70 → x ≤ lev B (I t) ∧ lev B (I t) ≤ y) →
+    ∀ η > 0, ∃ T, ∀ t ≥ T, ∀ a ∈ Icc (0 : ℝ) 70,
+      |S t a - S' a| < η ∧ |I t a - I' a| < η ∧ |R t a - R' a| < η
+
+theorem near_iff (B ε : ℝ) (S I R S' I' R' : ℝ → ℝ) : (levelRates B).Near ε S I R S' I' R' ↔
+    ∀ a ∈ Icc (0 : ℝ) 70, |S a - S' a| ≤ ε * people B a ∧ |I a - I' a| ≤ ε * people B a ∧
+      |R a - R' a| ≤ ε * people B a := by
+  constructor <;> intro h a ha <;> have := h a ha
+  · rwa [people_eq B ha] at this
+  · rwa [← people_eq B ha] at this
+
+theorem sol_iff (S I R : ℝ → ℝ → ℝ) : IsSol B S I R ↔ (levelRates B).IsSolutionAE S I R := by
+  rw [← par_eq]; exact Pruefer.sol_iff S I R
+
+theorem equi_iff (hB : 0 < B) (S I R : ℝ → ℝ) : IsEqui B S I R ↔ (levelRates B).IsEquilibriumAE S I R := by
+  have hV := levels_valid hB
+  rw [← par_eq] at hV ⊢
+  refine Pruefer.equi_iff hV (by rw [susc_eq]; exact levelSuscept_measurable) (C := 400) (fun a _ => ?_) S I R
+  rw [susc_eq]
+  exact ⟨(by norm_num : (0 : ℝ) ≤ 1 / 10 ^ 8).trans (levelSuscept_mem a).1, (levelSuscept_mem a).2⟩
+
+theorem claim (hB : 0 < B) {x y ε : ℝ} {S' I' R' : ℝ → ℝ} (h1 : (levelRates B).IsEndemicAE S' I' R')
+    (h2 : level B I' ∈ Ioo x y) (h3 : (levelRates B).IsStable S' I' R')
+    (h4 : (levelRates B).AttractsNear ε S' I' R') (h5 : AttractsLevel B x y S' I' R') :
+    Claim B x y ε S' I' R' := by
+  rw [lev_eq B (eq_int h1.1)] at h2
+  refine ⟨(equi_iff hB _ _ _).2 h1.1, h1.2, h2.1, h2.2, fun η hη => ?_, fun S I R E hs η hη => ?_⟩
+  · obtain ⟨θ, hθ, h⟩ := h3 η hη
+    exact ⟨θ, hθ, fun S I R E t₀ h0 hn t ht =>
+      (near_iff ..).1 (h S I R ((sol_iff S I R).1 E) t₀ h0 ((near_iff ..).2 hn) t ht)⟩
+  · have E' := (sol_iff S I R).1 E
+    obtain ⟨t₀, h0, h⟩ := hs
+    have T : (levelRates B).TendsTo S I R S' I' R' := by
+      rcases h with h | h
+      · exact h4 S I R E' ⟨t₀, h0, (near_iff ..).2 h⟩
+      · exact h5 S I R E' ⟨t₀, h0, fun t ht => by
+          rw [lev_eq B (sol_int hB E' (h0.trans_le ht.1))]; exact h t ht.1 ht.2⟩
+    obtain ⟨c1, c2, c3⟩ := T
+    rw [Metric.tendstoUniformlyOn_iff] at c1 c2 c3
+    obtain ⟨T, hT⟩ := eventually_atTop.1 (((c1 η hη).and (c2 η hη)).and (c3 η hη))
+    refine ⟨T, fun t ht a ha => ?_⟩
+    have := hT t ht
+    simp only [Real.dist_eq] at this
+    exact ⟨by rw [abs_sub_comm]; exact this.1.1 a ha, by rw [abs_sub_comm]; exact this.1.2 a ha,
+      by rw [abs_sub_comm]; exact this.2 a ha⟩
+
+/-- The plain text of `two_levels` and `middle_level`. -/
+theorem plain_two_levels (B : ℝ) (hB : 0 < B) :
+    (14.5 < Pruefer.R0 70 B death rec susc (inf B) ∧ Pruefer.R0 70 B death rec susc (inf B) < 14.6) ∧
+    (∃ S₁ I₁ R₁, Claim B (1 / 50) (1 / 20) (1 / 1100) S₁ I₁ R₁) ∧
+    (∃ S₂ I₂ R₂, Claim B 3 5 (1 / 7) S₂ I₂ R₂) ∧
+    ∃ S I R, IsEqui B S I R ∧ 1 / 20 < lev B I ∧ lev B I < 3 := by
+  obtain ⟨hV, hS, ⟨r, hr, r1, r2⟩, S₁, I₁, R₁, S₂, I₂, R₂, ⟨a1, a2, a3, a4, a5⟩, b1, b2, b3, b4, b5⟩ :=
+    two_levels B hB
+  obtain ⟨S, I, R, c1, c2⟩ := middle_level B hB
+  rw [lev_eq B (eq_int c1.1)] at c2
+  rw [← par_eq] at hV hS hr
+  rw [← Pruefer.R0_eq hV hS hr]
+  exact ⟨⟨r1, r2⟩, ⟨_, _, _, claim hB a1 a2 a3 a4 a5⟩, ⟨_, _, _, claim hB b1 b2 b3 b4 b5⟩,
+    _, _, _, (equi_iff hB _ _ _).2 c1.1, c2.1, c2.2⟩
+
+/-! ### The regions are disjoint, and their size matters -/
+
+theorem const_sol {S I R : ℝ → ℝ} (E : (levelRates B).IsEndemicAE S I R) :
+    (levelRates B).IsSolutionAE (fun _ => S) (fun _ => I) (fun _ => R) :=
+  ((levelRates B).isEquilibriumAE_iff S I R).1 E.1
+
+theorem const_lim (f : ℝ → ℝ) (s : Set ℝ) : TendstoUniformlyOn (fun _ : ℝ => f) f atTop s := by
+  rw [Metric.tendstoUniformlyOn_iff]; exact fun ε hε => Eventually.of_forall fun _ a _ => by simpa using hε
+
+/-- Limits are unique. -/
+theorem limit_level {S I R : ℝ → ℝ → ℝ} {S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ}
+    (h1 : (levelRates B).TendsTo S I R S₁ I₁ R₁) (h2 : (levelRates B).TendsTo S I R S₂ I₂ R₂) :
+    level B I₁ = level B I₂ :=
+  intervalIntegral.integral_congr fun a ha => by
+    rw [uIcc_of_le (by norm_num)] at ha
+    simp only [tendsto_nhds_unique (h1.2.1.tendsto_at ha) (h2.2.1.tendsto_at ha)]
+
+theorem levelRates_rate (hB : 0 < B) : Rate (1 / B) (levelInfect B) :=
+  ⟨levelInfect_measurable B, fun t => (levelInfect_mem hB t).1, fun t => (levelInfect_mem hB t).2⟩
+
+/-- No state is within `1 / 1100` of one equilibrium and within `1 / 7` of the other. -/
+theorem states_disjoint (hB : 0 < B) {S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ} (E₁ : (levelRates B).IsEndemicAE S₁ I₁ R₁)
+    (E₂ : (levelRates B).IsEndemicAE S₂ I₂ R₂) (l1 : level B I₁ < 1 / 20) (l2 : 3 < level B I₂)
+    (S I R : ℝ → ℝ) : ¬ ((levelRates B).Near (1 / 1100) S I R S₁ I₁ R₁ ∧
+      (levelRates B).Near (1 / 7) S I R S₂ I₂ R₂) := by
+  rintro ⟨n1, n2⟩
+  have hi : ∀ {S I R : ℝ → ℝ}, (levelRates B).IsEndemicAE S I R →
+      IntervalIntegrable (fun σ => levelInfect B σ * I σ) volume 0 70 := fun E =>
+    ((levelRates_rate hB).intervalIntegrable 0 70).mul_continuousOn
+      (by rw [uIcc_of_le (by norm_num)]; exact E.1.continuous.2.1)
+  have hw : IntervalIntegrable (fun σ => levelWeight B σ * if σ < 44 then (0.2 : ℝ) else 0.2) volume 0 70 :=
+    (weight_step hB 0.2 0.2).1
+  have h := intervalIntegral.integral_mono_on (by norm_num) ((hi E₂).sub (hi E₁)) hw fun σ hσ => by
+    have h1 := abs_le.1 (n1 σ hσ).2.1
+    have h2 := abs_le.1 (n2 σ hσ).2.1
+    have hp := pop_nonneg (levels_valid hB) σ
+    have : I₂ σ - I₁ σ ≤ (levelRates B).pop σ * 0.2 := by linarith [h1.1, h1.2, h2.1, h2.2]
+    have := mul_le_mul_of_nonneg_left this (levelInfect_mem hB σ).1
+    rw [ite_self, levelWeight]; linarith
+  rw [(weight_step hB 0.2 0.2).2, intervalIntegral.integral_sub (hi E₂) (hi E₁)] at h
+  change level B I₂ - level B I₁ ≤ _ at h
+  norm_num at h l1; linarith
+
+/-- With `1` in place of `1 / 1100` or `1 / 7` the statement is false: everything is within `1`. The same
+for the levels between `1 / 50` and `5`. So neither property holds for a trivial reason. -/
+theorem size_matters {S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ} (E₁ : (levelRates B).IsEndemicAE S₁ I₁ R₁)
+    (E₂ : (levelRates B).IsEndemicAE S₂ I₂ R₂) (hne : level B I₁ ≠ level B I₂) :
+    ¬ (levelRates B).AttractsNear 1 S₁ I₁ R₁ ∧
+      (level B I₂ ∈ Icc (1 / 50) 5 → ¬ AttractsLevel B (1 / 50) 5 S₁ I₁ R₁) := by
+  have c : (levelRates B).TendsTo (fun _ => S₂) (fun _ => I₂) (fun _ => R₂) S₂ I₂ R₂ :=
+    ⟨const_lim _ _, const_lim _ _, const_lim _ _⟩
+  constructor
+  · intro h
+    refine hne (limit_level (h _ _ _ (const_sol E₂) ⟨1, one_pos, fun a ha => ?_⟩) c)
+    obtain ⟨p1, p2, p3⟩ := E₁.1.nonneg a ha
+    obtain ⟨q1, q2, q3⟩ := E₂.1.nonneg a ha
+    have t1 := E₁.1.total a ha
+    have t2 := E₂.1.total a ha
+    refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith
+  · intro hl h
+    exact hne (limit_level (h _ _ _ (const_sol E₂) ⟨1, one_pos, fun _ _ => hl⟩) c)
+
+/-- The equilibria of `two_levels`: different, no common state in the regions, no solution in both, not all
+solutions are attracted by one of them, and the middle one is in neither region. -/
+theorem summary (hB : 0 < B) : ∃ S₁ I₁ R₁ S₂ I₂ R₂ S₃ I₃ R₃ : ℝ → ℝ,
+    (levelRates B).IsEndemicAE S₁ I₁ R₁ ∧ (levelRates B).IsEndemicAE S₂ I₂ R₂ ∧
+    (levelRates B).IsEndemicAE S₃ I₃ R₃ ∧
+    (levelRates B).AttractsNear (1 / 1100) S₁ I₁ R₁ ∧ (levelRates B).AttractsNear (1 / 7) S₂ I₂ R₂ ∧
+    ¬ (levelRates B).AttractsNear 1 S₁ I₁ R₁ ∧ ¬ (levelRates B).AttractsNear 1 S₂ I₂ R₂ ∧
+    ¬ AttractsLevel B (1 / 50) 5 S₁ I₁ R₁ ∧ ¬ AttractsLevel B (1 / 50) 5 S₂ I₂ R₂ ∧
+    (∀ S I R, ¬ ((levelRates B).Near (1 / 1100) S I R S₁ I₁ R₁ ∧ (levelRates B).Near (1 / 7) S I R S₂ I₂ R₂)) ∧
+    (∀ S I R, ¬ ((levelRates B).TendsTo S I R S₁ I₁ R₁ ∧ (levelRates B).TendsTo S I R S₂ I₂ R₂)) ∧
+    ¬ (levelRates B).Near (1 / 1100) S₃ I₃ R₃ S₁ I₁ R₁ ∧ ¬ (levelRates B).Near (1 / 7) S₃ I₃ R₃ S₂ I₂ R₂ := by
+  obtain ⟨-, -, -, S₁, I₁, R₁, S₂, I₂, R₂, ⟨a1, a2, -, a4, -⟩, b1, b2, -, b4, -⟩ := two_levels B hB
+  obtain ⟨S₃, I₃, R₃, c1, c2⟩ := middle_level B hB
+  have n12 : level B I₁ ≠ level B I₂ := ne_of_lt (by linarith [a2.2, b2.1])
+  have cc : (levelRates B).TendsTo (fun _ => S₃) (fun _ => I₃) (fun _ => R₃) S₃ I₃ R₃ :=
+    ⟨const_lim _ _, const_lim _ _, const_lim _ _⟩
+  have s1 := size_matters a1 b1 n12
+  have s2 := size_matters b1 a1 n12.symm
+  refine ⟨S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃, a1, b1, c1, a4, b4, s1.1, s2.1,
+    s1.2 ⟨by linarith [b2.1], b2.2.le⟩, s2.2 ⟨a2.1.le, by linarith [a2.2]⟩,
+    states_disjoint hB a1 b1 a2.2 b2.1, fun S I R h => n12 (limit_level h.1 h.2), fun h => ?_, fun h => ?_⟩
+  · exact (ne_of_lt (a2.2.trans c2.1)) (limit_level (a4 _ _ _ (const_sol c1) ⟨1, one_pos, h⟩) cc)
+  · exact (ne_of_gt (c2.2.trans b2.1)) (limit_level (b4 _ _ _ (const_sol c1) ⟨1, one_pos, h⟩) cc)
+
+/-- `ConvergenceTheorem` without the condition on the rates fails for these rates (last sentence of the
+README). -/
+theorem no_common_limit (hB : 0 < B) : ¬ ∃ S' I' R' : ℝ → ℝ, ∀ S I R : ℝ → ℝ → ℝ,
+    (levelRates B).IsSolutionAE S I R → (∃ t > 0, 0 < ∫ a in 0..(levelRates B).ω, I t a) →
+      (levelRates B).TendsTo S I R S' I' R' := by
+  rintro ⟨S', I', R', h⟩
+  obtain ⟨-, -, -, S₁, I₁, R₁, S₂, I₂, R₂, ⟨a1, a2, -⟩, b1, b2, -⟩ := two_levels B hB
+  have key : ∀ {S I R : ℝ → ℝ}, (levelRates B).IsEndemicAE S I R → level B I' = level B I := fun {S I R} E => by
+    obtain ⟨a, ha, hp⟩ := E.2
+    refine limit_level (h _ _ _ (const_sol E) ⟨1, one_pos, intervalIntegral.integral_pos
+      (levels_valid hB).ω_pos E.1.continuous.2.1 (fun x hx => (E.1.nonneg x (Ioc_subset_Icc_self hx)).2.1)
+      ⟨a, Ioo_subset_Icc_self ha, hp⟩⟩)
+      ⟨const_lim _ _, const_lim _ _, const_lim _ _⟩
+  have := key a1
+  have := key b1
+  linarith [a2.2, b2.1]
+
+end Pruefer289
+
+#print axioms SIRS.AgeStructure.two_levels
+#print axioms SIRS.AgeStructure.middle_level
+#print axioms Pruefer289.plain_two_levels
+#print axioms Pruefer289.summary
+#print axioms Pruefer289.no_common_limit

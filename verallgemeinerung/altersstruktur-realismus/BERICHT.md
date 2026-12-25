@@ -38,7 +38,7 @@ Verhältnis größter zu kleinster Wert über das Alter, für jede veränderlich
 
 ## 3. Hilfssatz für kurze Infektionen (behauptet)
 
-**Gilt mit einer festen Zahl c > 0 in jedem Alter g ≥ (1+c)·w + (1+1/c)·J·b, dann ist Φ an der Stelle J nicht steigend.** Mit dem besten c genügt √(min g) ≥ √(max w) + √(J·max b). h und die Sterblichkeit dürfen beliebig sein.
+**Gilt mit einer festen Zahl c > 0 in jedem Alter g ≥ (1+c)·w + (1+1/c)·J·b, dann ist Φ an der Stelle J nicht steigend.** Mit dem besten c = √(J·max b / max w) genügt √(min g) ≥ √(max w) + √(J·max b) (Randfall max w = 0: siehe unten). h und die Sterblichkeit dürfen beliebig sein.
 
 *Beweis.* λ = J·b, N = −J·∂s/∂J, Z = i − J·∂i/∂J. Ableiten der Kohortengleichungen gibt
 
@@ -50,7 +50,11 @@ Mit U = cN − Z, also N = (U+Z)/c, wird daraus
 
 Nach Voraussetzung ist B ≥ 0. Das System ist linear mit nichtnegativen Kopplungen und Zuflüssen, also U, Z ≥ 0. Wegen J²Φ'(J) = −∫ h·Z·(Überleben) da folgt Φ' ≤ 0. ∎
 
-Die Bedingung wird für kleinere J nur leichter. Φ fällt dort sogar streng: Sobald b > 0 war, ist der Zufluss c·λ·s > 0, also U > 0 und danach Z > 0. Daraus folgt: **Ist min g ≥ max w** (Genesung in jedem Alter mindestens so schnell wie der schnellste Schutzverlust), **gibt es höchstens ein Gleichgewicht mit J·max b ≤ (√min g − √max w)²**. Ohne min g ≥ max w ist das falsch: Setzt man im Malariabeispiel aus Abschnitt 4 den Schutzverlust in der vierten Altersstufe auf 40 statt 4 im Jahr, liegen drei Gleichgewichte unter der so berechneten Zahl (Gegenbeispiel des Prüfers). 3.000 Zufallsfälle am Rand der Bedingung verletzten die Aussage nicht (`lemma_test.py`).
+*Randfall max w = 0* (lebenslanger Schutz, J·max b > 0). Dann gibt es kein bestes endliches c, die Bedingung lautet min g ≥ J·max b. Für jedes J' < J ist dann min g > J'·max b, also gilt g ≥ (1+1/c)·J'·b für ein genügend großes c. Damit ist Φ'(J') ≤ 0 für alle J' < J, und weil Φ' stetig ist, auch Φ'(J) ≤ 0.
+
+*Streng fallend.* Die Bedingung wird für kleinere J nur leichter. Gilt sie mit einem c > 0 und ist Φ(J) > 0, dann ist sogar Φ'(J) < 0: Sei τ₀ das größte Alter mit ∫b = 0 über [0, τ₀]. Aus den Gleichungen folgt U' ≥ −g·U + c·λ·s und Z' ≥ (λ/c)·U − g·Z, und s ist immer positiv. Für jedes a > τ₀ ist ∫λ über [τ₀, a] positiv, also zuerst U(a) > 0 und dann, weil U auf (τ₀, a] positiv ist, auch Z(a) > 0. Bis τ₀ ist niemand infiziert. Wegen Φ(J) > 0 ist deshalb h·(Überleben) oberhalb von τ₀ auf einer Menge positiven Maßes positiv, und das Integral über h·Z·(Überleben) ist positiv. Ob Φ(J) > 0 ist, hängt nicht von J > 0 ab, und gibt es ein Gleichgewicht mit Infektion, so ist es erfüllt. Im Randfall max w = 0 fällt Φ streng auf (0, J) und wegen der Stetigkeit auch auf (0, J].
+
+Daraus folgt: **Ist min g ≥ max w** (Genesung in jedem Alter mindestens so schnell wie der schnellste Schutzverlust), **gibt es höchstens ein Gleichgewicht mit J·max b ≤ (√min g − √max w)²**. Ohne min g ≥ max w ist das falsch: Setzt man im Malariabeispiel aus Abschnitt 4 den Schutzverlust in der vierten Altersstufe auf 40 statt 4 im Jahr, liegen drei Gleichgewichte unter der so berechneten Zahl (Gegenbeispiel des Prüfers). 3.000 Zufallsfälle am Rand der Bedingung verletzten die Aussage nicht (`lemma_test.py`).
 
 **Zahlen dazu.** Mittlere Ausscheidung: Influenza 4,8 Tage bei Freiwilligen ([Carrat 2008](https://doi.org/10.1093/aje/kwm375), nur Abstract), RSV 4,5 Tage ([Okiro 2010](https://doi.org/10.1186/1471-2334-10-15), nur Abstract) oder 11,2 Tage ([Munywoki 2015](https://doi.org/10.1017/S0950268814001393), nur Abstract). Schutz: Bei saisonalen Coronaviren waren Zweitinfektionen nach 12 Monaten häufig ([Edridge 2020](https://doi.org/10.1038/s41591-020-1083-1), nur Abstract). Mit höchstens 14 Tagen Infektion und mindestens 6 Monaten Schutz ist die Grenze (√26,1 − √2)² ≈ 13,6 Ansteckungen pro Jahr und empfänglicher Person.
 

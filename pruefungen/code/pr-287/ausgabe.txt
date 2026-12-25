@@ -1,0 +1,6 @@
+terms with e: smallest value of 4(-401u+402u^2) is -400.0025 >= -404 (exact): True
+system for U and Z agrees at 2000 rational points (exact): True
+Theorem 4, low, mu_v = 20: max |J-J*|/bound = 0.601, bound <= 0.0071 < 0.0088, |J-J*| after 400 years 1.8e-10
+Theorem 4, low, mu_v = 0.1: max |J-J*|/bound = 0.618, bound <= 0.0071 < 0.0088, |J-J*| after 400 years 9.0e-09
+Theorem 4, high, mu_v = 20: max |J-J*|/bound = 0.557, bound <= 0.6661 < 0.81, |J-J*| after 400 years 6.9e-09
+Theorem 4, high, mu_v = 0.1: max |J-J*|/bound = 0.598, bound <= 0.6661 < 0.81, |J-J*| after 400 years 4.2e-07
