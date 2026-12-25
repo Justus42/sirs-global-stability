@@ -1,0 +1,1 @@
+H free, seed 2: 51 searches, largest Re z / Im z: 0.1239 0.0912 0.0774 0.0690

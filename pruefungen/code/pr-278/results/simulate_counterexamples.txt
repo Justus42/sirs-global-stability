@@ -1,0 +1,2 @@
+['bconst', 'near'] last 60 of 200 years: J/J* from 0.008004 to 6.347, distances of peaks [2.41 2.4  2.41 2.41 2.41 2.4 ]
+['K', 'near'] last 60 of 200 years: J/J* from 0.003818 to 7.136, distances of peaks [4.6 4.6 4.6 4.6 4.6 4.6]

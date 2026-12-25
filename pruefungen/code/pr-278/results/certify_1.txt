@@ -1,0 +1,8 @@
+M10 (usual SIRS): exactly one eigenvalue within 2^-400 of 0.059746573803 + 1.639978928800i : True;  Re > 0: True;  R0 in [1.2943225839, 1.2943225839], R0 > 1: True;  scale c = 0.6532004977
+    any steady state: J max b <= 0.63813;  lemma applies: True
+M5 (usual SIRS): exactly one eigenvalue within 2^-400 of 0.050509868539 + 2.140082811188i : True;  Re > 0: True;  R0 in [1.2921021952, 1.2921021952], R0 > 1: True;  scale c = 0.6578505622
+    any steady state: J max b <= 1.41691;  lemma applies: True
+M2 (usual SIRS): exactly one eigenvalue within 2^-400 of 0.250087247970 + 3.242126818821i : True;  Re > 0: True;  R0 in [1.3037675422, 1.3037675422], R0 > 1: True;  scale c = 0.3758008138
+    any steady state: J max b <= 7.20887;  lemma applies: True
+contrast 3, 10 years (usual SIRS): exactly one eigenvalue within 2^-400 of 0.011388811932 + 1.846681590264i : True;  Re > 0: True;  R0 in [1.4220703173, 1.4220703173], R0 > 1: True;  scale c = 0.8291025507
+contrast 9, 2 years (usual SIRS): exactly one eigenvalue within 2^-400 of 0.040588323803 + 3.150128273033i : True;  Re > 0: True;  R0 in [1.2572335854, 1.2572335854], R0 > 1: True;  scale c = 0.5405083368

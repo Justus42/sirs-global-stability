@@ -1,0 +1,2 @@
+contrast 7, 2 years (usual SIRS): exactly one eigenvalue within 2^-400 of 0.034361219883 + 3.298578269970i : True;  Re > 0: True;  R0 in [1.3661031783, 1.3661031783], R0 > 1: True;  scale c = 0.6141008298
+contrast 11/4, 10 years (usual SIRS): exactly one eigenvalue within 2^-400 of 0.028591936632 + 2.148424470929i : True;  Re > 0: True;  R0 in [1.6467923411, 1.6467923411], R0 > 1: True;  scale c = 0.9428325479

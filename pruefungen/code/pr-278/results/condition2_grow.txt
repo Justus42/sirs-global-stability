@@ -1,0 +1,1 @@
+H grow, seed 5: 36 searches, largest Re z / Im z: -0.0250 -0.0266 -0.0269 -0.0276

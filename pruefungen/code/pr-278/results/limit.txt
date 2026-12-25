@@ -1,0 +1,4 @@
+b constant, H jumps 1-20-1, 10 years: infection 6.38 days, z = 0.1241+3.3506j
+b constant, H jumps 1-20-1, 10 years: infection 0.78 days, z = 0.1192+9.6209j
+b constant, H jumps 1-20-1, 10 years: infection 0.28 days, z = 0.1069+16.0241j
+b constant, H jumps 1-20-1, 10 years: infection 0.14 days, z = 0.0877+22.4308j

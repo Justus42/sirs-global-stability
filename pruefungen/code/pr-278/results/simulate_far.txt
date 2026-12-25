@@ -1,0 +1,3 @@
+['M10', 'far'] last 60 of 200 years: J/J* from 0.01064 to 6.115, distances of peaks [4.64 4.64 4.64 4.64 4.64 4.63]
+['M5', 'far'] last 60 of 200 years: J/J* from 0.04701 to 4.611, distances of peaks [3.31 3.31 3.32 3.31 3.31 3.31]
+['M2', 'far'] last 60 of 200 years: J/J* from 0.004852 to 7.735, distances of peaks [2.31 2.31 2.32 2.31 2.31 2.32]
