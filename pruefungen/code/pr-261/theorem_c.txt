@@ -1,0 +1,4 @@
+C        largest relative rise of Phi between grid points: -1.61e-08
+SIR      largest relative rise of Phi between grid points: -3.54e-08
+D        largest relative rise of Phi between grid points: -1.28e-09
+control  largest relative rise of Phi between grid points: +3.94e-03
