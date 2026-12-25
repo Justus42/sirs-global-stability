@@ -117,12 +117,12 @@ def plot(m, eq):
         up = J > 1
         ax[0].text(300, J * (1.08 if up else 0.92), txt, ha="right", va="bottom" if up else "top", fontsize=9, color="0.3")
     ax[0].set(yscale="log", xlabel="Jahre seit Beginn der Maßnahme", ylabel="Ansteckungsdruck J", ylim=(1e-2, 8))
-    ax[0].set_title("Befristete Maßnahme (Balken unten: Dauer)", fontsize=11)
+    ax[0].set_title("Künstliches Beispiel: befristete Maßnahme (Balken: Dauer)", fontsize=11)
     ax[0].legend(frameon=False, fontsize=9, loc="center right", bbox_to_anchor=(1, 0.55))
     for k, col, lab in (("high", "#d1762b", "oberes Niveau"), ("low", "#1f6fb4", "unteres Niveau")):
         ax[1].plot(m.age, 100 * eq[k][1], color=col, label=lab)
     ax[1].set(xlabel="Alter (Jahre)", ylabel="Infizierte in diesem Alter (%)", ylim=(0, 104), xlim=(0, 70))
-    ax[1].set_title("Dieselbe Infektion, dieselben Raten", fontsize=11)
+    ax[1].set_title("Künstliches Beispiel: dieselben Raten, zwei Niveaus", fontsize=11)
     ax[1].legend(frameon=False, fontsize=9, loc="center", bbox_to_anchor=(0.62, 0.45))
     for x in ax:
         x.spines[["top", "right"]].set_visible(False)

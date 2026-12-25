@@ -84,18 +84,18 @@ q_high = C0 * hi(3) * (1 + eta3) + C * ((e8 + 1) * hi(3) * (1 + eta3) + hi(3))
 check("contraction factor q", q_high, F(41, 100))
 
 print("-- exactly three equilibria")
-check("(0, 1/50]: G(J)/J > 1", 1, C0 * lo(L) * (1 - hi(K * L)) / L)
+check("(0, 1/50]: G(J)/J > 1.22", F(122, 100), C0 * lo(L) * (1 - hi(K * L)) / L)
 small = F(1, 10**8)
 check("4 exp(-20) negligible", 4 * hi(20), small)
 for J in (F(1, 20), F(1, 5)):
-    check(f"[1/20, 1/5]: convex upper bound for G-J at {J}", C0 + 4 * e8 + 4 * J * J - J + small, 0)
+    check(f"[1/20, 1/5]: convex upper bound for G-J at {J}", C0 + 4 * e8 + 4 * J * J - J + small, F(-13, 1000))
 c1 = C0 + 4 * e8
 for J in (F(1, 5), F(9, 5)):
     a, b = lo(J), hi(J)
-    check(f"[1/5, 9/5]: lower bound for G'-1 at {J}", F(1, 100), 8 * SIG * a * (1 - b) - 1 - c1 * b)
+    check(f"[1/5, 9/5]: lower bound for G'-1 at {J}", F(9, 100) + F(1, 10**6), 8 * SIG * a * (1 - b) - 1 - c1 * b)
 check("remainder in G' on [1/5, 9/5]", 2000 * hi(80), F(1, 10**6))
-check("[9/5, 27/10]: G > J", F(27, 10), C * SIG * (1 - hi(F(9, 5))) ** 2)
-check("[27/10, 3]: G > J", 3, C * SIG * (1 - hi(F(27, 10))) ** 2)
+check("[9/5, 27/10]: G > 2.78", F(278, 100), C * SIG * (1 - hi(F(9, 5))) ** 2)
+check("[27/10, 3]: G > 3.47", F(347, 100), C * SIG * (1 - hi(F(27, 10))) ** 2)
 
 print("-- temporary cap at 1/20")
 check("early phase, V > 1/20", U, C * SIG * (1 - hi(3)) * (1 - hi(L)))

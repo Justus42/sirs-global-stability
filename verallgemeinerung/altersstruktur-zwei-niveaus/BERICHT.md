@@ -1,6 +1,6 @@
 # Zwei stabile Niveaus mit Altersstruktur
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, noch nicht von einer anderen Sitzung geprüft, kein Lean, kein Mathematiker hat ihn gelesen. Beweis: `BEWEIS.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, kein Mathematiker hat ihn gelesen. Eine andere Sitzung desselben KI-Modells hat den Stand `0358080` mit eigenen Programmen geprüft und keinen falschen Schritt gefunden (`pruefungen/pr-275.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Beweis: `BEWEIS.md`.
 
 **Ergebnis.** Es gelingt. Im einfachsten SIRS-Modell mit Alter (trennbare Kontakte, keine Todesfälle durch die Krankheit) gibt es ein Beispiel mit R0 ≈ 14,5, in dem dieselbe Infektion in derselben Bevölkerung dauerhaft **niedrig oder hoch** bleibt, je nach Vorgeschichte. **Die Raten sind künstlich. Keine Aussage über echte Krankheiten oder Programme.**
 
@@ -11,12 +11,12 @@
 ## Was von Hand bewiesen ist
 
 1. **Genau drei Gleichgewichte mit Infektion.** Das untere und das obere sind stabil. Das mittlere ist instabil (für die linearisierte Gleichung gezeigt).
-2. **Einzugsbereiche.** Lag der Ansteckungsdruck eine Lebensspanne lang zwischen 0,02 und 0,05, bleibt er für immer dort und läuft zum unteren Niveau (0,029). Lag er zwischen 3 und 5, läuft er zum oberen (3,83). Der Abstand schrumpft pro Lebensspanne auf weniger als die Hälfte.
-3. **Befristete Maßnahme.** Begrenzt man den Druck vom oberen Niveau aus eine Lebensspanne lang auf höchstens 0,05, bleibt die Infektion danach **ohne weitere Maßnahme** für immer unten.
-4. **Nicht nur für exakt diese Raten.** Kleine Änderungen aller Raten sind erlaubt. Damit sind auch die Voraussetzungen von Okuwa, Inaba, Kuniya 2019 erfüllbar.
-5. **Auch mit Mücken** (Modell von Djaoue u. a. 2026, ohne Todesfälle durch die Krankheit). Deren Simulationen legten nahe, dass es bei R0 > 1 immer nur auf ein Niveau zuläuft. Im Allgemeinen stimmt das dann nicht.
+2. **Einzugsbereiche.** Lag der Ansteckungsdruck eine Lebensspanne lang zwischen 0,02 und 0,05, bleibt er für immer dort und läuft zum unteren Niveau (0,029). Lag er zwischen 3 und 5, läuft er zum oberen (3,83). Der Abstand schrumpft pro Lebensspanne auf weniger als die Hälfte. Gemessen an der Altersverteilung zu Beginn ist der bewiesene untere Bereich winzig: höchstens 0,099 Prozentpunkte Abweichung in jedem Alter, beim oberen Niveau 9,9.
+3. **Befristete Maßnahme.** Man senkt den Druck vom oberen Niveau aus eine Lebensspanne lang genau so weit, dass er 0,05 nicht überschreitet, und nie tiefer. Dann bleibt die Infektion danach **ohne weitere Maßnahme** für immer unten.
+4. **Nicht nur für exakt diese Raten.** Bei sehr kleinen Änderungen aller Raten bleiben die beiden stabilen Niveaus samt ihren Bereichen aus Punkt 2 (Lebensspanne) erhalten. Für „genau drei“ und für die Maßnahme ist das hier nicht ausgeführt. Damit sind auch die Voraussetzungen von Okuwa, Inaba, Kuniya 2019 erfüllbar.
+5. **Auch mit Mücken** (Modell von Djaoue u. a. 2026, ohne Todesfälle durch die Krankheit). Auch dort gibt es je ein stabiles Niveau in beiden Bereichen. „Genau drei“ und die Maßnahme sind dafür nicht ausgeführt. Deren Simulationen legten nahe, dass es bei R0 > 1 immer nur auf ein Niveau zuläuft. Im Allgemeinen stimmt das dann nicht.
 
-**Mit Fehlerschranken gerechnet:** 70 % weniger Übertragung für 120 Jahre führt dauerhaft nach unten, für 50 Jahre springt es zurück.
+**Mit Fehlerschranken gerechnet** (Start genau auf dem oberen Niveau): 70 % weniger Übertragung für 100 oder 120 Jahre führt dauerhaft nach unten, nach 50 Jahren springt es zurück.
 
 **Nur simuliert:** Unten sind 3 % der Menschen infiziert, oben 78 %. Eine Einschleppung mit wenigen Infizierten endet unten.
 
@@ -36,5 +36,4 @@ Drei kurze Suchen (Web, alphaXiv) fanden keinen Beweis für zwei stabile Niveaus
 
 ## Nächster Schritt
 
-1. Prüfung durch eine andere Sitzung mit eigenem Programm.
-2. Hält der Beweis, eignet er sich gut für Lean: nur Exponentialfunktionen, Ungleichungen und ein Schrumpfungsargument (`BEWEIS.md`, Abschnitt 11).
+Der Beweis eignet sich gut für Lean: nur Exponentialfunktionen, Ungleichungen und ein Schrumpfungsargument (`BEWEIS.md`, Abschnitt 11).

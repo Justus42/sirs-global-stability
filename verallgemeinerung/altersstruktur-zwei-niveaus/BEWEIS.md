@@ -1,6 +1,8 @@
 # SIRS mit Altersstruktur: zwei stabile Niveaus bei R0 > 1
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von keiner anderen Sitzung gelesen. Kein Mathematiker hat ihn geprüft. Kurzfassung: `BERICHT.md`. Jede Zahlenschranke im Text prüft `check_exact.py` nur mit Brüchen.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere Sitzung desselben KI-Modells hat den Stand `0358080` geprüft und keinen falschen Schritt gefunden (`pruefungen/pr-275.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Kein Mathematiker hat ihn geprüft. Kurzfassung: `BERICHT.md`. Die Zahlenschranken im Text prüft `check_exact.py` nur mit Brüchen. Die Lage der drei Gleichgewichte kommt aus `equilibria.py` (Fehlerschranken).
+
+**Die Raten sind künstlich. Aus den Sätzen folgt nichts über echte Krankheiten oder Programme.**
 
 ## 1. Modell
 
@@ -11,7 +13,7 @@ Höchstalter ω. Anteile unter den Menschen des Alters a, s + i + r = 1, Neugebo
 J(t) = V(t) := ∫_0^ω H(a) i(t,a) da
 ```
 
-b Empfänglichkeit, g Genesung, w Schutzverlust, H = Ansteckungskraft mal Zahl der Menschen im Alter a. Alle ≥ 0 und beschränkt. Kontakte sind trennbar. Zu jedem Start gibt es genau eine Lösung (Okuwa, Inaba, Kuniya 2019, Proposition 2.2), J ist stetig. Gleichgewichte mit Infektion sind die Lösungen J > 0 von G(J) = J, wobei G(J) der Wert von V bei zeitlich konstantem Druck J ist.
+b Empfänglichkeit, g Genesung, w Schutzverlust, H = Ansteckungskraft mal Zahl der Menschen im Alter a. Alle ≥ 0 und beschränkt. Kontakte sind trennbar. Zu jedem Start gibt es genau eine Lösung (Okuwa, Inaba, Kuniya 2019, Proposition 2.2; mit dem zeitabhängigen Faktor aus Abschnitt 8 geht derselbe Beweis, weil die Abbildung Lipschitz-stetig bleibt), J ist stetig. Gleichgewichte mit Infektion sind die Lösungen J > 0 von G(J) = J, wobei G(J) der Wert von V bei zeitlich konstantem Druck J ist.
 
 ## 2. Das Beispiel
 
@@ -153,11 +155,11 @@ Zusammen mit b = 0 in manchen Altern sind die Voraussetzungen 1 und 2 der Arbeit
 
 ## 8. Satz 5: Eine befristete Maßnahme wirkt für immer
 
-„Maßnahme“ heißt: Der Druck auf die Empfänglichen ist J = θ(t)V(t) mit einem Faktor θ ≤ 1.
+**Das ist eine Aussage über ein künstliches Beispiel, keine Empfehlung für echte Programme.** „Maßnahme“ heißt: Der Druck auf die Empfänglichen ist J = θ(t)V(t) mit einem Faktor θ ≤ 1.
 
 **Satz 5.** Seien zusätzlich die Stufen so gelegt, dass a_6 − a_1 ≥ a_4 (im Beispiel 24 ≥ 23). Bis zur Zeit 0 habe J eine Lebensspanne lang in B gelegen, zum Beispiel genau auf dem oberen Niveau. Ab Zeit 0 wird der Druck auf höchstens 1/20 begrenzt, J = min(V, 1/20), mindestens für die Dauer ω. Dann greift die Begrenzung spätestens ab der Zeit ω nicht mehr ein, und auch nach ihrem Ende läuft J exponentiell gegen das **untere** Niveau J_A.
 
-Ohne Maßnahme wäre J nach Satz 1 für immer in B geblieben.
+Ohne Maßnahme wäre J nach Satz 1 für immer in B geblieben. Begrenzt wird genau auf 1/20 und nie tiefer, denn der Beweis braucht J ≥ 1/50. Tieferes Senken ist nicht erfasst: Bei J = 0 über eine Lebensspanne stirbt die Infektion aus.
 
 *Beweis.* Behauptung: J ≥ 1/50 für alle t ≥ 0. Es gelte bis kurz vor t.
 - *t ≤ a_6 − a_1:* Wer jetzt in Stufe 7 ist, hat Stufe 1 ganz vor der Zeit 0 durchlaufen, also x ≥ 3. In Stufe 6 war J ≥ 1/50, also z ≥ 1/50. Daher V ≥ 4σ(1−e^{−3})(1−e^{−1/50}) > 0,075 und J = 1/20.
@@ -165,14 +167,15 @@ Ohne Maßnahme wäre J nach Satz 1 für immer in B geblieben.
 
 Einer der Fälle trifft immer zu, und beide Schranken sind streng. Da J stetig ist (ab 0), gilt die Behauptung für alle t. Ab t = ω liegt J also eine Lebensspanne lang in A, nach Lemma 1 ist V < 0,0365 < 1/20, die Begrenzung ist wirkungslos, und Satz 1 greift. ∎
 
-**Fester Prozentsatz, mit Fehlerschranken gerechnet** (`measure.py`, Beispiel mit 70 Jahren, H in jeder Stufe konstant, Start genau auf dem oberen Niveau). Das Programm schließt J(t) auf jedem Zwanzigstel eines Jahres streng ein, bis J eine volle Lebensspanne lang in A oder B liegt:
+**Fester Prozentsatz, mit Fehlerschranken gerechnet** (`measure.py`, Beispiel mit 70 Jahren, H in jeder Stufe konstant, Start genau auf dem oberen Niveau). Das Programm schließt J(t) auf Zellen von 1/20 Jahr streng ein, bis J eine volle Lebensspanne lang in A oder B liegt:
 
 | Übertragung um 70 % gesenkt für | danach nachweislich |
 |---|---|
 | 120 Jahre | für immer unten (in A ab Jahr 198) |
+| 100 Jahre | für immer unten (in A ab Jahr 530, mit 80 Zellen je Jahr) |
 | 50 Jahre | zurück nach oben (in B ab Jahr 118) |
 
-Für 100 Jahre blieb die Einschließung zu grob (nahe J_M), die einfache Simulation endet dort unten.
+Bei 100 Jahren kommt der Verlauf dem mittleren Gleichgewicht nahe, deshalb braucht es dort feinere Zellen. Ein zweites, unabhängig geschriebenes Programm des Prüfers bestätigt alle drei Zeilen.
 
 ## 9. Nur simuliert (`simulate.py`, Gleitkomma)
 

@@ -7,5 +7,6 @@ python3 check_exact.py > results/check_exact.txt
 python3 equilibria.py > results/equilibria.txt
 python3 measure.py 20 120 320 > results/measure_120.txt &
 python3 measure.py 20 50 260 > results/measure_50.txt &
-wait %1 %2
+python3 measure.py 80 100 640 > results/measure_100.txt &
+for p in $(jobs -p); do wait "$p"; done
 python3 simulate.py > results/simulate.txt
