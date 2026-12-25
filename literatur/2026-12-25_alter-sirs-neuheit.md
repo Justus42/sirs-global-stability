@@ -151,7 +151,10 @@ Sie könnten unserem Beispiel scheinbar widersprechen und gehören bei einer Ein
 - **Anderer Schutzverlust.** Wörtlich genommen endet die Immunität nach fester Zeit. Bei uns geht sie mit einer Rate w(a) verloren, die vom Alter abhängt. Das wäre
   ein anderes Modell, und beide Aussagen könnten nebeneinander stehen. Der Satz kann aber auch nur eine lose Umschreibung einer Rate sein.
 - **Anderes Alter.** Eine Arbeit derselben Autoren aus demselben Jahr hat laut Titel „continuous age-structure in the exposed and infectious classes“
-  (Optim. Control Appl. Methods 39(5), 1716–1727). Das klingt nach Zeit seit Infektion. Für die SIRS-Arbeit belegt das nichts.
+  (Optim. Control Appl. Methods 39(5), 1716–1727). Das klingt nach Zeit seit Infektion.
+  **Dagegen spricht** die SIR-Arbeit von Tahir, Khan, Din, Khan und Zaman 2021 (10.3934/dcdss.2021054, Tabelle 1 und Literaturliste auf der Verlagsseite gelesen).
+  Beide Autoren sind beteiligt, die SIRS-Arbeit ist dort als Nr. 18 zitiert. b(a) ist nur für 15 < a < 40 von null verschieden, das ist offenbar das Lebensalter.
+  Für die SIRS-Arbeit belegt beides nichts. **Ein echter Widerspruch zu unserem Beispiel bleibt gut möglich.**
 - **Engere Voraussetzungen.** Ist zum Beispiel w konstant und fällt die Empfänglichkeit nicht mit dem Alter, wäre Eindeutigkeit auch nach Satz C aus PR 261 zu erwarten.
   Konstantes g und w allein würden nicht genügen, denn dafür hat Auftrag 1 ein Beispiel mit mehreren Gleichgewichten (`BEWEIS.md`, Abschnitt 6).
 
@@ -160,9 +163,12 @@ widersprächen sich die beiden Aussagen, und eine wäre falsch. Das klärt nur d
 
 ## 6. Gibt es den positiven Satz aus Auftrag 2 schon?
 
-Gefragt ist nach PR 261 (Handbeweis, bei meiner Suche noch nicht fertig geprüft; hier geht es nur um Vorläufer, nicht um die Richtigkeit):
-- **Satz A:** g ≤ 2w in jedem Alter, dann genau ein Gleichgewicht mit Infektion, und alles pendelt sich dort ein. **Satz B:** Die 2 ist scharf.
-- **Satz C:** Fällt b/w mit dem Alter nicht (zum Beispiel w konstant, b nicht fallend), dann höchstens ein Gleichgewicht.
+Gefragt ist nach PR 261 (Handbeweis, von einer anderen KI-Sitzung geprüft, `pruefungen/pr-261.md`, kein Lean; hier geht es nur um Vorläufer). Vorausgesetzt sind
+trennbare Kontakte, endliches Höchstalter, gleichbleibende Bevölkerung und keine Todesfälle durch die Krankheit.
+- **Satz A:** Bei R0 > 1 und g ≤ 2w in jedem Alter gibt es genau ein Gleichgewicht mit Infektion. Jeder Verlauf, bei dem die Infektion nicht ausstirbt, pendelt
+  sich dort ein.
+- **Satz B:** Die 2 ist scharf, wenn die Lebensspanne passend lang gewählt werden darf.
+- **Satz C:** Fällt b/w mit dem Alter nicht (zum Beispiel w > 0 konstant, b nicht fallend), dann höchstens ein Gleichgewicht mit Infektion.
 
 **Ergebnis: kein Vorläufer gefunden, für keinen der drei Sätze.** Am nächsten kommen:
 
