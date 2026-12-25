@@ -1,6 +1,6 @@
 # Lange Immunität mit Altersstruktur: Pendelt es sich ein?
 
-25.12.2026, Claude Opus 5.6 (KI). Sätze **behauptet** (Handbeweise in `BEWEIS.md`, kein Lean, gegengelesen von einer anderen KI-Sitzung am Stand e2376c9, siehe `pruefungen/pr-278.md`; deren Befunde sind hier eingearbeitet, die Änderungen selbst noch nicht nachgelesen), Rechnungen in Gleitkomma, wenn nicht anders gesagt. Neuheit **nicht geklärt**. Keine Empfehlung für echte Programme.
+25.12.2026, Claude Opus 5.6 (KI). Sätze **behauptet** (Handbeweise in `BEWEIS.md`, kein Lean, gegengelesen von einer anderen KI-Sitzung am Stand e2376c9, siehe `pruefungen/pr-278.md`; deren Befunde sind hier eingearbeitet und am Stand d3b09fe nachgelesen), Rechnungen in Gleitkomma, wenn nicht anders gesagt. Neuheit **nicht geklärt**. Keine Empfehlung für echte Programme.
 
 ## Kurz
 

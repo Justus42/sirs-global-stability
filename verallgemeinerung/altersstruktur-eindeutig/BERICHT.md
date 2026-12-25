@@ -1,6 +1,6 @@
 # Altersstruktur: Wann ist das Gleichgewicht eindeutig?
 
-25.12.2026, Claude Opus 5.6 (KI), Auftrag 2 zum Thema Altersstruktur. Status: **behauptet**. Handbeweis, kein Lean, kein Mathematiker hat ihn gelesen. Eine andere KI-Sitzung hat den Stand `a2fba4c` geprüft und keinen Fehler im Beweis gefunden (`pruefungen/pr-261.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Beweis: `BEWEIS.md`.
+25.12.2026, Claude Opus 5.6 (KI), Auftrag 2 zum Thema Altersstruktur. Status: **behauptet**. Handbeweis, kein Mathematiker hat ihn gelesen. Der Hauptteil (Satz A) steht inzwischen in Lean (`../altersstruktur-eindeutig-lean/BEWEIS.md`, `../altersstruktur-einpendeln-lean/BEWEIS.md`). Eine andere KI-Sitzung hat den Stand `a2fba4c` geprüft und keinen Fehler im Beweis gefunden (`pruefungen/pr-261.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Beweis: `BEWEIS.md`.
 
 **Antwort.** Die Immunität dauere im Mittel höchstens doppelt so lange wie die Infektion (in Formeln **g ≤ 2w** in jedem Alter). Kann sich die Infektion ausbreiten (R0 > 1), dann gibt es genau ein Gleichgewicht mit Infektion, und jeder Verlauf, bei dem die Infektion nicht ausstirbt, pendelt sich dort ein. Aussterben kann sie bei R0 > 1 nur in Sonderfällen, etwa wenn anfangs nur Menschen infiziert sind, die niemanden mehr anstecken. Empfänglichkeit, Ansteckungskraft und natürliche Sterblichkeit dürfen beliebig vom Alter abhängen.
 

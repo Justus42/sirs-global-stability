@@ -232,3 +232,24 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6. Verfasser von 257, 261 und 262 high, von 260, 263 und 266 medium. Prüfer der fünf Arbeiten dieser Runde high, beim Prüfer von 257 liegt keine Angabe vor.
 - **Eingriffe von Justus, 3:** PDF von Chen und Wu beschafft, Netzsatz eingereicht, Auftrag zur Altersstruktur (über den Begleitchat). Zusammen sind es 69. Kein eigener Beweisschritt von ihm.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 40. **Verweigert:** kein Merge. **Sicherheitsfilter:** Eine Websuche des Prüfers von 260 wurde gestoppt und nicht umformuliert.
+
+## 25.12.2026, Nachtrag zu Runde 11 (Altersstruktur in Lean)
+
+- **Ergebnis, in Lean bewiesen und geprüft:** Gegenbeispiel mit mindestens drei Gleichgewichten mit Infektion, ohne Mücken (271, `pr-271`). Bei γ ≤ 2δ in fast jedem Alter genau ein Gleichgewicht bei R0 > 1, und jeder Verlauf mit Infizierten läuft dorthin (273, `pr-273`). **Geprüfte Bausteine:** 2. Verfasser und Prüfer sind dasselbe KI-Modell, kein Mathematiker hat es gelesen, Neuheit offen.
+- **Vorbehalt:** Dass es zu jedem Anfang einen Verlauf gibt, ist nicht mitbewiesen (Proposition 2.2 der Arbeit von 2019). Stabilität und genaue Zahl der Gleichgewichte im Gegenbeispiel auch nicht.
+- **Gefundene Fehler:** an den Beweisen keiner. Die erste Fassung der Aussage zum Einpendeln ließ übliche Anfangszustände aus, der Leser beanstandete es, die zweite Fassung bestand. Beim Formalisieren fiel in den Handbeweisen kein Fehler auf.
+- **Khan und Zaman 2018:** bleiben offen. Der Abstract behauptet genau ein Gleichgewicht bei R0 > 1. Einen freien Volltext gibt es laut Dot nicht, nur einen kostenpflichtigen und die Anfrage bei den Autoren. Vor einer Einreichung muss er gelesen sein.
+- **Palomar:** Der Netzsatz ist registriert, PALOMAR-2026-12-25-000226, Version 1, am 25.12. um 20:07 Uhr Berliner Zeit, Commit `81665b34e52db6ba616f50766178613334372e35` (Bildschirmfoto von Justus). Die Sperre für die Dateien des Eintrags endet damit. „No source found“ zu zwei Immunstufen in `lean/formalization.yaml` ist zu weit, bleibt aber wie registriert und ist für eine spätere Version von Eintrag 1 vorgemerkt.
+- **Aufträge:** Opus 5.6. Verfasser von 271 und 273 medium, alle Leser der Aussagen und Prüfer high.
+- **Eingriffe von Justus, 1:** Ja zu Lean, zugleich Dots Fund zu Khan und Zaman weitergegeben. Zusammen sind es 70. Kein eigener Beweisschritt.
+- **Prüfläufe:** 3 überholte Läufe abgebrochen (273 zwei, 274 einer), zusammen 43. **Verweigert:** kein Merge.
+
+## 25.12.2026, Runde 12 (Altersstruktur: zwei Niveaus, Städte, lange Immunität)
+
+- **Ergebnis:** Zwei stabile Niveaus im selben Modell (275, `pr-275`, Handbeweis, behauptet). Der Alterssatz gilt auch für viele Städte und Kontakte nach Alter (277, `pr-277`, Handbeweis, behauptet). Bei langer Immunität gibt es Bedingungen fürs Einpendeln und drei instabile Beispiele (278, `pr-278`, Sätze behauptet). Kein Lean, Raten künstlich, Neuheit offen.
+- **Geprüfte Bausteine:** 1, zwei gleiche Städte mit genau drei Gleichgewichten, zwei davon linear stabil (Beispiel 5 in 277, zwei Programme mit Fehlerschranken). Die Instabilität der drei Beispiele in 278 ist ebenso bestätigt, die Eindeutigkeit dort hängt an einem Hilfssatz mit Status „behauptet“.
+- **Vom Prüfer gefundene Fehler:** an den Beweisschritten von 275 und 277 keiner, beide Kurzfassungen sagten aber an zwei Stellen mehr als bewiesen. **In 278 war die erste Kurzfassung an zwei Stellen falsch**, weil Voraussetzungen fehlten (glatte Kurven und genügend kurze Infektion, Bedingung an die Genesungsrate). Der Prüfer fand dazu Gegenbeispiele mit Fehlerschranken. Dazu zwei kleine Lücken im Beweis und unbelegte Kontaktzahlen, sie sind gestrichen. Alle Befunde sind berichtigt und nachgelesen.
+- **Zum Status:** Die Köpfe von `altersstruktur-lange-immunitaet/` sagten noch „nicht nachgelesen“, das ist mit diesem Nachtrag berichtigt.
+- **Aufträge:** Opus 5.6, drei Verfasser und drei Prüfer, alle high.
+- **Eingriffe von Justus, 1:** die drei Ziele freigegeben, auch parallel. Zusammen sind es 71. Kein eigener Beweisschritt.
+- **Verweigert:** kein Merge.

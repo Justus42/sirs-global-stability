@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur bei langer Immunität: Einpendeln und Dauerwellen
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Gegengelesen von einer anderen KI-Sitzung am Stand e2376c9 (`pruefungen/pr-278.md`), deren Befunde sind eingearbeitet, die Änderungen selbst noch nicht nachgelesen. Kurzfassung: `BERICHT.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Gegengelesen von einer anderen KI-Sitzung am Stand e2376c9 (`pruefungen/pr-278.md`), deren Befunde sind eingearbeitet und am Stand d3b09fe nachgelesen. Kurzfassung: `BERICHT.md`.
 
 ## 1. Modell
 

@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: eindeutiges Gleichgewicht und Einpendeln bei g ≤ 2w
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere KI-Sitzung hat den Stand `a2fba4c` geprüft und keinen Fehler im Beweis gefunden (`pruefungen/pr-261.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Kurzfassung: `BERICHT.md`. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis. Satz A steht inzwischen in Lean, unter den etwas engeren Voraussetzungen der Arbeit von 2019 (`../altersstruktur-eindeutig-lean/BEWEIS.md`, `../altersstruktur-einpendeln-lean/BEWEIS.md`), das Übrige nicht. Eine andere KI-Sitzung hat den Stand `a2fba4c` geprüft und keinen Fehler im Beweis gefunden (`pruefungen/pr-261.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Kurzfassung: `BERICHT.md`. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
 
 ## 1. Modell und Aussagen
 
