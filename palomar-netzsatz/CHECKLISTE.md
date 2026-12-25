@@ -1,6 +1,6 @@
 # Checkliste für den Palomar-Eintrag zum Netzsatz
 
-Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `fatalTheorem` und `unconditionalTheorem` in `lean/SIRS/FatalNetwork/Main.lean`.
+Stand 25.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `widerFatalTheorem` und `widerExtinctionTheorem` in `lean/SIRS/FatalNetwork/WiderMain.lean`, `unconditionalTheorem` in `Main.lean`, `counterexample` in `Counterexample/Final.lean`.
 
 ## Zweite Fassung mit Todesfällen (maßgeblich)
 
