@@ -133,7 +133,7 @@ All four concern *R₀ > 1*. We derived two statements from ours in Lean, as we 
 checked the four foreign proofs either**; we read the statements and parts of the source text, and did not use them.
 
 **Several cities.** Apart from Theorem 15 of the paper, we found no theorem on global stability for *R₀ > 1* in SAIRS models with
-vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in reports in German: on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md), on [public Lean repositories](../literatur/2026-12-24_lean-repos.md), and on the [model with deaths](../literatur/2026-12-24_netz-todesfaelle.md) (all ended by 24 December 2026).
+vaccination and fading immunity on networks. The searches were limited. Their gaps are listed in reports in German: on [papers](../literatur/2026-12-23_vermutung-15-netz-langsame-impfung.md), on [public Lean repositories](../literatur/2026-12-24_lean-repos.md), and on the [model with deaths](../literatur/2026-12-24_netz-todesfaelle.md) (all ended by 24 December 2026). The search of public Lean repositories was repeated on 25 December 2026 and found nothing further to name.
 
 ## How the proof works
 
