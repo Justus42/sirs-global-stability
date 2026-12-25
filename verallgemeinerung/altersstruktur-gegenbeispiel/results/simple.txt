@@ -1,0 +1,16 @@
+PART 1: i(a;J)/J for all a in [24,27]
+  J = 1/10000  i/J > 0.08: proved   (range about 0.0817 .. 0.0821)
+  J = 1/400    i/J < 0.0058: proved   (range about 0.0054 .. 0.00566)
+  J = 1/5      i/J > 0.03: proved   (range about 0.0307 .. 0.0563)
+  J = 8        i/J < 0.0058: proved   (range about 3.1e-21 .. 0.0002)
+PART 2: survival 1 up to age 24, then (27-a)/3; total transmission weight 100
+  R0 = lim F(J)/J, value at J = 1e-12: 10.000027
+  signs of F(J)-J at ['1/10000', '1/400', '1/5', '8'] ['+', '-', '+', '-']
+  equilibrium J = 0.00128002839118
+  equilibrium J = 0.00540980913226
+  equilibrium J = 0.630820706469
+PART 3: with mosquitoes, same human rates, V = 10, mu_v = 10 (q = mu_v/(V*100) = 0.01), any death rate from age 27 on
+  signs at ['1/10000', '1/400', '1/5', '8'] ['+', '-', '+', '-']
+  equilibrium J = 0.00127993180971
+  equilibrium J = 0.00541297842000
+  equilibrium J = 0.612843752957

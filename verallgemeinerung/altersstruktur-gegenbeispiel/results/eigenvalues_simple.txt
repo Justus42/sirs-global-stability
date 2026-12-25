@@ -1,0 +1,3 @@
+J = 0.00128002839118: zeros with Re z > 0: 3.98 (largest angle step 0.02, |W| for y > 50 at most 0.20)
+J = 0.00540980913226: zeros with Re z > 0: 4.98 (largest angle step 0.55, |W| for y > 50 at most 0.20)
+J = 0.630820706469: zeros with Re z > 0: 1.99 (largest angle step 0.08, |W| for y > 50 at most 0.18)

@@ -1,0 +1,5 @@
+i/J at J = 1  : 1.5030539453092517e-05 .. 1.58675379981002e-05
+i/J at J = 10 : 1.5422269147752353e-05 .. 1.6247631347626745e-05
+Phi(10) > 1.02 Phi(1) pointwise : True
+Phi(1e-5) > Phi(10) pointwise   : True
+Phi(1e6) < Phi(1) pointwise     : True
