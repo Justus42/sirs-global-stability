@@ -1,0 +1,21 @@
+weight-too-small: Mild FAILS: Mild.lean:196:56: error: linarith failed to find a contradiction
+no-cut-off: Mild FAILS: Mild.lean:33:20: error: Application type mismatch: The argument
+unique-also-at-time-0: ExistenceStatement ok; ModelMild ok; ExistenceMain FAILS: ExistenceMain.lean:125:64: error: Application type mismatch: The argument
+starts-differ-anywhere: Mild FAILS: Mild.lean:237:30: error: Application type mismatch: The argument
+gap: Mild ok; MildProperties ok; ModelMild ok; ExistenceMain ok;
+unchanged: ExistenceStatement ok; Mild ok; MildProperties ok; ModelMild ok; ExistenceMain ok;
+null-set-invisible: ExistenceStatement ok; ModelMild ok; ExistenceMain FAILS: ExistenceMain.lean:152:2: error: Type mismatch
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.exists_solution depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.existence depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.agree depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.settling depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.almostEqual depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Rates.exists_mild' depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Mild.unique depends on sorryAx
+settling-without-infection: ExistenceStatement ok; ModelMild ok; ExistenceMain FAILS: ExistenceMain.lean:202:73: error: Application type mismatch: The argument
+unchanged: audit exit 0
+start-not-measurable: ExistenceStatement ok; ModelMild ok; ExistenceMain FAILS: ExistenceMain.lean:108:27: error(lean.invalidField): Invalid field `mul`: The environment does not contain `Eq
+start-age-0-exempt: ExistenceStatement ok; ModelMild FAILS: ModelMild.lean:200:35: error: Application type mismatch: The argument
+starts-at-fixed-age: ExistenceStatement ok; ModelMild FAILS: ModelMild.lean:210:9: error: Application type mismatch: The argument
+start-smaller-than-population: ExistenceStatement ok; ModelMild ok; ExistenceMain FAILS: ExistenceMain.lean:100:32: error: Invalid rewrite argument: Expected an equality or iff proof or definition na

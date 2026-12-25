@@ -1,0 +1,26 @@
+import SIRS.AgeStructure.ExistenceMain
+open Lean SIRS.AgeStructure
+/-- Does the term take a field out of `Params.Valid` without the named projection? -/
+def raw (e : Expr) : Bool :=
+  (e.find? fun | .proj n _ _ => n == ``Params.Valid | _ => false).isSome
+
+/-- All constants that a theorem uses, directly or indirectly, through types and proofs. -/
+partial def go (env : Environment) (n : Name) : StateM NameSet Unit := do
+  if (← get).contains n then return
+  modify (·.insert n)
+  if let some c := env.find? n then
+    let mut l := c.type.getUsedConstants
+    if let some v := c.value? (allowOpaque := true) then l := l ++ v.getUsedConstants
+    for m in l do go env m
+run_meta do
+  let env ← getEnv
+  let marks := [``Params.Valid.oldest_infect, ``Params.Valid.continuous_in_mean, ``Params.Valid.bounded,
+    ``Params.Valid.net_reproduction, ``Params.Valid.μ_infinite, ``Params.Valid.rec, ``Params.Valid.casesOn,
+    ``Params.IsSolutionAE.continuous, ``convergence, ``Mild.unique, ``sorryAx]
+  for t in [``existence, ``start, ``almostEqual, ``settling] do
+    let s := ((go env t).run {}).2
+    let direct := s.toList.filter fun n => match env.find? n with
+      | some c => raw c.type || ((c.value? (allowOpaque := true)).any raw)
+      | none => false
+    logInfo m!"{t}: fields of Valid taken directly in {direct}"
+    logInfo m!"{t}: {s.size} constants; uses {marks.filter s.contains}; does not use {marks.filter (!s.contains ·)}"
