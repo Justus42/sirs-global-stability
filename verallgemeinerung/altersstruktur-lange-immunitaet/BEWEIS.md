@@ -21,6 +21,8 @@ Hilfsgrößen: G(x) = x − 1 − ln x ≥ 0, null nur bei x = 1. Π(a) = ∫_a^
 
 ## 2. Satz 1: Einpendeln in Variante K, für jede Empfänglichkeit
 
+Vorarbeit: Ohne Schutzverlust und mit gleich ansteckenden Infizierten bewiesen Melnik und Korobeinikov 2013 das Einpendeln mit einer Funktion V derselben Bauart.
+
 **Satz 1.** Variante K, w > 0 fast überall, R0 > 1.
 1. Für beliebige b, h, g, w gibt es genau ein Gleichgewicht mit Infektion, J*.
 2. Ist zusätzlich **Π(a)·exp(−∫_0^a w) nicht steigend**, also Π' ≤ wΠ, dann läuft jede Lösung, bei der J einmal über eine Zeitspanne ω positiv bleibt, gegen dieses Gleichgewicht.
@@ -66,6 +68,8 @@ Dass die Infektion nicht verschwindet, ist mitbewiesen.
 **Bemerkung zu mehreren Niveaus.** Nach Teil 1 hat Variante K bei beliebigen Altersverläufen nie mehrere Gleichgewichte. Im üblichen SIRS kommen sie vor, sogar bei konstantem g > 2w (`../altersstruktur-eindeutig/BEWEIS.md`, Satz B). Der Effekt hängt also ganz daran, dass die Schutzuhr erst mit der Genesung startet.
 
 ## 3. Satz 2: das übliche SIRS bei kurzer Infektion
+
+Vorarbeit: Für lebenslange Immunität (w = 0) stehen A, B und die Formel Re z ≈ −B/(2A) bei Andreasen 1992, Gleichungen (11) und (12) (siehe `BERICHT.md`, Abschnitt 4). Neu gegenüber dieser Arbeit sind hier der Schutzverlust, die beiden Bedingungen und die Fehlerabschätzung.
 
 Sei g = 1/ε konstant und H := hπ/g fest, während ε → 0. b und H seien Lipschitz-stetig, H(ω) = 0, w messbar, beschränkt und fast überall positiv, R = ∫H b da > 1. s0 und J0 seien das Gleichgewicht des Grenzmodells:
 

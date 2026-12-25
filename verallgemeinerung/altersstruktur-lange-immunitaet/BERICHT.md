@@ -68,17 +68,27 @@ Die Wellen kommen im Modell also nur bei kleinem R0, kurzer Infektion und schmal
 
 Bekannt ist für **lebenslange** Immunität (Belege in `literatur/2026-12-25_alter-sirs-neuheit.md`):
 - Instabilität, wenn die Ansteckungskraft in einer Altersgruppe gebündelt ist: Thieme 1991, nicht im Volltext gelesen. Hopf-Verzweigung und simulierte Wellen: Kuniya und Inaba 2023.
-- Instabilität durch altersabhängige Empfänglichkeit: Andreasen 1992 und 1995, siehe Abschnitt 4.
+- Instabilität durch mit dem Alter sinkende Empfänglichkeit, mit simulierter Dauerwelle: Andreasen 1992, siehe Abschnitt 4.
 - Einpendeln bei altersabhängiger Empfänglichkeit mit derselben Art von Funktion V: Melnik und Korobeinikov 2013, siehe Abschnitt 4.
 
 Darüber hinaus gehen, soweit unsere Suche reicht:
 - **Beispiele mit deutlichem Schutzverlust.** Man verliert den Schutz im Mittel alle 10, 5 oder 2 Jahre, also vielfach im Leben. Dass Thiemes Instabilität bei *sehr* langsamem Schutzverlust bestehen bleibt, war zu erwarten und ist nicht das Neue.
-- **Die beiden Bedingungen, die Altersverlauf und Schutzverlust vergleichen**, und die Zahl B mit Schutzverlust.
-- **Satz 1** mit Schutzverlust und beliebiger Empfänglichkeit.
+- **Der Schutzverlust in der Zahl B** (der Zusatzterm w·∫H b²) und die beiden Bedingungen, die Altersverlauf und Schutzverlust vergleichen. B ohne Schutzverlust ist Andreasens Formel.
+- **Satz 1**, also V mit Schutzverlust **und** altersabhängiger Ansteckungskraft. Ohne beides steht der Satz bei Melnik und Korobeinikov.
 
 Das ist kein Beleg für Neuheit. In der Kurzsuche fanden sich zu „SIRS mit Lebensalter“ und Wellen nur Arbeiten, in denen „Alter“ die Zeit seit Infektion oder Genesung ist, oder solche ohne Schutzverlust.
 
-LITERATURLUECKE
+## 4. Die beiden wichtigsten Vorarbeiten
+
+**Andreasen 1992**, „Instability in an SIR-model with age-dependent susceptibility“, [IMFUFA-Text 233, S. 35–48](https://rucforsk.ruc.dk/ws/portalfiles/portal/2051357/IMFUFA_233.pdf), Volltext gelesen (Scan). Die Buchfassung von 1995 (Wuerz, S. 3–14) nicht.
+- Dasselbe Modell mit trennbaren Kontakten und kurzer Infektion, aber **lebenslanger** Immunität. Formel (12) dort ist unser −B/(2A) für w = 0, Formel (11) unsere Frequenz. Satz 2 ist im Kern seine Methode, erweitert um den Schutzverlust.
+- Sein Schluss: Dauerwellen gibt es bei trennbaren Kontakten nur, wenn die Empfänglichkeit „im Mittel“ mit dem Alter sinkt. Er hält das für biologisch unwahrscheinlich.
+- Über die langsamen Eigenwerte schreibt er, sie seien im Allgemeinen nicht bekannt. Dafür haben wir in Satz 2 die Bedingungen, die P(z) ≠ 0 sichern.
+- Schutzverlust kommt nicht vor.
+
+**Melnik und Korobeinikov 2013** ([10.3934/mbe.2013.10.369](https://doi.org/10.3934/mbe.2013.10.369)), Modell und Hauptsatz gelesen. SIR und SEIR, Empfänglichkeit beliebig vom Alter abhängig, **alle Infizierten gleich ansteckend**, kein Schutzverlust. Bei R0 > 1 pendelt sich dort alles ein. Die Funktion V ist dieselbe Bauart wie unsere.
+
+**Nicht gelesen:** Thieme 1991, Andreasen 1995, Cha, Iannelli und Milner 2000 („Stability change of an epidemic model“, bei Kuniya und Inaba zitiert), Inabas Buch von 2017. Google Scholar und MathSciNet nicht durchsucht.
 
 ## 5. Was hält, was fehlt, nächster Schritt
 
