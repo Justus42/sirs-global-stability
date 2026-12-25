@@ -1,0 +1,24 @@
+breite Malariaspannen        sd=0.00 y  max R=  0.083  rising: True
+breite Malariaspannen        sd=0.05 y  max R=  0.015  rising: True
+breite Malariaspannen        sd=0.10 y  max R= -0.111  rising: False
+breite Malariaspannen        sd=0.20 y  max R= -0.370  rising: False
+breite Malariaspannen        sd=0.30 y  max R= -0.532  rising: False
+breite Malariaspannen        sd=0.50 y  max R= -0.769  rising: False
+breite Malariaspannen        sd=1.00 y  max R= -0.803  rising: False
+breite Malariaspannen        sd=2.00 y  max R= -0.682  rising: False
+zweifach geweitet            sd=0.00 y  max R=  0.683  rising: True
+zweifach geweitet            sd=0.05 y  max R=  0.608  rising: True
+zweifach geweitet            sd=0.10 y  max R=  0.396  rising: True
+zweifach geweitet            sd=0.20 y  max R= -0.139  rising: False
+zweifach geweitet            sd=0.30 y  max R= -0.431  rising: False
+zweifach geweitet            sd=0.50 y  max R= -0.819  rising: False
+zweifach geweitet            sd=1.00 y  max R= -0.995  rising: False
+zweifach geweitet            sd=2.00 y  max R= -0.895  rising: False
+alle hoechstens 100-fach     sd=0.00 y  max R=  0.427  rising: True
+alle hoechstens 100-fach     sd=0.05 y  max R=  0.442  rising: True
+alle hoechstens 100-fach     sd=0.10 y  max R=  0.435  rising: True
+alle hoechstens 100-fach     sd=0.20 y  max R=  0.401  rising: True
+alle hoechstens 100-fach     sd=0.30 y  max R=  0.384  rising: True
+alle hoechstens 100-fach     sd=0.50 y  max R=  0.353  rising: True
+alle hoechstens 100-fach     sd=1.00 y  max R=  0.236  rising: True
+alle hoechstens 100-fach     sd=2.00 y  max R= -0.176  rising: False

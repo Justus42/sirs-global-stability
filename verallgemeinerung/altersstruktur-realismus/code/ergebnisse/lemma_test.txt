@@ -1,0 +1,2 @@
+max P = J ds/dJ: 0.00e+00, max Q/i: 0.00e+00  (both must be <= 0 up to rounding)
+condition violated (example): max Q = 0.0179 > 0
