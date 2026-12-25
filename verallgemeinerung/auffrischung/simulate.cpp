@@ -38,18 +38,18 @@ int main(){
     for(long t=0;t<steps;t++){
       double yh=y*exp((beta*S-g)*h/2); double F=beta*yh, e=exp(-F*h), eh=exp(-F*h/2), ei=exp(-imp*h);
       e*=ei; eh*=sqrt(ei);
-      double inf=0,vacc=0,Sn=0;
+      double inf=0,vacc=0,Sn=0, q=-expm1(-(F+imp)*h), qh=-expm1(-(F+imp)*h/2);   // 1-e, 1-eh without cancellation when F is tiny
       // clock j -> j+1; two straight pieces of the ring buffer
       double carry=0;
       for(int part=0;part<2;part++){
         int j0=part?n-head:0, j1=part?n-1:min(n-1,n-head); double*zp=&z[0]+(part?-(n-head):head),*bp=&b[0]+(part?-(n-head):head);
-        if(grad) for(int j=j0;j<j1;j++){ double zz=zp[j],sg=1-0.5*(P[j]+P[j+1]),x=(F+imp)*sg*h,zn=zz*exp(-x),gm=0.5*(G[j]+G[j+1]);
-          inf+=(zz-zn)*gm; vacc+=(G[j]-G[j+1])*0.5*(zz+zn); zp[j]=zn; Sn+=G[j+1]*zn*(1-P[j+1]);}
+        if(grad) for(int j=j0;j<j1;j++){ double zz=zp[j],sg=1-0.5*(P[j]+P[j+1]),x=(F+imp)*sg*h,lost=-zz*expm1(-x),zn=zz-lost,gm=0.5*(G[j]+G[j+1]);
+          inf+=lost*gm; vacc+=(G[j]-G[j+1])*0.5*(zz+zn); zp[j]=zn; Sn+=G[j+1]*zn*(1-P[j+1]);}
         else for(int j=j0;j<j1;j++){ double zz=zp[j],d=bp[j]*(P[j]-P[j+1]);
           double zn=zz*e+d*eh, gm=0.5*(G[j]+G[j+1]);
-          inf+=(zz*(1-e)+d*(1-eh))*gm; vacc+=(G[j]-G[j+1])*0.5*(zz+zn+bp[j]*(P[j]+P[j+1])); zp[j]=zn; Sn+=G[j+1]*zn;}}
+          inf+=(zz*q+d*qh)*gm; vacc+=(G[j]-G[j+1])*0.5*(zz+zn+bp[j]*(P[j]+P[j+1])); zp[j]=zn; Sn+=G[j+1]*zn;}}
       {int i=head+n-1; if(i>=n)i-=n; carry=G[n-1]*(z[i]+(grad?0:b[i]*P[n-1]));}
-      if(vac) vacc+=carry; else { inf+=z_old*(1-e); z_old=z_old*e+carry; Sn+=z_old; }
+      if(vac) vacc+=carry; else { inf+=z_old*q; z_old=z_old*e+carry; Sn+=z_old; }
       double rec=g*h*yh; double yn=y+inf-rec; if(yn<0)yn=1e-300;
       head=(head-1+n)%n; b[head]=rec+vacc; z[head]=grad?b[head]:0; S=Sn; y=yn;
       if(t%per==0) ys.push_back(y);

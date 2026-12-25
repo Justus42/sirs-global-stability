@@ -11,7 +11,7 @@ Es geht um ein stark vereinfachtes Modell. **Daraus folgt keine Empfehlung für 
 2. **Aber Wellen.** Bei regelmäßigen Abständen (Streuung ±10 %) kann das Gleichgewicht kippen, dann kommt die Infektion dauerhaft in Wellen. Beispiel in der Abbildung links: im Mittel 0,23 % statt 0,49 % Infizierte bei gleich vielen verbrauchten Impfungen, im Gipfel aber 1,1 %.
 3. **Der Mittelweg vermeidet den Konflikt meistens.** Mit ungefähr regelmäßigen Abständen (±25 %) blieb es in 14 von 16 simulierten Fällen ruhig, bei fast so wenigen Infizierten. In den beiden anderen Fällen gab es Wellen.
 4. **Zwei Umstände, die wichtig scheinen.** Alle Wellen hier entstanden unter der Annahme, dass (a) **auch noch Geschützte geimpft werden** und (b) eine Infektion den nächsten Impftermin verschiebt. Fehlt eine davon, fand ich in 8 Beispielen kein instabiles Gleichgewicht (ohne (a) verschwand die Infektion in 5 davon ganz). Acht Beispiele sind wenig: Dass der Effekt beide Umstände braucht, ist damit nicht gezeigt.
-5. **Allgemeiner Satz (Handbeweis).** Bei genau festen Abständen ist das Gleichgewicht immer instabil, wenn der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Bei rein zufälligen Abständen ist es stabil, wenn der Schutz ganz oder gar nicht verloren geht und seine Dauer eine bestimmte Bedingung erfüllt, die grob „von Mensch zu Mensch unterschiedlich genug“ heißt (Abschnitt 4).
+5. **Allgemeiner Satz (Handbeweis).** Bei genau festen Abständen ist das Gleichgewicht immer instabil, wenn der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Wie lang das ist, hängt vom Fall ab. Es kann weit jenseits medizinisch möglicher Werte liegen. Bei rein zufälligen Abständen ist es stabil, wenn der Schutz ganz oder gar nicht verloren geht und seine Dauer eine bestimmte Bedingung erfüllt, die grob „von Mensch zu Mensch unterschiedlich genug“ heißt (Abschnitt 4).
 
 ![Zielkonflikt](results/auffrischung.png)
 
@@ -60,9 +60,9 @@ Bei den rein zufälligen Abständen traten die instabilen Fälle in diesem Raste
 | 8 | 1 Jahr, 50 % | 1,00 | 0,32 | keine Welle | | | 0,91 |
 
 - **Im Mittel** lag die Welle in allen Läufen unter dem zufälligen Wert, auch bei allmählich nachlassendem Schutz.
-- **Im Gipfel** lag sie bei ±10 % meist darüber, 1,3- bis 20-mal so hoch, aber nicht immer (zweite Zeile).
+- **Im Gipfel** lag sie bei ±10 % meist darüber, 1,3- bis 9-mal so hoch, aber nicht immer (zweite Zeile). In zwei Läufen mit 2 Jahren Schutz war es das 15- und 17-Fache, aber nur rechnerisch: Im Tal war dort weniger als ein Mensch auf der ganzen Erde infiziert, real wäre die Infektion erloschen.
 - **Der Takt** ist etwas kürzer als der Impfabstand, in der vorletzten Zeile etwa halb so lang.
-- **Wellen trotz stabilem Gleichgewicht** kommen vor: R0 = 3, Schutz 1 Jahr (50 %), Abstände ±15 %. Nach einem kleinen Anstoß wird es ruhig, nach einem großen bleiben Wellen bis 2,6 %. In der vorletzten Zeile gibt es je nach Start eine zweite Welle mit Gipfel 7,2 %.
+- **Wellen trotz stabilem Gleichgewicht** kommen vor: R0 = 3, Schutz 1 Jahr (50 %), Abstände ±15 %. Nach einem kleinen Anstoß wird es ruhig, nach einem großen bleiben Wellen bis 2,6 %. In der vorletzten Zeile gibt es je nach Start eine zweite Welle mit Gipfel 7,2 %. Sie ist nur rechnerisch: Ihr Tal liegt bei einem Billiardstel der Bevölkerung, real wäre die Infektion erloschen.
 - **Sehr tiefe Täler** wie in der vierten Zeile hieße: in einer echten Stadt stirbt die Infektion dort aus oder wird neu eingeschleppt. Mit ständiger schwacher Einschleppung blieben die Wellen, in dieser Zeile mit Gipfel 5,1 %.
 
 ### Gegenprobe
@@ -78,9 +78,9 @@ Eine Welle stellt bei vielen Menschen gleichzeitig die Uhr. Sind die Abstände s
 
 ## 4. Wie unterschiedlich müssen Schutzdauer oder Abstände sein?
 
-- **Abstände rein zufällig:** Bei ganz oder gar nicht verlorenem Schutz reicht eine Streuung der Schutzdauer ab 71 % aus, **wenn die Schutzdauer Gamma-verteilt ist** (Handbeweis, Satz 1). Gamma-verteilt heißt: eine übliche Kurvenform mit einem Gipfel oder stetigem Abfall, bei der Mittelwert und Streuung alles festlegen. Für andere Formen reicht die Streuung allein nicht: Hält der Schutz bei der einen Hälfte kurz und bei der anderen genau 19/3-mal so lang, streut er um 73 %, und die Bedingung des Satzes ist bei langem Schutz trotzdem verletzt. Gerechnet lag die Grenze zwischen 35 und 50 %, bei allmählichem Verlust zwischen 50 und 70 %.
+- **Abstände rein zufällig:** Bei ganz oder gar nicht verlorenem Schutz reicht eine Streuung der Schutzdauer ab 71 % aus, **wenn die Schutzdauer Gamma-verteilt ist** (Handbeweis, Satz 1). Gamma-verteilt heißt: eine übliche Kurvenform mit einem Gipfel oder stetigem Abfall, bei der Mittelwert und Streuung alles festlegen. Für andere Formen reicht die Streuung allein nicht: Hält der Schutz bei der einen Hälfte kurz und bei der anderen genau 19/3-mal so lang, streut er um 73 %, und trotzdem fand sich ein instabiles Gleichgewicht (R0 = 3, `SATZ.md`, Abschnitt 3). Gerechnet lag die Grenze zwischen 35 und 50 %, bei allmählichem Verlust zwischen 50 und 70 %.
 - **Abstände ±10 %:** Unterschiedliche Schutzdauer allein hilft dann wenig. Selbst bei 100 bis 140 % Streuung fand ich noch instabile Gleichgewichte (bei 140 % nur für R0 bis 2).
-- **Abstände genau fest:** Hier reicht keine Streuung der Schutzdauer, wenn der Schutz lang genug hält (Satz 3, für glatte Schutzkurven).
+- **Abstände genau fest:** Hier reicht keine Streuung der Schutzdauer, wenn der Schutz lang genug hält (Satz 3, für glatte Schutzkurven). „Lang genug“ kann aber extrem lang sein: Bei hohem R0 und seltenen Impfungen blieb das Gleichgewicht in manchen Fällen selbst beim 3000-Fachen der Ansteckungsdauer stabil.
 - **Umgekehrt helfen unregelmäßige Abstände schnell.** Bei 71 % oder 100 % Streuung der Schutzdauer habe ich gezielt nach Instabilität gesucht, mit R0 bis 20 und Schutz bis zum 3000-Fachen der Ansteckungsdauer. Das ist absichtlich extrem und **medizinisch nicht plausibel** (bei einer Woche Ansteckung fast 60 Jahre Schutz), es soll nur die Vermutung auf die Probe stellen. Bei Abständen ±35 % fand ich in 1969 Rechnungen keine, bei ±25 % nur 8 in 2152, alle bei allmählichem Verlust.
 
 ## 5. Literatur: ist das schon bekannt?

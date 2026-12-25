@@ -9,7 +9,7 @@ Eine Stadt. Schutz nach Infektion und Impfung lässt nach. Geimpft werden alle, 
 
 - **Satz 1.** Kommen die Impfungen rein zufällig (jeden Tag dieselbe Chance), klingen kleine Störungen des Gleichgewichts immer ab. Voraussetzung: Der Schutz geht ganz oder gar nicht verloren, und seine Dauer ist unterschiedlich genug (Bedingung (B)). Das gilt für jede Impfrate.
 - **Satz 2.** Voraussetzung: Der Schutz lässt allmählich nach, oder er geht ganz oder gar nicht verloren und **die Verlustrate fällt nicht mit der Zeit** (wer lange geschützt war, verliert den Schutz mindestens so leicht wie am Anfang). Dann gibt es bei gleich vielen Impfungen mit genau festen Abständen höchstens so viele Infizierte wie mit jeder anderen Verteilung der Abstände, oder es gibt mit festen Abständen gar kein Gleichgewicht mit Infektion. Ohne die Voraussetzung ist die Aussage falsch (Beispiel am Ende von Abschnitt 4). (Verglichen werden Gleichgewichte, nicht Mittelwerte über Wellen.)
-- **Satz 3.** Bei genau festen Abständen ist das Gleichgewicht instabil, sobald der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Das gilt für jedes R0, jede glatte Schutzkurve und jeden Abstand, bei dem die Infektion bleibt.
+- **Satz 3.** Bei genau festen Abständen ist das Gleichgewicht instabil, sobald der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Das gilt für jedes R0, jede glatte Schutzkurve und jeden Abstand, bei dem die Infektion bleibt. **Was „lang genug“ heißt, hängt vom Fall ab und kann weit jenseits medizinisch möglicher Werte liegen** (Ende von Abschnitt 5).
 - **Folgerung (Zielkonflikt).** Geht der Schutz rein zufällig verloren und hält er lang genug, dann haben feste Abstände echt weniger Infizierte, aber ein instabiles Gleichgewicht. Rein zufällige Abstände mit gleich vielen Impfungen haben echt mehr Infizierte und ein stabiles.
 - **Satz 4.** Impft man nur Menschen, die ihren Schutz schon verloren haben, hängt die Zahl der Infizierten im Gleichgewicht nur von der Zahl der Impfungen ab, nicht von den Abständen.
 
@@ -65,6 +65,8 @@ Sei Re z ≥ 0 und w = z + ν. *Fall ν ≤ γ:* 1 + (γ−ν)P̂(w) = ν/γ + (
 In beiden Fällen ist der Realteil der Klammer in (3) positiv, die linke Seite hat Realteil > 0. Widerspruch. ∎
 
 Für allmählich nachlassenden Schutz gilt der Beweis nicht.
+
+**Große Streuung allein genügt nicht.** Hält der Schutz bei der einen Hälfte genau T₁ und bei der anderen genau 19T₁/3, ist der CV 0,73. Bei ω = 3π/(2T₁) ist sin(ωT₁) = sin(19ωT₁/3) = −1, also ist (B) für große γT₁ verletzt. Mit T₁ = 25 Ansteckungsdauern, R0 = 3 und rein zufälligen Abständen von im Mittel 750 hat (3) die Nullstellen 0,00916 ± 0,155i, das Gleichgewicht mit 0,66 % Infizierten ist also instabil (Gleitkommarechnung, vom Prüfer gefunden, hier nachgerechnet).
 
 ## 4. Satz 2: feste Abstände haben die wenigsten Infizierten
 
@@ -132,7 +134,9 @@ Für großes ω0 hat H nach Rouché genau eine Nullstelle in der Scheibe, mit Re
 
 **Anschaulich.** ω0 ist der eigene Takt der Epidemie. Eine Welle stellt viele Uhren gleichzeitig. Nach genau M kommen all diese Menschen gleichzeitig wieder zur Impfung und verschwinden aus den Empfänglichen. Passt M zu einer ganzen Zahl von Takten, verstärkt das die Welle. Ist M viel länger als der Takt, passt es immer irgendwo.
 
-**Probe an Zahlen.** `fixed_interval.py` berechnet die Nullstellen von (2) bei festem M. In allen 24 Rechnungen liegt neben jeder vorhergesagten Nullstelle eine echte, alle rechts der Achse, der Abstand wird mit wachsendem ω0 im Ganzen kleiner. In den 10 gerechneten Beispielen war das Gleichgewicht ab T = 104 Ansteckungsdauern (zwei Jahre Schutz bei einer Woche) immer instabil, bei 26 und 52 nicht immer.
+**Probe an Zahlen.** `fixed_interval.py` berechnet die Nullstellen von (2) bei festem M. In allen 24 Rechnungen liegt neben jeder vorhergesagten Nullstelle eine echte, alle rechts der Achse, der Abstand wird mit wachsendem ω0 im Ganzen kleiner. In 10 ausgewählten Beispielen war das Gleichgewicht ab T = 104 Ansteckungsdauern instabil, bei 26 und 52 nicht immer. Das ist nicht die Regel, siehe unten.
+
+**Wie lang ist lang genug?** W wächst auf (0, 1) nur um Q_M/(1 − E_M). Damit sicher ein Takt k hineinpasst, muss für κ = 1 grob ω0M > 4π(1 − E_M)/Q_M sein (Überschlag vom Prüfer, keine bewiesene Schwelle). Kommen nur wenige uninfiziert bis zum Impftermin, also bei hohem R0 und seltenen Impfungen, ist Q_M klein und die Schranke sehr groß. Dann kann das Gleichgewicht noch beim 3000-Fachen der Ansteckungsdauer stabil sein. In einer Zufallsstichprobe des Prüfers war das in 12 von 40 Fällen so, in meiner mit anderer Auswahl seltener (`results/fixed_interval_random.txt`).
 
 ## 6. Folgerung: der Zielkonflikt
 
@@ -146,7 +150,7 @@ Dass die Abstände dafür nicht ganz fest sein müssen, zeigt das Beispiel in Ab
 
 Zeiteinheit Ansteckungsdauer (eine Woche). Schutz exponentiell mit T = 52, Abstand in 100 gleichen Stufen (Streuung ±10 %) mit Mittel M = 93, F = 1/260. Daraus folgen exakt R0 ≈ 1,99325, 0,193 % Infizierte und 0,498 Impfungen je 52 Wochen.
 Das charakteristische Polynom hat genau zwei Nullstellen mit Re z > 0, streng eingeschlossen mit Intervallrechnung (`exact_example.py`): 0,001175965721… ± 0,07446080367…i. Mit 4 oder 25 Stufen (Streuung 50 % oder 20 %) gibt es keine.
-Das unabhängig geschriebene `model.py` gibt dieselbe Nullstelle auf fünf Stellen, aber ohne strenge Fehlerschranke. Für „geprüft“ nach Abschnitt 4 des Protokolls fehlt also ein zweites strenges Programm.
+Das unabhängig geschriebene `model.py` gibt dieselbe Nullstelle auf fünf Stellen, ohne strenge Fehlerschranke. Der Prüfer berichtet, dass sein eigenes strenges Programm auf anderem Weg dasselbe Ergebnis hat (kommt mit seinem Bericht ins Repo).
 
 ## 8. Satz 4: nur Ungeschützte impfen
 

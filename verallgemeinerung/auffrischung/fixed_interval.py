@@ -2,7 +2,9 @@
 Shape of the protection curve, R0 and doses per mean protection time are held fixed, T / infectious period grows.
 Predicted unstable zero: z = i w0 sqrt(w(q0)) - ln(q0)/M with w0^2 = F gamma, w(q) = kappa + Q(M) q / (1 - E(M) q),
 where q0 in (0,1) solves w0 M sqrt(w(q0)) = 2 pi k. Negative q0 with odd multiples of pi works the same way.
-Part 1: leading zero. Part 2: true zeros next to the predicted ones with 0.4 < |q0| < 0.9, the range the proof covers."""
+Part 1: leading zero. Part 2: true zeros next to the predicted ones with 0.4 < |q0| < 0.9, the range the proof covers.
+With the argument "random": how often random cases are unstable at two fixed, very long protection times."""
+import sys
 import numpy as np
 from scipy.optimize import brentq
 from scipy.special import gammaincc
@@ -106,6 +108,14 @@ def job2(a):
 
 if __name__ == "__main__":
     from multiprocessing import Pool
+    if "random" in sys.argv:         # how long is long enough? random cases at two fixed, very long protection times
+        r = np.random.default_rng(3)
+        J = [(bool(i % 2), 1.2 + 10 * r.random(), r.uniform(.3, 1), 10 ** r.uniform(-1.3, .3), 0) for i in range(64)]
+        with Pool(4) as p:
+            for f in (300, 3000):
+                res = [x for x in p.map(job, [j[:4] + (f,) for j in J], chunksize=1) if x[1] is not None]
+                print(f"T = {f} infectious periods, R0 1.2..11.2, cx 0.3..1, 0.05..2 doses per T: {len(res)} endemic, no unstable zero found in {sum(x[1][2] is None or x[1][2].real <= 0 for x in res)}")
+        sys.exit()
     J = [(l, R0, cx, D, f) for l in (False, True) for R0, cx, D in ((2, 1, .5), (1.5, 1, .3), (3, .5, .5), (5, 1, 1), (3, 1, 1)) for f in (26, 52, 104, 208, 416, 832, 1664, 3328)]
     print("1. leading zero\nloss R0 cx doses per T | T / infectious period | w0 M | leading zero * M (Re > 0: unstable) | infected %")
     with Pool(4) as p:
