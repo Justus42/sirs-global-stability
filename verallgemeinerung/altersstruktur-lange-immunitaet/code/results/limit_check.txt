@@ -1,0 +1,19 @@
+falling b, H rising in between: predicted Re z = +0.0525
+   g =    50:  z = +0.0697 +1.529i  (frequency predicted 1.529)  True
+   g =   200:  z = +0.0579 +3.061i  (frequency predicted 3.057)  True
+   g =   800:  z = +0.0547 +6.117i  (frequency predicted 6.115)  True
+   g =  3200:  z = +0.0543 +12.230i  (frequency predicted 12.229)  True
+same curves, faster waning: predicted Re z = -0.2689
+   g =    50:  z = -0.2689 +2.501i  (frequency predicted 2.492)  True
+   g =   200:  z = -0.2671 +4.987i  (frequency predicted 4.984)  True
+   g =   800:  z = -0.2672 +9.970i  (frequency predicted 9.968)  True
+   g =  3200:  z = -0.2672 +19.937i  (frequency predicted 19.936)  True
+H and b both rise, then fall: predicted Re z = -0.1145
+   g =    50:  z = -0.1148 +2.661i  (frequency predicted 2.658)  True
+   g =   200:  z = -0.1145 +5.318i  (frequency predicted 5.317)  True
+   g =   800:  z = -0.1145 +10.634i  (frequency predicted 10.634)  True
+   g =  3200:  z = -0.1145 +21.268i  (frequency predicted 21.268)  True
+
+real	0m1.237s
+user	0m1.120s
+sys	0m0.036s
