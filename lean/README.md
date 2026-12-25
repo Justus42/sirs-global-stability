@@ -22,6 +22,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `SIRS/TwoStage/` | the same with two infectious stages; `ThreeStages.lean`: a counterexample with three |
 | `SIRS/Stages/` | the same with any number of infection stages and one recovery rate per city |
 | `SIRS/ImmuneStages/` | the same with two stages of immunity; `ThreeStages.lean`: a counterexample with three |
+| `SIRS/LateWaning/` | the same with two states of protection, one after the other, where protection can also be lost directly from the first one; the risk of losing it may rise, stay constant or fall with time, differently in each city. With `ε = 0` it is the theorem of `SIRS/ImmuneStages/` |
 | `SIRS/ImmuneBirths/` | the same with two stages of immunity, births and deaths, `thresholdTheorem` in `Main.lean`. Cities with and without births may be mixed, and in a city with births the second stage may last for life |
 | `SIRS/Unified/` | **the main theorem** `Unified.thresholdTheorem`: births, three death rates, vaccination and saturation at once |
 | `SIRS/Unordered/` | the main model with arbitrary positive death rates; for `1 < R0` convergence if every city satisfies one of two conditions |
