@@ -1,0 +1,36 @@
+b-g-w-h+ rho=1e+05 R=0.7926 elasticity=0.264 (scipy 0.264)
+b-g-w-h+ rho=3e+04 R=0.5832 elasticity=0.322 (scipy 0.322)
+b-g-w-h+ rho=9000 R=0.3847 elasticity=0.276 (scipy 0.276)
+b-g-w-h+ rho=2700 R=0.1686 elasticity=0.131 (scipy 0.131)
+b-g-w-h+ rho=810 R=-0.05975 elasticity=-0.0542 (scipy -0.0542)
+b-g-w-h+ rho=1479 R=0.05279 elasticity=0.0413 (scipy 0.0413)
+b-g-w-h+ rho=810 R=-0.05979 elasticity=-0.0545 (scipy -0.0545)
+b-g-w-h+ rho=1094 R=-0.0059 elasticity=-0.0046 (scipy -0.0046)
+b-g-w-h+ rho=1272 R=0.02345 elasticity=0.0183 (scipy 0.0183)
+b-g-w-h+ rho=1094 R=-0.005893 elasticity=-0.00459 (scipy -0.00459)
+b-g-w-h+ rho=1180 R=0.008769 elasticity=0.00684 (scipy 0.00684)
+b-g-w-h+ rho=1094 R=-0.005896 elasticity=-0.0046 (scipy -0.0046)
+LAST POSITIVE 1180.007117260646
+    len [0.003  0.0195 0.0427 0.5703 0.0025 0.3481 0.0139]
+    bJ [299.7194 299.7194   0.254    0.254    0.254    0.254    0.254 ]
+    g [2696.9759   12.3624   12.3624   12.3624    3.8623    2.2957    2.2956]
+    w [11.5782 11.5782 11.5782  0.0098  0.0098  0.0098  0.0098]
+    h [   1.        1.        1.        1.        1.0085 1180.0048 1180.0049]
+b-g-w-h+ rho=1e+05 R=0.7926 elasticity=0.261 (scipy 0.261)
+b-g-w-h+ rho=3e+04 R=0.5832 elasticity=0.322 (scipy 0.322)
+b-g-w-h+ rho=9000 R=0.3847 elasticity=0.276 (scipy 0.276)
+b-g-w-h+ rho=2700 R=0.1686 elasticity=0.131 (scipy 0.131)
+b-g-w-h+ rho=810 R=-0.05742 elasticity=-0.0531 (scipy -0.0531)
+b-g-w-h+ rho=1479 R=0.0528 elasticity=0.0413 (scipy 0.0413)
+b-g-w-h+ rho=810 R=-0.05976 elasticity=-0.0543 (scipy -0.0543)
+b-g-w-h+ rho=1094 R=-0.005902 elasticity=-0.0046 (scipy -0.0046)
+b-g-w-h+ rho=1272 R=0.02345 elasticity=0.0183 (scipy 0.0183)
+b-g-w-h+ rho=1094 R=-0.005899 elasticity=-0.0046 (scipy -0.0046)
+b-g-w-h+ rho=1180 R=0.008766 elasticity=0.00684 (scipy 0.00684)
+b-g-w-h+ rho=1094 R=-0.005896 elasticity=-0.0046 (scipy -0.0046)
+LAST POSITIVE 1180.007117260646
+    len [0.003  0.0195 0.0427 0.57   0.0038 0.3559 0.005 ]
+    bJ [299.2756 299.2756   0.2536   0.2536   0.2536   0.2536   0.2536]
+    g [2695.9608   12.3579   12.3579   12.3579    2.8505    2.2952    2.2951]
+    w [11.5711 11.5711 11.5711  0.0098  0.0098  0.0098  0.0098]
+    h [   1.        1.        1.        1.        1.0102 1180.0038 1180.0039]

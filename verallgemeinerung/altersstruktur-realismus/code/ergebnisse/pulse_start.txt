@@ -1,0 +1,51 @@
+bh rho=1e+06 R=0.02844 elasticity=0.00613 (scipy 0.00613) mean_i=0.000646 Phi/Phi0=0.784
+bh rho=4e+05 R=0.02306 elasticity=0.00773 (scipy 0.00773) mean_i=0.000928 Phi/Phi0=0.665
+bh rho=1.6e+05 R=0.01653 elasticity=0.00782 (scipy 0.00782) mean_i=0.00117 Phi/Phi0=0.527
+bh rho=6.4e+04 R=0.007623 elasticity=0.00437 (scipy 0.00437) mean_i=0.00136 Phi/Phi0=0.427
+bh rho=2.56e+04 R=-0.005503 elasticity=-0.00346 (scipy -0.00346) mean_i=0.00147 Phi/Phi0=0.371
+bh rho=4.048e+04 R=0.001722 elasticity=0.00104 (scipy 0.00104) mean_i=0.00143 Phi/Phi0=0.394
+bh rho=2.56e+04 R=-0.005501 elasticity=-0.00346 (scipy -0.00346) mean_i=0.00147 Phi/Phi0=0.37
+bh rho=3.219e+04 R=-0.001707 elasticity=-0.00106 (scipy -0.00106) mean_i=0.00146 Phi/Phi0=0.38
+bh rho=3.61e+04 R=5.277e-05 elasticity=3.24e-05 (scipy 3.24e-05) mean_i=0.00144 Phi/Phi0=0.385
+bh rho=3.219e+04 R=-0.001704 elasticity=-0.00106 (scipy -0.00106) mean_i=0.00145 Phi/Phi0=0.379
+LAST POSITIVE bh 36096.697383721075
+    len [0.0042 0.2301 0.0122 0.5493 0.0004 0.2038 0.0001]
+    bJ [ 51.6427   4.3529 749.5524   0.0208  28.0295   0.0208   0.0216]
+    g [19.6766 19.6766 19.6766 19.6766 19.6766 19.6766 19.6766]
+    w [0.934 0.934 0.934 0.934 0.934 0.934 0.934]
+    h [    1.         1.         1.         1.     36094.409  36096.6662     1.0497]
+b rho=1e+06 R=-0.01786 elasticity=-0.0137 (scipy -0.0137) mean_i=0.00348 Phi/Phi0=0.231
+bgwh rho=1e+06 R=5.194 elasticity=0.00981 (scipy 0.00981) mean_i=0.000216 Phi/Phi0=0.998
+bgwh rho=4e+05 R=4.712 elasticity=0.0148 (scipy 0.0148) mean_i=0.000374 Phi/Phi0=0.997
+bgwh rho=1.6e+05 R=4.184 elasticity=0.0232 (scipy 0.0232) mean_i=0.000692 Phi/Phi0=0.994
+bgwh rho=6.4e+04 R=3.659 elasticity=0.0359 (scipy 0.0359) mean_i=0.00129 Phi/Phi0=0.99
+bgwh rho=2.56e+04 R=3.148 elasticity=0.0553 (scipy 0.0553) mean_i=0.00239 Phi/Phi0=0.982
+bgwh rho=1.024e+04 R=2.654 elasticity=0.0838 (scipy 0.0838) mean_i=0.00436 Phi/Phi0=0.968
+bgwh rho=4096 R=2.18 elasticity=0.125 (scipy 0.125) mean_i=0.00781 Phi/Phi0=0.943
+bgwh rho=1638 R=1.732 elasticity=0.18 (scipy 0.18) mean_i=0.0135 Phi/Phi0=0.896
+bgwh rho=655.4 R=1.305 elasticity=0.238 (scipy 0.238) mean_i=0.022 Phi/Phi0=0.818
+bgwh rho=262.1 R=0.8985 elasticity=0.292 (scipy 0.292) mean_i=0.0366 Phi/Phi0=0.675
+bgwh rho=104.9 R=0.4888 elasticity=0.24 (scipy 0.24) mean_i=0.0662 Phi/Phi0=0.508
+bgwh rho=41.94 R=0.0121 elasticity=0.00731 (scipy 0.00731) mean_i=0.0888 Phi/Phi0=0.396
+bgwh rho=16.78 R=-0.1864 elasticity=-0.138 (scipy -0.138) mean_i=8.61e-05 Phi/Phi0=0.261
+bgwh rho=26.53 R=-0.142 elasticity=-0.0716 (scipy -0.0716) mean_i=0.000548 Phi/Phi0=0.496
+bgwh rho=33.36 R=-0.1113 elasticity=-0.0695 (scipy -0.0695) mean_i=0.0924 Phi/Phi0=0.376
+bgwh rho=37.4 R=-0.04967 elasticity=-0.0305 (scipy -0.0305) mean_i=0.0905 Phi/Phi0=0.385
+LAST POSITIVE bgwh 41.94304000000002
+    len [0.158  0.1648 0.072  0.1117 0.0038 0.4836 0.0061]
+    bJ [ 6.5065 24.5486  0.5853  0.5853 22.7966  0.5853  0.5854]
+    g [52.7343  1.2573  1.2573 52.7343  1.2573  1.2573  1.2837]
+    w [ 0.5118  0.5118 21.4652  0.5118  0.5118  0.5118  0.5277]
+    h [ 1.      1.      1.      1.     41.943  41.943  41.9397]
+bh rho=1e+05 R=0.0123 elasticity=0.00654 (scipy 0.00654) mean_i=0.00127 Phi/Phi0=0.468
+bh rho=4e+04 R=0.001519 elasticity=0.000924 (scipy 0.000924) mean_i=0.00143 Phi/Phi0=0.392
+bh rho=1.6e+04 R=-0.01454 elasticity=-0.00935 (scipy -0.00935) mean_i=0.00133 Phi/Phi0=0.356
+bh rho=2.53e+04 R=-0.005724 elasticity=-0.00362 (scipy -0.00362) mean_i=0.00148 Phi/Phi0=0.368
+bh rho=3.181e+04 R=-0.001915 elasticity=-0.00119 (scipy -0.00119) mean_i=0.00145 Phi/Phi0=0.379
+bh rho=3.567e+04 R=-0.0001371 elasticity=-8.42e-05 (scipy -8.42e-05) mean_i=0.00146 Phi/Phi0=0.386
+LAST POSITIVE bh 40000.0
+    len [0.2628 0.0112 0.5336 0.0004 0.1781 0.0128 0.0011]
+    bJ [  4.6454 814.3582   0.0204  23.7723   0.0204   0.0204   0.0207]
+    g [20.3001 20.3001 20.3001 20.3001 20.3001 20.3001 20.3001]
+    w [0.9845 0.9845 0.9845 0.9845 0.9845 0.9845 0.9845]
+    h [    1.         1.         1.         1.0952 39999.831  39965.8543 39127.841 ]

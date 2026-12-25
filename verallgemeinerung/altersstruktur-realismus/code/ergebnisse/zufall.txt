@@ -1,0 +1,4 @@
+any rho=10000 samples=200000 rising=0 best R=-0.001391
+mono rho=10000 samples=200000 rising=0 best R=-0.0009018
+mono rho=1e+06 samples=200000 rising=0 best R=-2.068e-05
+any rho=300 samples=200000 rising=0 best R=-0.01974

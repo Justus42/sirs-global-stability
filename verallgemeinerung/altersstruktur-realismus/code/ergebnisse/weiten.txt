@@ -1,0 +1,72 @@
+atemweg-weit f=64 max R=4.637 elasticity=0.0182 (scipy 0.0182) mean_i=0.000366 Phi/Phi0=0.996
+atemweg-weit f=32 max R=3.797 elasticity=0.0349 (scipy 0.0349) mean_i=0.000626 Phi/Phi0=0.991
+atemweg-weit f=16 max R=2.883 elasticity=0.0716 (scipy 0.0716) mean_i=0.000869 Phi/Phi0=0.975
+atemweg-weit f=8 max R=1.963 elasticity=0.141 (scipy 0.141) mean_i=0.00139 Phi/Phi0=0.928
+atemweg-weit f=4 max R=1.109 elasticity=0.215 (scipy 0.215) mean_i=0.00388 Phi/Phi0=0.806
+atemweg-weit f=2 max R=0.3928 elasticity=0.2 (scipy 0.2) mean_i=0.00564 Phi/Phi0=0.491
+atemweg-weit f=1 max R=-0.006713 elasticity=-0.00471 (scipy -0.00471) mean_i=0.000828 Phi/Phi0=0.299
+atemweg-weit f=1.41 max R=0.1135 elasticity=0.0743 (scipy 0.0743) mean_i=0.00454 Phi/Phi0=0.345
+atemweg-weit f=1 max R=-0.006713 elasticity=-0.00471 (scipy -0.00471) mean_i=0.000828 Phi/Phi0=0.298
+atemweg-weit f=1.19 max R=-0.004899 elasticity=-0.00346 (scipy -0.00346) mean_i=0.000638 Phi/Phi0=0.293
+smallest widening with rising Phi: atemweg-weit 1.414
+    years [ 0.067  0.066  0.082  0.024  1.202 39.279 39.28 ]
+    force [17.051 70.703  0.007  0.007  0.136  0.007  0.007]
+    g [516.142   6.364   6.364 516.146   6.364 515.965 515.966]
+    w [0.021 0.021 8.485 0.021 0.021 8.334 8.353]
+    h [ 1.     1.     1.     1.    99.991  1.     1.   ]
+atemweg f=64 max R=3.574 elasticity=0.0417 (scipy 0.0417) mean_i=0.000697 Phi/Phi0=0.988
+atemweg f=32 max R=2.656 elasticity=0.0843 (scipy 0.0843) mean_i=0.000909 Phi/Phi0=0.968
+atemweg f=16 max R=1.738 elasticity=0.155 (scipy 0.155) mean_i=0.00208 Phi/Phi0=0.911
+atemweg f=8 max R=0.877 elasticity=0.2 (scipy 0.2) mean_i=0.00519 Phi/Phi0=0.772
+atemweg f=4 max R=0.178 elasticity=0.0948 (scipy 0.0948) mean_i=0.00611 Phi/Phi0=0.467
+atemweg f=2 max R=-0.01335 elasticity=-0.00761 (scipy -0.00761) mean_i=0.000936 Phi/Phi0=0.43
+atemweg f=2.83 max R=-0.007004 elasticity=-0.00405 (scipy -0.00405) mean_i=0.000556 Phi/Phi0=0.422
+atemweg f=3.36 max R=0.04084 elasticity=0.0241 (scipy 0.0241) mean_i=0.00529 Phi/Phi0=0.409
+atemweg f=2.83 max R=-0.007002 elasticity=-0.00406 (scipy -0.00406) mean_i=0.000558 Phi/Phi0=0.42
+smallest widening with rising Phi: atemweg 3.364
+    years [ 0.046  0.117  0.119  0.02   1.397 39.15  39.151]
+    force [29.13  33.633  0.006  0.006  0.102  0.006  0.006]
+    g [605.389   5.352   5.352 605.393   5.352 604.383 604.386]
+    w [0.03  0.03  6.727 0.03  0.03  6.587 6.59 ]
+    h [  1.      1.      1.      1.    113.13    1.002   1.002]
+malaria-weit f=64 max R=4.351 elasticity=0.0232 (scipy 0.0232) mean_i=0.000734 Phi/Phi0=0.995
+malaria-weit f=32 max R=3.619 elasticity=0.043 (scipy 0.043) mean_i=0.00168 Phi/Phi0=0.988
+malaria-weit f=16 max R=2.895 elasticity=0.0775 (scipy 0.0775) mean_i=0.00363 Phi/Phi0=0.973
+malaria-weit f=8 max R=2.185 elasticity=0.135 (scipy 0.135) mean_i=0.00687 Phi/Phi0=0.938
+malaria-weit f=4 max R=1.482 elasticity=0.216 (scipy 0.216) mean_i=0.0102 Phi/Phi0=0.854
+malaria-weit f=2 max R=0.7893 elasticity=0.272 (scipy 0.272) mean_i=0.0207 Phi/Phi0=0.655
+malaria-weit f=1 max R=0.08492 elasticity=0.0458 (scipy 0.0458) mean_i=0.0274 Phi/Phi0=0.461
+smallest widening with rising Phi: malaria-weit 1.0
+    years [47.822  4.167  0.848  0.385  0.381  0.64   5.758]
+    force [0.01  0.01  1.389 9.999 0.01  0.01  0.049]
+    g [11.998 11.997 11.999  0.5    0.5   11.999  0.5  ]
+    w [3.998 0.05  0.05  0.05  4.    0.05  0.05 ]
+    h [ 1.     1.     1.     1.     1.     1.    19.998]
+malaria f=64 max R=3.789 elasticity=0.0362 (scipy 0.0362) mean_i=0.00133 Phi/Phi0=0.99
+malaria f=32 max R=3.049 elasticity=0.0653 (scipy 0.0653) mean_i=0.00289 Phi/Phi0=0.979
+malaria f=16 max R=2.305 elasticity=0.112 (scipy 0.112) mean_i=0.0056 Phi/Phi0=0.952
+malaria f=8 max R=1.547 elasticity=0.172 (scipy 0.172) mean_i=0.00913 Phi/Phi0=0.889
+malaria f=4 max R=0.8478 elasticity=0.258 (scipy 0.258) mean_i=0.026 Phi/Phi0=0.696
+malaria f=2 max R=0.2124 elasticity=0.114 (scipy 0.114) mean_i=0.0391 Phi/Phi0=0.462
+malaria f=1 max R=-0.1106 elasticity=-0.0677 (scipy -0.0677) mean_i=0.0177 Phi/Phi0=0.388
+malaria f=1.41 max R=0.02213 elasticity=0.0135 (scipy 0.0135) mean_i=0.00766 Phi/Phi0=0.391
+malaria f=1 max R=-0.1106 elasticity=-0.0678 (scipy -0.0678) mean_i=0.0177 Phi/Phi0=0.387
+malaria f=1.19 max R=-0.0831 elasticity=-0.0512 (scipy -0.0512) mean_i=0.0135 Phi/Phi0=0.383
+smallest widening with rising Phi: malaria 1.414
+    years [ 0.855  0.352  0.684  0.755  0.026  7.636 49.693]
+    force [ 1.406 14.133  0.007  0.007  9.299  0.007  0.007]
+    g [8.485 0.354 0.354 8.485 0.354 0.354 8.435]
+    w [0.141 0.141 1.414 0.141 0.141 0.289 1.413]
+    h [ 1.     1.     1.     1.    19.999 19.998 17.667]
+malaria-weit f=1 max R=0.08484 elasticity=0.0457 (scipy 0.0457) mean_i=0.0274 Phi/Phi0=0.461
+    years [ 0.877  0.385  0.381  0.641  5.754 26.266 25.696]
+    force [1.389 9.997 0.01  0.01  0.049 0.01  0.01 ]
+    g [11.999  0.5    0.5   11.997  0.5   11.876 11.864]
+    w [0.05  0.05  4.    0.05  0.05  3.94  3.949]
+    h [ 1.     1.     1.     1.    20.     1.001  1.001]
+malaria-weit f=2 max R=0.789 elasticity=0.273 (scipy 0.273) mean_i=0.0207 Phi/Phi0=0.654
+    years [24.536 24.363  0.657  0.211  0.405  0.454  9.374]
+    force [ 0.005  0.005  2.073 19.973  0.005  0.005  0.012]
+    g [23.875 23.884 23.981  0.25   0.25  23.961  0.25 ]
+    w [7.488 3.133 0.025 0.025 7.998 0.025 0.025]
+    h [ 1.     1.     1.     1.     1.     1.    79.989]

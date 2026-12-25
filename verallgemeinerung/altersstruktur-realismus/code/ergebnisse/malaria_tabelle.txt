@@ -1,0 +1,12 @@
+ranges: g 0.50-4.99, w 0.20-1.00, h ratio (age 1-80) 3.8
+Table 1                                      max R (J>=0.01)   -0.971   rising somewhere: False
+constant b and h                             max R (J>=0.01)   -0.991   rising somewhere: False
+all log-differences times 2                  max R (J>=0.01)   -0.966   rising somewhere: False
+all log-differences times 3                  max R (J>=0.01)   -0.970   rising somewhere: False
+all log-differences times 5                  max R (J>=0.01)   -0.977   rising somewhere: False
+Bretscher Weibull, w Table 1                 max R (J>=0.01)   -0.971   rising somewhere: False
+Bretscher Weibull, w=1/5                     max R (J>=0.01)   -0.983   rising somewhere: False
+Bretscher Weibull, w=2                       max R (J>=0.01)   -0.952   rising somewhere: False
+Bretscher exponential, w Table 1             max R (J>=0.01)   -0.972   rising somewhere: False
+Bretscher exponential, w=1/5                 max R (J>=0.01)   -0.983   rising somewhere: False
+Bretscher exponential, w=2                   max R (J>=0.01)   -0.949   rising somewhere: False

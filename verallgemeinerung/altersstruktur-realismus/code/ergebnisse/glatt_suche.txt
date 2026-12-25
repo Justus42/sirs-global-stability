@@ -1,0 +1,8 @@
+malaria-weit f=1 sd=0.5 y: start -0.278 -> max R=-0.04429 elasticity=-0.0297 (scipy -0.0297) mean_i=0.00909 Phi/Phi0=0.33
+malaria-weit f=2 sd=0.5 y: start -0.130 -> max R=0.15 elasticity=0.0704 (scipy 0.0704) mean_i=0.0384 Phi/Phi0=0.53
+malaria-weit f=8 sd=0.5 y: start -0.120 -> max R=1.191 elasticity=0.247 (scipy 0.247) mean_i=0.0266 Phi/Phi0=0.793
+malaria-weit f=4 sd=0.5 y: start -0.117 -> max R=0.6944 elasticity=0.22 (scipy 0.22) mean_i=0.037 Phi/Phi0=0.683
+malaria-weit f=1 sd=0.25 y: start -0.241 -> max R=-0.04396 elasticity=-0.0293 (scipy -0.0293) mean_i=0.00907 Phi/Phi0=0.335
+malaria-weit f=1 sd=0.5 y: start -0.289 -> max R=-0.04469 elasticity=-0.0298 (scipy -0.0298) mean_i=0.00905 Phi/Phi0=0.333
+malaria f=2 sd=0.5 y: start -0.226 -> max R=-0.03725 elasticity=-0.0241 (scipy -0.0241) mean_i=0.00696 Phi/Phi0=0.354
+malaria-weit f=1.41 sd=0.5 y: start -0.202 -> max R=-0.02557 elasticity=-0.0175 (scipy -0.0175) mean_i=0.00564 Phi/Phi0=0.314
