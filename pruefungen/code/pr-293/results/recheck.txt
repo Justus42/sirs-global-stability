@@ -1,0 +1,20 @@
+self test of the root counter: passed
+== example 2 (positive parameters)
+   (2.3a), (2.3b), rho_n = 0, gamma_i > theta_i hold; parameters that vanish besides rho_n, eps: none
+   det(4307 - A) < 0, hence S(A) > 4307
+   given state is an exact equilibrium of (2.2) with S_i, I_i, R_i > 0
+   six eigenvalues of (2.4): 2 with positive real part, none on the imaginary axis
+   eigenvalue within 1e-24 of 0.097915631111042 + 27.87179493101871 i
+== example 1
+   (2.3a), (2.3b), rho_n = 0, gamma_i > theta_i hold; parameters that vanish besides rho_n, eps: ['mu', 'theta', 'lam', 'phi']
+   det(4440 - A) < 0, hence S(A) > 4440
+   given state is an exact equilibrium of (2.2) with S_i, I_i, R_i > 0
+   six eigenvalues of (2.4): 2 with positive real part, none on the imaginary axis
+   eigenvalue within 1e-24 of 0.112124211549489 + 27.86929628864297 i
+== control gamma = 40
+   (2.3a), (2.3b), rho_n = 0, gamma_i > theta_i hold; parameters that vanish besides rho_n, eps: ['mu', 'theta', 'lam', 'phi']
+   det(1564 - A) < 0, hence S(A) > 1564
+   given state is an exact equilibrium of (2.2) with S_i, I_i, R_i > 0
+   six eigenvalues of (2.4): 0 with positive real part, none on the imaginary axis
+   eigenvalue within 1e-24 of -0.522289136252938 + 17.56955035394585 i
+all assertions passed
