@@ -1,0 +1,5 @@
+b constant, step H 1-10-1 (usual SIRS): exactly one eigenvalue within 2^-400 of 0.027101856144 + 3.225343134094i : True;  Re > 0: True;  R0 in [2.4670253762, 2.4670253762], R0 > 1: True;  scale c = 1.5275559004
+b constant, step H 1-20-1 (usual SIRS): exactly one eigenvalue within 2^-400 of 0.122449432381 + 3.235008174238i : True;  Re > 0: True;  R0 in [2.2557736359, 2.2557736359], R0 > 1: True;  scale c = 1.2481301231
+b constant, Lipschitz H (usual SIRS): exactly one eigenvalue within 2^-400 of 0.048232442683 + 3.242902462262i : True;  Re > 0: True;  R0 in [2.2388421426, 2.2388421426], R0 > 1: True;  scale c = 1.2726149156
+variant K, h constant, g 104-26-104 (variant K): exactly one eigenvalue within 2^-400 of 0.053598545733 + 1.741902896287i : True;  Re > 0: True;  R0 in [1.2936578956, 1.2936578956], R0 > 1: True;  scale c = 1.3092733039
+b = h (usual SIRS): exactly one eigenvalue within 2^-400 of 0.273152328677 + 2.981630319854i : True;  Re > 0: True;  R0 in [1.7634366196, 1.7634366196], R0 > 1: True;  scale c = 0.5393651281
