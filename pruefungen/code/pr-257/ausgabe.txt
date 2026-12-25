@@ -1,0 +1,17 @@
+A Theorem 4: every point [7/10, 13/21 - t, t, 7/10, 13/21 - t, t] is an equilibrium
+A2 Theorem 4, different strains: every point [2/3, 2/3 - 2*t, t, 2/3, 2/3 - 2*t, t] is an equilibrium
+A3 Theorem 4, equal beta ratios, different migration: flux ratios [1, 1]  remaining [{a: 1, b: 1}]
+A3 determinant is c I1 J1 / (m12I m12J) times (b1I b2J m21J m12I - b2I b1J m21I m12J)
+B Theorem 1 (2): every point [2/3, 2/3 - t, t, 2/3, 2/3 - t, t] is an equilibrium
+C Corollary 2.1: every point [1, 1 - 2*t, 2*t, 1, 1 - 2*t, t] is an equilibrium
+D Theorem 3: S0 = (3/4, 13/4)  R^I = (3/2, 13/2)  R^J = (9/8, 39/8)  forced S* = (1/2, 1/2)  forced I* = (-1/2, 2)
+D boundary state [5/14, 0, 0, 1/2, 11/7, 0] eigenvalues [-0.571429, -0.928571, -0.500000, -9.42559, -2.93006 - 0.866611*I, -2.93006 + 0.866611*I]
+E waning : degree 9  sign changes (exact) 2  leading roots [0.00471650598 - 0.0201187835*I, 0.00471650598 + 0.0201187835*I, -0.0269148799 - 0.204546116*I]
+E births : degree 9  sign changes (exact) 2  leading roots [0.00471238497 - 0.0201194488*I, 0.00471238497 + 0.0201194488*I, -0.0271249624 - 0.204516564*I]
+F float, C from [1, 0.5, 0.5, 1, 0.5, 0.5] to [1.       0.444053 0.555947 1.       0.444053 0.277973]
+F float, C from [1, 0.9, 0.1, 1, 0.9, 0.1] to [1.      0.87292 0.12708 1.      0.87292 0.06354]
+F float, D from [0.5, 0.5, 0.5, 0.5, 0.5, 0.5] to [ 0.357143  0.       -0.        0.5       1.571429  0.      ]
+F float, D from [0.7, 0.9, 0.01, 1, 0.1, 0.01] to [ 0.357143 -0.       -0.        0.5       1.571429  0.      ]
+F float, A3 from [1, 0.5, 0.5, 1, 0.5, 0.5] to [1.       1.000003 0.999997 1.       1.000004 1.999995]
+F float, A3 from [2, 0.1, 3, 0.5, 2, 0.1] to [1.       0.999999 1.000001 1.       0.999999 2.000002]
+F control: forced I* = (3/4, 3/4) run [0.5  0.75 0.   0.5  0.75 0.  ]
