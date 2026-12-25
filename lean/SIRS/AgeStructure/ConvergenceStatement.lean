@@ -15,7 +15,8 @@ infected.
 
 The state at time `0` does not occur; it is the limit for `t → 0` along the people born at each time. It may be
 any state as in the paper: densities that are measurable in age, not necessarily continuous. That a solution
-exists for a given state at time `0` is not part of the statement; in the paper this is Proposition 2.2.
+exists for a given state at time `0` is not part of this statement. In the paper this is Proposition 2.2, here
+it is `ExistenceTheorem` in `ExistenceStatement`.
 -/
 
 open Set Filter Topology MeasureTheory

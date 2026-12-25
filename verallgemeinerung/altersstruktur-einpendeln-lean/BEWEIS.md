@@ -20,7 +20,7 @@ Nach `unique_equilibrium` ist es das einzige Gleichgewicht mit Infektion. „Jem
 
 ## 2. Was nicht enthalten ist
 
-- Dass es zu gegebenem Anfang einen Verlauf für alle Zeiten gibt. In der Arbeit ist das Proposition 2.2.
+- Dass es zu gegebenem Anfang einen Verlauf für alle Zeiten gibt. In der Arbeit ist das Proposition 2.2, in Lean ein eigener Satz (`../altersstruktur-existenz-lean/BEWEIS.md`).
 - Wie schnell sich der Verlauf einpendelt, und was bei R0 ≤ 1 geschieht.
 - Dass jeder Verlauf im Sinn von `IsSolution` (Datei `Statement`) einer im Sinn von `IsSolutionAE` ist. Nach einer Überlegung des Lesers (V2 im Bericht) gilt das unter den Voraussetzungen der Arbeit, formalisiert ist es nicht.
 - Die Sätze B, C und D, Mücken und mehrere Gruppen.
