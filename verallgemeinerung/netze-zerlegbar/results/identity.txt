@@ -1,0 +1,3 @@
+inflow               150 networks x 40 states: largest relative error of (3) 3.14e-50, violations of (4): 0
+no limiting inflow   150 networks x 40 states: largest relative error of (3) 2.03e-50, violations of (4): 0
+control, weights 1/J*: networks with violations of (4): 9 of 150
