@@ -19,6 +19,7 @@ public import SIRS.FastWaning.Example
 public import SIRS.Global.Example
 public import SIRS.ImmuneStages.Example
 public import SIRS.LateWaning.Example
+public import SIRS.ImmuneBirths.Example
 public import SIRS.Threshold.Example
 public import SIRS.Demography.Example
 public import SIRS.Latency.Example
