@@ -1,0 +1,41 @@
+infected %, equilibrium, growth of the leading oscillation per year; for intervals random | medium | regular
+reset       {}                       R0=2 T=365    cx=1.00 doses/yr=0.5  |   0.468 stable    -0.995/yr |   0.282 stable    -1.059/yr |   0.194 UNSTABLE  +0.062/yr
+reset       {}                       R0=2 T=730    cx=1.00 doses/yr=0.25 |   0.237 stable    -0.499/yr |   0.143 stable    -0.499/yr |   0.098 UNSTABLE  +0.018/yr
+reset       {}                       R0=3 T=730    cx=1.00 doses/yr=0.5  |   0.316 stable    -0.748/yr |   0.172 stable    -0.791/yr |   0.089 UNSTABLE  +0.050/yr
+reset       {}                       R0=3 T=365    cx=0.50 doses/yr=0.5  |   0.727 stable    -0.651/yr |   0.501 stable    -0.545/yr |   0.385 UNSTABLE  +0.038/yr
+reset       {}                       R0=3 T=365    cx=0.71 doses/yr=0.5  |   0.800 stable    -0.958/yr |   0.604 stable    -0.947/yr |   0.499 stable    -0.318/yr
+reset       {}                       R0=2 T=365    cx=0.71 doses/yr=0.5  |   0.365 stable    -0.666/yr |   0.155 stable    -0.891/yr |   0.067 UNSTABLE  +0.036/yr
+reset       {}                       R0=5 T=365    cx=0.71 doses/yr=1    |   0.826 stable    -1.627/yr |   0.524 stable    -1.580/yr |   0.330 UNSTABLE  +0.060/yr
+reset       {}                       R0=3 T=182.5  cx=0.50 doses/yr=1    |   1.425 stable    -1.226/yr |   0.982 stable    -1.260/yr |   0.754 UNSTABLE  +0.258/yr
+unprotected {}                       R0=2 T=365    cx=1.00 doses/yr=0.5  |                     eliminated |                     eliminated |                     eliminated
+unprotected {}                       R0=2 T=730    cx=1.00 doses/yr=0.25 |                     eliminated |                     eliminated |                     eliminated
+unprotected {}                       R0=3 T=730    cx=1.00 doses/yr=0.5  |                     eliminated |                     eliminated |                     eliminated
+unprotected {}                       R0=3 T=365    cx=0.50 doses/yr=0.5  |   0.314 stable    -0.752/yr |   0.314 stable    -0.823/yr |   0.314 stable    -0.855/yr
+unprotected {}                       R0=3 T=365    cx=0.71 doses/yr=0.5  |   0.314 stable    -1.194/yr |   0.314 stable    -1.359/yr |   0.314 stable    -1.220/yr
+unprotected {}                       R0=2 T=365    cx=0.71 doses/yr=0.5  |                     eliminated |                     eliminated |                     eliminated
+unprotected {}                       R0=5 T=365    cx=0.71 doses/yr=1    |                     eliminated |                     eliminated |                     eliminated
+unprotected {}                       R0=3 T=182.5  cx=0.50 doses/yr=1    |   0.616 stable    -1.904/yr |   0.616 stable    -1.937/yr |   0.616 stable    -1.929/yr
+calendar    {}                       R0=2 T=365    cx=1.00 doses/yr=0.5  |   0.468 stable    -0.995/yr |   0.331 stable    -1.013/yr |   0.262 stable    -0.099/yr
+calendar    {}                       R0=2 T=730    cx=1.00 doses/yr=0.25 |   0.237 stable    -0.499/yr |   0.168 stable    -0.503/yr |   0.133 stable    -0.049/yr
+calendar    {}                       R0=3 T=730    cx=1.00 doses/yr=0.5  |   0.316 stable    -0.748/yr |   0.197 stable    -0.762/yr |   0.117 stable    -0.099/yr
+calendar    {}                       R0=3 T=365    cx=0.50 doses/yr=0.5  |   0.727 stable    -0.651/yr |   0.610 stable    -0.671/yr |   0.591 stable    -0.203/yr
+calendar    {}                       R0=3 T=365    cx=0.71 doses/yr=0.5  |   0.800 stable    -0.958/yr |   0.700 stable    -0.988/yr |   0.673 stable    -0.100/yr
+calendar    {}                       R0=2 T=365    cx=0.71 doses/yr=0.5  |   0.365 stable    -0.666/yr |   0.194 stable    -0.829/yr |   0.104 stable    -0.099/yr
+calendar    {}                       R0=5 T=365    cx=0.71 doses/yr=1    |   0.826 stable    -1.627/yr |   0.607 stable    -1.664/yr |   0.461 stable    -0.199/yr
+calendar    {}                       R0=3 T=182.5  cx=0.50 doses/yr=1    |   1.425 stable    -1.226/yr |   1.191 stable    -1.439/yr |   1.151 stable    -0.410/yr
+reset       {'ki': 3}                R0=2 T=365    cx=1.00 doses/yr=0.5  |   0.468 stable    -0.953/yr |   0.282 stable    -0.983/yr |   0.194 UNSTABLE  +0.088/yr
+reset       {'ki': 3}                R0=2 T=730    cx=1.00 doses/yr=0.25 |   0.237 stable    -0.478/yr |   0.143 stable    -0.483/yr |   0.098 stable    -0.077/yr
+reset       {'ki': 3}                R0=3 T=730    cx=1.00 doses/yr=0.5  |   0.316 stable    -0.706/yr |   0.172 stable    -0.736/yr |   0.089 UNSTABLE  +0.097/yr
+reset       {'ki': 3}                R0=3 T=365    cx=0.50 doses/yr=0.5  |   0.727 stable    -0.613/yr |   0.501 stable    -0.556/yr |   0.385 stable    -0.087/yr
+reset       {'ki': 3}                R0=3 T=365    cx=0.71 doses/yr=0.5  |   0.800 stable    -0.818/yr |   0.604 stable    -0.838/yr |   0.499 stable    -0.076/yr
+reset       {'ki': 3}                R0=2 T=365    cx=0.71 doses/yr=0.5  |   0.365 stable    -0.574/yr |   0.155 stable    -0.731/yr |   0.067 UNSTABLE  +0.104/yr
+reset       {'ki': 3}                R0=5 T=365    cx=0.71 doses/yr=1    |   0.826 stable    -1.419/yr |   0.524 stable    -1.417/yr |   0.330 UNSTABLE  +0.011/yr
+reset       {'ki': 3}                R0=3 T=182.5  cx=0.50 doses/yr=1    |   1.425 stable    -1.031/yr |   0.982 stable    -0.941/yr |   0.754 UNSTABLE  +0.317/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=2 T=365    cx=1.00 doses/yr=0.5  |   0.464 stable    -0.937/yr |   0.279 stable    -1.104/yr |   0.192 UNSTABLE  +0.018/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=2 T=730    cx=1.00 doses/yr=0.25 |   0.236 stable    -0.470/yr |   0.142 stable    -0.492/yr |   0.098 UNSTABLE  +0.045/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=3 T=730    cx=1.00 doses/yr=0.5  |   0.314 stable    -0.689/yr |   0.170 stable    -0.811/yr |   0.088 UNSTABLE  +0.002/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=3 T=365    cx=0.50 doses/yr=0.5  |   0.721 stable    -0.491/yr |   0.497 stable    -0.473/yr |   0.381 UNSTABLE  +0.167/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=3 T=365    cx=0.71 doses/yr=0.5  |   0.792 stable    -0.834/yr |   0.598 stable    -0.869/yr |   0.494 stable    -0.047/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=2 T=365    cx=0.71 doses/yr=0.5  |   0.361 stable    -0.668/yr |   0.154 stable    -1.028/yr |   0.067 stable    -0.010/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=5 T=365    cx=0.71 doses/yr=1    |   0.819 stable    -1.384/yr |   0.519 stable    -1.508/yr |   0.326 UNSTABLE  +0.020/yr
+reset       {'DE': 3.0, 'ke': 2}     R0=3 T=182.5  cx=0.50 doses/yr=1    |   1.401 stable    -1.061/yr |   0.965 stable    -1.381/yr |   0.741 UNSTABLE  +0.181/yr

@@ -1,0 +1,2 @@
+T = 300 infectious periods, R0 1.2..11.2, cx 0.3..1, 0.05..2 doses per T: 32 endemic, no unstable zero found in 7
+T = 3000 infectious periods, R0 1.2..11.2, cx 0.3..1, 0.05..2 doses per T: 32 endemic, no unstable zero found in 2
