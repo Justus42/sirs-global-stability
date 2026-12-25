@@ -1,0 +1,11 @@
+g <= 2w, R0 > 1: 40 networks x 3 starts
+  largest rise of M: 4.4e-16   largest distance between the three ends |ln Q/Q'|: {1.05: '7.1e-14', 1.5: '8.9e-16', 2: '1.8e-15', 3: '2.7e-15', 5: '8.9e-16', 8: '4.4e-16', 15: '8.9e-16', 30: '4.4e-16'}
+g <= 2w, R0 = 0.9: force at the end / after one life span = 1.86e-42
+g <= 2w, R0 = 1.0: force at the end / after one life span = 5.17e-03
+g <= 2w, R0 = 0.9: force at the end / after one life span = 3.21e-22
+g <= 2w, R0 = 1.0: force at the end / after one life span = 6.40e-03
+g <= 2w, R0 = 0.9: force at the end / after one life span = 5.00e-31
+g <= 2w, R0 = 1.0: force at the end / after one life span = 8.25e-03
+g <= 2w, R0 = 0.9: force at the end / after one life span = 1.12e-26
+g <= 2w, R0 = 1.0: force at the end / after one life span = 6.35e-03
+control, example 5 (g = 6, w = 0), start tilted to A / to B: forces per year (A, B) at the end: [[0.1733, 0.0367], [0.0367, 0.1733]]

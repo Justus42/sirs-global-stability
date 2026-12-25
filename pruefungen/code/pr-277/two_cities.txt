@@ -1,0 +1,23 @@
+--- example 1 (g = 6)
+R0 = 30.868611111111111 +/- 8.1e-20
+[proved] number of equilibria with infection: 3   (8395 boxes)
+  J_A = 0.17242896001024253 +/- 2.5e-21   J_B = 0.036705261474419055 +/- 4.0e-22
+     [proved] zeros of D with Re z >= -1/1000: 0   {'L': 44.4, 'T': 40.8, 'steps': 4006, 'min_abs_D': 0.00632}
+  J_A = 0.075255279731076943 +/- 1.2e-21   J_B = 0.075255279731076943 +/- 1.2e-21
+     [proved] zeros of D with Re z >= -1/1000: 1   {'L': 265.6, 'T': 38.8, 'steps': 21809, 'min_abs_D': 0.00221}
+  J_A = 0.036705261474419055 +/- 4.0e-22   J_B = 0.17242896001024253 +/- 2.5e-21
+     mirror image of the one above
+--- example 2 (g = 26)
+R0 = 17.114201183431953 +/- 4.1e-20
+[proved] number of equilibria with infection: 3   (4306 boxes)
+  J_A = 0.10524642143521168 +/- 2.8e-21   J_B = 0.034622278950465972 +/- 1.1e-21
+     [proved] zeros of D with Re z >= -1/1000: 0   {'L': 118.7, 'T': 176.2, 'steps': 51216, 'min_abs_D': 0.000713}
+  J_A = 0.061968417055957333 +/- 2.6e-21   J_B = 0.061968417055957333 +/- 2.6e-21
+     [proved] zeros of D with Re z >= -1/1000: 1   {'L': 223.5, 'T': 167.8, 'steps': 86102, 'min_abs_D': 0.00159}
+  J_A = 0.034622278950465972 +/- 1.1e-21   J_B = 0.10524642143521168 +/- 2.8e-21
+     mirror image of the one above
+--- control: coupling not tied to age (cx from age 0); exactly one, stable equilibrium expected (Theorem C)
+R0 = 62.735277777777778 +/- 1.4e-19
+[proved] number of equilibria with infection: 1   (64 boxes)
+  J_A = 0.83833333333333333 +/- 6.8e-21   J_B = 0.83833333333333333 +/- 6.8e-21
+     [proved] zeros of D with Re z >= -1/1000: 0   {'L': 3.8, 'T': 29.0, 'steps': 139, 'min_abs_D': 0.22}
