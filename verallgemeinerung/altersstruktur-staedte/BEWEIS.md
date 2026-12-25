@@ -1,6 +1,6 @@
 # Altersstruktur in Städtenetzen: Beweise
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von keiner anderen Sitzung geprüft. Kurzfassung: `BERICHT.md`. „Alterssatz“ meint `verallgemeinerung/altersstruktur-eindeutig/BEWEIS.md` (eine Bevölkerung, trennbare Kontakte), dort stehen auch die Sätze A bis D. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Prüfung durch eine andere Sitzung: `pruefungen/pr-277.md`. Kurzfassung: `BERICHT.md`. „Alterssatz“ meint `verallgemeinerung/altersstruktur-eindeutig/BEWEIS.md` (eine Bevölkerung, trennbare Kontakte), dort stehen auch die Sätze A bis D. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
 
 ## 1. Modell
 
@@ -14,8 +14,10 @@ Städte k = 1, …, n, Höchstalter ω < ∞. s_k, i_k, r_k(t,a) sind **Anzahlen
 
 g_k, w_k, m_kl ≥ 0 hängen vom Alter ab, sind messbar und beschränkt. Die Sterberate μ_k ist auf jedem [0,a] mit a < ω beschränkt. Die Krankheit tötet nicht. Die Bevölkerung N_k(a) = s_k + i_k + r_k ist im Altersgleichgewicht: N_k' = 𝓜_k N, N_k(0) = n_k. β_kl(a,a') sagt, wie stark ein Infizierter des Alters a' aus Stadt l jemanden des Alters a in Stadt k ansteckt. Ohne Umzug (m = 0) ist das ein reines Kontaktnetz.
 
-**Voraussetzungen an die Kontakte.** X_b = {(k,a): b_k(a) > 0}. L sei der Lösungsoperator der Infizierten: x = Lφ löst x_k' = φ_k − g_k x_k + 𝓜_k x, x(0) = 0. α_l sei das kleinste Alter, ab dem (L(bN))_l > 0 ist (früher kann in Stadt l niemand infiziert sein). Städte mit α_l = ω lässt man weg.
-- **(K1)** β_kl(a,a') = b_k(a) q_kl(a,a') mit b, q ≥ 0 messbar und beschränkt, und die Zeilen ρ_(k,a) = (q_kl(a,·))_l, (k,a) ∈ X_b, liegen in einer kompakten Teilmenge von L¹. 𝓡 sei ihr Abschluss. *Erfüllt für* stetige q, für Kontakttabellen nach Altersklassen und für endliche Summen von Produkten b(a)h(a').
+**Lösungen.** Unter (K1) gibt es zu messbaren Startwerten s, i, r ≥ 0 mit s + i + r = N genau eine Lösung für alle t ≥ 0: Zu gegebenem Q (Abschnitt 4) ist jede Kohorte eine lineare Differentialgleichung, Q ist wegen 0 ≤ i ≤ N beschränkt, und die Abbildung Q ↦ Q_i ist auf kurzen Zeitstücken fester Länge eine Kontraktion.
+
+**Voraussetzungen an die Kontakte.** X_b = {(k,a): b_k(a) > 0}. L sei der Lösungsoperator der Infizierten: x = Lφ löst x_k' = φ_k − g_k x_k + 𝓜_k x, x(0) = 0. α_l sei das kleinste Alter, ab dem (L(bN))_l > 0 ist (früher kann in Stadt l niemand infiziert sein). Ist α_l = ω, kann dort nie jemand infiziert sein, und es ist b_l = 0. Solche Städte bleiben im Modell, denn von dort können Empfängliche zuziehen. Nur in (K2) und in Z' (Abschnitt 4) kommen sie nicht vor.
+- **(K1)** β_kl(a,a') = b_k(a) q_kl(a,a') mit b, q ≥ 0 messbar und beschränkt, und nach Abänderung von q auf einer Nullmenge liegen die Zeilen ρ_(k,a) = (q_kl(a,·))_l, (k,a) ∈ X_b, in einer kompakten Teilmenge von L¹. 𝓡 sei ihr Abschluss. Die Nullmenge wählt man so, dass 𝓡 der wesentliche Wertebereich von (k,a) ↦ ρ_(k,a) ist (L¹ ist separabel). Dann gilt jede Eigenschaft, die fast alle Zeilen haben und die unter L¹-Grenzwerten erhalten bleibt, auf ganz 𝓡. *Erfüllt für* stetige q, für Kontakttabellen nach Altersklassen und für endliche Summen von Produkten b(a)h(a').
 - **(K2)** Jede Zeile ρ ∈ 𝓡 sieht jemanden, der infiziert sein kann: Σ_l ∫_{a'>α_l} ρ_l(a') da' > 0. (Wer keine solche Zeile hat, bekommt b = 0.)
 - **(K3)** Das Netz hängt zusammen: Der Operator Aφ = K L(Nφ), (Ki)_k(a) = Σ_l∫β_kl(a,a')i_l(a')da', ist auf L²(X_b) irreduzibel.
 
@@ -32,11 +34,11 @@ Das beantwortet beide Teilfragen zugleich: (a) viele Städte mit eigenen Altersr
 
 **Satz 2 (die 2 bleibt scharf).** Zu jedem c > 2 gibt es Beispiele mit konstanten g = c·w und mindestens drei Gleichgewichten. Das ist Satz B, dort genügt schon eine Bevölkerung mit trennbaren Kontakten bei passend langer Lebensspanne.
 
-**Satz 3 (für Netze ist Lemma 1 genau die richtige Bedingung).** g, w, ω und eine Sterberate seien fest. Verletzen irgendein beschränktes λ ≥ 0 und σ(a) ∈ [−1,1] in *einer* Stadt die Aussage |j| ≤ i aus Lemma 1, dann gibt es ein Netz aus höchstens zwei Städten mit genau diesen g, w und R0 > 1, das mindestens zwei Gleichgewichte mit Infektion hat. Mindestens eines ist linear instabil.
+**Satz 3 (für Netze ist Lemma 1 die richtige Bedingung, bis auf den Randfall |j| = i).** g, w, ω und eine Sterberate seien fest. Verletzen irgendein beschränktes λ ≥ 0 und σ(a) ∈ [−1,1] in *einer* Stadt die Aussage |j| ≤ i aus Lemma 1, dann gibt es ein Netz aus höchstens zwei Städten mit genau diesen g, w und R0 > 1, das mindestens zwei Gleichgewichte mit Infektion hat. Mindestens eines ist linear instabil. (Für die Eindeutigkeit wird |j| < i gebraucht, hier ist |j| > i vorausgesetzt. Was gilt, wenn an einzelnen Altern |j| = i ist, bleibt offen.)
 
 **Satz 4 (lebenslange Immunität).** Zwei gleiche Städte, w = 0, b und g konstant, Raten also altersunabhängig, nur die Ansteckungskraft h hängt vom Alter ab. Jede Stadt für sich hat höchstens ein Gleichgewicht mit Infektion (Satz C). Zu jedem g > 0 gibt es ω, h und eine Kopplung, sodass das Paar mehrere hat. Dasselbe gilt für hinreichend kleines w > 0.
 
-**Beispiel 5 (Intervallrechnung).** Abschnitt 6: zwei gleiche Städte mit genau angegebenen Zahlen. Es gibt ein symmetrisches, linear instabiles Gleichgewicht und zwei spiegelbildliche, **linear stabile** („A hoch, B niedrig“ und umgekehrt).
+**Beispiel 5 (Intervallrechnung).** Abschnitt 6: zwei gleiche Städte mit genau angegebenen Zahlen. Es gibt ein symmetrisches, linear instabiles Gleichgewicht mit Infektion und zwei spiegelbildliche, **linear stabile** („A hoch, B niedrig“ und umgekehrt). Weitere mit Infektion gibt es nach der Zählung in `pruefungen/pr-277.md` nicht.
 
 ## 3. Schlüssellemma mit Umzug
 
@@ -112,7 +114,7 @@ Bei R0 ≤ 1 ist V' ≤ −Σ∫ψλ(1 − s/N) ≤ 0, also ist das Zeitintegral
 
 **Teil 3, Aussterben oder überall positiv.** Sei Z' = {(l,a): a > α_l, v_l(a) > 0}. Für festes l ist {v_l > 0} ein Intervall [0,a†_l), und wo v = 0 ist, steckt niemand mehr jemanden in X_b an und zieht auch nicht dorthin, wo er es könnte. Für t ≥ ω sind alle Lebenden nach dem Start geboren, i lebt also auf a > α_l.
 - *Ist i(ω,·) = 0 auf Z'*, dann bleibt i dort 0 (lineare Abschätzung nach oben), λ = 0 ab t = ω, und ab 2ω ist niemand mehr infiziert.
-- *Sonst* ist s ≥ cN für t ≥ ω, also i(t) ≥ U(t−ω)i(ω) auf Z', wobei U die lineare Halbgruppe zu x_k' = cN_kλ_k[x] − g_kx_k + 𝓜_kx auf L¹(Z') ist. U ist positiv und schließlich kompakt (die reine Alterung ist nach ω zu Ende, K hat einen beschränkten Kern, und Produkte schwach kompakter Operatoren in L¹ sind kompakt). U ist irreduzibel: Eine invariante Menge S ≠ ∅ in Z' enthält mit (l,a) alle späteren Alter. E' = {x ∈ X_b: K1_S(x) > 0} ist nicht leer, weil v > 0 auf S ist, und A bildet Funktionen auf E' in Funktionen auf E' ab. Nach (K3) ist E' = X_b, also S = Z'. Für solche Halbgruppen gilt e^{−αt}U(t)x → c(x)η mit η > 0 fast überall und c(x) > 0 für x ≥ 0, x ≠ 0 (bekannter Satz, siehe Nagel (Hrsg.) 1986 und Engel, Nagel 2000, aus dem Gedächtnis zitiert). Nach (K2) und Kompaktheit ist Q(t,ρ) > 0 für alle ρ ∈ 𝓡 und alle großen t. ((K2) mit Z' statt Z: Zeilen aus X_b und ihre Grenzwerte verschwinden, wo v = 0 ist.)
+- *Sonst* ist s ≥ cN für t ≥ ω, also i(t) ≥ U(t−ω)i(ω) auf Z', wobei U die lineare Halbgruppe zu x_k' = cN_kλ_k[x] − g_kx_k + 𝓜_kx auf L¹(Z') ist. U ist positiv und schließlich kompakt (die reine Alterung ist nach ω zu Ende, K hat einen beschränkten Kern, und Produkte schwach kompakter Operatoren in L¹ sind kompakt). U ist irreduzibel: Eine invariante Menge S ≠ ∅ in Z' enthält mit (l,a) alle späteren Alter. E' = {x ∈ X_b: K1_S(x) > 0} ist nicht leer, weil v > 0 auf S ist, und A bildet Funktionen auf E' in Funktionen auf E' ab. Nach (K3) ist E' = X_b, also S = Z'. Für solche Halbgruppen gilt e^{−αt}U(t)x → c(x)η mit η > 0 fast überall und c(x) > 0 für x ≥ 0, x ≠ 0 (bekannter Satz, siehe Nagel (Hrsg.) 1986 und Engel, Nagel 2000, aus dem Gedächtnis zitiert). Nach (K2) und Kompaktheit ist Q(t,ρ) > 0 für alle ρ ∈ 𝓡 und alle großen t. ((K2) mit Z' statt Z: Fast alle Zeilen aus X_b verschwinden, wo v = 0 ist, nach der Wahl in (K1) also alle Zeilen in 𝓡.)
 
 **Teil 3, Einpendeln.** Q* gehöre zum Gleichgewicht, x(t) = max_𝓡 |ln(Q(t,·)/Q*)|, M(t) = max_[t−ω,t] x. Sobald Q seit mindestens ω positiv ist, liegt für jede Kohorte λ während ihres ganzen Lebens zwischen e^{−M}λ* und e^Mλ*. Wie bei der Eindeutigkeit folgt x(t) < M(t), falls M(t) > 0. Der Rest ist wörtlich der Alterssatz: M steigt nie. Ist d der Grenzwert von M, liefert ein Häufungspunkt eine Lösung für alle Zeiten mit M̃ = d, und an einer Stelle mit x̃ = d widerspräche d > 0 der strengen Ungleichung. Also Q → Q* gleichmäßig, und damit i(t,·) → i*. ∎
 
@@ -183,7 +185,7 @@ Ein zweites Beispiel mit zwei Wochen Krankheit (g = 26, 0,8 und 11 statt 0,23 un
 | `adversary_moving.py` | gezielte Suche nach Verletzungen von Lemma 1 mit Umzug, 2 und 3 Städte | g ≤ 2w: keine. g ≤ 3w und g ≤ 5w: in allen 18 Läufen |
 | `simulate_network.py` | 60 Zufallsnetze, 2 bis 4 Städte, nicht trennbare Kontakte, teils Umzug, g ≤ 2w, je 3 Starts | ein Gleichgewicht, alle Verläufe enden dort, M steigt nie |
 | `thresholds.py` | Tabelle in Abschnitt 5 und die 54 | nur Suche und Gleitkomma |
-| `two_cities_certificate.py` | Beispiel 5 | streng, bisher nur ein Programm |
+| `two_cities_certificate.py` | Beispiel 5 | streng. Zweites, unabhängiges Programm: `pruefungen/code/pr-277/two_cities.py` |
 
 Pakete: numpy, scipy, sympy, numba, matplotlib, python-flint. Alle Programme zusammen brauchen etwa eine Minute.
 
@@ -193,4 +195,4 @@ Pakete: numpy, scipy, sympy, numba, matplotlib, python-flint. Alle Programme zus
 - **Tod durch die Krankheit:** Schon für eine Stadt falsch (Alterssatz, Abschnitt 7).
 - **Netze ohne Alter mit Umzug** (`verallgemeinerung/umzug`): Dort schwingen Beispiele trotz gleicher Umzugsraten. Dass es bei g ≤ 2w nicht geht, ist nach Lemma 1 zu erwarten, hier aber nicht ausgeführt (kein Höchstalter).
 - **Lange Immunität, positiver Satz:** Offen. Eine Bedingung muss nach Satz 3 und Beispiel 5 die Kopplung der Städte oder das Alter der Ansteckenden begrenzen.
-- **Beispiel 5** braucht für den Status „geprüft“ ein zweites, unabhängig geschriebenes Programm.
+- **Grenze für g/w bei kurzer Lebensspanne:** Die Tabelle in Abschnitt 5 gibt nur obere Schranken. Dass es darunter immer genau ein Gleichgewicht gibt, ist nicht bewiesen.
