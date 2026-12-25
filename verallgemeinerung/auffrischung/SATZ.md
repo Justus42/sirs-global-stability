@@ -1,6 +1,6 @@
 # Auffrischungs-Dilemma: Handbeweise
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean, von keiner anderen Sitzung gelesen. Kein Mathematiker hat das geprüft. Ob es neu ist, ist offen.
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean, Prüfung durch eine andere Sitzung läuft (PR 245), ihre ersten Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft. Ob es neu ist, ist offen.
 Einordnung, Zahlen und Literatur: `BERICHT.md`.
 
 ## 1. Aussagen im Klartext
@@ -8,9 +8,9 @@ Einordnung, Zahlen und Literatur: `BERICHT.md`.
 Eine Stadt. Schutz nach Infektion und Impfung lässt nach. Geimpft werden alle, die nicht gerade infiziert sind, **auch noch Geschützte**. Impfung und Genesung stellen die Uhr bis zur nächsten Impfung neu.
 
 - **Satz 1.** Kommen die Impfungen rein zufällig (jeden Tag dieselbe Chance), klingen kleine Störungen des Gleichgewichts immer ab. Voraussetzung: Der Schutz geht ganz oder gar nicht verloren, und seine Dauer ist unterschiedlich genug (Bedingung (B)). Das gilt für jede Impfrate.
-- **Satz 2.** Bei gleich vielen Impfungen gibt es mit genau festen Abständen höchstens so viele Infizierte wie mit jeder anderen Verteilung der Abstände, oder die Infektion kann sich gar nicht halten. (Verglichen werden Gleichgewichte, nicht Mittelwerte über Wellen.)
+- **Satz 2.** Voraussetzung: Der Schutz lässt allmählich nach, oder er geht ganz oder gar nicht verloren und **die Verlustrate fällt nicht mit der Zeit** (wer lange geschützt war, verliert den Schutz mindestens so leicht wie am Anfang). Dann gibt es bei gleich vielen Impfungen mit genau festen Abständen höchstens so viele Infizierte wie mit jeder anderen Verteilung der Abstände, oder es gibt mit festen Abständen gar kein Gleichgewicht mit Infektion. Ohne die Voraussetzung ist die Aussage falsch (Beispiel am Ende von Abschnitt 4). (Verglichen werden Gleichgewichte, nicht Mittelwerte über Wellen.)
 - **Satz 3.** Bei genau festen Abständen ist das Gleichgewicht instabil, sobald der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Das gilt für jedes R0, jede glatte Schutzkurve und jeden Abstand, bei dem die Infektion bleibt.
-- **Folgerung (Zielkonflikt).** Geht der Schutz rein zufällig verloren und hält er lang genug, dann haben feste Abstände höchstens so viele Infizierte, aber ein instabiles Gleichgewicht. Rein zufällige Abstände mit gleich vielen Impfungen haben mindestens so viele Infizierte und ein stabiles.
+- **Folgerung (Zielkonflikt).** Geht der Schutz rein zufällig verloren und hält er lang genug, dann haben feste Abstände echt weniger Infizierte, aber ein instabiles Gleichgewicht. Rein zufällige Abstände mit gleich vielen Impfungen haben echt mehr Infizierte und ein stabiles.
 - **Satz 4.** Impft man nur Menschen, die ihren Schutz schon verloren haben, hängt die Zahl der Infizierten im Gleichgewicht nur von der Zahl der Impfungen ab, nicht von den Abständen.
 
 **Nicht behauptet:** Alle Stabilitätsaussagen meinen die linearisierten Gleichungen (Lage der Nullstellen der charakteristischen Funktion). Dass daraus das Verhalten des vollen Modells nahe dem Gleichgewicht folgt, ist für solche Gleichungen Standard, die Voraussetzungen dieses Übergangs habe ich nicht nachgewiesen. Satz 3 nennt keine Zahl für „lang genug“. Nichts zu großen Ausbrüchen und zur Höhe der Wellen.
@@ -69,7 +69,7 @@ Für allmählich nachlassenden Schutz gilt der Beweis nicht.
 ## 4. Satz 2: feste Abstände haben die wenigsten Infizierten
 
 **Satz 2.** Schutz allmählich nachlassend, oder ganz oder gar nicht mit nicht fallender Verlustrate λ = −P'/P (etwa exponentiell, Gamma mit CV ≤ 1). Bei einer Verteilung der Abstände V gebe es ein Gleichgewicht mit y_V > 0 und D Impfungen je Person und Zeit. Dann gilt für feste Abstände mit ebenfalls D Impfungen eines von beidem:
-(a) Es gibt ein Gleichgewicht mit 0 < y ≤ y_V. (b) R0 S_0 ≤ 1, wobei S_0 der empfängliche Anteil ohne Infektion bei festem Abstand 1/D ist: Eine kleine Zahl Infizierter wächst nicht an.
+(a) Es gibt genau ein Gleichgewicht mit y > 0, und dort ist y ≤ y_V. (b) R0 S_0 ≤ 1, wobei S_0 der empfängliche Anteil ohne Infektion bei festem Abstand 1/D ist, und es gibt kein Gleichgewicht mit y > 0.
 **Umgekehrt** gehört zu jedem Gleichgewicht y > 0 mit festen Abständen und D Impfungen für jede Verteilung von V (auf Mittelwert passend gestreckt) ein Gleichgewicht mit D Impfungen und mindestens y Infizierten.
 
 *Beweis.* **Schritt 1: E ist eine konkave Funktion von ℓ(v) = ∫_0^v E.** Nach (1) ist dE/dℓ = −F Q/E. Zu zeigen: Q/E fällt nicht. Allmählich: Q/E = σ. Ganz oder gar nicht: Q/E = w/(1+w) mit w = Q/P, w' = λ + (λ−F)w, w(0) = 0.
@@ -84,14 +84,24 @@ e (1 + D/γ) = D/γ + D ℓ      (Gerade, steigend in ℓ)          S_V(F) = D (
 Jensen: e = E ψ(ℓ(V)) ≤ ψ(ℓ), Gleichheit für festes V. Die Gerade schneidet die fallende Kurve ψ genau einmal, bei (ℓ*, e*). Das ist der feste Abstand. Wäre e > e*, so ℓ > ℓ* und e ≤ ψ(ℓ) ≤ ψ(ℓ*) = e*, Widerspruch. Also e ≤ e* und **S_fest(F) ≤ S_V(F) für jedes F > 0**.
 
 **Schritt 3.** Gleichgewicht heißt S(F) = 1/R0, und dann y = F/β. Mit F_V = βy_V ist S_fest(F_V) ≤ 1/R0. Für F → 0 geht S_fest(F) → S_0. Ist R0S_0 > 1, liefert der Zwischenwertsatz ein F ≤ F_V, das ist (a). Sonst (b).
-Umgekehrt: Für jedes F gibt es genau eine Streckung von V, die (4) erfüllt, denn beim Strecken fällt e von 1 auf 0 und ℓ wächst von 0 an. Sie hängt stetig von F ab, also auch S_V. Nun ist S_V(F*) ≥ S_fest(F*) = 1/R0, und aus (4) folgt e ≥ D/(γ+D), also S_V(F) ≤ γ/F → 0. Der Zwischenwertsatz gibt ein F ≥ F*. ∎
+Umgekehrt: Für jedes F gibt es genau eine Streckung von V, die (4) erfüllt, denn beim Strecken fällt e von 1 auf 0 und ℓ wächst von 0 an. Sie hängt stetig von F ab, also auch S_V. Nun ist S_V(F*) ≥ S_fest(F*) = 1/R0, und aus (4) folgt e ≥ D/(γ+D), also S_V(F) ≤ γ/F → 0. Der Zwischenwertsatz gibt ein F ≥ F*.
+
+**Schritt 4: genau eines in (a), keines in (b).** (Weg vom Prüfer vorgeschlagen, hier nachgerechnet.) Bei festem Abstand M sei ρ = ∫_0^M Q / ∫_0^M E. Gleichgewicht heißt (1 − F/β)ρ = 1/R0.
+*ρ fällt in F.* Ganz oder gar nicht: ρ = 1 − ∫P/∫E, und E fällt in F. Allmählich: ρ ist das mit E gewichtete Mittel der nicht fallenden Funktion σ, und größeres F verschiebt das Gewicht zu kleinen a. *ρ wächst in M,* denn r = Q/E fällt nicht (Schritt 1).
+Also gibt es zu jedem M höchstens ein F, und F, damit y, fällt nicht, wenn M wächst. Ein Gleichgewicht gibt es genau für M > M_c mit R0 S_0(M_c) = 1. (Zu jedem M: auch Prop. 4 in arXiv 2306.13633.)
+*Die Dosenzahl fällt streng in M.* Es ist D = (1−y)/I mit I = ∫_0^M exp(∫_a^M g) da und g = Fr, denn E' = −gE. I wächst streng in M. I wächst auch in F, wenn k = ∂g/∂F ≥ 0 ist: Allmählich ist k = σ. Ganz oder gar nicht ist r' = (1−r)(λ−g), also g' = (F−g)(λ−g) und k' = (λ−g) − k(λ+F−2g), k(0) = 0. Aus r' ≥ 0 und r < 1 folgt λ ≥ g, also k ≥ 0.
+Zu jedem D gehört deshalb höchstens ein M und höchstens ein Gleichgewicht. Für M → M_c geht y → 0 und D → 1/M_c, also ist D < 1/M_c auf dem ganzen Ast. In (b) ist D ≥ 1/M_c, dort gibt es also keines. ∎
+
+**Zusatz (echt weniger).** Ist die Verlustrate konstant (P exponentiell) und V nicht konstant, so ist in (a) y < y_V. *Beweis.* Dann ist d' = (λ−F)d mit d(0) = λ > 0, also d > 0, und ψ ist streng konkav. Jensen ist streng, also e < e* und S_fest(F) < S_V(F) für jedes F. In Schritt 3 ist dann S_fest(F_V) < 1/R0, das eine Gleichgewicht liegt also bei F < F_V. ∎
+
+**Die Voraussetzung an λ ist nötig** (Beispiel vom Prüfer, `falling_hazard.py`, Gleitkommarechnung). Ganz oder gar nicht, P(a) = 0,7e^{−a/2} + 0,3e^{−a/260}, Zeiteinheit Ansteckungsdauer, R0 = 2, D = 1/79,4. Die meisten verlieren den Schutz schnell, wenige behalten ihn sehr lange, λ fällt. Feste Abstände: 2,07 % Infizierte. Rein zufällige: 1,25 %.
 
 ## 5. Satz 3: feste Abstände, langer Schutz
 
-**Satz 3.** Halte R0 > 1, die Schutzkurve P (stetig differenzierbar, P' beschränkt und von beschränkter Variation) und den festen Abstand M fest, mit R0 S_0 > 1, S_0 = 1 − (1/M)∫_0^M P. Beide Lesarten sind erlaubt. Dann gibt es γ_0, sodass für jedes γ > γ_0 (β = R0γ) jedes Gleichgewicht mit y > 0 instabil ist.
+**Satz 3.** Halte R0 > 1, die Schutzkurve P (stetig differenzierbar, P' beschränkt und von beschränkter Variation) und den festen Abstand M fest, mit R0 S_0 > 1, S_0 = 1 − (1/M)∫_0^M P. Beide Lesarten sind erlaubt. Dann gibt es γ_0, sodass es für jedes γ > γ_0 (β = R0γ) ein Gleichgewicht mit y > 0 gibt und jedes solche instabil ist.
 Da nur Verhältnisse zählen, heißt „γ groß“: Schutz und Abstand sind lang gegen die Ansteckungsdauer.
 
-*Beweis.* **Schranken.** Gleichgewicht: (1 − F/β) ∫_0^M Q / ∫_0^M E = 1/R0. Der Bruch geht für F → 0 gegen S_0 > 1/R0 und für F → ∞ gegen 0. (Allmählich: Zähler ≤ 1/F, Nenner ≥ c/√F, weil σ(a) ≤ Ca. Ganz oder gar nicht: Zähler ≤ 1/F, Nenner ≥ ∫_0^M P.) Also F ∈ [F₋, F₊] mit Schranken unabhängig von großem γ. Alle O-Terme unten sind gleichmäßig in diesem F.
+*Beweis.* **Schranken.** Gleichgewicht: (1 − F/β) ∫_0^M Q / ∫_0^M E = 1/R0. Der Bruch geht für F → 0 gegen S_0 > 1/R0 und für F → ∞ gegen 0. (Allmählich: Zähler ≤ 1/F, Nenner ≥ c/√F, weil σ(a) ≤ Ca. Ganz oder gar nicht: Zähler ≤ 1/F, Nenner ≥ ∫_0^M P.) Nach dem Zwischenwertsatz gibt es also ein Gleichgewicht, und für jedes ist F ∈ [F₋, F₊] mit Schranken unabhängig von großem γ. Alle O-Terme unten sind gleichmäßig in diesem F.
 
 **Asymptotik.** Schreibe E_M = E(M), Q_M = Q(M), q = e^{−zM}. Es ist 0 < Q_M ≤ E_M < 1: Aus S_0 > 0 folgt P(M) < 1. Es sei Re z ≥ 0. Partielle Integration, mit Funktionen beschränkter Variation E', Q', K1', K2' und K1(M) = K2(M) = 0, gibt für |z| → ∞
 
@@ -126,7 +136,9 @@ Für großes ω0 hat H nach Rouché genau eine Nullstelle in der Scheibe, mit Re
 
 ## 6. Folgerung: der Zielkonflikt
 
-**Folgerung.** Schutz ganz oder gar nicht, exponentiell verteilt mit Mittel T. Halte R0 > 1 und M/T fest mit R0S_0 > 1. Ist T/D_I groß genug (D_I = 1/γ), dann ist jedes Gleichgewicht mit y > 0 bei festen Abständen M instabil (Satz 3). Zu jedem davon gibt es bei gleich vielen Impfungen ein Gleichgewicht mit rein zufälligen Abständen, das mindestens so viele Infizierte hat (Satz 2, Umkehrung) und stabil ist (Satz 1). ∎
+**Folgerung.** Schutz ganz oder gar nicht, exponentiell verteilt mit Mittel T. Halte R0 > 1 und M/T fest mit R0S_0 > 1. Ist T/D_I groß genug (D_I = 1/γ), dann gibt es bei festen Abständen M ein Gleichgewicht mit y > 0, und es ist instabil (Satz 3, eindeutig nach Satz 2, Schritt 4). Bei gleich vielen Impfungen gibt es mit rein zufälligen Abständen ein Gleichgewicht mit Infektion (Satz 2, Umkehrung). Jedes solche hat echt mehr Infizierte (Zusatz zu Satz 2) und ist stabil (Satz 1). ∎
+
+„Gleich viele Impfungen“ gilt hier **im Gleichgewicht**. Verlässt das System das instabile Gleichgewicht und geht in Wellen über, wird in der Welle selbst weniger geimpft. Im Beispiel der Abbildung in `BERICHT.md` sind es 0,48 statt 0,50 Impfungen je Person und Jahr.
 
 Dass die Abstände dafür nicht ganz fest sein müssen, zeigt das Beispiel in Abschnitt 7.
 

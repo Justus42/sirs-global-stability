@@ -1,17 +1,17 @@
 # Das Auffrischungs-Dilemma: wenige Infizierte oder kleine Wellen?
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). Eine Erkundungsrunde: Literatur, Rechnung, Handbeweise (`SATZ.md`). **Status: behauptet**, wo ein Beweis dasteht, sonst Hinweis aus Rechnungen. Keine andere Sitzung und kein Mathematiker hat das geprüft.
+Stand 25.12.2026, Claude Opus 5.6 (KI). Eine Erkundungsrunde: Literatur, Rechnung, Handbeweise (`SATZ.md`). **Status: behauptet**, wo ein Beweis dasteht, sonst Hinweis aus Rechnungen. Die Prüfung durch eine andere Sitzung läuft (PR 245), ihre ersten Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft.
 Es geht um ein stark vereinfachtes Modell. **Daraus folgt keine Empfehlung für echte Impfprogramme.**
 
 ## 1. Antwort
 
-**Ja, im Modell gibt es den Zielkonflikt, auch bei plausiblen Raten. Er tritt aber nur bei sehr regelmäßigen Abständen auf und nur unter zwei Bedingungen.**
+**Ja, im Modell gibt es den Zielkonflikt, auch bei plausiblen Raten. Er tritt aber vor allem bei sehr regelmäßigen Abständen auf und ist nicht die Regel.**
 
-1. **Weniger Infizierte.** Bei gleich vielen Impfungen gab es mit regelmäßigen Abständen in allen 213 verglichenen Fällen weniger Infizierte im Gleichgewicht als mit rein zufälligen. In 47 Fällen verschwand die Infektion ganz, in den übrigen 166 waren es typisch ein Viertel weniger, in 38 davon weniger als halb so viele. Für genau feste Abstände gibt es dazu einen Handbeweis (Satz 2).
+1. **Weniger Infizierte.** Bei gleich vielen Impfungen gab es mit regelmäßigen Abständen in allen 213 verglichenen Fällen weniger Infizierte im Gleichgewicht als mit rein zufälligen. In 47 Fällen verschwand die Infektion ganz, in den übrigen 166 waren es typisch ein Viertel weniger, in 38 davon weniger als halb so viele. Für genau feste Abstände gibt es dazu einen Handbeweis (Satz 2). Er setzt voraus, dass die Gefahr, den Schutz zu verlieren, mit der Zeit nicht kleiner wird. Verlieren ihn die meisten schnell und wenige sehr spät, kann es umgekehrt sein: In einem Beispiel gab es mit festen Abständen 2,07 % Infizierte, mit rein zufälligen 1,25 %.
 2. **Aber Wellen.** Bei regelmäßigen Abständen (Streuung ±10 %) kann das Gleichgewicht kippen, dann kommt die Infektion dauerhaft in Wellen. Beispiel in der Abbildung links: im Mittel 0,23 % statt 0,49 % Infizierte bei gleich vielen verbrauchten Impfungen, im Gipfel aber 1,1 %.
 3. **Der Mittelweg vermeidet den Konflikt meistens.** Mit ungefähr regelmäßigen Abständen (±25 %) blieb es in 14 von 16 simulierten Fällen ruhig, bei fast so wenigen Infizierten. In den beiden anderen Fällen gab es Wellen.
-4. **Zwei Bedingungen.** Der Effekt braucht, dass (a) **auch noch Geschützte geimpft werden** und (b) eine Infektion den nächsten Impftermin verschiebt. Fehlt eine davon, fand ich in 8 Beispielen kein instabiles Gleichgewicht (ohne (a) verschwand die Infektion in 6 davon ganz).
-5. **Allgemeiner Satz (Handbeweis).** Bei genau festen Abständen ist das Gleichgewicht immer instabil, wenn der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Bei rein zufälligen Abständen ist es stabil, wenn die Schutzdauer von Mensch zu Mensch unterschiedlich genug ist.
+4. **Zwei Umstände, die wichtig scheinen.** Alle Wellen hier entstanden unter der Annahme, dass (a) **auch noch Geschützte geimpft werden** und (b) eine Infektion den nächsten Impftermin verschiebt. Fehlt eine davon, fand ich in 8 Beispielen kein instabiles Gleichgewicht (ohne (a) verschwand die Infektion in 5 davon ganz). Acht Beispiele sind wenig: Dass der Effekt beide Umstände braucht, ist damit nicht gezeigt.
+5. **Allgemeiner Satz (Handbeweis).** Bei genau festen Abständen ist das Gleichgewicht immer instabil, wenn der Schutz im Verhältnis zur Ansteckungsdauer lang genug hält. Bei rein zufälligen Abständen ist es stabil, wenn der Schutz ganz oder gar nicht verloren geht und seine Dauer eine bestimmte Bedingung erfüllt, die grob „von Mensch zu Mensch unterschiedlich genug“ heißt (Abschnitt 4).
 
 ![Zielkonflikt](results/auffrischung.png)
 
@@ -68,9 +68,9 @@ Bei den rein zufälligen Abständen traten die instabilen Fälle in diesem Raste
 ### Gegenprobe
 
 - Bei plausiblen Raten ist der Effekt **nicht die Regel**: Mit ganz oder gar nicht verlorenem Schutz war das Gleichgewicht bei regelmäßigen Abständen in 135 von 166 Fällen stabil, mit allmählichem in 72 von 166.
-- Werden **nur Ungeschützte** geimpft, hängt die Zahl der Infizierten gar nicht von den Abständen ab (Satz 4). In 6 von 8 Beispielen verschwand die Infektion, in den beiden anderen war das Gleichgewicht stabil. Mit gleich vielen Impfungen war diese Regel dort die wirksamste.
+- Werden **nur Ungeschützte** geimpft, hängt die Zahl der Infizierten gar nicht von den Abständen ab (Satz 4). In 5 von 8 Beispielen verschwand die Infektion, in den drei anderen war das Gleichgewicht stabil. Mit gleich vielen Impfungen war diese Regel dort die wirksamste.
 - Läuft der **Impfkalender trotz Infektion weiter**, blieb das Gleichgewicht in denselben 8 Beispielen stabil, und regelmäßige Abstände bringen trotzdem weniger Infizierte. In echten Programmen dürfte es dazwischen liegen.
-- Mit realistischerem Infektionsverlauf (drei Stufen oder 3 Tage Latenz) blieb der Effekt in 5 und 6 von 8 Beispielen.
+- Mit realistischerem Infektionsverlauf (drei Stufen oder 3 Tage Latenz) war das Gleichgewicht bei regelmäßigen Abständen in 5 und 6 von 8 Beispielen instabil, im Grundmodell in 7 von 8.
 
 ### Warum entstehen die Wellen?
 
@@ -78,10 +78,10 @@ Eine Welle stellt bei vielen Menschen gleichzeitig die Uhr. Sind die Abstände s
 
 ## 4. Wie unterschiedlich müssen Schutzdauer oder Abstände sein?
 
-- **Abstände rein zufällig:** Bei ganz oder gar nicht verlorenem Schutz reicht eine Streuung der Schutzdauer ab 71 % sicher aus (Handbeweis, Satz 1). Gerechnet lag die Grenze zwischen 35 und 50 %, bei allmählichem Verlust zwischen 50 und 70 %.
+- **Abstände rein zufällig:** Bei ganz oder gar nicht verlorenem Schutz reicht eine Streuung der Schutzdauer ab 71 % aus, **wenn die Schutzdauer Gamma-verteilt ist** (Handbeweis, Satz 1). Gamma-verteilt heißt: eine übliche Kurvenform mit einem Gipfel oder stetigem Abfall, bei der Mittelwert und Streuung alles festlegen. Für andere Formen reicht die Streuung allein nicht: Hält der Schutz bei der einen Hälfte kurz und bei der anderen genau 19/3-mal so lang, streut er um 73 %, und die Bedingung des Satzes ist bei langem Schutz trotzdem verletzt. Gerechnet lag die Grenze zwischen 35 und 50 %, bei allmählichem Verlust zwischen 50 und 70 %.
 - **Abstände ±10 %:** Unterschiedliche Schutzdauer allein hilft dann wenig. Selbst bei 100 bis 140 % Streuung fand ich noch instabile Gleichgewichte (bei 140 % nur für R0 bis 2).
 - **Abstände genau fest:** Hier reicht keine Streuung der Schutzdauer, wenn der Schutz lang genug hält (Satz 3, für glatte Schutzkurven).
-- **Umgekehrt helfen unregelmäßige Abstände schnell.** Bei 71 % oder 100 % Streuung der Schutzdauer habe ich gezielt nach Instabilität gesucht, mit R0 bis 20 und Schutz bis zum 3000-Fachen der Ansteckungsdauer. Bei Abständen ±35 % fand ich in 1969 Rechnungen keine, bei ±25 % nur 8 in 2152, alle bei allmählichem Verlust.
+- **Umgekehrt helfen unregelmäßige Abstände schnell.** Bei 71 % oder 100 % Streuung der Schutzdauer habe ich gezielt nach Instabilität gesucht, mit R0 bis 20 und Schutz bis zum 3000-Fachen der Ansteckungsdauer. Das ist absichtlich extrem und **medizinisch nicht plausibel** (bei einer Woche Ansteckung fast 60 Jahre Schutz), es soll nur die Vermutung auf die Probe stellen. Bei Abständen ±35 % fand ich in 1969 Rechnungen keine, bei ±25 % nur 8 in 2152, alle bei allmählichem Verlust.
 
 ## 5. Literatur: ist das schon bekannt?
 
@@ -89,7 +89,7 @@ Eine Welle stellt bei vielen Menschen gleichzeitig die Uhr. Sind die Abstände s
 
 | Arbeit | Was sie sagt | Gelesen |
 |---|---|---|
-| Foutel-Rodier, Charpentier, Guérin, J. Math. Biol. 2024, arXiv 2306.13633 | Dasselbe Impfmodell. Gleichmäßigere Abstände senken die mittlere Empfänglichkeit ohne Infektion. Stabilität des endemischen Gleichgewichts nur an Beispielen gerechnet, ein Beweis sei außer Reichweite | Teile, Textsuche |
+| Foutel-Rodier, Charpentier, Guérin, J. Math. Biol. 2024, arXiv 2306.13633 | Dasselbe Impfmodell. Gleichmäßigere Abstände senken die mittlere Empfänglichkeit ohne Infektion. Prop. 4 beweist für jeden Impfplan: Genau ein Gleichgewicht mit Infektion gibt es genau dann, wenn R0 über einer Schwelle liegt. Seine Stabilität zu beweisen, scheine außer Reichweite. Ihre Simulationen legten nahe, dass es immer stabil ist (Abschnitt 3.3, gerechnet mit Abständen ±50 %). **Als allgemeine Aussage widerspricht dem unser Satz 3** für genau feste Abstände, ihren Rechnungen widerspricht er nicht | Teile, Textsuche |
 | El Khalifi, Britton, arXiv 2211.09062 | Am besten impft man, sobald der Schutz unter eine Schwelle fällt. Nichts zu Wellen | Teile |
 | Guérin, Zotsa-Ngoufack, arXiv 2505.00601 | Gleiches Impfmodell, Schwelle für das Überdauern, Stabilität nur für einen einfacheren Fall | Teile |
 | Zotsa-Ngoufack, arXiv 2609.04601 | Impfkampagnen zu zufälligen Zeitpunkten, Aussterben oder Überdauern | Teile |
@@ -102,7 +102,7 @@ Dass genau feste **Schutzdauer** ohne Impfung Wellen macht, ist seit Langem beka
 
 ## 6. Vermutung
 
-**Schon als Handbeweis da (behauptet):** Zu jedem R0 > 1 gibt es bei rein zufälligem Schutzverlust und genügend langem Schutz den Zielkonflikt zwischen genau festen und rein zufälligen Abständen (`SATZ.md`, Abschnitt 6).
+**Schon als Handbeweis da (behauptet):** Zu jedem R0 > 1 gibt es bei rein zufälligem Schutzverlust und genügend langem Schutz den Zielkonflikt zwischen genau festen und rein zufälligen Abständen, verglichen bei gleich vielen Impfungen im Gleichgewicht (`SATZ.md`, Abschnitt 6).
 
 **Vermutung (offen).** Im Modell aus Abschnitt 2, für beide Fassungen des Schutzverlusts: Sind Schutzdauer und Impfabstand Gamma-verteilt, streut die Schutzdauer um mindestens 71 % ihres Mittelwerts und der Impfabstand um mindestens 35 %, dann ist jedes Gleichgewicht mit Infektion stabil, für jedes R0, jede Schutzdauer und jede Zahl von Impfungen.
 Die 71 % kommen aus Satz 1, die 35 % nur aus der Rechnung. Eine erste Fassung mit 25 % hat die Suche widerlegt (`versuche/auffrischung.md`).

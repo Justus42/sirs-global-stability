@@ -1,0 +1,2 @@
+fixed intervals:  infected 2.0669 %, interval 47.444
+random intervals: infected 1.2486 %, mean interval 78.409

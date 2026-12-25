@@ -13,6 +13,7 @@ python3 rules.py > results/rules.txt
 python3 waves.py "$SIM" > results/waves.txt
 python3 exact_example.py > results/exact_example.txt
 python3 -W ignore fixed_interval.py > results/fixed_interval.txt
+python3 falling_hazard.py > results/falling_hazard.txt
 python3 scatter.py > results/scatter.txt
 python3 threshold.py > results/threshold.txt
 python3 threshold.py leaky > results/threshold_leaky.txt
