@@ -19,3 +19,4 @@ wait
 $PY contrast.py 3 10 3 45 1 > $R/contrast_10y.txt &
 $PY contrast.py 3 2 8 45 1 > $R/contrast_2y.txt &
 wait
+$PY ramps.py > $R/ramps.txt
