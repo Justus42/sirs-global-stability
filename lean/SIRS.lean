@@ -39,3 +39,4 @@ public import SIRS.FatalNetwork.SpecialCase
 public import SIRS.FatalNetwork.WiderExample
 public import SIRS.TwoVariants.Main
 public import SIRS.TwoVariants.Persistence
+public import SIRS.AgeStructure.Main

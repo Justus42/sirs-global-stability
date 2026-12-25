@@ -1,0 +1,14 @@
+net reproduction: 1.0
+B=1.0: sign changes at J = ['0.0012800284', '0.0054098091', '0.63082071']
+   J=0.0012800284: integral/J-1=1.9e-12, min(S,I,R)/B=0.0e+00, |S+I+R-N|/B<=2.1e-14
+   J=0.0054098091: integral/J-1=6.3e-14, min(S,I,R)/B=0.0e+00, |S+I+R-N|/B<=5.3e-15
+   J=0.63082071: integral/J-1=2.6e-13, min(S,I,R)/B=-4.2e-18, |S+I+R-N|/B<=7.7e-15
+B=1000.0: sign changes at J = ['0.0012800284', '0.0054098091', '0.63082071']
+   J=0.0012800284: integral/J-1=-8.4e-13, min(S,I,R)/B=0.0e+00, |S+I+R-N|/B<=5.7e-15
+   J=0.0054098091: integral/J-1=4.5e-14, min(S,I,R)/B=0.0e+00, |S+I+R-N|/B<=2.4e-15
+   J=0.63082071: integral/J-1=-9.5e-15, min(S,I,R)/B=-4.2e-18, |S+I+R-N|/B<=6.1e-15
+R0 - 10 = 2.657926e-05  (closed form with (3.21))
+discretised operator, 200 points: spectral radius 10.76273
+discretised operator, 600 points: spectral radius 10.08763
+discretised operator, 1800 points: spectral radius 10.00983
+control without loss of immunity: sign changes = 1
