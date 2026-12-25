@@ -148,7 +148,7 @@ Vaccination of the newborn is removed by a change of variables. So are the addit
 another unit turns the city into one with equations of the same form and other nonnegative rates, among them a higher natural death rate and no additional deaths of the immune. The proof is described in
 [BEWEIS.md](../verallgemeinerung/todesfaelle-lockern-lean/BEWEIS.md); an earlier version on paper, which distributes the rates differently, is in [SATZ.md](../verallgemeinerung/todesfaelle-netz-luecken/SATZ.md), Section 3 (both in German).
 
-The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts together. A detailed account in German is in
+The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts together. `WiderMain.lean` adds the weaker condition on the deaths of the immune. A detailed account in German is in
 `verallgemeinerung/netzsatz-todesfaelle-lean/BEWEIS.md`.
 
 The network in which a solution never converges is in `lean/SIRS/FatalNetwork/Counterexample/`. For extreme rates its cities closely follow a simpler limit model in which a wave runs around a ring forever.
