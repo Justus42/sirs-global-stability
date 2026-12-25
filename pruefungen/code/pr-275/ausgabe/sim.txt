@@ -1,0 +1,39 @@
+infected share, exact formula per stage versus simulation
+  low  3.30 %   3.30 %   V = 0.02882
+  mid  10.35 %   10.31 %   V = 0.32191
+  high 77.81 %   77.75 %   V = 3.82545
+introduction: everybody susceptible except a share infected, level after 700 years
+   {1e-08: 'low', 1e-06: 'low', 0.0001: 'low', 0.001: 'low', 0.01: 'low', 0.02: 'low', 0.03: 'low', 0.05: 'high', 0.1: 'high', 0.3: 'high', 1.0: 'high'}
+200 random starts, one mixture per 7 stages / per 5 years
+   stages, concentration 0.5: {'high': 190, 'low': 10}
+   stages, concentration 0.1: {'high': 148, 'low': 52}
+   5 years, concentration 0.5: {'high': 200}
+   5 years, concentration 0.1: {'high': 200}
+Theorem 2: 200 random disturbances with rho just at the limit, largest |J-J*| against rho/(1-q)
+   low: max 0.00399 <= 0.00741; final {'low': 200}
+   high: max 0.40203 <= 0.67797; final {'high': 200}
+fixed reduction, start at the high level: level 600 years after the end
+            20    30    40    50    60    80   100   120   150   200   300
+   0.40   high  high  high  high  high  high  high  high  high  high  high
+   0.50   high  high  high  high  high  high  high  high  high  high   low
+   0.60   high  high  high  high  high  high  high  high  high   low   low
+   0.70   high  high  high  high  high  high   low   low   low   low   low
+   0.80   high  high  high  high  high   low   low   low   low   low   low
+   0.90   high  high  high   low   low   low   low   low   low   low   low
+   0.95   high  high   low   low   low   low   low   low   low   low   low
+cap J = min(V, c) for 70 years from the high level: V at the end, lowest V in the 100 years after, level after 700
+   c = 0.05     V at end 3.45e-02, range afterwards 2.90e-02 to 0.0345, finally 0.02882 (low)
+   c = 0.02     V at end 2.74e-02, range afterwards 2.74e-02 to 0.0288, finally 0.02882 (low)
+   c = 0.01     V at end 2.67e-02, range afterwards 2.67e-02 to 0.0287, finally 0.02882 (low)
+   c = 0.005    V at end 2.54e-02, range afterwards 2.54e-02 to 0.0345, finally 0.02882 (low)
+   c = 0.0025   V at end 2.03e-02, range afterwards 2.03e-02 to 0.0487, finally 0.02882 (low)
+   c = 0.001    V at end 1.14e-02, range afterwards 1.14e-02 to 0.0666, finally 0.02882 (low)
+   c = 0.0001   V at end 1.42e-03, range afterwards 1.42e-03 to 0.0807, finally 0.02882 (low)
+   c = 1e-05    V at end 1.45e-04, range afterwards 1.45e-04 to 0.0819, finally 0.02882 (low)
+   c = 1e-06    V at end 1.45e-05, range afterwards 1.45e-05 to 0.0820, finally 0.02882 (low)
+   c = 0        V at end 0.00e+00, range afterwards 0.00e+00 to 0.0000, finally 0.00000 (other)
+600 random step patterns with J <= 1/20 for 70 years (cap changes every 1 to 10 years)
+   steps of 1 years: {'low': 150}, highest V afterwards 0.087
+   steps of 2 years: {'low': 150}, highest V afterwards 0.109
+   steps of 5 years: {'low': 150}, highest V afterwards 0.136
+   steps of 10 years: {'low': 150}, highest V afterwards 0.163
