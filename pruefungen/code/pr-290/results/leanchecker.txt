@@ -1,0 +1,6 @@
+kernel accepts SIRS.AgeStructure.ConvergenceStatement
+kernel accepts SIRS.AgeStructure.ExistenceStatement
+kernel accepts SIRS.AgeStructure.Mild
+kernel accepts SIRS.AgeStructure.MildProperties
+kernel accepts SIRS.AgeStructure.ModelMild
+kernel accepts SIRS.AgeStructure.ExistenceMain
