@@ -1,12 +1,12 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24. und 25.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in zwölf Runden, zuletzt **Commit d1e5089897b3d0de6fb53a4c8ed20327df129629** (Pull Request 254). Die Teile 1 bis 11 betreffen frühere Fassungen mit der strengeren Bedingung an die Todesfälle der Immunen, die Teile 1 bis 10 außerdem nur die ersten drei Sätze. Für den jetzigen Stand gilt Teil 12.
+24. und 25.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in zwölf Runden, zuletzt **Commit 4071d7eb99e3f69612f30071e74ff476a2fe76e7** (Pull Request 254). Die Teile 1 bis 11 betreffen frühere Fassungen mit der strengeren Bedingung an die Todesfälle der Immunen, die Teile 1 bis 10 außerdem nur die ersten drei Sätze. Für den jetzigen Stand gilt Teil 12.
 
 sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `80fccb4ec9bfa6b64ce4cac1c0b845920351134e058d5069016b4833421318a0`, `SolutionNetworkSAIRS.lean` `7b2212f1aaf2b3ca649725af698c90b6e415f3a567c9adcaae85b947386d3fd0`, `EXPLAINER.md` `1d0b8e5e65e3b3076bb390949023af7dc9f0b30c1b5022d1985f36ae9d59b35f`, `formalization.yaml` `0b9f85ea812a9fc14c376914d2a0b3b2903acfcbf164231711d8b00537a3bc20`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `1966149fd0dce670f4ca1bd86c4bb623ac32484676db33f6ba5efbfc820f1427`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief zuletzt mit allen vier Sätzen an genau den Lean-Dateien, die der Eintrag an d1e5089 benutzt (Teil 12).
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief zuletzt mit allen vier Sätzen an genau den Lean-Dateien, die der Eintrag an 4071d7e benutzt (Teil 12).
 - **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4, C1 bis C4, D1 bis D14, E1), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
 - **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), der Beweis der schwächeren Bedingung (dazu `pr-252.md`), der Beweis des Gegenbeispiels in der Bibliothek (dazu `pr-232.md`), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
@@ -297,9 +297,9 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 
 **Nicht geprüft:** der Beweis des Gegenbeispiels in der Bibliothek. Davon habe ich nur den Aufbau gelesen, die Prüfung steht in `pr-232.md`. **Nicht gelaufen:** das ganze `check.sh`, das macht der Lauf auf GitHub. Er war bei Abgabe noch nicht fertig.
 
-## Teil 12: schwächere Bedingung an die Todesfälle der Immunen (Pull Request 254, d1e5089)
+## Teil 12: schwächere Bedingung an die Todesfälle der Immunen (Pull Request 254, 4071d7e)
 
-**Bestätigt, keine offenen Befunde.** In (B) und bei R0 ≤ 1 reicht jetzt (D): mR ≤ mA und mR ≤ mI. Bisher musste dort mR = 0 sein. Die zweite Ungleichung in (B) heißt jetzt δA(γ + mR) ≤ δA(δI + mI) + αδI. Der Abstract ist von 755 auf 454 Wörter gekürzt. Gelesen habe ich mehrere Entwürfe, dann eb08e5d und 80e2a42, zuletzt d1e5089. Der letzte Schritt ändert nur einen Satz in `formalization.yaml` und einen Haken in `CHECKLISTE.md`, keine Lean-Datei.
+**Bestätigt, keine offenen Befunde.** In (B) und bei R0 ≤ 1 reicht jetzt (D): mR ≤ mA und mR ≤ mI. Bisher musste dort mR = 0 sein. Die zweite Ungleichung in (B) heißt jetzt δA(γ + mR) ≤ δA(δI + mI) + αδI. Der Abstract ist von 755 auf 454 Wörter gekürzt. Gelesen habe ich mehrere Entwürfe, dann eb08e5d und 80e2a42, zuletzt 4071d7e. Seit 80e2a42 sind nur ein Satz in `formalization.yaml` und ein Haken in `CHECKLISTE.md` anders, keine Lean-Datei.
 
 **Lean**
 - **Übereinstimmung:** Jede Definition und Aussage der Challenge steht wörtlich in der Solution (ohne Kommentare verglichen). Geändert sind gegenüber Teil 11 nur `Covered`, die Voraussetzung in `extinction` und der vierte Satz.
@@ -325,11 +325,11 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 - **D13.** Metadaten zu ChatGPT (Dot): „no counterexample“ für alle nicht bewiesenen Fälle war zu weit. Dot meinte Netze, in denen (D) in jeder Stadt gilt.
 - **D14.** Zusammenfassung von Dots Bericht: zwei Schweregrade standen nicht bei Dot, und die Grenze zu den 400 Städten fehlte.
 
-**Befund an 80e2a42, behoben in d1e5089**
+**Befund an 80e2a42, behoben in 4071d7e**
 - **E1.** `formalization.yaml`, Abschnitt `review`: Dort stand, Gemini 4 Neon habe zuletzt „four small changes of wording“ vorgeschlagen. Es waren vier Punkte. Drei betrafen den Wortlaut, einer war die Bitte, beim Gegenbeispiel „every city satisfies the rest of (B)“ am Lean-Satz zu prüfen. Das ist geschehen und stimmt (D1). Jetzt steht beides richtig da.
 
 **Abstract:** in `formalization.yaml` wortgleich mit der Fassung, die laut Projektablage freigegeben ist (`TITEL-UND-ABSTRACT-FREIGEGEBEN.txt`). Die Zusammenfassungen von Dots Bericht und von `pr-252.md` stimmen mit den Originalen überein.
 
 **Was der kurze Abstract weglässt**, steht in `formalization.yaml` oder im EXPLAINER: Namen und Links der fremden Beweise, einzelne ältere Arbeiten, Einheiten, Starts ohne Ansteckungsfähige, gedämpfte Wellen.
 
-**Nicht geprüft:** der neue Beweis in der Bibliothek (`Shift.lean`, `WiderMain.lean`), dazu `pr-252.md`. Ich habe `WiderMain.lean` gelesen und keinen Fehler bemerkt, das ist aber keine Prüfung. Die Umrechnung habe ich von Hand und mit 200 000 Zufallsraten in Gleitkomma nachgerechnet, auch für δI = 0 und mR = mA oder mR = mI: Alle neuen Raten sind ≥ 0. Die letzte Suche in fremden Lean-Repos habe ich nicht wiederholt. **Nicht gelaufen:** das ganze `check.sh`, das macht GitHub. Der Lauf an d1e5089 war bei Abgabe noch nicht fertig.
+**Nicht geprüft:** der neue Beweis in der Bibliothek (`Shift.lean`, `WiderMain.lean`), dazu `pr-252.md`. Ich habe `WiderMain.lean` gelesen und keinen Fehler bemerkt, das ist aber keine Prüfung. Die Umrechnung habe ich von Hand und mit 200 000 Zufallsraten in Gleitkomma nachgerechnet, auch für δI = 0 und mR = mA oder mR = mI: Alle neuen Raten sind ≥ 0. Die letzte Suche in fremden Lean-Repos habe ich nicht wiederholt. **Nicht gelaufen:** das ganze `check.sh`, das macht GitHub. Der Lauf an 4071d7e war bei Abgabe noch nicht fertig.
