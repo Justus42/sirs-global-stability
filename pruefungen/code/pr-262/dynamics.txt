@@ -1,0 +1,50 @@
+PART A: small disturbances
+simple: J = 0.0012800284; growing disturbances: 4 (roots), 4.00 (argument principle, largest step 0.14)
+      leading z: 0.6997+-0.6059i, 0.3026+-1.9820i, -0.1369+-3.6625i, -0.1633
+simple: J = 0.0054098091; growing disturbances: 5 (roots), 5.00 (argument principle, largest step 1.99)
+      leading z: 0.2834, 0.0377+-0.5909i, 0.0358+-0.7316i, -0.0052+-0.3104i
+simple: J = 0.63082071; growing disturbances: 2 (roots), 2.00 (argument principle, largest step 0.56)
+      leading z: 0.0906+-1.8333i, -0.0401+-2.8957i, -0.5884, -0.6124+-4.6743i
+five stages, mosquitoes: J = 0.52347404; growing disturbances: 0 (roots), 0.00 (argument principle, largest step 0.03)
+      leading z: -0.7262, -0.8141+-0.8514i, -1.8364+-9.2159i, -2.1405+-14.4899i
+five stages, mosquitoes: J = 2.3218127; growing disturbances: 1 (roots), 1.00 (argument principle, largest step 0.18)
+      leading z: 0.1607, -0.6172+-1.5784i, -1.0644+-3.7658i, -1.2840+-5.7236i
+five stages, mosquitoes: J = 23.290904; growing disturbances: 0 (roots), -0.00 (argument principle, largest step 0.09)
+      leading z: -0.2595, -1.8932+-8.9854i, -2.0757+-14.2872i, -2.1296+-16.0243i
+five stages, none, kappa 320: J = 0.66137141; growing disturbances: 0 (roots), 0.00 (argument principle, largest step 0.05)
+      leading z: -0.3856, -0.6798+-1.2000i, -1.3149+-3.8417i, -1.6875+-9.3609i
+five stages, none, kappa 320: J = 1.7342528; growing disturbances: 1 (roots), 1.00 (argument principle, largest step 0.17)
+      leading z: 0.1644, -0.5253+-1.6078i, -1.0301+-3.8431i, -1.2594+-5.8066i
+five stages, none, kappa 320: J = 34.040256; growing disturbances: 0 (roots), -0.00 (argument principle, largest step 0.05)
+      leading z: -0.4167, -1.9643+-9.0761i, -2.1129+-14.4233i, -2.1429+-16.1696i
+PART B: simulations, range of J in time windows
+five/mosq, 1/50, J(0) = 0.001, start uninfected: [0,20]: 0.0001631..0.5868  [100,150]: 0.523..0.523  [250,300]: 0.523..0.523
+five/mosq, 1/50, J(0) = 0.3, start uninfected: [0,20]: 0.04893..0.5893  [100,150]: 0.523..0.523  [250,300]: 0.523..0.523
+five/mosq, 1/50, J(0) = 30, start uninfected: [0,20]: 0.7167..20.36  [100,150]: 0.523..0.523  [250,300]: 0.523..0.523
+five/mosq, 1/50, J(0) = 1000, start uninfected: [0,20]: 8.059..674.8  [100,150]: 23.22..23.22  [250,300]: 23.22..23.22
+five/mosq, 1/50, J(0) = 2.25, start profile 2.25: [0,20]: 1.003..2.248  [100,150]: 0.523..0.523  [250,300]: 0.523..0.523
+five/mosq, 1/50, J(0) = 2.4, start profile 2.4: [0,20]: 2.402..5.052  [100,150]: 23.22..23.22  [250,300]: 23.22..23.22
+five/mosq, 1/50, J(0) = 0.8, start profile 0.8: [0,20]: 0.523..0.7886  [100,150]: 0.523..0.523  [250,300]: 0.523..0.523
+five/mosq, 1/50, J(0) = 15, start profile 15: [0,20]: 15.16..23.15  [100,150]: 23.22..23.22  [250,300]: 23.22..23.22
+five/mosq, 1/100, J(0) = 0.001, start uninfected: [0,20]: 0.0001621..0.5876  [100,150]: 0.5234..0.5234  [250,300]: 0.5234..0.5234
+five/mosq, 1/100, J(0) = 0.3, start uninfected: [0,20]: 0.04862..0.59  [100,150]: 0.5234..0.5234  [250,300]: 0.5234..0.5234
+five/mosq, 1/100, J(0) = 30, start uninfected: [0,20]: 0.6985..24.64  [100,150]: 0.5234..0.5234  [250,300]: 0.5234..0.5234
+five/mosq, 1/100, J(0) = 1000, start uninfected: [0,20]: 8.052..820  [100,150]: 23.27..23.27  [250,300]: 23.27..23.27
+five/mosq, 1/100, J(0) = 2.25, start profile 2.25: [0,20]: 1.023..2.249  [100,150]: 0.5234..0.5234  [250,300]: 0.5234..0.5234
+five/mosq, 1/100, J(0) = 2.4, start profile 2.4: [0,20]: 2.401..5.175  [100,150]: 23.27..23.27  [250,300]: 23.27..23.27
+five/mosq, 1/100, J(0) = 0.8, start profile 0.8: [0,20]: 0.5234..0.7937  [100,150]: 0.5234..0.5234  [250,300]: 0.5234..0.5234
+five/mosq, 1/100, J(0) = 15, start profile 15: [0,20]: 15.09..23.2  [100,150]: 23.27..23.27  [250,300]: 23.27..23.27
+five/none, 1/50, J(0) = 0.01, start uninfected: [0,20]: 0.01..0.8146  [100,150]: 0.6606..0.6606  [250,300]: 0.6606..0.6606
+five/none, 1/50, J(0) = 100, start uninfected: [0,20]: 33.95..100  [100,150]: 33.95..33.95  [250,300]: 33.95..33.95
+five/none, 1/50, J(0) = 1.6, start profile 1.6: [0,20]: 0.7143..1.588  [100,150]: 0.6606..0.6606  [250,300]: 0.6606..0.6606
+five/none, 1/50, J(0) = 1.85, start profile 1.85: [0,20]: 1.861..13.3  [100,150]: 33.95..33.95  [250,300]: 33.95..33.95
+simple, 1/20, J(0) = 0.00128, start profile 0.00128: [0,60]: 1.398e-08..27.34  [200,300]: 1.398e-08..27.34  [500,600]: 1.398e-08..27.33; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 0.0054, start profile 0.0054: [0,60]: 1.398e-08..27.33  [200,300]: 1.398e-08..27.33  [500,600]: 1.398e-08..27.34; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 0.6308, start profile 0.6308: [0,60]: 1.398e-08..26.72  [200,300]: 1.398e-08..27.32  [500,600]: 1.398e-08..27.34; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 0.05, start profile 0.05: [0,60]: 1.398e-08..27.32  [200,300]: 1.398e-08..27.34  [500,600]: 1.398e-08..27.34; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 3.0, start profile 3.0: [0,60]: 1.398e-08..27.34  [200,300]: 1.398e-08..27.34  [500,600]: 1.398e-08..27.32; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 0.001, start uninfected: [0,60]: 1.342e-08..51.6  [200,300]: 1.398e-08..27.33  [500,600]: 1.398e-08..27.34; upward crossings of J = 1 every 4.25..4.30
+simple, 1/20, J(0) = 20.0, start uninfected: [0,60]: 1.355e-08..27.32  [200,300]: 1.398e-08..27.34  [500,600]: 1.398e-08..27.34; upward crossings of J = 1 every 4.25..4.30
+simple, 1/40, J(0) = 3.0, start profile 3.0: [0,60]: 1.382e-08..28.26  [60,150]: 1.382e-08..28.26; upward crossings of J = 1 every 4.17..4.20
+simple, 1/80, J(0) = 3.0, start profile 3.0: [0,60]: 1.379e-08..28.51  [60,150]: 1.379e-08..28.51; upward crossings of J = 1 every 4.15..4.16
+simple, 1/160, J(0) = 3.0, start profile 3.0: [0,60]: 1.378e-08..28.61  [60,150]: 1.378e-08..28.61; upward crossings of J = 1 every 4.15..4.16
