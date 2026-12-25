@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur, genau ein Gleichgewicht mit Infektion, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis der volle Lauf auf GitHub grün ist. Den Beweis hat eine dritte Sitzung geprüft und nichts beanstandet (`pruefungen/pr-273.md`). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-eindeutig-lean-aussage/BERICHT.md`), danach änderte sich in `UniqueStatement.lean` nur der Kommentar im Dateikopf. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft** (`pruefungen/pr-273.md`, Lauf auf GitHub grün). Den Beweis hat eine dritte Sitzung geprüft und nichts beanstandet. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-eindeutig-lean-aussage/BERICHT.md`), danach änderte sich in `UniqueStatement.lean` nur der Kommentar im Dateikopf. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
 
 Grundlage: `../altersstruktur-eindeutig/BEWEIS.md`, Lemma 1, Folgerung 2 und Satz A Punkt 1, geprüft in `pruefungen/pr-261.md`.
 

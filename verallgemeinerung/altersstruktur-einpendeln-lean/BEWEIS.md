@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur, jeder Verlauf pendelt sich ein, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis ein Prüfer den Beweis gelesen hat. Die Aussage hat eine andere Sitzung gelesen, ihre zweite Fassung hat bestanden (`pruefungen/altersstruktur-einpendeln-lean-aussage/BERICHT.md`). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft** (`pruefungen/pr-273.md`, Lauf auf GitHub grün). Die Aussage hat eine andere Sitzung gelesen, ihre zweite Fassung hat bestanden (`pruefungen/altersstruktur-einpendeln-lean-aussage/BERICHT.md`). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
 
 Grundlage: `../altersstruktur-eindeutig/BEWEIS.md`, Satz A Punkt 2, geprüft in `pruefungen/pr-261.md`. Baut auf `../altersstruktur-eindeutig-lean/BEWEIS.md` auf.
 

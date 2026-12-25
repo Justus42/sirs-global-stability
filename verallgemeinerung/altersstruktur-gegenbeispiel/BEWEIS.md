@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: mehrere Gleichgewichte mit Infektion bei R0 > 1
 
-Stand 25.12.2026. Verfasst von Claude Opus 5.6. Eine andere Sitzung desselben Modells hat den Stand `89de756` gelesen und mit eigenen Programmen nachgerechnet (`pruefungen/pr-262.md`): Satz 1 und 2 und die Rechnungen mit Fehlerschranken halten, Abschnitt 8 nur als Simulation. Kein Mathematiker hat es geprüft.
+Stand 25.12.2026. Verfasst von Claude Opus 5.6. Eine andere Sitzung desselben Modells hat den Stand `89de756` gelesen und mit eigenen Programmen nachgerechnet (`pruefungen/pr-262.md`): Satz 1 und 2 und die Rechnungen mit Fehlerschranken halten, Abschnitt 8 nur als Simulation. Kein Mathematiker hat es geprüft. Satz 1 steht inzwischen in Lean (`../altersstruktur-gegenbeispiel-lean/BEWEIS.md`).
 
 ## 1. Ergebnis
 
@@ -128,7 +128,7 @@ g = 1 und w = 1/100 in jedem Alter. Längen 10; 1/10; 18; 1 mit b = 3/100; 100; 
 
 Der Grund ist ein anderer: Wer sich erst spät ansteckt, ist noch eine Weile krank und beginnt den Schutzverlust später. Der Effekt ist klein, rund 2 bis 3 Prozent.
 
-Nach Auftrag 2 (`../altersstruktur-eindeutig/BEWEIS.md`, Satz A, Handbeweis, Status behauptet) gibt es bei R0 > 1, g ≤ 2w in jedem Alter und ohne Krankheitstote genau ein Gleichgewicht mit Infektion. Beide Beispiele hier haben g > 2w und widersprechen dem nicht.
+Nach Auftrag 2 (`../altersstruktur-eindeutig/BEWEIS.md`, Satz A, inzwischen in Lean: `../altersstruktur-eindeutig-lean/BEWEIS.md`, `../altersstruktur-einpendeln-lean/BEWEIS.md`) gibt es bei R0 > 1, g ≤ 2w in jedem Alter und ohne Krankheitstote genau ein Gleichgewicht mit Infektion. Beide Beispiele hier haben g > 2w und widersprechen dem nicht.
 
 ## 7. Das Beispiel aus dem Auftrag
 

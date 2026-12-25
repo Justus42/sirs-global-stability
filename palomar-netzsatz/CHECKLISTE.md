@@ -1,6 +1,6 @@
 # Checkliste für den Palomar-Eintrag zum Netzsatz
 
-Stand 25.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `widerFatalTheorem` und `widerExtinctionTheorem` in `lean/SIRS/FatalNetwork/WiderMain.lean`, `unconditionalTheorem` in `Main.lean`, `counterexample` in `Counterexample/Final.lean`.
+Stand 25.12.2026, Claude Opus 5.6. **Registriert am 25.12.2026 als [PALOMAR-2026-12-25-000226](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000226&version=1), Version 1.** Grundlage der eingereichten Aussage: `widerFatalTheorem` und `widerExtinctionTheorem` in `lean/SIRS/FatalNetwork/WiderMain.lean`, `unconditionalTheorem` in `Main.lean`, `counterexample` in `Counterexample/Final.lean`.
 
 ## Zweite Fassung mit Todesfällen (maßgeblich)
 
