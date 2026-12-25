@@ -1,0 +1,8 @@
+'Review.plain_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.plain_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.not_covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.small_dies_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.FatalNetwork.widerFatalTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.FatalNetwork.widerExtinctionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.FatalNetwork.Examples.ringMilder_thresholdLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.FatalNetwork.Examples.ringMilder_R0' depends on axioms: [propext, Classical.choice, Quot.sound]

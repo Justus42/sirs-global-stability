@@ -1,0 +1,4 @@
+R0 after/before, worst relative difference 3.9968028886505635e-15  smallest new rate 0.0
+R0=3 25 networks, 2 starts: largest difference of end states 5.6e-16; infected at the end between 0.041 and 1
+R0=1.05 25 networks, 2 starts: largest difference of end states 3.3e-13; infected at the end between 0.00077 and 0.051
+R0=0.95, deltaI=0 25 networks, 2 starts: largest difference of end states 7.7e-14; infected at the end between -6.1e-15 and 5e-16
