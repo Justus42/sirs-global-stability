@@ -1,0 +1,8 @@
+g <= 2.00 w  cities 1  sick move alike  starts  131  evaluations 3.9e+06   min (i-|j|)/i = +4.414e-05
+g <= 2.00 w  cities 2  sick move alike  starts   69  evaluations 2.1e+06   min (i-|j|)/i = +4.307e-05
+g <= 2.00 w  cities 2  sick move differently  starts   64  evaluations 1.9e+06   min (i-|j|)/i = -5.623e+03
+g <= 2.00 w  cities 3  sick move alike  starts   39  evaluations 1.2e+06   min (i-|j|)/i = +4.414e-05
+g <= 2.30 w  cities 1  sick move alike  starts  145  evaluations 4.4e+06   min (i-|j|)/i = -2.188e-04
+g <= 2.30 w  cities 2  sick move alike  starts   66  evaluations 2.0e+06   min (i-|j|)/i = -2.934e-04
+g <= 3.00 w  cities 2  sick move alike  starts   60  evaluations 1.8e+06   min (i-|j|)/i = -1.701e-02
+g <= 3.00 w  cities 3  sick move alike  starts   42  evaluations 1.3e+06   min (i-|j|)/i = -1.434e-02

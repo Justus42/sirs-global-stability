@@ -1,0 +1,9 @@
+g/w =      2:  min =  -0.0603  at J = 5.870 g = 11.7 w,  age 0.98/g
+g/w =     10:  min =  -0.3268  at J = 1.341 g = 13.4 w,  age 3.20/g
+g/w =     40:  min =  -0.8535  at J = 0.756 g = 30.2 w,  age 5.63/g
+g/w =     60:  min =  -1.0551  at J = 0.690 g = 41.4 w,  age 6.34/g
+g/w =    200:  min =  -1.7542  at J = 0.582 g = 116.5 w,  age 8.44/g
+g/w =   1000:  min =  -2.8649  at J = 0.529 g = 528.5 w,  age 11.22/g
+g/w =  10000:  min =  -4.6714  at J = 0.507 g = 5065.1 w,  age 15.18/g
+-1 is reached at g/w = 53.90, J = 0.706 g
+g/w = 10000: smallest J with min < -1: 24.7 w

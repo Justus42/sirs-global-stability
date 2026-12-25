@@ -1,0 +1,15 @@
+life span / immunity | kind | violation proved at g/w | (i - |j|)/i there lies in
+       0.3  one city    35.029   [-8.6951e-06, -8.6951e-06]  proved
+       0.3  network      8.383   [-2.3581e-04, -2.3581e-04]  proved
+         1  one city    10.151   [-1.8938e-05, -1.8938e-05]  proved
+         1  network      3.829   [-2.5999e-04, -2.5999e-04]  proved
+         2  one city     5.512   [-2.0924e-05, -2.0924e-05]  proved
+         2  network      2.856   [-1.8691e-04, -1.8691e-04]  proved
+         3  one city     4.115   [-1.3785e-05, -1.3785e-05]  proved
+         3  network      2.541   [-1.0580e-04, -1.0580e-04]  proved
+         5  one city     3.109   [-5.1740e-06, -5.1740e-06]  proved
+         5  network      2.302   [-2.2155e-05, -2.2155e-05]  proved
+        10  one city     2.474   [-1.3021e-07, -1.3021e-07]  proved
+        10  network      2.141   [-3.8560e-07, -3.8560e-07]  proved
+        30  one city     2.449   [-6.4632e-08, -6.4632e-08]  proved
+        30  network      2.120   [-7.9241e-08, -7.9241e-08]  proved
