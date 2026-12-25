@@ -1,0 +1,6 @@
+disconnected contacts: [(0.0, 0.22222, 0.0), (0.23333, 0.0, 0.19444), (0.23333, 0.22222, 0.19444)]
+connected (+0.01): [(0.23445, 0.2233, 0.19595)]
+connected, births/deaths, no waning: [(0.01366, 0.01301, 0.01139)]
+random connected cases with more than one endemic state: 0 of 60
+R0 = 0.9963
+phi(W) = 1 near W = [0.18, 3.19]
