@@ -1,7 +1,7 @@
 # Lässt sich die Dauer der Immunität aus Fallzahlen ablesen?
 
-Vorprüfung vom 26.12.2026, eine Runde, kein Lean. Auftrag: Justus, 26.12., Punkt 1. **Status: behauptet.** Die Beweise in
-Abschnitt 5 hat noch niemand gegengelesen, die Rechnungen sind Numerik.
+Vorprüfung vom 26.12.2026, eine Runde, kein Lean. Auftrag: Justus, 26.12., Punkt 1. **Status: behauptet.** Eine
+andere Sitzung liest gegen, maßgeblich ist deren Prüfbericht. Ihre Hinweise zu PR 295 sind eingearbeitet. Die Rechnungen sind Numerik.
 
 ## 1. Urteil
 
@@ -11,7 +11,8 @@ Abschnitt 5 hat noch niemand gegengelesen, die Rechnungen sind Numerik.
   bis auf höchstens einen falschen Wert fest. Pendelt das Verhältnis Immune zu Empfänglichen von Jahr zu Jahr, bleibt gar kein falscher
   Wert. Der Beweis ist elementar und passt auf eine Seite. In einer begrenzten Suche fanden wir ihn nirgends.
 - **Der praktische Nutzen ist gering.** Er setzt voraus, dass Meldequote, Infektionsdauer und Form des Immunitätsverlusts bekannt sind.
-  Sind Meldequote und Form unbekannt, lag die Schätzung im Rechenbeispiel um den Faktor 2,6 bis 3,3 daneben.
+  Sind Meldequote und Form unbekannt, lag die Schätzung im Rechenbeispiel um den Faktor 2,6 bis 3,3 daneben. Schätzverfahren für den
+  Immunitätsverlust aus Fallzeitreihen gibt es außerdem seit 2004 (Abschnitt 4).
 - **Vorschlag:** gegenlesen lassen, dann bis nach dem Eintrag zur Altersstruktur ruhen lassen. Ein späterer Lean-Beweis ist nach
   meiner Schätzung ein Auftrag für einen Thread, dazu das Prüfen. Weiter forschen nur an der Frage in Abschnitt 6.
 
@@ -25,15 +26,15 @@ Bekannt sind, wo nicht anders gesagt: Neuinfektionen λ(t) ohne Fehler, Genesung
 | β(t) beliebig | **Nein.** Zu jeder kürzeren Dauer passt ein β(t). Nur zu lange Dauern scheiden aus, wenn sonst die Empfänglichen ausgingen |
 | β jährlich gleich, Verlauf auch jährlich gleich | **Nein.** Periodizität hilft hier gar nicht, auch nicht für Meldequote und Form der Immunität |
 | β jährlich gleich, Verlauf wiederholt sich erst nach 2, 3, … Jahren | **Ja, eindeutig** (Satz 3) |
-| β jährlich gleich, sonstiger Verlauf, mehr als ein Jahr Daten | **Bis auf höchstens einen falschen Wert** (Satz 2). Ein solches Paar gibt es wirklich (Abschnitt 3) |
+| β jährlich gleich, sonstiger Verlauf, mehr als ein Jahr Daten | **Bis auf höchstens einen falschen Wert** (Satz 2). Ein solches Paar haben wir numerisch gefunden, nicht streng nachgewiesen (Abschnitt 3) |
 | wie oben, Meldequote unbekannt | **Ja, wenn** zu einer Jahreszeit vier Jahre genügend verschieden sind (Satz 4). Der Fall der Zweijahreswelle ist offen |
-| wie oben, beliebige Form des Immunitätsverlusts | **Nein**, nach keiner endlichen Beobachtungszeit (Satz 5). Der Spielraum kann aber klein sein |
+| wie oben, beliebige Form des Immunitätsverlusts | **Nein**, nach keiner endlichen Beobachtungszeit (Satz 5). Klein sein kann der Spielraum nur für die immune Zeit im Beobachtungsfenster. Die mittlere Dauer insgesamt hat keine Obergrenze |
 | Geburten und Sterben mit bekannter gleicher Rate μ | Wie Satz 3, unter einer milden Zusatzbedingung (Abschnitt 5) |
 | Infektionsdauer unbekannt | Bei jährlich gleichem Verlauf nein. Sonst nicht untersucht |
 
 Der ungeprüfte Ausgangspunkt stimmt im Kern, mit einer Korrektur: Es passt nicht „fast jede“ Rate, sondern jede schnellere, und
-langsamere nur bis zu einer Grenze. Fallzahlen allein liefern also höchstens eine **Obergrenze** für die Immunitätsdauer. Diese
-Obergrenze gilt auch bei unbekannter Meldequote, wenn man vorsichtig rechnet, als wären alle Fälle gemeldet.
+langsamere nur bis zu einer Grenze. Fallzahlen allein liefern also höchstens eine **Obergrenze** für die Immunitätsdauer, und das
+nur bei exponentiellem Verlust. Diese Obergrenze gilt auch bei unbekannter Meldequote, wenn man vorsichtig rechnet, als wären alle Fälle gemeldet.
 
 ## 3. Rechenbeispiel
 
@@ -66,9 +67,11 @@ Geschätzt wird unter der Annahme exponentieller Immunität. Angegeben sind Medi
 | Erlang mit 3 Stufen, nach Einschleppung | 1,11 (1,06–1,18) | **2,56 (1,78–6,10)** |
 | Erlang mit 3 Stufen, eingependelt | 1,09 (1,04–1,14) | **3,30 (1,83–15,1)** |
 
-- Mit bekannter Meldequote ist die Schätzung überraschend gut, sogar im eingependelten Zustand. Die Information kommt dann aus den kleinen
-  zufälligen Abweichungen von Jahr zu Jahr.
-- Ist die Meldequote unbekannt **und** die Form falsch angenommen, liegt der wahre Wert außerhalb des Bereichs. Die Dauer wird deutlich überschätzt.
+- Mit bekannter Meldequote liegt der Median höchstens 11 % neben dem wahren Wert, aber **mit systematischem Fehler**: In drei der vier Fälle
+  liegt der wahre Wert 1 außerhalb des Bereichs. Exponentiell und eingependelt wird die Dauer zu kurz geschätzt, bei falsch angenommener Form
+  rund 10 % zu lang. Der Bereich täuscht also Genauigkeit vor.
+- Im eingependelten Zustand kommt die Information allein aus den kleinen zufälligen Abweichungen von Jahr zu Jahr.
+- Ist die Meldequote unbekannt **und** die Form falsch angenommen, liegt der wahre Wert ebenfalls außerhalb, und die Dauer wird deutlich überschätzt.
 - Ein wöchentlicher Meldefehler von 10 % verbreitert die Bereiche weiter: eingependelt 0,75–1,05 Jahre, ohne Meldequote 0,38–1,35
   (dort β-Schwankung ohne Gedächtnis, 30 Läufe).
 
@@ -76,7 +79,8 @@ Das Modell ist idealisiert: eine gemischte Bevölkerung, eine Virusvariante, kei
 
 **Beliebige Form** (`results/kernel.txt`): Nach einer Einschleppung in eine ganz empfängliche Bevölkerung mit bekannter Meldequote lassen
 3 Jahre perfekter Daten für die mittlere immune Zeit im Beobachtungsfenster 0,91 bis 1,03 Jahre zu (wahr 0,96). Nach 6 Jahren sind es 1,005 bis
-1,009 (wahr 1,007). Satz 5 stimmt also, der Spielraum ist hier aber klein.
+1,009 (wahr 1,007). Der Spielraum ist hier also klein, aber **nur für die Zeit im Fenster**. Was nach dem Ende der Beobachtung geschieht, legen die
+Daten nicht fest. Bleibt ein kleiner Rest sehr lange immun, wird die mittlere Dauer insgesamt beliebig groß.
 
 ## 4. Literatur
 
@@ -87,11 +91,18 @@ Gelesen heißt: Volltext oder die einschlägigen Seiten als ausgelesener Text.
   Bedingung dort hängt nicht von der Rate des Immunitätsverlusts ab.
 - **Konstantes β:** Kubik u. a. ([arXiv 2506.11583](https://arxiv.org/abs/2506.11583), gelesen) zeigen, dass im SIRS-Modell alle Raten samt
   Meldequote bestimmbar sind, wenn ein unbekannter Anteil der Infizierten gemessen wird und der Verlauf nicht im Gleichgewicht ist.
+- **Schätzverfahren für den Immunitätsverlust aus Fallzeitreihen gibt es schon.** Koelle und Pascual 2004 ([doi](https://doi.org/10.1086/420798), nur
+  Abstract über Suchauszüge) rekonstruieren den Verlauf der Immunität aus Fall- und Bevölkerungszahlen, trennen ihn von Jahreszeit und langsamen Änderungen und
+  melden für Cholera einen Verlust über etwa 9 Jahre. Xia, Gog und Grenfell 2005 ([doi](https://doi.org/10.1111/j.1467-9876.2005.05383.x), nur
+  Abstract über Suchauszüge) schätzen mit einem SIRS-Zeitreihenmodell für Grippe in Frankreich und den Niederlanden einen raschen Verlust. Beide melden, dass das
+  Verfahren an simulierten Daten funktioniert. Ob sie auch Eindeutigkeit behandeln, ist aus den Abstracts nicht zu sehen.
 - **β mit vorgegebener Formel aus der Luftfeuchte:** Zhang u. a. 2022 ([doi](https://doi.org/10.3390/v14122795), über PubMed, gelesen) melden
   Bestimmbarkeit, wenn die Zahl der Infizierten beobachtet wird. Für Neuerkrankungen versagt ihre Methode nach eigener Angabe.
 - **SIR mit Jahreszeiten:** Evans u. a. 2005 ([doi](https://doi.org/10.1016/j.mbs.2004.10.011), nur Abstract über Suchauszüge) melden, dass das Modell
-  ohne Kenntnis wichtiger Größen nicht bestimmbar ist. **Das ist die wichtigste ungelesene Arbeit**, weil dort ein allgemeines jährliches β
-  behandelt sein könnte. Ebenfalls ungelesen: Chapman und Evans 2009 ([doi](https://doi.org/10.1016/j.bspc.2009.02.003), unvollständige Immunität).
+  ohne Kenntnis wichtiger Größen nicht bestimmbar ist. Die Vorfassung von 2002
+  ([PDF](https://folk.ntnu.no/skoge/prost/proceedings/ifac2002/data/content/01663/1663.pdf)) hat die gegenlesende Sitzung gelesen, ich konnte sie nicht
+  öffnen: Dort ist β = β₀(1 + β₁ cos 2πt), und die Immunität geht nicht verloren. Die Vorfassung ist demnach kein Vorläufer von Satz 3. Die Fassung
+  von 2005 bleibt ungelesen. Ebenfalls ungelesen: Chapman und Evans 2009 ([doi](https://doi.org/10.1016/j.bspc.2009.02.003), unvollständige Immunität).
 - **Übersicht mit frei veränderlichem β:** Massonis u. a. ([arXiv 2006.14295](https://arxiv.org/abs/2006.14295), in Teilen gelesen) prüfen 255
   Modellfassungen. Einen Fall mit jährlich wiederholtem, sonst freiem β habe ich dort nicht gesehen.
 - **Meldequote und Vorimmunität im SIR-Modell:** Bergström u. a. ([arXiv 2506.07825](https://arxiv.org/abs/2506.07825), gelesen): aus Fallzahlen allein
@@ -133,16 +144,19 @@ ein festes Vorzeichen. Zur Eindeutigkeit: Mit e = δ̃ − δ lautet die Differe
 h = 1 + em mit m = ΔP/(δΔP − βΔI). Dieses m hängt nur vom wahren Verlauf ab und ist nie 0. Einsetzen in (a) und Teilen durch e gibt
 e = (−m' − 1 + mβI + P − δmP)/m. Die rechte Seite enthält e nicht. ∎
 
-**Satz 3.** Wiederholt sich der Verlauf genau alle p Jahre, p ≥ 2, aber nicht jährlich, und ist T ≥ p + 1, dann gibt es keinen Zwilling.
-*Beweis.* ΔP(t) + ΔP(t+1) + … + ΔP(t+p−1) = P(t+p) − P(t) = 0. Also hat ΔP kein festes Vorzeichen, gegen Satz 2. ∎
+**Satz 3.** Wiederholt sich der Verlauf genau alle p Jahre, p ≥ 2, aber nicht jährlich, und ist T ≥ p, dann gibt es keinen Zwilling.
+*Beweis.* ΔP(0) + ΔP(1) + … + ΔP(p−1) = P(p) − P(0) = 0, und 0, …, p−1 liegen in [0, T−1]. Also hat ΔP kein festes Vorzeichen, gegen Satz 2. ∎
+Auch lebenslange Immunität (δ̃ = 0) ist damit ausgeschlossen: Hilfssatz und Satz 2 gelten unverändert für δ̃ = 0.
 Dasselbe gilt für jeden Verlauf, bei dem ΔP einmal das Vorzeichen wechselt, etwa beim gedämpften Pendeln nach einer Einschleppung. Im Beispiel
 geschieht das nach 0,10 Jahren (`results/criterion.txt`). Beim Zwilling aus Abschnitt 3 bleibt ΔP dagegen negativ, und die Formel für e gibt
 konstant 1, wie sie muss.
 
 **Satz 4 (Meldequote unbekannt).** Angenommen werden κ-mal so viele Infektionen, κ > 0 unbekannt, auch am Anfang. Sind zu einer Jahreszeit für vier
 Jahre die Vektoren (S, SI, I, 1) linear unabhängig, so folgt κ = 1 und δ̃ = δ.
-*Beweis.* Wie in (a): S[h' + (δ̃ − δ)h] + (κ − h)βSI + (κδ̃ − δh)I + (δh − δ̃) = 0. Die Klammern hängen nur von der Jahreszeit ab, also sind alle
-vier 0: h = κ in einer ganzen Umgebung (die Unabhängigkeit bleibt dort erhalten), also h' = 0 und δ̃ = δ, dann h = 1. ∎
+*Beweis.* Wie in (a): S[h' + (δ̃ − δ)h] + (κ − h)βSI + (κδ̃ − δh)I + (δh − δ̃) = 0. Die Klammern hängen nur von der Jahreszeit ab, also sind zu dieser
+Jahreszeit alle vier 0. Die zweite gibt h = κ, damit die dritte δ̃ = δ und die vierte h = 1. ∎
+Beispiel für die Voraussetzung: In den ersten vier Jahren nach Einschleppung ist sie numerisch erfüllt (kleinster Singulärwert der normierten Matrix 0,05 zur
+günstigsten Jahreszeit, `results/independence.txt`).
 
 **Satz 5 (Form unbekannt).** Statt e^(−δs) sei eine beliebige fallende Kurve G̃(s) mit G̃(0) = 1 erlaubt: der Anteil, der s Jahre nach der Genesung noch
 immun ist. Ist β zweimal stetig differenzierbar, gibt es zu jedem endlichen T unendlich viele G̃ mit denselben λ auf [0, T] und 1-periodischem β̃ > 0.
