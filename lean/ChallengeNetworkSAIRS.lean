@@ -51,19 +51,20 @@ change `R0`).
   and every solution that starts with somebody who can still infect others converges to it. Solutions
   that start with nobody who can still infect others converge to the state without infection, which is not stable; this
   needs no condition on the cities.
+* `not_every_solution_converges`: there is a network with `1 < R0`, not all cities `Covered`, in which some solution with
+  infection converges to no state. So the condition cannot simply be dropped.
 
 So if every city is `Covered`, **every solution converges to an equilibrium**, and with these constant rates no
 solution has waves that go on forever. Waves that die down are not excluded.
 
-**Not proved here.** What happens for `1 < R0` if some city is not `Covered`, except for the parts above. Such a city has
-additional deaths and fading immunity, and at least one of three things holds: nobody recovers from the second stage; or the
-susceptible are vaccinated and the immune die from additional causes; or the susceptible are vaccinated and both
-inequalities fail. In the last case the first stage and immunity both last shorter on average than the second stage.
-For the first case we know one formal proof by others in a special case, a malaria model; we have not checked it. In the
-second case not every solution need converge: an informal proof by an AI model, not a formal one, shows that networks
-with a periodic solution exist, at unrealistic rates; a numerical example with 600 cities is floating-point only. If no
-city is of this second kind, we know no counterexample. Also not proved: that the infection always dies out for
-`R0 ≤ 1` if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
+**Not proved here.** What happens for `1 < R0` if some city is not `Covered`, except for the parts above. Such a city
+has additional deaths and fading immunity, and at least one of three things holds: nobody recovers from the second
+stage; or the susceptible are vaccinated and the immune die from additional causes; or the susceptible are vaccinated
+and both inequalities fail. In the last case the first stage and immunity both last shorter on average than the second
+stage. For the first case we know one formal proof by others in a special case, a malaria model; we have not checked it.
+In the second case convergence can fail, by `not_every_solution_converges`. If no city is of this second kind, we know
+no counterexample. Also not proved: that the infection always dies out for `R0 ≤ 1` if in some city the susceptible are
+vaccinated, the immune die from additional causes and immunity fades.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
 equal in all groups. With `R0` as defined here, the statements contain its theorems on extinction, on the number of
@@ -282,6 +283,18 @@ theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
       (∀ i, 0 < S i ∧ S i < r.S₀ i ∧ 0 < A i ∧ 0 < I i ∧
         (0 < r.μ i * r.p i ∨ 0 < r.δA i ∨ 0 < r.δI i ∨ 0 < r.ν i → 0 < R i)) ∧
       ((∀ i, r.Covered i) → r.Stable S A I R ∧ r.Attracts S A I R) := by
+  sorry
+
+/-- **The condition cannot simply be dropped.** There is a network with `1 < R0` and a solution, starting with somebody
+who can still infect others, that converges to no state at all. In every city that is not `Covered`, immunity fades, the
+susceptible are vaccinated and the immune die from additional causes; nobody dies from them while infected. The statement
+does not say how many starts behave in this way. The network behind it has 400 cities and rates that no disease has. -/
+theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 1 < r.R0 ∧
+    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0) ∧
+    (∀ i, r.Covered i ∨ (0 < r.γ i ∧ 0 < r.ν i ∧ 0 < r.mR i)) ∧
+    ∃ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R ∧ r.Admissible (S 0) (A 0) (I 0) (R 0) ∧
+      r.Infectious (A 0) (I 0) ∧ ∀ Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ,
+        ¬ (Tendsto S atTop (𝓝 Sₑ) ∧ Tendsto A atTop (𝓝 Aₑ) ∧ Tendsto I atTop (𝓝 Iₑ) ∧ Tendsto R atTop (𝓝 Rₑ)) := by
   sorry
 
 end NetworkSAIRS
