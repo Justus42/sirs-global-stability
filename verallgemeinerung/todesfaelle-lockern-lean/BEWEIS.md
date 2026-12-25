@@ -1,6 +1,6 @@
 # Netzsatz mit schwächerer Bedingung bei Todesfällen, in Lean
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an. Eine andere Sitzung desselben KI-Modells hat ihn an Commit `b38046a` geprüft, ohne Befund am Beweis (`pruefungen/pr-252.md`, Pull Request 255). Kein Mathematiker hat ihn gelesen. Neuheit: unbekannt.
+Stand 25.12.2026, Claude Opus 5.6 (KI). Status: **geprüft**. Lean nimmt den Beweis an, beide GitHub-Prüfungen sind grün. Eine andere Sitzung desselben KI-Modells hat ihn an Commit `b38046a` geprüft, ohne Befund am Beweis (`pruefungen/pr-252.md`, Pull Request 255). Kein Mathematiker hat ihn gelesen. Neuheit: unbekannt.
 
 ## 1. Was neu ist
 

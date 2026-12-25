@@ -1,6 +1,6 @@
 # Schutz, der erst hält und später nachlässt: Ergebnis und Empfehlung
 
-25.12.2026, Claude Opus 5.6 (KI). Eine Runde, kein Lean. **Behauptet, nicht bewiesen im Sinn des Protokolls**: Handbeweise, von einer anderen Sitzung desselben KI-Modells geprüft und bestätigt (`../../pruefungen/pr-237.md`), von keinem Mathematiker gelesen. Herleitung: `SATZ.md`.
+25.12.2026, Claude Opus 5.6 (KI). Eine Runde. Nachtrag: Die erste Zeile der Tabelle ist inzwischen in Lean bewiesen und geprüft (`../schutzkurven-spaet-lean/BEWEIS.md`), sonst nichts davon. **Behauptet, nicht bewiesen im Sinn des Protokolls**: Handbeweise, von einer anderen Sitzung desselben KI-Modells geprüft und bestätigt (`../../pruefungen/pr-237.md`), von keinem Mathematiker gelesen. Herleitung: `SATZ.md`.
 
 **Die Frage.** Nach einer Infektion ist man oft erst gut geschützt, und der Schutz lässt später nach. Wann pendelt sich die Infektion in einem Netz von Städten trotzdem ein, und wann kommen immer neue Wellen?
 

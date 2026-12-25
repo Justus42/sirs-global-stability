@@ -1,6 +1,6 @@
 # Zwei Immunstufen mit Geburten: Pendelt es sich ein?
 
-25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Handbeweis, kein Lean, kein Mathematiker hat ihn gelesen. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Herleitung: `SATZ.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Handbeweis, kein Mathematiker hat ihn gelesen. Der Satz mit zwei Stufen ist inzwischen in Lean bewiesen und geprüft (`../immunstufen-geburten-lean/BEWEIS.md`), der Teil über drei Stufen nicht. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Herleitung: `SATZ.md`.
 
 **Frage.** Die Immunität geht in zwei Stufen nacheinander verloren. Ohne Geburten ist bewiesen, dass sich die Infektion in jedem Städtenetz einpendelt. Gilt das auch, wenn Menschen geboren werden und sterben?
 

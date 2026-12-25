@@ -1,6 +1,6 @@
 # Zwei Immunstufen mit Geburten: Beweis für jedes Netz
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Kurzfassung: `BERICHT.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis. Der Satz mit zwei Stufen ist inzwischen in Lean bewiesen und geprüft (`../immunstufen-geburten-lean/BEWEIS.md`), Abschnitt 6 nicht. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Kurzfassung: `BERICHT.md`.
 [I] = `../immunstufen/SATZ.md` (zwei Stufen ohne Geburten). Der Beweis hier benutzt daraus nur die Ungleichung (P), Abschnitt 3.4, die in Lean bewiesen und geprüft ist (`city_pos` in `lean/SIRS/ImmuneStages/OneCity.lean`, `pruefungen/pr-062.md`).
 
 ## 1. Aussage
