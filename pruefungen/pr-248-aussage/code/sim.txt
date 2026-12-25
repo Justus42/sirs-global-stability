@@ -1,0 +1,2 @@
+{'R0>1': 234, 'R0<=1': 126} bad 0 worst end distance 6.161515742064694e-12
+control delta2=mu=0: end state [ 0.4388 -0.     -0.      0.5612]

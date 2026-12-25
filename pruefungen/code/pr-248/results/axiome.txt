@@ -1,0 +1,6 @@
+'SIRS.ImmuneBirths.thresholdTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.ImmuneBirths.exists_lyapunov_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.ImmuneBirths.Examples.ringMixed_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.ImmuneBirths.Examples.ringMixedCritical_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.ImmuneBirths.Examples.immuneStages_thresholdTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.ImmuneBirths.thresholdTheorem : SIRS.ImmuneBirths.ThresholdTheorem

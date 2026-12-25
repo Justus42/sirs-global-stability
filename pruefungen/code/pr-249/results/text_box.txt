@@ -1,0 +1,1 @@
+box: 150 networks, 144 starts outside, all inside at the end, largest value after entering 0.999965 (allowed 1)

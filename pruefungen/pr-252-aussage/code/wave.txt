@@ -1,0 +1,12 @@
+Aufrufe: python3 wave.py <seed> <Klasse> <Sekunden> [near|ctrl.npy]. D > 0 waere ein Kandidat fuer ein Gegenbeispiel.
+Klasse (Start)                               Laeufe  bestes D   Treffer
+control  mA=mI=0<mR           (near, seed 1)   31     0.63      14     (aeltere Fassung der Zielgroesse, davon stammt ctrl.npy)
+control                       (ctrl, seed 7)    7     0.64       7     (8x feiner: 0.80)
+onlyA    mR<=mA, mI=0         (ctrl, seed 7)   14     0.52       5     (8x feiner: 0.53)
+onlyI    mR<=mI, mA=0         (ctrl, seed 7)   40    -0.004      0
+milder   mR<=mA, mR<=mI       (ctrl, seed 7)   34    -0.099      0
+milder                        (near, seed 8)   54    -0.059      0
+edge     mR=mA=mI, Covered    (ctrl, seed 7)   30    -0.099      0
+covered  neue Bedingung ganz  (ctrl, seed 7)   33    -0.099      0
+I0       milder, deltaI=0     (ctrl, seed 7)   35    -0.099      0
+theta    mA=mI=0.5/0.9/0.99/1/1.01*mR (ctrl)   je 31-40  -0.099  0

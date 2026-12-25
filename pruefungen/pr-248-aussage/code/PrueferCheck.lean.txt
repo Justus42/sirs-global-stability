@@ -1,0 +1,141 @@
+import PruefStatement
+import Mathlib
+open Set Filter Topology SIRS
+namespace Pruef
+
+/-! 1. For `μ = 0` the model, `Valid` and `R0` are those without births, and the new statement implies the old one. -/
+def lift {ι : Type*} (P : ImmuneStages.Params ι) : ImmuneBirths.Params ι := ⟨P.W, P.γ, P.δ₁, P.δ₂, 0⟩
+
+theorem field_lift {ι : Type*} [Fintype ι] (P : ImmuneStages.Params ι) : (lift P).field = P.field := by
+  funext s
+  simp only [ImmuneBirths.Params.field, ImmuneStages.Params.field, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> funext i <;>
+    simp [lift, ImmuneBirths.Params.dy, ImmuneBirths.Params.dz₁, ImmuneBirths.Params.dz₂,
+      ImmuneStages.Params.dy, ImmuneStages.Params.dz₁, ImmuneStages.Params.dz₂]
+
+theorem R0_lift {ι : Type*} [Fintype ι] [DecidableEq ι] (P : ImmuneStages.Params ι) : (lift P).R0 = P.R0 := by
+  simp [lift, ImmuneBirths.Params.R0, ImmuneStages.Params.R0, ImmuneBirths.Params.nextGen, ImmuneStages.Params.nextGen]
+
+theorem valid_lift {ι : Type*} (P : ImmuneStages.Params ι) : (lift P).Valid ↔ P.Valid :=
+  ⟨fun h => ⟨h.irreducible, h.γ_pos, h.δ₁_pos, fun i => by simpa [lift] using h.δ₂μ_pos i⟩,
+   fun h => ⟨h.irreducible, h.γ_pos, h.δ₁_pos, fun i => (h.δ₂_pos i).le, fun _ => le_rfl,
+    fun i => by simpa [lift] using h.δ₂_pos i⟩⟩
+
+theorem implies_old (h : ImmuneBirths.ThresholdTheorem) : ImmuneStages.ThresholdTheorem := fun n P hP => by
+  have := h n (lift P) ((valid_lift P).2 hP)
+  rwa [field_lift, R0_lift] at this
+
+/-! 2. Irreducibility for one city means exactly `W 0 0 > 0`. -/
+theorem irr_one (W : Matrix (Fin 1) (Fin 1) ℝ) : W.IsIrreducible ↔ 0 < W 0 0 := by
+  constructor
+  · intro h
+    obtain ⟨k, _, hk⟩ := (Matrix.isIrreducible_iff_exists_pow_pos h.nonneg).1 h 0 0
+    rcases (h.nonneg 0 0).lt_or_eq with h' | h'
+    · exact h'
+    · have : W = 0 := by ext i j; fin_cases i; fin_cases j; exact h'.symm
+      subst this
+      rw [zero_pow (by omega)] at hk; simp at hk
+  · intro h
+    have hn : ∀ i j, 0 ≤ W i j := fun i j => by fin_cases i; fin_cases j; exact h.le
+    refine (Matrix.isIrreducible_iff_exists_pow_pos hn).2 fun i j => ⟨1, one_pos, ?_⟩
+    fin_cases i; fin_cases j; simpa using h
+
+/-! 3. Mixed example: city 0 without births, city 1 with births and lifelong second stage; both signs of `R0 - 1`. -/
+def mix (w : ℝ) : ImmuneBirths.Params (Fin 2) := ⟨Matrix.of fun _ _ => w, fun _ => 1, fun _ => 1, ![1, 0], ![0, 1]⟩
+
+theorem mix_valid {w : ℝ} (hw : 0 < w) : (mix w).Valid := by
+  refine ⟨?_, fun _ => one_pos, fun _ => one_pos, fun i => ?_, fun i => ?_, fun i => ?_⟩
+  · exact (Matrix.isIrreducible_iff_exists_pow_pos (fun _ _ => hw.le)).2 fun i j => ⟨1, one_pos, (congrFun (congrFun (pow_one (Matrix.of fun _ _ : Fin 2 => w)) i) j).symm ▸ hw⟩
+  all_goals fin_cases i <;> simp [mix]
+
+theorem mix_eig (w : ℝ) : ((mix w).nextGen.map (algebraMap ℝ ℂ)) = !![(w:ℂ), w/2; w, w/2] := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [mix, ImmuneBirths.Params.nextGen] <;> norm_num
+
+theorem mix_spec (w : ℝ) (z : ℂ) : z ∈ spectrum ℂ ((mix w).nextGen.map (algebraMap ℝ ℂ)) ↔ z = 0 ∨ z = 3*w/2 := by
+  rw [mix_eig, spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not, Matrix.det_fin_two]
+  simp only [Matrix.sub_apply, Matrix.algebraMap_matrix_apply]
+  simp
+  constructor
+  · intro h
+    have : z * (z - 3*w/2) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 this with h | h
+    · exact .inl h
+    · exact .inr (by linear_combination h)
+  · rintro (h | h) <;> subst h <;> ring
+
+theorem mix_R0 {w : ℝ} (hw : 0 < w) : (mix w).R0 = ENNReal.ofReal (3*w/2) := by
+  have e : ‖(3*w/2 : ℂ)‖ₑ = ENNReal.ofReal (3*w/2) := by
+    have h : (3*w/2 : ℂ) = ((3*w/2 : ℝ) : ℂ) := by push_cast; ring
+    rw [h, ← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  rw [ImmuneBirths.Params.R0, spectralRadius_eq_of_unital]
+  refine le_antisymm (iSup₂_le fun z hz => ?_) ?_
+  · rcases (mix_spec w z).1 hz with h | h
+    · simp [h]
+    · rw [h, e]
+  · rw [← e]
+    exact le_iSup₂ (f := fun z (_ : z ∈ spectrum ℂ ((mix w).nextGen.map (algebraMap ℝ ℂ))) => ‖z‖ₑ) _ ((mix_spec w _).2 (.inr rfl))
+
+theorem mix_both : 1 < (mix 2).R0 ∧ (mix (1/3)).R0 < 1 ∧ (mix (2/3)).R0 = 1 := by
+  rw [mix_R0 (by norm_num), mix_R0 (by norm_num), mix_R0 (by norm_num)]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [ENNReal.one_lt_ofReal]; norm_num
+  · rw [ENNReal.ofReal_lt_one]; norm_num
+  · norm_num
+
+/-! 4. One city, `W = 4`, all other rates `1`, `δ₂ = 0` (lifelong): an admissible equilibrium with infection. -/
+def one : ImmuneBirths.Params (Fin 1) := ⟨Matrix.of fun _ _ => 4, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1⟩
+noncomputable def eOne : ImmuneBirths.State (Fin 1) := (fun _ => 1/4, fun _ => 1/8, fun _ => 1/8)
+
+theorem one_valid : one.Valid :=
+  ⟨(irr_one _).2 (by norm_num [one]), fun _ => one_pos, fun _ => one_pos, fun _ => le_rfl, fun _ => zero_le_one, fun _ => by norm_num [one]⟩
+
+theorem one_eq : one.field eOne = 0 ∧ eOne ∈ ImmuneStages.admissible (Fin 1) ∧ eOne ∈ ImmuneStages.infected (Fin 1) := by
+  refine ⟨?_, fun i => ?_, 0, ?_⟩
+  · refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> funext i <;>
+    norm_num [one, eOne, ImmuneBirths.Params.field, ImmuneBirths.Params.dy, ImmuneBirths.Params.dz₁, ImmuneBirths.Params.dz₂,
+      ImmuneStages.State.x, ImmuneStages.State.y, ImmuneStages.State.z₁, ImmuneStages.State.z₂]
+  · norm_num [eOne, ImmuneStages.State.x, ImmuneStages.State.y, ImmuneStages.State.z₁, ImmuneStages.State.z₂]
+  · norm_num [eOne, ImmuneStages.State.y]
+
+/-! 5. `δ₂ i + μ i > 0` cannot be dropped: if both vanish in one city, the conclusion fails for every number of cities. -/
+theorem needs_pos {n : ℕ} (P : ImmuneBirths.Params (Fin n)) (i : Fin n) (h2 : P.δ₂ i = 0) (hm : P.μ i = 0) :
+    ¬ ThresholdLaw P.field (ImmuneStages.admissible (Fin n)) (ImmuneStages.infected (Fin n))
+      (ImmuneStages.diseaseFree (Fin n)) P.R0 := by
+  intro h
+  let s : ImmuneBirths.State (Fin n) := (0, 0, Pi.single i 1)
+  have hs : s ∈ ImmuneStages.admissible (Fin n) := fun j => by
+    by_cases hj : j = i <;> simp [s, hj, ImmuneStages.State.x, ImmuneStages.State.y, ImmuneStages.State.z₁, ImmuneStages.State.z₂]
+  have hf : P.field s = 0 := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> funext j <;>
+    simp [s, ImmuneBirths.Params.field, ImmuneBirths.Params.dy, ImmuneBirths.Params.dz₁, ImmuneBirths.Params.dz₂,
+      ImmuneStages.State.y, ImmuneStages.State.z₁, ImmuneStages.State.z₂, Pi.single_apply]
+    rintro rfl; simp [h2, hm]
+  have hsol : Solves P.field (fun _ => s) := fun t _ => by
+    simpa [hf] using hasDerivWithinAt_const t (Ici 0) s
+  have hlim : Tendsto (fun _ : ℝ => s) atTop (𝓝 (ImmuneStages.diseaseFree (Fin n))) := by
+    rcases le_or_gt P.R0 1 with hR | hR
+    · exact (h.2.1 hR).2.2 _ hsol hs
+    · exact (h.2.2 hR).2.1 _ hsol hs (by simp [ImmuneStages.infected, s, ImmuneStages.State.y])
+  have := tendsto_nhds_unique tendsto_const_nhds hlim
+  have := congrFun (congrArg (fun q => q.2.2) this) i
+  simp [s, ImmuneStages.diseaseFree] at this
+
+/-! 6. No city at all is a harmless case: `R0 = 0`. -/
+theorem R0_empty (P : ImmuneBirths.Params (Fin 0)) : P.R0 = 0 := spectralRadius_of_subsingleton _
+
+/-! 7. Second written-out version of the equations, componentwise. -/
+example {ι : Type*} [Fintype ι] (P : ImmuneBirths.Params ι) (y a b : ι → ℝ) (i : ι) :
+    (P.field (y, a, b)).1 i = (1 - y i - a i - b i) * (∑ j, P.W i j * y j) - (P.γ i + P.μ i) * y i ∧
+    (P.field (y, a, b)).2.1 i = P.γ i * y i - (P.δ₁ i + P.μ i) * a i ∧
+    (P.field (y, a, b)).2.2 i = P.δ₁ i * a i - (P.δ₂ i + P.μ i) * b i := ⟨rfl, rfl, rfl⟩
+
+end Pruef
+#print axioms Pruef.implies_old
+#print axioms Pruef.irr_one
+#print axioms Pruef.mix_valid
+#print axioms Pruef.mix_both
+#print axioms Pruef.one_valid
+#print axioms Pruef.one_eq
+#print axioms Pruef.needs_pos
+#print axioms Pruef.R0_empty
+#print axioms SIRS.ImmuneBirths.Params.dx_eq

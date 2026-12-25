@@ -1,0 +1,19 @@
+rate-births-not-shifted: Shift FAILS: Shift.lean:124:16: error: Type mismatch
+rate-infection-not-scaled: Shift FAILS: Shift.lean:111:19: error: Type mismatch
+rate-infection-wrong-city: Shift FAILS: Shift.lean:112:49: error: Application type mismatch: The argument
+rate-no-size-factor: Shift FAILS: Shift.lean:34:40: error: Invalid field notation: Function `unit` does not have a usable parameter of type `Par
+rate-recovery-not-scaled: Shift FAILS: Shift.lean:121:16: error: Type mismatch
+shift-without-first-death-rate: Shift FAILS: Shift.lean:83:19: error(lean.invalidField): Invalid field `le_dA`: The environment does not contain `SIRS.Fata
+sorry: 'SIRS.FatalNetwork.widerExtinctionTheorem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+sorry: 'SIRS.FatalNetwork.widerFatalTheorem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+sorry: Shift ok; WiderMain ok;
+statement-extinction-any-R0: WiderStatement ok; WiderMain FAILS: WiderMain.lean:83:59: error: Type mismatch
+statement-extinction-no-condition: WiderStatement ok; WiderMain FAILS: WiderMain.lean:83:59: error: Type mismatch
+statement-no-inequality: WiderStatement ok; WiderMain FAILS: WiderMain.lean:31:38: error(lean.invalidField): Invalid field notation: Field projection operates on types of 
+statement-no-recovery-allowed: WiderStatement ok; WiderMain FAILS: WiderMain.lean:31:3: error: Application type mismatch: The argument
+statement-old-second-inequality: WiderStatement ok; WiderMain FAILS: WiderMain.lean:31:71: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+statement-only-first-stage: WiderStatement ok; WiderMain FAILS: WiderMain.lean:27:2: error: Invalid `⟨...⟩` notation: The expected type
+statement-only-second-stage: WiderStatement ok; WiderMain FAILS: WiderMain.lean:27:2: error: Invalid `⟨...⟩` notation: The expected type
+unchanged: 'SIRS.FatalNetwork.widerExtinctionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+unchanged: 'SIRS.FatalNetwork.widerFatalTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+unchanged: Shift ok; WiderStatement ok; WiderMain ok; WiderExample ok;
