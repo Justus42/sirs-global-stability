@@ -1,0 +1,7 @@
+thresholdTheorem : ThresholdTheorem
+'SIRS.LateWaning.thresholdTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.LateWaning.Examples.ringMixed_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.LateWaning.Examples.ringMixed_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.LateWaning.Examples.ringMixedCritical_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.LateWaning.Examples.ringMixedCritical_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.LateWaning.Examples.gives_immuneStages' depends on axioms: [propext, Classical.choice, Quot.sound]

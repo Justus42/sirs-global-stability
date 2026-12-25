@@ -1,0 +1,4 @@
+'PrueferPR249.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferPR249.lifelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferPR249.unconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferPR249.falling_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
