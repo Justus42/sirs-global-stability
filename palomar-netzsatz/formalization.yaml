@@ -7,7 +7,7 @@ project:
   description: |-
     An infection with two infectious stages spreads between cities. People may be vaccinated, immunity may fade, and additional deaths may occur, even among the immune. Does it settle or swing forever? We prove in Lean 4 that this model settles under the conditions below. The main one: the immune have no higher additional death rate than the infected. Without it, settling can fail.
 
-    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths at all; and infection can reach every city from every city. R0 is the spectral radius of the next-generation matrix.
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths; and infection can reach every city from every city. R0 is the spectral radius of the next-generation matrix.
 
     If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:
     (A) no additional deaths;
@@ -21,7 +21,7 @@ project:
 
     Without additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for rates allowed here (its printed R0 differs in one index), and a case it leaves open.
 
-    Others published related Lean proofs before us (11-18 December 2026). We read the statements, but neither checked nor used the proofs. Our result contains most of these statements fully, others partly or not. Details and possibly overlapping papers: see metadata. Limited searches until 25 December 2026 found no proof of the full result.
+    Others published related Lean proofs before us (11-18 December 2026). We read the statements, but neither checked nor used the proofs. Our result contains most of their statements, some fully and others only in part. Details and possibly overlapping papers: see metadata. Limited searches until 25 December 2026 found no proof of the full result.
 
     An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has checked them, this text, or whether both agree.
   authors:
