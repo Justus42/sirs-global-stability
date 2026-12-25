@@ -1,0 +1,9 @@
+251 modules (everything that WiderExample and Counterexample.Final need), exit code 0
+SIRS.FatalNetwork.Shift: 67 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.WiderExample: 8 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.WiderMain: 11 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FatalNetwork.WiderStatement: 4 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+different axiom lists in all lines:
+     20 [Classical.choice, propext]
+    210 [Quot.sound, Classical.choice, propext]
+     21 []

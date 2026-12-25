@@ -1,0 +1,25 @@
+Check.lean:94:46: warning: Variable name `hα` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hα
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Check.lean:173:34: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Check.lean:173:34: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'Pruefer.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.ex_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.old_new' depends on axioms: [propext, Classical.choice, Quot.sound]
