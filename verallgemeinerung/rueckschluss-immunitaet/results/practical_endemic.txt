@@ -1,0 +1,5 @@
+endemic   sd 0.02 corr.time none true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 0.99 [0.94,1.04], unknown 1.01 [0.74,1.41]
+endemic   sd 0.05 corr.time none true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 0.99 [0.94,1.04], unknown 0.99 [0.73,1.44]
+endemic   sd 0.02 corr.time ~6 months true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 0.91 [0.81,0.97], unknown 0.74 [0.58,1.17]
+endemic   sd 0.05 corr.time ~6 months true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 0.89 [0.75,0.95], unknown 0.73 [0.51,1.22]
+endemic   sd 0.05 corr.time ~6 months true: Erlang-3 1 y | estimated immunity, median [5%,95%]: reporting known 1.09 [1.04,1.14], unknown 3.30 [1.83,15.08]

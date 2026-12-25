@@ -1,0 +1,7 @@
+found 179 beta max/min 2.27 closing error 2.6e-11
+true immunity 1 y, twin 0.5 y; data length 1.10 y
+start: S=0.400856 I=0.003538, twin S=0.587590
+state after one year: S=0.522774 I=0.010756 (so the epidemic does not repeat annually)
+min S1 0.385, min S2 0.588, max S2+I 0.811, I range 2.0e-04..4.9e-02
+beta1 range 67.3..153.0, beta2 range 42.6..111.6 (1/y)
+incidence identical by construction; periodicity error on the overlap: beta1 1.6e-15, beta2 3.3e-10 (relative)

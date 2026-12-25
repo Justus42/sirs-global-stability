@@ -1,0 +1,78 @@
+
+== C biennial attractor: R0=5.0, amplitude=0.2, 1/gamma=14 d, immunity 1/delta=10.0 y, 6 years
+   infections per year: [0.0235 0.1361 0.0235 0.1361 0.0235 0.1361]
+   year-to-year change of state, max |I(t+1)-I(t)|/max I = 9.7e-01
+   singular values of (S,SI,1-I) over the years, best phase: 1, 7.7e-02, 4.3e-11
+   assumed immunity   2.000 y: non-periodicity of beta 2.33e-01
+   assumed immunity   5.000 y: non-periodicity of beta 1.96e-01
+   assumed immunity   8.000 y: non-periodicity of beta 9.16e-02
+   assumed immunity   9.500 y: non-periodicity of beta 2.23e-02
+   assumed immunity   9.900 y: non-periodicity of beta 4.37e-03
+   assumed immunity  10.000 y: non-periodicity of beta 7.14e-09
+   assumed immunity  10.100 y: non-periodicity of beta 4.33e-03
+   assumed immunity  10.500 y: non-periodicity of beta 2.11e-02
+   assumed immunity  12.000 y: non-periodicity of beta 7.49e-02
+   assumed immunity  15.000 y: non-periodicity of beta 1.39e-01
+
+== C again: R0=5.0, amplitude=0.2, 1/gamma=14 d, immunity 1/delta=10.0 y, 4 years
+   infections per year: [0.0235 0.1361 0.0235 0.1361]
+   year-to-year change of state, max |I(t+1)-I(t)|/max I = 9.7e-01
+   singular values of (S,SI,1-I) over the years, best phase: 1, 5.7e-02, 2.5e-11
+   reporting rate also unknown (assumed infections = c * true), best c per assumed immunity:
+   immunity   3.0 y, c=1.8250: 1.02e-01
+   immunity   6.0 y, c=1.4659: 6.20e-03
+   immunity   9.0 y, c=1.0864: 1.04e-03
+   immunity   9.9 y, c=1.0080: 9.42e-05
+   immunity  10.0 y, c=1.0000: 3.22e-09
+   immunity  10.1 y, c=0.9921: 9.23e-05
+   immunity  11.0 y, c=0.9263: 8.48e-04
+   immunity  14.0 y, c=0.7585: 2.67e-03
+   immunity  20.0 y, c=0.5568: 4.67e-03
+   immunity  40.0 y, c=0.2951: 7.01e-03
+
+== A annual attractor: R0=2.0, amplitude=0.1, 1/gamma=7 d, immunity 1/delta=1.0 y, 6 years
+   infections per year: [0.4905 0.4905 0.4905 0.4905 0.4905 0.4905]
+   year-to-year change of state, max |I(t+1)-I(t)|/max I = 2.4e-10
+   singular values of (S,SI,1-I) over the years, best phase: 1, 9.4e-11, 1.5e-11
+   assumed immunity   0.250 y: non-periodicity of beta 1.94e-10
+   assumed immunity   0.500 y: non-periodicity of beta 4.73e-10
+   assumed immunity   0.750 y: non-periodicity of beta 3.48e-10
+   assumed immunity   0.900 y: non-periodicity of beta 5.25e-10
+   assumed immunity   0.990 y: non-periodicity of beta 4.48e-10
+   assumed immunity   1.000 y: non-periodicity of beta 1.55e-09
+   assumed immunity   1.010 y: non-periodicity of beta 8.37e-10
+   assumed immunity   1.100 y: non-periodicity of beta 6.89e-10
+   assumed immunity   1.250 y: non-periodicity of beta 4.63e-10
+   assumed immunity   1.500 y: non-periodicity of beta 1.82e-09
+   assumed immunity   2.000 y: non-periodicity of beta 1.01e+01  (S<=0, impossible)
+   assumed immunity   4.000 y: non-periodicity of beta 1.06e+01  (S<=0, impossible)
+
+== B after introduction: R0=2.0, amplitude=0.1, 1/gamma=7 d, immunity 1/delta=1.0 y, 6 years
+   infections per year: [0.8699 0.5533 0.5527 0.4839 0.4713 0.4783]
+   year-to-year change of state, max |I(t+1)-I(t)|/max I = 9.9e-01
+   singular values of (S,SI,1-I) over the years, best phase: 1, 2.2e-01, 1.0e-01
+   assumed immunity   0.250 y: non-periodicity of beta 1.07e-01
+   assumed immunity   0.500 y: non-periodicity of beta 6.64e-02
+   assumed immunity   0.750 y: non-periodicity of beta 3.94e-02
+   assumed immunity   0.900 y: non-periodicity of beta 1.76e-02
+   assumed immunity   0.990 y: non-periodicity of beta 1.88e-03
+   assumed immunity   1.000 y: non-periodicity of beta 5.67e-09
+   assumed immunity   1.010 y: non-periodicity of beta 1.57e-03
+   assumed immunity   1.100 y: non-periodicity of beta 1.69e-02
+   assumed immunity   1.250 y: non-periodicity of beta 4.80e-02
+   assumed immunity   1.500 y: non-periodicity of beta 1.26e-01
+   assumed immunity   2.000 y: non-periodicity of beta 1.01e+01  (S<=0, impossible)
+   assumed immunity   4.000 y: non-periodicity of beta 1.07e+01  (S<=0, impossible)
+   reporting rate also unknown (assumed infections = c * true), best c per assumed immunity:
+   immunity  0.25 y, c=1.0617: 1.06e-01
+   immunity  0.50 y, c=0.9936: 6.64e-02
+   immunity  0.75 y, c=0.9925: 3.93e-02
+   immunity  0.90 y, c=0.9985: 1.76e-02
+   immunity  0.99 y, c=1.0000: 1.88e-03
+   immunity  1.00 y, c=1.0000: 6.90e-09
+   immunity  1.01 y, c=0.9955: 3.91e-04
+   immunity  1.10 y, c=0.9567: 3.62e-03
+   immunity  1.25 y, c=0.8973: 8.02e-03
+   immunity  1.50 y, c=0.8117: 1.35e-02
+   immunity  2.00 y, c=0.6799: 2.04e-02
+   immunity  4.00 y, c=0.4097: 3.10e-02

@@ -1,0 +1,5 @@
+outbreak  sd 0.02 corr.time none true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 1.00 [1.00,1.01], unknown 1.00 [1.00,1.02]
+outbreak  sd 0.05 corr.time none true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 1.00 [0.99,1.02], unknown 1.01 [0.99,1.05]
+outbreak  sd 0.02 corr.time ~6 months true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 1.00 [0.97,1.03], unknown 1.01 [0.97,1.11]
+outbreak  sd 0.05 corr.time ~6 months true: exponential 1 y | estimated immunity, median [5%,95%]: reporting known 0.97 [0.91,1.04], unknown 1.01 [0.91,1.27]
+outbreak  sd 0.05 corr.time ~6 months true: Erlang-3 1 y | estimated immunity, median [5%,95%]: reporting known 1.11 [1.06,1.18], unknown 2.56 [1.78,6.10]

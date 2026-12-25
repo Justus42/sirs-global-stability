@@ -1,0 +1,4 @@
+outbreak, sd 0.05 in beta plus 0.03 weekly reporting error: reporting known 1.00 [0.98,1.02], unknown 1.02 [0.97,1.08]
+outbreak, sd 0.05 in beta plus 0.10 weekly reporting error: reporting known 0.98 [0.93,1.04], unknown 1.04 [0.94,1.17]
+endemic, sd 0.05 in beta plus 0.03 weekly reporting error: reporting known 1.00 [0.91,1.05], unknown 0.94 [0.72,1.61]
+endemic, sd 0.05 in beta plus 0.10 weekly reporting error: reporting known 0.94 [0.75,1.05], unknown 0.68 [0.38,1.35]
