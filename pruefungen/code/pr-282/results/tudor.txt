@@ -1,0 +1,8 @@
+n=3: largest real part over the grid +0.1948 at g=160, L=8
+n=5: largest real part over the grid +0.5667 at g=40, L=8
+n=10: largest real part over the grid +1.0103 at g=20, L=8
+n=20: largest real part over the grid +1.0378 at g=20, L=8
+n=40: largest real part over the grid +1.0709 at g=10, L=8
+n=80: largest real part over the grid +1.1921 at g=10, L=8
+n=40 g=20 L=1: S(A) = 31.016  max Re = 0.7396  min I_i = 0.016260162601626015
+mean infected fraction for t in [300,400]: min 1.022e-05 max 2.331e-01, equilibrium 3.040e-02

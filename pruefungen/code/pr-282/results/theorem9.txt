@@ -1,0 +1,6 @@
+g=5 L=1 h=0.1 R0=2.199: rightmost complex root found -0.51123+3.36742j (residual 5e-16), zeros with Re>0 by winding number -0.000 (largest step 0.03 rad)
+g=10 L=1 h=0.1 R0=2.445: rightmost complex root found 0.35250+3.95251j (residual 3e-16), zeros with Re>0 by winding number 2.000 (largest step 0.06 rad)
+g=20 L=1 h=0.1 R0=2.581: rightmost complex root found 0.86928+4.68874j (residual 4e-16), zeros with Re>0 by winding number 2.000 (largest step 0.03 rad)
+g=20 L=2 h=0.1 R0=6.633: rightmost complex root found 1.06387+5.52709j (residual 4e-16), zeros with Re>0 by winding number 2.000 (largest step 0.03 rad)
+g=40 L=1 h=0.1 R0=2.649: rightmost complex root found 1.00775+5.55231j (residual 2e-16), zeros with Re>0 by winding number 2.000 (largest step 0.05 rad)
+g=20 L=0.05 h=0.1 R0=1.049: rightmost complex root found -1.41448+1.25353j (residual 4e-15), zeros with Re>0 by winding number 0.000 (largest step 0.01 rad)
