@@ -1,14 +1,14 @@
 # Prüfung des Palomar-Eintrags zum Netzsatz mit Todesfällen (zweite Fassung)
 
-24.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in elf Runden, zuletzt **Commit c6455ef5fcdea803a0a603364a2a6809da851818** (Pull Request 241). Seitdem hat der Eintrag vier Sätze, die Teile 1 bis 10 betreffen die ersten drei.
+24. und 25.12.2026, Prüfer: Claude Opus 5.6 (KI), eigene Sitzung, am Entwurf und am Beweis nicht beteiligt. Gelesen in zwölf Runden, zuletzt **Commit 80e2a4288c77d6c4543b3d68e99a6b76d15e7d82** (Pull Request 254). Die Teile 1 bis 11 betreffen frühere Fassungen mit der strengeren Bedingung an die Todesfälle der Immunen, die Teile 1 bis 10 außerdem nur die ersten drei Sätze. Für den jetzigen Stand gilt Teil 12.
 
-sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `424644b3fc835fb7dcb8ebd320423b4fa26b8d05bc2aefa1ba05cb1c8fa5f77b`, `SolutionNetworkSAIRS.lean` `bd99459f520be8a5ec4ffc867c21c5c8eff750a68bafce079a6a4261ea9a30ab`, `EXPLAINER.md` `4c5c7a0e96ea01b66624f7bafe01acfdbdab6a894cefda532565e4293e6c7aa9`, `formalization.yaml` `2dfb51904076c43fabedf8d32ddc344eaffa1262839e305c335ed1cbb6a540e1`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `84d2b284b87ec92c58b56377e1c892ba2e4b63f7c04bbbb1fb2f54ab1d5c7dd6`.
+sha256 dieses Stands: `ChallengeNetworkSAIRS.lean` `80fccb4ec9bfa6b64ce4cac1c0b845920351134e058d5069016b4833421318a0`, `SolutionNetworkSAIRS.lean` `7b2212f1aaf2b3ca649725af698c90b6e415f3a567c9adcaae85b947386d3fd0`, `EXPLAINER.md` `1d0b8e5e65e3b3076bb390949023af7dc9f0b30c1b5022d1985f36ae9d59b35f`, `formalization.yaml` `9671a16bd3bfcee4744f12c4260af92ce17590700c4709d23b59006892860d38`, `Muroya.lean.txt` `081ed6aa55ae63162b8739b847db309ee80c9b34669172ee00214b13cf92c63f`, `KURZFASSUNG.md` `1966149fd0dce670f4ca1bd86c4bb623ac32484676db33f6ba5efbfc820f1427`.
 
 ## Ergebnis
 
-- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief zuletzt mit allen vier Sätzen an 7777df0. An den Lean-Dateien, die der Eintrag benutzt, hat sich seitdem nichts geändert (Teil 11).
-- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4, C1 bis C4), sind behoben, auch die kleinen aus Teil 6 und 7.** Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
-- **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), der Beweis des Gegenbeispiels in der Bibliothek (dazu `pr-232.md`), die fremden Beweise, die Simulationen, die meisten Volltexte.
+- **Aussage in Lean, Übersetzung auf die Bibliothek und die vier Vergleichsdateien: bestanden, kein Fehler gefunden.** Der Comparator lief zuletzt mit allen vier Sätzen an genau den Lean-Dateien, die der Eintrag an 80e2a42 benutzt (Teil 12).
+- **Texte: Alle Punkte, die vor der Einreichung zu ändern waren (F1 bis F4, N1 bis N3, A1, B1 bis B4, C1 bis C4, D1 bis D14), sind behoben, auch die kleinen aus Teil 6 und 7.** Eine ungenaue Angabe in den Metadaten ist gemeldet und noch offen (E1, Teil 12). Platzhalter gibt es keine mehr. Offen ist, was in `palomar-netzsatz/CHECKLISTE.md` steht.
+- **Nicht geprüft:** der Hauptbeweis in der Bibliothek (dazu `pr-196.md`, Pull Request 198), der Beweis der schwächeren Bedingung (dazu `pr-252.md`), der Beweis des Gegenbeispiels in der Bibliothek (dazu `pr-232.md`), die fremden Beweise, die Simulationen, die meisten Volltexte.
 - **Nach Protokoll, Abschnitt 4, fehlt noch** der grüne Lauf auf GitHub für den endgültigen Commit des Eintrags. Alles hier lief auf dem Rechner der Prüfsitzung.
 
 Prüfer und Verfasser sind dasselbe KI-Modell und können denselben Fehler übersehen. Kein Mathematiker hat das gelesen.
@@ -296,3 +296,40 @@ Gelesen: alle Änderungen seit be1a39e, der Abstract (690 Wörter) noch einmal g
 „Lean accepts the proofs without sorry“ gilt wieder ohne Ausnahme. 400 Städte und die Raten stehen nicht im Lean-Satz, so sagen es auch EXPLAINER und Kommentar. Das Abstract in `formalization.yaml` ist gleich dem Text in der Projektablage (`TITEL-UND-ABSTRACT.txt`). Alle Links aus dem EXPLAINER auf Dateien im Repo führen zu vorhandenen Dateien.
 
 **Nicht geprüft:** der Beweis des Gegenbeispiels in der Bibliothek. Davon habe ich nur den Aufbau gelesen, die Prüfung steht in `pr-232.md`. **Nicht gelaufen:** das ganze `check.sh`, das macht der Lauf auf GitHub. Er war bei Abgabe noch nicht fertig.
+
+## Teil 12: schwächere Bedingung an die Todesfälle der Immunen (Pull Request 254, 80e2a42)
+
+**Aussage, Übersetzung und Abstract bestätigt. Offen ist eine kleine Angabe in den Metadaten (E1).** In (B) und bei R0 ≤ 1 reicht jetzt (D): mR ≤ mA und mR ≤ mI. Bisher musste dort mR = 0 sein. Die zweite Ungleichung in (B) heißt jetzt δA(γ + mR) ≤ δA(δI + mI) + αδI. Der Abstract ist von 755 auf 454 Wörter gekürzt. Gelesen habe ich mehrere Entwürfe, dann eb08e5d und zuletzt 80e2a42.
+
+**Lean**
+- **Übereinstimmung:** Jede Definition und Aussage der Challenge steht wörtlich in der Solution (ohne Kommentare verglichen). Geändert sind gegenüber Teil 11 nur `Covered`, die Voraussetzung in `extinction` und der vierte Satz.
+- **Herleitung:** `extinction` und `convergence` folgen aus `unconditionalTheorem`, `widerExtinctionTheorem` und `widerFatalTheorem`. Die Zuordnung der Buchstaben ist die alte.
+- **Bau:** `source_check` bestanden, beide Dateien bauen, die Challenge hat genau vier `sorry`. Alle vier Sätze brauchen nur `propext`, `Classical.choice`, `Quot.sound`.
+- **`lake comparator`** mit allen vier Namen: angenommen von con-ron, nanoda und dem Lean-Kern. Er lief in der Prüfsitzung, bevor 80e2a42 hochgeladen war, mit denselben Dateien: Challenge, Solution, alle Bibliotheksdateien, von denen sie abhängen (zusammen 247), Toolchain, `lakefile.toml` und `lake-manifest.json` sind an 80e2a42 Byte für Byte gleich.
+- **eb08e5d gegen 80e2a42:** In Challenge und Solution sind nur Kommentare anders. Die vier Vergleichsdateien habe ich an der Fassung von eb08e5d übersetzt, seitdem sind sie unverändert.
+- **Alte Fälle enthalten:** Für mR = 0 gilt (D) immer, und die zweite Ungleichung ist dann die alte. Jede `Covered`-Stadt erfüllt auch die Voraussetzung von `extinction`.
+- **Kommentar an `Covered`:** Die genannten hinreichenden Vergleiche stimmen. Die vier mit einer Rechnung dahinter habe ich in Lean nachgerechnet, δA = 0 ist unmittelbar klar.
+
+**Befunde im Entwurf, alle behoben**
+- **D1.** Abstract: „(D) cannot simply be dropped“ folgte nicht aus dem vierten Satz. Er ließ offen, ob in den Städten δI > 0 ist und eine Ungleichung gilt. Jetzt sagt er zusätzlich 0 < δI und δA = δI in jeder Stadt, damit gilt die erste Ungleichung überall. In `code/netzsatz-eintrag/OhneD.lean.txt` leite ich aus dem Satz her: Streicht man in `Covered` nur die beiden Vergleiche mR ≤ mA und mR ≤ mI, ist die Konvergenz falsch.
+- **D2.** „Other cases are not proved here“ war falsch, solange „(weaker inequalities suffice)“ bei (B) fehlte. Der Zusatz steht wieder da.
+- **D3.** Am Anfang klang der Vergleich der Sterberaten wie eine Zusatzbedingung für jede Stadt, und das Scheitern wie bei jedem Überschuss möglich. Bewiesen ist das Scheitern nur für mA = mI = 0. Neu gefasst.
+- **D4.** „Contains their statements wholly or partly“ galt nicht für alle: Die Aussage von sntntHb über Eigenwerte folgt nicht aus unserer. Jetzt „most of their statements, some fully and others only in part“: sechs von acht ganz, Bakeas zum Teil, sntntHb nicht.
+- **D5.** „There is none“ bei R0 ≤ 1 hatte keinen klaren Bezug. Ausgeschrieben.
+- **D6.** Kommentar bei `Covered`: Das Beispiel zur zweiten Ungleichung stimmte nur, wenn beide Dauern ohne Todesfälle gezählt werden. Nach dem Gegenlesen durch ChatGPT (Dot) zählen Kommentar, Abstract, EXPLAINER und KURZFASSUNG einheitlich mit Todesfällen.
+- **D7.** EXPLAINER: Die Umrechnung gibt Gleichungen derselben Form mit anderen Raten, nicht dieselben Gleichungen.
+- **D8, D9.** Angaben zu den Prüfungen: Der Bericht zur Aussage war nicht genannt, und die Lücken aus dem Bericht von Antigravity waren zu milde wiedergegeben.
+- **D10.** `lean/README.md` nannte noch `fatalTheorem` als Grundlage. Das hatte ich zuerst selbst übersehen.
+- **D11.** „Published … earlier“ sagte nicht, dass die fremden Beweise vor unserem lagen. Jetzt wieder „before us“.
+- **D12.** „From every other“ im Entwurf hätte bei einer einzigen Stadt nichts verlangt. Lean verlangt dort βA + βI > 0. Jetzt „every city from every city“.
+- **D13.** Metadaten zu ChatGPT (Dot): „no counterexample“ für alle nicht bewiesenen Fälle war zu weit. Dot meinte Netze, in denen (D) in jeder Stadt gilt.
+- **D14.** Zusammenfassung von Dots Bericht: zwei Schweregrade standen nicht bei Dot, und die Grenze zu den 400 Städten fehlte.
+
+**Offen, klein**
+- **E1.** `formalization.yaml`, Abschnitt `review`: Gemini 4 Neon habe zuletzt „four small changes of wording“ vorgeschlagen. Es waren vier Punkte. Drei betrafen den Wortlaut, einer war die Bitte, beim Gegenbeispiel „every city satisfies the rest of (B)“ am Lean-Satz zu prüfen. Das ist geschehen und stimmt (D1). An Aussagen und Abstract ändert das nichts.
+
+**Abstract:** in `formalization.yaml` wortgleich mit der Fassung, die laut Projektablage freigegeben ist (`TITEL-UND-ABSTRACT-FREIGEGEBEN.txt`). Die Zusammenfassungen von Dots Bericht und von `pr-252.md` stimmen mit den Originalen überein.
+
+**Was der kurze Abstract weglässt**, steht in `formalization.yaml` oder im EXPLAINER: Namen und Links der fremden Beweise, einzelne ältere Arbeiten, Einheiten, Starts ohne Ansteckungsfähige, gedämpfte Wellen.
+
+**Nicht geprüft:** der neue Beweis in der Bibliothek (`Shift.lean`, `WiderMain.lean`), dazu `pr-252.md`. Ich habe `WiderMain.lean` gelesen und keinen Fehler bemerkt, das ist aber keine Prüfung. Die Umrechnung habe ich von Hand und mit 200 000 Zufallsraten in Gleitkomma nachgerechnet, auch für δI = 0 und mR = mA oder mR = mI: Alle neuen Raten sind ≥ 0. Die letzte Suche in fremden Lean-Repos habe ich nicht wiederholt. **Nicht gelaufen:** das ganze `check.sh`, das macht GitHub. Der Lauf an 80e2a42 war bei Abgabe noch nicht fertig.

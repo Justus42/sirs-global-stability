@@ -1,0 +1,23 @@
+module
+public import SolutionNetworkSAIRS
+@[expose] public section
+open Set Filter Topology NetworkSAIRS
+/-- `Covered` without the comparison (D) of the death rates in (B). -/
+def NetworkSAIRS.Rates.CoveredWithoutD {n : ℕ} (r : Rates n) (i : Fin n) : Prop :=
+  (r.mA i = 0 ∧ r.mI i = 0 ∧ r.mR i = 0) ∨ r.γ i = 0 ∨
+    (0 < r.δI i ∧ (r.ν i = 0 ∨
+      (r.δA i * (r.α i + r.δA i + r.mA i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i ∨
+        r.δA i * (r.γ i + r.mR i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i)))
+/-- (D) cannot simply be dropped from (B). -/
+theorem d_needed : ¬ ∀ (n : ℕ) (r : Rates n), r.Valid → 1 < r.R0 → (∀ i, r.CoveredWithoutD i) →
+    ∃ S A I R, r.Attracts S A I R := fun H => by
+  obtain ⟨n, r, hr, hR, hm, -, S, A, I, R, h, h0, hi, hn⟩ := not_every_solution_converges
+  obtain ⟨_, _, _, _, ha⟩ := H n r hr hR fun i => by
+    obtain ⟨-, h1, h2, h3, h4⟩ := hm i
+    exact Or.inr (Or.inr ⟨h3, Or.inr (Or.inl (by rw [h1, h2, h4]; exact le_of_eq (by ring)))⟩)
+  exact hn _ _ _ _ (ha S A I R h h0 hi)
+#print axioms NetworkSAIRS.not_every_solution_converges
+#print axioms NetworkSAIRS.convergence
+#print axioms NetworkSAIRS.extinction
+#print axioms NetworkSAIRS.solutions
+#print axioms d_needed
