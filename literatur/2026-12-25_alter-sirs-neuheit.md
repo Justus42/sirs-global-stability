@@ -328,8 +328,8 @@ Was unerreichbar bleibt, wird in einem Eintrag offen als ungelesen genannt (Vorg
 
 ## 9. Vorschlag für einen Text, falls es je eine Einreichung gibt
 
-> Whether the endemic steady state of the age-structured SIRS model is unique was named an open problem by El-Doma (2006) and, even under separable mixing, by
-> Okuwa, Inaba and Kuniya (2019). We give parameters for which it is not. The abstract of Khan and Zaman (2018) reports a unique endemic equilibrium for an
+> Whether the endemic steady state of the age-structured SIRS model is unique was, for separable mixing, named an open problem by El-Doma (2006)
+> and again by Okuwa, Inaba and Kuniya (2019). We give parameters for which it is not. The abstract of Khan and Zaman (2018) reports a unique endemic equilibrium for an
 > age-structured SIRS model whenever R0 > 1. We could not obtain the full text and do not know how their model and assumptions relate to ours. Multiple endemic
 > states were known for the age-structured SIR model with non-separable contacts (Franceschetti, Pugliese and Breda 2012) and, below threshold, for an
 > age-structured S–I model with separable contacts and disease-induced mortality (Breda and Visetti 2012). Two stable endemic states above threshold were reported
