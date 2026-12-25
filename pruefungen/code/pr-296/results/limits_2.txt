@@ -1,0 +1,4 @@
+80 networks, 320 runs (140 with 0 < |T| < n, 117 started with all y < 1e-3): largest distance 5.3e-13; not at the predicted limit: 0; shrinking but not yet there: 0
+  control, wrong rule 'all self-sustaining parts, whatever B': predicts another set in 56 runs
+  control, wrong rule 'only parts that contain a city of B': predicts another set in 27 runs
+  control, wrong rule 'T without the cities downstream': predicts another set in 74 runs
