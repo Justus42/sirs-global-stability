@@ -1,0 +1,46 @@
+Positive control: eps = 0 must reproduce windows that map into themselves
+   (0.02, 0.05) (np.float64(0.026319606515887915), np.float64(0.0355863760656468))
+   (3, 5) (np.float64(3.5900986826715426), np.float64(3.966576415082798))
+Equilibria (sign of G(J) - J, error of the 1e-8 ages 1.2e-5 included):
+   0.0288 .. 0.0289: G-J in [1.67e-05,1.67e-05] and [-6.37e-05,-6.37e-05]
+   0.3218 .. 0.322: G-J in [-6.18e-05,-6.18e-05] and [5.33e-05,5.33e-05]
+   3.825 .. 3.826: G-J in [3.73e-04,3.73e-04] and [-4.57e-04,-4.57e-04]
+low, eps = 0.000909, equilibrium level anywhere in the window
+   age at t0   0-20: Q in [0.00070, 0.00276]
+   age at t0  20-21: Q in [0.00070, 0.00277]
+   age at t0  21-22: Q in [0.00070, 0.00276]
+   age at t0  22-23: Q in [0.00071, 0.00275]
+   age at t0  23-24: Q in [-0.00018, 0.00361]
+   age at t0  24-44: Q in [-0.00018, 0.00361]
+   age at t0  44-70: Q in [-0.00018, 0.00361]
+   level stays in [0.02269, 0.03914], window [0.02, 0.05]: INSIDE
+low, eps = 0.000909, equilibrium level bracketed
+   age at t0   0-20: Q in [0.00070, 0.00275]
+   age at t0  20-21: Q in [0.00087, 0.00178]
+   age at t0  21-22: Q in [0.00087, 0.00178]
+   age at t0  22-23: Q in [0.00087, 0.00177]
+   age at t0  23-24: Q in [-0.00002, 0.00263]
+   age at t0  24-44: Q in [-0.00002, 0.00262]
+   age at t0  44-70: Q in [0.00022, 0.00205]
+   level stays in [0.02365, 0.03556], window [0.02, 0.05]: INSIDE
+   largest eps for which this argument works: 0.00176
+high, eps = 0.142857, equilibrium level anywhere in the window
+   age at t0   0-20: Q in [0.76657, 1.12771]
+   age at t0  20-21: Q in [0.76186, 1.13296]
+   age at t0  21-22: Q in [0.76658, 1.12779]
+   age at t0  22-23: Q in [0.76182, 1.13300]
+   age at t0  23-24: Q in [0.75946, 1.12877]
+   age at t0  24-44: Q in [0.75683, 1.13207]
+   age at t0  44-70: Q in [0.75946, 1.12877]
+   level stays in [3.02381, 4.00552], window [3.0, 5.0]: INSIDE
+high, eps = 0.142857, equilibrium level bracketed
+   age at t0   0-20: Q in [0.79316, 1.11277]
+   age at t0  20-21: Q in [0.78827, 1.11793]
+   age at t0  21-22: Q in [0.79313, 1.11285]
+   age at t0  22-23: Q in [0.78823, 1.11798]
+   age at t0  23-24: Q in [0.78601, 1.11383]
+   age at t0  24-44: Q in [0.78354, 1.11632]
+   age at t0  44-70: Q in [0.81335, 1.09910]
+   level stays in [3.13080, 4.00449], window [3.0, 5.0]: INSIDE
+   largest eps for which this argument works: 0.16782
+R0 without the 1e-8 ages: 14.536749041350415

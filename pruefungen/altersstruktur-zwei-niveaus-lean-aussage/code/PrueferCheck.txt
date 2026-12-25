@@ -1,0 +1,3 @@
+'_private._stdin.0.SIRS.AgeStructure.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.SIRS.AgeStructure.not_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.force_levelRates' depends on axioms: [propext, Classical.choice, Quot.sound]
