@@ -1,6 +1,6 @@
 # Zwei Schutzzustände mit beliebigen positiven Raten, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat die Aussage vor dem Beweis gelesen und am Lean-Code nichts beanstandet. Den Beweis hat noch keine andere Sitzung gelesen, die GitHub-Prüfungen stehen aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft**, siehe `pruefungen/pr-249.md`. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat die Aussage vor dem Beweis gelesen und am Lean-Code nichts beanstandet. Den Beweis hat eine weitere Sitzung desselben KI-Modells geprüft, ohne Befund am Beweis. Beide GitHub-Prüfungen sind grün. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
 
 Grundlage: Satz 1 in `../schutzkurven-spaet/SATZ.md`, gegengelesen in `pruefungen/pr-237.md`. Für Städte mit schnellem direktem Verlust (ε ≥ δ₂) ist der Beweis hier ein **anderer** als dort, siehe Abschnitt 4.
 

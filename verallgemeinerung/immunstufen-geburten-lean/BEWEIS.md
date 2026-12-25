@@ -1,6 +1,6 @@
 # Zwei Immunstufen mit Geburten, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen, ohne Befund, der eine Änderung verlangt. Der Beweis ist noch von keiner anderen Sitzung gelesen, und die GitHub-Prüfungen stehen noch aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet, für eine Stadt ist der Satz bekannt (`../immunstufen-geburten/SATZ.md`, Abschnitt 9).
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft**, siehe `pruefungen/pr-248.md`. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen, ohne Befund, der eine Änderung verlangt. Den Beweis hat eine weitere Sitzung desselben KI-Modells geprüft, ohne Befund. Beide GitHub-Prüfungen sind grün. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet, für eine Stadt ist der Satz bekannt (`../immunstufen-geburten/SATZ.md`, Abschnitt 9).
 
 Grundlage: Abschnitte 1 bis 5 von `../immunstufen-geburten/SATZ.md`, geprüft in `pruefungen/pr-236.md`. Der Zusatz über drei Stufen (Abschnitt 6 dort) ist nicht in Lean.
 
