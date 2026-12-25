@@ -40,3 +40,5 @@ public import SIRS.FatalNetwork.WiderExample
 public import SIRS.TwoVariants.Main
 public import SIRS.TwoVariants.Persistence
 public import SIRS.AgeStructure.Main
+public import SIRS.AgeStructure.UniqueMain
+public import SIRS.AgeStructure.ConvergenceMain

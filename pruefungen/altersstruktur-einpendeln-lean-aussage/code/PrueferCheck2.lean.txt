@@ -1,0 +1,292 @@
+module
+
+public import SIRS.AgeStructure.ConvergenceStatement
+public import SIRS.AgeStructure.UniqueMain
+public import SIRS.AgeStructure.Main
+
+@[expose] public section
+
+/-! Reader's checks for the second version of `ConvergenceStatement`. Not part of the proof. -/
+
+open Set Filter Topology MeasureTheory
+
+namespace SIRS.AgeStructure.PrueferCheck
+
+open SIRS.AgeStructure
+
+section family
+
+variable {P : Params} {d : ℝ} {ρ : ℝ → ℝ}
+
+/-- Nobody infected; at time `0` the share `ρ a` of the people of age `a` is immune. -/
+noncomputable def immR (P : Params) (d : ℝ) (ρ : ℝ → ℝ) (t a : ℝ) : ℝ :=
+  P.pop a * (ρ (a - t) * Real.exp (-d * t))
+noncomputable def immS (P : Params) (d : ℝ) (ρ : ℝ → ℝ) (t a : ℝ) : ℝ :=
+  P.pop a * (1 - ρ (a - t) * Real.exp (-d * t))
+
+theorem family (hV : P.Valid) (hδ : ∀ a, P.δ a = d) (hd : 0 ≤ d) (hm : Measurable ρ)
+    (h0 : ∀ x ≤ 0, ρ x = 0) (hρ : ∀ x, ρ x ∈ Icc 0 1) :
+    P.IsSolutionAE (immS P d ρ) (fun _ _ => 0) (immR P d ρ) := by
+  have hω := hV.ω_pos
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  have hsum : ∀ t a, immS P d ρ t a + 0 + immR P d ρ t a = P.pop a := fun t a => by
+    simp only [immS, immR]; ring
+  have hexp : ∀ t > 0, Real.exp (-d * t) ∈ Icc 0 1 := fun t ht =>
+    ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.2 (by nlinarith)⟩
+  have ER : ∀ c, (fun x => immR P d ρ (c + x) x) =
+      fun x => P.pop x * (ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x)) := fun c => by
+    funext x
+    rw [immR, show x - (c + x) = -c by ring, mul_assoc (ρ (-c)), ← Real.exp_add]; ring_nf
+  have ES : ∀ c, (fun x => immS P d ρ (c + x) x) =
+      fun x => P.pop x * (1 - ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x)) := fun c => by
+    funext x
+    rw [immS, show x - (c + x) = -c by ring, mul_assoc (ρ (-c)), ← Real.exp_add]; ring_nf
+  have DE : ∀ k a, 0 ≤ a → AEDeriv (fun x => k * Real.exp (-d * x)) _ 0 a := fun k a ha =>
+    ((AEDeriv.id_mul (-d) 0 a).exp ha).const_mul k
+  have DR : ∀ c, ∀ a ∈ Ioo 0 P.ω, _ := fun c a ha =>
+    (pop_deriv hV ha).mul (DE (ρ (-c) * Real.exp (-d * c)) a ha.1.le)
+  have DS : ∀ c, ∀ a ∈ Ioo 0 P.ω, _ := fun c a ha =>
+    (pop_deriv hV ha).mul ((AEDeriv.const 1 0 a).sub (DE (ρ (-c) * Real.exp (-d * c)) a ha.1.le))
+  refine ⟨fun t _ => ⟨?_, aemeasurable_const, ?_⟩, fun t _ ht => ?_, ?_, ?_, fun t _ a _ => hsum t a, ?_, ?_, ?_⟩
+  · exact hpm.mul (by fun_prop)
+  · exact hpm.mul (by fun_prop)
+  · have hp := pop_continuousOn hV
+    refine ⟨hp.congr fun a ha => ?_, continuousOn_const,
+      (continuousOn_const (c := (0 : ℝ))).congr fun a ha => ?_⟩
+    · rw [immS, h0 _ (by linarith [ha.2])]; ring
+    · rw [immR, h0 _ (by linarith [ha.2])]; ring
+  · intro c a b ha hab hb _
+    rcases (ha.trans hab).eq_or_lt with h | h
+    · obtain rfl : a = b := by linarith
+      exact ⟨.rfl, .rfl, .rfl⟩
+    · have hs : uIcc a b ⊆ uIcc 0 b := by
+        rw [uIcc_of_le hab, uIcc_of_le h.le]; exact Icc_subset_Icc_left ha
+      refine ⟨?_, (AEDeriv.const 0 a b).1, ?_⟩
+      · rw [ES]; exact (DS c b ⟨h, hb⟩).1.mono hs
+      · rw [ER]; exact (DR c b ⟨h, hb⟩).1.mono hs
+  · intro t ht a _
+    have h1 := pop_nonneg hV a
+    have h2 := hρ (a - t)
+    have h3 := hexp t ht
+    refine ⟨mul_nonneg h1 ?_, le_rfl, mul_nonneg h1 (mul_nonneg h2.1 h3.1)⟩
+    nlinarith [mul_nonneg h2.1 (sub_nonneg.2 h3.2), h2.2]
+  · intro t ht
+    simp only [hsum]
+    have e2 : ∫ a in 0..P.ω, P.m a * P.pop a = P.B * ∫ a in 0..P.ω, P.m a * P.survival a := by
+      rw [← intervalIntegral.integral_const_mul]
+      refine intervalIntegral.integral_congr fun a _ => ?_
+      simp only [Params.pop]; ring
+    rw [e2, hV.net_reproduction, mul_one, immS, h0 _ (by linarith), pop_zero hV]; ring
+  · intro t ht
+    exact ⟨rfl, by rw [immR, h0 _ (by linarith)]; ring⟩
+  · intro c
+    have hq : ∀ n : ℕ, ∀ᵐ t, t ∈ Ioo 0 (P.ω - P.ω / (n + 2)) → HasDerivAt P.pop (-P.μ t * P.pop t) t := by
+      intro n
+      have h2 : P.ω / (n + 2) < P.ω := div_lt_self hω (by linarith [n.cast_nonneg (α := ℝ)])
+      exact (pop_deriv hV ⟨by linarith, by linarith [div_pos hω (by positivity : (0 : ℝ) < n + 2)]⟩).2
+    rw [ae_restrict_iff' measurableSet_Ioo]
+    filter_upwards [ae_all_iff.2 hq] with t h1 ht _
+    have hp : HasDerivAt P.pop (-P.μ t * P.pop t) t := by
+      obtain ⟨n, hn⟩ := exists_nat_gt (P.ω / (P.ω - t))
+      refine h1 n ⟨ht.1, ?_⟩
+      have h5 : 0 < P.ω - t := sub_pos.2 ht.2
+      have h6 : P.ω / (n + 2) < P.ω - t := by
+        rw [div_lt_iff₀ h5] at hn
+        rw [div_lt_iff₀ (by positivity)]; nlinarith
+      linarith
+    have he : HasDerivAt (fun x => ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x))
+        (ρ (-c) * Real.exp (-d * c) * (Real.exp (-d * t) * -d)) t :=
+      (((hasDerivAt_id t).const_mul (-d)).exp.congr_deriv (by simp)).const_mul _
+    have hf : P.force (fun _ => 0) t = 0 := by simp [Params.force]
+    have r1 := congrFun (ER c) t
+    have r2 := congrFun (ES c) t
+    rw [hf, r1, r2, ER, ES, hδ]
+    refine ⟨(hp.mul (he.const_sub 1)).congr_deriv (by ring), ?_, (hp.mul he).congr_deriv (by ring)⟩
+    exact (hasDerivAt_const t (0 : ℝ)).congr_deriv (by ring)
+
+end family
+
+/-- **The start that the first version left out is now a solution.** At time `0` half of the people of every
+age are immune, nobody is infected. At time `1` the density of immune people is not continuous in age. -/
+theorem admitted (B : ℝ) (hB : 0 < B) : ∃ S I R, (slowRates B).IsSolutionAE S I R ∧
+    ¬ ContinuousOn (R 1) (Icc 0 (slowRates B).ω) ∧
+    ∀ a ∈ Ioo 0 (slowRates B).ω, Tendsto (fun h => R h (a + h)) (𝓝[>] 0) (𝓝 ((slowRates B).pop a / 2)) := by
+  have hV := (example_unique B hB).1
+  have hω : (slowRates B).ω = 27 := rfl
+  let ρ : ℝ → ℝ := (Ioi 0).indicator fun _ => 1 / 2
+  have h0 : ∀ x ≤ 0, ρ x = 0 := fun x hx => indicator_of_notMem (by simpa using hx) _
+  have h1 : ∀ x > 0, ρ x = 1 / 2 := fun x hx => indicator_of_mem (by simpa using hx) _
+  have hr : ∀ x, ρ x ∈ Icc 0 1 := fun x => by
+    rcases le_or_gt x 0 with h | h
+    · rw [h0 x h]; norm_num
+    · rw [h1 x h]; norm_num
+  refine ⟨_, _, _, family hV (d := 5) (fun _ => rfl) (by norm_num) (ρ := ρ)
+    (measurable_const.indicator measurableSet_Ioi) h0 hr, fun hs => ?_, fun a ha => ?_⟩
+  · have hc := hs 1 (by rw [hω]; norm_num)
+    have hz : immR (slowRates B) 5 ρ 1 1 = 0 := by rw [immR, h0 _ (by norm_num)]; ring
+    have hc1 : Tendsto (immR (slowRates B) 5 ρ 1) (𝓝[>] 1) (𝓝 0) := by
+      rw [← hz]
+      refine hc.mono_left (nhdsWithin_le_iff.2 ?_)
+      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds
+        (show (1 : ℝ) < 27 by norm_num))] with x h2 h3
+      exact ⟨by linarith [show (1 : ℝ) < x from h2], (show x < 27 from h3).le⟩
+    have hc2 : Tendsto (immR (slowRates B) 5 ρ 1) (𝓝[>] 1)
+        (𝓝 ((slowRates B).pop 1 * (1 / 2 * Real.exp (-5 * 1)))) := by
+      have hp : Tendsto (slowRates B).pop (𝓝[>] 1) (𝓝 ((slowRates B).pop 1)) := by
+        refine ((pop_continuousOn hV) 1 (by rw [hω]; norm_num)).mono_left (nhdsWithin_le_iff.2 ?_)
+        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds
+          (show (1 : ℝ) < 27 by norm_num))] with x h2 h3
+        exact ⟨by linarith [show (1 : ℝ) < x from h2], (show x < 27 from h3).le⟩
+      refine (hp.mul_const _).congr' ?_
+      filter_upwards [self_mem_nhdsWithin] with x hx
+      rw [immR, h1 _ (sub_pos.2 hx)]
+    have hp1 : 0 < (slowRates B).pop 1 := pop_pos hV (by rw [hω]; norm_num)
+    have := tendsto_nhds_unique hc1 hc2
+    have h5 : 0 < (slowRates B).pop 1 * (1 / 2 * Real.exp (-5 * 1)) := by positivity
+    linarith
+  · have hp : Tendsto (fun h => (slowRates B).pop (a + h)) (𝓝[>] 0) (𝓝 ((slowRates B).pop a)) := by
+      have hca : ContinuousAt (slowRates B).pop a :=
+        (pop_continuousOn hV).continuousAt (Icc_mem_nhds ha.1 ha.2)
+      have : Tendsto (fun h : ℝ => a + h) (𝓝[>] 0) (𝓝 a) := by
+        have h : ContinuousAt (fun h : ℝ => a + h) 0 := by fun_prop
+        simpa [ContinuousAt] using h.mono_left nhdsWithin_le_nhds
+      exact hca.tendsto.comp this
+    have he : Tendsto (fun h : ℝ => 1 / 2 * Real.exp (-5 * h)) (𝓝[>] 0) (𝓝 (1 / 2)) := by
+      have h : ContinuousAt (fun h : ℝ => 1 / 2 * Real.exp (-5 * h)) 0 := by fun_prop
+      simpa [ContinuousAt] using h.mono_left nhdsWithin_le_nhds
+    have := hp.mul he
+    rw [show (slowRates B).pop a * (1 / 2) = (slowRates B).pop a / 2 by ring] at this
+    refine this.congr fun h => ?_
+    rw [immR, show a + h - h = a by ring, h1 a ha.1]
+
+/-! ### Who counts as infected -/
+
+/-- The number of infected people is an honest integral: `I t` is integrable at every time. -/
+theorem infected_integrable {P : Params} (hV : P.Valid) {S I R : ℝ → ℝ → ℝ} (h : P.IsSolutionAE S I R)
+    {t : ℝ} (ht : 0 < t) : IntegrableOn (I t) (Ioo 0 P.ω) := by
+  have hp : IntegrableOn P.pop (Ioo 0 P.ω) :=
+    ((pop_continuousOn hV).integrableOn_Icc).mono_set Ioo_subset_Icc_self
+  refine hp.mono' (h.measurable t ht).2.1.aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+  obtain ⟨n1, n2, n3⟩ := h.nonneg t ht a (Ioo_subset_Icc_self ha)
+  have := h.total t ht a (Ioo_subset_Icc_self ha)
+  rw [Real.norm_of_nonneg n2]; linarith
+
+/-- "Somebody is infected" means: the ages with infected people do not form a null set. -/
+theorem infected_iff {P : Params} (hV : P.Valid) {S I R : ℝ → ℝ → ℝ} (h : P.IsSolutionAE S I R)
+    {t : ℝ} (ht : 0 < t) :
+    0 < ∫ a in 0..P.ω, I t a ↔ 0 < volume {a ∈ Ioo 0 P.ω | 0 < I t a} := by
+  have hn : 0 ≤ᵐ[volume.restrict (Ioo 0 P.ω)] I t := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+      using (h.nonneg t ht a (Ioo_subset_Icc_self ha)).2.1
+  rw [intervalIntegral.integral_of_le hV.ω_pos.le, integral_Ioc_eq_integral_Ioo,
+    integral_pos_iff_support_of_nonneg_ae hn (infected_integrable hV h ht),
+    Measure.restrict_apply₀' measurableSet_Ioo.nullMeasurableSet]
+  have : Function.support (I t) ∩ Ioo 0 P.ω = {a ∈ Ioo 0 P.ω | 0 < I t a} := by
+    ext a
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨h2, lt_of_le_of_ne (h.nonneg t ht a (Ioo_subset_Icc_self h2)).2.1 (Ne.symm h1)⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨h2.ne', h1⟩
+  rw [this]
+
+/-- Infected people on a null set of ages exert no force of infection on anybody. -/
+theorem force_null {P : Params} (hω : 0 ≤ P.ω) {J : ℝ → ℝ}
+    (h : ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), J a = 0) (a : ℝ) : P.force J a = 0 := by
+  rw [Params.force, intervalIntegral.integral_of_le hω, integral_Ioc_eq_integral_Ioo]
+  refine (integral_congr_ae ?_).trans (integral_zero _ _)
+  filter_upwards [h] with σ hσ
+  simp [hσ]
+
+/-- `Valid` alone (Assumption 3.3.1) excludes infected people who never infect: infected people on a set of
+ages close to `ω` that is not a null set exert a positive force on people of every age. -/
+theorem oldest_force {P : Params} (hV : P.Valid) : ∃ d ∈ Ioo 0 P.ω, ∃ c > 0, ∀ J : ℝ → ℝ,
+    (∀ a ∈ Ioo 0 P.ω, 0 ≤ J a) → IntegrableOn J (Ioo 0 P.ω) → ∀ a ∈ Ioo 0 P.ω,
+      c * ∫ σ in Ioo (P.ω - d) P.ω, J σ ≤ P.force J a := by
+  obtain ⟨d, hd, c, hc, h⟩ := hV.oldest_infect
+  obtain ⟨C, hC⟩ := hV.bounded
+  refine ⟨d, hd, c, hc, fun J h0 hJ a ha => ?_⟩
+  have hsub : Ioo (P.ω - d) P.ω ⊆ Ioo 0 P.ω := Ioo_subset_Ioo_left (by linarith [hd.2])
+  have hm : Measurable (P.β a) := hV.β_measurable.comp measurable_prodMk_left
+  have hi : IntegrableOn (fun σ => P.β a σ * J σ) (Ioo 0 P.ω) := by
+    refine Integrable.bdd_mul (c := C) hJ hm.aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with σ hσ
+    have := (hC a ha).2.2.2 σ hσ
+    rw [Real.norm_of_nonneg this.1]; exact this.2
+  rw [Params.force, intervalIntegral.integral_of_le hV.ω_pos.le, integral_Ioc_eq_integral_Ioo,
+    ← integral_const_mul]
+  calc ∫ σ in Ioo (P.ω - d) P.ω, c * J σ ≤ ∫ σ in Ioo (P.ω - d) P.ω, P.β a σ * J σ :=
+        setIntegral_mono_on ((hJ.mono_set hsub).const_mul c) (hi.mono_set hsub) measurableSet_Ioo
+          fun σ hσ => mul_le_mul_of_nonneg_right (h a ha σ hσ) (h0 σ (hsub hσ))
+    _ ≤ ∫ σ in Ioo 0 P.ω, P.β a σ * J σ := by
+        refine setIntegral_mono_set hi ?_ (ae_of_all _ hsub)
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with σ hσ
+        exact mul_nonneg ((hC a ha).2.2.2 σ hσ).1 (h0 σ hσ)
+
+/-! ### Strength of the statement -/
+
+/-- The conclusion of `ConvergenceTheorem` for one set of rates. -/
+def Conclusion (P : Params) : Prop :=
+  ∃ S' I' R' : ℝ → ℝ, P.IsEndemicAE S' I' R' ∧
+    ∀ S I R : ℝ → ℝ → ℝ, P.IsSolutionAE S I R → (∃ t > 0, 0 < ∫ a in 0..P.ω, I t a) →
+      TendstoUniformlyOn S S' atTop (Icc 0 P.ω) ∧ TendstoUniformlyOn I I' atTop (Icc 0 P.ω) ∧
+        TendstoUniformlyOn R R' atTop (Icc 0 P.ω)
+
+theorem convergence_iff : ConvergenceTheorem ↔ ∀ P : Params, P.Valid → P.Separable → P.SlowRecovery →
+    (∃ r, P.HasR0 r ∧ 1 < r) → Conclusion P := Iff.rfl
+
+/-- Every equilibrium with infection is a solution with infected people. -/
+theorem endemic_infected {P : Params} {S I R : ℝ → ℝ} (h : P.IsEndemicAE S I R) :
+    P.IsSolutionAE (fun _ => S) (fun _ => I) (fun _ => R) ∧ 0 < ∫ a in 0..P.ω, I a := by
+  refine ⟨(Params.isEquilibriumAE_iff P S I R).1 h.1, ?_⟩
+  obtain ⟨a, ha, hpos⟩ := h.2
+  exact intervalIntegral.integral_pos (ha.1.trans ha.2) h.1.continuous.2.1
+    (fun x hx => (h.1.nonneg x (Ioc_subset_Icc_self hx)).2.1) ⟨a, Ioo_subset_Icc_self ha, hpos⟩
+
+/-- The conclusion is strong: it contains uniqueness of the equilibrium with infection. -/
+theorem Conclusion.unique {P : Params} (h : Conclusion P) {S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ}
+    (h1 : P.IsEndemicAE S₁ I₁ R₁) (h2 : P.IsEndemicAE S₂ I₂ R₂) : EqOn I₁ I₂ (Icc 0 P.ω) := by
+  obtain ⟨S', I', R', -, h⟩ := h
+  have key : ∀ {S I R : ℝ → ℝ}, P.IsEndemicAE S I R → EqOn I I' (Icc 0 P.ω) := fun {S I R} k a ha => by
+    obtain ⟨k1, k2⟩ := endemic_infected k
+    exact tendsto_nhds_unique tendsto_const_nhds ((h _ _ _ k1 ⟨1, one_pos, k2⟩).2.1.tendsto_at ha)
+  exact (key h1).trans (key h2).symm
+
+/-- Without `SlowRecovery` the statement is false: the example of pull request 271 refutes it. -/
+theorem slow_needed : ¬ ∀ P : Params, P.Valid → P.Separable → (∃ r, P.HasR0 r ∧ 1 < r) → Conclusion P := by
+  intro h
+  obtain ⟨hV, hS, ⟨r, hr, h1, -⟩, S₁, I₁, R₁, S₂, I₂, R₂, _, _, _, e1, e2, _, hf⟩ :=
+    counterexample 1 one_pos
+  have hc := h _ hV hS ⟨r, hr, by linarith⟩
+  have he := hc.unique ⟨e1.1.ae hV, e1.2⟩ ⟨e2.1.ae hV, e2.2⟩
+  have := (hf 0 ⟨le_rfl, hV.ω_pos⟩).2.1
+  refine this.ne ?_
+  unfold Params.force
+  refine intervalIntegral.integral_congr fun σ hσ => ?_
+  rw [uIcc_of_le hV.ω_pos.le] at hσ
+  simp only [he hσ]
+
+/-- The condition that somebody is infected cannot be dropped: without infection nothing tends to `I'`. -/
+theorem infected_needed (B : ℝ) (hB : 0 < B) : ∃ S I R, (slowRates B).IsSolutionAE S I R ∧
+    ∀ S' I' R', (slowRates B).IsEndemicAE S' I' R' →
+      ¬ TendstoUniformlyOn I I' atTop (Icc 0 (slowRates B).ω) := by
+  have hV := (example_unique B hB).1
+  refine ⟨_, _, _, family hV (d := 5) (fun _ => rfl) (by norm_num) (ρ := fun _ => 0) measurable_const
+    (fun _ _ => rfl) (fun _ => by norm_num), fun S' I' R' h h2 => ?_⟩
+  obtain ⟨a, ha, hpos⟩ := h.2
+  exact hpos.ne (tendsto_nhds_unique tendsto_const_nhds (h2.tendsto_at (Ioo_subset_Icc_self ha)))
+
+end SIRS.AgeStructure.PrueferCheck
+
+#print axioms SIRS.AgeStructure.PrueferCheck.admitted
+#print axioms SIRS.AgeStructure.PrueferCheck.infected_integrable
+#print axioms SIRS.AgeStructure.PrueferCheck.infected_iff
+#print axioms SIRS.AgeStructure.PrueferCheck.force_null
+#print axioms SIRS.AgeStructure.PrueferCheck.oldest_force
+#print axioms SIRS.AgeStructure.PrueferCheck.endemic_infected
+#print axioms SIRS.AgeStructure.PrueferCheck.Conclusion.unique
+#print axioms SIRS.AgeStructure.PrueferCheck.slow_needed
+#print axioms SIRS.AgeStructure.PrueferCheck.infected_needed
+#print axioms SIRS.AgeStructure.Params.isEquilibriumAE_iff
