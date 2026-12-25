@@ -1,0 +1,10 @@
+3000 random (R0, gamma, delta, beta shape): 383 waves with period 2..6 years: {2: 288, 3: 33, 4: 51, 5: 7, 6: 4}
+true rate: largest misfit 3.6e-12
+sign change of DP in every wave: True
+other rates 0, 0.02..50 x delta: smallest relative misfit over all waves 0.342  (misfit / biennial amplitude / min(1,|log ratio|))
+   closest: rel. misfit 0.342 at delta2/delta=2.76, period 4, immunity 8.89 y, R0 1.80, 1/gamma 9 d
+   closest: rel. misfit 0.362 at delta2/delta=2.76, period 4, immunity 9.17 y, R0 1.90, 1/gamma 13 d
+   closest: rel. misfit 0.365 at delta2/delta=2.76, period 2, immunity 4.67 y, R0 1.85, 1/gamma 11 d
+   closest: rel. misfit 0.377 at delta2/delta=2.76, period 4, immunity 11.24 y, R0 1.88, 1/gamma 13 d
+   closest: rel. misfit 0.379 at delta2/delta=2.76, period 2, immunity 4.58 y, R0 1.99, 1/gamma 6 d
+   closest: rel. misfit 0.394 at delta2/delta=2.76, period 3, immunity 3.91 y, R0 1.81, 1/gamma 15 d

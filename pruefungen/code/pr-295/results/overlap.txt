@@ -1,0 +1,2 @@
+1500 starts: DP kept its sign in 1500; survival time median 0.310 y, 99% 1.00 y, max 1.00 y; reached a full year: 659; smallest |DP/DP(0)| 4.7e-09
+1500 starts: DP kept its sign in 1500; survival time median 0.508 y, 99% 1.00 y, max 1.00 y; reached a full year: 699; smallest |DP/DP(0)| 2.7e-13

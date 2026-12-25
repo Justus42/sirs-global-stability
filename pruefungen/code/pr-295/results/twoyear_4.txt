@@ -1,0 +1,5 @@
+seed 4 starts 57
+  closure 1.1e-02  S 0.8972->0.8937 I 9.79e-04->3.32e-05 beta0/gamma 0.87 1/gamma 23.3 d  immunity 46.54 y vs 3.52 y
+  closure 2.4e-02  S 0.8102->0.7621 I 9.33e-03->7.85e-06 beta0/gamma 1.22 1/gamma 5.8 d  immunity 49.54 y vs 40.67 y
+  closure 3.0e-02  S 0.9018->0.8649 I 8.82e-03->2.85e-04 beta0/gamma 0.96 1/gamma 20.0 d  immunity 25.00 y vs 19.45 y
+  closure 3.3e-02  S 0.7799->0.6909 I 3.40e-02->3.03e-06 beta0/gamma 1.34 1/gamma 6.0 d  immunity 46.46 y vs 40.36 y

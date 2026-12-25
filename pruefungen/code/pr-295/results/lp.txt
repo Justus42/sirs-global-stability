@@ -1,0 +1,2 @@
+3 years: true mean in window 0.959, possible 0.913 .. 1.031; tail beyond the window is free, so the full mean has no upper bound (G(3) = 0.0508)
+6 years: true mean in window 1.007, possible 1.005 .. 1.009; tail beyond the window is free, so the full mean has no upper bound (G(6) = 0.0025)
