@@ -1,0 +1,4 @@
+Kuniya 2018 equals Tudor with n = 2, only group 2 infectious: exact at 60 random points
+Zhou et al. (16), k = n, example 1: left side -0.1623 < 0, condition violated
+Zhou et al. (16), k = n, example 2: left side -0.1603 < 0, condition violated
+n = 2 scan (floating point): largest real part -7.80e-04 at S_1 = 0.70, gamma = 1e+04

@@ -17,7 +17,7 @@ Lesestand: [V] Volltext der einschlägigen Teile, [A] Abstract, [S] nur Suchausz
 | Inneres Gleichgewicht | **ja**, exakt in Brüchen |
 | Instabil | **ja**, genau zwei Eigenwerte mit positivem Realteil, 0,112124 ± 27,869296 i, Fehler unter 10⁻²⁴ |
 | Eindeutigkeit | **nicht berührt.** In diesem Beispiel ist das Gleichgewicht sogar eindeutig |
-| Schon bekannt? | Für Tudors Gruppenmodell **nichts gefunden**. Das Phänomen selbst ist seit 1991/92 bekannt, bei stetigem Alter (Abschnitt 6) |
+| Schon bekannt? | **Kein Beispiel und kein Beweis gefunden**, die globale Stabilität bei Altersgruppen gilt 2019 noch als offen. **Aber:** Hethcote schrieb 2000 ohne Beispiel, bei Altersgruppen könne das Gleichgewicht instabil sein. Bei stetigem Alter ist das seit 1991/92 bekannt (Abschnitt 6) |
 
 **Status:** Abschnitt 4 des Protokolls verlangt exakte Parameter und einen strengen Nachweis, bestätigt von zwei unabhängig geschriebenen Programmen.
 Mit `code/pr-282/tudor3_exact.py` (Routh-Schema, laut `pr-282.md`) und `code/tudor-1985/rigorous.py` (Eigenwertkreise) ist das nach meiner Prüfung erfüllt.
@@ -101,7 +101,7 @@ Es ist ein mathematisches Gegenbeispiel, keine Aussage über Masern.
 
 **Nicht widerlegt oder nicht entschieden:**
 - **Die Eindeutigkeit.** Aus dem Beispiel folgt dazu nichts.
-- **Die ganze Vermutung für n = 2.** Nicht untersucht.
+- **Zwei Gruppen.** Steckt nur die zweite an, ist das Gleichgewicht in der Rechnung stabil (Gleitkomma, auch Kuniya 2018). Sonst nicht untersucht.
 - **Tudors eigene Kontaktform aus Abschnitt IV** (λ_ij = b_i·a_j mit gekoppelten b und a). Das Beispiel hat sie nicht. Ob die Aussage dort gilt, ist offen.
 - **Realistische Kinderkrankheiten.** Bei seinen Masernwerten ist das Gleichgewicht in der Rechnung stabil.
 - **Tudors bewiesene Sätze.** Theorem 3.7 (S(A) < 0) und die Existenz in Theorem 3.8 widersprechen dem Beispiel nicht. Zur Lücke in Theorem 3.8, wenn eine Gruppe nie angesteckt wird, siehe `pr-282.md`.
@@ -109,39 +109,43 @@ Es ist ein mathematisches Gegenbeispiel, keine Aussage über Masern.
 
 ## 6. Literatur: schon widerlegt oder bekannt?
 
-**Ergebnis:** Eine Arbeit, die Tudors Vermutung nennt, beweist oder widerlegt, habe ich nicht gefunden, ebenso kein instabiles Beispiel in einem SIR-Modell mit **endlich vielen** Altersgruppen.
-**Das Phänomen ist bekannt**, bei stetigem Alter, seit 1991/92. Seitdem war zu erwarten, dass die Vermutung wenigstens bei sehr vielen schmalen Gruppen scheitert [E].
+**Ergebnis:**
+- **Kein Beispiel gefunden.** Keine Arbeit nennt Tudors Vermutung, beweist oder widerlegt sie. Auch ein konkretes instabiles SIR-Beispiel mit **endlich vielen** Altersgruppen habe ich nicht gefunden.
+- **Die Möglichkeit ist aber ausgesprochen.** Hethcote 2000, S. 637, schreibt über das Modell mit Altersgruppen, das Gleichgewicht könne bei ungewöhnlichen Raten instabil sein. Ohne Beispiel, ohne Beweis, ohne Bezug auf Tudors Vermutung.
+- **Das Phänomen ist bei stetigem Alter bekannt**, seit 1991/92.
 
 | Arbeit | Lesestand | Was sie sagt |
 |---|---|---|
-| **Andreasen 1992**, Tekster fra IMFUFA 233, Roskilde (Vorabfassung zu 1995) | **[V]**, S. 1–6 und 35–46, Rechenteil S. 37–42 nur überflogen | SIR, stetiges Alter, trennbare Kontakte. „If disease susceptibility decreases with age, the eigenvalues with large imaginary part may have positive real part and numerical simulations suggest that a stable limit cycle appears through a Hopf-bifurcation.“ Näherungsrechnung und Simulation, kein strenger Beweis. **Führt Tudor 1985 in der Literaturliste der ersten Arbeit**, die Vermutung nennt er auf den gelesenen Seiten nicht. S. 46: Bei zwei Altersklassen sei der entscheidende Term „too messy to allow for analysis“ |
-| Thieme 1991, 10.1007/978-3-642-45692-3_10 | nach Andreasen, S. 3 und 36 [V], und nach dem Referat im Neuheitsbericht, Abschnitt 3 | „high disease levels can lead to instability“, bei Ansteckungsfähigkeit, die auf eine Altersklasse gebündelt ist, und gleicher Empfänglichkeit in jedem Alter. **Das ist die Bauart unseres Beispiels**, dort bei stetigem Alter |
-| Hethcote 2000, SIAM Review 42, 599–653 | [S] | nennt Instabilität bei SIR mit Alter als bekannt. Behandelt auch Altersgruppen und zitiert Tudor |
-| **Zhou, Wang, Xiao, Li 2019**, 10.1016/j.mbs.2018.12.003 | [A], Einleitung [S] | SIR mit diskreten Altersgruppen. Global stabil bei R0 > 1 nur „under a sufficient condition“. Laut Auszug nennen sie die globale Stabilität bei Altersgruppen in Empfänglichen **und** Infizierten noch „an open problem“. Also kannten sie 2019 offenbar kein Gegenbeispiel [E]. **Die Bedingung selbst konnte ich nicht lesen** |
-| Kuniya 2011, 10.1016/j.nonrwa.2011.03.011 | [S] | dasselbe Verfahren wie Tudor (Alter in Gruppen), global stabil unter Zusatzannahmen. Kein Gegenbeispiel im Auszug |
-| Kuniya 2018, 10.3390/math6090147 | [S] | führt SIR mit Alter auf vier gewöhnliche Gleichungen zurück und prüft mit Routh-Hurwitz. Laut Auszug **stabil** bei realistischen Werten. Bemerkt, dass Bündelung auf eine Altersklasse destabilisieren kann. **Nächster Kandidat für eine Vorwegnahme, Volltext nicht erreichbar** |
-| Kuniya 2019, 10.1016/j.aml.2018.12.010; Kuniya, Inaba 2023, 10.3934/mbe.2023581 | [S] | Hopf-Verzweigung bei stetigem Alter, wenn die Ansteckungsfähigkeit auf ein Alter gebündelt ist |
+| **Hethcote 2000**, SIAM Review 42, 599–653 | **[V]**, S. 628–629, 634–637, 642–643 | Altersgruppen mit fester Übergangsrate wie bei Tudor, zusätzlich mit Latenzzeit (SEIR), trennbare Kontakte b_i·b̃_j. S. 637: Das Gleichgewicht „would usually be asymptotically stable in specific applications, but as for the continuous age model, **it could be unstable for unusual or asymmetric choices of b_i and b̃_i**“. Für SIR seien die Beweise „similar“. S. 629 zum stetigen Alter: instabil, wenn b fällt und b̃ konstant ist (Andreasen) oder „when b̃ is concentrated at a certain age while b(a) is constant“ (Thieme). **Letzteres ist die Bauart unseres Beispiels.** Tudor nennt er nur wegen der Schwelle (S. 642–643) |
+| **Zhou, Wang, Xiao, Li 2019**, 10.1016/j.mbs.2018.12.003 | **[V]**, S. 27–30 und Schluss | dasselbe Gruppenmodell, allgemeiner (Zustrom in jede Gruppe, auch Todesfälle durch die Krankheit). S. 27: „still an open problem“. S. 28: Bei stetigem Alter können Eindeutigkeit und Stabilität scheitern, ähnliche Untersuchungen für Gruppen „will be of interest“. Schluss: „still remains open“. **Ein Gegenbeispiel kannten sie also offenbar nicht.** Tudor zitieren sie nicht. Zu ihrem Satz siehe unten |
+| **Kuniya 2018**, 10.3390/math6090147 | **[V]**, Modell, Umformung, Diskussion | führt SIR mit Alter bei einer besonderen Ansteckungsfähigkeit auf vier gewöhnliche Gleichungen zurück. **Das ist genau Tudors Modell mit zwei Gruppen, von denen nur die zweite ansteckt** (`compare_literature.py`, exakt verglichen), was er nicht sagt. Ergebnis dort: numerisch stabil für R0 bis 50 und einen weiten Bereich von γ. Meine Rechnung in Gleitkomma stimmt damit überein. **Mit einer dritten Gruppe kippt es** |
+| Andreasen 1992, Tekster fra IMFUFA 233, Roskilde (Vorabfassung zu 1995) | **[V]**, S. 1–6 und 35–46, Rechenteil S. 37–42 nur überflogen | SIR, stetiges Alter, trennbare Kontakte. „If disease susceptibility decreases with age, the eigenvalues with large imaginary part may have positive real part and numerical simulations suggest that a stable limit cycle appears through a Hopf-bifurcation.“ Näherungsrechnung und Simulation, kein strenger Beweis. Tudor steht in der Literaturliste, die Vermutung erwähnt er auf den gelesenen Seiten nicht |
+| Thieme 1991, 10.1007/978-3-642-45692-3_10 | nach Hethcote, S. 629, und Andreasen, S. 36 [V] | instabil bei stetigem Alter, siehe oben |
+| Kuniya, Wang, Inaba 2016, 10.3934/dcdsb.2016109 | [V], Einleitung und Diskussion | nennt Instabilität bei stetigem Alter bekannt (Thieme, Andreasen, Cha u. a., Franceschetti u. a.). Verweist auf Tudor nur für das Verfahren mit Gruppen |
+| Kuniya 2011, 10.1016/j.nonrwa.2011.03.011 | [S], dazu Zhou u. a., S. 27 [V] | Altersgruppen, global stabil, wenn laut Zhou u. a. nur die Empfänglichen nach Alter getrennt sind |
+| Kuniya 2019, 10.1016/j.aml.2018.12.010; Kuniya, Inaba 2023, 10.3934/mbe.2023581 | [S] | Hopf-Verzweigung bei stetigem Alter und gebündelter Ansteckungsfähigkeit |
 
-**Einordnung [E]:** Unser Beispiel überträgt den bekannten Mechanismus (Ansteckung geht von den Älteren aus) auf Tudors Modell mit nur drei Gruppen und macht ihn dort streng.
-Als Aussage taugt: „Tudors Vermutung ist in dieser Allgemeinheit falsch, hier ist ein exaktes Beispiel mit drei Gruppen.“ Nicht taugt: „Wir haben entdeckt, dass Altersstruktur das Gleichgewicht destabilisieren kann.“
+**Zum Satz von Zhou u. a. 2019: Er sagt zu Tudors Vermutung nichts [E].** Theorem 5 verlangt für jede Gruppe k die Bedingung (16),
+d_k S_k* + α_k S_k* − α_{k−1} S_{k−1}* − (v_{k+1}/v_k) α_k S_k* ≥ 0. Für die letzte Gruppe ist α_n = 0, es bleibt d_n S_n* ≥ α_{n−1} S_{n−1}*.
+Bei Tudor kommt niemand von außen in Gruppe n. Im Gleichgewicht gilt dann d_n S_n* = α_{n−1} S_{n−1}* − (Ansteckungen in Gruppe n), und das ist kleiner, sobald sich dort jemand ansteckt.
+Die Bedingung ist bei Tudor also **nie** erfüllt, sie braucht Zustrom auch in die oberen Gruppen. Das Beispiel widerspricht dem Satz daher nicht, und die Einordnung „Teilantwort“ im Neuheitsbericht stimmt nicht.
+
+**Einordnung [E]:** Das Beispiel überträgt einen bekannten Mechanismus (nur die Älteren stecken an) auf Tudors Modell mit drei Gruppen und weist ihn dort streng nach.
+- Es taugt als Aussage: „Tudors Vermutung ist in dieser Allgemeinheit falsch, hier ist ein exaktes Beispiel mit drei Gruppen.“ Dazu gehört der Satz von Hethcote.
+- Es taugt nicht: „Wir haben entdeckt, dass Altersgruppen das Gleichgewicht instabil machen können.“
 
 **Gesucht:**
-- Alle 62 zitierenden Arbeiten zu Tudor in Semantic Scholar nach Titel, dazu die dort gespeicherten Zitatstellen (bei 25 Arbeiten vorhanden). Keine erwähnt die Vermutung oder Stabilität mit Infektion bei Tudor.
-- Zitierende Arbeiten zu Zhou u. a. 2019, Kuniya 2011, Thieme 1991 und Kuniya 2019 (SIAM) nach Titel. Kein Titel verspricht ein Gegenbeispiel mit Altersgruppen.
+- Alle 62 zitierenden Arbeiten zu Tudor in Semantic Scholar nach Titel, dazu die dort gespeicherten Zitatstellen (bei 25 Arbeiten vorhanden). Keine dieser Stellen erwähnt die Vermutung oder Stabilität mit Infektion bei Tudor.
+- Zitierende Arbeiten zu Zhou u. a. 2019, Kuniya 2011, Thieme 1991 und Kuniya 2019 (SIAM J. Appl. Math. 79, 321–340) nach Titel. Kein Titel verspricht ein Gegenbeispiel mit Altersgruppen.
 - Websuche, alphaXiv, PubMed zu Altersgruppen, Instabilität, Hopf-Verzweigung, Dauerwellen, Gegenbeispiel.
 
-**Nicht erreichbar:** Volltexte von Zhou u. a. 2019, Kuniya 2011 und 2018, Hethcote 2000, Hethcote und Levin 1989 („Periodicity in Epidemiological Models“, zitiert Tudor), Thieme 1991 und Cha 2000. Die meisten Seiten sind in dieser Umgebung
-gesperrt. MathSciNet und Google Scholar nicht durchsucht. „Nichts gefunden“ ist kein Beleg für Neuheit.
-
-**Links für den Browser** (laut Suche frei, von mir nicht geöffnet):
-- Zhou u. a. 2019: <https://sites.ualberta.ca/~myli/research/ps_files/discrete-age-MBS-2019.pdf>
-- Kuniya 2018: <https://www.mdpi.com/2227-7390/6/9/147>
-- Hethcote 2000: <https://www.maths.usyd.edu.au/u/marym/populations/hethcote.pdf> (Abschnitte 5 und 6)
+**Nicht erreichbar:** Kuniya 2011, Thieme 1991, Cha 2000 („Stability change of an epidemic model“) sowie Hethcote und Levin 1989 („Periodicity in Epidemiological Models“, zitiert Tudor).
+MathSciNet und Google Scholar nicht durchsucht. „Nichts gefunden“ ist kein Beleg für Neuheit.
 
 ## 7. Vorschläge für andere Dateien (nicht geändert)
 
-- `literatur/2026-12-25_alter-sirs-neuheit.md`, Abschnitt 5: „Status behauptet“ beim Tudor-Beispiel nach Entscheidung des Koordinators anpassen, mit Verweis hierher. Andreasen 1992 als gelesen aufnehmen.
-- In einem Eintrag gehört dazu: das zweite Beispiel (alle Werte positiv), der Hinweis auf Thieme und Andreasen, und dass Tudors Kontaktform aus Abschnitt IV nicht getroffen ist.
+- `literatur/2026-12-25_alter-sirs-neuheit.md`, Abschnitt 5: „Status behauptet“ beim Tudor-Beispiel nach Entscheidung des Koordinators anpassen, mit Verweis hierher. Hethcote 2000 (S. 637), Zhou u. a. 2019, Kuniya 2018 und Andreasen 1992 als gelesen aufnehmen. „Teilantwort“ bei Zhou u. a. streichen.
+- In einem Eintrag gehört dazu: das zweite Beispiel (alle Werte positiv), der Hinweis auf Hethcote, Thieme und Andreasen, und dass Tudors Kontaktform aus Abschnitt IV nicht getroffen ist.
 
 ## 8. Nachrechnen
 
@@ -149,3 +153,4 @@ Python 3.13 mit `numpy`, `mpmath`, `scipy`, `matplotlib`, für den zweiten Weg `
 
     python3 rigorous.py                         # Sekunden
     python3 simulate.py results/verlaeufe.png   # rund eine Minute
+    python3 compare_literature.py               # Sekunden
