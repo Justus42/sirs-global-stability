@@ -22,7 +22,7 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Abstract nach Gemini und Dot von Justus freigegeben (25.12.2026, mit „by the weaker inequalities“, 454 Wörter). Die Freigabe gilt nur für den Wortlaut, nicht für die Einreichung.
 - [x] Lesung der neuen Aussagen und Texte durch ChatGPT (Dot) am Stand eb08e5d, also mit dem Abstract vor den Änderungen nach Gemini (`pruefungen/gegenlesen-dot-netzsatz-2.md`). Kein Widerspruch, Befunde geprüft und eingearbeitet.
 - [x] Suche in fremden Lean-Repos am 25.12.2026, 08:53 Uhr (UTC), wiederholt (Literaturthread): kein weiterer Beweis gefunden, die genannten Repos sind unverändert. Lücken: Forks nur nach Zweignamen, von den atlas-lean-Forks nur drei Konten, keine Codesuche auf GitHub. Das Datum im Abstract stimmt.
-- [ ] Pull Requests 250, 252 und 255 sind auf `main`, die Texte verweisen darauf.
+- [x] Pull Requests 250, 252 und 255 sind auf `main`, die Texte verweisen darauf.
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
 - [x] Frühere Fassung von Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Für jede Änderung am Abstract gilt: nur mit neuer Freigabe.
 
