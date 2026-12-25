@@ -7,3 +7,7 @@ kernel accepts SIRS.AgeStructure.Balance
 kernel accepts SIRS.AgeStructure.Operator
 kernel accepts SIRS.AgeStructure.Equilibrium
 kernel accepts SIRS.AgeStructure.UniqueMain
+kernel accepts SIRS.AgeStructure.ConvergenceStatement
+kernel accepts SIRS.AgeStructure.Flow
+kernel accepts SIRS.AgeStructure.Solution
+kernel accepts SIRS.AgeStructure.ConvergenceMain

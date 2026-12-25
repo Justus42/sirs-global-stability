@@ -1,15 +1,16 @@
 module
 
-public import SIRS.AgeStructure.UniqueMain
+public import SIRS.AgeStructure.ConvergenceMain
 
 /-!
-Independent check of pull request 273. The statements `helper` and `plain` below use no definition of
+Independent check of pull request 273. The statements `helper`, `plain` and
+`plain_convergence` below use no definition of
 `SIRS/`, only Mathlib. Equilibria are written as integral equations, `R0` as an explicit double integral.
 -/
 
 @[expose] public section
 
-open Set MeasureTheory SIRS.AgeStructure
+open Set Filter Topology MeasureTheory SIRS.AgeStructure
 
 namespace Pruefer
 
@@ -239,29 +240,40 @@ theorem R0_eq (hV : (par ω B m μ γ δ β₁ β₂).Valid) (hS : (par ω B m �
     rw [hb s hs, Complex.ofReal_mul, Complex.ofReal_mul (β₁ s), ← f2]; ring
   exact (mul_left_cancel₀ hpos (Complex.ofReal_injective f5)).symm
 
-/-- **The statement of pull request 273 in plain terms.** -/
-theorem plain (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (hω : 0 < ω) (hB : 0 < B)
-    (mm : Measurable m) (mμ : Measurable μ) (mγ : Measurable γ) (mδ : Measurable δ)
-    (m1 : Measurable β₁) (m2 : Measurable β₂)
-    (bm : ∀ a ∈ Ioo 0 ω, 0 ≤ m a ∧ m a ≤ C) (bγ : ∀ a ∈ Ioo 0 ω, 0 ≤ γ a ∧ γ a ≤ C)
-    (bδ : ∀ a ∈ Ioo 0 ω, 0 ≤ δ a ∧ δ a ≤ C)
-    (b1 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₁ a ∧ β₁ a ≤ C) (b2 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₂ a ∧ β₂ a ≤ C)
-    -- death: certain before `ω`, not before any earlier age
-    (hμ : ∀ a ∈ Ioo 0 ω, 0 ≤ μ a) (iμ : ∀ a ∈ Ioo 0 ω, IntervalIntegrable μ volume 0 a)
-    (dμ : Filter.Tendsto (fun a => ∫ t in 0..a, μ t) (nhdsWithin ω (Iio ω)) Filter.atTop)
-    -- everybody has one child on average
-    (net : ∫ a in 0..ω, m a * N ω B μ a = B)
-    -- the oldest infect everybody
-    (old : ∃ d ∈ Ioo 0 ω, ∃ c > 0, ∀ a ∈ Ioo 0 ω, ∀ σ ∈ Ioo (ω - d) ω, c ≤ β₁ a * β₂ σ)
-    -- the susceptibility, `0` outside the ages, is continuous in the mean
-    (mean : ∀ ε > 0, ∃ h₀ > 0, ∀ h, |h| < h₀ →
-      ∫ a in 0..ω, |(Ioo 0 ω).indicator β₁ (a + h) - (Ioo 0 ω).indicator β₁ a| ≤ ε)
-    -- **recovery at most twice as fast as the loss of immunity**
-    (slow : ∀ a ∈ Ioo 0 ω, γ a ≤ 2 * δ a) :
-    (R0 ω B μ γ β₁ β₂ ≤ 1 → ∀ S I R, Equi ω B m μ γ δ β₁ β₂ S I R → ∀ a ∈ Icc 0 ω, I a = 0) ∧
-    (1 < R0 ω B μ γ β₁ β₂ → ∃ S I R, (Equi ω B m μ γ δ β₁ β₂ S I R ∧ ∃ a ∈ Icc 0 ω, I a ≠ 0) ∧
-      ∀ S' I' R', Equi ω B m μ γ δ β₁ β₂ S' I' R' → (∃ a ∈ Icc 0 ω, I' a ≠ 0) →
-        ∀ a ∈ Icc 0 ω, S' a = S a ∧ I' a = I a ∧ R' a = R a) := by
+/-- The assumptions in plain terms. -/
+structure Assumptions (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) : Prop where
+  hω : 0 < ω
+  hB : 0 < B
+  mm : Measurable m
+  mμ : Measurable μ
+  mγ : Measurable γ
+  mδ : Measurable δ
+  m1 : Measurable β₁
+  m2 : Measurable β₂
+  bm : ∀ a ∈ Ioo 0 ω, 0 ≤ m a ∧ m a ≤ C
+  bγ : ∀ a ∈ Ioo 0 ω, 0 ≤ γ a ∧ γ a ≤ C
+  bδ : ∀ a ∈ Ioo 0 ω, 0 ≤ δ a ∧ δ a ≤ C
+  b1 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₁ a ∧ β₁ a ≤ C
+  b2 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₂ a ∧ β₂ a ≤ C
+  /-- Death is certain before `ω`, and not before any earlier age. -/
+  hμ : ∀ a ∈ Ioo 0 ω, 0 ≤ μ a
+  iμ : ∀ a ∈ Ioo 0 ω, IntervalIntegrable μ volume 0 a
+  dμ : Tendsto (fun a => ∫ t in 0..a, μ t) (nhdsWithin ω (Iio ω)) atTop
+  /-- Everybody has one child on average. -/
+  net : ∫ a in 0..ω, m a * N ω B μ a = B
+  /-- The oldest infect everybody. -/
+  old : ∃ d ∈ Ioo 0 ω, ∃ c > 0, ∀ a ∈ Ioo 0 ω, ∀ σ ∈ Ioo (ω - d) ω, c ≤ β₁ a * β₂ σ
+  /-- The susceptibility, `0` outside the ages, is continuous in the mean. -/
+  mean : ∀ ε > 0, ∃ h₀ > 0, ∀ h, |h| < h₀ →
+    ∫ a in 0..ω, |(Ioo 0 ω).indicator β₁ (a + h) - (Ioo 0 ω).indicator β₁ a| ≤ ε
+  /-- **Recovery is at most twice as fast as the loss of immunity.** -/
+  slow : ∀ a ∈ Ioo 0 ω, γ a ≤ 2 * δ a
+
+/-- They are the assumptions of the artefact. -/
+theorem Assumptions.all {ω B C : ℝ} {m μ γ δ β₁ β₂ : ℝ → ℝ} (A : Assumptions ω B C m μ γ δ β₁ β₂) :
+    (par ω B m μ γ δ β₁ β₂).Valid ∧ (par ω B m μ γ δ β₁ β₂).Separable ∧
+      (par ω B m μ γ δ β₁ β₂).SlowRecovery := by
+  obtain ⟨hω, hB, mm, mμ, mγ, mδ, m1, m2, bm, bγ, bδ, b1, b2, hμ, iμ, dμ, net, old, mean, slow⟩ := A
   set P := par ω B m μ γ δ β₁ β₂ with hP
   have hC0 : 0 ≤ C := (bm (ω / 2) ⟨by linarith, by linarith⟩).1.trans (bm (ω / 2) ⟨by linarith, by linarith⟩).2
   have hS : P.Separable := ⟨β₁, β₂, m1, m2, ⟨C, fun a ha => ⟨b1 a ha, b2 a ha⟩⟩, fun _ _ _ _ => rfl⟩
@@ -317,6 +329,19 @@ theorem plain (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (hω : 0 < �
             rw [Params.βext, ite_eq_right (show ¬(x ∈ Ioo 0 P.ω ∧ σ ∈ Ioo 0 P.ω) from fun q => hσ q.2)]
           simp only [e, sub_self, abs_zero, intervalIntegral.integral_zero]; exact hε.le }
   have hL : P.SlowRecovery := (ae_restrict_iff' measurableSet_Ioo).2 (ae_of_all _ slow)
+  exact ⟨hV, hS, hL⟩
+
+/-- **The first statement of pull request 273 in plain terms.** -/
+theorem plain (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (A : Assumptions ω B C m μ γ δ β₁ β₂) :
+    (R0 ω B μ γ β₁ β₂ ≤ 1 → ∀ S I R, Equi ω B m μ γ δ β₁ β₂ S I R → ∀ a ∈ Icc 0 ω, I a = 0) ∧
+    (1 < R0 ω B μ γ β₁ β₂ → ∃ S I R, (Equi ω B m μ γ δ β₁ β₂ S I R ∧ ∃ a ∈ Icc 0 ω, I a ≠ 0) ∧
+      ∀ S' I' R', Equi ω B m μ γ δ β₁ β₂ S' I' R' → (∃ a ∈ Icc 0 ω, I' a ≠ 0) →
+        ∀ a ∈ Icc 0 ω, S' a = S a ∧ I' a = I a ∧ R' a = R a) := by
+  obtain ⟨hV, hS, hL⟩ := A.all
+  have hω := A.hω
+  have m1 := A.m1
+  have b1 := A.b1
+  set P := par ω B m μ γ δ β₁ β₂ with hP
   obtain ⟨r, hr, a1, a2⟩ := unique_equilibrium P hV hS hL
   rw [R0_eq hV hS hr] at a1 a2
   have iff := equi_iff hV m1 b1
@@ -340,9 +365,132 @@ theorem plain (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (hω : 0 < �
     obtain ⟨u1, u2, u3⟩ := U S' I' R' (inner E' h')
     exact ⟨u1 ha, u2 ha, u3 ha⟩
 
+/-! ### Solutions that depend on time -/
+
+/-- A solution, as integral equations along the life of the people born at time `c`, who have age `x` at time
+`c + x`. The force of infection at time `t` and age `x` is `β₁ x * ∫ β₂ σ * I t σ dσ`. -/
+structure Sol (ω B : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (S I R : ℝ → ℝ → ℝ) : Prop where
+  meas : ∀ t > 0, AEMeasurable (S t) (volume.restrict (Ioo 0 ω)) ∧
+    AEMeasurable (I t) (volume.restrict (Ioo 0 ω)) ∧ AEMeasurable (R t) (volume.restrict (Ioo 0 ω))
+  cont : ∀ t > 0, ω ≤ t → ContinuousOn (S t) (Icc 0 ω) ∧ ContinuousOn (I t) (Icc 0 ω) ∧
+    ContinuousOn (R t) (Icc 0 ω)
+  nonneg : ∀ t > 0, ∀ a ∈ Icc 0 ω, 0 ≤ S t a ∧ 0 ≤ I t a ∧ 0 ≤ R t a
+  total : ∀ t > 0, ∀ a ∈ Icc 0 ω, S t a + I t a + R t a = N ω B μ a
+  births : ∀ t > 0, S t 0 = ∫ a in 0..ω, m a * (S t a + I t a + R t a)
+  newborn : ∀ t > 0, I t 0 = 0 ∧ R t 0 = 0
+  eqS : ∀ c a b, 0 ≤ a → a ≤ b → b < ω → 0 < c + a →
+    IntervalIntegrable (fun x => δ x * R (c + x) x - μ x * S (c + x) x
+      - β₁ x * (∫ σ in 0..ω, β₂ σ * I (c + x) σ) * S (c + x) x) volume a b ∧
+    S (c + b) b = S (c + a) a + ∫ x in a..b, (δ x * R (c + x) x - μ x * S (c + x) x
+      - β₁ x * (∫ σ in 0..ω, β₂ σ * I (c + x) σ) * S (c + x) x)
+  eqI : ∀ c a b, 0 ≤ a → a ≤ b → b < ω → 0 < c + a →
+    IntervalIntegrable (fun x => β₁ x * (∫ σ in 0..ω, β₂ σ * I (c + x) σ) * S (c + x) x
+      - μ x * I (c + x) x - γ x * I (c + x) x) volume a b ∧
+    I (c + b) b = I (c + a) a + ∫ x in a..b, (β₁ x * (∫ σ in 0..ω, β₂ σ * I (c + x) σ) * S (c + x) x
+      - μ x * I (c + x) x - γ x * I (c + x) x)
+  eqR : ∀ c a b, 0 ≤ a → a ≤ b → b < ω → 0 < c + a →
+    IntervalIntegrable (fun x => γ x * I (c + x) x - μ x * R (c + x) x - δ x * R (c + x) x) volume a b ∧
+    R (c + b) b = R (c + a) a + ∫ x in a..b, (γ x * I (c + x) x - μ x * R (c + x) x - δ x * R (c + x) x)
+
+/-- An integral equation between any two ages gives the derivative. -/
+theorem aederiv_of_integral {f f' : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hi : IntervalIntegrable f' volume a b)
+    (h : ∀ y ∈ Icc a b, f y = f a + ∫ x in a..y, f' x) : AEDeriv f f' a b :=
+  (((AEDeriv.const (f a) a b).add (AEDeriv.integral hi hab)).congr_fun hab
+    fun y hy => (h y hy).symm).congr_deriv fun t => by ring
+
+/-- Both notions of a solution agree. No assumption on the rates is needed. -/
+theorem sol_iff (S I R : ℝ → ℝ → ℝ) :
+    Sol ω B m μ γ δ β₁ β₂ S I R ↔ (par ω B m μ γ δ β₁ β₂).IsSolutionAE S I R := by
+  constructor
+  · intro h
+    have D := fun (c a b : ℝ) (h0 : 0 ≤ a) (hab : a ≤ b) (hb : b < ω) (hc : 0 < c + a) =>
+      And.intro (aederiv_of_integral (f := fun x => S (c + x) x) hab (h.eqS c a b h0 hab hb hc).1
+        fun y hy => (h.eqS c a y h0 hy.1 (hy.2.trans_lt hb) hc).2)
+      (And.intro (aederiv_of_integral (f := fun x => I (c + x) x) hab (h.eqI c a b h0 hab hb hc).1
+        fun y hy => (h.eqI c a y h0 hy.1 (hy.2.trans_lt hb) hc).2)
+      (aederiv_of_integral (f := fun x => R (c + x) x) hab (h.eqR c a b h0 hab hb hc).1
+        fun y hy => (h.eqR c a y h0 hy.1 (hy.2.trans_lt hb) hc).2))
+    refine ⟨h.meas, h.cont, fun c a b h0 hab hb hc => ⟨(D c a b h0 hab hb hc).1.1,
+      (D c a b h0 hab hb hc).2.1.1, (D c a b h0 hab hb hc).2.2.1⟩, h.nonneg,
+      fun t ht a ha => (h.total t ht a ha).trans (N_eq a).symm, h.births, h.newborn, fun c => ?_⟩
+    -- almost everywhere between any two rational ages
+    have hq : ∀ p q : ℚ, ∀ᵐ t, 0 ≤ (p : ℝ) → (q : ℝ) < ω → 0 < c + p → t ∈ Ioo (p : ℝ) q →
+        HasDerivAt (fun x => S (c + x) x) (δ t * R (c + t) t - μ t * S (c + t) t
+          - β₁ t * (∫ σ in 0..ω, β₂ σ * I (c + t) σ) * S (c + t) t) t ∧
+        HasDerivAt (fun x => I (c + x) x) (β₁ t * (∫ σ in 0..ω, β₂ σ * I (c + t) σ) * S (c + t) t
+          - μ t * I (c + t) t - γ t * I (c + t) t) t ∧
+        HasDerivAt (fun x => R (c + x) x) (γ t * I (c + t) t - μ t * R (c + t) t - δ t * R (c + t) t) t := by
+      intro p q
+      by_cases hh : 0 ≤ (p : ℝ) ∧ (p : ℝ) ≤ q ∧ (q : ℝ) < ω ∧ 0 < c + p
+      · obtain ⟨d1, d2, d3⟩ := D c p q hh.1 hh.2.1 hh.2.2.1 hh.2.2.2
+        filter_upwards [d1.2, d2.2, d3.2] with t e1 e2 e3 _ _ _ ht using ⟨e1 ht, e2 ht, e3 ht⟩
+      · exact ae_of_all _ fun t k1 k2 k3 ht => absurd ⟨k1, (ht.1.trans ht.2).le, k2, k3⟩ hh
+    change ∀ᵐ a ∂volume.restrict (Ioo 0 ω), _
+    rw [ae_restrict_iff' measurableSet_Ioo]
+    filter_upwards [ae_all_iff.2 fun p => ae_all_iff.2 (hq p)] with t ht h1 h2
+    obtain ⟨p, p1, p2⟩ := exists_rat_btwn (max_lt h1.1 (by linarith : -c < t))
+    obtain ⟨q, q1, q2⟩ := exists_rat_btwn h1.2
+    have p3 := (le_max_left _ _).trans_lt p1
+    have p4 := (le_max_right _ _).trans_lt p1
+    obtain ⟨e1, e2, e3⟩ := ht p q p3.le q2 (by linarith) ⟨p2, q1⟩
+    simp only [force_eq]
+    exact ⟨e1.congr_deriv (by simp only [par]; ring), e2.congr_deriv (by simp only [par]; ring),
+      e3.congr_deriv (by simp only [par]; ring)⟩
+  · intro h
+    have key : ∀ {f f' : ℝ → ℝ} {a b : ℝ}, a ≤ b → AEDeriv f f' a b →
+        IntervalIntegrable f' volume a b ∧ f b = f a + ∫ x in a..b, f' x := fun hab d =>
+      ⟨d.intervalIntegrable hab, by rw [d.integral_eq hab]; ring⟩
+    have eq := fun c => (ae_restrict_iff' measurableSet_Ioo).1 (h.equations c)
+    simp only [force_eq] at eq
+    have sub : ∀ {a b t : ℝ}, 0 ≤ a → b < ω → t ∈ Ioo a b → t ∈ Ioo 0 (par ω B m μ γ δ β₁ β₂).ω :=
+      fun h0 hb ht => ⟨h0.trans_lt ht.1, ht.2.trans hb⟩
+    refine ⟨h.measurable, h.continuous, h.nonneg, fun t ht a ha => (h.total t ht a ha).trans (N_eq a),
+      h.births, h.newborn, fun c a b h0 hab hb hc => ?_, fun c a b h0 hab hb hc => ?_,
+      fun c a b h0 hab hb hc => ?_⟩
+    · exact key (f := fun x => S (c + x) x) hab ⟨(h.absolutelyContinuous c a b h0 hab hb hc).1,
+        (eq c).mono fun t e ht => (e (sub h0 hb ht) (by linarith [ht.1])).1.congr_deriv
+          (by simp only [par]; ring)⟩
+    · exact key (f := fun x => I (c + x) x) hab ⟨(h.absolutelyContinuous c a b h0 hab hb hc).2.1,
+        (eq c).mono fun t e ht => (e (sub h0 hb ht) (by linarith [ht.1])).2.1.congr_deriv
+          (by simp only [par]; ring)⟩
+    · exact key (f := fun x => R (c + x) x) hab ⟨(h.absolutelyContinuous c a b h0 hab hb hc).2.2,
+        (eq c).mono fun t e ht => (e (sub h0 hb ht) (by linarith [ht.1])).2.2.congr_deriv
+          (by simp only [par]; ring)⟩
+
+/-- **The second statement of pull request 273 in plain terms.** For `1 < R0` there is an equilibrium with
+infection, and whatever equilibrium with infection and whatever solution with infected people at some time
+are given: from some time on `S`, `I`, `R` differ from the equilibrium by at most `ε` at every age. -/
+theorem plain_convergence (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (A : Assumptions ω B C m μ γ δ β₁ β₂)
+    (hR : 1 < R0 ω B μ γ β₁ β₂) :
+    (∃ S' I' R', Equi ω B m μ γ δ β₁ β₂ S' I' R' ∧ ∃ a ∈ Icc 0 ω, I' a ≠ 0) ∧
+    ∀ S' I' R' : ℝ → ℝ, Equi ω B m μ γ δ β₁ β₂ S' I' R' → (∃ a ∈ Icc 0 ω, I' a ≠ 0) →
+      ∀ S I R : ℝ → ℝ → ℝ, Sol ω B m μ γ δ β₁ β₂ S I R → (∃ t > 0, 0 < ∫ a in 0..ω, I t a) →
+        ∀ ε > 0, ∃ T, ∀ t ≥ T, ∀ a ∈ Icc 0 ω,
+          |S t a - S' a| < ε ∧ |I t a - I' a| < ε ∧ |R t a - R' a| < ε := by
+  obtain ⟨hV, hS, hL⟩ := A.all
+  obtain ⟨S₀, I₀, R₀, ⟨E₀, h₀⟩, U⟩ := (plain ω B C m μ γ δ β₁ β₂ A).2 hR
+  refine ⟨⟨S₀, I₀, R₀, E₀, h₀⟩, fun S' I' R' E' h' S I R E hI ε hε => ?_⟩
+  obtain ⟨r, hr, -⟩ := unique_equilibrium _ hV hS hL
+  obtain ⟨S₁, I₁, R₁, E₁, conv⟩ := convergence _ hV hS hL ⟨r, hr, by rwa [R0_eq hV hS hr]⟩
+  obtain ⟨c1, c2, c3⟩ := conv S I R ((sol_iff S I R).1 E) hI
+  obtain ⟨a₁, ha₁, hp⟩ := E₁.2
+  have u1 := U S₁ I₁ R₁ ((equi_iff hV A.m1 A.b1 S₁ I₁ R₁).2 E₁.1) ⟨a₁, Ioo_subset_Icc_self ha₁, hp.ne'⟩
+  have u2 := U S' I' R' E' h'
+  obtain ⟨T, hT⟩ := eventually_atTop.1 (((Metric.tendstoUniformlyOn_iff.1 c1 ε hε).and
+    (Metric.tendstoUniformlyOn_iff.1 c2 ε hε)).and (Metric.tendstoUniformlyOn_iff.1 c3 ε hε))
+  refine ⟨T, fun t ht a ha => ?_⟩
+  obtain ⟨⟨k1, k2⟩, k3⟩ := hT t ht
+  obtain ⟨v1, v2, v3⟩ := u1 a ha
+  obtain ⟨w1, w2, w3⟩ := u2 a ha
+  rw [w1, w2, w3, ← v1, ← v2, ← v3, ← Real.dist_eq, ← Real.dist_eq, ← Real.dist_eq, dist_comm, dist_comm (I t a),
+    dist_comm (R t a)]
+  exact ⟨k1 a ha, k2 a ha, k3 a ha⟩
+
 end Pruefer
 
 #print axioms Pruefer.helper
 #print axioms Pruefer.equi_iff
 #print axioms Pruefer.R0_eq
 #print axioms Pruefer.plain
+#print axioms Pruefer.sol_iff
+#print axioms Pruefer.plain_convergence

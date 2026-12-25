@@ -9,3 +9,7 @@
 'SIRS.AgeStructure.exists_sys' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SIRS.AgeStructure.Sys.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SIRS.AgeStructure.Sys.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.convergence_without_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.convergence_without_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer.convergence_without_infection' depends on axioms: [propext, Classical.choice, Quot.sound]
