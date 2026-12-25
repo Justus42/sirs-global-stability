@@ -1,0 +1,14 @@
+13 systems stable at T = 3000. Columns: Q(M), first T (infectious periods) with a zero on the right, w0 M, Re z * M found, predicted
+   4 0.03292668390688555 10000.0 129.09795315111774 [0.047] [0.421] 
+   12 0.00826181572125273 None 3585.4107968115513 Q(M) < 0.005: not followed, or none found
+   13 0.0006776508571710843 None 326.0813968878983 Q(M) < 0.005: not followed, or none found
+   15 0.0034940433742127576 None 213.10402089581 Q(M) < 0.005: not followed, or none found
+   17 1.0309858983175984e-06 None 694.0988088981089 Q(M) < 0.005: not followed, or none found
+   21 2.0572397483430002e-23 None 905.0357846239867 Q(M) < 0.005: not followed, or none found
+   26 0.0015293014076110945 None 562.6704328698278 Q(M) < 0.005: not followed, or none found
+   29 1.865146993751524e-12 None 707.46231652289 Q(M) < 0.005: not followed, or none found
+   31 7.044440554520107e-09 None 547.599141026077 Q(M) < 0.005: not followed, or none found
+   33 2.770539778698723e-07 None 461.76186606077187 Q(M) < 0.005: not followed, or none found
+   34 0.022284501840943577 31622.776601683792 651.9594376002051 [0.067 0.062] [0.538 0.259] 
+   35 0.00039686767895751854 None 323.90258758985993 Q(M) < 0.005: not followed, or none found
+   37 3.613782445391048e-05 None 306.5983999479631 Q(M) < 0.005: not followed, or none found

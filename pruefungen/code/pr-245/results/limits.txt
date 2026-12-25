@@ -1,0 +1,34 @@
+A. Theorem 2 without 'loss rate does not fall': all-or-nothing, equal doses, fixed against random intervals. Closed form, 40 digits
+  fixed intervals have MORE infected in 56 of 80 cases; columns: excess, R0, w, t1, t2, D*T, infected % fixed / random, intervals
+    0.65531 2 0.7 2 260 1 2.0669 1.2486 47.444 78.409
+    0.61502 3 0.7 2 260 1 3.3648 2.0834 44.576 77.746
+    0.35543 5 0.7 2 260 1 3.739 2.7585 50.854 77.21
+    0.348 2 0.7 2 260 0.3 1.1242 0.83396 132.48 262.46
+    0.305 5 0.5 4 104 1 2.8256 2.1652 33.997 52.831
+    0.27803 3 0.5 1 52 1 4.1181 3.2222 17.489 25.646
+  smallest R0 with an excess: 2
+B. Theorem 1 without Gamma: half of the people protected for t, half for 19t/3 (each +-3 %), random intervals
+  t=10 R0=1.5 mean interval 300: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 0.646 %, zeros right 0
+  t=10 R0=1.5 mean interval 2000: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 0.849 %, zeros right 2
+  t=10 R0=3 mean interval 300: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 1.616 %, zeros right 0
+  t=10 R0=3 mean interval 2000: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 1.746 %, zeros right 0
+  t=10 R0=6 mean interval 300: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 2.101 %, zeros right 2
+  t=10 R0=6 mean interval 2000: spread of protection 0.728, (B) at 3pi/2t: -0.73, infected 2.195 %, zeros right 2
+  t=25 R0=1.5 mean interval 750: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.262 %, zeros right 0
+  t=25 R0=1.5 mean interval 5000: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.345 %, zeros right 0
+  t=25 R0=3 mean interval 750: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.657 %, zeros right 2
+  t=25 R0=3 mean interval 5000: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.710 %, zeros right 2
+  t=25 R0=6 mean interval 750: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.854 %, zeros right 2
+  t=25 R0=6 mean interval 5000: spread of protection 0.728, (B) at 3pi/2t: -3.32, infected 0.892 %, zeros right 4
+  t=50 R0=1.5 mean interval 1500: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.132 %, zeros right 2
+  t=50 R0=1.5 mean interval 10000: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.173 %, zeros right 4
+  t=50 R0=3 mean interval 1500: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.330 %, zeros right 2
+  t=50 R0=3 mean interval 10000: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.357 %, zeros right 2
+  t=50 R0=6 mean interval 1500: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.429 %, zeros right 2
+  t=50 R0=6 mean interval 10000: spread of protection 0.728, (B) at 3pi/2t: -7.65, infected 0.449 %, zeros right 4
+  t=100 R0=1.5 mean interval 3000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.066 %, zeros right 2
+  t=100 R0=1.5 mean interval 20000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.087 %, zeros right 2
+  t=100 R0=3 mean interval 3000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.165 %, zeros right 2
+  t=100 R0=3 mean interval 20000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.179 %, zeros right 2
+  t=100 R0=6 mean interval 3000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.215 %, zeros right 2
+  t=100 R0=6 mean interval 20000: spread of protection 0.728, (B) at 3pi/2t: -16.29, infected 0.225 %, zeros right 2

@@ -1,0 +1,2 @@
+(B) holds: 204 equilibria, unstable 0, count not a clear integer >= 0: 0, smallest |H| on the axis 0.00047
+(B) fails (control): 41 equilibria, unstable 0, count not a clear integer >= 0: 0, smallest |H| on the axis 0.0013
