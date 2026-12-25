@@ -1,0 +1,3 @@
+(a) one city, any force F: difference = 0
+(b) two cities, mixed inflow: difference = 0
+control, inflow term without H(rho): True

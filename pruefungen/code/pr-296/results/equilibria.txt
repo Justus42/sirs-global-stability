@@ -1,0 +1,4 @@
+60 networks, 155 equilibria e^T, networks by number of equilibria {1: 13, 2: 13, 3: 20, 4: 14}
+  every e^T solves the equations up to 8e-16 and has y > 0 exactly on T
+  equilibria found by Newton that are not on the list: 0; on the list but not hit by Newton: 0; sign of the leading eigenvalue against point 4: 0 wrong
+largest excursion from e^(T_max) for pushes 1e-2, 1e-4, 1e-6, 1e-8, parts with R0 = 1 included, 25 networks: 7.8e-01 1.9e-01 2.1e-02 2.1e-03
