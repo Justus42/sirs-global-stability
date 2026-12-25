@@ -16,9 +16,13 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Die vier geänderten Stellen im Abstract (Zeitraum, vier Beweise, Zusatz zu Ross-Macdonald, „we do not prove“ statt „open“) von Justus freigegeben (24.12.2026, Stand e6ac501).
 - [x] Gegenbeispiel für Impfung nach der Geburt mit zusätzlich sterbenden Immunen (`verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, 7b und 7c, Pull Request 219) im Abstract, in den Texten und im Kommentar der Challenge genannt, ebenso der Satz zu Lean im letzten Absatz angepasst. Von einer anderen Sitzung gelesen, von Justus freigegeben (24.12.2026, Stand e0fdb1d vor dem Umsetzen auf `main`).
 - [x] Gegenbeispiel als vierter Satz aufgenommen (`not_every_solution_converges`, Grundlage `lean/SIRS/FatalNetwork/Counterexample/`, Pull Request 232, geprüft in 234). Ersetzt den Hinweis auf den informellen Beweis. Von einer anderen Sitzung gelesen, Wortlaut von Justus freigegeben (24.12.2026, Stand 6db7b54).
-- [ ] Bedingung an die zusätzlichen Todesfälle der Immunen gelockert (mR ≤ mA und mR ≤ mI statt mR = 0), Abstract auf höchstens 450 Wörter gekürzt. Lean-Beweis, Lesung und Freigabe durch Justus stehen aus. Rückfall: Commit dbb9965.
+- [x] Bedingung an die zusätzlichen Todesfälle der Immunen gelockert (mR ≤ mA und mR ≤ mI statt mR = 0), Abstract auf 449 Wörter gekürzt, vierter Satz um 0 < δI und δA = δI ergänzt. Beweis: Pull Request 252, geprüft in 255 (`pruefungen/pr-252.md`). Eintrag und Texte von einer anderen Sitzung gelesen (Teil 12 des Leseberichts). Rückfall: Commit dbb9965.
+- [x] Wortlaut des neuen Abstracts von Justus freigegeben (25.12.2026, Stand eb08e5d).
+- [ ] Lesung der neuen Aussagen und Texte durch ChatGPT (Dot) am Stand eb08e5d.
+- [ ] Suche in fremden Lean-Repos unmittelbar vor der Einreichung wiederholen, Datum im Abstract und im EXPLAINER danach festlegen.
+- [ ] Pull Requests 250, 252 und 255 sind auf `main`, die Texte verweisen darauf.
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
-- [x] Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Danach keine Änderung mehr ohne neue Freigabe.
+- [x] Frühere Fassung von Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Für jede Änderung am Abstract gilt: nur mit neuer Freigabe.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 
