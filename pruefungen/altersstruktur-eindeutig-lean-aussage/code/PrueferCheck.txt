@@ -1,0 +1,23 @@
+ℹ [18461/18462] Built SIRS.AgeStructure.PrueferCheck (7.2s)
+info: SIRS/AgeStructure/PrueferCheck.lean:196:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.example_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:197:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.claimSlow_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:198:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.rates_not_slow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:199:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.slow_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:200:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.integral_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:201:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.force_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SIRS/AgeStructure/PrueferCheck.lean:202:0: '_private.SIRS.AgeStructure.PrueferCheck.0.SIRS.AgeStructure.PrueferCheck.births_auto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (18462 jobs).

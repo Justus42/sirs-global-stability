@@ -1,0 +1,11 @@
+gamma/delta = 10  kleinstes D/i = -0.139419
+gamma/delta = 4  kleinstes D/i = -0.014222
+gamma/delta = 2  kleinstes D/i = 0.000000
+gamma/delta = 1  kleinstes D/i = 0.000000
+R0(slowRates) = 10.000026579263015  Netto-Reproduktion = 1.0
+rates (Kontrolle, 3 erwartet) Nullstellen von Phi(J)=1 bei J ~ [0.00127665 0.00537634 0.62497682]  Phi faellt ueberall: False
+slowRates Nullstellen von Phi(J)=1 bei J ~ [29.99056561]  Phi faellt ueberall: True
+
+real	0m10.964s
+user	0m10.809s
+sys	0m0.080s
