@@ -1,0 +1,1 @@
+after introduction, 4 years: smallest singular value (columns normalised) at best season 5.15e-02 (t=0.172), median over seasons 7.8e-03; change under a 1e-9 perturbation 2e-11

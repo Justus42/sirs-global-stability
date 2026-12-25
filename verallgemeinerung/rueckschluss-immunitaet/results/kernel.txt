@@ -1,0 +1,4 @@
+3 years, monotone curves: true mean 0.959 y, median 0.71 y; possible mean 0.913..1.031 y (medians there 0.69, 0.81); beta non-periodicity 2e-13, 1e-13
+3 years, convex curves: true mean 0.959 y, median 0.71 y; possible mean 0.955..0.966 y (medians there 0.69, 0.71); beta non-periodicity 1e-13, 3e-14
+6 years, monotone curves: true mean 1.007 y, median 0.71 y; possible mean 1.005..1.009 y (medians there 0.69, 0.71); beta non-periodicity 2e-14, 1e-13
+6 years, convex curves: true mean 1.007 y, median 0.71 y; possible mean 1.007..1.007 y (medians there 0.71, 0.71); beta non-periodicity 6e-14, 3e-13

@@ -1,0 +1,8 @@
+outbreak, no noise, true Erlang-1 mean 1 y: exponential fit gives 1.00 y (leftover sd 0.0000), with free reporting 1.00 y, c=1.00 (leftover sd 0.0000)
+outbreak, no noise, true Erlang-2 mean 1 y: exponential fit gives 1.11 y (leftover sd 0.0802), with free reporting 1.57 y, c=0.84 (leftover sd 0.0678)
+outbreak, no noise, true Erlang-3 mean 1 y: exponential fit gives 1.10 y (leftover sd 0.1768), with free reporting 3.01 y, c=0.57 (leftover sd 0.1313)
+outbreak, no noise, true Erlang-10 mean 1 y: exponential fit gives 1.38 y (leftover sd 0.4495), with free reporting 62.79 y, c=0.05 (leftover sd 0.3410)
+endemic, no noise, true Erlang-1 mean 1 y: exponential fit gives 0.99 y (leftover sd 0.0000), with free reporting 1.03 y, c=0.10 (leftover sd 0.0000)
+endemic, no noise, true Erlang-2 mean 1 y: exponential fit gives 1.06 y (leftover sd 0.0012), with free reporting 2.26 y, c=0.64 (leftover sd 0.0008)
+endemic, no noise, true Erlang-3 mean 1 y: exponential fit gives 1.09 y (leftover sd 0.1113), with free reporting 5.75 y, c=0.33 (leftover sd 0.0616)
+endemic, no noise, true Erlang-10 mean 1 y: exponential fit gives 1.30 y (leftover sd 0.4508), with free reporting 65.16 y, c=0.05 (leftover sd 0.3762)
