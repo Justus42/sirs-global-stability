@@ -1,0 +1,52 @@
+ratio 100, varying bgwh, 7 stages, seed 0: best R = 0.4665, elasticity = 0.2326
+ratio 60, varying bgwh, 7 stages, seed 0: best R = 0.2046, elasticity = 0.1156
+ratio 45, varying bgwh, 7 stages, seed 0: best R = 0.05109, elasticity = 0.03049
+ratio 42, varying bgwh, 7 stages, seed 0: best R = 0.01399, elasticity = 0.008446
+ratio 41, varying bgwh, 7 stages, seed 0: best R = 0.001026, elasticity = 0.0006218
+ratio 40, varying bgwh, 7 stages, seed 0: best R = -0.01226, elasticity = -0.007458
+ratio 38, varying bgwh, 7 stages, seed 0: best R = -0.03676, elasticity = -0.03676
+    len [0.     0.3816 0.618  0.     0.     0.     0.0003]
+    force [ 1011.7248 37958.3188 37984.0069  1001.0724  1082.3175  3850.7839  1002.0459]
+    g [6.4921e+07 2.4670e+09 6.6087e+07 6.5303e+07 1.7475e+09 6.5317e+07 6.4957e+07]
+    w [0. 0. 0. 0. 0. 0. 0.]
+    h [38.      1.     22.5573 36.4967  2.3581 36.9113 37.9767]
+ratio 60, varying bgwh, 14 stages, seed 2: best R = 0.2056, elasticity = 0.1163
+ratio 42, varying bgwh, 14 stages, seed 2: best R = 0.01565, elasticity = 0.009443
+ratio 41, varying bgwh, 14 stages, seed 2: best R = 0.002705, elasticity = 0.001638
+ratio 40, varying bgwh, 14 stages, seed 2: best R = -0.01056, elasticity = -0.006419
+ratio 36, varying bgwh, 14 stages, seed 2: best R = -0.03878, elasticity = -0.03878
+    len [0.     0.     0.0013 0.     0.     0.     0.     0.     0.     0.9986 0.     0.     0.     0.    ]
+    force [  7064.8977   7082.2142 251034.0588   8309.8051   7075.603    7075.4357   8212.2135  12707.2195   7079.5477 253929.2572   7079.0379   7092.6698   7056.0653   7098.6944]
+    g [2.0282e+09 2.0001e+10 7.3016e+10 7.1459e+10 6.8923e+10 6.4144e+10 6.5273e+10 6.0042e+10 6.1032e+10 4.8384e+09 2.0426e+09 5.4233e+10 2.0631e+09 1.7469e+10]
+    w [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+    h [36.      1.0109  1.      1.0064  1.2589  1.0109  1.0103  1.0058  1.0786 29.7033 15.4076  1.0456 35.5525  1.0534]
+ratio 600, varying bgh, 7 stages, seed 0: best R = 0.2986, elasticity = 0.1962
+ratio 250, varying bgh, 7 stages, seed 0: best R = 0.08825, elasticity = 0.06319
+ratio 200, varying bgh, 7 stages, seed 0: best R = 0.03407, elasticity = 0.02469
+ratio 185, varying bgh, 7 stages, seed 0: best R = 0.01518, elasticity = 0.01104
+ratio 172, varying bgh, 7 stages, seed 0: best R = -0.002431, elasticity = -0.001772
+    len [0.0637 0.0021 0.1088 0.2949 0.0595 0.0025 0.4686]
+    force [14.8823 55.6531 55.6531  0.3236  0.3236 55.6531  0.3236]
+    g [120.0663 120.0663   0.6981   0.6981 120.0663   0.6981   0.6981]
+    w [1.5941 1.5941 1.5941 1.5941 1.5941 1.5941 1.5941]
+    h [  1.   1.   1.   1.   1. 172. 172.]
+ratio 1000, varying bgw, 7 stages, seed 0: best R = 0.338, elasticity = 0.2016
+ratio 500, varying bgw, 7 stages, seed 0: best R = 0.152, elasticity = 0.0956
+ratio 350, varying bgw, 7 stages, seed 0: best R = 0.04766, elasticity = 0.03061
+ratio 310, varying bgw, 7 stages, seed 0: best R = 0.01089, elasticity = 0.007037
+ratio 295, varying bgw, 7 stages, seed 0: best R = -0.004315, elasticity = -0.002796
+    len [0.057  0.0259 0.0002 0.0118 0.0311 0.0016 0.8724]
+    force [ 17.0689 165.0825 165.0825   0.5596   0.5596 165.0825   0.5596]
+    g [208.6452   0.7073   0.7073   0.7073 208.6452   0.7073   0.7073]
+    w [  0.6391   0.6391 188.5425 188.5425   0.6391   0.6391   0.6391]
+    h [1. 1. 1. 1. 1. 1. 1.]
+ratio 3000, varying gwh, 7 stages, seed 0: best R = 0.4006, elasticity = 0.2198
+ratio 1200, varying gwh, 7 stages, seed 0: best R = 0.1468, elasticity = 0.0876
+ratio 900, varying gwh, 7 stages, seed 0: best R = 0.06223, elasticity = 0.03787
+ratio 780, varying gwh, 7 stages, seed 0: best R = 0.01952, elasticity = 0.01198
+ratio 740, varying gwh, 7 stages, seed 0: best R = 0.003718, elasticity = 0.002289
+    len [0.1684 0.717  0.015  0.0185 0.0005 0.0806 0.    ]
+    force [5.0176 5.0176 5.0176 5.0176 5.0176 5.0176 5.0176]
+    g [322.5827   0.4359   0.4359 322.5827   0.4359   0.4359   0.5438]
+    w [  0.1777   0.1777 131.4739   0.1777   0.1777   0.1777   1.2867]
+    h [  1.       1.       1.       1.     739.9992 740.     738.0135]

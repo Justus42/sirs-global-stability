@@ -1,0 +1,10 @@
+control, constant rates: folds = []
+control, five-stage example of PR 262 (survival omitted): folds = 1.058962, 7.23262
+wide malaria ranges: folds J = 0.7509298, 1.49568; R0 at folds = 2.169691, 2.125048; levels at R0=2.148: 0.5859555, 1.044707, 1.976724
+    ratios max/min of b, g, w, h: [1000.0, 24.0, 80.0, 20.0] | largest force of infection at the levels: 5.859555, 10.44707, 19.76724
+ranges widened twofold: folds J = 0.2977948, 1.968158; R0 at folds = 2.322294, 1.564132; levels at R0=1.9: 0.1320774, 0.7165547, 4.919579
+    ratios max/min of b, g, w, h: [4000.0, 96.0, 320.0, 80.0] | largest force of infection at the levels: 2.641547, 14.33109, 98.39158
+at most 100-fold: folds J = 0.5470579, 2.07403; R0 at folds = 2.214784, 1.837499; levels at R0=2: 0.3048374, 1.079928, 3.617219
+    ratios max/min of b, g, w, h: [100.0, 100.0, 100.0, 100.0] | largest force of infection at the levels: 0.1219349, 0.4319714, 1.446888
+7 stages, 41.39-fold (author) ratios [41.41, 41.39, 41.38, 41.39] elasticity at J=1: 0.0030541 ; folds 0.9266561, 1.079283
+own example inside the wide malaria ranges: folds J = 0.6892879, 1.670492 ; R0 at folds = 2.331769, 2.214877 ; levels in the middle: 0.4966634, 1.055876, 2.415221

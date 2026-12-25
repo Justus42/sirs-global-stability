@@ -1,0 +1,15 @@
+1500 random cases on the boundary: largest dlnF/dlnJ = -0.00014302 (must be <= 0)
+
+min g < max w: is there still at most one equilibrium with J max b <= (sqrt(min g) - sqrt(max w))^2 ?
+  max w = 4: bound 1.6716; levels at R0 = 2.1474: J max b = 5.839868, 10.51442, 19.696
+  max w = 40: bound 31.556; levels at R0 = 1.7929: J max b = 4.677333, 9.78073, 20.94629
+  max w = 100: bound 86.358; levels at R0 = 1.7896: J max b = 4.733241, 9.778915, 20.66054
+
+numbers of section 3: (sqrt(365/14)-sqrt(2))^2 = 13.6294
+constant rates g = 365/14, w = 2: force of infection at the endemic level = g w (R0-1)/(g+w)
+    R0=2: 1.858/year, R0=5: 7.43/year, R0=8: 13.0/year, R0=9: 14.86/year, R0=10: 16.72/year, R0=15: 26.01/year ; 13.63 is reached at R0 = 8.337
+    infection 14 days, protection 12 months: bound 16.86 /year
+    infection 11.2 days, protection 6 months: bound 18.44 /year
+    infection 4.8 days, protection 6 months: bound 53.38 /year
+    infection 21 days, protection 6 months: bound 7.589 /year
+    infection 14 days, protection 3 months: bound 9.647 /year

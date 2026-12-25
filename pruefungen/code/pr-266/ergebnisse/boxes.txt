@@ -1,0 +1,60 @@
+narrow, force up to 10, widened 4, seed 0: best R = 0.9869, elasticity = 0.3047
+narrow, force up to 10, widened 2, seed 0: best R = 0.3651, elasticity = 0.2076
+narrow, force up to 10, widened 1.414, seed 0: best R = 0.03261, elasticity = 0.02082
+narrow, force up to 10, widened 1.19, seed 0: best R = -0.08309, elasticity = -0.05129
+narrow, force up to 10, widened 1, seed 0: best R = -0.1107, elasticity = -0.06782
+    len [42.289   1.9105  1.3389  1.4874  0.      0.765   0.0012 12.2079]
+    force [ 0.01    0.0167 10.     10.      0.0148  0.01    9.001   0.01  ]
+    g [0.5585 0.5    6.     0.617  0.55   5.9997 0.5002 0.5   ]
+    w [1.     1.     0.2    0.2    0.9814 1.     0.9999 1.    ]
+    h [10.     10.      1.      1.      1.018   1.0001  9.9992 10.    ]
+narrow, force up to 75, widened 4, seed 0: best R = 1.015, elasticity = 0.3144
+narrow, force up to 75, widened 2, seed 0: best R = 0.4375, elasticity = 0.2691
+narrow, force up to 75, widened 1.414, seed 0: best R = 0.1345, elasticity = 0.09393
+narrow, force up to 75, widened 1.19, seed 0: best R = -0.02095, elasticity = -0.01428
+narrow, force up to 75, widened 1, seed 0: best R = -0.06371, elasticity = -0.05133
+    len [11.4577  0.0008  1.1112  0.4547  0.0001  0.668   0.0002 46.3074]
+    force [ 0.01   67.8922 74.9989 74.9999  0.0101  0.01   56.1366  0.01  ]
+    g [0.5    5.9996 6.     0.9982 0.5497 5.9999 0.5004 0.5716]
+    w [1.     0.2    0.2    0.2    0.9892 0.9997 0.9993 1.    ]
+    h [10.      1.0001  1.      1.      1.0044  1.      9.9968 10.    ]
+wide, force up to 10, widened 4, seed 0: best R = 1.508, elasticity = 0.2307
+wide, force up to 10, widened 2, seed 0: best R = 0.8582, elasticity = 0.3073
+wide, force up to 10, widened 1.414, seed 0: best R = 0.5209, elasticity = 0.2467
+wide, force up to 10, widened 1.19, seed 0: best R = 0.3428, elasticity = 0.1791
+wide, force up to 10, widened 1, seed 0: best R = 0.1565, elasticity = 0.08824
+    len [ 0.4195  0.2689  0.4028  0.3805  0.6282  0.0185  6.6615 51.22  ]
+    force [ 2.1255  0.7523 10.      0.01    0.01    9.9761  0.01    0.01  ]
+    g [12.     12.      0.5     0.5    12.      0.5     0.5    11.9993]
+    w [0.05   0.05   0.05   4.     0.05   0.05   0.05   3.9999]
+    h [ 1.  1.  1.  1.  1. 20. 20.  1.]
+wide, force up to 75, widened 4, seed 0: best R = 1.546, elasticity = 0.2344
+wide, force up to 75, widened 2, seed 0: best R = 0.9308, elasticity = 0.3529
+wide, force up to 75, widened 1.414, seed 0: best R = 0.6409, elasticity = 0.347
+wide, force up to 75, widened 1.19, seed 0: best R = 0.4925, elasticity = 0.3013
+wide, force up to 75, widened 1, seed 0: best R = 0.3335, elasticity = 0.2215
+    len [ 0.4274  0.2556  0.0815  0.2999  0.6433  0.0028  5.741  52.5484]
+    force [ 1.7981  0.427  74.9992  0.01    0.01   73.5581  0.01    0.01  ]
+    g [12.     12.      0.5     0.5    12.      0.5     0.5    11.9999]
+    w [0.05   0.05   0.05   4.     0.05   0.05   0.05   3.9999]
+    h [ 1.      1.      1.      1.      1.     19.9997 20.      1.    ]
+resp, force up to 10, widened 4, seed 0: best R = 0.1901, elasticity = 0.103
+resp, force up to 10, widened 2, seed 0: best R = -0.01334, elasticity = -0.007601
+resp, force up to 10, widened 1.414, seed 0: best R = -0.02584, elasticity = -0.01457
+resp, force up to 10, widened 1.19, seed 0: best R = -0.03653, elasticity = -0.02065
+resp, force up to 10, widened 1, seed 0: best R = -0.05225, elasticity = -0.02973
+    len [ 0.3179  1.1548  0.4015  0.1063  0.0012  0.3086 77.5805  0.1292]
+    force [ 0.0695 10.     10.      9.9999  9.9166  0.0407  0.02    0.0727]
+    g [ 18.0001 179.9997  18.0021  18.0233  18.1521  18.0035  18.      18.    ]
+    w [1.9999 0.1    0.1    0.1    1.9997 2.     2.     2.    ]
+    h [ 9.9998  1.      1.0044  9.981   9.9874  9.9994 10.     10.    ]
+wide, sd 0.25 y, widened 8, force up to 10, seed 0: best R = 1.505, elasticity = 0.2166
+wide, sd 0.25 y, widened 4, force up to 10, seed 0: best R = 1.003, elasticity = 0.2698
+wide, sd 0.25 y, widened 2, force up to 10, seed 0: best R = 0.4429, elasticity = 0.1841
+wide, sd 0.25 y, widened 1.414, force up to 10, seed 0: best R = 0.1389, elasticity = 0.06996
+wide, sd 0.25 y, widened 1, force up to 10, seed 0: best R = -0.05214, elasticity = -0.03022
+wide, sd 0.5 y, widened 8, force up to 10, seed 0: best R = 1.206, elasticity = 0.2373
+wide, sd 0.5 y, widened 4, force up to 10, seed 0: best R = 0.7142, elasticity = 0.2299
+wide, sd 0.5 y, widened 2, force up to 10, seed 0: best R = 0.1639, elasticity = 0.07455
+wide, sd 0.5 y, widened 1.414, force up to 10, seed 0: best R = -0.08025, elasticity = -0.03122
+wide, sd 0.5 y, widened 1, force up to 10, seed 0: best R = -0.04444, elasticity = -0.02971
