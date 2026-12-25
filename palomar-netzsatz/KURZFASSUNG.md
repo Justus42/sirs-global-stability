@@ -8,7 +8,7 @@ Stand 24.12.2026, Claude Opus 5.6. Lean nimmt den Beweis an, eine andere Sitzung
 - R0 ≤ 1: Die Infektion stirbt aus. Einzige Ausnahme ohne Beweis: In einer Stadt wird nach der Geburt geimpft, die Immunität lässt nach, und Immune sterben häufiger zusätzlich als Kranke in einem der beiden Stadien.
 - R0 > 1: Es gibt genau einen Dauerzustand mit Infektion. Jeder Verlauf, bei dem am Anfang noch jemand anstecken kann, läuft dorthin, wenn jede Stadt eine von drei Bedingungen erfüllt. Kann am Anfang niemand mehr anstecken, verschwindet die Infektion, auch ohne diese Bedingungen. Die drei Bedingungen:
   - (A) Niemand stirbt an der Krankheit. Das ist der bisherige Netzsatz, jetzt auch mit geimpften Neugeborenen, ohne weitere Bedingung an die Raten.
-  - (B) Man wird aus dem zweiten Stadium gesund, und entweder wird nach der Geburt nicht geimpft, oder Immune sterben höchstens so häufig zusätzlich wie Kranke in jedem der beiden Stadien und das erste Stadium oder die Immunität dauert im Mittel mindestens so lang wie das zweite Stadium.
+  - (B) Man wird aus dem zweiten Stadium gesund, und entweder wird nach der Geburt nicht geimpft, oder Immune sterben höchstens so häufig zusätzlich wie Kranke in jedem der beiden Stadien und das erste Stadium oder die Immunität dauert im Mittel (Todesfälle mitgerechnet) mindestens so lang wie das zweite Stadium.
   - (C) Die Immunität hält lebenslang.
 
 **Vorausgesetzt ist immer:** feste Raten; man kommt vom ersten ins zweite Stadium und aus dem zweiten wieder heraus, durch Genesung oder natürlichen Tod; in jeder Stadt werden Menschen wieder oder neu empfänglich; eine Stadt ohne Geburten hat keine Todesfälle; die Infektion kann von jeder Stadt in jede gelangen, auch über andere.

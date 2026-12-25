@@ -3,7 +3,7 @@
 25.12.2026. **Zusammenfassung durch Claude Opus 5.6 (KI), nicht der Wortlaut.** Dot bekam einen neutralen Auftrag ohne erwünschtes Ergebnis. Justus hat ihn gestellt und die Antwort weitergegeben. Die Modellversion ist nicht bestätigt.
 
 **Gelesener Stand:** Commit `eb08e5da66b9ec545c96df7f468c1c2c27fb69ec`, ganz gelesen: `lean/ChallengeNetworkSAIRS.lean`, `palomar-netzsatz/formalization.yaml`, `palomar-netzsatz/EXPLAINER.md`. Der Abstract war also der vor den Änderungen nach Gemini.
-**Nicht geprüft:** Lean nicht ausgeführt, `SolutionNetworkSAIRS.lean`, die Beweise der Bibliothek und die Beweise anderer nicht geprüft. Literatursuche gezielt, nicht vollständig.
+**Nicht geprüft:** Lean nicht ausgeführt, `SolutionNetworkSAIRS.lean`, die Beweise der Bibliothek und die Beweise anderer nicht geprüft, ebenso nicht die Zahl von 400 Städten und die Größe der Raten im Gegenbeispiel. Literatursuche gezielt, nicht vollständig.
 
 ## Ergebnis nach Dot
 
@@ -24,8 +24,8 @@ Jeder Punkt ist an der Challenge nachgesehen.
 | „some newborn are not vaccinated“ setzt Geburten voraus | gering | Im EXPLAINER ausgeschrieben. Im Abstract folgt es aus dem Wortlaut |
 | Einzigkeit gilt ohne Bedingung, Stabilität nur mit | gering | Steht schon in zwei Sätzen, unverändert |
 | „every solution“ nur für zulässige Startwerte | ohne Angabe | Steht in den Metadaten und in Lean. Der Abstract spricht von Menschenzahlen, die nicht negativ sein können, und bleibt aus Platzgründen |
-| Kommentar γ ≤ δI in der Challenge gilt nur zusammen mit mR ≤ mI | gering | Steht dort im selben Punkt nach dieser Bedingung, unverändert |
-| Umrechnung: auch die Geburten werden angepasst | gering | Im EXPLAINER ergänzt |
+| Kommentar γ ≤ δI in der Challenge gilt nur zusammen mit mR ≤ mI | ohne Angabe | Steht dort im selben Punkt nach dieser Bedingung, unverändert |
+| Umrechnung: auch die Geburten werden angepasst | ohne Angabe | Im EXPLAINER ergänzt |
 | Anderer Leitsatz („One sufficient approach …“) | Vorschlag | Nicht übernommen. Der Leitsatz ist richtig: „The main one“ sagt nicht, dass die Bedingung überall nötig ist, und die Bedingungen folgen im Einzelnen |
 | Lu und Lu 2018: laut Suchauszug Geburten im Verhältnis zur Bevölkerung | Hinweis | Von uns nicht bestätigt, in den Metadaten so gekennzeichnet |
 | Avram u. a. 2026 ist als Zeitschriftenartikel erschienen | Hinweis | An der Seite der Zeitschrift bestätigt, DOI 10.3934/mbe.2026098 ergänzt |

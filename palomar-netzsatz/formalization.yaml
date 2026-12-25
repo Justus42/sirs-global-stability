@@ -7,7 +7,7 @@ project:
   description: |-
     An infection with two infectious stages spreads between cities. People may be vaccinated, immunity may fade, and additional deaths may occur, even among the immune. Does it settle or swing forever? We prove in Lean 4 that this model settles under the conditions below. The main one: the immune have no higher additional death rate than the infected. Without it, settling can fail.
 
-    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths at all; and infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
+    The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths at all; and infection can reach every city from every city. R0 is the spectral radius of the next-generation matrix.
 
     If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:
     (A) no additional deaths;
@@ -19,9 +19,9 @@ project:
 
     (D) cannot simply be dropped from (B): in some network with R0 > 1, where every city satisfies the rest of (B) and only the immune have additional deaths, a solution with infection never converges (at unrealistic rates). Other cases are not proved here.
 
-    Without additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for the rates allowed here (its printed R0 differs in one index), and a case it leaves open.
+    Without additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for rates allowed here (its printed R0 differs in one index), and a case it leaves open.
 
-    Others published related Lean proofs before us (11-18 December 2026). We read the statements, but neither checked nor used the proofs. Our result contains most of these statements, wholly or partly. Details and possibly overlapping papers: see metadata. Limited searches until 25 December 2026 found no proof of the full result.
+    Others published related Lean proofs before us (11-18 December 2026). We read the statements, but neither checked nor used the proofs. Our result contains most of these statements fully, others partly or not. Details and possibly overlapping papers: see metadata. Limited searches until 25 December 2026 found no proof of the full result.
 
     An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has checked them, this text, or whether both agree.
   authors:
@@ -243,7 +243,7 @@ review:
     It asked for two clarifications, on the solutions that start with nobody who can still infect others and on the rates at which the second stage is left. Both agree with the statement in Lean and were made.
     Gemini and ChatGPT (Dot) had also read the earlier version without deaths from the disease. Those readings do not cover the present statements.
     ChatGPT (Dot), 25 December 2026 (pruefungen/gegenlesen-dot-netzsatz-2.md, in German): read ChallengeNetworkSAIRS.lean, this file and EXPLAINER.md in full at commit eb08e5d, so the abstract before the latest changes of wording, and derived the change of variables for the deaths of the immune by itself. It did not run Lean and did not check SolutionNetworkSAIRS.lean or the proofs in the library.
-    It found no contradiction and asked for no change of the statements in Lean. It asked to say that the mean durations in condition (B) count deaths, and that for R0 <= 1 only stability and convergence can be unproved. Both were changed. A limited literature search by it found no counterexample and no general theorem for the cases not proved here.
+    It found no contradiction and asked for no change of the statements in Lean. It asked to say that the mean durations in condition (B) count deaths, and that for R0 <= 1 only stability and convergence can be unproved. Both were changed. In a limited literature search it found no counterexample in which (D) holds in every city, and no general theorem for the cases not proved here.
 
 alignment:
   namespace: NetworkSAIRS
