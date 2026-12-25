@@ -145,13 +145,15 @@ Wer zwei stabile Niveaus streng zeigen will, braucht also das Fünf-Stufen-Beisp
 
 ## 9. Was nicht gefunden wurde
 
-Eine Zufallssuche mit sechs Altersstufen und rund 100 Starts je Fall fand keinen Anstieg von Φ, wenn b und g konstant sind (nur w ändert sich), wenn b und w konstant sind, wenn nur b konstant ist, oder wenn h konstant ist. Die Suche ist ein Hinweis, kein Beleg: In anderen Fällen fand sie ein bekanntes Beispiel erst nach vielen Starts. Für konstantes b und w gibt es laut Auftrag 2 einen Handbeweis.
+Eine Zufallssuche mit sechs Altersstufen und rund 100 Starts je Fall fand keinen Anstieg von Φ, wenn b und g konstant sind (nur w ändert sich), wenn b und w konstant sind, wenn nur b konstant ist, oder wenn h konstant ist. Die Suche ist ein Hinweis, kein Beleg. Eine erste, anders angelegte Suche fand mit fünf Stufen gar nichts, obwohl es dort Beispiele gibt. Die Suchprogramme liegen nicht im Repo. Für konstantes b und w gibt es laut Auftrag 2 einen Handbeweis.
 
 ## 10. Eignung für Lean (Vorschlag, noch kein Lean geschrieben)
 
 Aussage: Für die Raten aus Abschnitt 3 und jedes integrierbare H ≥ 0 auf [24, 27] mit 1000/30 ≤ ∫ H ≤ 10000/58 gibt es drei verschiedene J > 0 und dazu stetige s, i, r auf [0, 27], die außer bei 20, 21 und 22 die Gleichungen erfüllen, mit J = ∫ H i. Am besten zusätzlich die vollständige Wahl aus Abschnitt 5 als konkretes Beispiel.
 
-Gebraucht werden nur geschlossene Formeln für vier Abschnitte, Ableitungen von Exponentialfunktionen, vier Ungleichungen mit großem Abstand (die engste hat 2 Prozent Luft bei J = 1/10000 und lässt sich mit kleinerem J weiten), Stetigkeit eines Integrals im Parameter und der Zwischenwertsatz. Zeitabhängige Gleichungen kommen nicht vor.
+Gebraucht werden nur geschlossene Formeln für vier Abschnitte, Ableitungen von Exponentialfunktionen, vier Ungleichungen, Stetigkeit eines Integrals im Parameter und der Zwischenwertsatz. Zeitabhängige Gleichungen kommen nicht vor.
+
+Noch leichter wird es mit fest ∫ H = 100. Dann genügt an allen vier Stellen der Vergleich mit 0,01 statt mit 0,0058 und 0,03, und die engste Ungleichung (0,0058 gegen 0,01) hat reichlich Luft.
 
 ## 11. Dateien
 
