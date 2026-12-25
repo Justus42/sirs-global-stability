@@ -1,0 +1,13 @@
+control R0 (paper: 1.52 / 0.83), Lambda_v=5e+06: 1.526
+control R0 (paper: 1.52 / 0.83), Lambda_v=1.5e+06: 0.836
+ranges: r1 0.50-4.99 (duration 0.20-2.00 y), r2 0.20-1.00; ages 0-80
+Table 1, no disease deaths                           rising: False; largest R for J >= 0.01: -0.971
+Table 1, with disease deaths delta                   rising: False; largest R for J >= 0.01: -0.971
+level at R0 = 5 (direct transmission): J = 1.5011
+all rates: log-differences times 2                   rising: False; largest R for J >= 0.01: -0.966
+all rates: log-differences times 3                   rising: False; largest R for J >= 0.01: -0.970
+all rates: log-differences times 5                   rising: False; largest R for J >= 0.01: -0.977
+Bretscher Weibull, protection as in Table 1          rising: False; largest R for J >= 0.01: -0.971
+Bretscher gamma, protection as in Table 1            rising: False; largest R for J >= 0.01: -0.968
+Bretscher lognormal, protection as in Table 1        rising: False; largest R for J >= 0.01: -0.967
+Bretscher exponential, protection as in Table 1      rising: False; largest R for J >= 0.01: -0.972
