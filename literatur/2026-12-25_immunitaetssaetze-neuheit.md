@@ -15,7 +15,7 @@ Leseart: **[V]** Volltext, **[T]** Volltext in Teilen, **[A]** nur Abstract oder
 | | Satz A (mit Geburten) | Satz B (direkter Verlust möglich) |
 |---|---|---|
 | **Eine Stadt** | **bekannt**, seit 1999 und unabhängig davon als Quarantäne-Modell | **im Kern bekannt**: globale Stabilität bei R0 > 1 folgt aus dem Kriterium von Stech und Williams 1981 ([Z], [E]) |
-| **Netz mit besonderer Kopplung** (Gruppen nach Zahl der Kontakte) | **ein Teil bekannt**, unter Bedingungen, die wir nicht kennen (Huang u. a. 2017, nur [A]) | bei gleichen Raten in allen Gruppen **2022 veröffentlicht behauptet** (Fu und Wang, der Beweis überzeugt uns nicht), **vielleicht schon 2018 oder früher bewiesen** (Wei u. a. 2018, nur [A] und [Z]) |
+| **Netz mit besonderer Kopplung** (Gruppen nach Zahl der Kontakte) | **ein Teil bekannt**, unter Bedingungen, die wir nicht kennen (Huang u. a. 2017, nur [A]) | bei gleichen Raten in allen Gruppen **2022 veröffentlicht behauptet** (Fu und Wang, der Beweis überzeugt uns nicht), **vielleicht 2018 bewiesen**, falls das Modell dort wie zitiert lautet und den Fall ohne Impfung einschließt (Wei u. a. 2018, nur [A] und [Z]) |
 | **Beliebiges Netz, Raten je Stadt verschieden** | **nichts gefunden** | **nichts gefunden** |
 | **Beweis in Lean von anderen** | **nichts gefunden** | **nichts gefunden** |
 
@@ -33,7 +33,7 @@ Entscheidet Justus sich später dafür, dann besser **ein** gemeinsamer Eintrag 
 
 Möglicher Wortlaut, nur als Vorschlag für den Neuheitssatz:
 
-> Novelty is unknown. For one population the results are essentially known (Stech and Williams 1981; Thieme and van den Driessche 1999), also under the name SIQRS, where quarantine plays the role of the first immune stage. For networks grouped by number of contacts, Fu and Wang (2022) state global stability for a model that contains the second theorem with equal rates in all groups as a special case. Huang, Chen and Chen (2017) and Wei, Xu and Zhou (2018) treat related SIQRS models with vaccination, of which we have seen only abstracts and citations. In a limited search we found no such theorem for general irreducible networks with rates that differ between cities.
+> Novelty is unknown. For one population the results are essentially known (Stech and Williams 1981; Thieme and van den Driessche 1999), also under the name SIQRS, where quarantine plays the role of the first immune stage. For networks grouped by number of contacts, Fu and Wang (2022) state global stability for R0 > 1 for a model that contains the model of our second theorem, with this coupling and equal rates in all groups, as a special case. Huang, Chen and Chen (2017) and Wei, Xu and Zhou (2018) treat related SIQRS models, of which we have seen only abstracts and citations. In a limited search we found no such theorem for general irreducible networks with rates that differ between cities.
 
 Die Zweifel am Beweis von Fu und Wang gehören nicht in einen Text nach außen, solange sie niemand außerhalb geprüft hat.
 
@@ -83,9 +83,9 @@ Die Umrechnung geschieht in jeder Stadt für sich und lässt x, y und W unverän
 | Stech, Williams 1981, [doi](https://doi.org/10.1007/BF00275827) | Eine Stadt ohne Geburten, Kriterium an die Schutzkurve | trifft auf Satz B immer zu, siehe `schutzkurven-spaet/SATZ.md`, Folgerung 2a | [Z] |
 | Zhou, Jiang, Dai, Hayat 2021, [doi](https://doi.org/10.1007/s11071-020-06151-y) (über PubMed Central) | Eine Stadt, SIQRS mit Geburten, Todesfällen und direkter Genesung. Für das Modell ohne Zufall steht dort: R0 ≤ 1 stirbt aus, R0 > 1 global stabil | Fast Satz A für eine Stadt, dazu Satz B **mit** Geburten. Alle Raten sind dort positiv, die Grenzfälle p = 1 und „keine Todesfälle“ sind also streng genommen nicht erfasst. Kein Beweis an dieser Stelle, für die Schwelle R0 verweist die Arbeit auf Ma und Zhou | [T] |
 | Hening u. a. 2024, [arXiv 2406.01718](https://arxiv.org/abs/2406.01718) | Nennt dieses Verhalten für eine Stadt „well known“ und stützt sich dabei auf Zhou u. a. 2021 | keine unabhängige Quelle. Nur der Weg I → Q → R, also näher an Satz A | [T] |
-| **Li, Wang, Guan 2014**, [doi](https://doi.org/10.1016/j.cnsns.2013.07.010) | Netz nach Kontaktzahl, SIQRS **ohne Geburten, mit Impfung α**, Gleichungen unter der Tabelle. Aussterben, Fortbestehen der Infektion | Vorläufer. Nur mit α = 0 ist das Modell Satz B bei besonderer Kopplung | [A], Gleichungen [Z] |
+| **Li, Wang, Guan 2014**, [doi](https://doi.org/10.1016/j.cnsns.2013.07.010) | Netz nach Kontaktzahl, SIQRS, nach Zhang u. a. 2021 **ohne Geburten, mit Impfung α**, Gleichungen unter der Tabelle. Aussterben, Fortbestehen der Infektion | Vorläufer. Nur mit α = 0 ist das Modell Satz B bei besonderer Kopplung | [A], Gleichungen [Z] |
 | **Huang, Chen, Chen 2017**, [doi](https://doi.org/10.1016/j.cnsns.2016.07.014) | Netz nach Kontaktzahl, SIQRS mit Geburten, Sterben und Impfung. Bei R0 > 1 läuft alles ins Gleichgewicht, aber nur unter Bedingungen, das bestätigt die Arbeit in Entropy 2023 | am nächsten an Satz A, enthält ihn aber nur ohne Impfung und nur zum Teil | [A], [Z] |
-| **Wei, Xu, Zhou 2018**, [doi](https://doi.org/10.1016/j.physa.2018.08.119) | Modell von Li u. a. 2014. Gleichgewicht mit Infektion global stabil, der Abstract nennt keine Bedingung. Laut Suchauszug war der Fall α > 0 vorher ungelöst und der Fall α = 0 schon in einer dort zitierten Arbeit gezeigt | Ist α die Impfrate, dann wäre Satz B bei besonderer Kopplung und gleichen Raten schon vor 2018 bewiesen. Satz A nicht, denn Geburten fehlen | [A], [Z] |
+| **Wei, Xu, Zhou 2018**, [doi](https://doi.org/10.1016/j.physa.2018.08.119) | Modell von Li u. a. 2014. Gleichgewicht mit Infektion global stabil, der Abstract nennt keine Bedingung. | Geben Zhang u. a. das Modell richtig wieder, dann gilt: Satz B bei besonderer Kopplung und gleichen Raten ist enthalten, falls Wei den Fall α = 0 einschließt. Das ist offen. Satz A mit Geburten wäre nicht enthalten | [A], [Z] |
 | **Fu, Wang 2022**, [doi](https://doi.org/10.1016/j.chaos.2022.112562) (PubMed Central) | Netz nach Kontaktzahl, keine Geburten, I → Quarantäne und I → R, dazu Impfung δ und Quarantäne für Gesunde q_S. Theorem 3.3: bei R0 > 1 global stabil, ohne weitere Bedingung | Mit δ = 0 und q_S = 0 ist das Satz B bei besonderer Kopplung und gleichen Raten [E]. **Der Beweis überzeugt uns nicht** [E]: Er setzt ein kooperatives System voraus, aber I_k' fällt mit wachsendem I_q,k (Ableitung −βckθ). Die Aussage ist damit nicht widerlegt | [V] |
 | Chen, Small, Fu 2018, [arXiv 1806.03292](https://arxiv.org/abs/1806.03292) | Netz nach Kontaktzahl, Impfung und Quarantäne. Immunität bleibt, oder Rückkehr aus Q direkt nach S | keine zwei nachlassenden Stufen | [T] |
 | Cheng, Wang, Huang 2021, [doi](https://doi.org/10.1016/j.chaos.2021.111502) (PubMed Central) | Netz nach Kontaktzahl, SIQS mit Geburten, global mit Lyapunov-Funktion unter einer Bedingung an die Sättigung | nur eine geschützte Stufe | [V] |
@@ -100,7 +100,12 @@ Die Umrechnung geschieht in jeder Stadt für sich und lässt x, y und W unverän
 S' = −βkSθ − αS + δR     I' = βkSθ − (γ+σ)I     Q' = σI − εQ     R' = γI + εQ + αS − δR
 ```
 
-Dazu passen zwei weitere Auszüge [E]: Eine Arbeit von 2022 ([doi](https://doi.org/10.1002/mma.8309)) beschreibt das Modell von Wei als eines mit aktiver Immunisierung und Quarantäne. Eine von 2024 ([doi](https://doi.org/10.23919/ACC60939.2024.10644701)) ordnet die Buchstaben so zu, dass α auch dort die Impfrate sein kann. Sicher ist das erst mit dem Volltext von Wei.
+Zwei weitere Auszüge zum Modell von Wei [Z]:
+
+- Eine Arbeit von 2022 ([doi](https://doi.org/10.1002/mma.8309)) beschreibt es als Modell mit aktiver Immunisierung und Quarantäne. Das passt zur Impfrate α.
+- Eine Arbeit von 2024 ([doi](https://doi.org/10.23919/ACC60939.2024.10644701)) übersetzt α in ihr µ, was mit einer Impfrate verträglich ist. Sie nennt aber als Gleichgewicht ohne Infektion E0 = (1, 0, 0, 0). Mit Impfung α > 0 wäre dort S = δ/(α+δ), also kleiner als 1 [E]. Das spricht eher gegen die Impfrate.
+
+**Dieser Widerspruch ist ungeklärt.** Was α bei Wei bedeutet, zeigt erst der Volltext.
 
 Angaben mit „PubMed Central“ stammen aus PubMed. Die Volltexte kamen als ausgelesener Text, Formeln können darin beschädigt sein.
 
@@ -139,7 +144,7 @@ Kein Lean-Beweis von Satz A oder B gefunden, auch nicht für eine Stadt. Fremder
 2. Huang, Chen, Chen 2017: https://www.sciencedirect.com/science/article/abs/pii/S1007570416302477
 3. Li, Wang, Guan 2014: https://doi.org/10.1016/j.cnsns.2013.07.010
 
-Zu klären ist dort: die Gleichungen, was α bedeutet, wo der Fall α = 0 bewiesen ist, und unter welchen Bedingungen der Satz für R0 > 1 gilt.
+Zu klären ist dort: die Gleichungen, was α bedeutet, ob α = 0 erlaubt ist, und unter welchen Bedingungen der Satz für R0 > 1 gilt.
 
 ## 7. Vorschlag für die übrigen Dateien
 
