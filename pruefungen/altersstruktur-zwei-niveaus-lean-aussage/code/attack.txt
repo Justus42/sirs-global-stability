@@ -1,0 +1,29 @@
+high eps=0.14286 J*=3.82545 worst down: level in [3.22168, 3.82545] stays in window: True; after 700 years 3.82545
+high eps=0.17000 J*=3.82545 worst down: level in [3.10586, 3.82545] stays in window: True; after 700 years 3.82545
+high eps=0.20000 J*=3.82545 worst down: level in [2.97756, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=0.25000 J*=3.82545 worst down: level in [2.76294, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=0.30000 J*=3.82545 worst down: level in [2.54729, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=0.40000 J*=3.82545 worst down: level in [2.11396, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=0.60000 J*=3.82545 worst down: level in [1.25277, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=0.80000 J*=3.82545 worst down: level in [0.45104, 3.82545] stays in window: False; after 700 years 3.82545
+high eps=1.00000 J*=3.82545 worst down: level in [0.00000, 3.82545] stays in window: False; after 700 years 3.82545
+low eps=0.00091 J*=0.02882 worst down: level in [0.02515, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.00091 J*=0.02882 worst   up: level in [0.02882, 0.03263] stays in window: True; after 700 years 0.02882
+low eps=0.00200 J*=0.02882 worst down: level in [0.02424, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.00200 J*=0.02882 worst   up: level in [0.02882, 0.03721] stays in window: True; after 700 years 0.02882
+low eps=0.00300 J*=0.02882 worst down: level in [0.02421, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.00300 J*=0.02882 worst   up: level in [0.02882, 0.04140] stays in window: True; after 700 years 0.02882
+low eps=0.00500 J*=0.02882 worst down: level in [0.02416, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.00500 J*=0.02882 worst   up: level in [0.02882, 0.04975] stays in window: True; after 700 years 0.02882
+low eps=0.00800 J*=0.02882 worst down: level in [0.02409, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.00800 J*=0.02882 worst   up: level in [0.02882, 0.06225] stays in window: False; after 700 years 0.02882
+low eps=0.01500 J*=0.02882 worst down: level in [0.02391, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.01500 J*=0.02882 worst   up: level in [0.02882, 0.09140] stays in window: False; after 700 years 0.02882
+low eps=0.03000 J*=0.02882 worst down: level in [0.02354, 0.02882] stays in window: True; after 700 years 0.02882
+low eps=0.03000 J*=0.02882 worst   up: level in [0.02882, 0.15378] stays in window: False; after 700 years 0.02882
+low eps=0.06000 J*=0.02882 worst down: level in [0.02279, 0.02894] stays in window: True; after 700 years 0.02882
+low eps=0.06000 J*=0.02882 worst   up: level in [0.02882, 0.27827] stays in window: False; after 700 years 0.02882
+low eps=0.12000 J*=0.02882 worst down: level in [0.02129, 0.03008] stays in window: True; after 700 years 0.02882
+low eps=0.12000 J*=0.02882 worst   up: level in [0.24554, 3.82545] stays in window: False; after 700 years 3.82545
+random starts 150: one life span inside a window 150, of these leaving it or not tending to J* 0; ends: low 48, high 102, zero 0
+random starts 150: one life span inside a window 150, of these leaving it or not tending to J* 0; ends: low 49, high 101, zero 0
