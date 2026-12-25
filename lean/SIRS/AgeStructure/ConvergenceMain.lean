@@ -8,9 +8,9 @@ public import SIRS.AgeStructure.UniqueMain
 /-!
 # SIRS with age structure: every solution settles
 
-`convergence` proves `ConvergenceTheorem`. If the pressure of a solution is positive at some time `t ≥ ω`, it
-tends to the pressure of the equilibrium by `Flow`, and with it the shares, uniformly in age. Otherwise nobody
-is infected or immune from time `2 * ω` on.
+`convergence` proves `ConvergenceTheorem`. If somebody is infected at some time, the pressure is positive from
+some time on (`Mix.exists_pressure`, `Flow.exists_late`, `Flow.persists`). Then it tends to the pressure of the
+equilibrium by `Flow`, and with it the shares, uniformly in age.
 -/
 
 open Set Filter Topology MeasureTheory
@@ -27,15 +27,11 @@ theorem convergence : ConvergenceTheorem := by
   obtain ⟨C, ℓ, b, h, M⟩ := exists_mix hV hS
   obtain ⟨J₀, i, r, hJ₀, H, e, hE⟩ := M.balance E₀
   have hω := hV.ω_pos
-  refine ⟨S₀, I₀, R₀, E₀, fun S I R E => ?_⟩
-  by_cases hz : ∀ t ≥ P.ω, ∫ σ in 0..P.ω, h σ * I t σ = 0
-  · exact Or.inl (M.diesOut E hz)
-  right
-  push Not at hz
-  obtain ⟨t₀, ht₀, hJt⟩ := hz
+  refine ⟨S₀, I₀, R₀, E₀, fun S I R E ⟨t', ht', hI⟩ => ?_⟩
   have F := M.flow E
-  have hpos := F.persists M.setting ht₀
-    (lt_of_le_of_ne (F.J_nonneg t₀ (hω.trans_le ht₀)) (Ne.symm hJt))
+  obtain ⟨t₁, ht₁, hJ₁⟩ := M.exists_pressure E ht' hI
+  obtain ⟨t₀, ht₀, hJt⟩ := F.exists_late M.setting ht₁ hJ₁
+  have hpos := F.persists M.setting ht₀ hJt
   -- `I` and `R` are close to the equilibrium at all ages
   have key : ∀ η > 0, ∃ t₂ > P.ω, ∀ t ≥ t₂, ∀ a ∈ Icc 0 P.ω, |I₀ a - I t a| ≤ η ∧ |R₀ a - R t a| ≤ η := by
     intro η hη

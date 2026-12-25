@@ -180,13 +180,11 @@ theorem x_nonneg (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t :
   exact ⟨this.1, this.2.1, by linarith [this.2.2]⟩
 
 /-- Pressure at time `t₀` infects somebody who infects others later on. -/
-theorem pos_step (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t₀ t : ℝ} (h0 : T ≤ t₀)
-    (hJ : 0 < J t₀) (ht : t ∈ Ioo t₀ (t₀ + T)) : 0 < J t := by
+theorem pos_step (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t₀ t : ℝ} (ht0 : 0 < t₀)
+    (htT : T < t) (hJ : 0 < J t₀) (ht : t ∈ Ioo t₀ (t₀ + T)) : 0 < J t := by
   have hT : -T ≤ 0 := by linarith [S.T_pos]
   have hT0 := S.T_pos
   have h1 : (1 : ℝ) ≤ max N 1 := le_max_right _ _
-  have htT : T < t := h0.trans_lt ht.1
-  have ht0 : 0 < t₀ := hT0.trans_le h0
   obtain ⟨δ, hδ, hu⟩ := F.uniform (J t₀ / 2) (by linarith)
   have hx : ∀ a ∈ Ioo 0 T, t - t₀ < a → 0 < x t a := by
     intro a ha hta
@@ -237,6 +235,15 @@ theorem pos_step (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t�
   rw [F.pressure t (hT0.trans htT)] at this
   simpa only [mul_zero, intervalIntegral.integral_zero] using this
 
+/-- Pressure at any time `t₀ > 0` leads to pressure at a time after `T`. -/
+theorem exists_late (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t₀ : ℝ} (h0 : 0 < t₀)
+    (hJ : 0 < J t₀) : ∃ t ≥ T, 0 < J t := by
+  have hT0 := S.T_pos
+  have h1 : max t₀ T < t₀ + T := max_lt (by linarith) (by linarith)
+  obtain ⟨t, h2, h3⟩ := exists_between h1
+  have h4 := (le_max_right t₀ T).trans_lt h2
+  exact ⟨t, h4.le, F.pos_step S h0 h4 hJ ⟨(le_max_left _ _).trans_lt h2, h3⟩⟩
+
 /-- Once the pressure is positive at a time `t₀ ≥ T`, it stays positive. -/
 theorem persists (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t₀ : ℝ} (h0 : T ≤ t₀)
     (hJ : 0 < J t₀) : ∀ t ≥ t₀, 0 < J t := by
@@ -254,7 +261,7 @@ theorem persists (F : Flow T N g w b H J x y) (S : Setting C T ℓ g w b H) {t�
       rcases le_or_gt t (t₀ + n * (T / 2)) with h3 | h3
       · exact ih t h1 h3
       · have hn : 0 ≤ n * (T / 2) := by positivity
-        exact F.pos_step S (by linarith) (ih (t₀ + n * (T / 2)) (by linarith) le_rfl) ⟨h3, by linarith⟩
+        exact F.pos_step S (by linarith) (by linarith) (ih (t₀ + n * (T / 2)) (by linarith) le_rfl) ⟨h3, by linarith⟩
   intro t ht
   obtain ⟨n, hn⟩ := exists_nat_ge ((t - t₀) / (T / 2))
   rw [div_le_iff₀ (by linarith)] at hn

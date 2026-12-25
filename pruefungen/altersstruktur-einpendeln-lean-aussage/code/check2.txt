@@ -1,0 +1,2 @@
+infectious from 7 to 10: R0=1.5, J at t=0, 10, 20, 100, 600: 0.1275 0.3277 0.33 0.33 0.33
+infectious from 5 to 7 : R0=1.5, J at t=0, 10, 20, 100, 600: 0 0 0 0 0

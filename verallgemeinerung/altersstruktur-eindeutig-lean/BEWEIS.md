@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur, genau ein Gleichgewicht mit Infektion, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis ein Prüfer den Beweis gelesen hat. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-eindeutig-lean-aussage/BERICHT.md`), danach änderte sich in `UniqueStatement.lean` nur der Kommentar im Dateikopf. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis der volle Lauf auf GitHub grün ist. Den Beweis hat eine dritte Sitzung geprüft und nichts beanstandet (`pruefungen/pr-273.md`). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-eindeutig-lean-aussage/BERICHT.md`), danach änderte sich in `UniqueStatement.lean` nur der Kommentar im Dateikopf. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet (`literatur/2026-12-25_alter-sirs-neuheit.md`).
 
 Grundlage: `../altersstruktur-eindeutig/BEWEIS.md`, Lemma 1, Folgerung 2 und Satz A Punkt 1, geprüft in `pruefungen/pr-261.md`.
 
@@ -17,13 +17,15 @@ Aussagen: `lean/SIRS/AgeStructure/UniqueStatement.lean`. Beweise: `UniqueMain.le
 >
 > **`example_unique`.** Das Beispiel aus dem Gegenbeispiel mit δ = 5 in jedem Alter erfüllt alle Voraussetzungen, 10 < R0 < 10,001.
 
+Für den Fall R0 ≤ 1 hat der Prüfer ein Beispiel ergänzt: `below_one` in `pruefungen/code/pr-273/Gegen.lean`, Raten mit 0,5 < R0 < 0,6, die alle Voraussetzungen erfüllen.
+
 Die Raten sind beliebig messbar. Die Gleichungen gelten in fast jedem Alter, S, I, R sind absolutstetig bis zu jedem Alter unter ω (`IsEquilibriumAE`). `Params.IsEquilibrium.ae`: Jedes Gleichgewicht im Sinn des Gegenbeispiels ist auch eines in diesem Sinn.
 
 **Schon bekannt** ist laut der Arbeit die Existenz bei R0 > 1 und die Nichtexistenz bei R0 ≤ 1 (Theorem 3.7, ohne γ ≤ 2δ). Offen lässt sie die Eindeutigkeit.
 
 ## 2. Was nicht enthalten ist
 
-- Das Einpendeln, Satz A Punkt 2. Zeitverläufe kommen nicht vor.
+- Das Einpendeln, Satz A Punkt 2. Es steht in `../altersstruktur-einpendeln-lean/BEWEIS.md`.
 - Die Sätze B, C und D, Mücken und mehrere Gruppen.
 - Etwas enger als der Handbeweis: Dort sind Empfänglichkeit, Ansteckungskraft und Überlebenskurve fast beliebig. Hier gilt, was die Arbeit verlangt: Die Ältesten können jeden anstecken, die Überlebenskurve kommt aus einer Sterberate mit sicherem Tod bei ω, die Nettoreproduktion ist 1. Schranken und Produktform gelten in jedem Alter, in der Arbeit in fast jedem.
 
@@ -47,7 +49,7 @@ Die Raten sind beliebig messbar. Die Gleichungen gelten in fast jedem Alter, S, 
 - **Existenz:** Der Zwischenwertsatz wird auf J ↦ ∫ H i angewandt, nicht auf Φ(J). H ist Ansteckungskraft mal Bevölkerung.
 - **R0** ist der Spektralradius des Operators selbst, nicht der Grenzwert Φ(0+).
 
-**Herkunft:** `ac_of_deriv`, `Params.IsEquilibrium.ae`, `example_unique` und der Beweis von `uniquenessClaimSlow` stammen von der Sitzung, die die Aussage gelesen hat. Den Beweis muss deshalb eine dritte Sitzung prüfen. `Operator` ist die allgemeine Fassung der entsprechenden Teile von `Reproduction`.
+**Herkunft:** `ac_of_deriv`, `Params.IsEquilibrium.ae`, `example_unique` und der Beweis von `uniquenessClaimSlow` stammen von der Sitzung, die die Aussage gelesen hat. Den Beweis hat deshalb eine dritte Sitzung geprüft. `Operator` ist die allgemeine Fassung der entsprechenden Teile von `Reproduction`.
 
 ## 4. Prüfen
 

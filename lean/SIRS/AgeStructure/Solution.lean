@@ -110,9 +110,16 @@ theorem share_mem (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) {t : ℝ} (ht
   exact div_le_one_of_le₀ (by linarith [E.total t ht a ha]) hp
 
 theorem integrable_I (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) {t : ℝ} (ht : 0 < t) :
-    IntervalIntegrable (fun σ => h σ * I t σ) volume 0 P.ω :=
-  (M.hh.intervalIntegrable 0 P.ω).mul_continuousOn
-    (by rw [uIcc_of_le M.valid.ω_pos.le]; exact (E.continuous t ht).2.1)
+    IntervalIntegrable (fun σ => h σ * I t σ) volume 0 P.ω := by
+  have hω := M.valid.ω_pos.le
+  refine (intervalIntegrable_iff_integrableOn_Ioo_of_le hω).2 ?_
+  refine Integrable.mono' ((intervalIntegrable_iff_integrableOn_Ioo_of_le hω).1 M.setting.H_int)
+    (M.hh.measurable.aemeasurable.mul (E.measurable t ht).2.1).aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with σ hσ
+  have hσ' := Ioo_subset_Icc_self hσ
+  obtain ⟨n1, n2, n3⟩ := E.nonneg t ht σ hσ'
+  rw [Real.norm_of_nonneg (mul_nonneg (M.hh.nonneg σ) n2)]
+  exact mul_le_mul_of_nonneg_left (by linarith [E.total t ht σ hσ']) (M.hh.nonneg σ)
 
 theorem integrable_share (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) {t : ℝ} (ht : 0 < t) :
     IntervalIntegrable (fun σ => h σ * P.pop σ * share P I t σ) volume 0 P.ω := by
@@ -261,32 +268,63 @@ theorem flow (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) :
   integrable _ ht := M.integrable_share E ht
   pressure t _ := M.pressure_share I t
 
-/-- Without pressure from time `ω` on nobody is infected or immune from time `2 * ω` on. -/
-theorem diesOut (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R)
-    (h0 : ∀ t ≥ P.ω, ∫ σ in 0..P.ω, h σ * I t σ = 0) : P.DiesOut I R := by
-  intro t ht a ha
+/-- Somebody who is infected at time `t` is still partly infected at any later age below `ω`. -/
+theorem share_pos (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) {t a s : ℝ} (ht : 0 < t) (ha : 0 ≤ a)
+    (hs : 0 ≤ s) (hd : a + s < P.ω) (hI : 0 < share P I t a) : 0 < share P I (t + s) (a + s) := by
+  have D := (M.share_deriv E (c := t - a) ha (by linarith : a ≤ a + s) hd (by linarith)).1
+  have := D.pos_of_pos (by linarith) (K := C) (ae_of_all _ fun x hx => by
+    have hx0 : 0 < t - a + x := by linarith [hx.1]
+    obtain ⟨n1, n2, n3⟩ := M.share_mem E hx0 (a := x) ⟨ha.trans hx.1.le, (hx.2.trans hd).le⟩
+    have q1 := mul_nonneg (mul_nonneg (M.pressure_mem E hx0).1 (M.setting.hb.nonneg x)) (sub_nonneg.2 n3)
+    have q2 := mul_le_mul_of_nonneg_right (M.setting.hg.le x) n1
+    linarith) (by simpa only [sub_add_cancel] using hI)
+  rwa [show t - a + (a + s) = t + s by ring] at this
+
+/-- If somebody is infected at some time, there is pressure at some time: the infected reach the ages at which
+they infect others. -/
+theorem exists_pressure (M : Mix P C ℓ b h) (E : P.IsSolutionAE S I R) {t : ℝ} (ht : 0 < t)
+    (hI : 0 < ∫ a in 0..P.ω, I t a) : ∃ t₀ > 0, 0 < ∫ σ in 0..P.ω, h σ * I t₀ σ := by
   have hω := M.valid.ω_pos
-  have ht0 : 0 < t := by linarith
-  rcases ha.1.eq_or_lt with h1 | h1
-  · rw [← h1]; exact E.newborn t ht0
-  rcases ha.2.lt_or_eq with h2 | h2
-  · have hC := M.setting.C_nonneg
-    have H := ((M.flow E).cohort a ⟨h1, h2⟩ t (by linarith)).congr_pressure (l' := fun _ => 0)
-      fun τ hτ => by rw [h0 _ (by linarith [hτ.1]), zero_mul]
-    have H0 : Cohort (cut P P.γ) (cut P P.δ) (fun _ => 0) a (fun _ => 0) (fun _ => 0) :=
-      ⟨rfl, rfl, (AEDeriv.const 0 0 a).congr_deriv fun t => by ring,
-        (AEDeriv.const 0 0 a).congr_deriv fun t => by ring⟩
-    have hz : Rate C fun _ => (0 : ℝ) := ⟨measurable_const, fun _ => le_rfl, fun _ => hC⟩
-    obtain ⟨e1, e2⟩ := H0.unique H M.setting.hg M.setting.hw hz hz (ae_of_all _ fun _ _ => rfl)
-      ⟨h1.le, le_rfl⟩
-    simp only [sub_add_cancel] at e1 e2
-    rw [← M.pop_share I t h2, ← M.pop_share R t h2, e1, e2, mul_zero]
-    exact ⟨rfl, rfl⟩
-  · obtain ⟨n1, n2, n3⟩ := E.nonneg t ht0 a ha
-    have := E.total t ht0 a ha
-    rw [h2, pop_end] at this
-    rw [h2] at n1 n2 n3 ⊢
-    constructor <;> linarith
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨c, hc, hH⟩ := M.setting.H_pos
+  -- otherwise at each time almost nobody is infected at the ages above `c`
+  have h1 : ∀ t' > 0, ∀ᵐ a, a ∈ Ioo c P.ω → share P I t' a = 0 := by
+    intro t' ht'
+    have h2 : ∫ σ in Ioo 0 P.ω, h σ * I t' σ = 0 := by
+      rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hω.le]
+      exact le_antisymm (hcon t' ht') (M.pressure_mem E ht').1
+    rw [integral_eq_zero_iff_of_nonneg_ae] at h2
+    · filter_upwards [(ae_restrict_iff' measurableSet_Ioo).1 h2] with a h3 ha
+      have ha' : a ∈ Ioo 0 P.ω := ⟨hc.1.trans_lt ha.1, ha.2⟩
+      have h4 : h a * P.pop a * share P I t' a = 0 := by
+        rw [mul_assoc, M.pop_share I t' ha.2]; exact h3 ha'
+      exact (mul_eq_zero.1 h4).resolve_left (hH a ha).ne'
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with σ hσ using
+        mul_nonneg (M.hh.nonneg σ) (E.nonneg t' ht' σ (Ioo_subset_Icc_self hσ)).2.1
+    · exact (intervalIntegrable_iff_integrableOn_Ioo_of_le hω.le).1 (M.integrable_I E ht')
+  have h2 : ∀ᵐ a : ℝ, ∀ q : ℚ, 0 ≤ (q : ℝ) → a + q ∈ Ioo c P.ω → share P I (t + q) (a + q) = 0 := by
+    refine ae_all_iff.2 fun q => ?_
+    by_cases hq : 0 ≤ (q : ℝ)
+    · filter_upwards [(measurePreserving_add_right volume (q : ℝ)).quasiMeasurePreserving.ae
+        (h1 (t + q) (by linarith))] with a h3 _ using h3
+    · exact ae_of_all _ fun a h3 => absurd h3 hq
+  -- so almost nobody is infected at time `t`
+  have h3 : ∫ a in 0..P.ω, I t a = 0 := by
+    rw [intervalIntegral.integral_of_le hω.le, integral_Ioc_eq_integral_Ioo]
+    refine integral_eq_zero_of_ae ((ae_restrict_iff' measurableSet_Ioo).2 ?_)
+    filter_upwards [h2] with a h3 ha
+    obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (max_lt (sub_lt_sub_right hc.2 a) (sub_pos.2 ha.2))
+    have q1 := (le_max_left _ _).trans_lt hq1
+    have q2 := (le_max_right _ _).trans_lt hq1
+    have h4 := h3 q q2.le ⟨by linarith, by linarith⟩
+    have h5 : share P I t a = 0 := by
+      by_contra hne
+      have := M.share_pos E ht ha.1.le q2.le (by linarith)
+        (lt_of_le_of_ne (M.share_mem E ht (Ioo_subset_Icc_self ha)).1 (Ne.symm hne))
+      exact this.ne' h4
+    rw [← M.pop_share I t ha.2, h5, mul_zero]; rfl
+  exact hI.ne' h3
 
 end Mix
 
