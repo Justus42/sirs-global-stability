@@ -194,8 +194,8 @@ Drei Einschränkungen:
 | Zwei stabile Niveaus (PR 275) | Handbeweis | nein, aus demselben Grund. Der Widerspruch besteht ebenso, die Absicherung durch Lean fehlt hier noch |
 | Genau eines bei g ≤ 2w (Satz A, Teil 1), Satz C | A in Lean, C Handbeweis, Status behauptet | **möglich**, falls ihr Modell unseres enthält und ihr Beweis unter solchen Bedingungen trägt |
 | Einpendeln aller Verläufe bei g ≤ 2w (Satz A, Teil 2) | in Lean | nach dem Abstract nein: Er meldet mit Infektion nur **lokale** Stabilität „under certain conditions“ |
-| Lokale Stabilität bei g ≤ 2w (schwächerer Teil davon) | folgt aus dem Einpendeln | **möglich**, falls ihre „certain conditions“ ähnlich lauten |
-| Lösbarkeit, keine Infektion auf Dauer bei R0 ≤ 1 | aus Okuwa u. a. 2019 bekannt | ja, beides meldet der Abstract. Neu ist es ohnehin nicht |
+| Lokale Stabilität bei g ≤ 2w | Handbeweis (M(t) steigt nie, Satz A Teil 2), nicht Teil der Lean-Aussage | **möglich**, falls ihre „certain conditions“ ähnlich lauten |
+| Lösbarkeit, kein Gleichgewicht mit Infektion bei R0 ≤ 1 | aus Okuwa u. a. 2019 bekannt | ja, der Abstract meldet beides, sogar globale Stabilität ohne Infektion bei R0 ≤ 1. Neu ist es bei uns ohnehin nicht |
 | Viele Städte, Kontakte nach dem Alter beider (PR 277) | Handbeweis | Städte oder Gruppen nennt er nicht. Berührt wäre höchstens „genau eines“ für eine einzige Stadt |
 | Zwei gleiche Städte, zwei stabile Zustände (PR 277, Beispiel 5) | Intervallrechnung | kein Hinweis |
 | Lange Immunität, Stabilitätsbedingungen (PR 278, Satz 2) | Handbeweis | **offen**, denn ihre „certain conditions“ kennen wir nicht |
