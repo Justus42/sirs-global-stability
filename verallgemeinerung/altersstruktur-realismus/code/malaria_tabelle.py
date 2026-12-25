@@ -7,7 +7,6 @@ n = 1600; A = 80.; da = np.full(n, A/n); a = (np.arange(n)+.5)*A/n
 g0 = 6/(1+11*np.exp(-.05*a)); w0 = 1/(5-4*np.exp(-.05*a))
 G0 = 22.7*a*np.exp(-.0934*a); b0 = G0/G0.max(); h0 = G0**.302
 mu = 5.8*(2e-3+9e-2*np.exp(-2.1*a)+1e-4*np.exp(.09*a))
-delta = 1e-3*(.658*np.exp(-3.405e-1*a)+4e-4*np.exp(4.44e-1*np.minimum(a, 60)))
 l = np.exp(-np.cumsum(mu*da))
 Js = np.geomspace(1e-3, 300, 45)          # maximal force of infection per year
 
