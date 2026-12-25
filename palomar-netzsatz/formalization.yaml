@@ -9,7 +9,7 @@ project:
 
     The model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (besides the susceptible) and additional deaths in both stages and among the immune (recovered and vaccinated alike). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are not vaccinated; cities without births have no deaths at all; and infection can get from every city to every city. R0 is the spectral radius of the next-generation matrix.
 
-    If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can infect others converges to it, if every city satisfies one of:
+    If R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:
     (A) no additional deaths;
     (B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average at least as long as the second (weaker inequalities suffice);
     (C) lifelong immunity.
