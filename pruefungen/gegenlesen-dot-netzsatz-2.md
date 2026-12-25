@@ -24,7 +24,7 @@ Jeder Punkt ist an der Challenge nachgesehen.
 | „some newborn are not vaccinated“ setzt Geburten voraus | gering | Im EXPLAINER ausgeschrieben. Im Abstract folgt es aus dem Wortlaut |
 | Einzigkeit gilt ohne Bedingung, Stabilität nur mit | gering | Steht schon in zwei Sätzen, unverändert |
 | „every solution“ nur für zulässige Startwerte | ohne Angabe | Steht in den Metadaten und in Lean. Der Abstract spricht von Menschenzahlen, die nicht negativ sein können, und bleibt aus Platzgründen |
-| Kommentar γ ≤ δI in der Challenge gilt nur zusammen mit mR ≤ mI | ohne Angabe | Steht dort im selben Punkt nach dieser Bedingung, unverändert |
+| Kommentar γ ≤ δI in der Challenge gilt nur zusammen mit mR ≤ mI | ohne Angabe | Stand dort im selben Punkt nach dieser Bedingung. Der Kommentar nennt sie jetzt ausdrücklich und zählt Todesfälle mit, wie Abstract und EXPLAINER |
 | Umrechnung: auch die Geburten werden angepasst | ohne Angabe | Im EXPLAINER ergänzt |
 | Anderer Leitsatz („One sufficient approach …“) | Vorschlag | Nicht übernommen. Der Leitsatz ist richtig: „The main one“ sagt nicht, dass die Bedingung überall nötig ist, und die Bedingungen folgen im Einzelnen |
 | Lu und Lu 2018: laut Suchauszug Geburten im Verhältnis zur Bevölkerung | Hinweis | Von uns nicht bestätigt, in den Metadaten so gekennzeichnet |

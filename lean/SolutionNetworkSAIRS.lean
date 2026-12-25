@@ -81,8 +81,10 @@ structure Valid (r : Rates n) : Prop where
 * Immunity lasts for life.
 * People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have at most as high an
   additional death rate as the infected of each of the two stages and one of two inequalities holds. The first one
-  holds, for example, if `δA i ≤ δI i` and `mA i ≤ mI i`, and also if `δA i = 0`. The second one holds, for example, if
-  `γ i ≤ δI i`, so if immunity lasts on average at least as long as stage `I`, both counted without deaths. -/
+  holds, for example, if stage `A` lasts on average at least as long as stage `I`, the second one if immunity does. Here
+  deaths count as leaving, so this means `α i + δA i + mA i ≤ δI i + mI i` and `γ i + mR i ≤ δI i + mI i`. The first one
+  also holds if `δA i ≤ δI i` and `mA i ≤ mI i`, or if `δA i = 0`. For the second one `γ i ≤ δI i` is enough, because
+  `mR i ≤ mI i`. -/
 def Covered (r : Rates n) (i : Fin n) : Prop :=
   (r.mA i = 0 ∧ r.mI i = 0 ∧ r.mR i = 0) ∨ r.γ i = 0 ∨
     (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i ∧
