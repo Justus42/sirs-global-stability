@@ -35,8 +35,8 @@ city, directly or through others. All rates may differ between cities. One city 
 **The condition** (`Rates.Covered`) on every city, used only for stability and convergence if `1 < R0`. At least one of
 three things holds: nobody dies from additional causes; or immunity lasts for life; or people recover from the second
 stage, and either the susceptible are not vaccinated (the newborn may be), or the immune have at most as high an
-additional death rate as the infected of either stage and one of two inequalities holds. Different cities may satisfy
-different parts.
+additional death rate as the infected of each of the two stages and one of two inequalities holds. Different cities may
+satisfy different parts.
 
 **The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the
 average number of people in city `i` whom one infected person from city `j` infects over both stages, as long as
@@ -65,8 +65,9 @@ stage; or the susceptible are vaccinated and the immune have a higher additional
 the two stages; or the susceptible are vaccinated and both inequalities fail. In the last case the first stage lasts
 shorter on average than the second stage, and so does immunity. For the first case we know one formal proof by others in
 a special case, a malaria model; we have not checked it. In the second case convergence can fail, by
-`not_every_solution_converges`. If no city is of this second kind, we know no counterexample. For `R0 ≤ 1` only the case
-named above at `extinction` is missing.
+`not_every_solution_converges`; this is proved only for networks in which the infected have no additional deaths. If no
+city is of this second kind, we know no counterexample. For `R0 ≤ 1` only the case named above at `extinction` is
+missing.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
 equal in all groups. With `R0` as defined here, the statements contain its theorems on extinction, on the number of
@@ -150,9 +151,9 @@ structure Valid (r : Rates n) : Prop where
 * There are no additional deaths.
 * Immunity lasts for life.
 * People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have at most as high an
-  additional death rate as the infected of either stage and one of two inequalities holds. The first one holds, for
-  example, if `δA i ≤ δI i` and `mA i ≤ mI i`, and also if `δA i = 0`. The second one holds, for example, if
-  `γ i ≤ δI i`, so if immunity, counted without deaths, lasts on average at least as long as stage `I`. -/
+  additional death rate as the infected of each of the two stages and one of two inequalities holds. The first one
+  holds, for example, if `δA i ≤ δI i` and `mA i ≤ mI i`, and also if `δA i = 0`. The second one holds, for example, if
+  `γ i ≤ δI i`, so if immunity lasts on average at least as long as stage `I`, both counted without deaths. -/
 def Covered (r : Rates n) (i : Fin n) : Prop :=
   (r.mA i = 0 ∧ r.mI i = 0 ∧ r.mR i = 0) ∨ r.γ i = 0 ∨
     (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i ∧
@@ -265,10 +266,10 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : r.
         ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
   sorry
 
-/-- **If `R0 ≤ 1`, the infection dies out.** There is no equilibrium with infection. If in every city the susceptible are
-not vaccinated, or immunity lasts for life, or the immune have at most as high an additional death rate as the infected
-of either stage, then the state without infection is stable, and every solution converges to it. Every city that is
-`Covered` is of this kind. -/
+/-- **If `R0 ≤ 1`, the infection dies out.** There is no equilibrium with infection. If in every city the susceptible
+are not vaccinated, or immunity lasts for life, or the immune have at most as high an additional death rate as the
+infected of each of the two stages, then the state without infection is stable, and every solution converges to it.
+Every city that is `Covered` is of this kind. -/
 theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧
       ((∀ i, r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i)) → r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut) := by
