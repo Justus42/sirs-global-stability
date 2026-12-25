@@ -1,0 +1,2 @@
+exponential   endemic      reporting known 0.88 (0.70-0.97), estimate below the true 1 y in 98% of runs; unknown 0.76 (0.48-1.29)
+exponential   introduction reporting known 0.98 (0.92-1.03), estimate below the true 1 y in 78% of runs; unknown 0.99 (0.92-1.09)

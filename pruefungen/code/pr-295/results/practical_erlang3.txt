@@ -1,0 +1,2 @@
+Erlang-3      endemic      reporting known 1.09 (1.05-1.14), estimate below the true 1 y in 1% of runs; unknown 3.48 (1.52-14.33)
+Erlang-3      introduction reporting known 1.11 (1.05-1.17), estimate below the true 1 y in 0% of runs; unknown 2.42 (1.53-7.48)

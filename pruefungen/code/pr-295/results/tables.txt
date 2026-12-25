@@ -1,0 +1,21 @@
+after introduction, 6 years
+    0.90 y: 1.7e-02 [1.8e-2]
+    1.00 y: 2.4e-13 [0]
+    1.25 y: 5.8e-02 [4.8e-2]
+    1.50 y: 1.6e-01 [0.13]
+    2.00 y: inf [impossible]   even with nobody immune at the start min S = -0.094
+annual wave
+    0.25 y: 9.9e-15 [0]
+    0.50 y: 6.9e-15 [0]
+    1.00 y: 2.0e-15 [0]
+    1.50 y: 1.9e-14 [0]
+    2.00 y: inf [impossible]   even with nobody immune at the start min S = -0.061
+two-year wave
+    8.00 y: 9.7e-02 [9.2e-2]
+   10.00 y: 1.1e-15 [0]
+   12.00 y: 7.9e-02 [7.5e-2]
+two-year wave, reporting unknown
+    6.00 y: 6.4e-03 [0.6e-2], assumed/true infections 1.47
+   10.00 y: 9.9e-16 [0], assumed/true infections 1.00
+   14.00 y: 2.7e-03 [0.3e-2], assumed/true infections 0.76
+   40.00 y: 7.1e-03 [0.7e-2], assumed/true infections 0.29
