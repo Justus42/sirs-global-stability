@@ -1,0 +1,4 @@
+SIRS.FatalNetwork.Shift: kernel accepts
+SIRS.FatalNetwork.WiderStatement: kernel accepts
+SIRS.FatalNetwork.WiderMain: kernel accepts
+SIRS.FatalNetwork.WiderExample: kernel accepts

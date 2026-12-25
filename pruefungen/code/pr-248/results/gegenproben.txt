@@ -1,0 +1,27 @@
+every-state-admissible: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV ok; Endemic ok; Main FAILS: Main.lean:232:61: error: Type mismatch
+sorry: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV ok; Endemic ok; Main ok; Example ok;
+unchanged: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV ok; Endemic ok; Main ok; Example ok;
+weak-convergence-without-stability: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV FAILS: WeakV.lean:167:28: error(lean.unknownIdentifier): Unknown identifier `hstab`
+sorry: audit exit 1
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.exists_lyapunov_function depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.stable_endemic depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.tendsto_endemic depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.Examples.ringMixed_stable depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.Examples.ringMixedCritical_extinction depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.eq_of_Vdot_eq_zero depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.Vdot_nonpos depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.mixLoss_nonneg depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.thresholdLaw depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.not_stable_diseaseFree depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ImmuneBirths.thresholdTheorem depends on sorryAx
+unchanged: audit exit 0
+R0-without-deaths: Statement ok; Reduction FAILS: Reduction.lean:57:2: error: Type mismatch
+no-loss-condition: Statement ok; Reduction FAILS: Reduction.lean:43:51: error: Application type mismatch: The argument
+delta1-may-be-zero: Statement ok; Reduction FAILS: Reduction.lean:35:27: error: Application type mismatch: The argument
+V-may-increase: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV FAILS: WeakV.lean:133:40: error: Application type mismatch: The argument
+without-irreducibility: Statement ok; Reduction FAILS: Reduction.lean:29:17: error(lean.invalidField): Invalid field `nonneg`: The environment do
+every-start-to-endemic: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV ok; Endemic ok; Main FAILS: Main.lean:232:61: error: Type mismatch
+V-weight-of-x-without-births: Statement ok; Reduction ok; Dynamics ok; LyapunovV FAILS: LyapunovV.lean:259:77: error: unsolved goals
+second-stage-without-deaths: Statement FAILS: Statement.lean:93:80: error: unsolved goals
+extinction-any-R0: Statement ok; Reduction ok; Dynamics ok; LyapunovV ok; WeakV ok; Endemic ok; Main FAILS: Main.lean:54:75: error: Type mismatch
+y-fixed-also-for-lifelong: Statement ok; Reduction ok; Dynamics ok; LyapunovV FAILS: LyapunovV.lean:194:52: error: Application type mismatch: The argument

@@ -1,0 +1,213 @@
+import Neu
+import Alt
+import WiderStatement
+open SIRS.FatalNetwork (Params)
+
+namespace Pruefer
+variable {n : ℕ}
+
+def alt (r : NetworkSAIRS.Rates n) : AltSAIRS.Rates n :=
+  ⟨r.βA, r.βI, r.α, r.δA, r.δI, r.γ, r.ν, r.μ, r.p, r.mA, r.mI, r.mR⟩
+
+def par (r : NetworkSAIRS.Rates n) : Params (Fin n) where
+  WA := r.βA
+  WI := r.βI
+  α := r.α
+  κ := r.δA
+  γ := r.δI
+  δ := r.γ
+  ν := r.ν
+  μ := r.μ
+  p := r.p
+  dA := r.mA
+  dY := r.mI
+  dZ := r.mR
+
+/-- old Covered implies new Covered -/
+theorem old_new (r : NetworkSAIRS.Rates n) (h : r.Valid) (i : Fin n) (c : (alt r).Covered i) : r.Covered i := by
+  rcases c with c | c | ⟨c, d | ⟨d, e⟩⟩
+  · exact .inl c
+  · exact .inr (.inl c)
+  · exact .inr (.inr ⟨c, .inl d⟩)
+  · have d' : r.mR i = 0 := d
+    refine .inr (.inr ⟨c, .inr ⟨d' ▸ h.mA_nonneg i, d' ▸ h.mI_nonneg i, ?_⟩⟩)
+    rw [d', add_zero]; exact e
+
+/-- for mR = 0 nothing changes -/
+theorem same_of_zero (r : NetworkSAIRS.Rates n) (h : r.Valid) (i : Fin n) (d : r.mR i = 0) :
+    r.Covered i ↔ (alt r).Covered i := by
+  refine ⟨?_, old_new r h i⟩
+  rintro (c | c | ⟨c, d' | ⟨-, -, e⟩⟩)
+  · exact .inl c
+  · exact .inr (.inl c)
+  · exact .inr (.inr ⟨c, .inl d'⟩)
+  · refine .inr (.inr ⟨c, .inr ⟨d, ?_⟩⟩)
+    rw [d, add_zero] at e; exact e
+
+/-- old extinction condition implies the new one -/
+theorem ext_old_new (r : NetworkSAIRS.Rates n) (h : r.Valid) (i : Fin n)
+    (c : r.ν i = 0 ∨ r.mR i = 0 ∨ r.γ i = 0) :
+    r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i) := by
+  rcases c with c | c | c
+  · exact .inl c
+  · exact .inr (.inr ⟨c ▸ h.mA_nonneg i, c ▸ h.mI_nonneg i⟩)
+  · exact .inr (.inl c)
+
+/-- "Every city that is Covered is of this kind" -/
+theorem covered_ext (r : NetworkSAIRS.Rates n) (i : Fin n) (c : r.Covered i) :
+    r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i) := by
+  rcases c with ⟨a, b, c⟩ | c | ⟨-, d | ⟨d, e, -⟩⟩
+  · exact .inr (.inr ⟨by rw [a, c], by rw [b, c]⟩)
+  · exact .inr (.inl c)
+  · exact .inl d
+  · exact .inr (.inr ⟨d, e⟩)
+
+/-- both files say the same -/
+theorem covered_iff (r : NetworkSAIRS.Rates n) (i : Fin n) :
+    r.Covered i ↔ (par r).CondA i ∨ (par r).WiderB i ∨ (par r).CondC i := by
+  unfold NetworkSAIRS.Rates.Covered Params.CondA Params.WiderB Params.CondC Params.Milder par
+  simp only [and_assoc]; tauto
+theorem ext_iff (r : NetworkSAIRS.Rates n) (i : Fin n) :
+    (r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i)) ↔
+      (par r).ν i = 0 ∨ (par r).δ i = 0 ∨ (par r).Milder i := Iff.rfl
+theorem valid_iff (r : NetworkSAIRS.Rates n) : r.Valid ↔ (par r).Valid :=
+  ⟨fun ⟨a,b,c,d,e,f,g,h,i,j,k,l,m,o,q,s,t⟩ => ⟨a,b,c,d,e,f,g,h,i,j,k,l,m,o,q,s,t⟩,
+   fun ⟨a,b,c,d,e,f,g,h,i,j,k,l,m,o,q,s,t⟩ => ⟨a,b,c,d,e,f,g,h,i,j,k,l,m,o,q,s,t⟩⟩
+theorem R0_eq (r : NetworkSAIRS.Rates n) : r.R0 = (par r).R0 := rfl
+
+/-- statement 3: the two alternatives there exclude each other -/
+theorem cex_excl (r : NetworkSAIRS.Rates n) (i : Fin n) (a : r.mA i = 0)
+    (g : 0 < r.γ i) (v : 0 < r.ν i) (m : 0 < r.mR i) : ¬ r.Covered i := by
+  rintro (⟨-, -, c⟩ | c | ⟨-, d | ⟨d, -⟩⟩) <;> linarith
+/-- statement 3 old and new are equivalent city by city -/
+theorem cex_same (r : NetworkSAIRS.Rates n) (h : r.Valid) (i : Fin n) (a : r.mA i = 0) :
+    r.Covered i ↔ (alt r).Covered i := by
+  refine ⟨?_, old_new r h i⟩
+  rintro (c | c | ⟨c, d | ⟨d, e, f⟩⟩)
+  · exact .inl c
+  · exact .inr (.inl c)
+  · exact .inr (.inr ⟨c, .inl d⟩)
+  · have z : r.mR i = 0 := le_antisymm (a ▸ d) (h.mR_nonneg i)
+    exact (same_of_zero r h i z).1 (.inr (.inr ⟨c, .inr ⟨d, e, f⟩⟩))
+
+/-- the two conversions, one city. κ γ δ ν dA dY dZ in the letters of the library. γ = 0, κ = 0 allowed. -/
+theorem convert {α κ γ δ ν μ p dA dY dZ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) (hγ : 0 ≤ γ) (hδ : 0 < δ) (hν : 0 < ν)
+    (hμ : 0 < μ) (hp : 0 ≤ p) (hp1 : p ≤ 1) (hZ : 0 < dZ) (hA : dZ ≤ dA) (hY : dZ ≤ dY) :
+    ∃ f k, 0 < f ∧ f < ν ∧ f < dZ ∧ 0 < k ∧ k < 1 ∧ k * (δ + dZ - f) = δ ∧ k * ν = ν - f ∧
+      -- new rates, k κ, k γ, δ + dZ - f, ν - f, μ + f, new additional deaths
+      0 < dA - f + (1 - k) * κ ∧ 0 < dY - f + (1 - k) * γ ∧ 0 < δ + dZ - f ∧
+      -- births in new units
+      (0 < μ * (1 - p) + k * μ * p) ∧
+      -- the equations, with Z = k z
+      (∀ x z F, μ * (1 - p) - μ * x + δ * z - ν * x - x * F =
+        μ * (1 - p) - (μ + f) * x + (δ + dZ - f) * (k * z) - (ν - f) * x - x * F) ∧
+      (∀ a F, F - (α + κ + μ + dA) * a = F - (α + k * κ + (μ + f) + (dA - f + (1 - k) * κ)) * a) ∧
+      (∀ a y, α * a - (γ + μ + dY) * y = α * a - (k * γ + (μ + f) + (dY - f + (1 - k) * γ)) * y) ∧
+      (∀ x a y z, k * (μ * p + κ * a + γ * y + ν * x - (δ + μ + dZ) * z) =
+        k * μ * p + k * κ * a + k * γ * y + (ν - f) * x - ((δ + dZ - f) + (μ + f) + 0) * (k * z)) ∧
+      -- the inequalities
+      (κ * (α + κ + dA) ≤ κ * (γ + dY) + α * γ ↔
+        (k * κ) * (α + k * κ + (dA - f + (1 - k) * κ)) ≤ (k * κ) * (k * γ + (dY - f + (1 - k) * γ)) + α * (k * γ)) ∧
+      (κ * (δ + dZ) ≤ κ * (γ + dY) + α * γ ↔
+        (k * κ) * (δ + dZ - f) ≤ (k * κ) * (k * γ + (dY - f + (1 - k) * γ)) + α * (k * γ)) := by
+  obtain ⟨f, ⟨h0, h1⟩, hf⟩ : ∃ f ∈ Set.Ioo 0 (min ν dZ), (ν - f) * (δ + dZ - f) - δ * ν = 0 := by
+    have hm : 0 < min ν dZ := lt_min hν hZ
+    have := intermediate_value_Ioo' hm.le
+      (f := fun f => (ν - f) * (δ + dZ - f) - δ * ν) (by fun_prop)
+    apply this
+    constructor
+    · rcases min_choice ν dZ with h | h <;> simp only [h] <;> nlinarith [mul_pos hν hδ, mul_pos hZ hδ]
+    · nlinarith [mul_pos hν hZ]
+  have hfν : f < ν := lt_of_lt_of_le h1 (min_le_left _ _)
+  have hfZ : f < dZ := lt_of_lt_of_le h1 (min_le_right _ _)
+  have hD : 0 < δ + dZ - f := by linarith
+  obtain ⟨k, hk⟩ : ∃ k, k = δ / (δ + dZ - f) := ⟨_, rfl⟩
+  have k0 : 0 < k := hk ▸ div_pos hδ hD
+  have k1 : k < 1 := by rw [hk, div_lt_one hD]; linarith
+  have e1 : k * (δ + dZ - f) = δ := by rw [hk]; field_simp
+  have e2 : k * ν = ν - f := by rw [hk]; field_simp; linarith
+  have c1 : 0 ≤ (1 - k) * κ := mul_nonneg (by linarith) hκ
+  have c2 : 0 ≤ (1 - k) * γ := mul_nonneg (by linarith) hγ
+  refine ⟨f, k, h0, hfν, hfZ, k0, k1, e1, e2, by linarith, by linarith, hD, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rcases hp1.lt_or_eq with h | h
+    · have := mul_pos hμ (sub_pos.2 h); have := mul_nonneg (mul_pos k0 hμ).le hp; linarith
+    · subst h; have := mul_pos k0 hμ; linarith
+  · intro x z F; linear_combination (-z) * e1
+  · intro a F; ring
+  · intro a y; ring
+  · intro x a y z; linear_combination x * e2
+  · rw [← sub_nonneg, ← sub_nonneg (b := (k * κ) * _), ← mul_nonneg_iff_of_pos_left k0]
+    exact iff_of_eq (congrArg _ (by ring))
+  · rw [← sub_nonneg, ← sub_nonneg (b := (k * κ) * _), ← mul_nonneg_iff_of_pos_left k0]
+    exact iff_of_eq (congrArg _ (by ring))
+
+/-- Lemma 1 of SATZ.md under the condition of the new statement; also γ = 0, but then γ~ = 0. -/
+theorem lemma1 {α κ γ δ dZ dA dY f : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) (hγ : 0 ≤ γ) (hδ : 0 < δ)
+    (_hf : 0 < f) (hfZ : f < dZ) (hA : dZ ≤ dA) (hY : dZ ≤ dY) :
+    let δ' := δ + dZ - f; let κ' := κ * δ / δ'; let α' := α + κ + dA - f - κ'
+    let γ' := δ * α * γ / (δ' * α')
+    0 < α' ∧ 0 ≤ κ' ∧ 0 ≤ γ' ∧ 0 < γ + dY - f - γ' ∧ α' * γ' = α * γ * (δ / δ') := by
+  intro δ' κ' α' γ'
+  have hd : 0 < δ' := by simp only [δ']; linarith
+  have hk : κ' ≤ κ := by
+    simp only [κ']; rw [div_le_iff₀ hd]; exact mul_le_mul_of_nonneg_left (by simp only [δ']; linarith) hκ
+  have ha : α < α' := by simp only [α']; linarith
+  have ha0 : 0 < α' := hα.trans ha
+  have hg : γ' ≤ γ := by
+    simp only [γ']; rw [div_le_iff₀ (mul_pos hd ha0)]
+    have : δ * α ≤ δ' * α' := mul_le_mul (by simp only [δ']; linarith) ha.le hα.le hd.le
+    nlinarith
+  refine ⟨ha0, by positivity, by positivity, by linarith, ?_⟩
+  simp only [γ']; field_simp
+
+/-- claims in the comments -/
+theorem ex1 {α κ γ dA dY : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) (h : κ ≤ γ) (h' : dA ≤ dY) :
+    κ * (α + κ + dA) ≤ κ * (γ + dY) + α * γ := by nlinarith
+theorem ex2 {α κ γ δ dZ dY : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) (hγ : 0 < γ) (h : δ ≤ γ) (h' : dZ ≤ dY) :
+    κ * (δ + dZ) ≤ κ * (γ + dY) + α * γ := by nlinarith [mul_pos hα hγ]
+/-- "In the last case the first stage and immunity both last shorter than the second stage" -/
+theorem last {α κ γ δ dA dY dZ μ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) (hγ : 0 ≤ γ)
+    (h1 : ¬ κ * (α + κ + dA) ≤ κ * (γ + dY) + α * γ) (h2 : ¬ κ * (δ + dZ) ≤ κ * (γ + dY) + α * γ) :
+    γ + μ + dY < α + κ + μ + dA ∧ γ + μ + dY < δ + μ + dZ := by
+  have := mul_nonneg hα.le hγ
+  constructor <;> by_contra h <;> push_neg at h
+  · exact h1 (by nlinarith [mul_le_mul_of_nonneg_left (by linarith : α + κ + dA ≤ γ + dY) hκ])
+  · exact h2 (by nlinarith [mul_le_mul_of_nonneg_left (by linarith : δ + dZ ≤ γ + dY) hκ])
+
+/-- a valid one-city network, newly covered, all rates positive. d = recovery rate of stage I;
+d = 0 shows the new extinction case without recovery there. -/
+noncomputable def ex (d : ℝ) : NetworkSAIRS.Rates 1 :=
+  ⟨Matrix.of fun _ _ => 1, Matrix.of fun _ _ => 1, fun _ => 1, fun _ => 1, fun _ => d, fun _ => 1, fun _ => 1, fun _ => 1, fun _ => 1/2,
+    fun _ => 1, fun _ => 1, fun _ => 1⟩
+theorem ex_valid (d : ℝ) (hd : 0 ≤ d) : (ex d).Valid where
+  βA_nonneg := by simp [ex]
+  βI_nonneg := by simp [ex]
+  irreducible := by
+    rw [Matrix.isIrreducible_iff_exists_pow_pos (by intro i j; simp only [ex, Matrix.add_apply, Matrix.of_apply]; norm_num)]
+    exact fun i j => ⟨1, one_pos, by simp only [ex, pow_one, Matrix.add_apply, Matrix.of_apply]; norm_num⟩
+  α_pos := by simp [ex]
+  δA_nonneg := by simp [ex]
+  δI_nonneg := by simp [ex, hd]
+  γ_nonneg := by simp [ex]
+  ν_nonneg := by simp [ex]
+  μ_nonneg := by simp [ex]
+  p_nonneg := by simp [ex]
+  p_le_one := by intro i; simp [ex]; norm_num
+  mA_nonneg := by simp [ex]
+  mI_nonneg := by simp [ex]
+  mR_nonneg := by simp [ex]
+  leave_I := by intro i; simp only [ex]; linarith
+  renewal := by intro i; simp only [ex]; norm_num
+  closed := by simp [ex]
+theorem ex_new : (ex 1).Covered 0 ∧ ¬ (alt (ex 1)).Covered 0 := by
+  constructor
+  · refine .inr (.inr ⟨by simp [ex], .inr ⟨le_rfl, le_rfl, .inr ?_⟩⟩); simp only [ex]; norm_num
+  · simp [AltSAIRS.Rates.Covered, alt, ex]
+theorem ex_ext : (ex 0).mR 0 ≤ (ex 0).mA 0 ∧ (ex 0).mR 0 ≤ (ex 0).mI 0 ∧ ¬ (ex 0).Covered 0 := by
+  refine ⟨le_rfl, le_rfl, ?_⟩; simp [NetworkSAIRS.Rates.Covered, ex]
+end Pruefer
+#print axioms Pruefer.convert
+#print axioms Pruefer.lemma1
+#print axioms Pruefer.covered_iff
+#print axioms Pruefer.ex_valid
+#print axioms Pruefer.old_new

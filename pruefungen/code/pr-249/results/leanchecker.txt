@@ -1,0 +1,8 @@
+SIRS.LateWaning.Statement ok
+SIRS.LateWaning.Reduction ok
+SIRS.LateWaning.Dynamics ok
+SIRS.LateWaning.City ok
+SIRS.LateWaning.LyapunovV ok
+SIRS.LateWaning.Box ok
+SIRS.LateWaning.Main ok
+SIRS.LateWaning.Example ok

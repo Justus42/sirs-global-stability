@@ -1,0 +1,44 @@
+=== 1. EXAKTE BRUCHRECHNUNG (fractions.Fraction, Fehler = 0) ===
+  [OK] 500 Zufallsstaedte mit mR <= mA, mR <= mI (p in [0,1]): (M) strikt, Valid, ODE, S0, R0, (I1)/(I2+) exakt.
+  [OK] 12 x 50 = 600 exakte Randfaelle bestanden.
+  [OK] 49 exakte Faelle mit f1 = l1 (mI~ = 0, alle Todesfaelle weg) bestanden.
+  [OK] Negativkontrolle: 103/500 allgemeine Staedte verletzen (M) -> mI~ < 0 oder alpha~ <= 0.
+  [OK] Expliziter Zeuge (alpha=1, deltaA=2, deltaI=1, gamma=3, nu=4, mA=10, mI=2, mR=2):
+       altes (I2) wahr, (I1) falsch, (I2+) falsch -> nach Umrechnung verfehlt die Stadt beide Lean-Ungleichungen.
+  [OK] Randfaelle fuer Equivalenz (f1 <= l1) vs (f1 < rho_hat & N(-f1) >= 0) bei deltaI=0 geprueft:
+       Bei deltaI=0 und rho_hat = f1 (z.B. gamma=0, nu>=mR=mI oder nu*mR=0, mI=0) gilt f1 <= l1, aber nicht f1 < rho_hat.
+       Bei deltaI=0, gamma>0, nu>0, mR>0, mR<=mA, mI=0 gilt alpha~ > 0, aber mI~ = -f1 < 0.
+  [OK] 63 exakte Gleichheitsfaelle fuer I1_eq bestanden.
+  [OK] 100 exakte Gleichheitsfaelle fuer I2plus_eq bestanden.
+  [OK] 200 gemischte Zufallsnetze (n=1..5, inkl. geschlossener Staedte, p=0, p=1, deltaI=0, mR=mA=mI):
+       Valid, Irreduzibilitaet, S0, R0, nextGen = D^-1 M D, charpoly, force und alle 4n ODEs exakt gleich.
+
+=== 2. HOCHPRAEZISION (Decimal, 100 Stellen, irrationale f1) ===
+  [OK] 1000 Zufallsstaedte (Skala 10^-6..10^6, inkl. Randgleichheit, deltaA=0, p=0/1):
+       max rel. Residuum D(-f1):       9.867e-100
+       max rel. Residuum Summen:       4.502e-89
+       max rel. Residuum ODE-RHS:      1.802e-89
+       max rel. Residuum S0:           2.489e-90
+       min alpha~: 2.618e-6, min mI~: 7.865e-12
+  [OK] 200 gemischte Zufallsnetze (n=2..5):
+       max rel. Residuum nextGen-Aehn.: 4.836e-94
+       max rel. Residuum charpoly(M):   1.253e-90
+
+=== 3. NUMERISCHER VERLAUFSTEST (RK4, float64, gemischtes 3-Staedte-Netz) ===
+  [OK] Transformierte Staedte: [True, True, False], f1 = [0.3, 0.23381, 0.0]
+       c_i = [0.356364, 0.34513, 1.0]
+       max |T(u(t)) - u~(t)| auf t in [0, 20] (dt=0.005, RK4): 3.775e-15
+
+=== 4. GEZIELTE RANDSUCHE NACH GEGENBEISPIELEN (Decimal, 100 Stellen) ===
+  [OK] tiny gamma, huge nu, mR=mA=mI:
+       mR - f1 = 1.000e-40, alpha~ = 2.000e-10, mI~ = 5.000e-11, c = 1.000e-15
+  [OK] tiny mR, huge gamma, mR=mA=mI:
+       mR - f1 = 1.000e-20, alpha~ = 3.000e-20, mI~ = 1.667e-20, c = 1.000e+0
+  [OK] huge mR=mA=mI, tiny alpha, tiny deltaI:
+       mR - f1 = 1.000e-15, alpha~ = 1.000e+10, mI~ = 2.000e-15, c = 1.000e-25
+  [OK] deltaA=0, mR=mA=mI, p=1, huge nu:
+       mR - f1 = 1.000e-35, alpha~ = 1.000e-10, mI~ = 2.000e-35, c = 1.000e-17
+  [OK] mR=mA=mI, deltaI=0, tiny gamma, huge nu:
+       mR - f1 = 1.000e-35, alpha~ = 2.000e-10, mI~ = 1.000e-35, c = 1.000e-17
+
+FERTIG: Kein Gegenbeispiel zu Lemma 1 oder der Netzsatz-Umrechnung gefunden.

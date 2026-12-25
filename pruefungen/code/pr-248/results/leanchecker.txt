@@ -1,0 +1,15 @@
+SIRS.ImmuneBirths.Statement: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.Reduction: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.Dynamics: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.LyapunovV: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.WeakV: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.Endemic: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.Main: exit 0, keine Ausgabe
+SIRS.ImmuneBirths.Example: exit 0, keine Ausgabe
+SIRS.ImmuneStages.OneCity: exit 0, keine Ausgabe
+SIRS.ImmuneStages.LyapunovV: exit 0, keine Ausgabe
+SIRS.ImmuneStages.Dynamics: exit 0, keine Ausgabe
+SIRS.TwoVariants.Semiflow: exit 0, keine Ausgabe
+SIRS.FatalNetwork.Linear: exit 0, keine Ausgabe
+SIRS.Demography.Fractions: exit 0, keine Ausgabe
+Controls.KernelBypass (Kontrolle): abgelehnt
