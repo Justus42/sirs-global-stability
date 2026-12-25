@@ -34,7 +34,7 @@ is infected and vaccination has reached its steady state. These numbers form a m
 the number of people whom one infected person infects.
 
 - **If *R₀ ≤ 1*, the infection dies out.** There is no equilibrium with infection. The state without infection is stable, and every solution converges to it.
-  The last sentence is not proved if in some city three things come together: the susceptible are vaccinated, the immune die from additional causes, and immunity fades.
+  The last sentence is not proved if in some city three things come together: the susceptible are vaccinated, immunity fades, and the immune have a higher additional death rate than the infected of one of the two stages (*m_R > m_A* or *m_R > m_I*).
 - **If *R₀ > 1*, there is exactly one equilibrium with infection.** In it, every city has susceptible people and
   people in both stages. **If every city satisfies the condition below, it is stable, and every solution that starts with somebody who can still infect others converges to it.** Solutions that start with nobody who can still infect others converge to the state without infection, whether or not the cities satisfy the condition. For *R₀ > 1* this state is unstable. "Can still infect others" means: *A_j > 0* in some city *j*, or *I_j > 0* in some city *j*
   with *β_I,ij > 0* for some *i*.
@@ -44,14 +44,14 @@ the number of people whom one infected person infects.
 | | |
 |---|---|
 | (A) | Nobody dies from additional causes: *m_A = m_I = m_R = 0*. |
-| (B) | People recover from the second stage, *δ_I > 0*, and either the susceptible are not vaccinated, *ν = 0* (the newborn may be), or *m_R = 0* and one of two inequalities holds: *δ_A (α + δ_A + m_A) ≤ δ_A (δ_I + m_I) + α δ_I* or *δ_A γ ≤ δ_A (δ_I + m_I) + α δ_I*. |
+| (B) | People recover from the second stage, *δ_I > 0*, and either the susceptible are not vaccinated, *ν = 0* (the newborn may be), or *m_R ≤ m_A*, *m_R ≤ m_I* and one of two inequalities holds: *δ_A (α + δ_A + m_A) ≤ δ_A (δ_I + m_I) + α δ_I* or *δ_A (γ + m_R) ≤ δ_A (δ_I + m_I) + α δ_I*. |
 | (C) | Immunity lasts for life, *γ = 0*. |
 
-If the first stage lasts on average at least as long as the second, the first inequality holds. If immunity lasts on average at least as long as the second stage, the second one holds.
+So, where the susceptible are vaccinated and immunity fades, the immune must have at most as high an additional death rate as the infected of each stage. If the first stage lasts on average at least as long as the second, the first inequality holds. If immunity lasts on average at least as long as the second stage, the second one holds.
 
 **What is not proved here.** Only cities in which people die from additional causes and immunity fades. There, stability and convergence for *R₀ > 1* are not proved in three cases:
-nobody recovers from the second stage; the susceptible are vaccinated and the immune die from additional causes; the susceptible are vaccinated and both inequalities fail (then the first stage and immunity are
-both shorter on average than the second stage). In the second case not every solution need converge: `not_every_solution_converges` proves that there is a network with *R₀ > 1* in which some solution with infection converges to no state at all. In every city there that does not satisfy the condition, immunity fades, the susceptible are vaccinated and the immune die from additional causes. So the condition cannot simply be dropped. The network behind it has 400 cities and rates that no disease has, and the theorem does not say how many starts behave in this way. If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. Also not proved is that the infection always dies out for *R₀ ≤ 1* if in some city the susceptible are vaccinated, the immune die from additional causes and immunity fades.
+nobody recovers from the second stage; the susceptible are vaccinated and the immune have a higher additional death rate than the infected of one of the two stages; the susceptible are vaccinated and both inequalities fail (then the first stage and immunity are
+both shorter on average than the second stage). In the second case not every solution need converge: `not_every_solution_converges` proves that there is a network with *R₀ > 1* in which some solution with infection converges to no state at all. In every city there that does not satisfy the condition, immunity fades, the susceptible are vaccinated and the immune, but not the infected, die from additional causes. So the comparison of the death rates cannot simply be dropped. How much higher the death rate of the immune may be is not answered. The network behind it has 400 cities and rates that no disease has, and the theorem does not say how many starts behave in this way. If no city is of this second kind, we know no counterexample. For the first case we know one formal proof by others in a special case, the malaria model (Bakeas, see below), which we have not checked. For *R₀ ≤ 1* only the case named above is missing.
 
 **What this means in the model.** If every city satisfies the condition, every solution converges to an equilibrium, so waves that do not die down cannot occur. With constant rates, fading immunity, vaccination, infections between
 cities and, under the condition, deaths cannot by themselves keep waves going forever. Waves that do not die down need something outside this model, its assumptions or the condition. Candidates
@@ -144,7 +144,9 @@ solution. It is a sum with one part for every city. A single part may grow becau
 these gains cancel in the sum. Which part a city needs depends on its rates, and the condition on a city says when we have such a part. All the network has to know
 about a city is written in one definition, `City.Good` in `Interface.lean`: whoever proves it for further rates extends the theorem.
 
-Vaccination of the newborn is removed by a change of variables.
+Vaccination of the newborn is removed by a change of variables. So are the additional deaths of the immune, if their rate is at most that of the infected of each stage: counting the immune in
+another unit turns the city into one with the same equations in which the immune have no additional deaths and all rates are still nonnegative. The first proof on paper is in
+`verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, Section 3 (in German).
 
 The files are in `lean/SIRS/FatalNetwork/`, and `Main.lean` puts the parts together. A detailed account in German is in
 `verallgemeinerung/netzsatz-todesfaelle-lean/BEWEIS.md`.
