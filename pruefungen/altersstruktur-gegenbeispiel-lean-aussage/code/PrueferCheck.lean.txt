@@ -1,0 +1,75 @@
+module
+
+public import SIRS.AgeStructure.Statement
+
+/-! Checks by the independent reader of `Statement.lean`. Not part of the library. -/
+
+open Set MeasureTheory
+
+namespace SIRS.AgeStructure
+
+/-- The force of infection depends only on `I` between `0` and `ω`. -/
+theorem check_force_congr (P : Params) (hω : 0 ≤ P.ω) {I I' : ℝ → ℝ} (h : EqOn I I' (Icc 0 P.ω))
+    (a : ℝ) : P.force I a = P.force I' a := by
+  unfold Params.force
+  apply intervalIntegral.integral_congr
+  intro σ hσ
+  rw [uIcc_of_le hω] at hσ
+  simp only [h hσ]
+
+/-- "Different" in `ThreeEndemic` is real: the counterexample refutes `UniquenessClaim`. -/
+theorem check_refutes (h : CounterexampleTheorem) : ¬ UniquenessClaim := by
+  intro hU
+  obtain ⟨hV, hS, ⟨r, hr, h10, -⟩, S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃, e₁, e₂, e₃, hlt⟩ := h 1 one_pos
+  have h12 := (hU _ hV hS ⟨r, hr, by linarith⟩ _ _ _ _ _ _ e₁ e₂).2.1
+  have h0 := (hlt 0 ⟨le_rfl, hV.ω_pos⟩).2.1
+  exact absurd (check_force_congr _ hV.ω_pos.le h12 0) h0.ne
+
+/-- The integral in `force` always exists, so Lean never replaces it by `0`. -/
+theorem check_force_integrable (P : Params) (hP : P.Valid) {I : ℝ → ℝ}
+    (hI : ContinuousOn I (Icc 0 P.ω)) {a : ℝ} (ha : a ∈ Ioo 0 P.ω) :
+    IntervalIntegrable (fun σ => P.β a σ * I σ) volume 0 P.ω := by
+  obtain ⟨C, hC⟩ := hP.bounded
+  rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hP.ω_pos.le]
+  have hI' : IntegrableOn I (Ioo 0 P.ω) :=
+    (hI.integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+  refine Integrable.bdd_mul (c := C) hI' ?_ ?_
+  · exact (hP.β_measurable.comp measurable_prodMk_left).aestronglyMeasurable
+  · refine (ae_restrict_iff' measurableSet_Ioo).2 (.of_forall fun σ hσ => ?_)
+    have := (hC a ha).2.2.2 σ hσ
+    rw [Real.norm_eq_abs, abs_of_nonneg this.1]
+    exact this.2
+
+/-- `births` says no more than `S 0 = B`: it follows from `total`, `newborn` and (2.5). -/
+theorem check_births (P : Params) (hP : P.Valid) {S I R : ℝ → ℝ}
+    (ht : ∀ a ∈ Icc 0 P.ω, S a + I a + R a = P.pop a) :
+    ∫ a in 0..P.ω, P.m a * (S a + I a + R a) = P.B := by
+  have : ∫ a in 0..P.ω, P.m a * (S a + I a + R a) = ∫ a in 0..P.ω, P.B * (P.m a * P.survival a) := by
+    apply intervalIntegral.integral_congr
+    intro a ha
+    rw [uIcc_of_le hP.ω_pos.le] at ha
+    simp only [ht a ha, Params.pop]
+    ring
+  rw [this, intervalIntegral.integral_const_mul, hP.net_reproduction, mul_one]
+
+/-- Without the case distinction in `survival`, Lean would give the wrong value `1` at age `ω`. -/
+theorem check_survival_at_max (P : Params) (hP : P.Valid) :
+    Real.exp (-∫ σ in 0..P.ω, P.μ σ) = 1 ∧ P.survival P.ω = 0 := by
+  refine ⟨?_, by simp [Params.survival]⟩
+  rw [intervalIntegral.integral_undef, neg_zero, Real.exp_zero]
+  intro hint
+  have hc := intervalIntegral.continuousOn_primitive_interval' hint left_mem_uIcc
+  rw [uIcc_of_le hP.ω_pos.le] at hc
+  have h1 := (hc P.ω (right_mem_Icc.2 hP.ω_pos.le)).mono_left
+    (nhdsWithin_mono P.ω (Ico_subset_Icc_self : Ico 0 P.ω ⊆ _))
+  rw [nhdsWithin_Ico_eq_nhdsLT hP.ω_pos] at h1
+  exact not_tendsto_nhds_of_tendsto_atTop hP.μ_infinite _ h1
+
+#print axioms check_refutes
+#print axioms check_force_integrable
+#print axioms check_births
+#print axioms check_survival_at_max
+#print axioms Params.isEquilibrium_iff
+#print axioms Params.HasR0.unique
+
+end SIRS.AgeStructure
