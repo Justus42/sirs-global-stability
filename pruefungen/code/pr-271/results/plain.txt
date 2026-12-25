@@ -1,0 +1,4 @@
+'Plain.plain_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.plain_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.plain_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.claim_not_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

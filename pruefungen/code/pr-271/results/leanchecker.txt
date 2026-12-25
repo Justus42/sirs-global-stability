@@ -1,0 +1,6 @@
+SIRS.AgeStructure.Assumptions leanchecker exit 0
+SIRS.AgeStructure.Cohort leanchecker exit 0
+SIRS.AgeStructure.Main leanchecker exit 0
+SIRS.AgeStructure.Pressure leanchecker exit 0
+SIRS.AgeStructure.Reproduction leanchecker exit 0
+SIRS.AgeStructure.Statement leanchecker exit 0

@@ -1,0 +1,22 @@
+unchanged: audit exit 0
+unchanged: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main ok;
+sorry: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main ok;
+sorry: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.r0_lt depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.counterexample depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.not_uniquenessClaim depends on sorryAx
+R0-above-10.1: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main FAILS: Main.lean:20:42: error: Application type mismatch: The argument
+R0-below-10.00001: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main FAILS: Main.lean:20:49: error: Application type mismatch: The argument
+claim-only-equal-births: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main FAILS: Main.lean:33:14: error: Invalid projection: Projections extract constructor fields for one-constructor inducti
+claim-only-without-loss: Statement ok; Cohort ok; Pressure ok; Assumptions ok; Reproduction ok; Main FAILS: Main.lean:33:20: error: Application type mismatch: The argument
+equal-susceptibility: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:141:4: error: unsolved goals
+everybody-infects: Statement ok; Cohort ok; Pressure ok; Assumptions FAILS: Assumptions.lean:205:47: error: `simp` made no progress
+fourth-pressure-one-half: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:366:2: error: Type mismatch
+no-deaths: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:40:31: error: linarith failed to find a contradiction
+no-exempt-ages: Statement FAILS: Statement.lean:145:90: error: Application type mismatch: The argument
+no-loss-of-immunity: Statement ok; Cohort FAILS: Cohort.lean:304:4: error: ring failed, ring expressions not equal
+pressures-in-wrong-order: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:395:78: error: Application type mismatch: The argument
+second-pressure-1-1000: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:325:78: error: unsolved goals
+survival-one-at-the-end: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:81:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+wrong-birth-rate: Statement ok; Cohort ok; Pressure FAILS: Pressure.lean:173:50: error: unsolved goals
+Controls.KernelBypass: leanchecker exit 1, declaration type mismatch
