@@ -1,0 +1,7 @@
+SIRS.AgeStructure.Statement: 104 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.AgeStructure.Cohort: 78 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.AgeStructure.Pressure: 67 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.AgeStructure.Assumptions: 26 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.AgeStructure.Reproduction: 69 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.AgeStructure.Main: 3 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+exit 0
