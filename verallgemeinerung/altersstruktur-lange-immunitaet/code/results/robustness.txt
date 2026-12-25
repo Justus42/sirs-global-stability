@@ -1,0 +1,36 @@
+M10
+   as certified                       z = +0.0597 +1.640i  R0 = 1.294  ok
+   realistic survival curve           z = +0.0624 +1.652i  R0 = 1.294  ok
+   jumps blurred over 0.4 years       z = +0.0577 +1.646i  R0 = 1.294  ok
+   jumps blurred over 1.0 years       z = +0.0481 +1.655i  R0 = 1.293  ok
+   jumps blurred over 1.6 years       z = +0.0307 +1.663i  R0 = 1.291  ok
+   infection lasts 10 days            z = +0.0372 +1.446i  R0 = 1.294  ok
+   infection lasts 14 days            z = -0.0053 +1.280i  R0 = 1.295  ok
+   infection lasts 21 days            z = -0.0712 +1.095i  R0 = 1.295  ok
+   pressure J* times 1.5              z = +0.0160 +1.904i  R0 = 1.448  ok
+   pressure J* times 2.0              z = -0.1033 +2.134i  R0 = 1.605  ok
+   pressure J* times 3.0              z = -0.1188 +2.454i  R0 = 1.931  NO ROOT FOUND
+M5
+   as certified                       z = +0.0505 +2.140i  R0 = 1.292  ok
+   realistic survival curve           z = +0.0551 +2.157i  R0 = 1.294  ok
+   jumps blurred over 0.4 years       z = +0.0435 +2.160i  R0 = 1.291  ok
+   jumps blurred over 1.0 years       z = +0.0161 +2.188i  R0 = 1.289  ok
+   jumps blurred over 1.6 years       z = -0.0286 +2.210i  R0 = 1.286  ok
+   infection lasts 10 days            z = +0.0106 +1.886i  R0 = 1.293  ok
+   infection lasts 14 days            z = -0.0515 +1.668i  R0 = 1.293  ok
+   infection lasts 21 days            z = -0.1431 +1.423i  R0 = 1.294  ok
+   pressure J* times 1.5              z = -0.0010 +2.473i  R0 = 1.444  ok
+   pressure J* times 2.0              z = -0.1238 +2.762i  R0 = 1.598  ok
+   pressure J* times 3.0              z = -0.3635 +3.546i  R0 = 1.911  NO ROOT FOUND
+M2
+   as certified                       z = +0.2501 +3.242i  R0 = 1.304  ok
+   realistic survival curve           z = +0.2577 +3.269i  R0 = 1.311  ok
+   jumps blurred over 0.4 years       z = +0.2048 +3.405i  R0 = 1.306  ok
+   jumps blurred over 1.0 years       z = +0.0575 +3.610i  R0 = 1.300  ok
+   jumps blurred over 1.6 years       z = -0.1696 +3.728i  R0 = 1.281  ok
+   infection lasts 10 days            z = +0.1457 +2.913i  R0 = 1.306  ok
+   infection lasts 14 days            z = +0.0160 +2.632i  R0 = 1.310  ok
+   infection lasts 21 days            z = -0.1670 +2.322i  R0 = 1.315  ok
+   pressure J* times 1.5              z = +0.1813 +3.619i  R0 = 1.451  ok
+   pressure J* times 2.0              z = +0.0308 +3.909i  R0 = 1.593  ok
+   pressure J* times 3.0              z = -0.4272 +4.389i  R0 = 1.856  NO ROOT FOUND

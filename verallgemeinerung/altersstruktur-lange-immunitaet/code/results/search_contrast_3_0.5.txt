@@ -1,0 +1,5 @@
+n=3 immunity 2 y, K=15: full model z = +0.2852 +3.444i ok R0=1.29 infection 6.8 days | d [ 0.891  0.895 73.215] J*b [0.652 0.252 0.043] H [ 1. 15.  1.]
+n=3 immunity 2 y, K=10: full model z = +0.0957 +3.231i ok R0=1.26 infection 6.8 days | d [ 0.921  0.95  73.129] J*b [0.596 0.292 0.06 ] H [ 1. 10.  1.]
+n=3 immunity 2 y, K=9: full model z = +0.0500 +3.214i ok R0=1.26 infection 6.8 days | d [ 0.918  0.96  73.122] J*b [0.597 0.31  0.066] H [1. 9. 1.]
+n=3 immunity 2 y, K=8: full model z = +0.0003 +3.222i ok R0=1.27 infection 6.8 days | d [ 0.907  0.965 73.128] J*b [0.609 0.337 0.076] H [1. 8. 1.]
+n=3 immunity 2 y, K=7: full model z = -0.0550 +3.279i ok R0=1.29 infection 6.8 days | d [ 0.88   0.961 73.159] J*b [0.641 0.378 0.092] H [1. 7. 1.]

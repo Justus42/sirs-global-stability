@@ -1,0 +1,12 @@
+M10 d = 2 2 71 | b = 4 3 1 | H = 1 4 1 | w = 1/10 g = 52 J* = 3/100
+  R0 = [1.29432258389 +/- 1.36e-12]   R0 > 1: True   scale of h: [0.653200497730 +/- 4.58e-13]
+  eigenvalue in [0.0597465738027701 +/- 2.32e-17] + [1.63997892879989 +/- 2.25e-15]j   Newton inside: True   Re > 0: True
+  every steady state has J max b <= [0.638127 +/- 3.60e-7] <= [47.5393 +/- 1.71e-6] True
+M5 d = 3/2 3/2 72 | b = 5 3 1 | H = 1 5 1 | w = 1/5 g = 52 J* = 1/20
+  R0 = [1.29210219520 +/- 2.52e-12]   R0 > 1: True   scale of h: [0.657850562197 +/- 1.28e-13]
+  eigenvalue in [0.0505098685390422 +/- 3.14e-17] + [2.14008281118756 +/- 1.96e-15]j   Newton inside: True   Re > 0: True
+  every steady state has J max b <= [1.41691 +/- 1.10e-6] <= [45.7502 +/- 6.21e-6] True
+M2 d = 1 1 73 | b = 15 6 1 | H = 1 15 1 | w = 1/2 g = 52 J* = 1/25
+  R0 = [1.30376754217 +/- 3.95e-12]   R0 > 1: True   scale of h: [0.375800813777 +/- 3.94e-13]
+  eigenvalue in [0.250087247970307 +/- 2.17e-16] + [3.24212681882072 +/- 4.28e-15]j   Newton inside: True   Re > 0: True
+  every steady state has J max b <= [7.20887 +/- 1.38e-6] <= [42.3020 +/- 3.91e-5] True

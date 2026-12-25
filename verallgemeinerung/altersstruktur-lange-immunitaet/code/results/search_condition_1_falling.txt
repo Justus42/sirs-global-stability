@@ -1,0 +1,1 @@
+H falling, seed 1: 23 searches, largest Re z/Im z: -0.0105 -0.0173 -0.0246 -0.0257
