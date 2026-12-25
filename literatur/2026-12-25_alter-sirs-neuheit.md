@@ -2,6 +2,8 @@
 
 Stand 25.12.2026, Auftrag 4 der Altersrunde. Verfasst von einer KI-Sitzung. Eine andere Sitzung
 hat den Stand `bc54d45` gegengelesen (`pruefungen/pr-260.md`), ihre Befunde sind hier eingearbeitet. Von keinem Mathematiker geprüft.
+**Nachtrag vom selben Tag:** El-Doma 2006 und Tudor 1985 sind jetzt ganz gelesen (von Justus beschafft). Khan und Zaman 2018 sind neu eingeordnet, auch
+gegenüber den Ergebnissen aus Runde 12. Der Nachtrag ist in Abschnitt 1, 5, 6, 7 und 9 eingearbeitet und noch nicht gegengelesen.
 [V] = Volltext der einschlägigen Abschnitte gelesen, [A] = nur Abstract oder Referat, [S] = nur Suchauszug, [E] = eigene Überlegung, ungeprüft.
 
 ## 1. Ergebnis
@@ -9,9 +11,11 @@ hat den Stand `bc54d45` gegengelesen (`pruefungen/pr-260.md`), ihre Befunde sind
 1. **Die Frage war 2019 offen, ausdrücklich auch bei trennbaren Kontakten** (Okuwa, Inaba, Kuniya, Abschnitt 8 [V]). Djaoue u. a. schreiben
    2026, Okuwa u. a. hätten sie offen gelassen (S. 3 [V]), und nennen den allgemeinen Fall im eigenen Modell „hard to investigate“ (Abschnitt 3.5 [V]).
    **Ein Beispiel mit mehreren Gleichgewichten habe ich nicht gefunden.**
+   **Die Frage ist älter als 2019:** Schon El-Doma nennt sie 2006 „an open problem“ [V]. Sein Modell enthält unseres, wenn die Raten stetig sind (Abschnitt 5).
    **Eine Arbeit behauptet dem Wortlaut nach das Gegenteil unseres Beispiels:** Khan und Zaman 2018 melden für ein „age-structured SIRS endemic model“ genau
-   ein Gleichgewicht mit Infektion bei R0 > 1 [A]. Ob ihr Modell unseres enthält, ist ungeklärt (Abschnitt 5).
-2. **Belegt ist die Neuheit nicht.** Vier Arbeiten zu SIRS mit Alter, die sie berühren könnten, waren nicht im Volltext erreichbar (Abschnitt 7).
+   ein Gleichgewicht mit Infektion bei R0 > 1 [A]. Ob ihr Modell unseres enthält, ist ungeklärt. Das Gegenbeispiel können sie nicht vorweggenommen haben,
+   einen Teil der positiven Sätze schon (Abschnitt 5).
+2. **Belegt ist die Neuheit nicht.** Mehrere Arbeiten zu SIRS mit Alter, die sie berühren könnten, waren nicht im Volltext erreichbar (Abschnitt 7).
 3. **Beim Gegenbeispiel könnte nur eine enge Aussage neu sein:** mehrere Gleichgewichte mit Infektion bei R0 > 1 im einfachen SIRS-Modell mit Lebensalter **und trennbaren
    Kontakten, ohne Todesfälle durch die Krankheit**. Fünf breitere Aussagen sind nicht neu:
    - Mehrere Gleichgewichte bei Altersstruktur und allgemeinen Kontakten: Franceschetti u. a. 2012, SIR [V].
@@ -22,6 +26,10 @@ hat den Stand `bc54d45` gegengelesen (`pruefungen/pr-260.md`), ihre Befunde sind
    - Zwei stabile Niveaus **mit Infektion bei R0 > 1 in einem Malariamodell mit Alter**: Griffin 2016 [V], siehe Abschnitt 4.
 4. **Zum positiven Satz aus Auftrag 2 (PR 261) habe ich keinen Vorläufer gefunden**, weder für g ≤ 2w noch für nicht fallendes b/w bei SIRS.
    Verwandte Bedingungen gibt es bei SIR und S–I. Auch das ist kein Beleg für Neuheit, siehe Abschnitt 6.
+5. **Nicht neu ist, dass es zu jedem Start genau eine Lösung für alle Zeiten gibt:** Okuwa u. a. 2019, Proposition 2.2, und für stetige Raten schon El-Doma 2006,
+   Theorem 2 [V]. Ein Lean-Beweis davon wäre eine Formalisierung, kein neuer Satz.
+6. **Tudor vermutete 1985**, dass bei lebenslanger Immunität mit Altersgruppen genau ein Gleichgewicht alles anzieht. Einen Beweis oder eine Widerlegung für genau
+   sein Modell habe ich nicht gefunden. Unsere Sätze entscheiden sie nicht (Abschnitt 5).
 
 ## 2. Die beiden Ausgangsarbeiten
 
@@ -124,11 +132,11 @@ Sie könnten unserem Beispiel scheinbar widersprechen und gehören bei einer Ein
 | Arbeit | Lesestand | Einordnung |
 |---|---|---|
 | Khan, Zaman 2018, Appl. Comput. Math. 17(2), 185–204 | [A] | meldet genau ein Gleichgewicht bei R0 > 1. Vergleich unter der Tabelle |
-| El-Doma 2006, Appl. Appl. Math. 1(1), 36–61 | [A] | SIRS mit Lebensalter, Impfung, Übertragung bei Geburt. „Bestimmt die Gleichgewichte“, Zahl **ungeklärt** |
-| Li, Gupur 2004, 10.3934/dcdsb.2004.4.643 | [A] | mit Impfung. Laut Abstract globale Stabilität nur ohne Infektion. Eindeutigkeit mit Infektion nicht erwähnt |
+| El-Doma 2006, Appl. Appl. Math. 1(1), 36–61 | **[V], ganz** | enthält unser Modell bei stetigen Raten. Eindeutigkeit dort ausdrücklich **offen**. Einzelheiten unter der Tabelle |
+| Li, Gupur 2004, 10.3934/dcdsb.2004.4.643 | [A] | nach El-Doma (S. 39) dasselbe Modell wie seines, aber ohne Übertragung bei Geburt. Es enthält unseres dann vermutlich auch [E]. Laut Abstract: Ohne Infektion stabil unter der Schwelle, darüber **existiert** ein Gleichgewicht mit Infektion. Eindeutigkeit und dessen Stabilität nicht erwähnt |
 | Lafaye, Langlais 1993, C. R. Acad. Sci. 316, 347–350 | [A] | zwei SIRS-Modelle mit Alter laufen gegen Gleichgewichte, keine Wellen. Voraussetzungen unbekannt |
 | Ma, Zhang 2021, 10.3934/mbe.2021465 | Modell und Theorem 3.2 [V] | anderes Modell: Ansteckung nur innerhalb desselben Alters |
-| Tudor 1985, 10.1016/0025-5564(85)90081-1 | [A] | das erste SIRS-Modell dieser Art laut Okuwa u. a. Altersgruppen, Stabilitätsanalyse. Zahl der Gleichgewichte unbekannt |
+| Tudor 1985, 10.1016/0025-5564(85)90081-1 | **[V], ganz** | SIRS mit n Altersgruppen und Übergang zwischen ihnen. Eindeutigkeit und Stabilität mit Infektion nur **vermutet**, und nur bei lebenslanger Immunität. Einzelheiten unter der Tabelle |
 | Cao u. a. 2022, 10.3934/era.2022194 | Modell [V] | „Age“ ist hier die Zeit seit Genesung, nicht das Lebensalter |
 | Chen, Yang, Zhang 2014, 10.3934/mbe.2014.11.449 | Abstract, Theorem 4.12, Diskussion [V] | „Age“ ist die Zeit seit Infektion. Globale Stabilität nur unter Zusatzbedingung |
 | Zhang, Suo 2015, J. Shanghai Univ. 21(3), 336–343 | [S] | „Age“ ist laut Auszug die Zeit seit Infektion |
@@ -140,12 +148,12 @@ Sie könnten unserem Beispiel scheinbar widersprechen und gehören bei einer Ein
 
 ### Khan und Zaman 2018 gegen unser Beispiel
 
-**Belegt aus dem Referat** (zbMATH 7122380, Volltext nicht erreichbar):
+**Belegt aus dem Abstract** (Verlagsseite und zbMATH 7122380, gleicher Inhalt. Volltext nicht erreichbar):
 - Das Modell heißt „new age-structured SIRS endemic model“. Bei R0 > 1 gibt es „a unique endemic equilibrium“, lokal stabil nur „under certain conditions“.
 - Zur Immunität: „after a fixed period of time when infected, the individuals will again return to the susceptible class“.
 - Schlagwort „recruitment rate“ (Zustrom).
 
-**Nicht im Referat:** ob „age“ das Lebensalter ist, welche Raten vom Alter abhängen, die Form der Kontakte und die Voraussetzungen des Eindeutigkeitssatzes.
+**Nicht im Abstract:** ob „age“ das Lebensalter ist, welche Raten vom Alter abhängen, die Form der Kontakte und die Voraussetzungen des Eindeutigkeitssatzes.
 
 **Vermutet [E]:**
 - **Anderer Schutzverlust.** Wörtlich genommen endet die Immunität nach fester Zeit. Bei uns geht sie mit einer Rate w(a) verloren, die vom Alter abhängt. Das wäre
@@ -158,8 +166,96 @@ Sie könnten unserem Beispiel scheinbar widersprechen und gehören bei einer Ein
 - **Engere Voraussetzungen.** Ist zum Beispiel w konstant und fällt die Empfänglichkeit nicht mit dem Alter, wäre Eindeutigkeit auch nach Satz C aus PR 261 zu erwarten.
   Konstantes g und w allein würden nicht genügen, denn dafür hat Auftrag 1 ein Beispiel mit mehreren Gleichgewichten (`BEWEIS.md`, Abschnitt 6).
 
-**Fazit:** Ein Unterschied ist angedeutet (feste Dauer der Immunität), aber nicht belegt. Hätten Khan und Zaman genau unser Modell mit beliebigen altersabhängigen Raten,
-widersprächen sich die beiden Aussagen, und eine wäre falsch. Das klärt nur der Volltext. **Vor einer Einreichung muss er gelesen sein.**
+**Was folgt daraus [E]?** Justus' Einwand trifft im Kern zu: Ein Satz „es gibt genau eines“ kann kein Beispiel mit mehreren enthalten. Das Gegenbeispiel ist für das
+Modell von Okuwa u. a. 2019 in Lean bewiesen. Hätten Khan und Zaman dasselbe Modell mit beliebigen Altersraten, wäre ihre Aussage in dieser Allgemeinheit falsch.
+Drei Einschränkungen:
+- Lean belegt die Aussage über das Modell von 2019. Es sagt nichts darüber, ob Khan und Zaman dieses Modell haben. „Khan und Zaman irren“ ist also nicht belegt.
+- Auch Sätze außer dem Einpendeln können berührt sein: jede Aussage „genau ein“ und jede Stabilitätsbedingung, denn beides melden sie.
+- Andere, unbekannte Arbeiten können das Gegenbeispiel weiter vorwegnehmen. Der Einwand betrifft nur Khan und Zaman.
+
+| Unser Ergebnis | Status bei uns | Kann der Abstract es vorwegnehmen? |
+|---|---|---|
+| Mehrere Gleichgewichte bei R0 > 1 | in Lean | nein, er behauptet das Gegenteil |
+| Zwei stabile Niveaus (PR 275) | Handbeweis | nein, aus demselben Grund. Der Widerspruch besteht ebenso, die Absicherung durch Lean fehlt hier noch |
+| Genau eines bei g ≤ 2w (Satz A, Teil 1), Satz C | A in Lean, C Handbeweis | **möglich**, falls ihr Modell unseres enthält und ihr Beweis unter solchen Bedingungen trägt |
+| Einpendeln aller Verläufe bei g ≤ 2w (Satz A, Teil 2) | in Lean | nach dem Abstract nein: Er meldet mit Infektion nur **lokale** Stabilität „under certain conditions“ |
+| Viele Städte, Kontakte nach dem Alter beider (PR 277) | Handbeweis | Städte oder Gruppen nennt er nicht. Berührt wäre höchstens „genau eines“ für eine einzige Stadt |
+| Zwei gleiche Städte, zwei stabile Zustände (PR 277, Beispiel 5) | Intervallrechnung | kein Hinweis |
+| Lange Immunität, Stabilitätsbedingungen (PR 278, Satz 2) | Handbeweis | **offen**, denn ihre „certain conditions“ kennen wir nicht |
+| Lange Immunität, instabile Beispiele, simulierte Wellen (PR 278) | Fehlerschranken, Wellen nur simuliert | kein Hinweis. „Under certain conditions“ lässt Instabilität sonst offen, der Abstract nennt aber weder sie noch Wellen |
+
+**Fazit:** Der Volltext muss nicht mehr vorliegen, damit das Gegenbeispiel stehen bleibt. Bleibt er unerreichbar, gehört in jeden Text offen: Khan und Zaman melden
+Eindeutigkeit, wir kennen nur den Abstract, das Verhältnis der Modelle ist ungeklärt. Für „genau eines“ bei g ≤ 2w ist dann keine Neuheit zu behaupten.
+
+### El-Doma 2006: unser Modell, die Frage offen
+
+Volltext ganz gelesen, einzelne Formeln in der Textfassung schlecht lesbar.
+
+**Modell (S. 37–39).** Lebensalter, trennbare Kontakte k1(a)·k2(a'), Genesung γ(a), Schutzverlust δ(a), Impfung ν(a), Übertragung bei Geburt (q), abgeschwächte
+Ansteckung Immuner (ε). Keine Todesfälle durch die Krankheit. Mit ν = 0, q = 0, ε = 0 bleibt unser Modell [E], mit zwei Unterschieden:
+- **Alle Raten sind stetig.** Unser Lean-Beispiel hat Stufen. Dass es auch mit stetigen Raten geht, steht nur im Handbeweis (`altersstruktur-gegenbeispiel/BEWEIS.md`).
+- **Kein Höchstalter.** Das Alter läuft bis unendlich, die Sterberate ist beschränkt oder wächst.
+- ε heißt dort „positive real number ∈ [0,1]“, ε = 0 benutzt er später selbst.
+
+| Aussage | Bei El-Doma | Verhältnis zu uns |
+|---|---|---|
+| Genau eine Lösung, stetige Abhängigkeit vom Start | Theoreme 2 und 3 | bekannt, siehe Abschnitt 1, Punkt 5 |
+| Mindestens ein Gleichgewicht bei Rν > 1 | Theorem 5 | bekannt |
+| Eindeutigkeit | „may not be unique due to possible lack of monotonicity“ (S. 48), „**an open problem**“ (S. 58) | unser Gegenbeispiel und Satz A betreffen genau diese Frage |
+| Kontinuum von Gleichgewichten | Theorem 4, nur bei q = 1 (alle Neugeborenen Infizierter infiziert) | anderer Grund, nicht unser Fall |
+| Stabilität mit Infektion | Theoreme 8 bis 12, nur lokal, in Sonderfällen (ε = 1, δ = 0, genügend kleine Ansteckungskraft) | keine Bedingung wie g ≤ 2w oder b/w |
+
+Ein Beispiel mit mehreren Gleichgewichten, zwei stabile Niveaus, Wellen oder Städte kommen nicht vor. **Keiner unserer Sätze steht dort.**
+
+**Achtung bei seinen Stabilitätssätzen.** Theorem 9 sagt: Bei lebenslanger Immunität ist das Gleichgewicht mit Infektion immer lokal stabil. Das verträgt sich nicht mit Thieme
+1991 [A] und Kuniya und Inaba 2023 [V], die für SIR mit trennbaren Kontakten Instabilität zeigen. Beide Aussagen können nicht zugleich allgemein gelten. Der
+Beweis stützt sich darauf, dass die reelle Wurzel den größten Realteil habe (S. 53). Begründet ist das nur weiter vorn für eine andere Gleichung, über Beträge. Das
+trägt, solange der Kern positiv ist, hier wird aber ein Term abgezogen [E, nicht unabhängig geprüft]. El-Doma
+nennt Thieme 1990 und Andreasen 1995 in der Einleitung, geht auf den Widerspruch aber nicht ein. Als Beleg gegen unsere instabilen Beispiele taugt er nicht. Wer
+sie veröffentlicht, sollte ihn nennen.
+
+### Tudor 1985: Altersgruppen und eine Vermutung
+
+Volltext ganz gelesen. **Modell:** n Altersgruppen, in jeder die Anteile S, I, R. Innerhalb einer Gruppe sind alle Raten konstant. Man wechselt mit fester Rate ρ_i in die
+nächste Gruppe, also ein System gewöhnlicher Differentialgleichungen. Beliebige Kontaktmatrix λ_ij, Impfrate θ_i, Schutzverlust ε_i, keine Todesfälle durch
+die Krankheit. S(A) ist der größte Realteil der Linearisierung ohne Infektion, das Vorzeichen entscheidet wie R0 über oder unter 1.
+
+| | Inhalt | Status bei Tudor |
+|---|---|---|
+| S(A) < 0 | Die Infektion stirbt aus, auch mit Schutzverlust (Theoreme 3.4 und 3.7) | bewiesen |
+| S(A) > 0, ε_i = 0 und γ_i > θ_i | Es gibt **mindestens ein** Gleichgewicht mit Infektion (Theorem 3.8) | bewiesen für n = 3, größere n „in similar fashion“ |
+| S(A) > 0, ebenso | Es ist das einzige und zieht alles an, was nicht ganz ohne Infizierte startet (S. 143) | **Vermutung**, „based on numerous numerical calculations“ |
+| Schutzverlust ε_i > 0 | Gleichgewicht mit Infektion | nichts, auch keine Vermutung |
+
+Zum SIRS-Fall, um den es bei uns geht, sagt Tudor über das Gleichgewicht mit Infektion also nichts. Keiner unserer Sätze steht dort.
+
+**Ist die Vermutung bewiesen oder widerlegt?** Für genau sein Modell habe ich weder das eine noch das andere gefunden. Nächste Arbeiten:
+
+| Arbeit | Lesestand | Was sie zur Vermutung sagt |
+|---|---|---|
+| Zhou, Wang, Xiao, Li 2019, 10.1016/j.mbs.2018.12.003 | [A] (PubMed) | SIR mit Altersgruppen, vermutlich dieselbe Modellart. Bei R0 > 1 global stabil „under a sufficient condition“. **Teilantwort**, die Bedingung kennen wir nicht. Laut Suchauszug [S] nennen sie den Fall mit Altersgruppen bei Empfänglichen **und** Infizierten noch offen |
+| Kuniya 2011, 10.1016/j.nonrwa.2011.03.011 | [S] | macht aus dem SIR-Modell mit Alter ein System mit Altersgruppen. Global stabil unter Zusatzannahmen, die wir nicht kennen. Zitiert Tudor |
+| Franceschetti u. a. 2012 | [V] | **mehrere** Gleichgewichte und Dauerwellen bei drei Altersklassen. Aber: Das Alter läuft stetig, jeder verlässt eine Klasse genau an der Altersgrenze. Bei Tudor geschieht der Wechsel zufällig mit fester Rate |
+| Thieme 1991 [A], Kuniya und Inaba 2023 [V] | | genau ein Gleichgewicht, das instabil sein kann, auch bei trennbaren Kontakten. Ebenfalls stetiges Alter |
+
+**Was das nahelegt [E, nicht bewiesen, nicht gerechnet]:**
+- Tudor lässt beliebig viele Gruppen zu. Viele schmale Gruppen nähern das stetige Alter an. Die Beispiele von Franceschetti u. a. und von Thieme sprechen deshalb
+  dafür, dass **beide Teile der Vermutung bei genügend vielen Gruppen falsch sind**. Der Übergang vom stetigen Modell zu Gruppen wäre zu beweisen.
+  Für wenige Gruppen, etwa Tudors drei, folgt daraus nichts.
+- Wörtlich genommen braucht sie eine Zusatzannahme: Kann sich in Gruppe 1 niemand anstecken (λ_1j = 0 für alle j), ist I_1 = 0 in jedem Gleichgewicht, und ein
+  inneres gibt es nicht, auch wenn S(A) > 0 ist. Gemeint ist wohl, dass die Infektion jede Gruppe erreicht. Als Widerlegung zählt das nicht.
+- Für **trennbare** Kontakte λ_ij = b_i·a_j, so wie Tudor sie auf S. 143 selbst schätzt, ist die Eindeutigkeit kurz zu sehen: Mit J = Σ a_j N_j I_j hängt jedes S_i
+  im Gleichgewicht nur von J ab und fällt mit J. Die Bedingung lautet Σ c_i S_i(J) = 1 mit festen c_i ≥ 0, das hat höchstens eine Lösung. Das ist das
+  Argument aus unserem Satz C für w = 0. Über die Stabilität sagt es nichts, und in anderen Arbeiten kann es längst stehen.
+
+**Sagen unsere Ergebnisse etwas dazu?** Keines trifft genau sein Modell:
+- Satz A verlangt g ≤ 2w, bei Tudor ist w = 0. Satz C für w = 0 gilt für stetiges Alter und eine Bevölkerung mit trennbaren Kontakten. Übertragbar ist nur das Argument oben.
+- Beispiel 5 (zwei gleiche Städte, lebenslange Immunität, drei Gleichgewichte) hat zwei Bevölkerungen nebeneinander. Bei Tudor gibt es nur eine Kette von Gruppen, die
+  jeder durchläuft. Es widerlegt die Vermutung also nicht. Es ist auch in stetigem Alter gerechnet.
+- Das Gegenbeispiel in Lean und die Wellen bei langer Immunität haben Schutzverlust, die Vermutung nicht.
+
+**Einschätzung:** Für das Modell in seiner Allgemeinheit sieht eine Widerlegung erreichbar aus, der Reiz ist aber begrenzt, weil das Phänomen für stetiges Alter seit
+1991 und 2012 bekannt ist. Vorher müsste man Zhou u. a. 2019 im Volltext lesen. Angegangen haben wir das nicht.
 
 ## 6. Gibt es den positiven Satz aus Auftrag 2 schon?
 
@@ -195,22 +291,24 @@ trennbare Kontakte, endliches Höchstalter, gleichbleibende Bevölkerung und kei
 - Der Beweisweg zu Satz A (Abstände im Logarithmus, die sich nicht vergrößern) ist eine bekannte Art von Argument, siehe Zhao, „Dynamical Systems in Population
   Biology“, 2017 (nur über zbMATH gesehen). Auf SIRS mit Lebensalter angewandt habe ich ihn nicht gefunden. Nicht als neue Methode bezeichnen.
 - Die 2 in „d ≤ μ + 2δ“ (Vargas-De-León 2011, aus zweiter Hand, `2026-12-22_volltexte-li-tang.md`) betrifft Todesfälle, nicht die Genesung. Kein Vorläufer.
-- El-Doma, Khan und Zaman, Li und Gupur sowie Lafaye und Langlais (Abschnitt 5) könnten Satz A teilweise enthalten. Khan und Zaman melden Eindeutigkeit, Lafaye
-  und Langlais das Einpendeln. **Solange sie ungelesen sind, bleibt die Neuheit offen.**
+- El-Doma und Tudor enthalten Satz A nicht, beide sind ganz gelesen. Khan und Zaman, Li und Gupur sowie Lafaye und Langlais (Abschnitt 5) könnten ihn teilweise
+  enthalten. Khan und Zaman melden Eindeutigkeit, Lafaye und Langlais das Einpendeln, Li und Gupur laut Abstract keines von beiden.
+  **Solange sie ungelesen sind, bleibt die Neuheit offen.**
 
 ## 7. Volltexte, die fehlen
 
-Nach Wichtigkeit. Die ersten vier könnten die Neuheit noch kippen, am ehesten Khan und Zaman.
+Nach Wichtigkeit. Gelesen sind inzwischen El-Doma 2006 und Tudor 1985. Nummern 1 bis 3 könnten bei den positiven Sätzen noch etwas vorwegnehmen.
 
-1. Khan, Zaman 2018: <https://acmij.az/view.php?id=475&lang=az&menu=journal> (Server antwortet nicht richtig, Fehler 503)
-2. El-Doma 2006: <https://digitalcommons.pvamu.edu/aam/vol1/iss1/4/> (frei, die Seite verlangt aber eine Prüfung im Browser)
-3. Li, Gupur 2004: <https://www.aimsciences.org/article/doi/10.3934/dcdsb.2004.4.643> (der PDF-Link der Seite führt auf Fehler 404)
-4. Tudor 1985: <https://doi.org/10.1016/0025-5564(85)90081-1> (SIRS mit Übergang zwischen Altersgruppen, also unsere Modellklasse)
-5. Thieme 1991: <https://link.springer.com/chapter/10.1007/978-3-642-45692-3_10> (wichtig für alles zu Wellen)
+1. Khan, Zaman 2018: <http://acmij.az/view.php?id=475&lang=az&menu=journal> (nur Abstract. Kein freier Volltext gefunden, auch nicht von ChatGPT, nur ein bezahlter)
+2. Li, Gupur 2004: <https://www.aimsciences.org/article/doi/10.3934/dcdsb.2004.4.643> (der PDF-Link der Seite führt auf Fehler 404)
+3. Lafaye, Langlais 1993: kein Link gefunden. Inabas Buch von 2017 (10.1007/978-981-10-0188-8) ist ebenfalls ungelesen.
+4. Thieme 1991: <https://link.springer.com/chapter/10.1007/978-3-642-45692-3_10> (wichtig für alles zu Wellen)
+5. Zhou, Wang, Xiao, Li 2019: <https://doi.org/10.1016/j.mbs.2018.12.003> und Kuniya 2011: <https://doi.org/10.1016/j.nonrwa.2011.03.011> (nur für Tudors Vermutung)
 6. Wang u. a. 2026: <https://link.springer.com/article/10.1186/s13662-026-04069-0> (frei, Server antwortet mit Fehler 503)
 7. Cha, Iannelli, Milner 1998, SIR (nur für Abschnitt 6): kein freier Volltext gefunden
 8. Budhwar, Daniel, Kumar 2020: Springer Proc. Math. Stat. 307, 207–219, kein freier Volltext gefunden
-9. Lafaye, Langlais 1993: kein Link gefunden. Inabas Buch von 2017 (10.1007/978-981-10-0188-8) ist ebenfalls ungelesen.
+
+Was unerreichbar bleibt, wird in einem Eintrag offen als ungelesen genannt (Vorgabe von Justus).
 
 ## 8. Wie gesucht wurde
 
@@ -222,16 +320,20 @@ Nach Wichtigkeit. Die ersten vier könnten die Neuheit noch kippen, am ehesten K
 - **Zum positiven Satz** zusätzlich: Bedingungen wie „γ ≤ 2δ“ oder „doppelt“, mit dem Alter steigende Empfänglichkeit, SIRS mit Kontraktion, subhomogenen
   Abbildungen, Thompson- und Hilbert-Metrik (Websuche, zbMATH, alphaXiv, Semantic Scholar). In Gruppenmodellen fand sich nur eine Bedingung mit Todesrate
   statt Genesungsrate (10.1007/s12190-026-02864-2 [S]).
+- **Zu Tudors Vermutung:** zitierende Arbeiten zu Tudor 1985 in Semantic Scholar (rund 60) und zbMATH (29), zu Zhou u. a. 2019 und Kuniya 2011 in Semantic Scholar, nach
+  Titel. Dazu Websuchen nach Altersgruppen mit Beweis, Gegenbeispiel, Instabilität und mehreren Gleichgewichten. Keine Arbeit nennt im Titel oder Auszug Tudors Vermutung.
 - Bei mir hat kein Sicherheitsfilter eine Suche gestoppt. **Beim Prüfer wurde eine Websuche gestoppt** (Keuchhusten, Altersstruktur, nachlassende Immunität, zwei
   stabile Niveaus) und nicht umformuliert. Angepasste Modelle zu einzelnen Krankheiten sind daher schlecht abgedeckt.
 - Lücken: Google Scholar, MathSciNet und chinesischsprachige Zeitschriften nicht durchsucht. Eine Aussage in einem Nebensatz oder Anhang findet diese Suche nicht.
 
 ## 9. Vorschlag für einen Text, falls es je eine Einreichung gibt
 
-> Okuwa, Inaba and Kuniya (2019) left open whether the endemic steady state of the age-structured SIRS model is unique, even under separable mixing. We give
-> parameters for which it is not. Multiple endemic states were known for the age-structured SIR model with non-separable contacts (Franceschetti, Pugliese and Breda
-> 2012) and, below threshold, for an age-structured S–I model with separable contacts and disease-induced mortality (Breda and Visetti 2012). Two stable endemic
-> states above threshold were reported numerically for an age-structured malaria model with acquired immunity, for some parameter sets but not the best-fitting
-> ones (Griffin 2016).
+> Whether the endemic steady state of the age-structured SIRS model is unique was named an open problem by El-Doma (2006) and, even under separable mixing, by
+> Okuwa, Inaba and Kuniya (2019). We give parameters for which it is not. The abstract of Khan and Zaman (2018) reports a unique endemic equilibrium for an
+> age-structured SIRS model whenever R0 > 1. We could not obtain the full text and do not know how their model and assumptions relate to ours. Multiple endemic
+> states were known for the age-structured SIR model with non-separable contacts (Franceschetti, Pugliese and Breda 2012) and, below threshold, for an
+> age-structured S–I model with separable contacts and disease-induced mortality (Breda and Visetti 2012). Two stable endemic states above threshold were reported
+> numerically for an age-structured malaria model with acquired immunity, for some parameter sets but not the best-fitting ones (Griffin 2016).
 
-Nur verwendbar, wenn das Beispiel geprüft ist und die Annahmen 3.3 und 3.8 erfüllt. Vorher Nummern 1 bis 4 aus Abschnitt 7 lesen und die Suche wiederholen.
+Nur verwendbar, wenn das Beispiel geprüft ist und die Annahmen 3.3 und 3.8 erfüllt. Der Satz zu Khan und Zaman
+entfällt oder ändert sich, sobald der Volltext gelesen ist. Vorher die Suche wiederholen.
