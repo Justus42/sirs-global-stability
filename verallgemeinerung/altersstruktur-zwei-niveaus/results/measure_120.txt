@@ -1,0 +1,18 @@
+transmission left 3/10 for 120 years, cells of 1/20 year
+  year    0: J in [1.147634, 1.147635]
+  year   20: J in [1.067447, 1.068852]
+  year   40: J in [0.771673, 0.773635]
+  year   60: J in [0.488337, 0.490502]
+  year   80: J in [0.295162, 0.297149]
+  year  100: J in [0.154813, 0.156520]
+  year  120: J in [0.225319, 0.229067]
+  year  140: J in [0.110340, 0.112752]
+  year  160: J in [0.080241, 0.082347]
+  year  180: J in [0.064784, 0.066682]
+  year  200: J in [0.047321, 0.048584]
+  year  220: J in [0.038545, 0.039338]
+  year  240: J in [0.033571, 0.034015]
+  year  260: J in [0.031002, 0.031229]
+  year  280: J in [0.029834, 0.029948]
+  year  300: J in [0.029280, 0.029336]
+  PROVED: J stays in LOW [1/50,1/20] from year 197.85 to 267.85, hence forever

@@ -1,0 +1,28 @@
+infected share of all ages (uniform age distribution 0-70):
+  low  0.0330   V = 0.02882
+  mid  0.1033   V = 0.32191
+  high 0.7778   V = 3.82545
+
+starts (pressure after 600 years):
+  everyone susceptible except share 1e-06 infected: 0.02882
+  everyone susceptible except share 0.0001 infected: 0.02882
+  everyone susceptible except share 0.001 infected: 0.02882
+  everyone susceptible except share 0.01 infected: 0.02882
+  everyone susceptible except share 0.1 infected: 3.82545
+  everyone susceptible except share 0.5 infected: 3.82545
+  everyone susceptible except share 1 infected: 3.82545
+  40 random starts (one mixture per age stage): {'high': 39, 'low': 1}
+  start at profile of 0.99 * middle pressure: 0.02882
+  start at profile of 1.01 * middle pressure: 3.82545
+
+reduction by a fixed share for D years, start on the high level; pressure 500 years later
+  share       20      30      40      50      60      80     100     120     150     200     300
+   0.40    3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825
+   0.50    3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   0.029
+   0.60    3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.825   3.823   0.029   0.029
+   0.70    3.825   3.825   3.825   3.825   3.825   3.825   0.030   0.029   0.029   0.029   0.029
+   0.80    3.825   3.825   3.825   3.825   3.825   0.029   0.029   0.029   0.029   0.029   0.029
+   0.90    3.825   3.825   3.825   0.029   0.029   0.029   0.029   0.029   0.029   0.029   0.029
+   0.95    3.825   3.825   0.029   0.029   0.029   0.029   0.029   0.029   0.029   0.029   0.029
+
+cap at 1/20: binding until year 64.3, final pressure 0.02882

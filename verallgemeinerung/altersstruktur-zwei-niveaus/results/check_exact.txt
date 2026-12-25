@@ -1,0 +1,41 @@
+-- low window [1/50, 1/20]
+ok  V stays above 1/50: 0.02000000 < 0.02377276
+ok  V > 0.0237: 0.02370000 < 0.02377276
+ok  V stays below 1/20: 0.03640894 < 0.05000000
+ok  V < 0.0365: 0.03640894 < 0.03650000
+ok  contraction factor q: 0.45805539 < 0.46000000
+-- high window [3, 5]
+ok  V stays above 3: 3.00000000 < 3.60919574
+ok  V > 3.6: 3.60000000 < 3.60919574
+ok  V stays below 5: 4.02500000 < 5.00000000
+ok  contraction factor q: 0.39960803 < 0.41000000
+-- exactly three equilibria
+ok  (0, 1/50]: G(J)/J > 1.22: 1.22000000 < 1.22483732
+ok  4 exp(-20) negligible: 0.00000001 < 0.00000001
+ok  [1/20, 1/5]: convex upper bound for G-J at 1/20: -0.01365814 < -0.01300000
+ok  [1/20, 1/5]: convex upper bound for G-J at 1/5: -0.01365814 < -0.01300000
+ok  [1/5, 9/5]: lower bound for G'-1 at 1/5: 0.09000100 < 0.16492233
+ok  [1/5, 9/5]: lower bound for G'-1 at 9/5: 0.09000100 < 0.09870660
+ok  remainder in G' on [1/5, 9/5]: 0.00000000 < 0.00000100
+ok  [9/5, 27/10]: G > 2.78: 2.78000000 < 2.78503429
+ok  [27/10, 3]: G > 3.47: 3.47000000 < 3.47808751
+-- temporary cap at 1/20
+ok  early phase, V > 1/20: 0.05000000 < 0.07521142
+-- all rates within 1e-5 (Theorem 3)
+ok  low window, lower end: 0.02000000 < 0.02372251
+ok  low window, upper end: 0.03645919 < 0.05000000
+ok  high window, lower end: 3.00000000 < 3.60914549
+ok  high window, upper end: 4.02505025 < 5.00000000
+ok  contraction factor, low: 0.51065714 < 0.52000000
+ok  contraction factor, high: 0.45220978 < 0.52000000
+ok  cap, early phase: 0.05000000 < 0.07516117
+-- mosquitoes, M = 1000 (Theorem 4)
+ok  low window, lower end: 0.02000000 < 0.02377228
+ok  low window, upper end: 0.03640894 < 0.05000000
+ok  high window, lower end: 3.00000000 < 3.59836815
+-- local basins (Theorem 2)
+ok  low: rho = 1/250: 0.00740741 < 0.00880000
+ok  low: rho = 1/250, upper side: 0.00740741 < 0.02110000
+ok  high: rho = 2/5: 0.67796610 < 0.82500000
+ok  high: rho = 2/5, upper side: 0.67796610 < 1.17400000
+ALL OK
