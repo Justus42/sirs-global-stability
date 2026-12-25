@@ -1,6 +1,6 @@
 # Netzsatz mit schwächerer Bedingung bei Todesfällen, in Lean
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an, eine andere Sitzung hat ihn noch nicht geprüft. Kein Mathematiker hat ihn gelesen. Neuheit: unbekannt.
+Stand 25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Lean nimmt den Beweis an. Eine andere Sitzung desselben KI-Modells hat ihn an Commit `b38046a` geprüft, ohne Befund am Beweis (`pruefungen/pr-252.md`, Pull Request 255). Kein Mathematiker hat ihn gelesen. Neuheit: unbekannt.
 
 ## 1. Was neu ist
 
@@ -41,6 +41,8 @@ Alle sind ≥ 0, denn f < dZ ≤ dA, dY. Für γ = 0 ändert sich nichts daran. 
 
 **Unterschied zu Lemma 1** in `../todesfaelle-netz-luecken/SATZ.md`: Dort steckt der Rest in α und den Genesungsraten, hier in dA und dY. So bleiben α und die Einheit von y unverändert, und γ = 0 braucht keinen eigenen Beweis.
 
+**Beispiel für R0 ≤ 1:** Es steht nicht im Ordner `SIRS/`, sondern im Prüfbericht (`small_ok`).
+
 ## 3. Was nicht enthalten ist
 
 - **R0 > 1:** Städte mit Todesfällen und δ > 0, in denen (a) γ = 0 ist, oder (b) geimpft wird und dZ > dA oder dZ > dY ist, oder (c) geimpft wird und (I₁) und (I₂⁺) beide verletzt sind. Dass (b) nicht einfach wegfallen kann, zeigt `Counterexample.counterexample`, aber nur für dA = dY = 0 < dZ. Ist dZ nur größer als eine der beiden Raten, ist nichts bewiesen. Wo zwischen dZ ≤ dA, dY und dem Gegenbeispiel die Grenze liegt, ist offen.
@@ -50,4 +52,4 @@ Alle sind ≥ 0, denn f < dZ ≤ dA, dY. Für γ = 0 ändert sich nichts daran. 
 ## 4. Geprüft beim Schreiben
 
 - `#print axioms` für beide Sätze und das Beispiel: nur `propext`, `Classical.choice`, `Quot.sound`. Kein `sorry`.
-- Ein anderes KI-Modell hat die Umrechnung von Hand und exakt gerechnet gegengelesen (`pruefungen/gegenlesen-antigravity-umrechnung.md`, Pull Request 250). Es bestätigt die Voraussetzung, das „+ dZ“ in (I₂⁺) mit einem Zahlenbeispiel und den Fall γ = 0. Den Lean-Beweis hat es nicht gelesen.
+- Antigravity (laut Justus mit Gemini 4 Helium) hat die Umrechnung von Hand und exakt gerechnet gegengelesen (`pruefungen/gegenlesen-antigravity-umrechnung.md`, Pull Request 250). Es bestätigt die Voraussetzung, das „+ dZ“ in (I₂⁺) mit einem Zahlenbeispiel und den Fall γ = 0. Den Lean-Beweis hat es nicht gelesen.

@@ -1,6 +1,6 @@
 # Netzsatz mit Todesfällen: die drei offenen Fälle
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, alles hier. Eine andere Sitzung desselben KI-Modells hat den Stand `903ac2c` nachgeleitet und nachgerechnet und keine Lücke gefunden (`pruefungen/pr-219.md`, Pull Request 223). Ihre Befunde sind hier eingearbeitet (Abschnitt 11). Von keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht gesucht. Kein Lean.
+Stand 24.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, alles hier. Eine andere Sitzung desselben KI-Modells hat den Stand `903ac2c` nachgeleitet und nachgerechnet und keine Lücke gefunden (`pruefungen/pr-219.md`, Pull Request 223). Ihre Befunde sind hier eingearbeitet (Abschnitt 11). Von keinem Mathematiker gelesen. Neuheit: **unbekannt**, nicht gesucht. In Lean steht davon nur ein Teil (Abschnitt 12).
 
 Eine Seite in einfachem Deutsch: `KURZ.md`. Gescheiterte Ansätze: `versuche/todesfaelle-netz-luecken.md`.
 Kürzel: **[G]** `../todesfaelle-netz-gesamt/SATZ.md`, **[T]** `../todesfaelle-netz/SATZ.md`, **[D]** `../todesfaelle-netz-schnelle-genesung/SATZ.md`, **[K]** `../impfung-netz-kappa-gross/SATZ.md`, **[E]** `../todesfaelle-zwei-stadien/BERICHT.md`, **[Z]** `../ohne-ordnung/grenzuebergang/BEWEIS.md`.
@@ -48,7 +48,7 @@ D = (p + ν)(p + ê) − δν = p² + (δ + η + ν)p + ην = (p + f₁)(p + f�
 **l₁** ist die kleinste Nullstelle von q ↦ N(−q). Für αγδ > 0 ist 0 ≤ l₁ < ρ̂, denn N(0) = ηr̂ρ̂ + δ(d_aρ̂ + αd_y) ≥ 0 und N(−ρ̂) = −δαγ < 0.
 Anschaulich: Ohne Infektion klingt eine Störung von x und z mit der Rate μ + f₁ ab. Wird jeder Empfängliche sofort wieder angesteckt, klingt die Größe der Stadt mit μ + l₁ ab.
 
-**(M)** f₁ ≤ l₁.   Für γ > 0 gleichwertig: f₁ < ρ̂ und N(−f₁) ≥ 0. (Für γ = 0 kann f₁ = l₁ = ρ̂ sein, etwa bei η = d_y = 0.)
+**(M)** f₁ ≤ l₁.   Für γ, δ > 0 gleichwertig: f₁ < ρ̂ und N(−f₁) ≥ 0. (Für γ = 0 oder δ = 0 kann f₁ = l₁ = ρ̂ sein, etwa bei γ = η = d_y = 0.)
 *Denn* es ist f₁ < ê (für ην > 0 wegen f₁ < η). In 0 ≤ q < min(ê, ρ̂) ist N(−q)/(ρ̂ − q) = (ê − q)(r̂ − q) − δκ − δαγ/(ρ̂ − q). Das fällt streng, solange q < r̂ ist, und ist für q ≥ r̂ negativ. Links von l₁ ist N(−q) dort also ≥ 0, rechts davon < 0.
 
 **Wann gilt (M)?** Immer für ν = 0 und für η = 0. Und immer für
@@ -315,6 +315,8 @@ Gelesen, nicht nachgeprüft: `Bakeas/ross-macdonald-global-stability`, `main.tex
 
 ## 12. Änderungen nach dem zweiten Gegenlesen
 
-25.12.2026, nach `pruefungen/gegenlesen-antigravity-umrechnung.md` (Pull Request 250, ein anderes KI-Modell, nur Abschnitt 1 bis 3). Es fand keinen Fehler im Ergebnis, aber kleine Lücken im Text. Nachgerechnet, alle berechtigt, in Abschnitt 2 und 3 ergänzt: die zweite Form von (M) gilt nur für γ > 0, q < d_y fehlte, gemeint ist die Spalte von W^I, und x, a, J bleiben nur bis zum Messen in der neuen Größe gleich.
+25.12.2026, nach `pruefungen/gegenlesen-antigravity-umrechnung.md` (Pull Request 250, Antigravity, laut Justus mit Gemini 4 Helium, nur Abschnitt 1 bis 3). Es fand keinen Fehler im Ergebnis, aber kleine Lücken im Text. Nachgerechnet, alle berechtigt, in Abschnitt 2 und 3 ergänzt: die zweite Form von (M) gilt nicht für γ = 0, q < d_y fehlte, gemeint ist die Spalte von W^I, und x, a, J bleiben nur bis zum Messen in der neuen Größe gleich.
 
-**Lean:** Der Teil unter η ≤ d_a und η ≤ d_y ist inzwischen in Lean ausgeführt (`../todesfaelle-lockern-lean/BEWEIS.md`), unabhängig geprüft ist er noch nicht. Dort ist die Umrechnung etwas anders verteilt und gilt auch für γ = 0.
+**Lean:** Unter η ≤ d_a und η ≤ d_y sind inzwischen in Lean ausgeführt (`../todesfaelle-lockern-lean/BEWEIS.md`, Prüfung in `pruefungen/pr-252.md`): die Umrechnung auf η = 0, das Aussterben bei R0 ≤ 1 (auch für γ = 0) und für R0 > 1 der Fall γ > 0 mit ν = 0, (I₁) oder (I₂⁺). Die Umrechnung ist dort etwas anders verteilt. **Nicht in Lean:** (M) allgemein, Bedingung (F) und γ = 0 bei R0 > 1.
+
+Die Prüfung von Pull Request 252 fand außerdem, dass die zweite Form von (M) auch δ > 0 braucht. Beispiel: δ = 0, α = κ = γ = ν = 1, η = 2, d_a = d_y = 0 gibt f₁ = l₁ = ρ̂ = 1. In Abschnitt 2 ergänzt.
