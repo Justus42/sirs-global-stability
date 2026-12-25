@@ -49,6 +49,23 @@ line("A Theorem 4", p, (R(7, 10), T, 0, R(7, 10), T, 0), (0, -1, 1, 0, -1, 1))
 p = base(bJ=(6, 6), kJ=(4, 4), mI=(1, 1), mJ=(1, 1))
 line("A2 Theorem 4, different strains", p, (R(2, 3), R(2, 3), 0, R(2, 3), R(2, 3), 0), (0, -2, 1, 0, -2, 1))
 
+# A3. Theorem 4, equal beta^J / beta^I in both patches but m21/m12 different (author's objection to finding 2)
+a, b = sp.symbols("a b")
+pA3 = base(Lam=(5, 7), bI=(2, 2), bJ=(2, 2), mI=(1, 1), mJ=(1, 2))
+E3 = [1, 1, 1, 1, 1, 2]
+assert all(f == 0 for f in field(pA3, [R(v) for v in E3]))
+flux = [pA3[k][0] * E3[c + 3] / (pA3[k][1] * E3[c]) for k, c in (("mI", 1), ("mJ", 2))]
+assert flux[0] == flux[1]       # the flux-balance relation of Theorem 4 (no migration of susceptibles)
+# L' = 0 leaves S = S*, I = a I*, J = b J*; the S equations must then force a = b = 1
+rest = field(pA3, [1, a, b, 1, a, 2 * b])
+print("A3 Theorem 4, equal beta ratios, different migration: flux ratios", flux, " remaining", sp.solve(rest, [a, b], dict=True))
+# general: with the flux balance, the determinant of the S equations in (a, b) in terms of rates only
+b1I, b2I, b1J, b2J, m12I, m21I, m12J, m21J, I1, J1, c = sp.symbols("b1I b2I b1J b2J m12I m21I m12J m21J I1 J1 c", positive=True)
+I2, J2 = c * m21I / m12I * I1, c * m21J / m12J * J1
+det = b1I * I1 * b2J * J2 - b2I * I2 * b1J * J1
+assert sp.simplify(det - c * I1 * J1 * (b1I * b2J * m21J * m12I - b2I * b1J * m21I * m12J) / (m12I * m12J)) == 0
+print("A3 determinant is c I1 J1 / (m12I m12J) times (b1I b2J m21J m12I - b2I b1J m21I m12J)")
+
 # B. Theorem 1 case (2) (example of the pull request)
 p = base(mJ=(2, 2))
 line("B Theorem 1 (2)", p, (R(2, 3), R(2, 3), 0, R(2, 3), R(2, 3), 0), (0, -1, 1, 0, -1, 1))
@@ -148,6 +165,8 @@ for st in ([1, .5, .5, 1, .5, .5], [1, .9, .1, 1, .9, .1]):
     print("F float, C from", st, "to", run(pC, st, 400))
 for st in ([.5, .5, .5, .5, .5, .5], [.7, .9, .01, 1, .1, .01]):
     print("F float, D from", st, "to", run(D[0], st, 400))
+for st in ([1, .5, .5, 1, .5, .5], [2, .1, 3, .5, 2, .1]):
+    print("F float, A3 from", st, "to", run(pA3, st, 400))
 # control: a case where Theorem 3 applies with E1 (weak movement of the susceptible)
 pK = base(Lam=(2, 2), bI=(4, 4), kI=(2, 2), bJ=(3, 3), kJ=(2, 2), mS=(R(1, 10), R(1, 10)), mI=(0, 0), mJ=(0, 0))
 print("F control: forced I* =", theorem3(pK)[4], "run", run(pK, [.5] * 6, 400))
