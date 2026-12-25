@@ -1,0 +1,7 @@
+lower bound for the peak in D from the first integral: 0.300
+D fully susceptible, start 1e-04 in D: largest share infected in D 3.0e-01, in K 2.8e-01; at the end 3e-201
+D fully susceptible, start 1e-06 in D: largest share infected in D 3.0e-01, in K 2.8e-01; at the end 2e-200
+D fully susceptible, start 1e-08 in D: largest share infected in D 3.0e-01, in K 2.8e-01; at the end 6e-200
+D 80 percent immune, start 1e-04 in D: largest share infected in D 1.0e-04, in K 1.6e-04; at the end 1e-178
+D 80 percent immune, start 1e-06 in D: largest share infected in D 1.0e-06, in K 1.6e-06; at the end 2e-180
+D 80 percent immune, start 1e-08 in D: largest share infected in D 1.0e-08, in K 1.6e-08; at the end 2e-182

@@ -1,17 +1,17 @@
 # Netze, die nicht zusammenhängen: Gilt das Schwellenverhalten von Gatti und Como?
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von keinem Mathematiker und noch von keiner anderen Sitzung gelesen. Neuheit nicht belegt (Abschnitt 6).
+Stand 26.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Beweis von Hand, nicht in Lean, von keinem Mathematiker gelesen. Eine andere Sitzung (KI) hat den Stand `d62d90c` gegengelesen (`pruefungen/pr-296.md`), ihre Einwände sind hier eingearbeitet. Neuheit nicht belegt (Abschnitt 6).
 Vorprüfung im Auftrag von Justus, eine Runde. Hinweise aus einer Einschätzung von Gemini, die Justus weitergab, sind mit **[Gemini]** gekennzeichnet (Abschnitt 5).
 
 ## 1. Antwort
 
 - **Die Vermutung stimmt.** Welche Städte am Anfang infiziert sind, legt genau einen Grenzzustand fest. Wie viele dort infiziert sind, ist egal. Es kann aber mehrere Grenzzustände geben, je nach Start.
 - **Als fertiger Baustein reicht unser Netzsatz dafür nicht.** Er gilt für zusammenhängende Netze ohne Zustrom. Ein Teil, der nur Ansteckung empfängt, hat aber einen Zustrom, und der pendelt sich erst mit der Zeit ein. Hängen die Teile gar nicht zusammen, folgt es direkt.
-- **Dieselbe Funktion V trägt auch mit Zustrom.** Es fehlt genau ein Hilfssatz (Lemma 2), hier von Hand bewiesen. Bedingungen an die Raten braucht er nicht.
-- **Neu im Repo ist die Aussage nicht.** Satz D in `netzsatz-reisende/SATZ.md` (24.12., von einer anderen Sitzung gelesen, „behauptet“) sagt schon für das größere Modell, dass jeder Verlauf in ein Gleichgewicht läuft. Hier kommen dazu: die Liste aller Gleichgewichte, welches davon stabil ist, und ein kürzerer Beweis ohne Grenzmengen und ohne Linearisierung.
+- **Dieselbe Funktion V trägt auch mit Zustrom.** Es fehlen zwei Hilfssätze, hier von Hand bewiesen: Lemma 2 und, kurz, Lemma 1. Bedingungen an die Raten brauchen sie nicht.
+- **Neu im Repo ist die Aussage nicht.** Satz D in `netzsatz-reisende/SATZ.md` (24.12., von einer anderen Sitzung gelesen, „behauptet“) sagt schon für das größere Modell, dass jeder Verlauf in ein Gleichgewicht läuft, und nach dem Beweis auch, dass es nur davon abhängt, welche Teile Infizierte bekommen. Hier kommen dazu: die ausdrückliche Regel T(B), die Liste aller Gleichgewichte, welches davon stabil ist, und für Modell (1) ein eigener, kürzerer Beweis ohne Grenzmengen und ohne Linearisierung.
 - **Kein Gegenbeispiel** in 720 Zufallsläufen und 156 weiteren mit lebenslanger Immunität in manchen Städten.
-- **Neuheit eher gering:** Das Schema „Teil für Teil“ ist seit 2014 veröffentlicht, für andere Modelle (Du und Li, Khanafer u. a.). Gatti und Como nennen nicht zusammenhängende Netze aber ausdrücklich als offene nächste Richtung.
-- **Aufwand in Lean:** geschätzt 700 bis 1.100 Zeilen (Abschnitt 7).
+- **Neuheit eher gering:** Das Schema „Teil für Teil“ und das Muster der Gleichgewichte sind seit 2014 veröffentlicht (Du und Li), angewandt auf andere Modelle. Neu ist im Kern nur, dass SIRS ihre Hauptannahme erfüllt (Lemma 1 und 2). Gatti und Como nennen nicht zusammenhängende Netze aber ausdrücklich als offene nächste Richtung.
+- **Aufwand in Lean:** geschätzt 750 bis 1.100 Zeilen (Abschnitt 7).
 
 ## 2. Modell, Aussage, Beispiel
 
@@ -35,7 +35,7 @@ Für eine Menge B von Städten sei A(B) die Menge der Städte aus B und aller, d
 > 3. Ist R0 ≤ 1, dann ist T immer leer, und die Infektion stirbt bei jedem Start aus.
 > 4. Sei T_max = T(alle Städte). Dann ist e^(T_max) stabil. Alle anderen e^T sind instabil. Startet jede Stadt mit Infizierten, läuft alles nach e^(T_max).
 
-**Der Unterschied zum zusammenhängenden Netz:** Bei R0 > 1 kann es mehrere Gleichgewichte mit Infektion geben, in manchen Städten kann die Infektion fehlen, und sie kann in einer Stadt bleiben, deren eigenes R0 unter 1 liegt.
+**Der Unterschied zum zusammenhängenden Netz:** Bei R0 > 1 kann es mehrere Gleichgewichte mit Infektion geben, in manchen Städten kann die Infektion fehlen, und sie kann in einem ganzen Teil bleiben, dessen eigenes R0 unter 1 liegt.
 
 **Beispiel** (`example.py`, γ = 1, δ = 0,1): A (R0 = 2) und C (R0 = 1,5) stecken beide B an (eigenes R0 = 0,5), B steckt niemand anderen an.
 
@@ -124,7 +124,9 @@ Der Grenzzustand hängt nur von T ab, denn jeder Teil hat zu gegebenem h^∞ gen
 
 **Zahl der Gleichgewichte:** so viele, wie es Mengen T(B) gibt. Sind k selbsttragende Teile vorhanden, die einander nicht erreichen, sind es 2^k, eines davon ohne Infektion. Bilden sie eine Kette, sind es k + 1.
 
-**Zusatz, lebenslange Immunität (δ_i = 0) in manchen Städten.** (1) hat keine Geburten. In solchen Städten ist γ_i∫y_i dt = z_i(∞) − z_i(0) ≤ 1, also stirbt die Infektion dort immer aus, auch bei dauerndem Zustrom. Für die übrigen Städte sind sie nur ein Zustrom, der gegen 0 geht. Der Satz gilt für die übrigen also, als wären sie gestrichen. Nur A(B) muss man im ganzen Netz bestimmen, denn der erste Funke kann durch sie hindurch kommen (nicht aber durch eine Stadt mit δ_i = 0, in der am Anfang alle immun sind). Wie viele dort am Ende immun sind, hängt vom Start ab.
+**Zusatz, lebenslange Immunität (δ_i = 0) in manchen Städten.** (1) hat keine Geburten. In solchen Städten ist γ_i∫y_i dt = z_i(∞) − z_i(0) ≤ 1, also stirbt die Infektion dort immer aus, auch bei dauerndem Zustrom. Für die übrigen Städte sind sie nur ein Zustrom, der gegen 0 geht. **Für die Konvergenz** (Punkt 1, Punkt 3 und der letzte Satz von Punkt 4) gilt der Satz für die übrigen also, als wären sie gestrichen. Nur A(B) muss man im ganzen Netz bestimmen, denn der erste Funke kann durch sie hindurch kommen (nicht aber durch eine Stadt mit δ_i = 0, in der am Anfang alle immun sind). Wie viele dort am Ende immun sind, hängt vom Start ab.
+
+**Für die Stabilität in Punkt 4 gilt das nicht.** Beispiel (von der Gegenlese gefunden, `spark.py`): Stadt D hat R0 = 3, δ = 0 und nur Empfängliche, und sie steckt K an (eigenes R0 = 0,5, δ = 0,1). Ohne D wäre „keine Infektion“ in K stabil. Mit D löst jeder noch so kleine Funke in D einen vollen Ausbruch aus: x + y − (ln x)/3 bleibt dort gleich, also erreicht y in D mindestens 1 − (1 + ln 3)/3 ≈ 0,30. K wird mitgerissen, im gerechneten Beispiel (W_KD = 2) sind dort bis zu 28 Prozent zugleich infiziert. Danach stirbt die Infektion aus, wie behauptet.
 
 ## 5. Geminis Einschätzung, nachgeprüft
 
@@ -132,9 +134,9 @@ Der Text lag erst vor, als Satz, Lemmas und Programme oben schon entworfen waren
 
 | [Gemini] | Befund hier |
 |---|---|
-| Folgt nicht als fertiger Baustein, zwei zusätzliche Bausteine | **Stimmt in der Sache.** Es genügt aber einer, Lemma 2 deckt beide ab |
+| Folgt nicht als fertiger Baustein, zwei zusätzliche Bausteine | **Stimmt.** Hier sind es Lemma 1 (Zustrom gegen 0, R0(C) ≤ 1) und Lemma 2 (alle übrigen Fälle) |
 | Regel: C bleibt infiziert, wenn ein früherer Teil infiziert bleibt, oder wenn C von einem anfangs infizierten Teil erreichbar ist und R0(C) > 1 | **Stimmt**, gleich T(B), wenn „früher“ heißt, dass jener Teil C erreicht |
-| Falle R0 = 1 davor: Zustrom fällt nur wie 1/t, nicht integrierbar | **Stimmt** (`critical.py`: Abstand 1/t). Stört Lemma 1 und 2 nicht |
+| Falle R0 = 1 davor: Zustrom fällt nur wie 1/t, nicht integrierbar | **Stimmt** (`critical.py`: Abstand wie 1/t, hinter mehreren solchen Teilen noch langsamer). Stört Lemma 1 und 2 nicht |
 | Falle: Verlauf könnte am instabilen Zustand ohne Infektion hängen bleiben | richtig benannt, durch V ausgeschlossen |
 | Falle: Stadt ohne eigene Ansteckung | richtig benannt, sie ist ein Teil mit R0 = 0 und in beiden Lemmas enthalten |
 | Falle: lebenslange Immunität, dort stirbt die Infektion trotz Zustrom aus | **Stimmt** im Modell ohne Geburten, siehe Zusatz. Mit Geburten ist es anders |
@@ -147,15 +149,17 @@ Der Text lag erst vor, als Satz, Lemmas und Programme oben schon entworfen waren
 
 Begrenzte Suche am 26.12.2026. [T] einschlägige Seiten des Volltexts gelesen, [A] nur Auszug.
 
-- **Du und Li 2014**, Physica D 286–287, 32–42 [T]: **das Schema ist dort veröffentlicht.** Theorem 2.3: Hat jeder Teil mit festem Zustrom ein Gleichgewicht, das alle positiven Verläufe anzieht (dort Annahme (A3)), dann laufen alle positiven Verläufe des ganzen Netzes gegen dasselbe Gleichgewicht. Angewandt auf SEIR-Modelle mit **lebenslanger** Immunität und Geburten. Nachlassende Immunität kommt in den gelesenen Seiten nicht vor. Lemma 2 liefert im Kern (A3) für SIRS. Starts, bei denen manche Städte nicht infiziert sind, behandelt Theorem 2.3 nicht.
-- **Khanafer, Başar, Gharesifard**, arXiv 1407.6076 [T]: dasselbe für SIS (keine Immunität), Teil für Teil mit Zustrom.
+- **Du und Li 2014**, Physica D 286–287, 32–42 [T]: **das Schema ist dort veröffentlicht.** Theorem 2.3: Hat jeder Teil mit festem Zustrom ein Gleichgewicht, das alle positiven Verläufe anzieht (dort Annahme (A3)), dann laufen alle positiven Verläufe des ganzen Netzes gegen dasselbe Gleichgewicht. Angewandt auf SEIR-Modelle mit **lebenslanger** Immunität und Geburten. Nachlassende Immunität kommt in den gelesenen Seiten nicht vor.
+  Auch die Gleichgewichte sind dort beschrieben: Jeder Teil ist ganz infiziert oder ganz frei, und die Infektion setzt sich in alle erreichbaren Teile fort (Theorem 2.4, Propositionen 2.5 bis 2.7). Zu jedem Muster gehört höchstens ein Gleichgewicht (2.8). Der Grenzzustand ist das mit den meisten infizierten Teilen, hier e^(T_max) (2.9, 3.7). R0 des Netzes ist das größte R0 der Teile (3.3). 3.8 sagt, wann am Ende alle Teile infiziert sind.
+  Starts, bei denen manche Städte nicht infiziert sind, behandeln diese Sätze nicht. Sie folgen aber, indem man alles außerhalb von A(B) weglässt. **Neu gegenüber Du und Li ist also im Wesentlichen (A3) für SIRS (Lemma 1 und 2)**, dazu die Aussage, welche Gleichgewichte stabil sind.
+- **Khanafer, Başar, Gharesifard**, arXiv 1407.6076 [T]: Ähnliches für SIS (keine Immunität), Teil für Teil mit Zustrom, aber nur für Starts mit Infizierten in jedem Teil (Theoreme 5 und 6, Corollary 1). Eine vollständige Liste der Gleichgewichte steht dort nicht: Bei zwei selbsttragenden Teilen fehlt in Theorem 5 (i) der Zustand, in dem nur der zweite infiziert ist.
 - **Zhou Linhua**, Vortrag über SIR in schwach zusammenhängenden Netzen [A].
 - **Gatti und Como** v2, Abschnitt VI: „extending the analysis to non-connected networks“ als künftige Richtung.
 - Für SIRS mit beliebigen Raten in solchen Netzen fanden wir nichts. Das heißt nicht, dass es neu ist: Wer den Satz für zusammenhängende Netze und das Schema von Du und Li kennt, kommt darauf.
 
 ## 7. Was fehlt, Aufwand
 
-**Von Hand:** nichts Offenes bekannt. Es fehlt die Gegenlese. Für das größere Modell (zwei Stadien, Impfung) steht die Konvergenz in Satz D von `netzsatz-reisende`. Ob (3) und (4) sich auf den gemeinsamen Hauptsatz mit Sättigung und Sterberaten übertragen, ist nicht geprüft.
+**Von Hand:** nichts Offenes bekannt. Für das größere Modell (zwei Stadien, Impfung) steht die Konvergenz in Satz D von `netzsatz-reisende`. Ob (3) und (4) sich auf den gemeinsamen Hauptsatz mit Sättigung und Sterberaten übertragen, ist nicht geprüft.
 
 **In Lean,** nur Modell (1), geschätzt und nicht ausprobiert:
 
@@ -165,11 +169,11 @@ Begrenzte Suche am 26.12.2026. [T] einschlägige Seiten des Volltexts gelesen, [
 | Gewichte mit S ≥ 0 | 50 | `exists_balancing_weights`, mit einer gedachten Stadt für den Zustrom |
 | Gleichgewicht bei h^∞ ≠ 0 | 100 | Muster in `Dynamics/Equilibrium.lean` |
 | Schluss aus V' ≤ −D0 + ε | 100 | neu, kurz |
-| Lemma 1 mit Zustrom | 100 | `exists_subinvariant_vector`, `dy_le_of_max` |
+| Lemma 1 mit Zustrom | 100 | `exists_subinvariant_vector`, `dy_le_of_max`; beide verlangen Irreduzibilität. Eine einzelne Stadt mit W_ii = 0 ist in Lean nicht irreduzibel und braucht hier und bei den Gewichten einen eigenen Fall |
 | Teile, Reihenfolge, wer infiziert wird | 200 bis 250 | neu, der lästigste Teil |
 | Aussagen 2 und 4 (alle Gleichgewichte, Stabilität) | 150 bis 250 | teils `stable_of_antitone` |
 
-Zusammen 900 bis 1.100 Zeilen, ohne Punkt 4 etwa 700. Zum Vergleich: `Global/`, `Dynamics/` und `Threshold/` haben zusammen rund 2.300 Zeilen. Ideen fehlen nach heutigem Stand keine.
+Zusammen 900 bis 1.100 Zeilen, ohne die letzte Zeile (Punkte 2 und 4) 750 bis 850. Die Gegenlese hält eher den oberen Rand für wahrscheinlich. Zum Vergleich: `Global/`, `Dynamics/` und `Threshold/` haben zusammen rund 2.300 Zeilen. Ideen fehlen nach heutigem Stand keine.
 
 **Empfehlung:** als eigener Eintrag nicht, dafür ist es zu nah an Bekanntem. Als Ergänzung einer späteren Fassung von Eintrag 1 lohnt es sich: Es beantwortet eine Richtung, die Gatti und Como selbst nennen, und erklärt, was R0 > 1 in solchen Netzen noch bedeutet. Erst nach der Altersstruktur.
 
@@ -181,8 +185,9 @@ Zusammen 900 bis 1.100 Zeilen, ohne Punkt 4 etwa 700. Zum Vergleich: `Global/`, 
 |---|---|---|---|
 | `identity.py` | (3) und (4) direkt aus dem Modell, 60 Stellen, 300 Teile mit 1 bis 4 Städten, je 40 Zustände, Zustrom bis zum Zehnfachen und Zehntel des Grenzwerts | Abweichung unter 10^(−49), (4) nie verletzt | falsche Gewichte 1/J: (4) in 9 von 150 Teilen verletzt |
 | `limits.py` | Satz 1: Vorhersage nur aus B, 180 Zufallsnetze mit 2 bis 5 Teilen, 720 Läufe, auch Starts ohne Empfängliche | größter Abstand 4,3·10^(−7) | „nur anfangs infizierte Teile zählen“: 88 Läufe falsch; „ohne Zustrom“: 261 falsch |
-| `critical.py` | Ketten mit R0 genau 1 am Anfang | Abstand geht gegen 0, langsam wie 1/t oder 1/√t | keine |
+| `critical.py` | Ketten mit R0 genau 1 am Anfang | Abstand geht gegen 0, bei einem, zwei, drei solchen Teilen hintereinander etwa wie 1/t, 1/√t, t^(−1/4) (alles mit δ = 1) | keine |
 | `lifelong.py` | Zusatz mit δ = 0, 156 Läufe | größter Abstand 4,7·10^(−7) | in 12 Läufen kam der Funke nur durch andere Städte |
+| `spark.py` | Gegenbeispiel zur Stabilität bei δ = 0 | Ausbruch gleich groß bei Start 10^(−4) bis 10^(−8) | D zu 80 Prozent immun: kein Ausbruch |
 | `example.py` | Beispiel in Abschnitt 2 | stimmt | |
 
 In `limits.py` liegt R0 der Teile nie zwischen 0,85 und 1,15, weil es dort sehr langsam wird. In 6 Läufen war zehnmal so viel Zeit nötig.
@@ -190,5 +195,5 @@ In `limits.py` liegt R0 der Teile nie zwischen 0,85 und 1,15, weil es dort sehr 
 ## 9. Schwache Stellen, für den Leser
 
 1. Zweimal auf (3) schauen: Der Fall h_i^∞ = 0 mit h_i(t) > 0 in einer Stadt und h_k^∞ > 0 in einer anderen Stadt desselben Teils kommt vor. In `identity.py` ist er enthalten, aber nur mit h_i(t) = 0 oder h_i(t) ≤ 1.
-2. Stabilität in Punkt 4 ist nur bewiesen, nicht eigens gerechnet.
+2. Stabilität in Punkt 4 ist hier nur bewiesen. Gerechnet hat sie die Gegenlese (`pruefungen/code/pr-296/equilibria.py`), ohne Widerspruch.
 3. Der Zusatz mit δ = 0 ist knapp begründet.

@@ -1,8 +1,5 @@
-[1, 2] delta 1.0  distance to the limit at t = 1e3, 1e4, 1e5: 5.0e-04 5.0e-05 5.0e-06
-[1, 2] delta 0.02  distance to the limit at t = 1e3, 1e4, 1e5: 1.6e-08 2.8e-08 6.9e-09
-[1, 1] delta 1.0  distance to the limit at t = 1e3, 1e4, 1e5: 1.1e-02 3.5e-03 1.1e-03
-[1, 1] delta 0.02  distance to the limit at t = 1e3, 1e4, 1e5: 1.4e-09 2.6e-11 2.3e-10
-[1, 1, 1.5, 0.6] delta 1.0  distance to the limit at t = 1e3, 1e4, 1e5: 1.1e-02 3.5e-03 1.1e-03
-[1, 1, 1.5, 0.6] delta 0.02  distance to the limit at t = 1e3, 1e4, 1e5: 1.4e-07 1.1e-08 1.8e-08
-[1, 0.5, 3] delta 1.0  distance to the limit at t = 1e3, 1e4, 1e5: 5.0e-04 5.0e-05 5.0e-06
-[1, 0.5, 3] delta 0.02  distance to the limit at t = 1e3, 1e4, 1e5: 1.6e-08 1.8e-08 2.9e-08
+[1, 2]  distance to the limit at t = 1e3, 1e4, 1e5: 5.0e-04 5.0e-05 5.0e-06
+[1, 1]  distance to the limit at t = 1e3, 1e4, 1e5: 1.1e-02 3.5e-03 1.1e-03
+[1, 1, 1]  distance to the limit at t = 1e3, 1e4, 1e5: 5.0e-02 2.9e-02 1.6e-02
+[1, 1, 1.5, 0.6]  distance to the limit at t = 1e3, 1e4, 1e5: 1.1e-02 3.5e-03 1.1e-03
+[1, 0.5, 3]  distance to the limit at t = 1e3, 1e4, 1e5: 5.0e-04 5.0e-05 5.0e-06

@@ -7,6 +7,7 @@ python3 identity.py > results/identity.txt &
 python3 critical.py > results/critical.txt &
 python3 lifelong.py > results/lifelong.txt &
 for s in 1 2 3; do python3 limits.py 60 $s > results/limits_$s.txt & done
+python3 spark.py > results/spark.txt &
 python3 example.py > results/example.txt &
 wait
 cat results/*.txt
