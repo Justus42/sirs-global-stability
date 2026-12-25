@@ -1,0 +1,7 @@
+1. p = 1 is theorem A with d1 = eta, d2 = delta: exact, 2000 samples
+2. conversion of the report holds, det = (eta-(1-p)*delta)/delta = (d2-eps)/delta: exact
+3. singular case eta = (1-p)*delta: D' = -delta*D: exact
+4. second conversion d1 = eta-(1-p)*delta, eps = (1-p)*delta, d2 = delta: exact
+5. Re P^(i w) = (a*d2*(d1+d2) + eps*w^2)/((w^2+a^2)(w^2+d2^2)) > 0: exact
+6. floating point, 6 networks, 3 starts each: largest distance between end states 1.3e-09
+   non-singular runs: all stages positive at the latest from t = 9.52
