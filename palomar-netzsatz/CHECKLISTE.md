@@ -1,6 +1,6 @@
 # Checkliste für den Palomar-Eintrag zum Netzsatz
 
-Stand 24.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `fatalTheorem` und `unconditionalTheorem` in `lean/SIRS/FatalNetwork/Main.lean`.
+Stand 25.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Grundlage der eingereichten Aussage: `widerFatalTheorem` und `widerExtinctionTheorem` in `lean/SIRS/FatalNetwork/WiderMain.lean`, `unconditionalTheorem` in `Main.lean`, `counterexample` in `Counterexample/Final.lean`.
 
 ## Zweite Fassung mit Todesfällen (maßgeblich)
 
@@ -16,8 +16,15 @@ Die Punkte weiter unten beschreiben die erste Fassung ohne Todesfälle. Für die
 - [x] Die vier geänderten Stellen im Abstract (Zeitraum, vier Beweise, Zusatz zu Ross-Macdonald, „we do not prove“ statt „open“) von Justus freigegeben (24.12.2026, Stand e6ac501).
 - [x] Gegenbeispiel für Impfung nach der Geburt mit zusätzlich sterbenden Immunen (`verallgemeinerung/todesfaelle-netz-luecken/SATZ.md`, 7b und 7c, Pull Request 219) im Abstract, in den Texten und im Kommentar der Challenge genannt, ebenso der Satz zu Lean im letzten Absatz angepasst. Von einer anderen Sitzung gelesen, von Justus freigegeben (24.12.2026, Stand e0fdb1d vor dem Umsetzen auf `main`).
 - [x] Gegenbeispiel als vierter Satz aufgenommen (`not_every_solution_converges`, Grundlage `lean/SIRS/FatalNetwork/Counterexample/`, Pull Request 232, geprüft in 234). Ersetzt den Hinweis auf den informellen Beweis. Von einer anderen Sitzung gelesen, Wortlaut von Justus freigegeben (24.12.2026, Stand 6db7b54).
+- [x] Bedingung an die zusätzlichen Todesfälle der Immunen gelockert (mR ≤ mA und mR ≤ mI statt mR = 0), Abstract auf rund 450 Wörter gekürzt, vierter Satz um 0 < δI und δA = δI ergänzt. Beweis: Pull Request 252, geprüft in 255 (`pruefungen/pr-252.md`). Eintrag und Texte von einer anderen Sitzung gelesen (Teil 12 des Leseberichts). Rückfall: Commit dbb9965.
+- [x] Wortlaut des neuen Abstracts von Justus freigegeben (25.12.2026, Stand eb08e5d).
+- [x] Rückmeldung von Gemini 4 Neon zum neuen Abstract und zur Übersetzung (25.12.2026), an Lean geprüft und eingearbeitet, Lean unverändert.
+- [x] Abstract nach Gemini und Dot von Justus freigegeben (25.12.2026, mit „by the weaker inequalities“, 454 Wörter). Die Freigabe gilt nur für den Wortlaut, nicht für die Einreichung.
+- [x] Lesung der neuen Aussagen und Texte durch ChatGPT (Dot) am Stand eb08e5d, also mit dem Abstract vor den Änderungen nach Gemini (`pruefungen/gegenlesen-dot-netzsatz-2.md`). Kein Widerspruch, Befunde geprüft und eingearbeitet.
+- [x] Suche in fremden Lean-Repos am 25.12.2026, 08:53 Uhr (UTC), wiederholt (Literaturthread): kein weiterer Beweis gefunden, die genannten Repos sind unverändert. Lücken: Forks nur nach Zweignamen, von den atlas-lean-Forks nur drei Konten, keine Codesuche auf GitHub. Das Datum im Abstract stimmt.
+- [x] Pull Requests 250, 252 und 255 sind auf `main`, die Texte verweisen darauf.
 - [ ] Beide Prüfungen auf GitHub grün, am Commit nach dem Merge.
-- [x] Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Danach keine Änderung mehr ohne neue Freigabe.
+- [x] Frühere Fassung von Titel und Abstract von Justus freigegeben (24.12.2026, Stand ebcc06d). Für jede Änderung am Abstract gilt: nur mit neuer Freigabe.
 
 ## Angaben im Formular (nach der Einreichung nicht mehr ändern)
 

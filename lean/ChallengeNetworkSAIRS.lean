@@ -8,7 +8,8 @@ public import Mathlib
 **The question.** An infection runs through two stages, and people can infect others in both. Immunity comes from
 recovery or from vaccination, and it may fade. The disease may kill. Many cities infect each other. Does such an
 epidemic settle at one level in every city, or can it swing forever? Here it is proved that it settles in this model,
-under conditions on the rates of the cities in which the disease kills.
+under conditions on the cities in which the disease kills. The main one: the immune have at most as high an additional
+death rate as the infected. Without it the epidemic can fail to settle.
 
 **The model** extends the multi-group SAIRS model of S. Ottaviano, M. Sensi and S. Sottile, *Global stability of
 multi-group SAIRS epidemic models* (Math. Methods Appl. Sci. 2023, arXiv:2202.02993). `S i`, `A i`, `I i`, `R i` are the
@@ -31,10 +32,11 @@ model of the paper.
 some people become susceptible in every city, `0 < γ + μ * (1 - p)`; and an infection can get from every city to every
 city, directly or through others. All rates may differ between cities. One city is included, `n = 1`.
 
-**The condition** (`Rates.Covered`) on every city, used only for stability and convergence if `1 < R0`. One of three
-things holds: nobody dies from additional causes; or immunity lasts for life; or people recover from the second stage,
-and either the susceptible are not vaccinated (the newborn may be), or the immune do not die from additional causes and
-one of two inequalities holds. Different cities may satisfy different parts.
+**The condition** (`Rates.Covered`) on every city, used only for stability and convergence if `1 < R0`. At least one of
+three things holds: nobody dies from additional causes; or immunity lasts for life; or people recover from the second
+stage, and either the susceptible are not vaccinated (the newborn may be), or the immune have at most as high an
+additional death rate as the infected of each of the two stages and one of two inequalities holds. Different cities may
+satisfy different parts.
 
 **The basic reproduction number** `R0` is the spectral radius of the matrix `r.nextGen`. Its entry `(i, j)` is the
 average number of people in city `i` whom one infected person from city `j` infects over both stages, as long as
@@ -45,8 +47,8 @@ change `R0`).
 
 * `solutions`: every admissible start has exactly one solution for `t ≥ 0`.
 * `extinction`: if `R0 ≤ 1`, there is no equilibrium with infection. The infection dies out from every start. The last
-  sentence is not proved if in some city three things come together: the susceptible are vaccinated, the immune die from
-  additional causes, and immunity fades.
+  sentence is not proved if in some city three things come together: the susceptible are vaccinated, immunity fades, and
+  the immune have a higher additional death rate than the infected of one of the two stages.
 * `convergence`: if `1 < R0`, there is exactly one equilibrium with infection. If every city is `Covered`, it is stable,
   and every solution that starts with somebody who can still infect others converges to it. Solutions
   that start with nobody who can still infect others converge to the state without infection, which is not stable; this
@@ -59,12 +61,13 @@ solution has waves that go on forever. Waves that die down are not excluded.
 
 **Not proved here.** What happens for `1 < R0` if some city is not `Covered`, except for the parts above. Such a city
 has additional deaths and fading immunity, and at least one of three things holds: nobody recovers from the second
-stage; or the susceptible are vaccinated and the immune die from additional causes; or the susceptible are vaccinated
-and both inequalities fail. In the last case the first stage and immunity both last shorter on average than the second
-stage. For the first case we know one formal proof by others in a special case, a malaria model; we have not checked it.
-In the second case convergence can fail, by `not_every_solution_converges`. If no city is of this second kind, we know
-no counterexample. Also not proved: that the infection always dies out for `R0 ≤ 1` if in some city the susceptible are
-vaccinated, the immune die from additional causes and immunity fades.
+stage; or the susceptible are vaccinated and the immune have a higher additional death rate than the infected of one of
+the two stages; or the susceptible are vaccinated and both inequalities fail. In the last case the first stage lasts
+shorter on average than the second stage, and so does immunity (deaths included). For the first case we know one formal
+proof by others in a special case, a malaria model; we have not checked it. In the second case convergence can fail, by
+`not_every_solution_converges`; this is proved only for networks in which the infected have no additional deaths. If no
+city is of this second kind, we know no counterexample. For `R0 ≤ 1` only the case named above at `extinction` is
+missing.
 
 **What was known.** The paper has no additional deaths and no vaccination of the newborn, and takes `α`, `δA`, `δI`, `γ`
 equal in all groups. With `R0` as defined here, the statements contain its theorems on extinction, on the number of
@@ -147,15 +150,17 @@ structure Valid (r : Rates n) : Prop where
 
 * There are no additional deaths.
 * Immunity lasts for life.
-* People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have no additional
-  deaths and one of two inequalities holds. The first one holds, for example, if `δA i ≤ δI i` and `mA i ≤ mI i`, and
-  also if `δA i = 0`. The second one holds, for example, if `γ i ≤ δI i + mI i`, so if immunity lasts on average at
-  least as long as stage `I`. -/
+* People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have at most as high an
+  additional death rate as the infected of each of the two stages and one of two inequalities holds. The first one
+  holds, for example, if stage `A` lasts on average at least as long as stage `I`, the second one if immunity does. Here
+  deaths count as leaving, so this means `α i + δA i + mA i ≤ δI i + mI i` and `γ i + mR i ≤ δI i + mI i`. The first one
+  also holds if `δA i ≤ δI i` and `mA i ≤ mI i`, or if `δA i = 0`. For the second one `γ i ≤ δI i` is enough, because
+  `mR i ≤ mI i`. -/
 def Covered (r : Rates n) (i : Fin n) : Prop :=
   (r.mA i = 0 ∧ r.mI i = 0 ∧ r.mR i = 0) ∨ r.γ i = 0 ∨
-    (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i = 0 ∧
+    (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i ∧
       (r.δA i * (r.α i + r.δA i + r.mA i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i ∨
-        r.δA i * r.γ i ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i))))
+        r.δA i * (r.γ i + r.mR i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i))))
 
 /-- The number of susceptible people in city `i` without infection. -/
 noncomputable def S₀ (r : Rates n) (i : Fin n) : ℝ :=
@@ -263,12 +268,13 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : r.
         ∀ t, 0 ≤ t → S' t = S t ∧ A' t = A t ∧ I' t = I t ∧ R' t = R t := by
   sorry
 
-/-- **If `R0 ≤ 1`, the infection dies out.** There is no equilibrium with infection. If every city has no vaccination of
-the susceptible, or no additional deaths of the immune, or lifelong immunity, then the state without infection is
-stable, and every solution converges to it. Every city that is `Covered` is of this kind. -/
+/-- **If `R0 ≤ 1`, the infection dies out.** There is no equilibrium with infection. If in every city the susceptible
+are not vaccinated, or immunity lasts for life, or the immune have at most as high an additional death rate as the
+infected of each of the two stages, then the state without infection is stable, and every solution converges to it.
+Every city that is `Covered` is of this kind. -/
 theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧
-      ((∀ i, r.ν i = 0 ∨ r.mR i = 0 ∨ r.γ i = 0) → r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut) := by
+      ((∀ i, r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i)) → r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut) := by
   sorry
 
 /-- **If `1 < R0`, the infection settles.** The state without infection is not stable. All solutions that start with
@@ -287,10 +293,11 @@ theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
 
 /-- **The condition cannot simply be dropped.** There is a network with `1 < R0` and a solution, starting with somebody
 who can still infect others, that converges to no state at all. In every city that is not `Covered`, immunity fades, the
-susceptible are vaccinated and the immune die from additional causes; nobody dies from them while infected. The statement
-does not say how many starts behave in this way. The network behind it has 400 cities and rates that no disease has. -/
+susceptible are vaccinated and the immune, but not the infected, die from additional causes. In every city people recover
+equally fast from both stages, so the first inequality in `Covered` holds. The statement does not say how many starts
+behave in this way. The network behind it has 400 cities and rates that no disease has. -/
 theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 1 < r.R0 ∧
-    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0) ∧
+    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0 ∧ 0 < r.δI i ∧ r.δA i = r.δI i) ∧
     (∀ i, r.Covered i ∨ (0 < r.γ i ∧ 0 < r.ν i ∧ 0 < r.mR i)) ∧
     ∃ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R ∧ r.Admissible (S 0) (A 0) (I 0) (R 0) ∧
       r.Infectious (A 0) (I 0) ∧ ∀ Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ,

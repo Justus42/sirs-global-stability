@@ -1,14 +1,16 @@
 module
 
-public import SIRS.FatalNetwork.Main
+public import SIRS.FatalNetwork.WiderMain
 public import SIRS.FatalNetwork.Counterexample.Final
 
 /-!
 # The proofs for `ChallengeNetworkSAIRS.lean`
 
 The proof development is the folder `SIRS/FatalNetwork/` of this project. It proves the threshold theorem in other
-letters: `FatalNetwork.fatalTheorem`, and `FatalNetwork.unconditionalTheorem` for the parts without a condition on the
-cities. The last theorem comes from `FatalNetwork.Counterexample.counterexample`. This file repeats the definitions of `ChallengeNetworkSAIRS.lean` word for word and translates.
+letters: `FatalNetwork.widerFatalTheorem`, `FatalNetwork.widerExtinctionTheorem`, and
+`FatalNetwork.unconditionalTheorem` for the parts without a condition on the cities. The last theorem comes from
+`FatalNetwork.Counterexample.counterexample`. This file repeats the definitions of `ChallengeNetworkSAIRS.lean` word for
+word and translates.
 -/
 
 @[expose] public section
@@ -77,15 +79,17 @@ structure Valid (r : Rates n) : Prop where
 
 * There are no additional deaths.
 * Immunity lasts for life.
-* People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have no additional
-  deaths and one of two inequalities holds. The first one holds, for example, if `δA i ≤ δI i` and `mA i ≤ mI i`, and
-  also if `δA i = 0`. The second one holds, for example, if `γ i ≤ δI i + mI i`, so if immunity lasts on average at
-  least as long as stage `I`. -/
+* People recover from stage `I`, and either the susceptible are not vaccinated, or the immune have at most as high an
+  additional death rate as the infected of each of the two stages and one of two inequalities holds. The first one
+  holds, for example, if stage `A` lasts on average at least as long as stage `I`, the second one if immunity does. Here
+  deaths count as leaving, so this means `α i + δA i + mA i ≤ δI i + mI i` and `γ i + mR i ≤ δI i + mI i`. The first one
+  also holds if `δA i ≤ δI i` and `mA i ≤ mI i`, or if `δA i = 0`. For the second one `γ i ≤ δI i` is enough, because
+  `mR i ≤ mI i`. -/
 def Covered (r : Rates n) (i : Fin n) : Prop :=
   (r.mA i = 0 ∧ r.mI i = 0 ∧ r.mR i = 0) ∨ r.γ i = 0 ∨
-    (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i = 0 ∧
+    (0 < r.δI i ∧ (r.ν i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i ∧
       (r.δA i * (r.α i + r.δA i + r.mA i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i ∨
-        r.δA i * r.γ i ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i))))
+        r.δA i * (r.γ i + r.mR i) ≤ r.δA i * (r.δI i + r.mI i) + r.α i * r.δI i))))
 
 /-- The number of susceptible people in city `i` without infection. -/
 noncomputable def S₀ (r : Rates n) (i : Fin n) : ℝ :=
@@ -184,7 +188,7 @@ end Rates
 
 /-! ## Translation to the library -/
 
-open SIRS.FatalNetwork (Params State fatalTheorem unconditionalTheorem)
+open SIRS.FatalNetwork (Params State widerFatalTheorem widerExtinctionTheorem unconditionalTheorem)
 
 namespace Rates
 
@@ -200,7 +204,8 @@ variable {r : Rates n}
 
 /-- `Covered` is the condition of the library. -/
 theorem covered_iff {i : Fin n} :
-    r.Covered i ↔ r.toParams.CondA i ∨ r.toParams.CondB i ∨ r.toParams.CondC i := or_congr_right or_comm
+    r.Covered i ↔ r.toParams.CondA i ∨ r.toParams.WiderB i ∨ r.toParams.CondC i :=
+  or_congr_right (or_comm.trans (or_congr_left (and_congr_right' (or_congr_right and_assoc.symm))))
 
 /-- The four families of equations are the vector field of the library. -/
 theorem field_eq (S A I R : Fin n → ℝ) :
@@ -352,12 +357,12 @@ theorem solutions (r : Rates n) (hr : r.Valid) (s a i q : Fin n → ℝ) (h : r.
 
 theorem extinction (r : Rates n) (hr : r.Valid) (hR0 : r.R0 ≤ 1) :
     (∀ S A I R : Fin n → ℝ, ¬ r.Endemic S A I R) ∧
-      ((∀ i, r.ν i = 0 ∨ r.mR i = 0 ∨ r.γ i = 0) → r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut) := by
-  obtain ⟨h1, h2⟩ := (unconditionalTheorem n r.toParams hr.toParams).2.1 hR0
+      ((∀ i, r.ν i = 0 ∨ r.γ i = 0 ∨ (r.mR i ≤ r.mA i ∧ r.mR i ≤ r.mI i)) → r.Stable r.S₀ 0 0 r.R₀ ∧ r.DiesOut) := by
+  have h1 := ((unconditionalTheorem n r.toParams hr.toParams).2.1 hR0).1
   refine ⟨fun S A I R h => ?_, fun hc => ?_⟩
   · obtain ⟨k1, k2, k3⟩ := (Rates.endemic_iff hr).1 h
     exact h1 _ k1 k2 k3
-  · obtain ⟨h3, h4⟩ := h2 hc
+  · obtain ⟨h3, h4⟩ := widerExtinctionTheorem n r.toParams hr.toParams hR0 hc
     exact ⟨Rates.stable_iff.2 h3, fun S A I R h h0 => Rates.tendsto_of_library (h4 _ (Rates.solves_iff.1 h) h0)⟩
 
 theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
@@ -375,13 +380,13 @@ theorem convergence (r : Rates n) (hr : r.Valid) (hR0 : 1 < r.R0) :
   · have h3 := huniq _ ((Rates.endemic_iff hr).1 h)
     exact ⟨congrArg State.x h3, congrArg State.a h3, congrArg State.y h3, congrArg State.z h3⟩
   · obtain ⟨-, -, e', k1, k2, k3, -, k4, k5⟩ :=
-      (fatalTheorem n r.toParams hr.toParams fun i => Rates.covered_iff.1 (hc i)).2.2 hR0
+      (widerFatalTheorem n r.toParams hr.toParams fun i => Rates.covered_iff.1 (hc i)).2.2 hR0
     obtain rfl := huniq e' ⟨k1, k2, k3⟩
     exact ⟨Rates.stable_iff.2 k4, fun S A I R h h0 hI => Rates.tendsto_of_library
       (k5 _ (Rates.solves_iff.1 h) h0 ((Rates.infectious_iff h0).1 hI))⟩
 
 theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 1 < r.R0 ∧
-    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0) ∧
+    (∀ i, r.p i = 0 ∧ r.mA i = 0 ∧ r.mI i = 0 ∧ 0 < r.δI i ∧ r.δA i = r.δI i) ∧
     (∀ i, r.Covered i ∨ (0 < r.γ i ∧ 0 < r.ν i ∧ 0 < r.mR i)) ∧
     ∃ S A I R : ℝ → Fin n → ℝ, r.Solves S A I R ∧ r.Admissible (S 0) (A 0) (I 0) (R 0) ∧
       r.Infectious (A 0) (I 0) ∧ ∀ Sₑ Aₑ Iₑ Rₑ : Fin n → ℝ,
@@ -391,7 +396,7 @@ theorem not_every_solution_converges : ∃ (n : ℕ) (r : Rates n), r.Valid ∧ 
   have ha : r.Admissible (u 0).x (u 0).a (u 0).y (u 0).z := h0
   refine ⟨n, r, ⟨hP.WA_nonneg, hP.WI_nonneg, hP.irreducible, hP.α_pos, hP.κ_nonneg, hP.γ_nonneg, hP.δ_nonneg,
     hP.ν_nonneg, hP.μ_nonneg, hP.p_nonneg, hP.p_le_one, hP.dA_nonneg, hP.dY_nonneg, hP.dZ_nonneg, hP.γμ_pos,
-    hP.δμ_pos, hP.closed⟩, hR, fun i => ⟨(hr i).2.1, (hr i).2.2.1, (hr i).2.2.2.1⟩,
+    hP.δμ_pos, hP.closed⟩, hR, fun i => ⟨(hr i).2.1, (hr i).2.2.1, (hr i).2.2.2.1, (hr i).2.2.2.2⟩,
     fun i => (hk i).elim Or.inr fun h => Or.inl (Or.inr (Or.inl h.1)), fun t => (u t).x, fun t => (u t).a,
     fun t => (u t).y, fun t => (u t).z, Rates.solves_iff.2 hu, ha, (Rates.infectious_iff ha).2 hI, ?_⟩
   rintro Sₑ Aₑ Iₑ Rₑ ⟨h1, h2, h3, h4⟩
