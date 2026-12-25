@@ -1,0 +1,38 @@
+=== BLOCK A: INDEPENDENT SIMULATION (C, FLOATING-POINT, dt=0.05 yr) ===
+Eq J_A: V(200)=0.02882080 (target 0.02882080), diff=1.00e-14, mean_i=3.31%
+Eq J_M: V(200)=0.32190743 (target 0.32190743), diff=3.55e-12, mean_i=10.36%
+Eq J_B: V(200)=3.82544896 (target 3.82544896), diff=3.55e-15, mean_i=77.81%
+
+--- Perturbations around J_M (T=1000 yr) ---
+  J_M -1.0e-03: V(1000)=0.02882080 -> A
+  J_M -1.0e-04: V(1000)=0.02882082 -> A
+  J_M +1.0e-04: V(1000)=3.82544791 -> B
+  J_M +1.0e-03: V(1000)=3.82544896 -> B
+
+--- Uniform initial states (s=1-p, i=p, r=0, T=600 yr) ---
+  p=0.001: V(600)=0.02882080 -> A
+  p=0.005: V(600)=0.02882080 -> A
+  p=0.010: V(600)=0.02882080 -> A
+  p=0.020: V(600)=0.02882080 -> A
+  p=0.030: V(600)=0.02882085 -> A
+  p=0.040: V(600)=3.82544819 -> B
+  p=0.050: V(600)=3.82544892 -> B
+  p=0.100: V(600)=3.82544896 -> B
+  p=0.250: V(600)=3.82544896 -> B
+  p=0.800: V(600)=3.82544896 -> B
+
+--- 40 random age-dependent initial states (T=600 yr) ---
+  Endzustaende: A=20, B=20, OTHER=0
+
+--- OIK-Model (b_tilde = max(b, 1e-8), T=300 yr) ---
+  OIK p=0.005: V(300)=0.02882439 -> A
+  OIK p=0.200: V(300)=3.82533378 -> B
+
+--- Satz 5: Deckel J <= 1/20 fuer 70 Jahre ab J_B ---
+  min V(t) for 0<=t<=70: 0.034549 (claim >= 0.02)
+  V(70)=0.034549 (< 0.0365), V(250)=0.02882977 -> A
+
+--- 70% Reduktion (Faktor 0.3) ab J_B (T=800 yr) ---
+  Dauer 50 J.: V(800)=3.82544896 -> B
+  Dauer 100 J.: V(800)=0.02882117 -> A
+  Dauer 120 J.: V(800)=0.02882080 -> A
