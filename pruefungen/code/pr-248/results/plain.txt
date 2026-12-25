@@ -1,0 +1,5 @@
+'Plain.plain_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.plain_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.one_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.without_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.without_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
