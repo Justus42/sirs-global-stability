@@ -1,0 +1,60 @@
+== control: closed cases ==
+PROVED  exp(A) agrees with the closed formula
+PROVED  constant rates: only one sign change [1, 1, -1, -1]
+== lemma of section 4, pointwise for every age in [24, 27] ==
+PROVED  A(a; 1/10000) > 0.08   (enclosed in [0.08105, 0.08271])
+PROVED  A(a; 1/400) < 0.0058   (enclosed in [0.005361, 0.005511])
+PROVED  A(a; 1/5) > 0.03   (enclosed in [0.03047, 0.05662])
+PROVED  A(a; 8) < 0.0058   (enclosed in [3.099e-21, 3.375e-10])
+== example 1: Okuwa, Inaba, Kuniya 2019, vital data of section 5, I = 100 ==
+   R0 = 10.0000265793
+PROVED  R0 > 1
+   signs at ['1/10000', '1/400', '1/5', '8'] : +-+-
+   equilibrium in [0.001280028391, 0.001280028391]
+   equilibrium in [0.005409809132, 0.005409809132]
+   equilibrium in [0.6308207064, 0.6308207065]
+PROVED  at least three endemic equilibria
+== example 1 with mosquitoes: fully explicit data for Djaoue et al. (my choice) ==
+   R0^2 = 9.29935965629 (square of the R0 of the paper)
+PROVED  R0 > 1
+   signs at ['1/10000', '1/400', '1/5', '8'] : +-+-
+   equilibrium in [0.001226075749, 0.001226075749]
+   equilibrium in [0.005875304593, 0.005875304593]
+   equilibrium in [0.5315762049, 0.5315762049]
+PROVED  at least three endemic equilibria
+== five-stage example, section 7 ==
+   no transmission after 6.6: R0^2 = 1.32192017332
+PROVED  R0 > 1
+   signs at ['1/100', '1', '10', '1000'] : +-+-
+   equilibrium in [0.5234740418, 0.5234740418]
+   equilibrium in [2.321812692, 2.321812692]
+   equilibrium in [23.29090411, 23.29090411]
+PROVED  mosquitoes, no transmission after 6.6: at least three endemic equilibria
+   signs at ['1/100', '1', '10', '1000'] : +-+-
+   equilibrium in [0.5252234812, 0.5252234812]
+   equilibrium in [2.312765758, 2.312765758]
+   equilibrium in [23.32336595, 23.32336595]
+PROVED  mosquitoes, last stage forever: at least three endemic equilibria
+   no mosquitoes, kappa = 305: R0 (without tail) = 1.2950011
+   signs at ['1/100', '1', '10', '1000'] : +-+-
+   equilibrium in [0.443125, 0.4740625]
+   equilibrium in [2.845703125, 2.86328125]
+   equilibrium in [20.78582764, 20.81604004]
+PROVED  no mosquitoes, kappa = 305: R0 > 1 and at least three endemic equilibria
+   no mosquitoes, kappa = 310: R0 (without tail) = 1.3162307
+   signs at ['1/100', '1', '10', '1000'] : +-+-
+   equilibrium in [0.505, 0.52046875]
+   equilibrium in [2.37109375, 2.40625]
+   equilibrium in [25.34790039, 25.37811279]
+PROVED  no mosquitoes, kappa = 310: R0 > 1 and at least three endemic equilibria
+   no mosquitoes, kappa = 320: R0 (without tail) = 1.3586897
+   signs at ['1/100', '1', '10', '1000'] : +-+-
+   equilibrium in [0.6596875, 0.67515625]
+   equilibrium in [1.703125, 1.73828125]
+   equilibrium in [33.92822266, 34.16992188]
+PROVED  no mosquitoes, kappa = 320: R0 > 1 and at least three endemic equilibria
+== section 6: g = 1 and w = 1/100 at every age ==
+PROVED  A(a;10) > 1.02 A(a;1) for every age
+PROVED  A(a;1/100000) > A(a;10) for every age
+PROVED  A(a;1000000) < A(a;1) for every age
+ALL PROVED
