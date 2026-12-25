@@ -1,6 +1,6 @@
 # Zwei Immunstufen mit Geburten: Pendelt es sich ein?
 
-25.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Handbeweis, kein Lean, kein Mathematiker hat ihn gelesen. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Herleitung: `SATZ.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status: der Satz ist **in Lean bewiesen und geprüft** (`../immunstufen-geburten-lean/BEWEIS.md`, `pruefungen/pr-248.md`), die Aussagen über drei Stufen sind weiter **behauptet**, nur von Hand. Kein Mathematiker hat das gelesen. Eine andere KI-Sitzung hat den Stand `3bf61b9` geprüft und keine Lücke gefunden (`pruefungen/pr-236.md`, eigener Pull Request), ihre Befunde zum Text sind eingearbeitet. Herleitung: `SATZ.md`.
 
 **Frage.** Die Immunität geht in zwei Stufen nacheinander verloren. Ohne Geburten ist bewiesen, dass sich die Infektion in jedem Städtenetz einpendelt. Gilt das auch, wenn Menschen geboren werden und sterben?
 
@@ -34,5 +34,5 @@ Mit drei Stufen bleibt es falsch, auch mit Geburten: Ein Beispiel mit einer Stad
 
 ## Empfehlung
 
-1. **Lean: ja.** Der schwere Teil liegt schon vor (`city_pos`), der Aufwand ist deshalb klein. Der Satz ohne Geburten wäre dann ein Sonderfall, und die Lücke „ohne Geburten“ beim zweiten Kernergebnis in `STATUS.md` wäre geschlossen.
+1. **Lean: ja.** (Erledigt am 25.12.2026, siehe oben.) Der schwere Teil liegt schon vor (`city_pos`), der Aufwand ist deshalb klein. Der Satz ohne Geburten wäre dann ein Sonderfall, und die Lücke „ohne Geburten“ beim zweiten Kernergebnis in `STATUS.md` wäre geschlossen.
 2. **Nicht weiter ausbauen.** Der praktische Nutzen ist begrenzt: Geburten ändern an der Antwort nichts. Tod durch die Krankheit wäre ein eigenes Thema, dort ist schon mit einer Immunstufe nicht alles richtig.

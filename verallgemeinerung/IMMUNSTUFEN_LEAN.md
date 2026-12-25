@@ -130,6 +130,7 @@ und dass es dauerhaft schwingt. Dass ab drei Immunstufen Schwingungen möglich s
 
 ## Offen und Lücken
 
+- **Nachtrag 25.12.2026:** Mit Geburten und gleicher Sterberate ist der Satz inzwischen auch für Netze in Lean bewiesen (`immunstufen-geburten-lean/BEWEIS.md`). Der nächste Punkt beschreibt den Stand davor.
 - **Geburten und Todesfälle (μ_i > 0) sind hier für Netze offen.** Für eine Stadt ist der Fall μ > 0 bekannt (Thieme, van den Driessche 1999, Theorem 6.1). Gleichgewichte und R0 ≤ 1 gingen vermutlich ohne Mühe mit (nicht ausgeführt). Bei R0 > 1 trägt die Funktion V nicht einfach herüber: Von Hand bleibt ein gemischtes Glied mit
   (x/x* − 1)(z₂/z₂* − 1) übrig. Eine kurze Rechnung (Gleitkomma, eine Stadt, je 1.500 zufällige Ratensätze, nur Hinweis, Skript nicht abgelegt) fand für drei naheliegende Gewichte von G(x) jeweils viele Zustände mit V' > 0.
   Als Kontrolle ergab das Gewicht aus dem Satz bei μ = 0 keinen einzigen. Das spricht gegen diese Gewichte, nicht gegen den Satz mit Geburten.
