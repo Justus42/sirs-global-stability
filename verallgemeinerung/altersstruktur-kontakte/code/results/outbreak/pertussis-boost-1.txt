@@ -1,0 +1,4 @@
+polymod {'dur': 24.794, 'imm': 59.0, 'R0': 7.365, 'nu': 4.69} unstable 0 growth -0.0672 | swing (max-min)/mean at 100 y 1.4e-01, at 200 y 2.0e-04
+Ireland {'dur': 28.823, 'imm': 35.238, 'R0': 4.082, 'nu': 1.207} unstable 0 growth -0.1427 | swing (max-min)/mean at 100 y 1.8e-04, at 200 y 1.5e-10
+France {'dur': 21.995, 'imm': 28.805, 'R0': 12.094, 'nu': 0.716} unstable 0 growth -0.2000 | swing (max-min)/mean at 100 y 9.9e-09, at 200 y 7.4e-16
+polymod {'dur': 25.985, 'imm': 28.424, 'R0': 5.705, 'nu': 28.128} unstable 0 growth -0.0360 | swing (max-min)/mean at 100 y 8.8e-01, at 200 y 2.5e-02

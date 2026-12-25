@@ -1,0 +1,3 @@
+R0 6 boosting 5: eigenvalue growth rate -0.0018 frequency 1.8912 unstable 0 True
+small disturbance, dt=1/200: growth -0.0015 frequency 1.8889 shift 1e-03 swing 2e-04
+from an outbreak, dt=1/200: swing 4.53 at 300 y, 4.66 at 600 y

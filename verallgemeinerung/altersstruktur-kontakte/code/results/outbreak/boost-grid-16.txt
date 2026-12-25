@@ -1,0 +1,4 @@
+polymod {'dur': 19.6, 'imm': 17, 'R0': 16.0, 'nu': 2} unstable 0 growth -0.0805 | swing (max-min)/mean at 100 y 2.2e-02, at 200 y 6.9e-06
+polymod {'dur': 19.6, 'imm': 17, 'R0': 16.0, 'nu': 5} unstable 0 growth -0.0915 | swing (max-min)/mean at 100 y 1.2e-02, at 200 y 1.2e-06
+polymod {'dur': 19.6, 'imm': 17, 'R0': 16.0, 'nu': 12} unstable 0 growth -0.1050 | swing (max-min)/mean at 100 y 4.8e-03, at 200 y 1.2e-07
+polymod {'dur': 19.6, 'imm': 17, 'R0': 16.0, 'nu': 40} unstable 0 growth -0.1187 | swing (max-min)/mean at 100 y 1.8e-03, at 200 y 1.2e-08

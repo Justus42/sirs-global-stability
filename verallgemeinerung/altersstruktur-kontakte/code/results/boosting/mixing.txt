@@ -1,0 +1,12 @@
+everybody meets everybody growth rate 0.0432 frequency 1.4721 unstable 2 True
+without boosting growth rate -0.0971 frequency 1.9613 unstable 0 True
+POLYMOD GB growth rate -0.0241 frequency 1.7852 unstable 0 True
+POLYMOD DE growth rate -0.0187 frequency 1.6833 unstable 0 True
+POLYMOD FI growth rate -0.0095 frequency 1.6833 unstable 0 True
+POLYMOD IT growth rate -0.0300 frequency 1.6644 unstable 0 True
+POLYMOD LU growth rate 0.0033 frequency 1.6950 unstable 2 True
+Mistry United-Kingdom growth rate -0.1892 frequency 3.5798 unstable 0 True
+Mistry Germany growth rate -0.1000 frequency nan unstable 0 True
+Mistry Japan growth rate -0.1309 frequency 2.1268 unstable 0 True
+Mistry Italy growth rate -0.1000 frequency nan unstable 0 True
+Mistry Finland growth rate -0.1000 frequency nan unstable 0 True

@@ -1,0 +1,1 @@
+pertussis United-Kingdom 1 growth rate -0.11872 frequency 2.5303 unstable 0 True {'lat': 7.6846, 'dur': 20.1651, 'imm': 129.5873, 'R0': 2.7386, 'eta': 0.8499}

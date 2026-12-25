@@ -17,7 +17,7 @@ def matrix():
     if t == 1:
         return "polymod-physical-boot", ct.polymod(physical=True, rng=rng)
     if t == 2:
-        c = rng.choice([x for x in ct.ISO if x != "NL"])       # NL: only 269 participants
+        c = rng.choice([x for x in ct.ISO if x != "NL"])       # NL: only 257 participants with known age
         return "polymod-%s-boot" % c, ct.polymod(c, rng=rng, width=2)
     c = rng.choice(ct.countries())
     return "mistry-" + c, ct.mistry(c)

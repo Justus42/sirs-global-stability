@@ -1,0 +1,8 @@
+R0 2: largest growth rate 0.0050 at boosting 8
+R0 3: largest growth rate 0.0067 at boosting 5
+R0 4.4: largest growth rate 0.0109 at boosting 5
+R0 6: largest growth rate -0.0018 at boosting 5
+R0 8: largest growth rate -0.0528 at boosting 3
+R0 12: largest growth rate -0.0980 at boosting 2
+R0 16: largest growth rate -0.0805 at boosting 2
+R0 19: largest growth rate -0.0724 at boosting 2

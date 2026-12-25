@@ -1,0 +1,1 @@
+rsv-partial polymod 1 growth rate -0.11522 frequency 3.3701 unstable 0 True {'dur': 9.8939, 'R0': 8.3339, 'm': 15.6872, 's1': 0.6901, 's2': 0.5736, 's3': 0.2664, 'r2': 0.6542, 'r3': 0.2582}

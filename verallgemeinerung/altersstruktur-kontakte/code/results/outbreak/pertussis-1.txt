@@ -1,0 +1,4 @@
+polymod {'lat': 8.144, 'dur': 27.843, 'imm': 47.928, 'R0': 5.139, 'eta': 1.0} unstable 0 growth -0.0564 | swing (max-min)/mean at 100 y 1.8e-01, at 200 y 6.2e-04
+polymod {'lat': 8.179, 'dur': 19.479, 'imm': 10.759, 'R0': 3.959, 'eta': 1.0} unstable 0 growth -0.1635 | swing (max-min)/mean at 100 y 1.1e-04, at 200 y 8.4e-12
+physical {'lat': 9.441, 'dur': 15.244, 'imm': 132.552, 'R0': 8.641, 'eta': 1.0} unstable 0 growth -0.1595 | swing (max-min)/mean at 100 y 6.5e-05, at 200 y 1.2e-11
+polymod {'lat': 9.474, 'dur': 28.418, 'imm': 37.739, 'R0': 6.946, 'eta': 1.0} unstable 0 growth -0.0799 | swing (max-min)/mean at 100 y 2.9e-02, at 200 y 1.1e-05

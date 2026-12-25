@@ -1,0 +1,1 @@
+pertussis-boost Japan 1 growth rate -0.03215 frequency 1.3453 unstable 0 True {'dur': 21.459, 'imm': 17.0556, 'R0': 2.4853, 'nu': 6.2595}

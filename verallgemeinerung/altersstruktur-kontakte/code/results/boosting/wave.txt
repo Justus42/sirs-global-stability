@@ -1,0 +1,2 @@
+from an outbreak (0.0001): swing 5.750 at 300 y, 5.801 at 600 y; period 4.64 y; peak/mean 5.58 trough/mean 0.02
+from an outbreak (0.01): swing 5.687 at 300 y, 5.837 at 600 y; period 4.64 y; peak/mean 5.60 trough/mean 0.02

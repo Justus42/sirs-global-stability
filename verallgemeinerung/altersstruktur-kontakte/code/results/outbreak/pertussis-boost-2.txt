@@ -1,0 +1,4 @@
+polymod {'dur': 22.252, 'imm': 18.657, 'R0': 4.373, 'nu': 9.257} unstable 0 growth -0.0037 | swing (max-min)/mean at 100 y 5.2e+00, at 200 y 2.9e+00
+physical {'dur': 23.424, 'imm': 31.45, 'R0': 2.271, 'nu': 0.702} unstable 0 growth -0.0248 | swing (max-min)/mean at 100 y 2.4e+00, at 200 y 2.0e-01
+polymod {'dur': 25.871, 'imm': 43.611, 'R0': 4.328, 'nu': 4.014} unstable 0 growth -0.0342 | swing (max-min)/mean at 100 y 9.9e-01, at 200 y 3.2e-02
+Italy {'dur': 28.249, 'imm': 19.514, 'R0': 15.221, 'nu': 1.25} unstable 0 growth -0.2000 | swing (max-min)/mean at 100 y 1.9e-11, at 200 y 6.2e-16

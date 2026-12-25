@@ -1,0 +1,1 @@
+rsv-seirs polymod 1 growth rate -0.94526 frequency 2.6031 unstable 0 True {'lat': 5.241, 'dur': 9.5138, 'imm': 0.6301, 'R0': 1.2, 's': 0.6569, 'i': 0.6104}

@@ -5,6 +5,9 @@ diffusion.  Within a step the force of infection is frozen at a midpoint estimat
 the three transitions are applied as a Strang splitting with exact exponentials (second order in dt).
 No seasonality, no noise.
 
+With nu set, immunity is lost in two steps R -> W -> S (each at rate 2/imm) and W is boosted back to R
+at rate nu * force of infection; the second row of the state then holds W instead of E.
+
 Two uses:
   growth()  starts close to the steady state and fits the growth rate and frequency of the swing;
   longrun() starts from an outbreak in an almost fully susceptible population and reports the swing
@@ -17,13 +20,14 @@ import numpy as np
 
 
 class Sim:
-    def __init__(self, K, dur, imm, lat=None, dt=1 / 100, h=1.0):
+    def __init__(self, K, dur, imm, lat=None, dt=1 / 100, h=1.0, nu=None):
         """K: lam_j = sum_k K_jk * (share infectious in class k), per year; dur, imm, lat in years;
         h: width of an age class in years"""
-        self.K, self.dt, self.m = K, dt, int(round(h / dt))
+        self.K, self.dt, self.m, self.nu = K, dt, int(round(h / dt)), nu
+        assert nu is None or lat is None
         self.n = len(K)
         self.N = self.n * self.m
-        self.pg, self.pw = np.exp(-dt / 2 / dur), np.exp(-dt / 2 / imm)
+        self.pg, self.pw = np.exp(-dt / 2 / dur), np.exp(-dt / 2 / imm * (1 if nu is None else 2))
         self.pe = None if lat is None else np.exp(-dt / 2 / lat)
         self.y = np.zeros((4, self.N))                     # share S, E, I, R of each age cell
         self.y[0] = 1
@@ -34,6 +38,11 @@ class Sim:
 
     def _half(self, y):                                    # loss of immunity, recovery, end of latency
         S, E, I, R = y
+        if self.nu is not None:
+            back = E * (1 - self.pw)
+            down = R * (1 - self.pw)
+            rec = I * (1 - self.pg)
+            return np.array([S + back, E - back + down, I - rec, R - down + rec])
         back = R * (1 - self.pw)
         R, S = R - back, S + back
         if self.pe is not None:
@@ -46,6 +55,11 @@ class Sim:
         S, E, I, R = y
         rec = I * (1 - self.pg)
         I, R = I - rec, R + rec
+        if self.nu is not None:
+            down = R * (1 - self.pw)
+            R, E = R - down, E + down
+            back = E * (1 - self.pw)
+            return np.array([S + back, E - back, I, R])
         if self.pe is not None:
             on = E * (1 - self.pe)
             E, I = E - on, I + on
@@ -57,6 +71,10 @@ class Sim:
         new = z[0] * -np.expm1(-np.repeat(l, self.m) * self.dt)
         z[0] = z[0] - new
         z[2 if self.pe is None else 1] += new
+        if self.nu is not None:
+            up = z[1] * -np.expm1(-self.nu * np.repeat(l, self.m) * self.dt)
+            z[1] = z[1] - up
+            z[3] = z[3] + up
         return z
 
     def force(self, y):
@@ -96,10 +114,10 @@ def fit(x, dt, gap=0.1):
     return s.real, abs(s.imag)
 
 
-def growth(K, lam, dur, imm, lat=None, dt=1 / 200, h=1.0, wait=20, years_fit=15, kick=1e-4):
+def growth(K, lam, dur, imm, lat=None, dt=1 / 200, h=1.0, nu=None, wait=20, years_fit=15, kick=1e-4):
     """The steady state of the time-stepping scheme differs from the exact one by O(dt^2).  The rows of
     K are rescaled by that tiny amount so that lam is its exact steady state; returned as `shift`."""
-    s = Sim(K, dur, imm, lat, dt, h)
+    s = Sim(K, dur, imm, lat, dt, h, nu)
     s.settle(lam)
     y = s._half(s.y)
     for _ in range(50):
@@ -111,8 +129,8 @@ def growth(K, lam, dur, imm, lat=None, dt=1 / 200, h=1.0, wait=20, years_fit=15,
     return (*fit(x, dt), shift, np.ptp(x) / x.mean())
 
 
-def longrun(K, dur, imm, lat=None, dt=1 / 100, h=1.0, years=300, last=30, seed=1e-4):
-    s = Sim(K, dur, imm, lat, dt, h)
+def longrun(K, dur, imm, lat=None, dt=1 / 100, h=1.0, nu=None, years=300, last=30, seed=1e-4):
+    s = Sim(K, dur, imm, lat, dt, h, nu)
     s.y[0], s.y[2] = 1 - seed, seed
     x = s.run(years)
     q = int(round(last / dt))
