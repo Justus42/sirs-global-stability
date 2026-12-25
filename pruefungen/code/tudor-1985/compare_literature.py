@@ -5,6 +5,8 @@
    at most 2 in the state; equality is tested exactly at random rational points.
 2. Zhou, Wang, Xiao, Li 2019, condition (16) for k = n, fails at our equilibria.
    (In general: with births only into group 1 it reads -S_n * force >= 0.)
+   Their model has no vaccination; Tudor's fits with d_k = mu_k + theta_k and
+   recovery rate gamma_k - theta_k > 0.
 3. Floating point only: scan of n = 2, only group 2 infectious.
 
 Usage: python3 compare_literature.py
@@ -28,7 +30,7 @@ for _ in range(60):
 print("Kuniya 2018 equals Tudor with n = 2, only group 2 infectious: exact at 60 random points")
 
 for name, (m, x) in (("example 1", example()), ("example 2", positive_example())):
-    v = m.mu[2] * m.N[2] * x[2] - m.rho[1] * m.N[1] * x[1]
+    v = (m.mu[2] + m.theta[2]) * m.N[2] * x[2] - m.rho[1] * m.N[1] * x[1]
     assert v < 0
     print(f"Zhou et al. (16), k = n, {name}: left side {float(v):.4f} < 0, condition violated")
 
