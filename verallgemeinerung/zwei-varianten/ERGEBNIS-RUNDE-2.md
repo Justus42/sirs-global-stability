@@ -32,7 +32,7 @@ Alles in diesem Satz haben Verfasser und Prüfer mit getrennt geschriebenen Prog
 - **„Epidemic cycling“** (Zhang 2016, jetzt im Volltext gelesen [11]) nimmt uns das nicht vorweg. Dort gibt es keine Städte, sondern eine Bevölkerung mit festen Kontaktpartnern, und beide Varianten sind gleich. Die Wellen entstehen durch die Kontaktstruktur und kommen dort schon mit einer Variante vor. Bei vollem Kreuzschutz laufen die Varianten im Gleichtakt, statt sich abzulösen. Alles ist simuliert, nichts bewiesen.
 - **Ohne Immunität** (SIS) streben fast alle Verläufe einem Gleichgewicht zu, Dauerwellen sind dort also die Ausnahme [1]. Das gemeinsame Gleichgewicht in unserem Beispiel ist ohne jede Immunität stabil, ebenso bei kurzer Immunität. Es kippt erst, wenn die Immunität lange hält, bevor sie nachlässt.
 - **Verdrängung** in Städten ist im Kern bekannt [12].
-- **Lücken:** Zwei Arbeiten sind noch ungelesen [13, 14]. Eine gezielte Suche nach solchen Dauerwellen hat ein Sicherheitsfilter gestoppt, ich habe sie nicht umformuliert. „Nicht gefunden“ heißt deshalb nicht „neu“.
+- **Lücken:** Die Arbeiten [13] und [14] waren hier noch ungelesen. Inzwischen sind beide gelesen, [13] am 25.12.2026 ([Vergleich](../../literatur/2026-12-25_chen-wu-volltext.md)), [14] siehe `../zwei-varianten-beide-bleiben/HERLEITUNGEN.md`. Keine beschreibt den Effekt. Eine gezielte Suche nach solchen Dauerwellen hat ein Sicherheitsfilter gestoppt, ich habe sie nicht umformuliert. „Nicht gefunden“ heißt deshalb nicht „neu“.
 
 ## 3. Lohnt sich Lean?
 **Ja, aber nur für das Gegenbeispiel mit drei Städten.**
@@ -43,4 +43,4 @@ Alles in diesem Satz haben Verfasser und Prüfer mit getrennt geschriebenen Prog
 **Reihenfolge, falls du Ja sagst:** erst [13] und [14] lesen, dann Lean. Die unabhängige Prüfung der Zahlenbeispiele ist erledigt.
 
 ## Literatur
-Nummern wie in [ERGEBNIS.md](ERGEBNIS.md). [1] im Wesentlichen gelesen, [11] und [12] ganz, [13] und [14] ungelesen. [11] stammt aus PubMed Central: [10.1186/s12976-016-0040-7](https://doi.org/10.1186/s12976-016-0040-7), PMC4836137.
+Nummern wie in [ERGEBNIS.md](ERGEBNIS.md). [1] im Wesentlichen gelesen, [11] und [12] ganz, [13] und [14] damals ungelesen, inzwischen gelesen (siehe Lücken). [11] stammt aus PubMed Central: [10.1186/s12976-016-0040-7](https://doi.org/10.1186/s12976-016-0040-7), PMC4836137.

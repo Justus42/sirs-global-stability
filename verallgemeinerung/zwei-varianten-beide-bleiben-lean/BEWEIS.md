@@ -1,6 +1,6 @@
 # Beide Varianten bleiben, wie es in Lean steht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat die Aussage vorab gelesen. Die Befunde betrafen den Text und eine Lücke im Handbeweis, die in Lean geschlossen ist (Abschnitt 4). Auch der Beweis ist von einer anderen Sitzung gelesen, ohne Befund an Beweis und Lean-Aussage (`pruefungen/pr-230.md`). Die GitHub-Prüfungen stehen noch aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet, Chen und Wu 2026 (10.1007/s00285-026-02397-z) ist ungelesen.
+Stand 24.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis im Container an, ohne Lücke und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat die Aussage vorab gelesen. Die Befunde betrafen den Text und eine Lücke im Handbeweis, die in Lean geschlossen ist (Abschnitt 4). Auch der Beweis ist von einer anderen Sitzung gelesen, ohne Befund an Beweis und Lean-Aussage (`pruefungen/pr-230.md`). Die GitHub-Prüfungen stehen noch aus. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet. Chen und Wu 2026 (10.1007/s00285-026-02397-z) enthält ein Gegenstück für zwei Orte mit lebenslanger Immunität, siehe [Vergleich](../../literatur/2026-12-25_chen-wu-volltext.md).
 
 Grundlage: Sätze 1 und 2 in `../zwei-varianten-beide-bleiben/HERLEITUNGEN.md`, gegengelesen in `pruefungen/pr-218.md`.
 

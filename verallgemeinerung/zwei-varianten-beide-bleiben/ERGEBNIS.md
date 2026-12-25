@@ -37,7 +37,8 @@ Der Beweis nutzt unseren Hauptsatz für eine Variante: Man muss wissen, was jede
 - **Ohne Immunität ist der Satz in einem verwandten Modell seit 2013 bewiesen** (Qiu u. a.): zwei Varianten, beliebig viele Orte, Übertragung durch Mücken, Genesene sind sofort wieder empfänglich. Auch dort bleiben beide überall, mit einer Grenze unabhängig vom Start, wenn anfangs schon überall Infizierte beider Varianten da sind. Der Beweis geht mit nachlassender Immunität nicht mehr durch. Dauerhaftes Schwanken wird dort nicht behandelt; für zwei Orte laufen unter Zusatzbedingungen fast alle Verläufe in ein Gleichgewicht.
 - Eine Arbeit vom 26.11.2026 (Avram, arXiv 2611.35346) zeigt „beide bleiben“ für zwei Bevölkerungsgruppen ohne Immunität, aber nur, wenn zwei Raten des Modells gleich sind. Der allgemeine Fall steht dort als offene Frage. Mit Immunität setzt sie das Verhalten am Rand voraus, statt es zu beweisen.
 - **Für Städtenetze mit nachlassender Immunität** habe ich keinen solchen Satz gefunden, auch keinen wie Punkt 3. „Nicht gefunden“ heißt nicht „neu“.
-- **Lücken:** Chen und Wu 2026 ist weiter ungelesen. Aus zweiter Hand weiß ich, dass es dort um lebenslange Immunität in zwei Orten geht. Eine Suche hat der Sicherheitsfilter gestoppt.
+- **Chen und Wu 2026** (gelesen am 25.12.2026, [Vergleich](../../literatur/2026-12-25_chen-wu-volltext.md)): „beide bleiben“ für zwei Orte mit Wanderung, Geburten und lebenslanger Immunität. Was jede Variante allein tut, wird dort vorausgesetzt. Schwanken kommt nicht vor.
+- **Lücke:** Eine Suche hat der Sicherheitsfilter gestoppt.
 
 ## Lohnt sich Lean?
 *Stand vor dem Lean-Beweis. „Beide bleiben“ ist inzwischen in Lean bewiesen.*
