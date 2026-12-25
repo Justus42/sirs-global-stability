@@ -1,0 +1,8 @@
+A: g/w = 10  J = 1/4 3
+   ratio Phi(J2)/Phi(J1) in [1.01318642282085, 1.01318642964748]  rises: True
+B: g/w = 4  J = 1/2 1
+   ratio Phi(J2)/Phi(J1) in [1.000012150274, 1.000012150274]  rises: True
+C: g/w = 100 (example of the counterexample thread)  J = 5 20
+   ratio Phi(J2)/Phi(J1) in [1.01325012058845, 1.01325012058845]  rises: True
+D: g + delta <= 2w at every age, but disease deaths delta(a) in stage 3 only  J = 1 4
+   ratio Phi(J2)/Phi(J1) in [3.21495282952688, 3.21495282952688]  rises: True
