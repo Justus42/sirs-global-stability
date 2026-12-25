@@ -1,0 +1,11 @@
+ok   (2) D' = lam(s(1-sigma)+p) - g D
+ok   p' = lam(sigma s - p) - w rho
+ok   (6) W' = kappa W + source
+ok   (7) bracket at sigma = -1 is a square
+ok   (4) (ln s + y)'
+ok   (5) rP + 2is - P^2 = s (r(y-2) + 2 - s(2+y^2))
+ok   (5) derivative of (2+y^2)e^-y
+ok   (9) m' = beta' s + w beta (e + s) + g beta s - (w beta + g) m, e = r - rho
+ok   (9) p' = w m - w(beta + 1) p
+ok   (9) D' = w beta p - g D
+ok   (9) e' = g D - w e
