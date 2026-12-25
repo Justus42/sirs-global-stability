@@ -26,6 +26,7 @@ Infizierte nur auf einer Nullmenge von Altern zählen in 4 nicht. Für 1 bis 3 m
 
 - Die Arbeit rechnet mit Klassen von Funktionen, die in fast jedem Alter gleich sind, und mit „mild solutions“, also der Integralgleichung (2.17). Hier hat jeder Verlauf in jedem Alter einen Wert, und die Gleichungen gelten entlang jedes Jahrgangs in fast jedem Alter. Dass es auf Nullmengen nicht ankommt, sagt Aussage 3. Die Gleichheit mit (2.17) selbst ist nicht formalisiert.
 - Schranken an die Raten gelten hier in jedem Alter, in der Arbeit in fast jedem (steckt in `Valid`).
+- `Valid` enthält auch Annahme 3.3 der Arbeit (die Ältesten können jeden anstecken, β ist im Mittel stetig). Proposition 2.2 setzt sie nicht voraus, Aussage 1 ist hier also etwas enger formuliert. Die Beweise von 1 bis 3 benutzen sie nicht. In Lean als eigener Satz ohne sie steht das nicht.
 
 **Nicht enthalten:** Verläufe, die nur bis zu einer endlichen Zeit gegeben sind, wie stark der Verlauf vom Anfang abhängt, Verläufe rückwärts in der Zeit, Mücken, mehrere Gruppen, zeitabhängige Raten.
 
