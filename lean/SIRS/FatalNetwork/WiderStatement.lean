@@ -16,7 +16,7 @@ Not covered by `WiderFatalTheorem` are cities in which people die from the disea
 following holds: nobody recovers from the second stage (`γ i = 0`); the susceptible are vaccinated and the immune have
 a higher additional death rate than the infected in at least one of the two stages; the susceptible are vaccinated, and
 both inequalities of (B) fail. The second of these cannot simply be admitted: `CounterexampleStatement` gives a network
-of such cities with `dA i = dY i = 0 < dZ i`. For `dZ i ≤ dA i` or `dZ i ≤ dY i` alone nothing is proved here.
+in which some cities are of this kind, with `dA i = dY i = 0 < dZ i`. For `dZ i ≤ dA i` or `dZ i ≤ dY i` alone nothing is proved here.
 
 The proof is in `SIRS/FatalNetwork/WiderMain.lean`.
 -/
