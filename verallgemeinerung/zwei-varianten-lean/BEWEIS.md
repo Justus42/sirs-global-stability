@@ -1,6 +1,6 @@
 # Zwei Varianten in drei Städten, wie es in Lean steht
 
-Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt den Beweis an. Eine andere Sitzung desselben KI-Modells, die nicht mitgeschrieben hat, hat die Aussage und danach den Beweis (Commit 55d934a) geprüft, ohne Befund am Beweis. **Die GitHub-Prüfungen stehen noch aus, bis dahin ist der Status: behauptet.** Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet: Eine Suche hat ein Sicherheitsfilter gestoppt. Die zwei zuvor ungelesenen Arbeiten sind inzwischen gelesen und enthalten das Beispiel nicht ([Chen und Wu](../../literatur/2026-12-25_chen-wu-volltext.md), Qiu u. a. in `../zwei-varianten-beide-bleiben/HERLEITUNGEN.md`).
+Stand 24.12.2026, Claude Opus 5.6 (KI). Lean nimmt den Beweis an. Eine andere Sitzung desselben KI-Modells, die nicht mitgeschrieben hat, hat die Aussage und danach den Beweis (Commit 55d934a) geprüft, ohne Befund am Beweis. Beide GitHub-Prüfungen sind seither grün, Status: geprüft (`pruefungen/pr-213.md`, `STATUS.md`). Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet: Eine Suche hat ein Sicherheitsfilter gestoppt. Die zwei zuvor ungelesenen Arbeiten sind inzwischen gelesen und enthalten das Beispiel nicht ([Chen und Wu](../../literatur/2026-12-25_chen-wu-volltext.md), Qiu u. a. in `../zwei-varianten-beide-bleiben/HERLEITUNGEN.md`).
 
 Grundlage: Beispiel D in `verallgemeinerung/zwei-varianten/HERLEITUNGEN.md`, geprüft in `pruefungen/pr-206.md`.
 

@@ -6,6 +6,8 @@ Stand 22.12.2026, Claude Opus 5.6. Kein Prüfurteil. „Nicht gefunden“ heißt
 
 **Nachtrag vom selben Tag:** Liu, Li, Sun 2017 und Fan 2014 sind jetzt im Volltext gelesen (von Justus geliefert), siehe Abschnitt 3.5. An den Urteilen in Abschnitt 1 ändert sich nichts.
 
+**Nachtrag 25.12.2026:** „Netz: nichts gefunden“ zu zwei Immunstufen war zu weit. Es gilt nur noch für allgemeine Netze. Für Netze nach Zahl der Kontakte gibt es SIQRS-Arbeiten (Li u. a. 2014, Huang u. a. 2017, Wei u. a. 2018, Fu und Wang 2022), siehe `2026-12-25_immunitaetssaetze-neuheit.md`.
+
 Leseart: **[V]** Volltext, **[T]** Volltext in Teilen, **[A]** nur Abstract oder Suchauszug, **[Z]** nur über andere Arbeiten, **[E]** eigene Folgerung, ungeprüft.
 
 ## 1. Antwort
@@ -13,7 +15,7 @@ Leseart: **[V]** Volltext, **[T]** Volltext in Teilen, **[A]** nur Abstract oder
 | Ergebnis | eine Stadt | Netz mit beliebig vielen Städten |
 |---|---|---|
 | **Hauptsatz** (Geburten, drei Sterberaten, Impfung, Sättigung) | **teilweise bekannt**, die Verbindung aller Zutaten wahrscheinlich auch (Lahrouz u. a. 2012, nur [A]) | **teilweise bekannt**: einzelne Zutaten und Sätze unter Zusatzbedingung. Der volle Satz ohne Zusatzbedingung: **nichts gefunden**. Vorbehalt: Luo u. a. 2021, ungelesen |
-| **Zwei Immunstufen:** alles pendelt sich ein | **bekannt**, sogar mit Geburten und Todesfällen | **nichts gefunden** |
+| **Zwei Immunstufen:** alles pendelt sich ein | **bekannt**, sogar mit Geburten und Todesfällen | allgemeines Netz: **nichts gefunden**. Netz nach Zahl der Kontakte: Vorarbeiten, siehe Nachtrag vom 25.12. |
 | **Drei Immunstufen:** Gegenbeispiel | **bekannt seit 1981** | Schon eine Stadt genügt, der Satz ist also auch für Netze keine Neuheit |
 
 **Folge für einen Text nach außen:** „Zwei Stufen ja, drei Stufen nein“ darf **nicht** als neue Entdeckung stehen. Möglicherweise neu ist nur die positive Hälfte auf dem Netz: Zwei Stufen reichen auch dann, wenn beliebig viele Städte mit
@@ -47,7 +49,7 @@ Damit ist auch **Satz 3 in `immunstufen/SATZ.md`** im Kern bekannt: Teil 1 ist T
 
 Unser Gegenbeispiel mit ganzen Zahlen und sein Beweis in Lean sind eine Bestätigung eines bekannten Phänomens, kein neuer Befund.
 
-### 2.2 Netz: nichts gefunden
+### 2.2 Allgemeines Netz: nichts gefunden (Nachtrag 25.12. oben beachten)
 
 Gesucht wurde nach mehreren Gruppen, Netzen und Metapopulationen mit Immunstufen, Kettentrick, Gamma- und Erlang-Verteilung, verteilter Verzögerung und „age of recovery“. Am nächsten liegen:
 

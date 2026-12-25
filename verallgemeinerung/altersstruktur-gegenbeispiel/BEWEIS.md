@@ -128,7 +128,7 @@ g = 1 und w = 1/100 in jedem Alter. Längen 10; 1/10; 18; 1 mit b = 3/100; 100; 
 
 Der Grund ist ein anderer: Wer sich erst spät ansteckt, ist noch eine Weile krank und beginnt den Schutzverlust später. Der Effekt ist klein, rund 2 bis 3 Prozent.
 
-Nach Angabe des Auftrags 2 (Pull Request 261, dort nachzulesen) gibt es bei g ≤ 2w in jedem Alter und ohne Krankheitstote nur ein Gleichgewicht. Beide Beispiele hier haben g > 2w und widersprechen dem nicht.
+Nach Auftrag 2 (`../altersstruktur-eindeutig/BEWEIS.md`, Satz A, Handbeweis, Status behauptet) gibt es bei R0 > 1, g ≤ 2w in jedem Alter und ohne Krankheitstote genau ein Gleichgewicht mit Infektion. Beide Beispiele hier haben g > 2w und widersprechen dem nicht.
 
 ## 7. Das Beispiel aus dem Auftrag
 
