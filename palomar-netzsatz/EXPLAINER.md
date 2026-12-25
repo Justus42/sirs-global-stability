@@ -186,14 +186,14 @@ The main work was done by an AI model.
 - **Another session of Claude Opus 5.6**, which took no part in the writing: a review of the proof of this weaker condition ([report](../pruefungen/pr-252.md), in German).
 - **A model run by Antigravity** (Gemini 4 Helium according to Justus Jeserigk; the report does not name it): a derivation by hand and by computation of the change of variables behind this condition, not of the Lean proof
   ([report](../pruefungen/gegenlesen-antigravity-umrechnung.md), in German).
-- **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths, both before the fourth theorem was added. The wording was changed after that. It read nothing else.
+- **Gemini 4 Neon** (Google): comments on the title and on two versions of the abstract, the second one with deaths, both before the fourth theorem was added, and later on the present short abstract with its German translation. The wording was changed after that. It read nothing else.
 - **ChatGPT (Dot)** (OpenAI, model version not verified): for this version, before the fourth theorem was added, a reading of the title and the abstract, compared with the statement of the main theorem in the library, without running Lean. For the earlier version without deaths, a reading of the three statements, their translation to the library, the way the cases of the proof are put
   together, the source in both versions, and these texts. It did not run Lean and did not recalculate the inner lemmas of the proof.
   Its [report](../pruefungen/gegenlesen-dot-netzsatz.md) is in German.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came
   from him.
 
-The readings by Gemini 4 Neon and ChatGPT, the review of the main theorem and the review of the network in which a solution never converges are older than the weaker condition on the deaths of the immune and the present short abstract.
+The first readings by Gemini 4 Neon, those by ChatGPT, the review of the main theorem and the review of the network in which a solution never converges are older than the weaker condition on the deaths of the immune and the present short abstract.
 No model of another family has checked the proofs in full.
 
 ## References
