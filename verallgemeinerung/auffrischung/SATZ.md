@@ -1,6 +1,6 @@
 # Auffrischungs-Dilemma: Handbeweise
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean, Prüfung durch eine andere Sitzung läuft (PR 245), ihre ersten Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft. Ob es neu ist, ist offen.
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean, von einer anderen Sitzung desselben KI-Modells geprüft (`../../pruefungen/pr-245.md`), alle Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft. Ob es neu ist, ist offen.
 Einordnung, Zahlen und Literatur: `BERICHT.md`.
 
 ## 1. Aussagen im Klartext
@@ -136,7 +136,7 @@ Für großes ω0 hat H nach Rouché genau eine Nullstelle in der Scheibe, mit Re
 
 **Probe an Zahlen.** `fixed_interval.py` berechnet die Nullstellen von (2) bei festem M. In allen 24 Rechnungen liegt neben jeder vorhergesagten Nullstelle eine echte, alle rechts der Achse, der Abstand wird mit wachsendem ω0 im Ganzen kleiner. In 10 ausgewählten Beispielen war das Gleichgewicht ab T = 104 Ansteckungsdauern instabil, bei 26 und 52 nicht immer. Das ist nicht die Regel, siehe unten.
 
-**Wie lang ist lang genug?** W wächst auf (0, 1) nur um Q_M/(1 − E_M). Damit sicher ein Takt k hineinpasst, muss für κ = 1 grob ω0M > 4π(1 − E_M)/Q_M sein (Überschlag vom Prüfer, keine bewiesene Schwelle). Kommen nur wenige uninfiziert bis zum Impftermin, also bei hohem R0 und seltenen Impfungen, ist Q_M klein und die Schranke sehr groß. Dann kann das Gleichgewicht noch beim 3000-Fachen der Ansteckungsdauer stabil sein. In einer Zufallsstichprobe des Prüfers war das in 12 von 40 Fällen so, in meiner mit anderer Auswahl seltener (`results/fixed_interval_random.txt`).
+**Wie lang ist lang genug?** W wächst auf (0, 1) nur um Q_M/(1 − E_M). Damit sicher ein Takt k hineinpasst, muss für κ = 1 grob ω0M > 4π(1 − E_M)/Q_M sein (Überschlag vom Prüfer, keine bewiesene Schwelle). Kommen nur wenige uninfiziert bis zum Impftermin, also bei hohem R0 und seltenen Impfungen, ist Q_M klein und die Schranke sehr groß. Dann kann das Gleichgewicht noch beim 3000-Fachen der Ansteckungsdauer stabil sein. In einer Zufallsstichprobe des Prüfers war das in 13 von 40 Fällen so, in meiner mit anderer Auswahl seltener (`results/fixed_interval_random.txt`).
 
 ## 6. Folgerung: der Zielkonflikt
 
