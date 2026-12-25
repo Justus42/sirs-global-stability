@@ -1,0 +1,25 @@
+Positive control, Tudor's measles parameters
+  paper: S = 0.7, 0.2, 0.05; incidence 1,755,000 without and 183,580 with theta = 2.1e-4
+  theta=0.0e+00: S = [0.713 0.206 0.052], incidence 1,753,324 per year, max Re eigenvalue -1.35e-04 per day, residual 3e-21
+  theta=2.1e-04: S = [0.591 0.221 0.027], incidence 167,840 per year, max Re eigenvalue -1.34e-04 per day, residual 5e-20
+
+example: equilibrium I_3 = 0.001762
+  equilibrium, I shifted by 0.1 %    last 10 units: I_3 in [0.000259, 0.006000], period 0.24216 (spread 5.0e-04)
+  almost disease-free, I = 1e-9      last 10 units: I_3 in [0.000259, 0.006000], period 0.24216 (spread 5.0e-04)
+  S = 0.5, I = 0.2                   last 10 units: I_3 in [0.000259, 0.006000], period 0.24216 (spread 5.0e-04)
+  mostly immune, S = I = 0.01        last 10 units: I_3 in [0.000259, 0.006000], period 0.24216 (spread 5.0e-04)
+  only group 1 infected              last 10 units: I_3 in [0.000259, 0.006000], period 0.24216 (spread 5.0e-04)
+
+all parameters positive: equilibrium I_3 = 0.001774
+  equilibrium, I shifted by 0.1 %    last 10 units: I_3 in [0.000303, 0.005664], period 0.24011 (spread 5.0e-04)
+  almost disease-free, I = 1e-9      last 10 units: I_3 in [0.000303, 0.005664], period 0.24011 (spread 5.0e-04)
+  S = 0.5, I = 0.2                   last 10 units: I_3 in [0.000303, 0.005664], period 0.24012 (spread 5.0e-04)
+  mostly immune, S = I = 0.01        last 10 units: I_3 in [0.000303, 0.005664], period 0.24012 (spread 5.0e-04)
+  only group 1 infected              last 10 units: I_3 in [0.000303, 0.005664], period 0.24011 (spread 5.0e-04)
+
+control gamma=40: equilibrium I_3 = 0.004986
+  equilibrium, I shifted by 0.1 %    last 10 units: I_3 in [0.004986, 0.004986], constant, at the equilibrium
+  almost disease-free, I = 1e-9      last 10 units: I_3 in [0.004986, 0.004986], constant, at the equilibrium
+  S = 0.5, I = 0.2                   last 10 units: I_3 in [0.004986, 0.004986], constant, at the equilibrium
+  mostly immune, S = I = 0.01        last 10 units: I_3 in [0.004986, 0.004986], constant, at the equilibrium
+  only group 1 infected              last 10 units: I_3 in [0.004986, 0.004986], constant, at the equilibrium

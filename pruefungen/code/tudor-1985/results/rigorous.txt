@@ -1,0 +1,55 @@
+== example of pr-282, finding 5
+   N     ['1', '1', '1']   rho ['3', '3', '0']   mu ['0', '0', '3']
+   gamma ['100', '100', '100']   theta ['0', '0', '0']   eps ['0', '0', '0']   phi 0
+   lambda [['0', '0', '1454419637/320301'], ['0', '0', '1454419637/320301'], ['0', '0', '1454419637/320301']]
+   (2.3b) and rho_n = 0: hold exactly;  births per N_1 by (2.3a): 3
+   eps_i = 0 and gamma_i > theta_i: yes
+   S(A) >= 4440.79018143 > 0
+   equilibrium exact, interior of B:
+     S = ['3/11', '9/121', '27/1331'] ['0.272727', '0.0743802', '0.0202855']
+     I = ['24/1133', '8208/1283689', '2562408/1454419637'] ['0.0211827', '0.00639407', '0.00176181']
+     eigenvalue in disc centre 0.112124211549 +27.8692962886 i, radius 1.8e-25
+     eigenvalue in disc centre 0.112124211549 -27.8692962886 i, radius 1.8e-25
+     eigenvalue in disc centre -16.5953720167 +7.49781568061 i, radius 1.0e-25
+     eigenvalue in disc centre -16.5953720167 -7.49781568061 i, radius 1.0e-25
+     eigenvalue in disc centre -108.4606534 +8.95034363489 i, radius 3.6e-25
+     eigenvalue in disc centre -108.4606534 -8.95034363489 i, radius 3.6e-25
+   eigenvalues with positive real part: 2  with zero real part: 0
+   Arb: [0.112124211549 +/- 4.90e-13] + [-27.8692962886 +/- 4.30e-11]j, [0.112124211549 +/- 4.90e-13] + [27.8692962886 +/- 4.30e-11]j ... same count
+== same with all parameters strictly positive (eps = 0, rho_3 = 0 by the model)
+   N     ['1', '99/100', '49/50']   rho ['3', '3', '0']   mu ['1/50', '1/33', '297/98']
+   gamma ['100', '100', '100']   theta ['1/100', '1/100', '1/100']   eps ['0', '0', '0']   phi 1/100
+   lambda [['1', '1', '14189586940344286236839/3093989620779464022'], ['1', '1', '425672840682284290805/93757261235741334'], ['1', '1', '13904820544686476956291/3093989620779464022']]
+   (2.3b) and rho_n = 0: hold exactly;  births per N_1 by (2.3a): 151/50
+   eps_i = 0 and gamma_i > theta_i: yes
+   S(A) >= 4307.40195865 > 0
+   equilibrium exact, interior of B:
+     S = ['14949/55150', '2989800/40185599', '4933170000/241555635589'] ['0.271061', '0.0743998', '0.0204225']
+     I = ['39864/1893851', '7502384868/1172977449211', '126285290644059756/71191598914452320137'] ['0.0210492', '0.00639602', '0.00177388']
+     eigenvalue in disc centre 0.097915631111 -27.871794931 i, radius 1.8e-25
+     eigenvalue in disc centre 0.097915631111 +27.871794931 i, radius 1.8e-25
+     eigenvalue in disc centre -16.6364403729 +7.50791583309 i, radius 2.9e-25
+     eigenvalue in disc centre -16.6364403729 -7.50791583309 i, radius 2.9e-25
+     eigenvalue in disc centre -108.493879394 +8.96709819272 i, radius 2.6e-25
+     eigenvalue in disc centre -108.493879394 -8.96709819272 i, radius 2.6e-25
+   eigenvalues with positive real part: 2  with zero real part: 0
+   Arb: [0.0979156311110 +/- 4.25e-14] + [-27.8717949310 +/- 1.88e-11]j, [0.0979156311110 +/- 4.25e-14] + [27.8717949310 +/- 1.88e-11]j ... same count
+== control: gamma = 40, same force of infection, stable
+   N     ['1', '1', '1']   rho ['3', '3', '0']   mu ['0', '0', '3']
+   gamma ['40', '40', '40']   theta ['0', '0', '0']   eps ['0', '0', '0']   phi 0
+   lambda [['0', '0', '105823817/65961'], ['0', '0', '105823817/65961'], ['0', '0', '105823817/65961']]
+   (2.3b) and rho_n = 0: hold exactly;  births per N_1 by (2.3a): 3
+   eps_i = 0 and gamma_i > theta_i: yes
+   S(A) >= 1564.33917455 > 0
+   equilibrium exact, interior of B:
+     S = ['3/11', '9/121', '27/1331'] ['0.272727', '0.0743802', '0.0202855']
+     I = ['24/473', '3888/223729', '527688/105823817'] ['0.05074', '0.0173782', '0.00498648']
+     eigenvalue in disc centre -0.522289136253 -17.5695503539 i, radius 2.8e-25
+     eigenvalue in disc centre -0.522289136253 +17.5695503539 i, radius 2.8e-25
+     eigenvalue in disc centre -15.8270409235 -5.40600128995 i, radius 1.7e-25
+     eigenvalue in disc centre -15.8270409235 +5.40600128995 i, radius 1.7e-25
+     eigenvalue in disc centre -48.3782589701 +8.39762834241 i, radius 1.8e-25
+     eigenvalue in disc centre -48.3782589701 -8.39762834241 i, radius 1.8e-25
+   eigenvalues with positive real part: 0  with zero real part: 0
+   Arb: [-0.522289136253 +/- 6.16e-14] + [-17.5695503539 +/- 4.59e-11]j, [-0.522289136253 +/- 6.16e-14] + [17.5695503539 +/- 4.59e-11]j ... same count
+all assertions passed
