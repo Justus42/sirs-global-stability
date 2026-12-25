@@ -1,6 +1,6 @@
 # Schutz, der erst hält und später nachlässt: Herleitungen
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, noch von keiner anderen Sitzung gelesen. Kurzfassung: `BERICHT.md`.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, von einer anderen Sitzung desselben KI-Modells geprüft und bestätigt (`../../pruefungen/pr-237.md`), von keinem Mathematiker gelesen. Kurzfassung: `BERICHT.md`.
 [I] = `../immunstufen/SATZ.md`, [S] = `../schutzkurven-vermutung/SATZ.md`, [K] = `../schutzkurven-logkonvex/SATZ.md`, [N] = `../schutzkurven-netz/BERICHT.md`.
 
 ## 1. Aussagen

@@ -1,6 +1,6 @@
 # Das Auffrischungs-Dilemma: wenige Infizierte oder kleine Wellen?
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). Eine Erkundungsrunde: Literatur, Rechnung, Handbeweise (`SATZ.md`). **Status: behauptet**, wo ein Beweis dasteht, sonst Hinweis aus Rechnungen. Die Prüfung durch eine andere Sitzung läuft (PR 245), ihre ersten Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft.
+Stand 25.12.2026, Claude Opus 5.6 (KI). Eine Erkundungsrunde: Literatur, Rechnung, Handbeweise (`SATZ.md`). **Status: behauptet**, wo ein Beweis dasteht, sonst Hinweis aus Rechnungen. Eine andere Sitzung desselben KI-Modells hat es geprüft (`../../pruefungen/pr-245.md`), alle Befunde sind eingearbeitet. Kein Mathematiker hat das geprüft.
 Es geht um ein stark vereinfachtes Modell. **Daraus folgt keine Empfehlung für echte Impfprogramme.**
 
 ## 1. Antwort
