@@ -1,0 +1,1 @@
+box United-Kingdom 1 growth rate -0.00410 frequency 0.8916 unstable 0 True {'dur': 2.0494, 'imm': 199.9252, 'R0': 1.0731}

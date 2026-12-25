@@ -1,0 +1,1 @@
+rsv-seirs physical 1 growth rate -0.96736 frequency 2.4960 unstable 0 True {'lat': 5.1982, 'dur': 10.5061, 'imm': 0.6301, 'R0': 1.2, 's': 0.6488, 'i': 0.6939}

@@ -2,7 +2,8 @@
 contacts, before the endemic steady state becomes unstable?  Local search (gives upper bounds for the
 threshold, proves nothing): maximise the real part of the leading oscillating eigenvalue over step
 profiles with values in [1, F] and over R0 in [1.1, 19].
-usage: distance.py MATRIX DISEASE F..."""
+usage: distance.py MATRIX DISEASE[@R0MIN][~DIR] F...   (DIR: two letters, u or d: susceptibility and
+infectiousness may only go up or down with age)"""
 import sys
 from core import *
 import contacts as ct
@@ -37,11 +38,18 @@ def model(name):
 class Track:
     """Real part of one eigenvalue, followed from the previous evaluation."""
 
+    mono = ""
+
     def __init__(self, m, C):
         self.m, self.C, self.lam, self.z = m, C, None, None
 
+    def profile(self, x):
+        """log susceptibility and log infectiousness on the age steps"""
+        p = [x[:M], x[M:2 * M]]
+        return [np.sort(v)[::1 if c == "u" else -1] if c else v for v, c in zip(p, self.mono or ("", ""))]
+
     def setup(self, x):
-        sus, inf = np.exp(x[:M])[CLS], np.exp(x[M:2 * M])[CLS]
+        sus, inf = (np.exp(v)[CLS] for v in self.profile(x))
         K = sus[:, None] * self.C * inf[None, :]
         K = K * ((1 + np.exp(x[-1])) / r0_factor(self.m, K))
         if self.lam is not None:
@@ -95,10 +103,10 @@ class Track:
 from core import _newton                                                      # noqa: E402
 
 
-def search(m, C, F, rng, x0=None):
+def search(m, C, F, rng, x0=None, rmin=1.1):
     best = (-9, None, None)
     L = np.log(F)
-    bounds = [(0, L)] * (2 * M) + [(np.log(.1), np.log(18))]
+    bounds = [(0, L)] * (2 * M) + [(np.log(rmin - 1), np.log(18))]
     sus, inf = np.zeros(M), np.zeros(M)
     sus[:2], inf[2:4] = L, L
     begin = [np.r_[sus, inf, np.log(.4)],                                      # shape of the known examples
@@ -106,6 +114,7 @@ def search(m, C, F, rng, x0=None):
     if x0 is not None:                                                         # best profile for the smaller F, stretched
         begin.append(np.r_[x0[:-1] * L / max(x0[:-1].max(), 1e-9), x0[-1]])
     for x in begin:
+        x[-1] = np.clip(x[-1], np.log(rmin - 1), np.log(18))
         t = Track(m, C)
         r = minimize(t.grad, x, jac=True, bounds=bounds, method="L-BFGS-B", options=dict(maxiter=25, maxfun=35))
         v, z, _ = Track(m, C).value(r.x)                                       # fresh evaluation
@@ -116,13 +125,16 @@ def search(m, C, F, rng, x0=None):
 
 if __name__ == "__main__":
     mat, dis = sys.argv[1:3]
+    dis, _, Track.mono = dis.partition("~")
+    dis, _, rmin = dis.partition("@")
+    rmin = float(rmin or 1.1)
     C, m = matrix(mat), model(dis)
     rng = np.random.default_rng(1)
     x = None
     for F in map(float, sys.argv[3:]):
-        v, z, x = search(m, C, F, rng, x)
+        v, z, x = search(m, C, F, rng, x, rmin)
         if z is None:
-            print(mat, dis, "F=%g" % F, "no oscillating eigenvalue found", flush=True)
+            print(mat, sys.argv[2], "F=%g" % F, "no oscillating eigenvalue found", flush=True)
             x = None
             continue
         n = "-"
@@ -130,5 +142,5 @@ if __name__ == "__main__":
             t = Track(m, C)
             K, lam, st, ok = t.setup(x)
             n = winding(st, K)
-        print(mat, dis, "F=%g" % F, "re=%.4f" % v, "im=%.3f" % z.imag, "R0=%.2f" % (1 + np.exp(x[-1])), "unstable", n,
-              "sus", np.exp(x[:M]).round(1).tolist(), "inf", np.exp(x[M:2 * M]).round(1).tolist(), flush=True)
+        print(mat, sys.argv[2], "F=%g" % F, "re=%.4f" % v, "im=%.3f" % z.imag, "R0=%.2f" % (1 + np.exp(x[-1])), "unstable", n,
+              "sus", np.exp(Track(m, C).profile(x)[0]).round(1).tolist(), "inf", np.exp(Track(m, C).profile(x)[1]).round(1).tolist(), flush=True)

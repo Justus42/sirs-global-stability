@@ -1,0 +1,2 @@
+RSV eigenvalue -1.6295 5.0898i | simulated dt=1/200: -1.6250 5.0637i (shift 2e-03, swing 4e-03); dt=1/400: -1.6271 5.0765i (shift 4e-04, swing 4e-03)
+   from an outbreak: relative swing 2.6e+00 at half time, 8.9e-16 at the end (60 years)

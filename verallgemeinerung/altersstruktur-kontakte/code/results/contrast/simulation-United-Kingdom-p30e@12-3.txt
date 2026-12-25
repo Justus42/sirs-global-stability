@@ -1,0 +1,1 @@
+United-Kingdom p30e@12 F=3 eigenvalue 0.0862 3.2637i | simulated dt=1/200: 0.0865 3.2617i (shift 6e-04, swing 1e-03); dt=1/400: 0.0863 3.2633i (shift 2e-04, swing 1e-03)

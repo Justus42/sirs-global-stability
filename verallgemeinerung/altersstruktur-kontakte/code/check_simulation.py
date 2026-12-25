@@ -28,9 +28,10 @@ def contrast(mat, dis, F):
     line = [l for l in open("results/distance/%s-%s.txt" % (mat, dis)) if "F=%s " % F in l][0]
     v = [eval(s) for s in re.findall(r"\[.*?\]", line)]
     R0 = float(re.search(r"R0=(\S+)", line)[1])
-    kind, dur, imm = ds.D[dis]
-    C, m = ds.matrix(mat), ds.model(dis)
-    lat = None if kind == "SIRS" else (2 if dis == "r" else 8) / 365
+    base = dis.partition("~")[0].partition("@")[0]
+    kind, dur, imm = ds.D[base]
+    C, m = ds.matrix(mat), ds.model(base)
+    lat = None if kind == "SIRS" else (2 if base == "r" else 8) / 365
     o = analyse(m, C, R0, np.array(v[0])[ds.CLS], np.array(v[1])[ds.CLS])
     compare("%s %s F=%s" % (mat, dis, F), o["K"], o["lam"], o["z"], dur / 365, imm, lat)
 

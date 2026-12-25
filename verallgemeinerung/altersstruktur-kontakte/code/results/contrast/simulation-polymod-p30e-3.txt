@@ -1,0 +1,1 @@
+polymod p30e F=3 eigenvalue 0.0274 0.9669i | simulated dt=1/200: 0.0273 0.9659i (shift 7e-04, swing 3e-04); dt=1/400: 0.0273 0.9666i (shift 2e-04, swing 3e-04)

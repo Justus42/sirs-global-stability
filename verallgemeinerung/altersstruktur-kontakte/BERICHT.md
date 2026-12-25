@@ -4,11 +4,11 @@
 
 ## Kurz
 
-1. **Unser Altersmechanismus: nein.** In 1.600 Zufallsfällen ohne Auffrischung (gemessene oder daraus abgeleitete Kontakte, veröffentlichte und weiter gefasste Raten) war das Gleichgewicht nie instabil. Auch eine gezielte Suche nach dem ungünstigsten Fall fand nichts.
+1. **Mit den gemessenen Kontakten allein: nein.** In 1.600 Zufallsfällen ohne Auffrischung (gemessene oder daraus abgeleitete Kontakte, veröffentlichte und weiter gefasste Raten) war das Gleichgewicht nie instabil. Auch eine gezielte Suche nach dem ungünstigsten Fall fand nichts. Jeder Kontakt überträgt dabei gleich gut, nur bei RSV ab 2 Jahren schwächer.
 2. **RSV ist weit davon entfernt.** Schwingungen klingen dort rasch ab. Der Schutz ist in diesen Modellen auch gar nicht lang: Entweder hält er rund ein halbes Jahr, oder er ist lebenslang, aber unvollständig.
 3. **Keuchhusten: gedämpft, aber langsam.** Eine Störung schwingt mit Abständen von meist 2 bis 6 Jahren nach und verliert je Schwingung im Mittel ein Drittel. Von selbst dauerhaft wird daraus im Modell nichts.
 4. **Eine Ausnahme, aber mit anderer Ursache.** Nimmt man an, dass Kontakt mit dem Erreger nachlassenden Schutz wieder auffrischt, gibt es einen schmalen instabilen Bereich am Rand der veröffentlichten Spannen, bei R0 zwischen etwa 2 und 5. Dass Auffrischung Wellen erzeugt, ist bekannt. Bei dem R0 von 12 bis 19, das zu diesem Modell veröffentlicht ist, war es stabil. Die gemessenen Kontakte dämpfen hier: Mischen sich alle gleich, ist der Fall instabiler.
-5. @@KURZ5@@
+5. **Bei Keuchhusten ist das „Nein“ nicht robust, bei RSV schon.** Was wir nicht wissen: ob Menschen bei *gleich vielen* Kontakten je nach Alter verschieden empfänglich oder ansteckend sind. Kommen solche Unterschiede zu den gemessenen Kontakten hinzu, findet die Suche bei Keuchhusten-Raten schon ab **2- bis 3-fachen** ein instabiles Gleichgewicht (2-fach nur bei R0 unter 1,3), bei RSV mit kurzem Schutz selbst bei 30-fachen nicht. Ob Keuchhusten solche Unterschiede hat, haben wir nicht nachgeschlagen.
 
 ![Dämpfung in allen Zufallsfällen](daempfung.png)
 
@@ -58,7 +58,15 @@ Langsames Abklingen heißt: Jede Störung von außen und jeder Zufall kann solch
 
 **Gezielte Suche** nach der kleinsten Dämpfung innerhalb der Spannen, vier feste Matrizen (`code/worst.py`, örtliche Suche):
 
-@@WORST@@
+| Satz | POLYMOD | nur Berührungen | Großbritannien (Mistry) | Japan (Mistry) |
+|---|---|---|---|---|
+| RSV, voller Schutz | −0,95 | −0,97 | −0,95 | −0,97 |
+| RSV, Teilschutz | −0,12 | −0,29 | −0,50 | −0,39 |
+| Keuchhusten | −0,024 | −0,017 | −0,12 | −0,038 |
+| Keuchhusten, Auffrischung | **+0,011** | **+0,002** | −0,11 | −0,032 |
+| weit gefasst | −0,003 | −0,004 | −0,004 | −0,004 |
+
+Größte gefundene Wachstumsrate pro Jahr, minus heißt gedämpft. Die Zufallsfälle kamen bei anderen Matrizen teils näher an null. In der letzten Zeile landet die Suche am Rand (rund 200 Jahre Schutz, R0 knapp über 1), wo jede Schwingung langsam abklingt.
 
 ## 4. Die Ausnahme: Auffrischung
 
@@ -71,13 +79,41 @@ Schutz 17 Jahre, ansteckend 19,6 Tage, beides am Rand der veröffentlichten Span
 - **Welle neben stabilem Gleichgewicht, nur simuliert:** Bei R0 6 und Auffrischung 5 ist das Gleichgewicht knapp stabil (−0,002), eine große Welle läuft trotzdem über 1.000 Jahre weiter. Mit halbiertem Zeitschritt ebenso (600 Jahre).
 - **Ursache ist die Auffrischung, nicht das Alter.** Ohne sie ist derselbe Fall stabil (−0,10). Mischen sich alle gleich, wächst die Störung viermal so schnell (+0,043).
 
-@@OUTBREAK@@
+**Große Wellen neben einem stabilen Gleichgewicht?** 56 Simulationen über 200 Jahre, von einem Ausbruch aus: 28 mit den Raten vom Rand und R0 2 bis 16, 28 zufällige (Keuchhusten mit und ohne Auffrischung, RSV mit vollem Schutz). Ohne Auffrischung klangen alle 16 ab, eine davon langsam. Mit Auffrischung schwangen einige nach 200 Jahren noch stark. Drei davon haben wir auf 1.000 Jahre verlängert: Zwei klangen ab, nur R0 6 mit Auffrischung 5 blieb.
 
 ## 5. Wie weit ist es bis zur Instabilität durch das Alter?
 
 Hier dürfen Empfänglichkeit und Ansteckungskraft **zusätzlich** zu den gemessenen Kontakten mit dem Alter springen, beide höchstens um den Faktor F (elf Altersstufen, R0 frei zwischen 1,1 und 19). Gefragt ist, ab welchem F eine Suche ein instabiles Gleichgewicht findet.
 
-@@DISTANCE@@
+| Raten | F = 2 | 3 | 6 | 12 | 30 |
+|---|---|---|---|---|---|
+| RSV, 7 Tage, Schutz 230 Tage | stabil | stabil | stabil | stabil | stabil |
+| Keuchhusten, Schutz 7 Jahre | stabil | stabil | instabil | instabil | instabil |
+| Keuchhusten, Schutz 30 Jahre | instabil nur mit Berührungen | **instabil** | instabil | instabil | instabil |
+| ebenso, R0 mindestens 12 | stabil | **instabil** | instabil | instabil | instabil |
+| Keuchhusten, Schutz 130 Jahre | instabil nur mit POLYMOD | **instabil** | instabil | instabil | instabil |
+| konstruiert: 7 Tage, Schutz 10 Jahre | instabil nur mit POLYMOD | instabil | instabil | instabil | instabil |
+
+Gerechnet mit POLYMOD und mit Großbritannien nach Mistry, wo nicht anders vermerkt mit gleichem Ergebnis. Nur Berührungen sind allein für Schutz 30 Jahre gerechnet. Einige Läufe sind bei den größten F vorzeitig beendet. Dort gilt das Ergebnis vom kleineren F mit, weil derselbe Verlauf erlaubt bleibt. RSV mit lebenslangem Teilschutz ist hier nicht gerechnet. „Stabil“ heißt: Die Suche fand nichts, eine örtliche Suche kann etwas übersehen. Keuchhusten: 8 Tage Latenz, 15 Tage ansteckend.
+
+**Wie sehen diese Verläufe aus** (Schutz 30 Jahre, F = 3, `code/contrast.py`)?
+
+| Verlauf | instabil bei R0 | geglättet über 3 / 5 / 7 Jahre |
+|---|---|---|
+| Zickzack in den ersten Lebensjahren, R0 mindestens 12 (Großbritannien) | 8 bis 16 | stabil / stabil / stabil |
+| freie Suche (POLYMOD, bestes R0 1,4) | 1,2 bis 1,5 | instabil / stabil / stabil |
+| **ohne Zickzack:** Empfänglichkeit fällt, Ansteckungskraft steigt mit dem Alter (POLYMOD) | 1,5 | instabil / stabil / stabil |
+| ebenso mit F = 6 | 1,2 bis 2 | instabil / instabil / instabil |
+
+Geprüfte R0: 1,2, 1,5, 2, 3, 4, 6, 8, 12, 16. Geglättet wurde beim R0, bei dem die Suche den Verlauf fand.
+
+- **Bei hohem R0 (12 und mehr) fand die Suche mit F = 3 nur einen Zickzack von Jahr zu Jahr.** Er wirkt medizinisch nicht plausibel (unsere Einschätzung), und nach dem Glätten ist nichts mehr instabil.
+- **Bei kleinem R0 genügt ein schlichter Verlauf:** Kleine Kinder sind bei gleichem Kontakt empfänglicher, Größere und Erwachsene ansteckender. Mit 6-fachem Unterschied hält das mit POLYMOD auch dem Glätten stand. Die Wellen kämen alle 9 bis 10 Jahre. Ein R0 um 2 ist für Keuchhusten veröffentlicht (Brett 2026), 12 bis 19 aber auch (Lavine 2013).
+- **Beides muss zusammenkommen.** Nur die Empfänglichkeit oder nur die Ansteckungskraft zu ändern, ergab in diesen Beispielen nichts Instabiles.
+- **Mit den Kontakten für Großbritannien nach Mistry** genügt der schlichte Verlauf erst ab F = 12, das Ergebnis hängt also an der Matrix.
+- Bei steigender Empfänglichkeit fand die Suche mit POLYMOD auch bei F = 30 nichts. Fallen beide Kurven, wird es mit POLYMOD ab F = 12 instabil.
+- Die instabilen Keuchhusten-Fälle mit F = 2 liegen bei R0 1,13 (Schutz 130 Jahre) und 1,26 (Berührungen). So kleine Werte haben wir für Keuchhusten nicht veröffentlicht gefunden.
+- Das zweite Programm bestätigt drei der Beispiele (Abschnitt 7).
 
 ## 6. Was andere schon beschrieben haben
 
@@ -102,19 +138,20 @@ Zum Lesestand: Moore, White, Wearing und Rohani und Lavine 2013 im Volltext, Pit
 |---|---|
 | Bekannte instabile Beispiele M10, M5, M2 (PR 278) | Eigenwerte auf 10⁻¹⁰ getroffen, je als instabil gezählt |
 | Suche mit gleicher Mischung (F = 3, Schutz 10 Jahre) | findet das Instabile wieder |
-| Zweites, getrennt geschriebenes Programm (Simulation, `simulate.py`) | Wachstumsraten: M10 0,0598 statt 0,0597. Mit POLYMOD und Altersstufen 0,0868 statt 0,0870. Keuchhusten −0,184 statt −0,183. RSV −1,627 statt −1,630. Auffrischung 0,0109 statt 0,0108 |
+| Zweites, getrennt geschriebenes Programm (Simulation, `simulate.py`) | Wachstumsraten: M10 0,0598 statt 0,0597. Mit POLYMOD und Altersstufen 0,1073 wie die Eigenwertrechnung. Keuchhusten −0,184 statt −0,183. RSV −1,627 statt −1,630. Auffrischung 0,0109 statt 0,0108. Keuchhusten mit 3-fachen Altersunterschieden 0,0273 statt 0,0274, bei R0 13,5 0,0863 statt 0,0862 |
 
 Beide Programme sind vom selben KI-Modell und derselben Sitzung.
 
 - **„Nie instabil“ heißt: in dieser Stichprobe.** Schmale Bereiche kann Würfeln übersehen, das zeigt Abschnitt 4: Dort fand erst die gezielte Suche etwas.
 - Der Schutz geht mit fester Rate verloren. Eine feste Schutzdauer oder viele Stufen begünstigen Wellen (`verallgemeinerung/IMMUNSTUFEN_LEAN.md`) und sind hier nicht gerechnet.
 - Kontaktzahlen für Säuglinge beruhen auf wenigen Tagebüchern. Tagebuchkontakte sind nicht dasselbe wie Ansteckungen.
-- Lange Simulationen gibt es nur für 57 Fälle. Große Wellen neben einem stabilen Gleichgewicht sind sonst nicht ausgeschlossen.
+- Lange Simulationen gibt es nur für rund 60 Fälle. Große Wellen neben einem stabilen Gleichgewicht sind sonst nicht ausgeschlossen.
 
 ## 8. Vorschlag
 
-Den Altersmechanismus nicht als Erklärung für RSV oder Keuchhusten anbieten. In einem Eintrag zur Altersstruktur genügt ein Satz: Bei diesen beiden Krankheiten haben wir ihn mit gemessenen Kontakten und veröffentlichten Raten nicht gefunden (nur gerechnet).
+- Den Altersmechanismus **nicht** als Erklärung für RSV oder Keuchhusten anbieten. In einem Eintrag zur Altersstruktur genügt: Mit gemessenen Kontakten und veröffentlichten Raten war das Gleichgewicht bei beiden Krankheiten stabil, solange Kontakte in jedem Alter gleich gut übertragen (nur gerechnet).
+- Falls es weitergehen soll, entscheidet **eine** Frage: Gibt es veröffentlichte Werte, wie stark Empfänglichkeit und Ansteckungskraft bei Keuchhusten **je Kontakt** vom Alter abhängen? Liegen sie deutlich unter 2-fach, ist das Thema nach unserer Suche erledigt. Bei 2-fach wurde es im Modell bei sehr kleinem R0 schon instabil.
 
 ## Dateien
 
-`code/`, Ausgaben in `code/results/`. Benötigt numpy, scipy, pandas, matplotlib. Die Kontaktdaten lädt `fetch_data.sh` (POLYMOD unter CC BY-NC 4.0, deshalb nicht im Repo). `core.py` Eigenwerte, `simulate.py` Gegenprogramm, `control.py` und `check_simulation.py` Kontrollen, `ranges.py` Spannen, `scan.py` und `recheck.py` Abschnitt 3, `worst.py` gezielte Suche, `boosting.py` und `outbreak.py` Abschnitt 4, `distance.py` Abschnitt 5. Was nicht ging: `versuche/altersstruktur-kontakte.md`.
+`code/`, Ausgaben in `code/results/`. Benötigt numpy, scipy, pandas, matplotlib. Die Kontaktdaten lädt `fetch_data.sh` (POLYMOD unter CC BY-NC 4.0, deshalb nicht im Repo). `core.py` Eigenwerte, `simulate.py` Gegenprogramm, `control.py` und `check_simulation.py` Kontrollen, `ranges.py` Spannen, `scan.py` und `recheck.py` Abschnitt 3, `worst.py` gezielte Suche, `boosting.py` und `outbreak.py` Abschnitt 4, `distance.py` und `contrast.py` Abschnitt 5. Was nicht ging: `versuche/altersstruktur-kontakte.md`.

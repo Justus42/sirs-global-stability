@@ -1,0 +1,1 @@
+polymod x10 F=3 eigenvalue 0.1073 1.3987i | simulated dt=1/200: 0.1067 1.3908i (shift 1e-02, swing 4e-03); dt=1/400: 0.1073 1.3964i (shift 3e-03, swing 4e-03)

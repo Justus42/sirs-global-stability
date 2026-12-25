@@ -1,0 +1,1 @@
+box polymod 1 growth rate -0.00299 frequency 0.7178 unstable 0 True {'dur': 2.0311, 'imm': 198.6503, 'R0': 1.0549}

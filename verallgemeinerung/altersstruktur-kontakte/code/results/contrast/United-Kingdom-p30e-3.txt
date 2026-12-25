@@ -1,0 +1,15 @@
+United-Kingdom p30e F=3 as found, R0 2.50 growth 0.0132 frequency 2.042 unstable 2 True
+United-Kingdom p30e F=3 R0 1.2 growth -0.0030 frequency 0.954 unstable 0 True
+United-Kingdom p30e F=3 R0 1.5 growth 0.0262 frequency 1.333 unstable 2 True
+United-Kingdom p30e F=3 R0 2 growth -0.0075 frequency 1.790 unstable 0 True
+United-Kingdom p30e F=3 R0 3 growth 0.0008 frequency 2.189 unstable 2 True
+United-Kingdom p30e F=3 R0 4 growth -0.0531 frequency 2.320 unstable 0 True
+United-Kingdom p30e F=3 R0 6 growth -0.1353 frequency 2.383 unstable 0 True
+United-Kingdom p30e F=3 R0 8 growth -0.1000 frequency nan unstable 0 True
+United-Kingdom p30e F=3 R0 12 growth -0.1000 frequency nan unstable 0 True
+United-Kingdom p30e F=3 R0 16 growth -0.1000 frequency nan unstable 0 True
+United-Kingdom p30e F=3 steps blurred over 3 years growth -0.0353 frequency 2.089 unstable 0 True
+United-Kingdom p30e F=3 steps blurred over 5 years growth -0.0429 frequency 2.061 unstable 0 True
+United-Kingdom p30e F=3 steps blurred over 7 years growth -0.0692 frequency 2.033 unstable 0 True
+United-Kingdom p30e F=3 susceptibility only growth -0.1000 frequency nan unstable 0 True
+United-Kingdom p30e F=3 infectiousness only growth -0.0368 frequency 1.747 unstable 0 True

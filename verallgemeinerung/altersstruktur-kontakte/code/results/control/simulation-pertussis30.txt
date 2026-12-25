@@ -1,0 +1,2 @@
+pertussis 30 y eigenvalue -0.1834 2.8013i | simulated dt=1/200: -0.1838 2.7983i (shift 6e-04, swing 4e-05); dt=1/400: -0.1840 2.8007i (shift 2e-04, swing 4e-05)
+   from an outbreak: relative swing 5.5e-09 at half time, 1.8e-15 at the end (300 years)

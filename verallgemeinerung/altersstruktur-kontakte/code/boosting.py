@@ -51,7 +51,7 @@ elif job == "mixing":                                 # is it the age pattern or
     for c in ("United-Kingdom", "Germany", "Japan", "Italy", "Finland"):
         show("Mistry " + c, analyse(model(), ct.mistry(c), R0))
 elif job == "long":                                   # slow cases of outbreak.py followed for 1000 years
-    for r, nu in ((6, 5), (6, 12), (3, 40), (4.4, 2)):
+    for r, nu in ((6, 5), (6, 12), (3, 40)):
         o = analyse(model(19.6, 17, nu), ct.polymod(), r)
         s, x = sim.longrun(o["K"], 19.6 / 365, 17, nu=nu, years=1000)
         print("R0 %g boosting %g growth %.4f: swing" % (r, nu, o["z"].real),
