@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: mehrere Gleichgewichte mit Infektion bei R0 > 1
 
-Stand 25.12.2026. Status: **behauptet**. Verfasst von Claude Opus 5.6, noch von keiner anderen Sitzung und von keinem Mathematiker geprüft. Nach Abschnitt 4 des Protokolls fehlt die Bestätigung durch ein zweites, unabhängig geschriebenes Programm eines Prüfers.
+Stand 25.12.2026. Verfasst von Claude Opus 5.6. Eine andere Sitzung desselben Modells hat den Stand `89de756` gelesen und mit eigenen Programmen nachgerechnet (`pruefungen/pr-262.md`): Satz 1 und 2 und die Rechnungen mit Fehlerschranken halten, Abschnitt 8 nur als Simulation. Kein Mathematiker hat es geprüft.
 
 ## 1. Ergebnis
 
@@ -106,7 +106,7 @@ Das Beispiel aus dem Auftrag erfüllt sie ebenfalls, wenn man Höchstalter 7 set
 
 μ = 0 in jungen Jahren ist nicht nötig: Im Satz ist jede Sterberate erlaubt, solange I im genannten Bereich liegt, und I lässt sich über β2 einstellen.
 
-**Djaoue u. a. 2026, Satz 2.** Dort läuft das Alter bis unendlich, und es ist μ_h ≥ μ_0 > 0. Setze β_v = b, r_1 = g, r_2 = w wie oben, nach Alter 27 beliebige beschränkte Werte, δ = 0, μ_h beliebig beschränkt mit μ_h ≥ μ_0. β_h > 0 nur auf [24, 27]. Sei V = Λ_v/μ_v, J = I_v, H = Λ_h β_h ℓ und I = ∫ H. Aus den Gleichungen (30) der Arbeit wird
+**Djaoue u. a. 2026, Satz 2.** Dort läuft das Alter bis unendlich, und es ist μ_h ≥ μ_0 > 0. Setze β_v = b, r_1 = g, r_2 = w wie oben, nach Alter 27 beliebige beschränkte Werte, δ = 0, μ_h beliebig beschränkt mit μ_h ≥ μ_0, und μ_v ≥ μ_0. (Die Sterberate aus der Tabelle oben ist hier nicht erlaubt, denn sie ist bis 24 null und danach unbeschränkt.) β_h > 0 nur auf [24, 27]. Sei V = Λ_v/μ_v, J = I_v, H = Λ_h β_h ℓ und I = ∫ H. Aus den zeitunabhängigen Gleichungen des Systems (1) der Arbeit wird
 
 ```
 ∫ H A(·;J) da = μ_v/(V − J),   0 < J < V.
@@ -117,6 +117,8 @@ Das Beispiel aus dem Auftrag erfüllt sie ebenfalls, wenn man Höchstalter 7 set
 *Beweis.* Geteilt durch I steht rechts q/(1 − J/V) ≥ q. Bei J = 1/400 und J = 8 ist die linke Seite kleiner als 0,0058 ≤ q. Bei J = 1/5 ist die rechte Seite höchstens 0,029/0,98 < 0,03, bei J = 1/10000 kleiner als 0,03 < 0,08. Also drei Vorzeichenwechsel. R0 der Arbeit enthält eine Wurzel: R0² = lim ∫ H A / (μ_v/V) > 0,0999/0,029 > 1. ∎
 
 Voraussetzung 1 (beschränkte Raten, positive Sterberaten) und 2 (Ansteckung möglich) sind erfüllt.
+
+**Vollständiges Zahlenbeispiel** (vom Prüfer vorgeschlagen): μ_h = 1/100 in jedem Alter, δ = 0, β_v = b, r_1 = g, r_2 = w (nach Alter 27 wie im letzten Abschnitt), Λ_h = 100, β_h = 2/5 auf [24, 27] und sonst 0, Λ_v = 100, μ_v = 10. Dann ist V = 10, und `simple.py`, Teil 3, findet mit Fehlerschranken R0² ≈ 9,2994 und mindestens drei Gleichgewichte, bei I_v ≈ 0,00122608; 0,00587530; 0,531576.
 
 **Glatte Raten.** Die Ungleichungen im Lemma sind strikt. Bei festem J hängen s, i, r stetig von b, g, w im Mittel (L¹) ab. Deshalb bleiben mindestens drei Gleichgewichte, wenn man die Sprünge auf sehr kurzen Altersstücken glättet oder die Nullen durch sehr kleine positive Raten ersetzt.
 
@@ -139,7 +141,7 @@ Nach Angabe des Auftrags 2 (Pull Request 261, dort nachzulesen) gibt es bei g �
 ## 8. Stabilität und Wellen (nur Gleitkomma, kein Beweis)
 
 - **Fünf Stufen, mit Mücken:** Das untere und das obere Gleichgewicht sind gegen kleine Störungen stabil, das mittlere nicht (`eigenvalues.py`: 0, 1 und 0 wachsende Störungen). In `simulate.py` endeten alle 8 Starts unten oder oben. Hier gibt es also zwei stabile Niveaus.
-- **Einfaches Beispiel aus Abschnitt 3, I = 100:** Alle drei Gleichgewichte sind instabil (4, 5 und 2 wachsende Störungen). In `simulate_simple.py` liefen alle fünf Starts in dieselbe heftige Dauerwelle. Das Beispiel zeigt mehrere Gleichgewichte, aber keine zwei stabilen Niveaus.
+- **Einfaches Beispiel aus Abschnitt 3, I = 100:** Alle drei Gleichgewichte sind instabil (4, 5 und 2 wachsende Störungen). In `simulate_simple.py` liefen alle fünf Starts in dieselbe heftige Dauerwelle. Die dort ausgegebene Spitze 30,9 ist wegen der groben Schrittweite rund 8 Prozent zu hoch, der Prüfer fand mit feineren Schritten rund 28,6. Das Beispiel zeigt mehrere Gleichgewichte, aber keine zwei stabilen Niveaus.
 
 Wer zwei stabile Niveaus streng zeigen will, braucht also das Fünf-Stufen-Beispiel oder ein drittes.
 

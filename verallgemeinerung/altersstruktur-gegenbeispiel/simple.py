@@ -4,10 +4,11 @@ Ages 0..27, four phases (b, g, w):
   [0,20) (1,10,0)   [20,21) (2000,0,0)   [21,22) (1,0,10)   [22,27) (1,10,0)
 Only ages in [24,27) transmit.  Part 1 checks the pointwise bounds of the lemma by a route that
 does not use the closed formulas (matrix exponentials and small age steps).
-Part 2 encloses the equilibria for one concrete choice of all rates of Okuwa, Inaba, Kuniya 2019.
+Part 2 encloses the equilibria for one concrete choice of all rates of Okuwa, Inaba, Kuniya 2019,
+Part 3 for one of Djaoue et al. 2026 (with a different death rate, as that paper requires).
 """
 from flint import arb, arb_mat, fmpq
-from cohort import bisect, q
+from cohort import Cohort, bisect, q
 
 PHASES = [(20, 1, 10, 0), (1, 2000, 0, 0), (1, 1, 0, 10), (2, 1, 10, 0)]   # up to age 24
 LAST = (1, 10, 0)
@@ -72,9 +73,13 @@ if __name__ == "__main__":
     for lo, hi in zip(pts, pts[1:]):
         x, y = bisect(G, lo, hi)
         print("  equilibrium J =", arb(x).str(12, radius=False))
-    print("PART 3: with mosquitoes, same human rates, V = 10, mu_v = 10 (q = mu_v/(V*100) = 0.01), any death rate from age 27 on")
-    G = lambda J: F(J) * arb(10 - J) - 10 * arb(J)
+    print("PART 3: with mosquitoes (Djaoue et al. 2026), rates b, g, w as above (after age 27 as in the last phase),")
+    print("  mu_h = 1/100 at every age, delta = 0, Lambda_h = 100, beta_h = 2/5 on [24,27] and 0 elsewhere, Lambda_v = 100, mu_v = 10")
+    # Lambda_h * beta_h = 40; cohort.py includes the survival exp(-a/100)
+    C = Cohort([(L, b, g, w, 0) for L, b, g, w in PHASES] + [(3, *LAST, 40)], "1/100")
+    print("  R0^2 = V F'(0)/mu_v:", C.F0prime().str(8, radius=False))
+    G = lambda J: C.F(J) * arb(10 - J) - 10 * arb(J)
     print("  signs at", pts, ["+" if G(q(p)) > 0 else "-" if G(q(p)) < 0 else "?" for p in pts])
     for lo, hi in zip(pts, pts[1:]):
         x, y = bisect(G, lo, hi)
-        print("  equilibrium J =", arb(x).str(12, radius=False))
+        print("  equilibrium J = I_v =", arb(x).str(12, radius=False))
