@@ -1,0 +1,335 @@
+module
+
+public import SIRS.AgeStructure.ExistenceStatement
+public import SIRS.AgeStructure.ConvergenceMain
+public import SIRS.AgeStructure.Main
+
+@[expose] public section
+
+/-! Reader's checks for `ExistenceStatement`. Not part of the proof. The section `family` and
+`infected_integrable` are copied from `PrueferCheck2` of the report on `ConvergenceStatement`. -/
+
+open Set Filter Topology MeasureTheory
+
+namespace SIRS.AgeStructure.PrueferCheck
+
+open SIRS.AgeStructure
+
+section family
+
+variable {P : Params} {d : ℝ} {ρ : ℝ → ℝ}
+
+/-- Nobody infected; at time `0` the share `ρ a` of the people of age `a` is immune. -/
+noncomputable def immR (P : Params) (d : ℝ) (ρ : ℝ → ℝ) (t a : ℝ) : ℝ :=
+  P.pop a * (ρ (a - t) * Real.exp (-d * t))
+noncomputable def immS (P : Params) (d : ℝ) (ρ : ℝ → ℝ) (t a : ℝ) : ℝ :=
+  P.pop a * (1 - ρ (a - t) * Real.exp (-d * t))
+
+theorem family (hV : P.Valid) (hδ : ∀ a, P.δ a = d) (hd : 0 ≤ d) (hm : Measurable ρ)
+    (h0 : ∀ x ≤ 0, ρ x = 0) (hρ : ∀ x, ρ x ∈ Icc 0 1) :
+    P.IsSolutionAE (immS P d ρ) (fun _ _ => 0) (immR P d ρ) := by
+  have hω := hV.ω_pos
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  have hsum : ∀ t a, immS P d ρ t a + 0 + immR P d ρ t a = P.pop a := fun t a => by
+    simp only [immS, immR]; ring
+  have hexp : ∀ t > 0, Real.exp (-d * t) ∈ Icc 0 1 := fun t ht =>
+    ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.2 (by nlinarith)⟩
+  have ER : ∀ c, (fun x => immR P d ρ (c + x) x) =
+      fun x => P.pop x * (ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x)) := fun c => by
+    funext x
+    rw [immR, show x - (c + x) = -c by ring, mul_assoc (ρ (-c)), ← Real.exp_add]; ring_nf
+  have ES : ∀ c, (fun x => immS P d ρ (c + x) x) =
+      fun x => P.pop x * (1 - ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x)) := fun c => by
+    funext x
+    rw [immS, show x - (c + x) = -c by ring, mul_assoc (ρ (-c)), ← Real.exp_add]; ring_nf
+  have DE : ∀ k a, 0 ≤ a → AEDeriv (fun x => k * Real.exp (-d * x)) _ 0 a := fun k a ha =>
+    ((AEDeriv.id_mul (-d) 0 a).exp ha).const_mul k
+  have DR : ∀ c, ∀ a ∈ Ioo 0 P.ω, _ := fun c a ha =>
+    (pop_deriv hV ha).mul (DE (ρ (-c) * Real.exp (-d * c)) a ha.1.le)
+  have DS : ∀ c, ∀ a ∈ Ioo 0 P.ω, _ := fun c a ha =>
+    (pop_deriv hV ha).mul ((AEDeriv.const 1 0 a).sub (DE (ρ (-c) * Real.exp (-d * c)) a ha.1.le))
+  refine ⟨fun t _ => ⟨?_, aemeasurable_const, ?_⟩, fun t _ ht => ?_, ?_, ?_, fun t _ a _ => hsum t a, ?_, ?_, ?_⟩
+  · exact hpm.mul (by fun_prop)
+  · exact hpm.mul (by fun_prop)
+  · have hp := pop_continuousOn hV
+    refine ⟨hp.congr fun a ha => ?_, continuousOn_const,
+      (continuousOn_const (c := (0 : ℝ))).congr fun a ha => ?_⟩
+    · rw [immS, h0 _ (by linarith [ha.2])]; ring
+    · rw [immR, h0 _ (by linarith [ha.2])]; ring
+  · intro c a b ha hab hb _
+    rcases (ha.trans hab).eq_or_lt with h | h
+    · obtain rfl : a = b := by linarith
+      exact ⟨.rfl, .rfl, .rfl⟩
+    · have hs : uIcc a b ⊆ uIcc 0 b := by
+        rw [uIcc_of_le hab, uIcc_of_le h.le]; exact Icc_subset_Icc_left ha
+      refine ⟨?_, (AEDeriv.const 0 a b).1, ?_⟩
+      · rw [ES]; exact (DS c b ⟨h, hb⟩).1.mono hs
+      · rw [ER]; exact (DR c b ⟨h, hb⟩).1.mono hs
+  · intro t ht a _
+    have h1 := pop_nonneg hV a
+    have h2 := hρ (a - t)
+    have h3 := hexp t ht
+    refine ⟨mul_nonneg h1 ?_, le_rfl, mul_nonneg h1 (mul_nonneg h2.1 h3.1)⟩
+    nlinarith [mul_nonneg h2.1 (sub_nonneg.2 h3.2), h2.2]
+  · intro t ht
+    simp only [hsum]
+    have e2 : ∫ a in 0..P.ω, P.m a * P.pop a = P.B * ∫ a in 0..P.ω, P.m a * P.survival a := by
+      rw [← intervalIntegral.integral_const_mul]
+      refine intervalIntegral.integral_congr fun a _ => ?_
+      simp only [Params.pop]; ring
+    rw [e2, hV.net_reproduction, mul_one, immS, h0 _ (by linarith), pop_zero hV]; ring
+  · intro t ht
+    exact ⟨rfl, by rw [immR, h0 _ (by linarith)]; ring⟩
+  · intro c
+    have hq : ∀ n : ℕ, ∀ᵐ t, t ∈ Ioo 0 (P.ω - P.ω / (n + 2)) → HasDerivAt P.pop (-P.μ t * P.pop t) t := by
+      intro n
+      have h2 : P.ω / (n + 2) < P.ω := div_lt_self hω (by linarith [n.cast_nonneg (α := ℝ)])
+      exact (pop_deriv hV ⟨by linarith, by linarith [div_pos hω (by positivity : (0 : ℝ) < n + 2)]⟩).2
+    rw [ae_restrict_iff' measurableSet_Ioo]
+    filter_upwards [ae_all_iff.2 hq] with t h1 ht _
+    have hp : HasDerivAt P.pop (-P.μ t * P.pop t) t := by
+      obtain ⟨n, hn⟩ := exists_nat_gt (P.ω / (P.ω - t))
+      refine h1 n ⟨ht.1, ?_⟩
+      have h5 : 0 < P.ω - t := sub_pos.2 ht.2
+      have h6 : P.ω / (n + 2) < P.ω - t := by
+        rw [div_lt_iff₀ h5] at hn
+        rw [div_lt_iff₀ (by positivity)]; nlinarith
+      linarith
+    have he : HasDerivAt (fun x => ρ (-c) * Real.exp (-d * c) * Real.exp (-d * x))
+        (ρ (-c) * Real.exp (-d * c) * (Real.exp (-d * t) * -d)) t :=
+      (((hasDerivAt_id t).const_mul (-d)).exp.congr_deriv (by simp)).const_mul _
+    have hf : P.force (fun _ => 0) t = 0 := by simp [Params.force]
+    have r1 := congrFun (ER c) t
+    have r2 := congrFun (ES c) t
+    rw [hf, r1, r2, ER, ES, hδ]
+    refine ⟨(hp.mul (he.const_sub 1)).congr_deriv (by ring), ?_, (hp.mul he).congr_deriv (by ring)⟩
+    exact (hasDerivAt_const t (0 : ℝ)).congr_deriv (by ring)
+
+end family
+
+theorem pop_tendsto {P : Params} (hV : P.Valid) {a : ℝ} (ha : a ∈ Ico 0 P.ω) :
+    Tendsto (fun t => P.pop (a + t)) (𝓝[>] 0) (𝓝 (P.pop a)) := by
+  have hc := pop_continuousOn hV a (Ico_subset_Icc_self ha)
+  refine hc.tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩)
+  · have h : ContinuousAt (fun h : ℝ => a + h) 0 := by fun_prop
+    simpa [ContinuousAt] using h.mono_left nhdsWithin_le_nhds
+  · filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (sub_pos.2 ha.2))]
+      with t h1 h2
+    exact ⟨by linarith [ha.1, show 0 < t from h1], by linarith [show t < P.ω - a from h2]⟩
+
+/-! ### Admissible starts -/
+
+/-- The assumption `IsStart` can be satisfied for all admissible rates: at every age the same share `θ` is
+infected. The number of infected people is then positive. -/
+theorem share_start {P : Params} (hV : P.Valid) {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ 1) :
+    P.IsStart (fun a => (1 - θ) * P.pop a) (fun a => θ * P.pop a) (fun _ => 0) ∧
+      0 < ∫ a in 0..P.ω, θ * P.pop a := by
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  refine ⟨⟨⟨hpm.const_mul _, hpm.const_mul _, aemeasurable_const⟩, fun a _ => ?_, fun a _ => by ring⟩, ?_⟩
+  · have := pop_nonneg hV a
+    exact ⟨mul_nonneg (by linarith) this, mul_nonneg h0.le this, le_rfl⟩
+  · exact intervalIntegral.integral_pos hV.ω_pos (continuousOn_const.mul (pop_continuousOn hV))
+      (fun x _ => mul_nonneg h0.le (pop_nonneg hV x))
+      ⟨0, ⟨le_rfl, hV.ω_pos.le⟩, mul_pos h0 (pop_pos hV hV.ω_pos)⟩
+
+/-- Infected people of a single age: an admissible start, but the number of infected people is `0`, so
+`SettlingTheorem` says nothing about it. -/
+theorem point_start {P : Params} (hV : P.Valid) {x : ℝ} (hx : x ∈ Ico 0 P.ω) :
+    ∃ S₀ I₀ : ℝ → ℝ, P.IsStart S₀ I₀ (fun _ => 0) ∧ 0 < I₀ x ∧ ∫ a in 0..P.ω, I₀ a = 0 := by
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  have hm : Measurable (({x} : Set ℝ).indicator fun _ => P.pop x) :=
+    measurable_const.indicator (measurableSet_singleton x)
+  refine ⟨fun a => P.pop a - ({x} : Set ℝ).indicator (fun _ => P.pop x) a,
+    ({x} : Set ℝ).indicator fun _ => P.pop x, ⟨⟨hpm.sub hm.aemeasurable, hm.aemeasurable, aemeasurable_const⟩,
+    fun a _ => ?_, fun a _ => by ring⟩, ?_, ?_⟩
+  · by_cases h : a = x
+    · subst h; simp [pop_nonneg hV a]
+    · simp [h, pop_nonneg hV a]
+  · simpa using pop_pos hV hx.2
+  · refine intervalIntegral.integral_zero_ae ?_
+    filter_upwards [compl_mem_ae_iff.2 (measure_singleton (μ := volume) x)] with a ha _
+    exact indicator_of_notMem ha _
+
+/-! ### `StartsAt` -/
+
+/-- A solution starts in at most one state. -/
+theorem start_unique {P : Params} {S I R : ℝ → ℝ → ℝ} {S₀ I₀ R₀ S₁ I₁ R₁ : ℝ → ℝ}
+    (h : P.StartsAt S I R S₀ I₀ R₀) (h' : P.StartsAt S I R S₁ I₁ R₁) :
+    EqOn S₁ S₀ (Ico 0 P.ω) ∧ EqOn I₁ I₀ (Ico 0 P.ω) ∧ EqOn R₁ R₀ (Ico 0 P.ω) :=
+  ⟨fun a ha => tendsto_nhds_unique (h' a ha).1 (h a ha).1,
+    fun a ha => tendsto_nhds_unique (h' a ha).2.1 (h a ha).2.1,
+    fun a ha => tendsto_nhds_unique (h' a ha).2.2 (h a ha).2.2⟩
+
+/-- An equilibrium is an admissible start, and the constant solution starts there. -/
+theorem equilibrium_starts {P : Params} {S I R : ℝ → ℝ} (h : P.IsEquilibriumAE S I R) :
+    P.IsStart S I R ∧ P.StartsAt (fun _ => S) (fun _ => I) (fun _ => R) S I R := by
+  have hm : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 P.ω) → AEMeasurable f (volume.restrict (Ioo 0 P.ω)) :=
+    fun hf => (hf.mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  obtain ⟨c1, c2, c3⟩ := h.continuous
+  refine ⟨⟨⟨hm c1, hm c2, hm c3⟩, fun a ha => h.nonneg a (Ico_subset_Icc_self ha),
+    fun a ha => h.total a (Ico_subset_Icc_self ha)⟩, fun a ha => ?_⟩
+  have hl : Tendsto (fun t : ℝ => a + t) (𝓝[>] 0) (𝓝[Icc 0 P.ω] a) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
+    · have h : ContinuousAt (fun h : ℝ => a + h) 0 := by fun_prop
+      simpa [ContinuousAt] using h.mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (sub_pos.2 ha.2))]
+        with t h1 h2
+      exact ⟨by linarith [ha.1, show 0 < t from h1], by linarith [show t < P.ω - a from h2]⟩
+  have ha' := Ico_subset_Icc_self ha
+  exact ⟨(c1 a ha').tendsto.comp hl, (c2 a ha').tendsto.comp hl, (c3 a ha').tendsto.comp hl⟩
+
+/-- Solutions with starts that jump: the solutions of the section `family` start in the state in which the
+share `ρ a` of the people of age `a` is immune. `ρ` may be any measurable function with values in `[0, 1]`
+that is `0` at age `0`. -/
+theorem family_starts {P : Params} (hV : P.Valid) {d : ℝ} {ρ : ℝ → ℝ} (hm : Measurable ρ)
+    (hρ : ∀ x, ρ x ∈ Icc 0 1) :
+    P.IsStart (fun a => P.pop a * (1 - ρ a)) (fun _ => 0) (fun a => P.pop a * ρ a) ∧
+    P.StartsAt (immS P d ρ) (fun _ _ => 0) (immR P d ρ)
+      (fun a => P.pop a * (1 - ρ a)) (fun _ => 0) (fun a => P.pop a * ρ a) := by
+  have hpm : AEMeasurable P.pop (volume.restrict (Ioo 0 P.ω)) :=
+    ((pop_continuousOn hV).mono Ioo_subset_Icc_self).aemeasurable measurableSet_Ioo
+  refine ⟨⟨⟨hpm.mul (by fun_prop), aemeasurable_const, hpm.mul (by fun_prop)⟩, fun a _ => ?_,
+    fun a _ => by ring⟩, fun a ha => ⟨?_, tendsto_const_nhds, ?_⟩⟩
+  · have := pop_nonneg hV a
+    exact ⟨mul_nonneg this (sub_nonneg.2 (hρ a).2), le_rfl, mul_nonneg this (hρ a).1⟩
+  all_goals
+    have he : Tendsto (fun t : ℝ => ρ a * Real.exp (-d * t)) (𝓝[>] 0) (𝓝 (ρ a)) := by
+      have h : ContinuousAt (fun h : ℝ => ρ a * Real.exp (-d * h)) 0 := by fun_prop
+      simpa [ContinuousAt] using h.mono_left nhdsWithin_le_nhds
+  · refine ((pop_tendsto hV ha).mul (he.const_sub 1)).congr fun t => ?_
+    rw [immS, show a + t - t = a by ring]
+  · refine ((pop_tendsto hV ha).mul he).congr fun t => ?_
+    rw [immR, show a + t - t = a by ring]
+
+/-- "At almost every age" in `AlmostEqualTheorem` cannot be replaced by "at every age": two starts that differ
+at age `5` only, and their solutions differ at time `1` at age `6`. -/
+theorem null_set_visible (B : ℝ) (hB : 0 < B) : ∃ S I R S' I' R' : ℝ → ℝ → ℝ, ∃ S₀ I₀ R₀ S₀' I₀' R₀' : ℝ → ℝ,
+    (slowRates B).IsSolutionAE S I R ∧ (slowRates B).StartsAt S I R S₀ I₀ R₀ ∧
+    (slowRates B).IsSolutionAE S' I' R' ∧ (slowRates B).StartsAt S' I' R' S₀' I₀' R₀' ∧
+    (∀ a ≠ 5, S₀ a = S₀' a ∧ I₀ a = I₀' a ∧ R₀ a = R₀' a) ∧ R 1 6 ≠ R' 1 6 := by
+  have hV := (example_unique B hB).1
+  let ρ : ℝ → ℝ := ({5} : Set ℝ).indicator fun _ => 1
+  have hm : Measurable ρ := measurable_const.indicator (measurableSet_singleton _)
+  have h5 : ρ 5 = 1 := by simp [ρ]
+  have hn : ∀ x ≠ 5, ρ x = 0 := fun x hx => by simp [ρ, hx]
+  have hr : ∀ x, ρ x ∈ Icc 0 1 := fun x => by
+    by_cases h : x = 5
+    · rw [h, h5]; norm_num
+    · rw [hn x h]; norm_num
+  have hz : ∀ x : ℝ, (fun _ => 0 : ℝ → ℝ) x ∈ Icc (0 : ℝ) 1 := fun _ => by norm_num
+  refine ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    family hV (d := 5) (fun _ => rfl) (by norm_num) hm (fun x hx => hn x (by linarith)) hr,
+    (family_starts hV hm hr).2,
+    family hV (d := 5) (fun _ => rfl) (by norm_num) (ρ := fun _ => 0) measurable_const (fun _ _ => rfl) hz,
+    (family_starts hV measurable_const hz).2, fun a ha => ?_, ?_⟩
+  · simp [hn a ha]
+  · have hp : 0 < (slowRates B).pop 6 := pop_pos hV (show (6 : ℝ) < 27 by norm_num)
+    have : (0 : ℝ) < (slowRates B).pop 6 * (ρ (6 - 1) * Real.exp (-5 * 1)) := by
+      rw [show (6 : ℝ) - 1 = 5 by norm_num, h5]; positivity
+    simp only [immR, zero_mul, mul_zero]
+    exact this.ne'
+
+/-! ### Infected people at the start -/
+
+/-- The number of infected people is an honest integral: `I t` is integrable at every time. -/
+theorem infected_integrable {P : Params} (hV : P.Valid) {S I R : ℝ → ℝ → ℝ} (h : P.IsSolutionAE S I R)
+    {t : ℝ} (ht : 0 < t) : IntegrableOn (I t) (Ioo 0 P.ω) := by
+  have hp : IntegrableOn P.pop (Ioo 0 P.ω) :=
+    ((pop_continuousOn hV).integrableOn_Icc).mono_set Ioo_subset_Icc_self
+  refine hp.mono' (h.measurable t ht).2.1.aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+  obtain ⟨n1, n2, n3⟩ := h.nonneg t ht a (Ioo_subset_Icc_self ha)
+  have := h.total t ht a (Ioo_subset_Icc_self ha)
+  rw [Real.norm_of_nonneg n2]; linarith
+
+
+/-- **Infected people at time `0` are enough for `ConvergenceTheorem`.** If the number of infected people is
+positive in the state at time `0`, it is positive at some time `t > 0`. -/
+theorem infected_later {P : Params} (hV : P.Valid) {S I R : ℝ → ℝ → ℝ} (h : P.IsSolutionAE S I R)
+    {S₀ I₀ R₀ : ℝ → ℝ} (hs : P.StartsAt S I R S₀ I₀ R₀) (h0 : 0 < ∫ a in 0..P.ω, I₀ a) :
+    ∃ t > 0, 0 < ∫ a in 0..P.ω, I t a := by
+  by_contra hc
+  push Not at hc
+  refine h0.ne' ?_
+  have hz : ∀ t > 0, ∀ᵐ a, a ∈ Ioo 0 P.ω → I t a = 0 := fun t ht => by
+    have hn : 0 ≤ᵐ[volume.restrict (Ioo 0 P.ω)] I t := by
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+        using (h.nonneg t ht a (Ioo_subset_Icc_self ha)).2.1
+    have h1 := hc t ht
+    rw [intervalIntegral.integral_of_le hV.ω_pos.le, integral_Ioc_eq_integral_Ioo] at h1
+    have h2 := (integral_eq_zero_iff_of_nonneg_ae hn (infected_integrable hV h ht)).1
+      (le_antisymm h1 (integral_nonneg_of_ae hn))
+    exact (ae_restrict_iff' measurableSet_Ioo).1 h2
+  have hq : ∀ᵐ a, ∀ n : ℕ, a + 1 / ((n : ℝ) + 1) ∈ Ioo 0 P.ω → I (1 / ((n : ℝ) + 1)) (a + 1 / ((n : ℝ) + 1)) = 0 :=
+    ae_all_iff.2 fun n =>
+      (measurePreserving_add_right volume (1 / ((n : ℝ) + 1))).quasiMeasurePreserving.ae (hz _ (by positivity))
+  have hl : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat, .of_forall fun n => by
+      show (0 : ℝ) < _; positivity⟩
+  have hae : ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), I₀ a = 0 := by
+    rw [ae_restrict_iff' measurableSet_Ioo]
+    filter_upwards [hq] with a ha hm
+    have h1 := (hs a (Ioo_subset_Ico_self hm)).2.1.comp hl
+    refine tendsto_nhds_unique h1 (tendsto_const_nhds.congr' ?_)
+    filter_upwards [hl.eventually (self_mem_nhdsWithin),
+      hl.eventually (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (sub_pos.2 hm.2)))] with n h2 h3
+    have h2' : (0 : ℝ) < 1 / ((n : ℝ) + 1) := h2
+    have h3' : 1 / ((n : ℝ) + 1) < P.ω - a := h3
+    exact (ha n ⟨by linarith [hm.1], by linarith⟩).symm
+  rw [intervalIntegral.integral_of_le hV.ω_pos.le, integral_Ioc_eq_integral_Ioo, integral_congr_ae hae]
+  simp
+
+/-- `SettlingTheorem` follows from `ExistenceTheorem`, because `ConvergenceTheorem` is proved (`convergence`).
+So `ExistenceTheorem` is the only thing missing, and no start with infection dies out. -/
+theorem settling_of_existence (hE : ExistenceTheorem) : SettlingTheorem := by
+  intro P hV hS hL hR
+  obtain ⟨S', I', R', E, hc⟩ := convergence P hV hS hL hR
+  refine ⟨S', I', R', E, fun S₀ I₀ R₀ h0 hI => ?_⟩
+  obtain ⟨S, I, R, h1, h2, h3⟩ := hE P hV S₀ I₀ R₀ h0
+  exact ⟨S, I, R, h1, h2, h3, hc S I R h1 (infected_later hV h1 h2 hI)⟩
+
+/-- Without infected people the conclusion of `SettlingTheorem` is false: from the admissible start in which
+everybody is susceptible there is a solution that does not tend to any equilibrium with infection. -/
+theorem infected_needed (B : ℝ) (hB : 0 < B) : ∃ S I R : ℝ → ℝ → ℝ, (slowRates B).IsSolutionAE S I R ∧
+    (slowRates B).IsStart (slowRates B).pop (fun _ => 0) (fun _ => 0) ∧
+    (slowRates B).StartsAt S I R (slowRates B).pop (fun _ => 0) (fun _ => 0) ∧
+    ∀ S' I' R', (slowRates B).IsEndemicAE S' I' R' →
+      ¬ TendstoUniformlyOn I I' atTop (Icc 0 (slowRates B).ω) := by
+  have hV := (example_unique B hB).1
+  have hz : ∀ x : ℝ, (fun _ => 0 : ℝ → ℝ) x ∈ Icc (0 : ℝ) 1 := fun _ => by norm_num
+  have h := family_starts hV (d := 5) measurable_const hz
+  simp only [sub_zero, mul_one, mul_zero] at h
+  refine ⟨_, _, _, family hV (d := 5) (fun _ => rfl) (by norm_num) (ρ := fun _ => 0) measurable_const
+    (fun _ _ => rfl) hz, h.1, h.2, fun S' I' R' h h2 => ?_⟩
+  obtain ⟨a, ha, hpos⟩ := h.2
+  exact hpos.ne (tendsto_nhds_unique tendsto_const_nhds (h2.tendsto_at (Ioo_subset_Icc_self ha)))
+
+/-- Without `StartsAt` uniqueness is false: there are two different solutions for the same rates. -/
+theorem start_needed (B : ℝ) (hB : 0 < B) : ∃ S I R S' I' R' : ℝ → ℝ → ℝ,
+    (slowRates B).IsSolutionAE S I R ∧ (slowRates B).IsSolutionAE S' I' R' ∧
+    ¬ EqOn (I 1) (I' 1) (Icc 0 (slowRates B).ω) := by
+  obtain ⟨hV, hS, hL, r, hr, h1, -⟩ := example_unique B hB
+  obtain ⟨S', I', R', E, -⟩ := convergence _ hV hS hL ⟨r, hr, by linarith⟩
+  have hz : ∀ x : ℝ, (fun _ => 0 : ℝ → ℝ) x ∈ Icc (0 : ℝ) 1 := fun _ => by norm_num
+  refine ⟨_, _, _, _, _, _, (Params.isEquilibriumAE_iff _ _ _ _).1 E.1, family hV (d := 5) (fun _ => rfl)
+    (by norm_num) (ρ := fun _ => 0) measurable_const (fun _ _ => rfl) hz, fun he => ?_⟩
+  obtain ⟨a, ha, hpos⟩ := E.2
+  exact hpos.ne' (he (Ioo_subset_Icc_self ha))
+
+end SIRS.AgeStructure.PrueferCheck
+
+#print axioms SIRS.AgeStructure.PrueferCheck.share_start
+#print axioms SIRS.AgeStructure.PrueferCheck.point_start
+#print axioms SIRS.AgeStructure.PrueferCheck.start_unique
+#print axioms SIRS.AgeStructure.PrueferCheck.equilibrium_starts
+#print axioms SIRS.AgeStructure.PrueferCheck.family
+#print axioms SIRS.AgeStructure.PrueferCheck.family_starts
+#print axioms SIRS.AgeStructure.PrueferCheck.null_set_visible
+#print axioms SIRS.AgeStructure.PrueferCheck.infected_later
+#print axioms SIRS.AgeStructure.PrueferCheck.settling_of_existence
+#print axioms SIRS.AgeStructure.PrueferCheck.infected_needed
+#print axioms SIRS.AgeStructure.PrueferCheck.start_needed
+#print axioms SIRS.AgeStructure.convergence
