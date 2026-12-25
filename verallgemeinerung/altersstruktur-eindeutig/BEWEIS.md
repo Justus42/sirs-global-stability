@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: eindeutiges Gleichgewicht und Einpendeln bei g ≤ 2w
 
-25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, von niemandem gegengelesen, kein Lean. Kurzfassung: `BERICHT.md`. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
+25.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Eine andere KI-Sitzung hat den Stand `a2fba4c` geprüft und keinen Fehler im Beweis gefunden (`pruefungen/pr-261.md`, eigener Pull Request), ihre Befunde sind eingearbeitet. Kurzfassung: `BERICHT.md`. Die Rechenschritte mit Nummern prüft `code/identities.py` symbolisch.
 
 ## 1. Modell und Aussagen
 
@@ -24,11 +24,13 @@ Endemische Gleichgewichte sind genau die J > 0 mit Φ(J) = 1. Sei R0 > 0.
 1. Bei R0 > 1 gibt es genau ein endemisches Gleichgewicht J*, bei R0 ≤ 1 keines.
 2. Bei R0 > 1 läuft jede Lösung mit J(t) > 0 für alle großen t gegen dieses Gleichgewicht, und die Größe M(t) = max über [t−ω, t] von |ln(J/J*)| steigt nie, sobald alle anfangs Lebenden gestorben sind und seit mindestens ω Zeiteinheiten J > 0 gilt.
 
-J(t) > 0 gilt zum Beispiel immer, wenn b, h > 0 fast überall und anfangs jemand mit Alter unter ω infiziert ist.
+Zu jedem Start gibt es genau eine Lösung für alle Zeiten (Okuwa u. a., Proposition 2.2; J ≤ ∫hπ bleibt beschränkt, und auf kurzen Zeiten ist die Abbildung von J auf ∫hπi eine Kontraktion).
+
+**Zusatz (vom Prüfer, `pruefungen/pr-261.md`, Abschnitt 4; vom Verfasser nachvollzogen).** Bei R0 > 0 und t ≥ ω gibt es nur zwei Möglichkeiten: J(t) > 0 für alle großen t, oder J = 0 ab t = ω, und dann ist ab t = 2ω niemand mehr infiziert. Bei R0 > 1 und g ≤ 2w stirbt die Infektion also aus oder läuft gegen das Gleichgewicht.
 
 **Satz B (die 2 ist scharf).** Zu jedem c > 2 und konstanten g = c·w > 0 gibt es b, h, ω, sodass das Modell mindestens drei endemische Gleichgewichte hat.
 
-**Satz C.** Ist **b(a) = w(a)·β(a) mit nicht fallendem β**, dann gibt es höchstens ein endemisches Gleichgewicht. g(a), h, π sind beliebig. Das enthält: w konstant und b konstant oder mit dem Alter steigend. Über das Einpendeln sagt Satz C nichts.
+**Satz C.** Ist **b(a) = w(a)·β(a) mit nicht fallendem β**, dann gibt es höchstens ein endemisches Gleichgewicht. g(a), h, π sind beliebig. Das enthält: w > 0 konstant und b konstant oder mit dem Alter steigend. Ist w = 0 in jedem Alter (lebenslange Immunität), gilt dasselbe für jedes b. Über das Einpendeln sagt Satz C nichts.
 
 **Satz D.** Für beliebige g, w, b, h gibt es höchstens ein endemisches Gleichgewicht mit J·∫b ≤ 1 (im Mittel höchstens eine Ansteckungsgelegenheit im Leben).
 
@@ -115,7 +117,7 @@ Dass die Infektion nicht ausstirbt, ist mitbewiesen, weil M beschränkt bleibt.
 
 **Zusätze, gleicher Beweis.**
 - *Mücken* (Modell von Djaoue u. a. ohne Tod durch die Krankheit, konstante Mückenzahl V, endliches Höchstalter): J' = κ(V − J)H − μ_v J mit H = ∫hπ i. Erreicht x erstmals ein Maximum d > 0 über die Vergangenheit, dann ist H < e^d H* und J'/J < κ(V/J* − e^d)H* − μ_v < κ(V/J* − 1)H* − μ_v = 0. Für −d ebenso mit umgekehrten Zeichen. Also dieselbe Aussage.
-- *Viele Gruppen oder Städte*, endlich viele, mit λ_k(t,a) = Σ_l b_kl(a) J_l(t) und J_l = ∫h_l π_l i_l da: Mit M = max über l und das Zeitfenster gilt alles wörtlich, wenn g_k ≤ 2w_k in jeder Gruppe, ein Gleichgewicht mit allen J_l* > 0 existiert und alle J_l(t) > 0 sind. Trennbare Kontakte braucht man dann nicht. Dieses Gleichgewicht ist das einzige mit allen J_l > 0.
+- *Viele Gruppen oder Städte*, endlich viele, zwischen denen niemand wechselt, mit λ_k(t,a) = Σ_l b_kl(a) J_l(t) und J_l = ∫h_l π_l i_l da: Mit M = max über l und das Zeitfenster gilt alles wörtlich, wenn g_k ≤ 2w_k in jeder Gruppe, ein Gleichgewicht mit allen J_l* > 0 existiert und alle J_l(t) > 0 sind. Trennbare Kontakte braucht man dann nicht. Dieses Gleichgewicht ist das einzige mit allen J_l > 0.
 
 ## 4. Beweis von Satz B
 
@@ -144,7 +146,9 @@ m' = β's + wβ(e + s) + gβs − (wβ + g) m        p' = w m − w(β+1) p
 D' = wβ p − g D                                 e' = g D − w e                    (9)
 ```
 
-(β' ≥ 0 als Maß, Sprünge nach oben sind erlaubt). Das System ist linear, alle Kopplungen und Zuflüsse sind nichtnegativ, und die Startwerte m = β(0), p = D = e = 0 auch. Also sind alle vier nichtnegativ. p ≥ 0 heißt: Mehr Ansteckung bedeutet in jedem Alter weniger Empfängliche. D ≥ 0 gibt Φ' ≤ 0. Φ ist auf (0, ∞) reell-analytisch, Φ(0+) = R0 > 0 und Φ(∞) = 0, also nicht konstant und damit streng fallend. ∎
+(β' ≥ 0 als Maß, Sprünge nach oben sind erlaubt). Das System ist linear, alle Kopplungen und Zuflüsse sind nichtnegativ, und die Startwerte m = β(0), p = D = e = 0 auch. Also sind alle vier nichtnegativ. p ≥ 0 heißt: Mehr Ansteckung bedeutet in jedem Alter weniger Empfängliche. D ≥ 0 gibt Φ' ≤ 0. Φ ist auf (0, ∞) reell-analytisch, Φ(0+) = R0 > 0 und Φ(∞) = 0, also nicht konstant und damit streng fallend.
+
+*Lebenslange Immunität, w = 0:* Dann ist s = exp(−∫_0^a λ), also p = s·∫_0^a λ ≥ 0, und (2) mit σ = 1 gibt D ≥ 0. Der Rest ist gleich. ∎
 
 **Satz D.** Sei Λ(a) = ∫_0^a λ, und ersetze λ durch kλ. S = e^{kΛ}s, I = e^{kΛ}i, R = e^{kΛ}r erfüllen S' = wR, I' = kλS + (kλ−g)I, R' = gI + (kλ−w)R. Alle Koeffizienten wachsen mit k und die Kopplungen sind nichtnegativ, also wächst S mit k: p ≤ Λs. Ist Λ ≤ 1, dann p ≤ s. Mit P(a,τ) ∈ [0,1] als Wahrscheinlichkeit, bei Ansteckung im Alter τ und ohne weitere Ansteckung im Alter a nicht empfänglich zu sein, ist p(a) = ∫_0^a λ(s−p)P(a,τ)dτ ≥ 0. Nach (2) mit σ = 1 ist D ≥ 0, also Φ' ≤ 0, solange J∫b ≤ 1, und wie eben streng. ∎
 
@@ -153,15 +157,15 @@ D' = wβ p − g D                                 e' = g D − w e             
 | Datei in `code/` | Was | Ergebnis |
 |---|---|---|
 | `identities.py` | alle Formeln (2), (4) bis (7), (9) symbolisch | stimmen |
-| `adversary.py` | gezielte Suche nach Verletzungen von Lemma 1, Gleitkomma, g(a) ≤ c·w(a) mit wechselndem g | c = 1 und 2: keine. c = 2,5, 4, 10: Verletzungen. c = 2,2: keine gefunden (sie brauchen lange Pausen, die Suche begrenzt sie) |
+| `adversary.py` | gezielte Suche nach Verletzungen von Lemma 1, Gleitkomma, g(a) ≤ c·w(a) mit wechselndem g | c = 1 und 2: keine. c = 2,5, 4, 10: Verletzungen. c = 2,2: keine gefunden, weil die Suche die Pausen begrenzt. Der Prüfer fand dort mit eigener Suche welche |
 | `simulate.py` | 40 Zufallsfälle mit g ≤ 2w, je 3 Starts | Φ fällt immer, alle Verläufe enden in J*, M steigt nie |
-| `certificate.py` | Beispiele mit konstantem g > 2w, Intervallrechnung | Φ steigt nachweislich bei g/w = 10, 4 und 100 |
+| `certificate.py` | Beispiele mit konstantem g > 2w, Intervallrechnung | Φ steigt nachweislich bei g/w = 10, 4 und 100. Vom Prüfer mit eigenem Programm bestätigt, samt je drei Gleichgewichten |
 
 Das Beispiel mit g/w = 100 stammt aus dem Auftrag „Gegenbeispiel“ und ist hier mit einem eigenen Programm bestätigt: Φ(20)/Φ(5) = 1,01325…
 
 ## 7. Was nicht gilt oder offen ist
 
-- **Tod durch die Krankheit.** Hängt die Todesrate δ vom Alter ab, reicht g + δ ≤ 2w nicht. Beispiel D in `certificate.py`: Φ(4)/Φ(1) = 3,21… (Intervalle). Grund ist eine Auslese: Wer früh infiziert war, ist im gefährlichen Alter geschützt und überlebt. Bei konstantem δ fand eine kurze Suche kein Beispiel, offen.
+- **Tod durch die Krankheit.** Hängt die Todesrate δ vom Alter ab, reicht g + δ ≤ 2w nicht. Beispiel D in `certificate.py`: Φ(4)/Φ(1) = 3,21… (Intervalle). Grund ist eine Auslese: Wer früh infiziert war, ist im gefährlichen Alter geschützt und überlebt. *Übertragung auf das Mückenmodell:* Man nimmt eine konstante natürliche Sterberate μ > 0, ersetzt h durch h·e^{μa} und setzt h = 0 nach der letzten Stufe. Φ bleibt gleich, Gleichgewichte sind die Lösungen von Φ(J) = μ_v/(κ(V − J)). Für große V ist die rechte Seite auf jedem festen Bereich fast konstant, also gibt es bei passendem κ auch dort drei. Für V = 1000 hat der Prüfer sie streng eingeschlossen. Bei konstantem δ fand eine kurze Suche kein Beispiel, offen.
 - **Unendliches Höchstalter** mit Sterberate μ(a) ≥ μ0 > 0 (Annahme bei Djaoue u. a.): Eindeutigkeit folgt genauso. Das Einpendeln ist dafür nicht ausgeführt.
 - **Allgemeine Kontakte β(a,a')**, die sich nicht auf endlich viele Gruppen zurückführen lassen: nicht ausgeführt.
 - **Einpendeln unter Satz C** ist offen. Ohne g ≤ 2w ist es nicht zu erwarten: Bei lebenslanger Immunität sind Wellen durch Altersstruktur seit Thieme 1991 bekannt (hier nicht nachgelesen).
