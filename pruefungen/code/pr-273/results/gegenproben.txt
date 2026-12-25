@@ -1,0 +1,43 @@
+unchanged: UniqueStatement ok; AEDeriv ok; Response ok; Compare ok; Balance ok; Operator ok; Equilibrium ok; UniqueMain ok; ConvergenceStatement ok; Flow ok; Solution ok; ConvergenceMain ok;
+unchanged: audit exit 0
+gap: Response ok; Compare ok; Balance ok; Operator ok; Equilibrium ok; UniqueMain ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.Response.abs_lt depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.compare depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.one_lt depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.unique depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.lt_of_lt depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.unique_equilibrium depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.uniquenessClaimSlow depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.compare_window depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.shares_close depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.log_bounded depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.log_small depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.log_lt depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.convergence depends on sorryAx
+no-rate-condition: UniqueStatement ok; Equilibrium FAILS: Equilibrium.lean:150:94: error: Application type mismatch: The argument
+three-instead-of-two-statement: UniqueStatement ok; Equilibrium FAILS: Equilibrium.lean:150:94: error: Application type mismatch: The argument
+three-instead-of-two-lemma: Response FAILS: Response.lean:369:70: error: linarith failed to find a contradiction
+no-extinction-up-to-two: UniqueStatement ok; Equilibrium ok; UniqueMain FAILS: UniqueMain.lean:34:62: error: Application type mismatch: The argument
+existence-at-R0-equal-1: UniqueStatement ok; Equilibrium ok; UniqueMain FAILS: UniqueMain.lean:35:62: error: Application type mismatch: The argument
+not-absolutely-continuous: UniqueStatement ok; Equilibrium FAILS: Equilibrium.lean:181:53: error: Application type mismatch: The argument
+newborn-may-be-immune: UniqueStatement ok; Equilibrium FAILS: Equilibrium.lean:249:35: error: unsolved goals
+helper-forcing-unbounded: AEDeriv FAILS: AEDeriv.lean:271:45: error: Application type mismatch: The argument
+helper-forcing-not-measurable: AEDeriv FAILS: AEDeriv.lean:267:29: error: `fun_prop` was unable to prove `Measurable fun t => G t (u t)`
+helper-only-derivative: AEDeriv FAILS: AEDeriv.lean:31:14: error(lean.invalidField): Invalid field `continuousOn`: The environment does not contain `
+helper-rate-unbounded: AEDeriv FAILS: AEDeriv.lean:214:66: error: Application type mismatch: The argument
+pressure-without-lower-bound: Response FAILS: Response.lean:533:6: error: Type mismatch: After simplification, term
+gap2: Flow ok; Solution ok; ConvergenceMain ok;
+gap2: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.shares_close depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Flow.log_small depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.convergence depends on sorryAx
+PASSES-without-continuity-in-age: ConvergenceStatement ok; Solution ok; ConvergenceMain ok;
+settle-without-rate-condition: ConvergenceStatement ok; Solution ok; ConvergenceMain FAILS: ConvergenceMain.lean:23:57: error: Application type mismatch: The argument
+settle-for-every-R0: ConvergenceStatement ok; Solution ok; ConvergenceMain FAILS: ConvergenceMain.lean:25:37: error: Tactic `assumption` failed
+settle-without-infection: ConvergenceStatement ok; Solution ok; ConvergenceMain FAILS: ConvergenceMain.lean:30:38: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Tru
+settle-not-measurable: ConvergenceStatement ok; Solution FAILS: Solution.lean:117:38: error: Application type mismatch: The argument
+settle-not-absolutely-continuous: ConvergenceStatement ok; Solution FAILS: Solution.lean:82:53: error: Application type mismatch: The argument
+settle-newborn-may-be-infected: ConvergenceStatement ok; Solution FAILS: Solution.lean:267:11: error: unsolved goals
+settle-pressure-positive-too-long: Flow FAILS: Flow.lean:233:74: error: linarith failed to find a contradiction
+settle-window-three-instead-of-two: Flow FAILS: Flow.lean:96:34: error: Type mismatch
