@@ -104,7 +104,7 @@ theorem hasOtherStart (hV : P.Valid) {S' I' R' : ℝ → ℝ} (E' : P.IsEndemicA
     ⟨min ε 1, lt_min hε one_pos, min_le_left _ _, min_le_right _ _⟩
   refine ⟨fun a => (1 - θ) * S' a + θ * P.pop a, fun a => (1 - θ) * I' a, fun a => (1 - θ) * R' a,
     ⟨⟨(hm.1.const_mul _).add (hpm.const_mul _), hm.2.1.const_mul _, hm.2.2.const_mul _⟩, fun a ha => ?_,
-      fun a ha => ?_⟩, fun a ha => ?_, x, Ioo_subset_Ico_self hx, ?_⟩
+      fun a ha => ?_⟩, fun a ha => ?_, ?_⟩
   · obtain ⟨n1, n2, n3⟩ := hn a (Ico_subset_Icc_self ha)
     have h3 : 0 ≤ 1 - θ := by linarith
     exact ⟨add_nonneg (mul_nonneg h3 n1) (mul_nonneg h0.le (pop_nonneg hV a)), mul_nonneg h3 n2, mul_nonneg h3 n3⟩
@@ -121,9 +121,12 @@ theorem hasOtherStart (hV : P.Valid) {S' I' R' : ℝ → ℝ} (E' : P.IsEndemicA
     have p2 := mul_nonneg h0.le n2
     have p3 := mul_nonneg h0.le n3
     refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith
-  · have := mul_pos h0 hIx
+  · have hc := (e.continuous (max 1 P.ω) (lt_max_of_lt_left one_pos) (le_max_right _ _)).2.1
+    have hpos : 0 < ∫ a in 0..P.ω, I' a := intervalIntegral.integral_pos hV.ω_pos hc
+      (fun a ha => (hn a (Ioc_subset_Icc_self ha)).2.1) ⟨x, Ioo_subset_Icc_self hx, hIx⟩
+    rw [intervalIntegral.integral_const_mul]
+    have := mul_pos h0 hpos
     intro h3
-    have h3 : (1 - θ) * I' x = I' x := h3
     linarith
 
 /-- **Solutions at both levels.** -/

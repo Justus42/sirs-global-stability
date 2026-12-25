@@ -40,9 +40,11 @@ def AttractsStarts (P : Params) (ε : ℝ) (S' I' R' : ℝ → ℝ) : Prop :=
       P.TendsTo S I R S' I' R'
 
 /-- There is an admissible state at time `0` that differs from `(S', I', R')` by at most the part `ε` of the
-population at every age, and in which the number of infected people is not that of `(S', I', R')` at some age. -/
+population at every age, and in which the total number of infected people is not that of `(S', I', R')`. So the
+two do not only differ on a null set of ages, which would not matter by `AlmostEqualTheorem`. -/
 def HasOtherStart (P : Params) (ε : ℝ) (S' I' R' : ℝ → ℝ) : Prop :=
-  ∃ S₀ I₀ R₀ : ℝ → ℝ, P.IsStart S₀ I₀ R₀ ∧ P.NearStart ε S₀ I₀ R₀ S' I' R' ∧ ∃ a ∈ Ico 0 P.ω, I₀ a ≠ I' a
+  ∃ S₀ I₀ R₀ : ℝ → ℝ, P.IsStart S₀ I₀ R₀ ∧ P.NearStart ε S₀ I₀ R₀ S' I' R' ∧
+    ∫ a in 0..P.ω, I₀ a ≠ ∫ a in 0..P.ω, I' a
 
 end Params
 
@@ -50,7 +52,7 @@ end Params
 with a level between 1/50 and 1/20 and a high one with a level between 3 and 5. Let `ε` be positive, and less than
 1/1100 for the low one and less than 1/7 for the high one. Then every admissible state at time `0` that differs
 from the equilibrium by at most the part `ε` of the population at every age is the start of exactly one solution,
-this solution tends to the equilibrium, and there is such a state other than the equilibrium. -/
+this solution tends to the equilibrium, and there is such a state with another total number of infected people. -/
 def LevelStartsTheorem : Prop :=
   ∀ B > 0, ∃ S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ,
     ((levelRates B).IsEndemicAE S₁ I₁ R₁ ∧ level B I₁ ∈ Ioo (1 / 50) (1 / 20) ∧
