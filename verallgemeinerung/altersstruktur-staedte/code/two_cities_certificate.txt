@@ -1,0 +1,22 @@
+--- example 1: g = 6.0000000000000000000000, co = [0.23000000000000000000000 +/- 3.98e-25], cx = [4.8000000000000000000000 +/- 1.06e-23]
+symmetric equilibrium   J = [0.075255279731077 +/- 6.29e-16]
+asymmetric equilibrium  J_A = [0.17242896001024 +/- 5.32e-15]   J_B = [0.036705261474419 +/- 3.32e-16]   and its mirror image
+R0 = [30.868611111111111111111 +/- 1.79e-22]
+  symmetric: sends [0.03819598077934 +/- 3.02e-15] to itself and [0.03705929895174 +/- 2.24e-15] to the other city
+  high city: sends [0.03833323786281 +/- 5.11e-15] to itself and [0.000830453103984 +/- 5.09e-16] to the other city
+  low city: sends [0.035874808370435 +/- 9.29e-16] to itself and [0.13409572214744 +/- 8.79e-15] to the other city
+antisymmetric characteristic function at z = 1e-6: [-0.38602565 +/- 4.65e-9]   at z = 10: [0.9929188840881 +/- 3.29e-14]  -> root z > 0
+bound for |D - 1| when |z| >= 1500: [0.1115077819760368 +/- 6.04e-17]
+zeros with Re z >= -1/1000, (u, v): 0   -> linearly stable, and so is (v, u)
+the same for the symmetric state (control, must be >= 1): 1
+--- example 2: g = 26.000000000000000000000, co = [0.80000000000000000000000 +/- 1.49e-24], cx = 11.000000000000000000000
+symmetric equilibrium   J = [0.06196841705596 +/- 4.40e-15]
+asymmetric equilibrium  J_A = [0.10524642143521 +/- 4.79e-15]   J_B = [0.03462227895047 +/- 5.10e-15]   and its mirror image
+R0 = [17.114201183431952662722 +/- 2.28e-22]
+  symmetric: sends [0.03047362537571 +/- 4.72e-15] to itself and [0.03149479168024 +/- 9.10e-15] to the other city
+  high city: sends [0.03075770200655 +/- 3.40e-15] to itself and [0.00614906724597 +/- 5.46e-15] to the other city
+  low city: sends [0.02847321170450 +/- 2.20e-15] to itself and [0.0744887194287 +/- 5.16e-14] to the other city
+antisymmetric characteristic function at z = 1e-6: [-0.1384399 +/- 5.00e-8]   at z = 10: [1.0115697355923 +/- 6.98e-14]  -> root z > 0
+bound for |D - 1| when |z| >= 1500: [0.4882506364289192 +/- 6.97e-17]
+zeros with Re z >= -1/1000, (u, v): 0   -> linearly stable, and so is (v, u)
+the same for the symmetric state (control, must be >= 1): 1

@@ -1,0 +1,14 @@
+ok   (2) D' = lam (s(1-sigma)+p) - (g+mu) D
+ok       N' = -mu N
+ok   (4) U' = -(g + mu + wP/s) U + X/(2s)   (p < 0)
+ok   (5) (s e^{P/s})' + mu s e^{P/s} = e^{P/s} (-lam s(1+sigma) + w(2r - rP/s) - w(r - rho))
+ok   (6) rP + 2is - P^2 = s (r(y-2) + 2N - s(2+y^2)),  P = ys
+ok       d/dy (2+y^2)e^-y = -((y-1)^2+1)e^-y
+ok   P^2/(2s): degree 1 homogeneous
+ok   P^2/(2s): Hessian has determinant 0
+     trace of Hessian: (Q**2 + S**2)/S**3 > 0, so convex
+ok   s e^{P/s}: degree 1 homogeneous
+ok   s e^{P/s}: Hessian has determinant 0
+     trace of Hessian: (Q**2 + S**2)*exp(Q/S)/S**3 > 0, so convex
+ok   (10) i solves i' = J e^{-Ja} - g i
+ok   (11) elasticity = g/(g-J) - Ja/(1 - e^{-(g-J)a})

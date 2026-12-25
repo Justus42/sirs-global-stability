@@ -1,0 +1,9 @@
+life span / immunity   one city   network      (upper bounds for the limit of g/w)
+         0.3              35.10      8.41
+         1.0              10.16      3.83
+         2.0               5.53      2.86
+         3.0               4.12      2.55
+         5.0               3.28      2.30
+        10.0               3.29      2.27
+constant b, g, w per city: j/i reaches -1 at g/w = 53.91, with J/g = 0.70
+control, g/w = 2 and 10: -0.060 -0.327
