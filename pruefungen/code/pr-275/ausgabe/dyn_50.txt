@@ -1,0 +1,13 @@
+transmission 3/10 for 50 years, 40 cells a year
+  year    0: J in [1.147635, 1.147635]
+  year   20: J in [1.067966, 1.068668]
+  year   40: J in [0.772364, 0.773345]
+  year   60: J in [1.764655, 1.768057]
+  year   80: J in [1.871318, 1.875681]
+  year  100: J in [2.510774, 2.516841]
+  year  120: J in [3.035574, 3.040359]
+  year  140: J in [3.385180, 3.389048]
+  year  160: J in [3.630052, 3.632176]
+  year  180: J in [3.736316, 3.737405]
+  year  200: J in [3.787927, 3.788446]
+  PROVED: HIGH from year 117.78 on (a full lifetime inside the window)

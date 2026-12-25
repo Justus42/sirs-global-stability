@@ -1,0 +1,19 @@
+window A = [1/50, 1/20]: V in [0.026616, 0.035391], stays inside: True, factor q <= 0.4243
+window B = [3, 5]: V in [3.609382, 3.944951], stays inside: True, factor q <= 0.3824
+numbers of Lemma 1 and 2 confirmed: True
+(0, 1/1000]: G(J)/J >= 6.697 > 1: True
+[1/1000, 5]: 15 pieces, each with a sign or monotone
+V <= 4.025 < 5, so no equilibrium above 5. Number of equilibria: 3
+  J in [0.028820799308263, 0.028820799308263], G'(J) in [0.194787992, 0.194787992]
+  J in [0.321907429068140, 0.321907429068140], G'(J) in [1.575688786, 1.575688786]
+  J in [3.825448964219007, 3.825448964219007], G'(J) in [0.169975430, 0.169975430]
+R0 = G'(0) in [14.5367490414, 14.5367490414]
+Theorem 2 with the text's q:
+  low: rho/(1-q) = 0.00741, distance to the edges 0.00882 and 0.02118: True
+  high: rho/(1-q) = 0.67797, distance to the edges 0.82545 and 1.17455: True
+Theorem 3: V moves by <= 5.03e-05, q by <= 0.0526: True
+Theorem 5: early phase V >= 0.07521 > 1/20: True; also with the rates of Theorem 3: True
+Theorem 4: lower edges for M = 1000: True
+text bounds 1.22 / -0.013 / 0.09 / 2.78 / 3.47: 1.2248 -0.01366 0.0987 2.7850 3.4781: True
+exactly three equilibria also under Theorem 3: True, under Theorem 4: True
+ALL OK
