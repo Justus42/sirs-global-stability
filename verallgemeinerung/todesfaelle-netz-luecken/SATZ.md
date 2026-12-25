@@ -48,14 +48,14 @@ D = (p + ν)(p + ê) − δν = p² + (δ + η + ν)p + ην = (p + f₁)(p + f�
 **l₁** ist die kleinste Nullstelle von q ↦ N(−q). Für αγδ > 0 ist 0 ≤ l₁ < ρ̂, denn N(0) = ηr̂ρ̂ + δ(d_aρ̂ + αd_y) ≥ 0 und N(−ρ̂) = −δαγ < 0.
 Anschaulich: Ohne Infektion klingt eine Störung von x und z mit der Rate μ + f₁ ab. Wird jeder Empfängliche sofort wieder angesteckt, klingt die Größe der Stadt mit μ + l₁ ab.
 
-**(M)** f₁ ≤ l₁.   Gleichwertig: f₁ < ρ̂ und N(−f₁) ≥ 0.
+**(M)** f₁ ≤ l₁.   Für γ > 0 gleichwertig: f₁ < ρ̂ und N(−f₁) ≥ 0. (Für γ = 0 kann f₁ = l₁ = ρ̂ sein, etwa bei η = d_y = 0.)
 *Denn* es ist f₁ < ê (für ην > 0 wegen f₁ < η). In 0 ≤ q < min(ê, ρ̂) ist N(−q)/(ρ̂ − q) = (ê − q)(r̂ − q) − δκ − δαγ/(ρ̂ − q). Das fällt streng, solange q < r̂ ist, und ist für q ≥ r̂ negativ. Links von l₁ ist N(−q) dort also ≥ 0, rechts davon < 0.
 
 **Wann gilt (M)?** Immer für ν = 0 und für η = 0. Und immer für
 
 > **η ≤ d_a und η ≤ d_y:** Immune sterben nicht häufiger als Kranke im ersten und im zweiten Stadium.
 
-*Beweis.* N = (p + η)R + δ[ (p + α + d_a)(p + ρ̂) − αγ ]. Für p = −q mit 0 ≤ q ≤ η ist das Erste ≥ 0 und (α + d_a − q)(γ + d_y − q) ≥ αγ. Für q < η ist q < d_a, also das Zweite > 0. Damit l₁ ≥ η > f₁ (für ν, η > 0). ∎
+*Beweis.* N = (p + η)R + δ[ (p + α + d_a)(p + ρ̂) − αγ ]. Für p = −q mit 0 ≤ q ≤ η ist das Erste ≥ 0 und (α + d_a − q)(γ + d_y − q) ≥ αγ. Für q < η ist q < d_a und q < d_y, also das Zweite > 0. Damit l₁ ≥ η > f₁ (für ν, η > 0). ∎
 
 ## 3. Fall 1: Umrechnen auf η = 0
 
@@ -66,13 +66,13 @@ Anschaulich: Ohne Infektion klingt eine Störung von x und z mit der Rate μ + f
 d_a~ = 0 ,     α~ = r̂ − f₁ − κ~ ,   γ~ = δαγ/(δ~α~) ,   d_y~ = ρ̂ − f₁ − γ~ .
 ```
 
-Alle sind ≥ 0, und δ~, ν~, α~, γ~ sind > 0. In den Einheiten **y~ = (α~/α) y, z~ = (δ/δ~) z** und mit W^I·α/α~ statt W^I sind die Gleichungen der Stadt genau die Gleichungen einer Stadt mit den neuen Raten und demselben Λ. x, a, J und R0 ändern sich nicht.
+Alle sind ≥ 0, und δ~, ν~, α~, γ~ sind > 0. In den Einheiten **y~ = (α~/α) y, z~ = (δ/δ~) z** und mit W^I·α/α~ statt W^I (in Spalte j mit α_j/α~_j der Stadt j, von der die Ansteckung ausgeht) sind die Gleichungen der Stadt genau die Gleichungen einer Stadt mit den neuen Raten und demselben Λ. x, a, J und R0 ändern sich nicht.
 
 *Beweis.* *Vorzeichen.* f₁ < min(ν, η) gibt ν~ > 0 und δ~ > δ. Es ist N(−f₁) = δ~(r̂ − f₁)(ρ̂ − f₁) − δκ(ρ̂ − f₁) − δαγ, also α~δ~(ρ̂ − f₁) = N(−f₁) + δαγ > 0 und wegen f₁ < ρ̂ auch α~ > 0. Division gibt d_y~·α~·δ~ = N(−f₁) ≥ 0.
 *Gleichungen.* Die Summen μ + ν, r, ρ und e_z = δ + η + μ ändern sich nicht, und δ~z~ = δz. Also bleiben die Gleichungen für x und a. y~' = α~a − ρy~ ist klar. Für z~ mal δ/δ~: κδ/δ~ = κ~, γy·δ/δ~ = γ~y~ nach Definition von γ~, und νδ/δ~ = ν~, denn D(−f₁) = 0 heißt (ν − f₁)(δ + η − f₁) = δν.
-*R0:* α~·(W^Iα/α~) = αW^I, und x° ist das x des Gleichgewichts ohne Infektion, das dieselben Gleichungen löst. ∎
+*R0:* α~·(W^Iα/α~) = αW^I, und x° ist das x des Gleichgewichts ohne Infektion, das dieselben Gleichungen löst. Im Netz bleibt damit jeder Eintrag der Matrix der nächsten Generation gleich. ∎
 
-Geimpfte Neugeborene (Anteil p) stören nicht: z~ bekommt den Zustrom μpδ/δ~ ≥ 0, das ist wieder ein Modell mit einem neuen Anteil. Danach wird jede Stadt nach [G] mit ihrer Größe Λ~/μ~ gemessen.
+Geimpfte Neugeborene (Anteil p) stören nicht: z~ bekommt den Zustrom μpδ/δ~ ≥ 0, das ist wieder ein Modell mit einem neuen Anteil. Danach wird jede Stadt nach [G] mit ihrer Größe c = Λ~/μ~ gemessen. Erst dabei ändern sich auch x, a und J (Faktor 1/c), und die Matrix der nächsten Generation wird zu einer ähnlichen, R0 bleibt also gleich.
 
 **Die beiden Ungleichungen** werden in den neuen Raten zu (I₁) unverändert, κ(r̂ − ρ̂) ≤ αγ, und **(I₂⁺) κ(δ + η − ρ̂) ≤ αγ**. (α~γ~ = αγδ/δ~, κ~ = κδ/δ~, und r̂ − ρ̂, ê − ρ̂ verschieben sich nicht.) Ist f₁ = l₁, dann ist d_y~ = 0, die neue Stadt hat gar keine Todesfälle und erfüllt (A).
 
@@ -312,3 +312,9 @@ Gelesen, nicht nachgeprüft: `Bakeas/ross-macdonald-global-stability`, `main.tex
 - **Befund 4:** Begründung in Abschnitt 5 ergänzt.
 - **Befund 5:** 7b, die Welle ist instabil (Gleitkomma). `multiplier.py` ist neu.
 - **Zwei Nachträge der Prüfsitzung:** Die drei Fälle überschneiden sich (Abschnitt 1, Zusatz in 7c mit zwei neuen Zahlenbeispielen), und in der Tabelle in Abschnitt 1 stand (M) in Zeile 2 nicht.
+
+## 12. Änderungen nach dem zweiten Gegenlesen
+
+25.12.2026, nach `pruefungen/gegenlesen-antigravity-umrechnung.md` (Pull Request 250, ein anderes KI-Modell, nur Abschnitt 1 bis 3). Es fand keinen Fehler im Ergebnis, aber kleine Lücken im Text. Nachgerechnet, alle berechtigt, in Abschnitt 2 und 3 ergänzt: die zweite Form von (M) gilt nur für γ > 0, q < d_y fehlte, gemeint ist die Spalte von W^I, und x, a, J bleiben nur bis zum Messen in der neuen Größe gleich.
+
+**Lean:** Der Teil unter η ≤ d_a und η ≤ d_y ist inzwischen in Lean ausgeführt (`../todesfaelle-lockern-lean/BEWEIS.md`), unabhängig geprüft ist er noch nicht. Dort ist die Umrechnung etwas anders verteilt und gilt auch für γ = 0.
