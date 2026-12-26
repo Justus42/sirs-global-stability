@@ -1,0 +1,12 @@
+arXiv 2109.05605, model (2.1), checked with Python fractions only (no code of the author of PR 319).
+Conjecture there (section 4): given beta_0 <= ... <= beta_n the endemic equilibrium is stable for every delta > 0 and every n.
+The right-hand side of (2.1) is typed from the paper, the Jacobian is obtained by exact differences (the system is quadratic),
+the characteristic polynomial by Faddeev-LeVerrier, the number of zeros in Re z > 0 by the Routh table.
+n=2 delta=1/8 F=1/128: beta_n=28.8164, R0=1.1078, I=2.711e-04; coefficients all > 0: True; zeros in Re z > 0: 0
+n=3 delta=3/16 F=1/128: beta_n=28.8584, R0=1.1094, I=2.707e-04; coefficients all > 0: True; zeros in Re z > 0: 0
+n=4 delta=1/2 F=1/64: beta_n=29.0733, R0=1.1176, I=5.374e-04; coefficients all > 0: True; zeros in Re z > 0: 2
+n=5 delta=5/4 F=1/16: beta_n=32.3729, R0=1.2445, I=1.931e-03; coefficients all > 0: True; zeros in Re z > 0: 2
+n=6 delta=3 F=1/4: beta_n=39.0635, R0=1.5017, I=6.400e-03; coefficients all > 0: True; zeros in Re z > 0: 2
+n=7 delta=7/2 F=1/4: beta_n=39.0675, R0=1.5018, I=6.399e-03; coefficients all > 0: True; zeros in Re z > 0: 2
+n=8 delta=4 F=1/4: beta_n=39.0705, R0=1.5019, I=6.399e-03; coefficients all > 0: True; zeros in Re z > 0: 2
+n=4 with strictly increasing beta (floats): leading eigenvalue (0.0036458354456089664+0.6705176648691134j)

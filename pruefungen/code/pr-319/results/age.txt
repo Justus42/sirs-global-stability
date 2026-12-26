@@ -1,0 +1,10 @@
+Age model of PR 319, section 6: own quadrature. b = b0 + b1 a on [0,1], H = a(1-a) c + H0 (1-a), rates lambda = J b, w, v.
+(i) k'(0) by differences against (9), monotonicity of k when b' >= -w b, also with random smooth v.
+(ii) statement C: jump of k' at the birthday against Delta; fast mode against 2 k(0) x = -B + Delta e^{-x a1} cos(theta a1)
+with theta = Omega (as written in SATZ.md) and with theta = Im z (what the derivation gives).
+(i) 200 random cases with b' >= -w b: largest relative error of (9) 9.3e-04, k decreasing in 200, smallest B 0.501
+(ii) B=0.5472 (from k: 0.5472), Delta=3.5607, jump of k' 3.5587, k(0)=1.0000
+    Omega a1/2pi=40.0: Re z +1.0248, Im z - Omega +0.1056; formula with Omega +1.0356, with Im z +1.0349
+    Omega a1/2pi=40.25: Re z +0.4715, Im z - Omega -1.3366; formula with Omega -0.2736, with Im z +0.3297
+    Omega a1/2pi=40.5: Re z -2.2718, Im z - Omega -2.8918; formula with Omega -3.7933, with Im z -2.5498
+    Omega a1/2pi=40.75: Re z +0.2876, Im z - Omega +1.5304; formula with Omega -0.2736, with Im z +0.4502

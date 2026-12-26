@@ -1,0 +1,14 @@
+Theorem E of PR 319, own check. (i) Z = K2^ m^ - K1^ f^ from the definitions by symbolic integration, compared with
+formula (4). (ii) zero with Re z > 0 enclosed with mpmath interval arithmetic: |Phi| > 0 on a small circle and winding 1.
+(iii) all zeros of Phi in a rectangle 0 < Re z < 8, |Im z| < 40 by the argument principle (floating point).
+(i) Z - formula (4) simplifies to 0
+    z = 3 ln 2 + 3 pi i, q = 1: |Phi| = 1.77e-15
+q=0.99 zero near (2.07039292 + 9.42022168j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.90 zero near (1.98388729 + 9.37899048j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.70 zero near (1.75240451 + 9.28789151j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.50 zero near (1.44592094 + 9.20606464j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.30 zero near (1.021937 + 9.16028298j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.20 zero near (0.743535763 + 9.17344511j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.10 zero near (0.404200995 + 9.24219162j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.05 zero near (0.209114165 + 9.31367248j): Phi != 0 on circle radius 0.01 (intervals): True, winding 1, disc in Re z > 0: True; zeros in 0<Re z<8, |Im z|<40: 4
+q=0.01 zero near (0.0425876718 + 9.39867583j): True, winding 1, True; e^Re z at q=0.3: 2.779
