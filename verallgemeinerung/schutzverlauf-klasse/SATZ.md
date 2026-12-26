@@ -38,6 +38,7 @@ Zulässig ist λ̄ genau dann, wenn λ̄ ≤ c·P für ein c (setze λ(t) = 1_{�
 | Beispiel 7 | Exakt gerechnet, jenseits der Grenze: ζ gammaverteilt mit Form 3 (Mittel 3), λ̄(t) = 330 e^{−300t}, R0 = 11/10. Zwei Nullstellen rechts der Achse, etwa 0,00827 ± 3,196i | behauptet, ein Programm |
 
 **Vermutung A** (ganz-oder-gar-nicht). *Für eine Verteilung von ζ mit E ζ < ∞ sind gleichwertig: (a) für jedes zulässige λ̄ und jedes R0 > 1 läuft jeder Start mit Infektion ins Gleichgewicht, (b) Re P̂(iω) = ∫P(t)cos(ωt)dt ≥ 0 für alle ω.*
+**Nachtrag Runde 16:** (b) ⇒ (a) ist in dieser Allgemeinheit falsch, wenn am Anfang auch schon Genesene und noch Geschützte da sein dürfen (behauptet, `../schutzverlauf-ungleichung/SATZ.md`). Das Folgende ist der Stand davor.
 **(b) ⇒ (a)** ist von Hand bewiesen, wenn das Risiko nie steigt (Satz 1). **Offen** sind die Verläufe dazwischen, etwa Gammaverteilungen mit Form k mit 1 < k ≤ 2 (Form ≤ 1: Satz 1, Form > 2: Satz 3) und das gewöhnliche SIRS (ζ Summe zweier Exponentialzeiten), wenn λ̄ nicht unter Satz 2 fällt. Dafür genügt eine einzige Ungleichung über P, siehe 6.
 **(a) ⇒ (b)** ist nur für kleine Störungen gezeigt: Verletzt P (b), ist das Gleichgewicht für ein λ̄ instabil (Satz 3). Dass dann auch ein erlaubter Start nicht einläuft, ist allgemein **offen**. Der naheliegende Weg ist das Verfahren aus [G], Abschnitt 4 und 5.
 
@@ -138,6 +139,8 @@ Nähert sich ω durch Stellen mit Re P̂(iω) < 0 an ω₂, geht also c → ∞,
 ```
 (∗)   ⟨J/S⟩ · exp⟨ln S⟩ ≥ ⟨J⟩   für alle J ≥ 0 mit S = 1 − P∗J > 0, Gleichheit nur für konstantes S .
 ```
+
+**Nachtrag Runde 16:** (∗) gilt nicht für alle P mit Re P̂ ≥ 0 (behauptet, `../schutzverlauf-ungleichung/SATZ.md`). Für kleinere Klassen, etwa konvexe P, bleibt die Frage offen.
 
 **Gilt (∗) für alle P mit Re P̂ ≥ 0, ist die Richtung (b) ⇒ (a) bewiesen**, samt Netz. Die übrigen Schritte brauchen nur Re P̂ ≥ 0. Dabei folgt „J konstant“ aus „S konstant“ so: P∗(J − J_0) = 0 für eine Konstante J_0, und weil P̂ auf der imaginären Achse keine Nullstelle hat, ist J = J_0 (Wiener). Die Richtung (a) ⇒ (b) gibt (∗) nicht. Bekannt ist aus (7) nur ⟨J/S⟩⟨S⟩ ≥ ⟨J⟩. Das ist schwächer, weil exp⟨ln S⟩ ≤ ⟨S⟩.
 

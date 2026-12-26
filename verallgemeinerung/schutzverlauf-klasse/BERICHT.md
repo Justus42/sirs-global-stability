@@ -1,5 +1,7 @@
 # Für welche Schutzverläufe pendelt sich jeder Verlauf ein? Ergebnis der Runde
 
+**Nachtrag Runde 16:** Die fehlende Ungleichung gilt nicht allgemein, und Vermutung A ist in voller Allgemeinheit falsch (behauptet, extreme Beispiele): `../schutzverlauf-ungleichung/BERICHT.md`. Der Rest dieses Berichts ist der Stand davor.
+
 26.12.2026, Claude Opus 5.6 (KI). Eine Runde, kein Lean. **Behauptet, nicht bewiesen im Sinn des Protokolls**: Handbeweise, von je einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`, Gegenbeispiele `../../pruefungen/pr-333.md`), von keinem Mathematiker. Herleitungen: `SATZ.md`. Gescheitertes: `../../versuche/schutzverlauf-klasse.md`.
 
 ## Antwort
