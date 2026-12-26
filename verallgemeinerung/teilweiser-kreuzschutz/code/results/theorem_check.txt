@@ -1,0 +1,6 @@
+P symmetric: True
+V' = -x^T P D x: True
+q - s12 s21 b1X1 b2X2/((w1+b1X1)(w2+b2X2)): 0
+200000 draws: numbers of non-invadable equilibria seen [1]
+coexistence equilibria 28632, of these outside condition (W) 9861, largest scaled real part -0.083
+runs to the coexistence equilibrium [runs, arrived]: {'inside (W)': [150, 150], 'outside (W)': [150, 150]} needed a longer run: 1

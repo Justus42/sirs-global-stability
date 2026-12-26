@@ -1,0 +1,11 @@
+single wide               n=493328 determinant sign change=0 outside mutual invasion=0 unstable=78
+    most unstable: rate 0.000465 l1,l2,a12,a21,g1,g2,w1,w2,w3,R1,R2,inv1,inv2 = [0.01045, 0.0004298, 0.941, 0.07379, 1.0, 7.986, 0.0081, 0.0001111, 0.7038, 6.8126, 4.9102, 1.7877, 4.6313]
+single wide, equal rates  n=500862 determinant sign change=0 outside mutual invasion=0 unstable=8
+    most unstable: rate 0.00019 l1,l2,a12,a21,g1,g2,w1,w2,w3,R1,R2,inv1,inv2 = [0.0002767, 0.0002725, 0.0274, 0.9997, 1.0, 1.0, 0.000216, 0.000216, 0.000216, 2.2817, 3.8913, 2.2809, 1.7653]
+single moderate           n=999562 determinant sign change=0 outside mutual invasion=0 unstable=0
+reset  wide               n=516741 determinant sign change=0 outside mutual invasion=0 unstable=8789
+    most unstable: rate 0.154 l1,l2,a12,a21,g1,g2,w1,w2,w3,R1,R2,inv1,inv2 = [0.1606, 0.102, 0.1142, 0.7342, 1.0, 8.032, 0.001032, 0.8086, 2.941, 12.9866, 5.7365, 9.4161, 1.0459]
+reset  wide, equal rates  n=505281 determinant sign change=0 outside mutual invasion=0 unstable=47
+    most unstable: rate 0.000563 l1,l2,a12,a21,g1,g2,w1,w2,w3,R1,R2,inv1,inv2 = [0.002106, 0.002476, 0.00117, 0.9918, 1.0, 1.0, 0.0003956, 0.0003956, 0.0003956, 6.3305, 12.5106, 6.2804, 1.9886]
+reset  moderate           n=983294 determinant sign change=0 outside mutual invasion=0 unstable=5
+    most unstable: rate 0.000602 l1,l2,a12,a21,g1,g2,w1,w2,w3,R1,R2,inv1,inv2 = [0.002424, 0.001427, 0.2362, 0.9699, 1.0, 1.937, 0.002292, 0.007752, 0.03661, 1.8332, 1.7116, 1.8073, 1.117]

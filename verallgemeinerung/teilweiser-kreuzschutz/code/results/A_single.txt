@@ -1,0 +1,1 @@
+A single {'dies out': 479, 'R2 <= 1': 21}
