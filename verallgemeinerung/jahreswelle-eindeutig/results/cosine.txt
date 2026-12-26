@@ -1,0 +1,8 @@
+eps=1.0: stable up to g/w=12.79, unstable at 12.99 with R0=1.342 T*w=1.686 T0/T=1.77 fine check F=-0.0102
+eps=0.5: stable up to g/w=13.62, unstable at 13.83 with R0=1.254 T*w=2.023 T0/T=1.66 fine check F=-0.0149
+eps=0.3: stable up to g/w=16.69, unstable at 16.95 with R0=1.192 T*w=2.160 T0/T=1.61 fine check F=-0.0005
+eps=0.2: stable up to g/w=21.43, unstable at 21.77 with R0=1.147 T*w=2.206 T0/T=1.59 fine check F=-0.0049
+eps=0.1: stable up to g/w=35.91, unstable at 36.47 with R0=1.089 T*w=2.192 T0/T=1.59 fine check F=-0.0025
+eps=0.05: stable up to g/w=65.05, unstable at 66.08 with R0=1.052 T*w=2.111 T0/T=1.61 fine check F=-0.0001
+eps=0.02: stable up to g/w=153.74, unstable at 156.16 with R0=1.023 T*w=2.020 T0/T=1.63 fine check F=-0.0050
+eps=0.01: stable up to g/w=301.17, unstable at 305.91 with R0=1.012 T*w=1.958 T0/T=1.65 fine check F=-0.0060

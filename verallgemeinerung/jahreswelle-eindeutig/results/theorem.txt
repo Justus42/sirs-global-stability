@@ -1,0 +1,2 @@
+g_k(t)/w_k(t) in 0.2..2: 200 cases, 1 without persistent infection, 199 of the other 199 meet, numerical breakdown 0
+control g/w = 40, one city: 16 of 40 pairs of starts do not meet
