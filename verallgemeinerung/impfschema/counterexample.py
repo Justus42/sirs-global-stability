@@ -13,7 +13,8 @@ Part 1: zero of the linearised system in the limit of short infection, enclosed 
 Part 2: the same linearisation at finite infectious periods (floating point).
 Part 3: the nonlinear system itself in time (counterexample.cpp), started very near the equilibrium (disturbance 1e-10).
 Part 4: ramps instead of jumps, to see how steep the loss has to be.
-Part 5: exactly fixed dates that infection does not move, same susceptibility (floating point).
+Part 5: no boosters at all, same susceptibility and force of infection (floating point; noted by the reviewer).
+Part 6: exactly fixed dates that infection does not move, same susceptibility (floating point).
 Usage: counterexample.py path_to_compiled_counterexample_cpp
 """
 import cmath
@@ -238,7 +239,12 @@ if __name__ == "__main__":
         st = ramp(w)
         z = newton(lambda q: limit_function(q, Floats, st, 10.0, 0.1), z)
         print("  %.2f | %+.5f%+.4fi" % (w, z.real, z.imag))
-    print("\nPart 5. dates exactly every M | zero, 100, 200, 400 grid steps per time unit")
+    free = lambda z: limit_function(z, Floats, r=fmpq(0))
+    X, _ = equilibrium(STEPS, F, fmpq(0), Floats)
+    S = sum(Floats.conv(s) * x for (_, s), x in zip(STEPS, X))
+    z = newton(free, z0)
+    print("\nPart 5. no boosters: R0 %.4f, zero %+.4f%+.4fi" % ((sum(X) / S).real, z.real, z.imag))
+    print("\nPart 6. dates exactly every M | zero, 100, 200, 400 grid steps per time unit")
     for M in (4, 6, 8, 12):
         row = []
         for n in (100, 200, 400):

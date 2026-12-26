@@ -1,6 +1,6 @@
 # Impfschema ohne Wellen: Kriterium, Sätze, Gegenbeispiel, Vermutung
 
-26.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean. Eine andere Sitzung hat die erste Fassung gegengelesen (`pruefungen/pr-319.md`, Pull Request 321): A, D, E und F halten, Teil (b) der Vermutung nicht. Ihre Befunde sind hier eingearbeitet. Zahlen sind Gleitkommarechnung und nur ein Hinweis, außer wo „exakt“ steht.
+26.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Handbeweise, kein Lean. Eine andere Sitzung hat die erste Fassung gegengelesen (`pruefungen/pr-319.md`, Pull Request 321): A, D, E und F halten, Teil (b) der Vermutung nicht. Ihre Befunde sind hier eingearbeitet, die überarbeitete Fassung hat sie nachgelesen (Abschnitt 8 dort). Zahlen sind Gleitkommarechnung und nur ein Hinweis, außer wo „exakt“ steht.
 Kurzfassung in Alltagssprache: `BERICHT.md`. Vorarbeit: `../auffrischung/SATZ.md` (dort Uhrmodell und Gleichung (2)), `../altersstruktur-lange-immunitaet/BEWEIS.md` (dort die Zahl B).
 Keine Empfehlung für echte Impfprogramme.
 
@@ -12,7 +12,7 @@ Keine Empfehlung für echte Impfprogramme.
 - **Folgerung (Preis der Stabilität, nur Schutz ganz oder gar nicht).** Fällt die Verlustrate nicht mit der Zeit, dann gibt es bei gleicher Dosenzahl und kurzer Infektion stabile glatte Schemata, deren Infiziertenzahl beliebig nahe am Minimum liegt. Bei allmählichem Verlust ist das nicht gezeigt, und die Rechnungen in Abschnitt 8 sprechen dagegen.
 - **Satz D (allmählich nachlassender Schutz, dieselbe Uhr).** Ob das Gleichgewicht bei kurzer Infektion stabil ist, entscheidet eine berechenbare Funktion Z: Nullstelle rechts der Achse heißt instabil, keine Nullstelle rechts oder auf der Achse heißt stabil. Liegt eine genau auf der Achse und keine rechts, sagt der Satz nichts.
 - **Satz E (Gegenbeispiel).** Bei allmählich nachlassendem Schutz gibt es glatte Schutzkurven und glatt streuende Abstände, bei denen das Gleichgewicht für **jede** genügend kurze Infektion instabil ist. Für diesen Schutz ist die Aussage von Satz A also falsch.
-- **Satz F (Termine, die eine Infektion nicht verschiebt).** Bei allmählich nachlassendem Schutz, wenigen Infizierten und kurzer Infektion ist das Gleichgewicht stabil, für jede Verteilung der Abstände, **auch für genau feste**. Bewiesen ist das für eine vereinfachte Fassung (die Schutzuhr läuft ab Ansteckung, nicht ab Genesung) und für Termine, die gleichmäßig über die Bevölkerung verteilt sind. Eine Kampagne, bei der alle am selben Tag geimpft werden, ist nicht erfasst. Bei vielen Infizierten ist die Aussage falsch (Abschnitt 7).
+- **Satz F (Termine, die eine Infektion nicht verschiebt).** Bei allmählich nachlassendem Schutz, kleiner Ansteckungsgefahr (jeder steckt sich zwischen zwei Terminen selten an) und kurzer Infektion ist das Gleichgewicht stabil, für jede Verteilung der Abstände, **auch für genau feste**. Bewiesen ist das für eine vereinfachte Fassung (die Schutzuhr läuft ab Ansteckung, nicht ab Genesung) und für Termine, die gleichmäßig über die Bevölkerung verteilt sind. Eine Kampagne, bei der alle am selben Tag geimpft werden, ist nicht erfasst. Bei großer Ansteckungsgefahr ist die Aussage falsch (Abschnitt 7).
 - **Satz B und C (Alter).** Impfung nach Alter ändert die Zahl B nicht. Sinkt die Empfänglichkeit mit dem Alter nicht schneller, als der Schutz schwindet, ist jedes glatt über das Alter verteilte Schema bei kurzer Infektion stabil. Genaue Geburtstage können Wellen auslösen, wenn der Schutz sehr lange hält.
 - **Vermutung** und ihre Grenzen: Abschnitt 7.
 
@@ -57,7 +57,7 @@ Aus z²H = 0 und nach Division durch 1 − v0/z + o(1/|z|) wird mit Ω² = Fγ: 
 Für G ≡ 1 (keine Impfung) folgt derselbe Satz ohne Impfung.
 
 **Folgerung (Preis der Stabilität geht gegen null).** Schutz ganz oder gar nicht, Verlustrate nicht fallend, P glatt wie in Satz A. D sei die Dosenzahl, mit R0S_0 > 1 bei festem Abstand 1/D (Fall (a) von Satz 2 der Vorarbeit). Zu jedem η > 0 gibt es eine glatte Verteilung V0 mit Mittelwert 1 und ein γ_0, sodass für jedes γ > γ_0 gilt: Streckt man V0 mit einem passenden Faktor t, der von γ abhängt, dann gibt es ein stabiles Gleichgewicht mit derselben Dosenzahl D und höchstens (1+η)-mal so vielen Infizierten wie bei festen Abständen.
-*Beweis.* *Wahl von V0.* F_fest sei die Ansteckungsgefahr bei festen Abständen im Grenzfall γ → ∞. S_V(F) aus (4) der Vorarbeit (jede Verteilung passend gestreckt, sodass D Dosen verbraucht werden) hängt stetig ab von V0 (Verteilungskonvergenz), 1/γ und F, bis F = 0 und 1/γ = 0. Nach Schritt 4 dort ist S_fest(F) < 1/R0 für F = F_fest(1+η/2), und S_fest(0) = S_0 > 1/R0. Wähle V0 mit zweimal differenzierbarer Verteilungsfunktion auf [1−δ, 1+δ], δ so klein, dass beide Ungleichungen für V0 und alle großen γ auch gelten, die zweite noch auf einem Stück 0 ≤ F ≤ F₋ mit F₋ > 0. Dann gibt es für große γ ein Gleichgewicht mit F ∈ [F₋, F_fest(1+η/2)]. Die Infiziertenzahl ist F/β, und die Ansteckungsgefahr bei festen Abständen geht für γ → ∞ gegen F_fest. Das gibt den Faktor 1+η.
+*Beweis.* *Wahl von V0.* F_fest sei die Ansteckungsgefahr bei festen Abständen im Grenzfall γ → ∞. S_V(F) aus (4) der Vorarbeit (jede Verteilung passend gestreckt, sodass D Dosen verbraucht werden) hängt stetig ab von V0 (Verteilungskonvergenz), 1/γ und F, bis F = 0 und 1/γ = 0. Nach Schritt 4 dort ist S_fest(F) < 1/R0 für F = F_fest(1+η/2), und S_fest(0) = S_0 > 1/R0. Wähle V0 mit zweimal stetig differenzierbarer Verteilungsfunktion auf [1−δ, 1+δ], δ so klein, dass beide Ungleichungen für V0 und alle großen γ auch gelten, die zweite noch auf einem Stück 0 ≤ F ≤ F₋ mit F₋ > 0. Dann gibt es für große γ ein Gleichgewicht mit F ∈ [F₋, F_fest(1+η/2)]. Die Infiziertenzahl ist F/β, und die Ansteckungsgefahr bei festen Abständen geht für γ → ∞ gegen F_fest. Das gibt den Faktor 1+η.
 *Stabilität.* Satz A gilt für ein festes Schema, hier hängt es über t von γ ab. Nach (4) liegt t für diese F und alle großen γ in einem festen Intervall [t₋, t₊] ⊂ (0, ∞): Für t → 0 geht e → 1 und ℓ → 0, für t → ∞ geht e → 0, während ℓ von null wegbleibt, beides passt nicht zu (4). Alle Abschätzungen im Beweis von Satz A sind auf der kompakten Menge der (F, t) gleichmäßig: Für |z| ≤ R ist |K̂ L[GP]| stetig in (z, F, t) und nirgends null, also ≥ c_R > 0. Für große |z| sind die Reste Laplace-Transformierte zweiter Ableitungen, die in L¹ stetig von (F, t) abhängen, also gilt Riemann-Lebesgue gleichmäßig, und F + m + w0 ≥ F₋ > 0. Ein γ_0 genügt also für alle. ∎
 
 **Faustregel für die nötige Streuung (Überschlag, kein Satz).** Bei Streuung mit charakteristischer Funktion χ um den Mittelwert M ist die Dämpfung ungefähr −(F+m+w0)/2 + ½ΩQ(M)|χ(Ω)|. Stabil also, wenn |χ(Ω)| < (F+m+w0)/(ΩQ(M)). Die nötige Streuung zählt in **eigenen Takten der Epidemie 2π/Ω**, nicht in Impfabständen.
@@ -132,13 +132,13 @@ Bei c = 0 ist das < 0, weil σ nicht konstant ist, und k_0(0) > 0. In (7) kann m
 
 „F klein“ heißt: Jeder Einzelne steckt sich zwischen zwei Terminen selten an, R0 liegt knapp über der Schwelle, ab der die Infektion bleibt.
 
-**Der Vergleich mit Satz E ist scharf:** Dieselbe Schutzkurve, derselbe (fast) feste Abstand, wenige Infizierte, kurze Infektion. Verschiebt die Infektion den Termin, wächst die Welle. Verschiebt sie ihn nicht, klingt sie ab.
+**Der Vergleich mit Satz E ist scharf:** Dieselbe Schutzkurve, derselbe (fast) feste Abstand, kleine Ansteckungsgefahr, kurze Infektion. Verschiebt die Infektion den Termin, wächst die Welle. Verschiebt sie ihn nicht, klingt sie ab.
 
 **Rein zufällige Impfung** mit konstanter Rate erfüllt beides zugleich, dort ist die Uhr gleichgültig. V ist dann unbeschränkt. (7) gilt unverändert, den Schritt „F klein“ habe ich dafür nicht ausgeführt. Für großes F ist die Aussage dort falsch (Abschnitt 7).
 
 ## 6. Alter
 
-Modell der Vorarbeit `../altersstruktur-lange-immunitaet/BEWEIS.md`, Abschnitt 3 (Variante K): Empfänglichkeit b(a), λ = Jb, Ansteckungsbeitrag H(a), Schutzverlust mit Rate w > 0, dazu Impfrate v(a) nach Alter für **alle**, auch Geschützte. s' = −(λ+w+v)s + w, s(0) = 1, ∫Hbs = 1, b und H glatt, Hb = 0 beim Höchstalter ω. Der Schutz ist hier ganz oder gar nicht mit exponentieller Dauer. **Wer noch Geschützte impft, ändert dann nichts am Verlauf und verbraucht nur Dosen.**
+Modell der Vorarbeit `../altersstruktur-lange-immunitaet/BEWEIS.md`, Abschnitt 3 (Variante K): Empfänglichkeit b(a), λ = Jb, Ansteckungsbeitrag H(a), Schutzverlust mit Rate w > 0, dazu Impfrate v(a) nach Alter für **alle**, auch Geschützte. s' = −(λ+w+v)s + w, s(0) = 1, ∫Hbs = 1, b und H glatt, H = 0 beim Höchstalter ω. Der Schutz ist hier ganz oder gar nicht mit exponentieller Dauer. **Wer noch Geschützte impft, ändert dann nichts am Verlauf und verbraucht nur Dosen.**
 
 ```
 k(c) = ∫_0^{ω−c} b(a)s(a) (Hb)(a+c) D(a,a+c) da,     D(a,a') = exp(−∫_a^{a'}(λ+w+v)).
@@ -172,13 +172,13 @@ B = −k'(0) = H(0)b(0)² + ∫Hb(b's + wb) da.                                 
 - **Zeitlauf ohne Linearisierung:** Eine winzige Störung wächst bei 1/300, 1/1000, 1/3000, 1/10 000 mit 0,1035, 0,2925, 0,6996, 0,9118. Die jeweils schnellste berechnete Schwingung hat 0,1035, 0,2926, 0,6996, 0,9108.
 - **Genau feste Termine, dieselbe Kurve (nur Gleitkomma):** Abstand 4: −0,024, Abstand 6: −0,0006, **Abstand 8: +0,008, Abstand 12: +0,016**. Auch das stimmt mit dem Prüfer überein.
 
-**Einordnung.** Geimpft wird hier selten, im Mittel erst lange nachdem der Schutz verloren ist, und der Ansteckungsdruck ist hoch. Die Welle kommt vor allem vom steilen Schutzverlust, die seltene Impfung verhindert sie nur nicht. Satz F ist nicht betroffen, er setzt wenige Infizierte voraus.
+**Einordnung.** Geimpft wird hier selten, im Mittel erst lange nachdem der Schutz verloren ist, und der Ansteckungsdruck ist hoch. Die Welle kommt vom steilen Schutzverlust, die seltene Impfung verhindert sie nur nicht: Ganz ohne Impfung liegt die Nullstelle bei 0,0281 + 6,1235i, R0 = 4,84 (Hinweis des Prüfers, nachgerechnet, Gleitkomma). Satz F ist nicht betroffen, er setzt kleines F voraus.
 
 > **Vermutung, was übrig bleibt.** Eine Stadt, konstante Bevölkerung, **Schutz ganz oder gar nicht**, Schutzkurve glatt. Jeder nicht Infizierte wird geimpft, auch Geschützte, und die Termine hängen nicht davon ab, ob man inzwischen infiziert war (beliebige Abstände, auch genau feste). Dann ist das Gleichgewicht mit Infektion bei genügend kurzer Infektion linear stabil, für jedes R0.
 
 Für rein zufällige und für gar keine Impfung folgt sie aus Satz A. Offen ist sie sonst, vor allem für genau feste Termine.
 
-**Allmählicher Verlust:** Eine Vermutung stelle ich dafür nicht mehr auf. Bewiesen (behauptet) ist Satz F für wenige Infizierte. Für **häufige** feste Termine gibt es nur die Rechnung in der Tabelle. Bei beliebigen Verteilungen der Abstände fand der Prüfer bei sehr hohem F (93 bis 140) drei Treffer in Gleitkommarechnung, nicht streng nachgeprüft.
+**Allmählicher Verlust:** Eine Vermutung stelle ich dafür nicht mehr auf. Bewiesen (behauptet) ist Satz F für kleine Ansteckungsgefahr. Für **häufige** feste Termine gibt es nur die Rechnung in der Tabelle. Bei beliebigen Verteilungen der Abstände fand der Prüfer bei sehr hohem F (93 bis 140) drei Treffer in Gleitkommarechnung, nicht streng nachgeprüft.
 
 **Kleinster beweisbarer Teilsatz:** Satz F, F = 0 und kleine F. Kern ist die eine Zeile (7). Er verlangt nichts über die Verteilung der Abstände. Für eine spätere Formalisierung ist er der beste Kandidat, zusammen mit Hilfssatz 0.
 

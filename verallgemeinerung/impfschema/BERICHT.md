@@ -9,8 +9,8 @@ Fassung nach der Gegenlese (`../../pruefungen/pr-319.md`, Pull Request 321). Bew
 **Im Modell ist ein wichtiger Auslöser für Wellen, dass eine Infektion den nächsten Impftermin verschiebt. Feste Termine beseitigen diesen Auslöser, garantieren aber keine Ruhe.**
 
 - Zählt der Abstand ab der letzten Impfung **oder Infektion**, geraten die Impfuhren vieler Menschen in den Gleichtakt. Dann kann es Wellen geben, auch bei etwas streuenden Abständen.
-- Bleibt der Termin, wo er war, ist das Gleichgewicht bei wenigen Infizierten und kurzer Infektion stabil, auch bei genau festen Abständen. Dafür gibt es einen Handbeweis, für ein leicht vereinfachtes Modell und für Termine, die gleichmäßig über die Bevölkerung verteilt sind. Eine Kampagne, bei der alle am selben Tag geimpft werden, ist nicht erfasst.
-- **Bei vielen Ansteckungen und seltener Impfung kann es trotzdem Wellen geben.** Das hat der Prüfer an einem Beispiel mit R0 = 4,85 gezeigt, ich habe es mit einem eigenen Programm bestätigt. Meine Vermutung, feste Termine seien bis R0 = 10 immer ruhig, ist damit widerlegt.
+- Bleibt der Termin, wo er war, ist das Gleichgewicht bei kleiner Ansteckungsgefahr und kurzer Infektion stabil, auch bei genau festen Abständen. Kleine Ansteckungsgefahr heißt: Jeder steckt sich zwischen zwei Terminen nur selten an. Dafür gibt es einen Handbeweis, für ein leicht vereinfachtes Modell und für Termine, die gleichmäßig über die Bevölkerung verteilt sind. Eine Kampagne, bei der alle am selben Tag geimpft werden, ist nicht erfasst.
+- **Bei großer Ansteckungsgefahr und seltener Impfung kann es trotzdem Wellen geben.** Das hat der Prüfer an einem Beispiel mit R0 = 4,85 gezeigt, ich habe es mit einem eigenen Programm bestätigt. Meine Vermutung, feste Termine seien bis R0 = 10 immer ruhig, ist damit widerlegt.
 - Der Preis fester Termine: Auch frisch Genesene bekommen eine Dosis. In 10 von 12 gerechneten Fällen gab es deshalb bei gleicher Dosenzahl mehr Infizierte als beim besten stabilen Schema mit verschobenen Terminen (8 bis 175 %).
 
 ![Drei Schemata im Vergleich](results/wellen.png)
@@ -25,7 +25,7 @@ Fassung nach der Gegenlese (`../../pruefungen/pr-319.md`, Pull Request 321). Bew
 | **Behauptet** (Handbeweis, einmal gegengelesen, nicht in Lean) | **A.** Schützt eine Impfung ganz oder gar nicht, genügt bei kurzer Infektion jede noch so kleine glatte Streuung der Abstände. |
 | | **Preis.** In diesem Fall kostet Stabilität bei kurzer Infektion beliebig wenig: gleiche Dosenzahl, fast keine zusätzlichen Infizierten. Voraussetzung: Lange Geschützte verlieren den Schutz mindestens so leicht wie frisch Geschützte. |
 | | **E.** Lässt der Schutz allmählich nach, stimmt A nicht mehr. Es gibt Beispiele, die bei jeder genügend kurzen Infektion instabil sind. |
-| | **F.** Verschiebt die Infektion den Termin nicht, ist es bei wenigen Infizierten und kurzer Infektion stabil, auch bei genau festen Abständen. Gilt für das vereinfachte Modell und gleichmäßig verteilte Termine. |
+| | **F.** Verschiebt die Infektion den Termin nicht, ist es bei kleiner Ansteckungsgefahr und kurzer Infektion stabil, auch bei genau festen Abständen. Gilt für das vereinfachte Modell und gleichmäßig verteilte Termine. |
 | | **B.** Impfung nach Alter ändert die Formel für die Zahl B nicht. |
 | **Gerechnet** | Vergleich der Schemata, Suche nach Gegenbeispielen, Zeitsimulation. Das Gegenbeispiel zu meiner zweiten Vermutung: zwei unabhängige Programme, beide mit strenger Fehlerkontrolle im Grenzfall sehr kurzer Infektion. |
 | **Vermutet** | Der Kasten unten. |
@@ -61,11 +61,11 @@ Zum Alter: Bei Schutz von 10 oder 30 Jahren fand die Rechnung keine Wellen durch
 
 Lässt der Schutz **allmählich** nach, stelle ich keine Vermutung mehr auf. Für häufige Termine fand meine Rechnung keine Wellen, das ist nur ein Hinweis.
 
-**Kleinster beweisbarer Teil:** Satz F, also allmählicher Verlust bei wenigen Infizierten. Der Kern ist eine Zeile: Wessen letzte Impfung länger her ist, der ist auch später mindestens so empfänglich.
+**Kleinster beweisbarer Teil:** Satz F, also allmählicher Verlust bei kleiner Ansteckungsgefahr. Der Kern ist eine Zeile: Wessen letzte Impfung länger her ist, der ist auch später mindestens so empfänglich.
 
 **Versuche, sie zu widerlegen:**
 1. Erste Fassung („etwas Streuung genügt immer“): **widerlegt** durch Beispiel E.
-2. Zweite Fassung („feste Termine genügen, bei allmählichem Verlust bis R0 = 10“): **widerlegt** vom Prüfer. Im Beispiel sinkt der Schutz in zwei steilen Schritten, geimpft wird selten, im Mittel erst nach dem Fünffachen der Zeit bis zum vollen Verlust, und der Ansteckungsdruck ist hoch. Ich habe es nur aus den genannten Zahlen neu programmiert und komme auf dieselbe wachsende Welle. Meine eigene Suche hatte diesen Bereich nicht abgedeckt.
+2. Zweite Fassung („feste Termine genügen, bei allmählichem Verlust bis R0 = 10“): **widerlegt** vom Prüfer. Im Beispiel sinkt der Schutz in zwei steilen Schritten, geimpft wird selten, im Mittel erst nach dem Fünffachen der Zeit bis zum vollen Verlust, und der Ansteckungsdruck ist hoch. Ich habe es nur aus den genannten Zahlen neu programmiert und komme auf dieselbe wachsende Welle. Meine eigene Suche hatte diesen Bereich nicht abgedeckt. Dieselbe Schutzkurve macht auch ganz ohne Impfung Wellen, die Ursache ist also der Schutzverlust und nicht die Impfung.
 3. Die Fassung im Kasten hat etwa 5800 gezielte Rechnungen von mir und etwa 5200 vom Prüfer überstanden. Das ist ein Hinweis, kein Beweis.
 
 ## Grenzen

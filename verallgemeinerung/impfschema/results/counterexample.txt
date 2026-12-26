@@ -13,7 +13,8 @@ Part 1: zero of the linearised system in the limit of short infection, enclosed 
 Part 2: the same linearisation at finite infectious periods (floating point).
 Part 3: the nonlinear system itself in time (counterexample.cpp), started very near the equilibrium (disturbance 1e-10).
 Part 4: ramps instead of jumps, to see how steep the loss has to be.
-Part 5: exactly fixed dates that infection does not move, same susceptibility (floating point).
+Part 5: no boosters at all, same susceptibility and force of infection (floating point; noted by the reviewer).
+Part 6: exactly fixed dates that infection does not move, same susceptibility (floating point).
 
 Part 1. R0 in the limit of short infection: 4.854486
   zeros with largest real part, 0.3 < Im z < 60: 0.0158973+6.1255629i, -0.0107788+12.2111842i, -0.0378417+56.7427284i, -0.0773198+18.2870664i
@@ -38,7 +39,9 @@ Part 4. width of the two rises | zero followed from the jump case (limit of shor
   0.30 | -0.08013+6.2733i
   0.40 | -0.14812+6.3781i
 
-Part 5. dates exactly every M | zero, 100, 200, 400 grid steps per time unit
+Part 5. no boosters: R0 4.8387, zero +0.0281+6.1235i
+
+Part 6. dates exactly every M | zero, 100, 200, 400 grid steps per time unit
    4 | -0.0247+6.1291i   -0.0240+6.1287i   -0.0239+6.1286i
    6 | -0.0014+6.1275i   -0.0008+6.1271i   -0.0006+6.1270i
    8 | +0.0075+6.1265i   +0.0081+6.1262i   +0.0083+6.1261i
