@@ -1,0 +1,15 @@
+60 optimisations per law
+law                                        min Psi    min Psi/(ln<S>-<ln S>)
+SIRS 1:1.001                              3.96e-07                    0.8540
+SIRS 1:5                                  8.79e-08                    0.8463
+SIRS 1:40                                 3.91e-07                    0.9625
+SIRS 1:1000                               8.27e-07                    0.9692
+gamma 1.05                                8.04e-07                    1.0000
+gamma 1.5                                 2.87e-07                    0.8982
+gamma 1.9                                 6.69e-08                    0.8449
+gamma 2                                   7.71e-08                    0.8392
+two classes, c=0.9 (C holds)              1.73e-07                    0.8670
+two classes, c=5.5 (C fails, open)        6.67e-07                    0.8645
+CONTROL gamma 2.1                         5.41e-07                    0.8426
+CONTROL gamma 2.5                        -2.98e-05                 -307.8427
+CONTROL gamma 4                          -4.51e-03                -2246.0857

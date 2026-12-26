@@ -1,0 +1,4 @@
+   smallest F at the end 8.69e-03
+condition (C)      networks 60  still oscillating at the end   0   amplitude above 1e-3 but clearly falling   0   largest end amplitude 4.33e-04
+   smallest F at the end 2.60e-05
+control, shape 20  networks 60  still oscillating at the end  11   amplitude above 1e-3 but clearly falling   0   largest end amplitude 5.13e+00

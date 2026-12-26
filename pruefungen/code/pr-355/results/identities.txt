@@ -1,0 +1,7 @@
+S^2 h' = (S-rho)(S+1): True
+(S-x)^2 dG/dx = -h(S): True
+identity (4): True
+2u (ln A)': True
+SIRS: True
+two protection classes: True
+Lemma 1, largest normalised C(p,s) found (must be < 0): -4.982e-04
