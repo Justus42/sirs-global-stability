@@ -1,0 +1,9 @@
+1. min|q| on the boundary 0.0694, L*h 0.00055 (must be smaller)
+   zeros in [0,1] x [-1,1]: 2.000000
+   imaginary axis needs y^2 = 21/121 and sin(10y) = -y: sin(10y) = -0.8544, -y = -0.4166
+2. iteration rest 9.3e-12. Value of a person with remaining duration w, compared with a susceptible one:
+   w = 0.0: formula 0.38518   finite difference 0.38518
+   w = 0.5: formula 0.29690   finite difference 0.29690
+   w = 2.0: formula -0.22107   finite difference -0.22107
+   w = 5.0: formula -1.31172   finite difference -1.31172
+   w = 9.0: formula 5.85308   finite difference 5.85309
