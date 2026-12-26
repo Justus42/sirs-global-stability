@@ -1,0 +1,5 @@
+1. substitution, 1200 exact random cases: True
+2. ratio criterion, hits: n = 2: 0   n = 3: 0   n = 4: 9718 ['+--+', '-++-']
+3. 500 random models with three groups, largest number of equilibria found: 1   models with one: 351
+   positive control, 100 random models around Example 1, with three equilibria: 18
+ALL CHECKS PASSED

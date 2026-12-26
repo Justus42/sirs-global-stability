@@ -1,0 +1,8 @@
+degree of the final polynomial: 6
+root p = I_2 = 0.0000072655   q = I_4 = -0.0018103942   infection equilibrium: False
+root p = I_2 = 0.0000823707   q = I_4 = +0.0006624656   infection equilibrium: True
+root p = I_2 = 0.0003179980   q = I_4 = +0.0004693566   infection equilibrium: True
+root p = I_2 = 0.0019067031   q = I_4 = +0.0000002755   infection equilibrium: True
+root p = I_2 = 0.0037481442   q = I_4 = -0.0002085005   infection equilibrium: False
+equilibria with infection, exact count: 3
+ALL CHECKS PASSED
