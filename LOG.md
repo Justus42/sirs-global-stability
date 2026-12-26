@@ -287,3 +287,12 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6, Verfasser und Prüfer high. Die dritte Sitzung (337) lief auch auf high, sie ist dieselbe wie der Prüfer von 329.
 - **Eingriffe von Justus, 2:** Ja zum Mergen von 324 und 327; Auftrag zu Runde 15. Darin standen ein Hinweis des Begleitchats (KI) auf die widersprüchlichen Voraussetzungen und Beispiel A mit einer Gleitkommarechnung, beides hat sich bestätigt. Zusammen sind es 81.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 46. **Verweigert:** Die Plattform hielt den Merge-Schritt für 324 und 327 (Runde 14) zweimal an, das zweite Mal, obwohl der Koordinator Nachrichten von Justus vorgelegt hatte. Der Merge-Thread fragte Justus mit einer Karte, er stimmte zu, und der Schritt ging durch.
+
+## 26.12.2026, Nachtrag zu Runde 15 (Gripenberg 1981, Texte zu Eintrag 3)
+
+- **Gripenberg 1981 gelesen** (339, `pr-339` aus 341, `pr-339-folgerungen` aus 342). Damit ist „ungelesen“ im Eintrag zu Runde 15 überholt. Unser Satz 1 steht dort nicht. Für eine Bevölkerung überschneiden sich die Arbeiten bei Satz 1, 2 und 5. Neuheit weiter unbelegt, Gripenberg 1980 ist ungelesen und betrifft die Dauerwelle in Beispiel A.
+- **Vom Prüfer gefundene Fehler:** In 339 war ein Satz im Medizinteil wörtlich genommen falsch, es fehlte „gleichbleibend ansteckend“. Eine einfachere und stärkere Folgerung schlug der Prüfer selbst vor, deshalb las sie eine dritte Sitzung (342). In 328 stand zu viel über den Umfang der fremden Gegenlese. Alles berichtigt und nachgelesen.
+- **Eintrag 3** (328, `pr-328` aus 340): Fremde Gegenlese durch Gemini 4 Helium (high) über Antigravity, ohne Lean-Lauf, Beweise nur in Teilen (`gegenlesen-antigravity-eintrag-alter`). Kein Fehler in den sieben Sätzen, kleine Textpunkte eingearbeitet, am Abstract eine Stelle geändert. Kein Lean geändert, nicht eingereicht. Kandidat ist der Commit 98e6970.
+- **Aufträge:** Opus 5.6. Verfasser von 339 und alle Prüfer (340, 341, 342) high, die dritte Sitzung (342) ist dieselbe wie der Prüfer von 333. Für den Verfasser von 328 ist die Stufe nicht belegt.
+- **Eingriffe von Justus, 2:** Gegenlese durch Antigravity veranlasst und Titel und Abstract mit einer Änderung freigegeben, nicht die Einreichung; PDF von Gripenberg 1981 beschafft. Zusammen sind es 83. Kein eigener Beweisschritt von ihm.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 46. **Verweigert:** nichts.
