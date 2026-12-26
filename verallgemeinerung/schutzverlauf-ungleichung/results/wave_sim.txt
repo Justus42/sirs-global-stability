@@ -1,0 +1,28 @@
+R Aw w sigma N periods shift floor = 12 1e6 .1 .02 400 1200 .0446 1e-6
+  period   200  infections 1.0000  max/mean   47.50  min/mean 1.30e-75
+  period   400  infections 1.0000  max/mean   47.31  min/mean 5.95e-74
+  period   600  infections 1.0000  max/mean   47.19  min/mean 4.79e-73
+  period   800  infections 1.0000  max/mean   47.18  min/mean 1.92e-72
+  period  1000  infections 1.0000  max/mean   47.15  min/mean 5.32e-72
+  period  1200  infections 1.0000  max/mean   47.12  min/mean 1.29e-71
+R Aw w sigma N periods shift floor = 4 1 .1 .02 400 1200 .0333 1e-6
+  period   200  infections 1.0000  max/mean    8.02  min/mean 9.00e-02
+  period   400  infections 1.0000  max/mean    7.47  min/mean 9.68e-02
+  period   600  infections 1.0000  max/mean    7.16  min/mean 1.02e-01
+  period   800  infections 1.0000  max/mean    6.95  min/mean 1.05e-01
+  period  1000  infections 1.0000  max/mean    6.79  min/mean 1.09e-01
+  period  1200  infections 1.0000  max/mean    6.66  min/mean 1.11e-01
+R Aw w sigma N periods shift floor = 4 1e4 .1 .02 400 1200 .0333 1e-6
+  period   200  infections 1.0000  max/mean   30.32  min/mean 3.51e-36
+  period   400  infections 1.0000  max/mean   30.36  min/mean 3.12e-36
+  period   600  infections 1.0000  max/mean   30.36  min/mean 3.11e-36
+  period   800  infections 1.0000  max/mean   30.36  min/mean 3.12e-36
+  period  1000  infections 1.0000  max/mean   30.36  min/mean 3.12e-36
+  period  1200  infections 1.0000  max/mean   30.36  min/mean 3.12e-36
+R Aw w sigma N periods shift floor = 4 1e6 .1 .02 400 1200 .0333 1e-6
+  period   200  infections 1.0000  max/mean   30.32  min/mean 3.21e-36
+  period   400  infections 1.0000  max/mean   30.36  min/mean 2.84e-36
+  period   600  infections 1.0000  max/mean   30.36  min/mean 2.83e-36
+  period   800  infections 1.0000  max/mean   30.36  min/mean 2.83e-36
+  period  1000  infections 1.0000  max/mean   30.36  min/mean 2.83e-36
+  period  1200  infections 1.0000  max/mean   30.36  min/mean 2.83e-36
