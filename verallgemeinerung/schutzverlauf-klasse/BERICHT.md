@@ -6,7 +6,7 @@
 
 - **Die Vermutung von Forien, Pang, Pardoux und Zotsa-Ngoufack stimmt nicht für alle Schutzverläufe.** Dafür gibt es drei Gegenbeispiele mit Starts, die ihre Arbeit erlaubt (`../forien-gegenbeispiel/`).
 - **Sie stimmt, wenn der Schutz auf einen Schlag endet und das Risiko dafür gleich nach der Ansteckung am höchsten ist und danach nie steigt.** Dann ist egal, wie die Ansteckungskraft verläuft und wie groß R0 > 1 ist. Es gilt auch für Netze von Städten, wenn die Infektion von jeder Stadt jede andere erreichen kann, auch auf Umwegen.
-- **Diese Klasse ist eng.** Schon in der ansteckenden Zeit müsste das Risiko, wieder empfänglich zu werden, am größten sein. Das ist im Kern ein Modell ohne eigene Schutzphase. Das gewöhnliche SIRS-Modell (erst ansteckend, dann geschützt) gehört **nicht** dazu. Dafür gibt es nur einen zweiten Satz mit einer Bedingung an die Ansteckungskraft.
+- **Diese Klasse ist eng.** Schon in der ansteckenden Zeit müsste das Risiko, wieder empfänglich zu werden, am größten sein. Das ist im Kern ein Modell ohne eigene Schutzphase. Das gewöhnliche SIRS-Modell (erst ansteckend, dann geschützt) gehört **nicht** dazu. Bei rein zufälliger (exponentieller) Schutzdauer hilft dort ein zweiter Satz mit einer Bedingung an die Ansteckungskraft. Bei fester Schutzdauer ist es selbst ein Gegenbeispiel (D unten).
 
 Für den Fall „ganz geschützt oder gar nicht“ habe ich außerdem eine genaue Vermutung, wo die Grenze liegt. Für kleine Störungen ist sie von Hand bewiesen, für beliebige Starts ist sie in beiden Richtungen offen.
 
@@ -19,7 +19,7 @@ Gerechnet wird immer **ab der Ansteckung**, die ansteckende Zeit zählt also zum
 | Schutzverlauf | Pendelt sich jeder Verlauf ein? | Stand |
 |---|---|---|
 | Schutz endet auf einen Schlag, **Risiko dafür steigt nie** | Ja, bei jeder Ansteckungskraft, jedem R0 > 1, jedem zusammenhängenden Netz | Handbeweis (Satz 1) |
-| Erst zufällig lange ansteckend (exponentiell), dann Schutz mit nie steigendem Risiko oder mit zwei Schutzzuständen. Enthält das gewöhnliche SIRS-Modell | Ja in jedem zusammenhängenden Netz, wenn die mittlere Ansteckungskraft nicht schneller nachlässt, als die Menschen genesen | Handbeweis (Satz 2), folgt aus unseren Schutzkurven-Sätzen |
+| Erst zufällig lange ansteckend (exponentiell), dann Schutz mit nie steigendem Risiko oder mit zwei Schutzzuständen. Enthält das gewöhnliche SIRS-Modell mit zufälliger, exponentiell verteilter Schutzdauer | Ja in jedem zusammenhängenden Netz, wenn die mittlere Ansteckungskraft nicht schneller nachlässt, als die Menschen genesen | Handbeweis (Satz 2), folgt aus unseren Schutzkurven-Sätzen |
 | Schutz endet auf einen Schlag, Verlust **genügend zufällig verteilt** (Bedingung unten) | Kleine Störungen klingen immer ab. Jeder Start: vermutet, gezeigt nur für eine Bevölkerung mit exponentiell fallender Ansteckungskraft | Handbeweis (Satz 4, 5), Rest **offen** |
 | Schutz endet auf einen Schlag, Bedingung verletzt | **Vermutlich nicht:** Bei passender Ansteckungskraft und passendem R0 ist das Gleichgewicht instabil. Dass dann ein erlaubter Start nicht einpendelt, ist allgemein offen, für die Beispiele C und D unten gezeigt | Handbeweis für die Instabilität (Satz 3, nur in K2) |
 | Schutz lässt bei jedem **allmählich** nach, am Anfang am schnellsten | Vermutlich ja | nur gerechnet |
