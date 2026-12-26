@@ -1,0 +1,5 @@
+g/w 2.0 gain-1 -5.558e-04 (2, 25, array([2.45325302e+01, 2.45325302e+01, 5.55836913e-04])) largest multiplier over one period, 100 cities, T=15/w: 0.945918
+g/w 3.0 gain-1 1.045e-04 (2, 19, array([1.09836194e+00, 2.45325302e+01, 2.49511100e-04])) largest multiplier over one period, 100 cities, T=15/w: 1.010362
+g/w 4.0 gain-1 1.136e-03 (2, 12, array([1.06534556e+00, 2.45325302e+01, 9.75056576e-04])) largest multiplier over one period, 100 cities, T=15/w: 1.113727
+g/w 6.0 gain-1 4.681e-03 (1, 7, array([1.05209408e+00, 2.45325302e+01, 2.51054188e-03])) largest multiplier over one period, 100 cities, T=15/w: 1.526232
+g/w 10.0 gain-1 1.007e-02 (1, 4, array([1.03912218e+00, 2.45325302e+01, 3.77810107e-03])) largest multiplier over one period, 100 cities, T=15/w: 2.437828

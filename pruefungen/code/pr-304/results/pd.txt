@@ -1,0 +1,8 @@
+eps=0.01: 2-year rhythm from c=303.5, eps*c=3.04 at R0=1.013
+eps=0.02: 2-year rhythm from c=155.4, eps*c=3.11 at R0=1.026
+eps=0.05: 2-year rhythm from c=66.2, eps*c=3.31 at R0=1.047
+eps=0.1: 2-year rhythm from c=36.5, eps*c=3.65 at R0=1.081
+eps=0.2: 2-year rhythm from c=21.7, eps*c=4.34 at R0=1.134
+eps=0.3: 2-year rhythm from c=17.0, eps*c=5.10 at R0=1.212
+eps=0.5: 2-year rhythm from c=13.7, eps*c=6.83 at R0=1.279
+eps=1.0: 2-year rhythm from c=12.9, eps*c=12.92 at R0=1.379

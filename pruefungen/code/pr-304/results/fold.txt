@@ -1,0 +1,8 @@
+eps=0.0003: second annual wave from c=3830, eps*c=1.15 at R0=1.226, T/T0=1.039
+eps=0.001: second annual wave from c=1512, eps*c=1.51 at R0=1.226, T/T0=1.064
+eps=0.003: second annual wave from c=657, eps*c=1.97 at R0=1.266, T/T0=1.097
+eps=0.005: second annual wave from c=451, eps*c=2.26 at R0=1.266, T/T0=1.122
+eps=0.01: second annual wave from c=274, eps*c=2.74 at R0=1.266, T/T0=1.167
+eps=0.012: second annual wave from c=241, eps*c=2.89 at R0=1.266, T/T0=1.182
+eps=0.015: second annual wave from c=207, eps*c=3.10 at R0=1.313, T/T0=1.191
+eps=0.02: second annual wave from c=170, eps*c=3.40 at R0=1.313, T/T0=1.219
