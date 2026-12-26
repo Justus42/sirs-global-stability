@@ -1,0 +1,4 @@
+z = (0.3+0.7j)   |difference| = 6.2e-17
+z = 1.5j   |difference| = 7.9e-16
+z = (0.02746+0.30074j)   |difference| = 5.6e-16
+z = (2-2j)   |difference| = 1.1e-16

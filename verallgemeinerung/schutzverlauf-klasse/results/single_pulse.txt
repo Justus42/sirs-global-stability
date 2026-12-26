@@ -1,0 +1,5 @@
+1-exp(-a)        smallest Psi  0.00021 at L=0.0498 theta=0.0498
+min(a,1)         smallest Psi  0.00010 at L=1 theta=0.0498
+1-exp(-a^1.5)    smallest Psi  0.00002 at L=0.0498 theta=0.0498
+1-(1+a)exp(-a)   smallest Psi -0.07042 at L=0.301 theta=90
+1-exp(-a^2)      smallest Psi -0.11275 at L=0.247 theta=64.5

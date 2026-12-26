@@ -1,0 +1,1 @@
+value of a new infection at the root: (0.9999999999999181-2.6018076582090544e-13j) (must be 1)
