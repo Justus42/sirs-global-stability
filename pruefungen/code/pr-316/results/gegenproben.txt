@@ -1,0 +1,16 @@
+lifespan-prescribed: SharpStatement ok; SharpMain FAILS: SharpMain.lean:82:73: error: Application type mismatch: The argument
+immunity-never-lost: SharpStatement ok; SharpMain FAILS: SharpMain.lean:29:56: error: Application type mismatch: The argument
+R0-above-2: SharpStatement ok; SharpMain FAILS: SharpMain.lean:83:21: error: Application type mismatch: The argument
+gap: SharpCohort ok; SharpRates ok; SharpMain ok;
+third-step-without-2w: SharpCohort FAILS: SharpCohort.lean:301:33: error: linarith failed to find a contradiction
+unchanged: SharpStatement ok; SharpCohort ok; SharpBalance ok; SharpRates ok; SharpMain ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.stage_two depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.exists_stages depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.sharp depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.threshold depends on sorryAx
+threshold-3: SharpStatement ok; SharpMain FAILS: SharpMain.lean:114:90: error: Application type mismatch: The argument
+unchanged: audit exit 0
+threshold-below-2: SharpStatement ok; SharpMain FAILS: SharpMain.lean:114:87: error: Application type mismatch: The argument
+factor-2-itself: SharpStatement ok; SharpMain FAILS: SharpMain.lean:29:53: error: Application type mismatch: The argument
+births-too-few: SharpRates FAILS: SharpRates.lean:285:8: error: Application type mismatch: The argument

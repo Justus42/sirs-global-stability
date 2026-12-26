@@ -1,0 +1,6 @@
+'SIRS.AgeStructure.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer316.plain_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer316.plain_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+sharp : SharpTheorem
+threshold : ThresholdTheorem

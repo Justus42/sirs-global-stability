@@ -1,0 +1,10 @@
+c = 4.0  largest i(2J)/i(J) - 2 found: 0.00053444  at T = 5.05
+    q f(1) - 1 = -0.0001336  q f(2) - 2 = 0.0002672  R0 = 1.041  roots J on the grid from 0.05: ['0.578378753', '1.42953021', '3.965032383']  F>0 near 0: True
+c = 3.0  largest i(2J)/i(J) - 2 found: 3.5352e-5  at T = 9.05
+    q f(1) - 1 = -8.838e-6  q f(2) - 2 = 1.768e-5  R0 = 1.0008  roots J on the grid from 0.05: ['0.3396921482', '1.399897217', '6.65196486']  F>0 near 0: True
+c = 2.5  largest i(2J)/i(J) - 2 found: 2.1588e-8  at T = 17.05
+    q f(1) - 1 = -5.397e-9  q f(2) - 2 = 1.079e-8  R0 = 1.0  roots J on the grid from 0.05: ['0.2719045348', '1.40145235', '9.598062779']  F>0 near 0: True
+c = 2.2  largest i(2J)/i(J) - 2 found: 2.1807e-15  at T = 33.05
+    q f(1) - 1 = -5.452e-16  q f(2) - 2 = 1.09e-15  R0 = 1.0  roots J on the grid from 0.05: ['0.4569711727', '1.461285162', '10.16742257']  F>0 near 0: True
+c = 2.0  largest i(2J)/i(J) - 2 found: -5.1956e-14  at T = 33.05
+c = 1.5  largest i(2J)/i(J) - 2 found: -1.3913e-7  at T = 33.05
