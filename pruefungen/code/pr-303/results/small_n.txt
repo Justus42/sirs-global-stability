@@ -1,0 +1,12 @@
+A  n=1: 1 extreme cases, with a negative coefficient: 0, identically zero: 0
+A  n=2: 4 extreme cases, with a negative coefficient: 0, identically zero: 0
+A  n=3: 27 extreme cases, with a negative coefficient: 0, identically zero: 0
+A  n=4: 256 extreme cases, with a negative coefficient: 5, identically zero: 0
+B  n=2, zero share 0.0: 20000 models, equilibria found: 0: 3127, 1: 16873 | irreducible and above threshold: 16873, of these none found: 0
+B  n=2, zero share 0.4: 14171 models, equilibria found: 0: 3821, 1: 10350 | irreducible and above threshold: 8141, of these none found: 0
+B  n=2, zero share 0.7: 5215 models, equilibria found: 0: 1522, 1: 3693 | irreducible and above threshold: 2422, of these none found: 0
+B  n=3, zero share 0.0: 40000 models, equilibria found: 0: 1524, 1: 38476 | irreducible and above threshold: 38476, of these none found: 0
+B  n=3, zero share 0.4: 32809 models, equilibria found: 0: 4018, 1: 28791 | irreducible and above threshold: 24724, of these none found: 0
+B  n=3, zero share 0.7: 11265 models, equilibria found: 0: 2014, 1: 9251 | irreducible and above threshold: 6207, of these none found: 0
+B  positive control, n=4 around example 1: 2000 models, equilibria found: 0: 1, 1: 1598, 2: 46, 3: 355 | irreducible and above threshold: 2000, of these none found: 1
+B  positive control, n=4 blind: 22886 models, equilibria found: 0: 1995, 1: 20891 | irreducible and above threshold: 16567, of these none found: 0
