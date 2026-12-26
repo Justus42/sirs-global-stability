@@ -1,0 +1,5 @@
+N=12 zeta<=4 periods slack=0: smallest ratio 0.7057 (Psi 0.0028) at s=3, peak 0.42; mass beyond 4 periods 0.000, E zeta 0.73, max |F(x)-x| 0.042
+N=12 zeta<=40 periods slack=0: smallest ratio 0.7047 (Psi 0.0164) at s=1, peak 0.42; mass beyond 4 periods 0.031, E zeta 0.88, max |F(x)-x| 0.050
+N=12 zeta<=40 periods slack=0.05: smallest ratio -2.7704 (Psi -0.0101) at s=3, peak 0.83; mass beyond 4 periods 0.000, E zeta 0.90, max |F(x)-x| 0.059
+N=12 zeta<=300 periods slack=0: smallest ratio 0.7047 (Psi 0.0164) at s=1, peak 0.42; mass beyond 4 periods 0.030, E zeta 0.88, max |F(x)-x| 0.050
+N=20 zeta<=40 periods slack=0: smallest ratio 0.6994 (Psi 0.0163) at s=1, peak 0.50; mass beyond 4 periods 0.030, E zeta 0.88, max |F(x)-x| 0.050

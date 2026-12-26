@@ -1,0 +1,13 @@
+excess = <J ln S> - <J><ln S>, positive = intermediate inequality violated; Psi < 0 = (*) violated
+exp(-t) (control)  Lambda    5  excess -0.3372  Psi +0.695   max |S - (1-P*J)| 1.3e-02
+exp(-t) (control)  Lambda   40  excess -0.5160  Psi +33.243   max |S - (1-P*J)| 1.3e-02
+exp(-t) (control)  Lambda  100  excess -0.8100  Psi +91.743   max |S - (1-P*J)| 1.3e-02
+max(1-t,0)         Lambda    5  excess -0.2476  Psi +0.505   max |S - (1-P*J)| 3.9e-03
+max(1-t,0)         Lambda   40  excess +0.9455  Psi +31.557   max |S - (1-P*J)| 4.0e-03
+max(1-t,0)         Lambda  100  excess +2.9929  Psi +86.557   max |S - (1-P*J)| 4.0e-03
+Gamma 2            Lambda    5  excess -0.1593  Psi +0.609   max |S - (1-P*J)| 9.6e-04
+Gamma 2            Lambda   40  excess -0.0089  Psi +32.451   max |S - (1-P*J)| 9.6e-04
+Gamma 2            Lambda  100  excess +0.2497  Psi +90.951   max |S - (1-P*J)| 9.6e-04
+SIRS 1:1.5         Lambda    5  excess -0.1902  Psi +0.609   max |S - (1-P*J)| 1.1e-03
+SIRS 1:1.5         Lambda   40  excess -0.0169  Psi +32.483   max |S - (1-P*J)| 1.1e-03
+SIRS 1:1.5         Lambda  100  excess +0.2827  Psi +90.983   max |S - (1-P*J)| 1.1e-03

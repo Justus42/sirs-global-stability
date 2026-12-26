@@ -1,0 +1,27 @@
+1. rigorous upper bounds of Psi
+   geometric weights  A=  60: Psi <= -0.011493  negative: True
+   geometric weights  A= 100: Psi <= -0.070161  negative: True
+   geometric weights  A=1000: Psi <= -0.547789  negative: True
+   bounded zeta: n odd <= N, weight 1/n, A = sum 1/n in [A0, A0+0.001], delta = 1/(1+pi A w/4)
+   A0=  60: Psi <= 0.012895  negative: False   N about 10^52
+   A0=  80: Psi <= -0.014351  negative: True   N about 10^69
+   A0= 100: Psi <= -0.038941  negative: True   N about 10^86
+2. whole chain from the definition, A = 5 (no violation expected)
+   total mass 0.9999999999999846
+   E sin(w zeta): max difference sum/closed form 8.9e-16, smallest value 0.0321
+   Psi from S = 1 - P*J: 0.420410, formula (1): 0.420410
+3. sign of E sin(w zeta) on a fine grid, w <= 2/pi
+   A=60 w=0.360: min of w*E sin 1.25e-06
+   A=60 w=0.637: min of w*E sin 1.28e-06
+   A=1000 w=0.200: min of w*E sin 7.82e-08
+4. threshold in A (floating point), delta as in the text / smallest admissible delta
+   A=15: 0.0099 / 0.0058
+   A=20: 0.0075 / 0.0047
+   A=25: 0.0060 / -0.0047
+   A=45: 0.0033 / -0.0816
+   A=50: 0.0029 / -0.0987
+   A=55: -0.0041 / -0.1148
+   A=60: -0.0115 / -0.1300
+5. note in versuche/: density proportional to 1-cos (limit), S ~ s+F, best Psi over s
+   1-cos: variance 0.1467 (1/6 needed for s -> oo), min Psi 9.99e-09 at s=1e+03
+   sin^4: variance 0.1695 (1/6 needed for s -> oo), min Psi -7.62e-03 at s=0.032
