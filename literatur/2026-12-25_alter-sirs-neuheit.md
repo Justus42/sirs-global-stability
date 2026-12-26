@@ -266,7 +266,7 @@ Zum SIRS-Fall, um den es bei uns geht, sagt Tudor über das Gleichgewicht mit In
 **Widerlegt ist die Hälfte zur Stabilität**, in der allgemeinen Fassung und schon bei **drei Gruppen**. Das erste Beispiel stammt vom Prüfer (`pruefungen/pr-282.md`, Befund 5: γ = 100,
 nur Gruppe 3 steckt an, führendes Eigenwertpaar 0,112 ± 27,87i). Ein zweites mit lauter positiven Kontakten und Sterberaten steht in `pruefungen/tudor-1985.md` (0,098 ± 27,87i).
 Status der Instabilität: **geprüft**, je zwei unabhängig geschriebene Programme, exakt oder mit Fehlerschranken (`pruefungen/pr-293.md`, Abschnitt 4). Kein Lean.
-**Widerlegt ist auch die Hälfte zur Eindeutigkeit**, bei **vier Gruppen**: mindestens drei Gleichgewichte, zwei stabil, **geprüft** (`pruefungen/pr-303.md`). Höchstens eines bis drei Gruppen ist **behauptet**.
+**Widerlegt ist auch die Hälfte zur Eindeutigkeit**, bei **vier Gruppen**: mindestens drei Gleichgewichte, zwei stabil, **geprüft** (`pruefungen/pr-303.md`). Höchstens eines bis drei Gruppen ist inzwischen **in Lean bewiesen und geprüft**, ebenso beide Widerlegungen mit neuen Beispielen (`verallgemeinerung/tudor-lean/AUSSAGE.md`, `pruefungen/pr-317.md`, nachgetragen am 26.12.).
 Zhou u. a. 2019 nennen die Frage für Altersgruppen auf S. 28 lohnend. Neuheit ist nicht belegt.
 **Offen bleibt** die Stabilität bei Tudors besonderer Kontaktform aus seinem Abschnitt IV, mit der er Masern rechnet.
 **Dauerwelle:** In beiden instabilen Beispielen gibt es eine stabile periodische Lösung, **geprüft** (`pruefungen/pr-302.md`). Für stetiges Alter zeigen Kuniya 2019 und Kuniya und Inaba 2023 (10.3934/mbe.2023581) schon

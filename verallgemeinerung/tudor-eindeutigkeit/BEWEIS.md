@@ -1,6 +1,7 @@
 # Tudors Vermutung von 1985: Ist das Gleichgewicht mit Infektion eindeutig?
 
-26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Kein Lean.
+26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Kein Lean in diesem Text.
+**Nachgetragen am 26.12.2026** (Logbuch-Thread): Satz 1 (bis drei Gruppen höchstens eines) ist inzwischen in Lean bewiesen und geprüft (`at_most_three`), damit auch, dass vier die kleinste Zahl ist, dort mit einem neuen Beispiel: `../tudor-lean/AUSSAGE.md`, `pruefungen/pr-317.md`.
 Gegengelesen von einer anderen Sitzung: `pruefungen/pr-303.md` (Pull Request 308). Statuswörter nach diesem Bericht, den Status setzt der Koordinator:
 - **geprüft:** die drei Gegenbeispiele mit vier Gruppen, jedes mit mindestens drei Gleichgewichten, Beispiel 1 mit genau drei (Satz 2). **Widerlegt** ist damit die Eindeutigkeitshälfte der Vermutung in Tudors Allgemeinheit.
 - **behauptet:** Satz 1 (bis drei Gruppen höchstens eines), „vier ist die kleinste Zahl“ und die Folgerung für fünf und mehr Gruppen. Das sind Handbeweise ohne Lean.
