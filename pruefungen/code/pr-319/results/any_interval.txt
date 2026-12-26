@@ -1,0 +1,21 @@
+Attack on the conjecture of PR 319 (SATZ.md, section 7) for ARBITRARY distributions of the interval V, dates not moved
+by infection, variant K, limit of short infection.  E(V) k(c) = int G(phi+c) g(phi,c) dphi with g independent of V, so
+E(V) khat(z) = E h_z(V),  h_z(v) = int_0^v int_0^{v-c} g(phi,c) dphi e^{-zc} dc  (= v khat for exactly fixed v).
+Hence some V has khat(z) = 0 if and only if 0 lies in the convex hull of the curve v -> h_z(v). This test covers all V at once.
+Gradual loss: g(phi,c) = <n(phi,.), sigma [u(.,c) - u(0,c)]>, from the exact Markov chain of the clock (step h).
+All or nothing: g(phi,c) = s(phi) D(c), D = P(susceptible at c | susceptible at 0) - P(same | protected at 0).
+margin = min over omega of  max over directions t of  min over v of  Re(e^{-it} h_z(v)) (omega + 1/tau) / K0,  z = i omega,
+K0 = int_0^v g(phi,0) dphi, tau = h_0(v) / K0;
+positive scaling of each point does not matter for the criterion. margin <= 0 = counterexample. Usage: any_interval.py runs
+
+gradual, R0 <= 10: 32 runs, about 5184 cases, margin <= 0 on fine grid: 3
+  margin n=160 -0.0162, n=640 -0.0330 at omega 22.75, F=104, sigma at 0, 1/8, .., 1: [0.1  0.1  0.1  0.84 0.84 0.84 0.84 0.84 0.84]
+  margin n=160 -0.0136, n=640 -0.0273 at omega 24.24, F=93.5, sigma at 0, 1/8, .., 1: [0.14 0.14 0.14 0.95 0.95 0.95 0.95 0.95 0.95]
+  margin n=160 -0.0101, n=640 -0.0243 at omega 33.13, F=140, sigma at 0, 1/8, .., 1: [0.12 0.12 0.69 0.69 0.69 0.69 0.69 0.69 0.69]
+  margin n=160 +0.0005, n=640 +0.0007 at omega 6.93, F=0.0145, sigma at 0, 1/8, .., 1: [0.62 0.62 0.62 0.62 0.62 0.62 0.62 0.62 0.76]
+
+all or nothing, R0 <= 1e+09: 32 runs, about 5184 cases, margin <= 0 on fine grid: 0
+  margin n=160 +0.2005, n=640 +0.1868 at omega 45.00, F=0.00318, P at 0, 1/8, .., 1: [1. 1. 0. 0. 0. 0. 0. 0. 0.]
+  margin n=160 +0.2005, n=640 +0.1868 at omega 45.00, F=0.00273, P at 0, 1/8, .., 1: [1. 1. 0. 0. 0. 0. 0. 0. 0.]
+  margin n=160 +0.2004, n=640 +0.1869 at omega 45.00, F=2.58e-05, P at 0, 1/8, .., 1: [1. 1. 0. 0. 0. 0. 0. 0. 0.]
+  margin n=160 +0.2005, n=640 +0.1870 at omega 45.00, F=0.0001, P at 0, 1/8, .., 1: [1. 1. 0. 0. 0. 0. 0. 0. 0.]

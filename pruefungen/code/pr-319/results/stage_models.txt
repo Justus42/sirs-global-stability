@@ -1,0 +1,46 @@
+Finite stage models written from the verbal description of the schedules, no formula of PR 319 inside the models.
+Clock and calendar run through N stages at rate N per unit time (mean interval 1, Erlang distributed, cv = 1/sqrt(N)).
+  restart : state = clock stage j; booster at stage N -> 0; recovery -> 0.              (N + 1 equations)
+  calendar: state = (date stage i, clock stage j); every step moves both by one; date N -> (0, 0);
+            infected people keep their date stage and are vaccinated on their date only if not infected at that time;
+            recovery -> (i, 0). Protection runs from RECOVERY, i.e. this is not variant K of SATZ.md, section 5.
+  all-or-nothing (theorem A): state = (clock stage, susceptible yes/no), protection lost at constant rate w0.
+The equilibrium is computed for a given force F, R0 = beta / gamma follows. Eigenvalues of the exact Jacobian.
+Theorem A is compared with the damping -(F+m+w0)/2. First line of each block: also N = 400 for restart (cv 0.05).
+Theorem E against F: same curve sigma, same Erlang spread, growth per interval of the leading oscillation
+ q=0.3 loss at 0.7 N=36 (cv 0.167) F=0.02, R0 1.964 / 1.966
+   gamma                52            260           2600          26000
+   N=400    -0.035  +6.28i +0.063  +6.25i +0.961  +6.47i +1.818 +15.16i
+   restart  -0.532  +6.24i -0.430  +6.22i +0.531  +6.51i +0.696  +8.78i
+   calendar -9.818  +7.92i -8.356  +8.86i -0.975  +4.66i -0.785 +15.36i
+ q=0.3 loss at 0.7 N=36 (cv 0.167) F=0.3, R0 2.006 / 2.038
+   gamma                52            260           2600          26000
+   N=400    +0.170  +6.23i +1.131  +6.67i +1.656 +16.12i +1.009  +8.81i
+   restart  -0.308  +6.20i +0.708  +6.76i +0.433  +8.91i -0.011  +9.02i
+   calendar -1.843  +2.44i -0.837  +5.30i -0.806 +17.61i -0.949 +54.37i
+ q=0.5 loss at 0.6 N=36 (cv 0.167) F=0.02, R0 1.430 / 1.432
+   gamma                52            260           2600          26000
+   N=400    -0.040  +6.28i +0.056  +6.28i +0.946  +6.54i +1.970  +9.13i
+   restart  -0.537  +6.25i -0.439  +6.24i +0.495  +6.56i +1.255  +9.70i
+   calendar -11.460  +8.62i -9.966  +9.73i -0.931  +4.75i -1.030 +10.47i
+ q=0.5 loss at 0.7 N=30 (cv 0.183) F=1.0, R0 1.619 / 1.671
+   gamma                52            260           2600          26000
+   N=400    +0.197  +6.10i +1.529  +7.06i +1.413  +8.77i +1.213  +8.92i
+   restart  -0.354  +6.08i +1.015  +7.33i +0.231  +9.30i -0.054  +9.32i
+   calendar -1.227  +3.62i -0.193  +6.27i -1.086 +20.52i -1.000 +64.61i
+ q=0.0 loss at 0.7 N=36 (cv 0.167) F=0.02, R0 3.342 / 3.345
+   gamma                52            260           2600          26000
+   N=400    -0.021  +6.29i +0.110  +6.35i +0.801  +7.26i +0.851 +24.75i
+   restart  -0.515  +6.26i -0.372  +6.32i +0.351  +7.39i -0.767  +8.89i
+   calendar -11.348  +6.43i -13.247  +5.68i -3.401  +8.30i -1.113 +22.74i
+
+Limit of theorem E: step sigma at 2/3, q = 0.3, F = 0.001, gamma = 1e8. Zero of formula (4): 1.0219+9.1603i
+  N=  240: +0.8470+9.1980i
+  N=  600: +0.9540+9.1749i
+  N= 1500: +0.9966+9.1652i
+
+Theorem A: Erlang interval, exponential protection w0; fast mode against -(F+m+w0)/2; number of growing modes
+ N=9 w0=1.0 F=0.5 R0=2.94: -1.1294 (0)  -1.4687 (0)  -1.4692 (0)  -1.4693 (0)  -1.4693 (0)   predicted -1.4693
+ N=25 w0=1.0 F=1.0 R0=3.37: -1.5074 (0)  -1.6822 (0)  -1.6826 (0)  -1.6826 (0)  -1.6826 (0)   predicted -1.6826
+ N=100 w0=0.5 F=0.5 R0=5.34: -1.5478 (0)  -1.0997 (0)  -1.3338 (0)  -1.3339 (0)  -1.3339 (0)   predicted -1.3339
+ N=200 w0=1.0 F=2.0 R0=4.16: -0.4400 (0)  -1.9423 (0)  -2.0816 (0)  -2.0816 (0)  -2.0816 (0)   predicted -2.0816

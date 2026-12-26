@@ -1,0 +1,31 @@
+Counterexample to part (b) of the conjecture in PR 319, SATZ.md section 7 (gradual loss, dates not moved by infection,
+R0 <= 10, short infection).  Purely random boosters with rate nu: then it does not matter whether infection moves the date.
+  sigma = 1/5 on [0,1), 1/4 on [1,21/10), 1 afterwards;   F = 10;   nu = 1/10 (mean interval 10).
+(1) Limit of short infection: Z = K2^ m^ - K1^ f^ (SATZ.md (2)) equals (int f W) m^ - (int m W) f^ with
+    W' = sigma - z W, W(0) = 0, m = exp(-nu a - F int sigma), f = sigma m: elementary on every step of sigma.
+    Zero with Re z > 0 enclosed with mpmath interval arithmetic (Z != 0 on a circle, winding 1).
+    By SATZ.md theorem D, part 1, and Hurwitz (as in theorem E) smooth curves sigma near these steps, with the same F and nu,
+    are unstable for every sufficiently short infection; R0 -> 1 / mean susceptibility.
+(2) Independent check without any of these formulas: ODE with N clock stages per time unit and an infected compartment,
+    eigenvalue nearest to the predicted zero, infectious period 1/gamma.
+(3) The same sigma with exactly fixed dates (interval L), exact Markov chain with step 1/m, kernel (5) of SATZ.md.
+(1) zero near (0.01589734 + 6.125562866j) | Z != 0 on circle of radius 0.005 (intervals): True | winding 1 | disc in Re z > 0: True | R0 in [4.8544857365471668924693347165588638608738859, 4.85448573654716689246933471655886386087563077]
+(2) stage model: gamma, eigenvalue, R0
+    N=500 gamma=1e+08: -0.02161+6.1521i  R0=4.854
+    N=2000 gamma=1e+08: +0.00655+6.1322i  R0=4.854
+    N=8000 gamma=1e+08: +0.01357+6.1272i  R0=4.854
+    N=8000 gamma=1e+07: +0.01359+6.1272i  R0=4.854
+    N=8000 gamma=1e+06: +0.01383+6.1270i  R0=4.854
+    N=8000 gamma=1e+05: +0.01628+6.1252i  R0=4.855
+    N=8000 gamma=1e+04: +0.04072+6.1058i  R0=4.855
+    N=8000 gamma=3e+03: +0.10302+6.0476i  R0=4.858
+    N=8000 gamma=1e+03: +0.24401+5.8188i  R0=4.864
+    N=8000 gamma=3e+02: +0.10226+5.0247i  R0=4.888
+(3) exactly fixed interval L
+    L=4: m=100: -0.0238+6.148i  m=200: -0.0239+6.139i  m=300: -0.0239+6.135i  R0=4.88
+    L=6: m=100: -0.0002+6.146i  m=200: -0.0004+6.137i  m=300: -0.0005+6.133i  R0=4.87
+    L=8: m=100: +0.0088+6.145i  m=200: +0.0085+6.136i  m=300: +0.0084+6.132i  R0=4.86
+    L=12: m=100: +0.0164+6.144i  m=200: +0.0161+6.135i  m=300: +0.0160+6.132i  R0=4.85
+    finite infectious period in variant K, m=200, leading zero found from starts 3i..7i:
+    L=8: gamma=100: -0.154+3.35i  gamma=300: +0.498+4.91i  gamma=1000: +0.361+5.92i  gamma=10000: +0.041+6.12i
+    L=12: gamma=100: -0.149+3.41i  gamma=300: +0.509+4.99i  gamma=1000: +0.343+5.94i  gamma=10000: +0.046+6.12i
