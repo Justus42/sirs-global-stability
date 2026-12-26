@@ -1,0 +1,8 @@
+A exp + 10, R0 2, i0 0.01: F last 60 units min 0.0100 max 0.2651, equilibrium 0.0909; min F over t>20: 7.99e-03; min S 0.2098
+A exp + 10, R0 2, i0 0.5: F last 60 units min 0.0100 max 0.2651, equilibrium 0.0909; min F over t>20: 6.20e-03; min S 0.0793
+A exp + 10, R0 2, i0 1.0: F last 60 units min 0.0100 max 0.2651, equilibrium 0.0909; min F over t>20: 6.14e-03; min S 0.0000
+control exp + exp(10), R0 2, i0 0.5: F last 60 units min 0.0909 max 0.0909, equilibrium 0.0909; min F over t>20: 7.83e-02; min S 0.1748
+B 1 + 5, R0 2, i0 0.01: F last 60 units min 0.0024 max 0.5970, equilibrium 0.1667; min F over t>20: 2.42e-03; min S 0.2166
+B 1 + 5, R0 2, i0 0.5: F last 60 units min 0.0024 max 0.5970, equilibrium 0.1667; min F over t>20: 2.40e-03; min S 0.1509
+B 1 + 5, R0 2, i0 0.99: F last 60 units min 0.0024 max 0.5970, equilibrium 0.1667; min F over t>20: 3.78e-05; min S 0.0037
+B, everybody infected at start (section 1, S(0)=0): F last 60 units min 0.0000 max 0.0000, equilibrium 0.1667; min F over t>20: 0.00e+00; min S 0.0000
