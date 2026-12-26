@@ -1,0 +1,13 @@
+'SIRS.AgeStructure.low_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.low_transmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.low_level_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.low_transmission_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeStructure.short_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer350.plain_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer350.plain_transmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer350.example_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+low_level : LowLevelTheorem
+low_transmission : LowTransmissionTheorem
+low_level_numbers : LowLevelNumbers
+low_transmission_numbers : LowTransmissionNumbers
+short_example : ShortExampleTheorem

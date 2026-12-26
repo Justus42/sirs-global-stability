@@ -1,0 +1,19 @@
+order-of-the-bounds-dropped: ShortStatement ok; ShortMain FAILS: ShortMain.lean:181:51: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the
+fourteen: ShortStatement ok; ShortMain FAILS: ShortMain.lean:229:92: error: Application type mismatch: The argument
+unchanged: ShortStatement ok; ShortCohort ok; ShortMain ok;
+plus-instead-of-minus: ShortStatement ok; ShortMain FAILS: ShortMain.lean:187:59: error: Type mismatch
+twice-gamma: ShortStatement ok; ShortMain FAILS: ShortMain.lean:235:36: error: linarith failed to find a contradiction
+no-bound-for-one-level: ShortStatement ok; ShortMain FAILS: ShortMain.lean:227:42: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the
+R0-equal-1-allowed: ShortStatement ok; ShortMain FAILS: ShortMain.lean:204:86: error: Type mismatch
+unchanged: audit exit 0
+older-more-susceptible: ShortStatement ok; ShortMain FAILS: ShortMain.lean:318:4: error: linarith failed to find a contradiction
+gap: ShortCohort ok; ShortMain ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.AgeStructure.Cohort.lt_of_fast depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.low_transmission depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.lt_of_lt_low depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.low_level_numbers depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.low_level depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.low_transmission_numbers depends on sorryAx
+FORBIDDEN AXIOM: SIRS.AgeStructure.Setting.unique_low depends on sorryAx
+fast-without-w: ShortCohort FAILS: ShortCohort.lean:138:57: error: linarith failed to find a contradiction

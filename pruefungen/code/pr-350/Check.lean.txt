@@ -1,0 +1,207 @@
+module
+
+public import SIRS.AgeStructure.ShortMain
+public import Check316
+
+/-!
+Independent check of pull request 350. `plain_low` and `plain_transmission` use no definition of `SIRS/`: the assumptions
+(`Setup`), equilibria as integral equations (`Equi`) and `R0` as a double integral come from the checks of pull requests
+273 and 316 and are written with Mathlib only. Both are derived from `low_level` and `low_transmission` as they are
+stated. `example_strong` is the example with the older people less susceptible at all ages above `2`, not only at one.
+Its proof follows `short_example`, except for the last part.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory SIRS.AgeStructure
+
+namespace Pruefer350
+
+variable {ω B C : ℝ} {m μ γ δ β₁ β₂ : ℝ → ℝ}
+
+theorem setup_valid (A : Pruefer316.Setup ω B C m μ γ δ β₁ β₂) :
+    (Pruefer.par ω B m μ γ δ β₁ β₂).Valid ∧ (Pruefer.par ω B m μ γ δ β₁ β₂).Separable := by
+  have hC : 0 ≤ C := by
+    have hω := A.hω
+    have := A.bm (ω / 2) ⟨by linarith, by linarith⟩
+    exact this.1.trans this.2
+  -- the same with recovery rate `0`, which satisfies the condition of pull request 273
+  obtain ⟨V, S, -⟩ := Pruefer.Assumptions.all (ω := ω) (B := B) (C := C) (m := m) (μ := μ) (γ := fun _ => 0) (δ := δ)
+    (β₁ := β₁) (β₂ := β₂)
+    ⟨A.hω, A.hB, A.mm, A.mμ, measurable_const, A.mδ, A.m1, A.m2, A.bm, fun _ _ => ⟨le_rfl, hC⟩, A.bδ, A.b1, A.b2, A.hμ,
+      A.iμ, A.dμ, A.net, A.old, A.mean, fun a ha => mul_nonneg zero_le_two (A.bδ a ha).1⟩
+  refine ⟨⟨V.ω_pos, V.B_pos, V.m_measurable, V.μ_measurable, A.mγ, V.δ_measurable, V.β_measurable, ?_, V.μ_nonneg,
+    V.μ_integrable, V.μ_infinite, V.net_reproduction, V.oldest_infect, V.continuous_in_mean⟩, S⟩
+  obtain ⟨D, hD⟩ := V.bounded
+  refine ⟨max C D, fun a ha => ?_⟩
+  obtain ⟨h1, -, h3, h4⟩ := hD a ha
+  have hm := le_max_right C D
+  exact ⟨⟨h1.1, h1.2.trans hm⟩, ⟨(A.bγ a ha).1, (A.bγ a ha).2.trans (le_max_left _ _)⟩, ⟨h3.1, h3.2.trans hm⟩,
+    fun σ hσ => ⟨(h4 σ hσ).1, (h4 σ hσ).2.trans hm⟩⟩
+
+/-- Infection at some age in `[0, ω]` is infection at some age strictly between. -/
+theorem inner (A : Pruefer316.Setup ω B C m μ γ δ β₁ β₂) {S I R : ℝ → ℝ} (E : Pruefer.Equi ω B m μ γ δ β₁ β₂ S I R)
+    (h : ∃ a ∈ Icc 0 ω, I a ≠ 0) : (Pruefer.par ω B m μ γ δ β₁ β₂).IsEndemicAE S I R := by
+  obtain ⟨a, ha, hne⟩ := h
+  have E' := (Pruefer.equi_iff (setup_valid A).1 A.m1 A.b1 S I R).1 E
+  refine ⟨E', a, ⟨lt_of_le_of_ne ha.1 fun h0 => hne ?_, lt_of_le_of_ne ha.2 fun h0 => hne ?_⟩,
+    lt_of_le_of_ne (E.nonneg a ha).2.1 (Ne.symm hne)⟩
+  · rw [← h0]; exact E'.newborn.1
+  · obtain ⟨n1, n2, n3⟩ := E.nonneg a ha
+    have := E.total a ha
+    rw [Pruefer.N, ite_eq_right (by rw [h0]; exact lt_irrefl _)] at this
+    linarith
+
+/-- `R0` exists. -/
+theorem exists_R0 {P : Params} (hV : P.Valid) (hS : P.Separable) : ∃ r, P.HasR0 r := by
+  obtain ⟨C, ℓ, b, h, M⟩ := exists_mix hV hS
+  have hC := M.setting.C_nonneg
+  obtain ⟨A, y, hA⟩ : ∃ A y, Setting.First (cut P P.γ) (cut P P.δ) b P.ω A y :=
+    exists_sys hV.ω_pos.le hC M.setting.hg M.setting.hw ⟨measurable_const, fun _ => le_rfl, fun _ => hC⟩
+      M.setting.hb.measurable (D := C) fun t => by
+        rw [abs_of_nonneg (M.setting.hb.nonneg t)]; exact M.setting.hb.le t
+  exact ⟨_, M.hasR0 hA⟩
+
+/-- **At most one low level**, in plain terms. -/
+theorem plain_low (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (A : Pruefer316.Setup ω B C m μ γ δ β₁ β₂) (γ₀ δ₀ : ℝ)
+    (h : δ₀ ≤ γ₀) (hr : ∀ a ∈ Ioo 0 ω, γ₀ ≤ γ a ∧ δ a ≤ δ₀) (S I R S' I' R' : ℝ → ℝ)
+    (E : Pruefer.Equi ω B m μ γ δ β₁ β₂ S I R) (hI : ∃ a ∈ Icc 0 ω, I a ≠ 0)
+    (E' : Pruefer.Equi ω B m μ γ δ β₁ β₂ S' I' R') (hI' : ∃ a ∈ Icc 0 ω, I' a ≠ 0)
+    (F : ∀ a ∈ Ioo 0 ω, β₁ a * ∫ σ in 0..ω, β₂ σ * I σ ≤ (√γ₀ - √δ₀) ^ 2)
+    (F' : ∀ a ∈ Ioo 0 ω, β₁ a * ∫ σ in 0..ω, β₂ σ * I' σ ≤ (√γ₀ - √δ₀) ^ 2) :
+    ∀ a ∈ Icc 0 ω, S a = S' a ∧ I a = I' a ∧ R a = R' a := by
+  obtain ⟨hV, hS⟩ := setup_valid A
+  have ae : ∀ {p : ℝ → Prop}, (∀ a ∈ Ioo 0 ω, p a) → ∀ᵐ a ∂volume.restrict (Ioo 0 ω), p a := fun h =>
+    (ae_restrict_iff' measurableSet_Ioo).2 (ae_of_all _ h)
+  obtain ⟨u1, u2, u3⟩ := low_level _ hV hS γ₀ δ₀ h (ae hr) S I R S' I' R' (inner A E hI) (inner A E' hI')
+    (ae fun a ha => by rw [Pruefer.force_eq]; exact F a ha) (ae fun a ha => by rw [Pruefer.force_eq]; exact F' a ha)
+  exact fun a ha => ⟨u1 ha, u2 ha, u3 ha⟩
+
+/-- **Exactly one level if transmission is weak**, in plain terms. `N` is the density of the population. -/
+theorem plain_transmission (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) (A : Pruefer316.Setup ω B C m μ γ δ β₁ β₂)
+    (γ₀ δ₀ : ℝ) (h : δ₀ ≤ γ₀) (hr : ∀ a ∈ Ioo 0 ω, γ₀ ≤ γ a ∧ δ a ≤ δ₀)
+    (F : ∀ a ∈ Ioo 0 ω, β₁ a * ∫ σ in 0..ω, β₂ σ * Pruefer.N ω B μ σ ≤ γ₀ + (√γ₀ - √δ₀) ^ 2)
+    (hR : 1 < Pruefer.R0 ω B μ γ β₁ β₂) :
+    ∃ S I R, (Pruefer.Equi ω B m μ γ δ β₁ β₂ S I R ∧ ∃ a ∈ Icc 0 ω, I a ≠ 0) ∧
+      ∀ S' I' R', Pruefer.Equi ω B m μ γ δ β₁ β₂ S' I' R' → (∃ a ∈ Icc 0 ω, I' a ≠ 0) →
+        ∀ a ∈ Icc 0 ω, S' a = S a ∧ I' a = I a ∧ R' a = R a := by
+  obtain ⟨hV, hS⟩ := setup_valid A
+  have ae : ∀ {p : ℝ → Prop}, (∀ a ∈ Ioo 0 ω, p a) → ∀ᵐ a ∂volume.restrict (Ioo 0 ω), p a := fun h =>
+    (ae_restrict_iff' measurableSet_Ioo).2 (ae_of_all _ h)
+  obtain ⟨r, h0⟩ := exists_R0 hV hS
+  have hpop : (Pruefer.par ω B m μ γ δ β₁ β₂).pop = Pruefer.N ω B μ := funext fun a => Pruefer.N_eq a
+  obtain ⟨S, I, R, E, U⟩ := low_transmission _ hV hS γ₀ δ₀ h (ae hr)
+    (ae fun a ha => by rw [hpop, Pruefer.force_eq]; exact F a ha) ⟨r, h0, by rwa [Pruefer.R0_eq hV hS h0]⟩
+  obtain ⟨a, ha, hp⟩ := E.2
+  refine ⟨S, I, R, ⟨(Pruefer.equi_iff hV A.m1 A.b1 S I R).2 E.1, a, Ioo_subset_Icc_self ha, hp.ne'⟩,
+    fun S' I' R' E' hI' => ?_⟩
+  obtain ⟨u1, u2, u3⟩ := U S' I' R' (inner A E' hI')
+  exact fun a ha => ⟨u1 ha, u2 ha, u3 ha⟩
+
+/-- The example in a stronger form: the maximal age is `4`, everybody above the age `2` is less susceptible than everybody
+below, and `γ ≤ 2 * δ` fails. -/
+theorem example_strong : ∀ B > 0, ∃ P : Params, P.Valid ∧ P.Separable ∧ P.B = B ∧ P.ω = 4 ∧
+    (∀ a, P.γ a = 365 / 14 ∧ P.δ a = 2) ∧ ¬ P.SlowRecovery ∧ P.ForceAtMost P.pop (3 / 2 * (365 / 14)) ∧
+    (∃ r, P.HasR0 r ∧ 1 < r) ∧
+    ∀ a ∈ Ioo (0 : ℝ) 2, ∀ a' ∈ Ioo (2 : ℝ) 4, ∀ σ ∈ Ioo (3 : ℝ) 4, P.β a' σ < P.β a σ := by
+  intro B hB
+  set g : ℝ := 365 / 14 with hg
+  have hS : StepAges 1 2 3 4 1 (9 / 10) g 2 B (3 * g) :=
+    ⟨one_pos, one_lt_two, by norm_num, by norm_num, le_rfl, by norm_num, by norm_num, by norm_num [hg], two_pos, hB,
+      by norm_num [hg]⟩
+  set P := stepRates 1 2 3 4 1 (9 / 10) g 2 B (3 * g) with hP
+  have M := hS.mix
+  have hC := M.setting.C_nonneg
+  have hhalf : ∫ σ in (3 : ℝ)..4, reach 3 4 σ = 1 / 2 := by
+    have h1 : ∫ σ in (3 : ℝ)..4, reach 3 4 σ = ∫ σ in (3 : ℝ)..4, (4 - σ) :=
+      intervalIntegral.integral_congr fun x hx => by
+        rw [uIcc_of_le (by norm_num)] at hx
+        rw [hS.reach_old hx.1]; norm_num
+    rw [h1, intervalIntegral.integral_sub (by simp) (by simp), intervalIntegral.integral_const, integral_id]
+    norm_num
+  have hconst : ∀ c : ℝ, ∫ σ in (0 : ℝ)..4, oldInfect 3 B (3 * g) σ * P.pop σ * c = 3 / 2 * g * c := fun c => by
+    rw [hS.integral_weight (f := fun _ => c) continuousOn_const, intervalIntegral.integral_mul_const, hhalf]; ring
+  obtain ⟨A, y, hA⟩ : ∃ A y, Setting.First (cut P P.γ) (cut P P.δ) (steps 1 2 1 (9 / 10)) P.ω A y :=
+    exists_sys M.valid.ω_pos.le hC M.setting.hg M.setting.hw ⟨measurable_const, fun _ => le_rfl, fun _ => hC⟩
+      M.setting.hb.measurable (D := _) fun t => by
+        rw [abs_of_nonneg (M.setting.hb.nonneg t)]; exact M.setting.hb.le t
+  have hg0 : 0 < g := by norm_num [hg]
+  -- the infected, if everybody is susceptible
+  have hA3 : ∀ a ∈ Icc (3 : ℝ) 4, 4 / 5 / g ≤ A a := by
+    intro a ha
+    have ha' : a ∈ Icc 0 P.ω := ⟨by linarith [ha.1], ha.2⟩
+    have h1 := ((hA.dx.sub (AEDeriv.const (9 / 10 / g) 0 P.ω)).mono le_rfl ha'.1 ha'.2).exp_le ha'.1 (K := g)
+      (ae_of_all _ fun t ht => by
+        have ht' : t ∈ Ioo 0 P.ω := ⟨ht.1, ht.2.trans_le ha.2⟩
+        have h2 : cut P P.γ t = g := cut_eq _ ht'
+        have h4 := (steps_mem (a₁ := 1) (a₂ := 2) (le_refl (1 : ℝ)) (by norm_num : (9 / 10 : ℝ) ≤ 1) t).1
+        have h5 : g * (9 / 10 / g) = 9 / 10 := by field_simp
+        rw [h2]
+        linarith)
+    rw [hA.x_zero, mul_zero, Real.exp_zero, mul_one, zero_sub] at h1
+    have h2 : 10 ≤ Real.exp (g * a) := by
+      have h4 := Real.add_one_le_exp (g * a)
+      have h5 := mul_le_mul_of_nonneg_left ha.1 hg0.le
+      have h6 : 9 ≤ g * 3 := by norm_num [hg]
+      linarith
+    by_contra hcon
+    have h4 : A a - 9 / 10 / g < -(1 / 10 / g) := by
+      have : 4 / 5 / g = 9 / 10 / g - 1 / 10 / g := by ring
+      linarith [not_le.1 hcon]
+    have h5 := mul_lt_mul_of_pos_right h4 (Real.exp_pos (g * a))
+    have h6 := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 1 / 10 / g)
+    have h7 : 1 / 10 / g * 10 = 1 / g := by ring
+    have h8 : 9 / 10 / g < 1 / g := div_lt_div_of_pos_right (by norm_num) hg0
+    linarith
+  refine ⟨P, hS.valid, hS.separable, rfl, rfl, fun _ => ⟨rfl, rfl⟩, fun h => ?_, ?_, ⟨_, M.hasR0 hA, ?_⟩, ?_⟩
+  · obtain ⟨a, ha, h1⟩ := exists_of_ae M.valid.ω_pos ((ae_restrict_iff' measurableSet_Ioo).1 h)
+    change g ≤ 2 * 2 at h1
+    norm_num [hg] at h1
+  · refine (ae_restrict_mem measurableSet_Ioo).mono fun a ha => ?_
+    have h1 := hconst 1
+    simp only [mul_one] at h1
+    have h2 := (hS.steps_nonneg a).2
+    rw [M.force_eq _ ha]
+    change (∫ σ in (0 : ℝ)..4, _) * _ ≤ _
+    rw [h1]
+    exact (mul_le_mul_of_nonneg_left h2 (by positivity)).trans_eq (mul_one _)
+  · have hAc : ContinuousOn A (Icc 0 4) := hA.dx.continuousOn M.valid.ω_pos.le
+    have hint : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 4) →
+        IntervalIntegrable (fun σ => reach 3 4 σ * f σ) volume 3 4 := fun hf =>
+      (StepAges.reach_continuous.continuousOn.mul (hf.mono (by
+        rw [uIcc_of_le (by norm_num)]; exact Icc_subset_Icc_left (by norm_num)))).intervalIntegrable
+    have h1 : ∫ σ in (3 : ℝ)..4, reach 3 4 σ * (4 / 5 / g) ≤ ∫ σ in (3 : ℝ)..4, reach 3 4 σ * A σ :=
+      intervalIntegral.integral_mono_on (by norm_num) (hint continuousOn_const) (hint hAc) fun σ hσ =>
+        mul_le_mul_of_nonneg_left (hA3 σ hσ) (by rw [hS.reach_old hσ.1]; linarith [hσ.2])
+    rw [intervalIntegral.integral_mul_const, hhalf] at h1
+    have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 3 * g)
+    have h3 : 3 * g * (1 / 2 * (4 / 5 / g)) = 6 / 5 := by field_simp; norm_num
+    have h4 := hS.integral_weight hAc
+    rw [h3] at h2
+    exact (lt_of_lt_of_le (by norm_num) h2).trans_eq h4.symm
+  · intro a ha a' ha' σ hσ
+    have h1 : 0 < 3 * g / B := by positivity
+    have e1 : steps 1 2 1 (9 / 10) a = 1 := by
+      unfold steps; split_ifs <;> first | rfl | (exfalso; linarith [ha.2])
+    have e2 : steps 1 2 1 (9 / 10) a' = 9 / 10 := by
+      unfold steps; split_ifs <;> first | rfl | (exfalso; linarith [ha'.1])
+    have e3 : oldInfect 3 B (3 * g) σ = 3 * g / B := ite_eq_left hσ.1.le
+    change steps 1 2 1 (9 / 10) a' * oldInfect 3 B (3 * g) σ < steps 1 2 1 (9 / 10) a * oldInfect 3 B (3 * g) σ
+    rw [e1, e2, e3]
+    linarith
+
+end Pruefer350
+
+#print axioms SIRS.AgeStructure.low_level
+#print axioms SIRS.AgeStructure.low_transmission
+#print axioms SIRS.AgeStructure.low_level_numbers
+#print axioms SIRS.AgeStructure.low_transmission_numbers
+#print axioms SIRS.AgeStructure.short_example
+#print axioms Pruefer350.plain_low
+#print axioms Pruefer350.plain_transmission
+#print axioms Pruefer350.example_strong
+#check (SIRS.AgeStructure.low_level : SIRS.AgeStructure.LowLevelTheorem)
+#check (SIRS.AgeStructure.low_transmission : SIRS.AgeStructure.LowTransmissionTheorem)
+#check (SIRS.AgeStructure.low_level_numbers : SIRS.AgeStructure.LowLevelNumbers)
+#check (SIRS.AgeStructure.low_transmission_numbers : SIRS.AgeStructure.LowTransmissionNumbers)
+#check (SIRS.AgeStructure.short_example : SIRS.AgeStructure.ShortExampleTheorem)

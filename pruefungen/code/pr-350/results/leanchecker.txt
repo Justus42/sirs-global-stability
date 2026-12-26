@@ -1,0 +1,3 @@
+kernel accepts SIRS.AgeStructure.ShortStatement
+kernel accepts SIRS.AgeStructure.ShortCohort
+kernel accepts SIRS.AgeStructure.ShortMain
