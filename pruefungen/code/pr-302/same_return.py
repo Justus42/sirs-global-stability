@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as d:
                          env=dict(os.environ, TUBE=".96 1.04 .001 " + "1e-5 " * 8, DEGREE="4")).stdout.splitlines()
 L = sorted(tuple(map(float, l.split()[1:])) for l in out if l.startswith("W"))
 ok = len(L) == 400 and all(abs(p[1] - q[1]) + q[3] + 1e-14 < p[2] for p, q in zip(L, L[1:]))
-print("example", ex, "|", out[-1])
+print("example", ex, "|", next(l for l in out if l.startswith("contraction")))
 print(f"  {len(L)} pieces: smallest tau {min(x[2] for x in L):.2e}, largest crossing offset {max(x[3] for x in L):.2e}, "
       f"largest |t_k - t_(k+1)| {max(abs(p[1] - q[1]) for p, q in zip(L, L[1:])):.2e}, smallest I3'/I3* {min(x[4] for x in L):.2f}")
 print("  same crossing on every common face:", ok)
