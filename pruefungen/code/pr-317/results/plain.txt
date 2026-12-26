@@ -1,0 +1,7 @@
+'Pruefer317.plain_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer317.plain_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer317.plain_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer317.plain_no_attraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruefer317.plain_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeGroups.conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.AgeGroups.not_tudorConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

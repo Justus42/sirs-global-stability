@@ -1,0 +1,64 @@
+module
+
+public import SIRS.AgeGroups.Miss
+public import Plain
+
+/-!
+Independent check of the additional statement (c+), `threeGroups_miss`. It is written down again in the terms of
+`Plain.lean` (check of pull request 317), which uses no definition of `SIRS/`.
+-/
+
+@[expose] public section
+
+open Set Filter Topology SIRS.AgeGroups
+
+namespace Pruefer317
+
+variable {n : ℕ}
+
+/-- The solution tends to the state `(Se, Ie)`. -/
+def Tends (S I : ℝ → Fin n → ℝ) (Se Ie : Fin n → ℝ) : Prop :=
+  ∀ i, Tendsto (fun t => S t i) atTop (𝓝 (Se i)) ∧ Tendsto (fun t => I t i) atTop (𝓝 (Ie i))
+
+/-- (c+): one example satisfies the assumptions, is positive and has exactly one interior equilibrium. Close to
+every state of `B` a solution with infection starts that does not tend to it. -/
+theorem plain_miss : ∃ D : Rates 3, D.Hyp ∧ ∃ Se Ie, D.Inner Se Ie ∧
+    (∀ S' I', D.Inner S' I' → S' = Se ∧ I' = Ie) ∧
+    ∀ s i : Fin 3 → ℝ, (∀ j, 0 ≤ s j ∧ 0 ≤ i j ∧ s j + i j ≤ 1) → ∀ η > 0, ∃ S I, D.Sol S I ∧
+      (∃ j, 0 < I 0 j) ∧ (∀ j, |S 0 j - s j| < η ∧ |I 0 j - i j| < η) ∧ ¬ Tends S I Se Ie := by
+  obtain ⟨h1, h2, ⟨Se, Ie⟩, he, -⟩ := threeGroups_theorem
+  have e := toP_ofP h1.lifelong
+  have hmem : (Se, Ie) ∈ threeGroups.interiorEquilibria := by rw [he]; rfl
+  refine ⟨ofP threeGroups, hyp_of h1 h2, Se, Ie, by rw [inner_iff, e]; exact hmem, fun S' I' h => ?_,
+    fun s i hs η hη => ?_⟩
+  · rw [inner_iff, e, he] at h
+    exact Prod.ext_iff.1 h
+  · obtain ⟨u, hu, h0, hd, hn⟩ := threeGroups_miss _ hmem (s, i) hs η hη
+    refine ⟨fun t => (u t).1, fun t => (u t).2, (sol_iff _ _ _).2 ⟨h0.1, by rw [e]; exact hu⟩, ?_, fun j =>
+      ⟨(dist_le_pi_dist (u 0).1 s j).trans_lt ((le_max_left _ _).trans_lt hd),
+        (dist_le_pi_dist (u 0).2 i j).trans_lt ((le_max_right _ _).trans_lt hd)⟩, fun ht => hn ?_⟩
+    · by_contra! h
+      exact h0.2 ⟨h0.1, fun j => le_antisymm (h j) (h0.1 j).2.1⟩
+    · exact (tendsto_pi_nhds.2 fun j => (ht j).1).prodMk_nhds (tendsto_pi_nhds.2 fun j => (ht j).2)
+
+/-- So for three groups also the reading "attracts, but need not be stable" fails. -/
+theorem plain_no_attraction_three : ∃ D : Rates 3, D.Hyp ∧ ∃ S I, D.Inner S I ∧ ¬ D.Attracts S I := by
+  obtain ⟨D, h, Se, Ie, h1, -, h2⟩ := plain_miss
+  obtain ⟨S, I, h3, h4, -, h5⟩ := h2 Se Ie (fun j => ⟨(h1.1 j).1.le, (h1.1 j).2.1.le, (h1.1 j).2.2.le⟩) 1 one_pos
+  exact ⟨D, h, Se, Ie, h1, fun ha => h5 (ha S I h3 h4)⟩
+
+/-- No open set of starts is attracted: the attracted starts contain no ball of `B`. -/
+theorem no_ball_attracted : ∃ D : Rates 3, D.Hyp ∧ ∃ Se Ie, D.Inner Se Ie ∧
+    ¬ ∃ s i : Fin 3 → ℝ, (∀ j, 0 ≤ s j ∧ 0 ≤ i j ∧ s j + i j ≤ 1) ∧ ∃ η > 0, ∀ S I, D.Sol S I →
+      (∃ j, 0 < I 0 j) → (∀ j, |S 0 j - s j| < η ∧ |I 0 j - i j| < η) → Tends S I Se Ie := by
+  obtain ⟨D, h, Se, Ie, h1, -, h2⟩ := plain_miss
+  refine ⟨D, h, Se, Ie, h1, ?_⟩
+  rintro ⟨s, i, hs, η, hη, h3⟩
+  obtain ⟨S, I, a, b, c, d⟩ := h2 s i hs η hη
+  exact d (h3 S I a b c)
+
+#print axioms plain_miss
+#print axioms plain_no_attraction_three
+#print axioms SIRS.AgeGroups.threeGroups_miss
+
+end Pruefer317
