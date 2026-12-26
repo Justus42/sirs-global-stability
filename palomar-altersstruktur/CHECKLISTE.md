@@ -35,7 +35,7 @@ Stand 27.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 ## Erledigt
 
 - [x] Aussagen- und Lösungsdatei bauen, nur die drei üblichen Axiome, `leanchecker` für die Lösungsdatei bestanden (im Container, 26.12.2026).
-- [x] Eigener Abgleich beider Dateien im Container: alle in den sieben Aussagen benutzten Definitionen gleich.
+- [x] Eigener Abgleich beider Dateien im Container: alle in den Aussagen benutzten Definitionen gleich, seit dem 27.12.2026 für alle zehn Aussagen (am gebauten Stand verglichen von der Gegenlese, 83 Deklarationen).
 - [x] Prüfskripte um das vierte Paar erweitert, mit eigenen Negativkontrollen. Vorhandene Prüfungen unverändert. Quelltextprüfung samt allen Kontrollen im Container bestanden.
 - [x] Metadaten gegen das Schema v0.4 geprüft. Einzige Abweichung: Autor und Verantwortlicher als Objekt mit ORCID statt als Text, genau wie im registrierten Netzsatz.
 - [x] Titel von Khan und Zaman 2018 und von Gupur und Li 2004 auf den Verlagsseiten oder bei Crossref nachgesehen. Gupur und Li (Reihenfolge laut Verlag, El-Doma zitiert umgekehrt): Seiten 643–652 laut Crossref, El-Doma druckt 645–654.
@@ -55,8 +55,8 @@ Rückfallfassung mit sieben Sätzen und freigegebenem Abstract: Commit 98e6970d3
 - [x] Wortlaut von Titel und Abstract **ohne Punkt 4** von Justus freigegeben (26.12.2026, mit „from every start with a positive total number of infected people“). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
 - [ ] Punkt 4 im Abstract: Fassung A oder B, Entscheidung und Freigabe durch Justus (`KURZFASSUNG.md`, am Ende). In den Metadaten steht vorläufig A.
-- [ ] Gegenlese der drei neuen Sätze im Eintrag und der geänderten Texte durch eine andere Sitzung.
-- [ ] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie, bisher keine. Ob sie nötig ist, entscheidet der Koordinator.
+- [x] Gegenlese der drei neuen Sätze im Eintrag und der geänderten Texte durch eine andere Sitzung am Stand ffbe872 (`pruefungen/eintrag-alter-punkt-4.md`): Lean ohne Befund, ein Zahlenfehler und kleine Ungenauigkeiten im Text, eingearbeitet.
+- [ ] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie, bisher keine, vorgesehen, sobald der Text fest ist.
 - [ ] Voller Lauf auf GitHub samt `lake comparator` mit zehn Sätzen.
 - [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
 - [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.
