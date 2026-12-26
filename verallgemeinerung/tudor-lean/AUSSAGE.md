@@ -1,15 +1,23 @@
-# Aussage zum Gegenlesen: Tudors Vermutung von 1985 in Lean
+# Tudors Vermutung von 1985 in Lean
 
-26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Datei: `lean/SIRS/AgeGroups/Statement.lean`. Sie übersetzt, enthält aber nur Definitionen und Aussagen.
-**Status: behauptet, noch kein Lean-Beweis.** Handbeweise: `../tudor-eindeutigkeit/BEWEIS.md` für (a). Für (b) und (c) stehen hier **neue Beispiele**, die alten bleiben gültig.
+26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Lean: `lean/SIRS/AgeGroups/`, Aussagen in `Statement.lean`.
+**Status: behauptet.** (a), (b) und (c) sind in Lean bewiesen, ohne `sorry`, nur mit den drei üblichen Axiomen. Die Prüfung des Beweises durch eine andere Sitzung steht aus. Die Aussagen hat vorab eine andere Sitzung gelesen (`pruefungen/tudor-lean-aussage/BERICHT.md`, Pull Request 315).
+**Danach geändert:** `UniqueHalf` und `StableHalf` verlangen jetzt positive Raten und Kontakte (Befund 1 dort). (c+) steht nicht mehr in der Lean-Datei, weil es nicht bewiesen ist.
+
+| Teil | Satz in Lean | Datei |
+|---|---|---|
+| (a) | `at_most_three` | `Unique.lean` |
+| (b) | `fourGroups_theorem` | `Examples.lean` |
+| (c) | `threeGroups_theorem` | `Instability.lean` |
+| beide Hälften falsch | `conjecture_fails`, `not_tudorConjecture` | `Main.lean` |
+
+Handbeweis zu (a): `../tudor-eindeutigkeit/BEWEIS.md`. Für (b) und (c) stehen hier **neue Beispiele**, die alten bleiben gültig.
 
 ## 1. Tudors Wortlaut neben der Lean-Aussage
 
-Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zitat ist am Volltext gelesen, die Seiten 137 und 139 auch als Bild.
+Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zitat ist am Volltext gelesen, von der Vorablesung auch als Bild.
 
 > S. 142/143: „To summarize at this point, we have proven, in the case of an SIR model with γ_i > θ_i for all i (…) If S(A) > 0, there exists an interior equilibrium point corresponding to endemicity of the disease. This endemic equilibrium point cannot be globally asymptotically stable, because all solutions starting on the manifold M where all I_i = 0 will tend to the boundary point. **Based on numerous numerical calculations, we conjecture that in the case S(A) > 0 the interior equilibrium point is unique and an asymptotic stability region for this equilibrium point is B − M.**“
-
-„γ_i > θ_i“ ist in der Textfassung verstümmelt. Lesart nach Theorem 3.8, S. 141, siehe `pruefungen/pr-303.md`.
 
 | Tudor | Lean |
 |---|---|
@@ -21,9 +29,11 @@ Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zita
 | Matrix A, S. 139. S(A): größter Realteil ihrer Eigenwerte | `matrixA`. `SAPositive`: Am Gleichgewicht ohne Infektion hat A einen Eigenwert mit positivem Realteil |
 | „the interior equilibrium point is unique“ | `UniqueHalf n`: nie zwei verschiedene innere Gleichgewichte. Dass es eines gibt, ist Tudors Theorem 3.8 und nicht Teil der Aussage |
 | „an asymptotic stability region … is B − M“ | `StableHalf n`: Jedes innere Gleichgewicht ist stabil, und jeder Verlauf mit Start in B − M läuft hinein |
-| die Vermutung | `TudorConjecture n` = beide Hälften, für n Gruppen |
+| die Vermutung | `TudorConjecture n` = beide Hälften, für n Gruppen, **eingeschränkt auf positive Raten und Kontakte** (`Positive`) |
 
 **Ausdrücklich verlangt, bei Tudor nur stillschweigend:** N_i > 0, ρ_i > 0 außer in der letzten Gruppe, mindestens eine Geburt, alle Raten ≥ 0, 0 ≤ φ ≤ 1.
+**Warum nur positive Kontakte?** Tudor setzt stillschweigend voraus, dass die Kontakte alle Gruppen verbinden, sonst stimmt schon sein Theorem 3.8 nicht. Mit Kontakten null wäre die zweite Hälfte aus einem belanglosen Grund falsch: Eine Infektion, die in einer Gruppe ohne Kontakte beginnt, erreicht die anderen nie.
+Widerlegt ist deshalb die Fassung, in der alles positiv ist. Das ist die stärkere Aussage.
 **Lesart von mir:** „asymptotic stability region“ umfasst Stabilität und Anziehen. Wer nur das Anziehen meint, braucht für drei Gruppen (c+), siehe unten.
 
 ## 2. Die Aussagen
@@ -35,11 +45,11 @@ Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zita
 > **(c) `ThreeGroupsTheorem`.** Das Beispiel `threeGroups` mit drei Gruppen erfüllt alle Voraussetzungen der Vermutung, alle Raten und Kontakte sind positiv. Es gibt genau ein inneres Gleichgewicht, und es ist instabil.
 
 **„Instabil“ ist eine Aussage über Verläufe, nicht über Eigenwerte** (`not_stableIn_iff`, schon bewiesen): Es gibt einen festen Abstand r > 0, sodass beliebig nahe am Gleichgewicht Verläufe in B starten, die später mindestens r davon entfernt sind.
-Nicht gesagt ist, was sie danach tun, und nichts über Dauerwellen.
+Nicht gesagt ist, wohin sie stattdessen laufen, und nichts über Dauerwellen.
 
-> **(c+) `ThreeGroupsMissTheorem`, stärkere Fassung.** Im selben Beispiel gibt es beliebig nahe an jedem Zustand aus B Startwerte in B − M, deren Verlauf **nicht** in das innere Gleichgewicht läuft. B − M ist also nicht einmal ein Einzugsbereich.
+> **(c+), stärkere Fassung, NICHT bewiesen und nicht in Lean.** Im selben Beispiel gibt es beliebig nahe an jedem Zustand aus B Startwerte in B − M, deren Verlauf **nicht** in das innere Gleichgewicht läuft. B − M wäre dann nicht einmal ein Einzugsbereich.
 
-> **`ConjectureFailsTheorem`.** Die erste Hälfte der Vermutung ist für vier Gruppen falsch, die zweite für drei. Folgt aus (b) und (c).
+> **`ConjectureFailsTheorem`.** Die erste Hälfte der Vermutung ist für vier Gruppen falsch, die zweite für drei, beides schon bei durchweg positiven Raten und Kontakten. Folgt aus (b) und (c).
 
 ## 3. Die Beispiele
 
@@ -83,27 +93,22 @@ Nicht gesagt ist, was sie danach tun, und nichts über Dauerwellen.
 - Das instabile Beispiel kommt mit zwei Wochen Krankheit und höchstens 25-fachen Unterschieden zwischen den λ_ij aus. Vorher waren es rund acht Monate (bei 70 Lebensjahren) und mehr als das 4000-fache. **Künstlich bleibt es:** Bei weitem am ansteckendsten ist die älteste Gruppe.
 - Bei vier Gruppen sind die Unterschiede rund 950-fach.
 
-**Schon nachgerechnet:** Voraussetzungen aus `Valid`, Positivität und alle vier Gleichgewichte in Lean (Probedatei, nicht im Repo) und mit `code/check.py` in Brüchen direkt aus (2.4). S(A) > 0 nur mit `check.py`, über das Vorzeichen von det(t − A).
-**Nur in Gleitkomma:** Instabilität bei drei Gruppen, Eigenwerte 0,156 ± 11,25 i. Das ist der Teil, den der Lean-Beweis zeigen muss.
+**Eigenwerte (Gleitkomma, ein Hinweis):** bei drei Gruppen 0,156 ± 11,25 i. Der Lean-Beweis benutzt sie nicht. `code/check.py` rechnet Voraussetzungen und Gleichgewichte mit Brüchen direkt aus (2.4) nach.
 
 ## 4. Nicht enthalten, im Eintrag offen zu sagen
 
-- Widerlegt würde die **allgemeine** Fassung. Für Tudors besondere Kontaktform λ_ij = b_i·a_j (Abschnitt IV, Masern) bleibt die Stabilität offen. Beide Beispiele haben diese Form nicht.
+- Widerlegt ist die **allgemeine** Fassung. Für Tudors besondere Kontaktform λ_ij = b_i·a_j (Abschnitt IV, Masern) bleibt die Stabilität offen. Beide Beispiele haben diese Form nicht.
 - Instabilität war bei **stetigem** Alter schon bekannt (Thieme, Andreasen), ebenso mehrere Gleichgewichte (Franceschetti, Pugliese, Breda 2012). Hethcote schrieb 2000 ohne Beispiel, sie sei auch bei Altersgruppen möglich. Quellen: `pruefungen/tudor-1985.md`, Abschnitt 6, und `../tudor-eindeutigkeit/BEWEIS.md`, Abschnitt 7.
-- Stabilität der äußeren Gleichgewichte bei vier Gruppen, mehr als vier Gruppen, Dauerwellen.
+- **Wechselseitige Kontakte:** In beiden Beispielen ist λ_ij·N_j ≠ λ_ji·N_i, anders als bei Tudors eigener Kontaktform. Ob es solche Beispiele auch mit wechselseitigen Kontakten gibt, ist hier nicht gesagt.
+- Wohin die Verläufe bei drei Gruppen laufen. Stabilität der äußeren Gleichgewichte bei vier Gruppen, mehr als vier Gruppen, Dauerwellen.
 - **Nichts über echte Krankheiten.**
 
-## 5. Aufwand (Schätzung)
+## 5. Beweiswege
 
-| Teil | Aufwand | Weg |
-|---|---|---|
-| (a) | mittel | Handbeweis Satz 1, auf drei Gruppen beschränkt |
-| (b) | klein | Einsetzen. Für S(A) > 0 ein Vorzeichenwechsel von det(t − A) |
-| (c) | klein bis mittel | quadratische Form, die nahe am Gleichgewicht entlang jedes Verlaufs wächst. Hilfssatz `not_stableIn_of_growth` steht schon im Repo |
-| (c+) | rund das Doppelte von (c), etwas unsicher | siehe unten |
+- **(a)** Vergleich zweier Gleichgewichte über das Verhältnis der Neuinfektionen je Gruppe. In der Gruppe mit dem größten Verhältnis gibt es mindestens so viele Empfängliche wie vorher, in der mit dem kleinsten höchstens so viele. Beide können weder die jüngste Gruppe noch Nachbarn sein, dafür braucht man vier Gruppen.
+- **(b)** Einsetzen. S(A) > 0 folgt aus einem Vorzeichenwechsel von det(t − A) zwischen zwei positiven t.
+- **(c)** Eine quadratische Form im Abstand zweier Verläufe wächst nahe am Gleichgewicht mindestens wie e^(t/5) (`growing_le`). Dass es zu jedem Start in B einen Verlauf gibt, steht in `Dynamics.lean`. Dass es kein zweites inneres Gleichgewicht gibt, folgt aus (a).
 
-**Beweisidee (c+), nicht gegengelesen:** Dieselbe Form wächst auch für den Abstand zweier Verläufe, solange beide nahe am Gleichgewicht sind, denn die Gleichungen sind quadratisch.
+**Beweisidee (c+), nicht bewiesen** (die Vorablesung fand keinen offensichtlichen Fehler): `growing_le` gilt schon für zwei beliebige Verläufe nahe am Gleichgewicht.
 Liefe ein ganzer offener Bereich hinein, dann bliebe nach dem Satz von Baire ein kleinerer offener Bereich ab einer festen Zeit n ganz in der Nähe.
-Weil man Verläufe auch rückwärts rechnen kann, findet man darin zwei Starts, deren Abstand zur Zeit n in der wachsenden Richtung liegt. Der Abstand müsste dann über alle Grenzen wachsen. Widerspruch.
-
-**Empfehlung:** (a), (b), (c) zuerst. (c+) danach, denn erst damit scheitert die zweite Hälfte bei drei Gruppen auch für Leser, die nur „zieht alles an“ lesen. Bei vier Gruppen scheitert diese Lesart schon an (b): Wer in einem anderen Gleichgewicht startet, bleibt dort.
+Nahe an einem bekannten Verlauf kann man rückwärts rechnen und findet darin zwei Starts, deren Abstand zur Zeit n in der wachsenden Richtung liegt. Der Abstand müsste über alle Grenzen wachsen. Widerspruch.

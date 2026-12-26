@@ -15,14 +15,16 @@ doi 10.1016/0025-5564(85)90081-1. Equation numbers and pages refer to this paper
 
 On page 143 Tudor writes about the case of lifelong immunity: "Based on numerous numerical calculations, we
 conjecture that in the case `S(A) > 0` the interior equilibrium point is unique and an asymptotic stability
-region for this equilibrium point is `B - M`." This is `TudorConjecture n`, for `n` age groups.
+region for this equilibrium point is `B - M`." This is `TudorConjecture n` for `n` age groups, here only for
+positive rates and contacts.
 
 * `AtMostThreeTheorem`: with at most three groups there is at most one interior equilibrium.
 * `FourGroupsTheorem`: with four groups there can be three. So uniqueness fails in general.
 * `ThreeGroupsTheorem`: with three groups the only interior equilibrium can be unstable. So the other half of
   the conjecture fails as well.
-* `ThreeGroupsMissTheorem`: in the same example there are, close to every state, starts whose solution does not
-  tend to the interior equilibrium.
+
+These statements are proved in `SIRS.AgeGroups.Main`. Where the solutions go that leave the equilibrium is not
+stated.
 
 In both examples all rates and contacts are positive, except those that the model or lifelong immunity sets to
 zero (`Positive`). The rates are artificial. For the special contacts `λ_ij = b_i a_j` of Section IV of the
@@ -145,16 +147,21 @@ def interiorEquilibria : Set (State n) := {s | s ∈ inside n ∧ P.IsEquilibriu
 
 end Params
 
-/-- The first half of the conjecture: there are never two interior equilibria. -/
-def UniqueHalf (n : ℕ) : Prop := ∀ P : Params n, P.Assumptions → P.interiorEquilibria.Subsingleton
+/-- The first half of the conjecture, for positive rates and contacts: there are never two interior equilibria. -/
+def UniqueHalf (n : ℕ) : Prop :=
+  ∀ P : Params n, P.Assumptions → P.Positive → P.interiorEquilibria.Subsingleton
 
-/-- The second half of the conjecture: `B - M` is an asymptotic stability region of every interior
-equilibrium `e`. That is, `e` is stable, and every solution that starts in `B - M` tends to `e`. -/
-def StableHalf (n : ℕ) : Prop := ∀ P : Params n, P.Assumptions → ∀ e ∈ P.interiorEquilibria,
+/-- The second half of the conjecture, for positive rates and contacts: `B - M` is an asymptotic stability region
+of every interior equilibrium `e`. That is, `e` is stable, and every solution that starts in `B - M` tends to
+`e`. -/
+def StableHalf (n : ℕ) : Prop :=
+  ∀ P : Params n, P.Assumptions → P.Positive → ∀ e ∈ P.interiorEquilibria,
   StableIn P.field (box n) e ∧
     ∀ u : ℝ → State n, Solves P.field u → u 0 ∈ box n \ healthy n → Tendsto u atTop (𝓝 e)
 
-/-- **Tudor's conjecture** for `n` age groups. -/
+/-- **Tudor's conjecture** for `n` age groups, for positive rates and contacts. The paper does not state this
+restriction. Without it the second half fails for a trivial reason: if some groups have no contacts, an infection
+that starts there may never reach the others. So the restricted conjecture is the one worth refuting. -/
 def TudorConjecture (n : ℕ) : Prop := UniqueHalf n ∧ StableHalf n
 
 /-- What "not stable" means: there is a distance `r` such that arbitrarily close to `e` solutions start that at
@@ -226,12 +233,6 @@ conjecture and are positive. There is exactly one interior equilibrium, and it i
 def ThreeGroupsTheorem : Prop :=
   threeGroups.Assumptions ∧ threeGroups.Positive ∧
     ∃ e, threeGroups.interiorEquilibria = {e} ∧ ¬ StableIn threeGroups.field (box 3) e
-
-/-- **(c), stronger version.** In the same example, close to every state of `B` there are starts whose solution
-does not tend to the interior equilibrium. So `B - M` is not even a region of attraction. -/
-def ThreeGroupsMissTheorem : Prop :=
-  ∀ e ∈ threeGroups.interiorEquilibria, ∀ s ∈ box 3, ∀ η > 0, ∃ u : ℝ → State 3,
-    Solves threeGroups.field u ∧ u 0 ∈ box 3 \ healthy 3 ∧ dist (u 0) s < η ∧ ¬ Tendsto u atTop (𝓝 e)
 
 /-- **The conjecture fails**: its first half with four groups, its second half with three. -/
 def ConjectureFailsTheorem : Prop := ¬ UniqueHalf 4 ∧ ¬ StableHalf 3
