@@ -1,0 +1,12 @@
+Params identical
+survival identical
+pop identical
+βext identical
+Valid identical
+Separable identical
+force identical
+L1 identical
+nextGen identical
+HasR0 identical
+IsEquilibriumAE identical
+IsEndemicAE identical
