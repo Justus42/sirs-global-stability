@@ -1,14 +1,15 @@
 # Tudors Vermutung von 1985 in Lean
 
 26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Lean: `lean/SIRS/AgeGroups/`, Aussagen in `Statement.lean`.
-**Status: behauptet.** (a), (b) und (c) sind in Lean bewiesen, ohne `sorry`, nur mit den drei üblichen Axiomen. Die Prüfung des Beweises durch eine andere Sitzung steht aus. Die Aussagen hat vorab eine andere Sitzung gelesen (`pruefungen/tudor-lean-aussage/BERICHT.md`, Pull Request 315).
-**Danach geändert:** `UniqueHalf` und `StableHalf` verlangen jetzt positive Raten und Kontakte (Befund 1 dort). (c+) steht nicht mehr in der Lean-Datei, weil es nicht bewiesen ist.
+**Status: behauptet.** (a), (b), (c) und (c+) sind in Lean bewiesen, ohne `sorry`, nur mit den drei üblichen Axiomen. Die Prüfung des Beweises durch eine andere Sitzung steht aus. Die Aussagen hat vorab eine andere Sitzung gelesen (`pruefungen/tudor-lean-aussage/BERICHT.md`, Pull Request 315).
+**Danach geändert:** `UniqueHalf` und `StableHalf` verlangen jetzt positive Raten und Kontakte (Befund 1 dort). (c+) steht unverändert wie gelesen, jetzt in `Miss.lean` neben seinem Beweis.
 
 | Teil | Satz in Lean | Datei |
 |---|---|---|
 | (a) | `at_most_three` | `Unique.lean` |
 | (b) | `fourGroups_theorem` | `Examples.lean` |
 | (c) | `threeGroups_theorem` | `Instability.lean` |
+| (c+) | `threeGroups_miss` | `Miss.lean` |
 | beide Hälften falsch | `conjecture_fails`, `not_tudorConjecture` | `Main.lean` |
 
 Handbeweis zu (a): `../tudor-eindeutigkeit/BEWEIS.md`. Für (b) und (c) stehen hier **neue Beispiele**, die alten bleiben gültig.
@@ -34,7 +35,7 @@ Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zita
 **Ausdrücklich verlangt, bei Tudor nur stillschweigend:** N_i > 0, ρ_i > 0 außer in der letzten Gruppe, mindestens eine Geburt, alle Raten ≥ 0, 0 ≤ φ ≤ 1.
 **Warum nur positive Kontakte?** Tudor setzt stillschweigend voraus, dass die Kontakte alle Gruppen verbinden, sonst stimmt schon sein Theorem 3.8 nicht. Mit Kontakten null wäre die zweite Hälfte aus einem belanglosen Grund falsch: Eine Infektion, die in einer Gruppe ohne Kontakte beginnt, erreicht die anderen nie.
 Widerlegt ist deshalb die Fassung, in der alles positiv ist. Das ist die stärkere Aussage.
-**Lesart von mir:** „asymptotic stability region“ umfasst Stabilität und Anziehen. Wer nur das Anziehen meint, braucht für drei Gruppen (c+), siehe unten.
+**Lesart von mir:** „asymptotic stability region“ umfasst Stabilität und Anziehen. Wer nur das Anziehen meint, braucht für drei Gruppen (c+). Auch das ist bewiesen, siehe unten.
 
 ## 2. Die Aussagen
 
@@ -47,7 +48,7 @@ Widerlegt ist deshalb die Fassung, in der alles positiv ist. Das ist die stärke
 **„Instabil“ ist eine Aussage über Verläufe, nicht über Eigenwerte** (`not_stableIn_iff`, schon bewiesen): Es gibt einen festen Abstand r > 0, sodass beliebig nahe am Gleichgewicht Verläufe in B starten, die später mindestens r davon entfernt sind.
 Nicht gesagt ist, wohin sie stattdessen laufen, und nichts über Dauerwellen.
 
-> **(c+), stärkere Fassung, NICHT bewiesen und nicht in Lean.** Im selben Beispiel gibt es beliebig nahe an jedem Zustand aus B Startwerte in B − M, deren Verlauf **nicht** in das innere Gleichgewicht läuft. B − M wäre dann nicht einmal ein Einzugsbereich.
+> **(c+), stärkere Fassung, `ThreeGroupsMissTheorem`.** Im selben Beispiel gibt es beliebig nahe an jedem Zustand aus B Startwerte in B − M, deren Verlauf **nicht** in das innere Gleichgewicht läuft. B − M ist also nicht einmal ein Einzugsbereich. Nicht gesagt ist, dass die meisten Startwerte so sind, und auch nicht, wohin diese Verläufe laufen.
 
 > **`ConjectureFailsTheorem`.** Die erste Hälfte der Vermutung ist für vier Gruppen falsch, die zweite für drei, beides schon bei durchweg positiven Raten und Kontakten. Folgt aus (b) und (c).
 
@@ -108,7 +109,6 @@ Nicht gesagt ist, wohin sie stattdessen laufen, und nichts über Dauerwellen.
 - **(a)** Vergleich zweier Gleichgewichte über das Verhältnis der Neuinfektionen je Gruppe. In der Gruppe mit dem größten Verhältnis gibt es mindestens so viele Empfängliche wie vorher, in der mit dem kleinsten höchstens so viele. Beide können weder die jüngste Gruppe noch Nachbarn sein, dafür braucht man vier Gruppen.
 - **(b)** Einsetzen. S(A) > 0 folgt aus einem Vorzeichenwechsel von det(t − A) zwischen zwei positiven t.
 - **(c)** Eine quadratische Form im Abstand zweier Verläufe wächst nahe am Gleichgewicht mindestens wie e^(t/5) (`growing_le`). Dass es zu jedem Start in B einen Verlauf gibt, steht in `Dynamics.lean`. Dass es kein zweites inneres Gleichgewicht gibt, folgt aus (a).
-
-**Beweisidee (c+), nicht bewiesen** (die Vorablesung fand keinen offensichtlichen Fehler): `growing_le` gilt schon für zwei beliebige Verläufe nahe am Gleichgewicht.
-Liefe ein ganzer offener Bereich hinein, dann bliebe nach dem Satz von Baire ein kleinerer offener Bereich ab einer festen Zeit n ganz in der Nähe.
-Nahe an einem bekannten Verlauf kann man rückwärts rechnen und findet darin zwei Starts, deren Abstand zur Zeit n in der wachsenden Richtung liegt. Der Abstand müsste über alle Grenzen wachsen. Widerspruch.
+- **(c+)** Durch Widerspruch. `growing_le` gilt schon für zwei beliebige Verläufe nahe am Gleichgewicht.
+  Liefe ein ganzer offener Bereich hinein, dann bliebe nach dem Satz von Baire ein kleinerer offener Bereich ab einer festen Zeit n ganz in der Nähe.
+  Nahe an einem bekannten Verlauf kann man rückwärts rechnen und findet darin zwei Starts, deren Abstand zur Zeit n in der wachsenden Richtung liegt. Der Abstand müsste über alle Grenzen wachsen. Widerspruch.
