@@ -32,6 +32,18 @@ def models(kind, g, w, e=None, nu=None, **k):
         A0 = [[0, 0, 0, 2 * w], [0, -g, 0, 0], [0, g, -2 * w, 0], [0, 0, 2 * w, -2 * w]]
         A1 = [[-1, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, nu], [0, 0, 0, -nu]]
         kap, x0 = [0, 1, 0, 0], [1, 0, 0, 0]
+    elif kind == "STAGES":
+        # latency (if e), k["ni"] infectious stages, k["nr"] stages of immunity, Erlang distributed durations
+        ne, ni, nr = int(e is not None), k["ni"], k["nr"]
+        n = 1 + ne + ni + nr
+        rate = [0] + [e] * ne + [g * ni] * ni + [w * nr] * nr
+        A0, A1 = np.zeros((n, n)), np.zeros((n, n))
+        A1[0, 0], A1[1, 0] = -1, 1
+        for i in range(1, n):                          # rates a little apart: distinct eigenvalues
+            r = rate[i] * (1 + 1e-3 * i)
+            A0[i, i] -= r
+            A0[(i + 1) % n, i] += r
+        kap, x0 = [0] * (1 + ne) + [1] * ni + [0] * nr, [1] + [0] * (n - 1)
     elif kind == "TWO":
         # Wearing and Rohani 2009 without vaccination: S1, E1, I1, R, S2, E2, I2; repeat infections eta-infectious
         A0, A1 = np.zeros((7, 7)), np.zeros((7, 7))

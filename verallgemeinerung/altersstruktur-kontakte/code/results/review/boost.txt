@@ -1,0 +1,11 @@
+DE width 2, 25.9 d, 34 y, 6.6 R0 1.98 growth 0.0028 frequency 0.741 unstable 2 True ok 1 cond 3e+00
+DE width 2, 25.9 d, 34 y, 6.6 R0 2.2 growth 0.0035 frequency 0.795 unstable 2 True ok 1 cond 3e+00
+DE width 2, 25.9 d, 34 y, 6.6 R0 2.4 growth 0.0021 frequency 0.840 unstable 2 True ok 1 cond 3e+00
+DE width 2, 25.9 d, 34 y, 6.6 R0 3 growth -0.0117 frequency 0.981 unstable 0 True ok 1 cond 3e+00
+DE width 2, 25.9 d, 34 y, 6.6 R0 12 growth -0.1000 frequency nan unstable 0 True ok 1 cond 4e+00
+everybody alike, 19.65 d, 17.15 y, 5.5 R0 12.4 growth 0.0262 frequency 2.251 unstable 2 True ok 1 cond 3e+00
+everybody alike, 19.65 d, 17.15 y, 5.5 R0 16 growth 0.0070 frequency 2.495 unstable 2 True ok 1 cond 4e+00
+same rates, POLYMOD R0 12.4 growth -0.1181 frequency 2.695 unstable 0 True ok 1 cond 4e+00
+section 4 case, classes below 20 y of width 1 R0 4.3933 growth 0.0108 frequency 1.652 unstable 2 True ok 1 cond 3e+00
+section 4 case, classes below 20 y of width 2 R0 4.3933 growth 0.0133 frequency 1.640 unstable 2 True ok 1 cond 3e+00
+section 4 case, classes below 20 y of width 5 R0 4.3933 growth -0.0150 frequency 1.668 unstable 0 True ok 1 cond 3e+00

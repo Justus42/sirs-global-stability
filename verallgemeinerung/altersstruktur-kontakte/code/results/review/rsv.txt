@@ -1,0 +1,7 @@
+RSV 7 d, latency 2.5 d, 230 d in 1 stages R0 1.8 growth -1.3587 frequency 6.733 unstable 0 True ok 1 cond 5e+00
+RSV 7 d, latency 2.5 d, 230 d in 2 stages R0 1.8 growth -0.8852 frequency 7.187 unstable 0 True ok 1 cond 8e+00
+RSV 7 d, latency 2.5 d, 230 d in 4 stages R0 1.8 growth -0.3274 frequency 7.317 unstable 0 True ok 1 cond 2e+01
+RSV 7 d, latency 2.5 d, 230 d in 6 stages R0 1.8 growth -0.0127 frequency 7.309 unstable 0 True ok 1 cond 3e+01
+RSV 7 d, latency 2.5 d, 230 d in 7 stages R0 1.8 growth 0.0981 frequency 7.302 unstable 2 True ok 1 cond 4e+01
+RSV 7 d, latency 2.5 d, 230 d in 8 stages R0 1.8 growth 0.1888 frequency 7.295 unstable 2 True ok 1 cond 5e+01
+RSV 7 d, latency 2.5 d, 230 d in 10 stages R0 1.8 growth 0.3274 frequency 7.285 unstable 2 True ok 1 cond 7e+01
