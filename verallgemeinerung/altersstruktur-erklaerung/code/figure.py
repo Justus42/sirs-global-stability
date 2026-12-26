@@ -2,7 +2,7 @@
 
 The rates are those of `levelRates` in lean/SIRS/AgeStructure/LevelsStatement.lean, including the susceptibility
 1/10^8 and the death rate 1/(70 - a) from age 44 on.  Both populations start without immunity.  They differ only
-in the share that is infected at time 0.
+in the share that is infected at time 0, which is the same at every age.
 
 This is a floating-point simulation, not a proof.  The program also reports from when on the level stays in the
 window of the Lean theorem `two_levels` ([1/50, 1/20] or [3, 5]) for one life span of 70 years.
@@ -115,7 +115,7 @@ def plot(m, eq, runs):
         end = 100 * m.share(eq[k])
         a.text(YEARS, end + 3, f"läuft auf {end:.0f} von 100 zu", color=col, ha="right")
         b.plot(m.age, 100 * eq[k][1], color=col, lw=2.2, ls="-" if k == "high" else (0, (4, 1.2)))
-    a.plot([], [], "o", ms=8, mfc="white", mec="0.35", mew=2, label="ab hier greift der Lean-Satz (siehe Text)")
+    a.plot([], [], "o", ms=8, mfc="white", mec="0.35", mew=2, label="ab hier greift der Lean-Satz, falls die Rechnung stimmt")
     a.legend(frameon=False, loc="upper left", fontsize=9, borderaxespad=0)
     a.set(xlim=(0, YEARS + 4), ylim=(-1, 100), xlabel="Jahre", ylabel="Infizierte in der Bevölkerung (%)")
     a.set_title("a  Gleiche Raten, anderer Anfang:\n    zwei verschiedene Niveaus")
