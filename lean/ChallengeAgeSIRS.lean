@@ -28,8 +28,8 @@ the paper at almost every age. `R0` is the spectral radius of the next generatio
 
 **The results.**
 
-* `exactly_one_equilibrium`: if at almost every age `γ ≤ 2 * δ`, so that the mean duration `1 / δ` of immunity is at most
-  twice the mean duration `1 / γ` of the infection, there is exactly one equilibrium with infection for `1 < R0`, and
+* `exactly_one_equilibrium`: if at almost every age `γ ≤ 2 * δ`, so that, at the rates of that age, the mean duration `1 / δ`
+  of immunity is at most twice the mean duration `1 / γ` of the infection, there is exactly one equilibrium with infection for `1 < R0`, and
   none for `R0 ≤ 1`.
 * `every_start_settles`: if moreover `1 < R0`, every start with infected people has exactly one solution, and this
   solution tends to that equilibrium, uniformly in age.

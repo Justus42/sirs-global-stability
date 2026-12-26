@@ -15,7 +15,7 @@ This is hard if age matters: for how easily people are infected, how fast they r
 
 ## The answer
 
-**Yes, if protection is short.** Suppose the infection can spread (*R₀ > 1*), and at every age protection lasts on average at most twice as long as the infection. Then the model has exactly one level, and from every start with infected people it is approached. This is proved in Lean.
+**Yes, if protection is short.** Suppose the infection can spread (*R₀ > 1*), and at every age protection lasts on average at most twice as long as the infection. Then the model has exactly one level, and from every start with infected people it is approached. This is proved in Lean. ("At every age" compares the rates of that age: how long the infection and the protection would last if a person kept these rates. The same is meant below.)
 
 **Otherwise not always.** The figure shows an example in which history decides: one population ends at 4 in 100 infected, the other at 74 in 100. Both levels are stable: after a small disturbance the infection returns to the same level. That this example has two stable levels is proved in Lean. The numbers 4 and 74 and the way there are computed.
 
@@ -49,7 +49,7 @@ Ages run from 0 to a maximal age *ω*. *μ* is the death rate, *m* the birth rat
 | `unique_iff_factor_le_two` | "With *γ ≤ cδ* and *R₀ > 1* there is never more than one equilibrium with infection" is true exactly if *c ≤ 2* |
 | `two_stable_levels` | The example of the figure: *ω = 70*, *14.5 < R₀ < 14.6*, two stable equilibria with infection. Each attracts every solution that at some time is near it, or whose level of infection stays in a fixed window around it for 70 years |
 | `level_between` | A third equilibrium lies between the two |
-| `starts_near_the_levels` | From every start near one of the two there is exactly one solution, and it tends to that equilibrium |
+| `starts_near_the_levels` | From every start near one of the two there is exactly one solution, and it tends to that equilibrium. These are the same two equilibria as in `two_stable_levels`: each window contains only one |
 
 "Near" means: at every age *S*, *I* and *R* each differ by at most 1/1100 (low level) or 1/7 (high level) of the people of this age; for `starts_near_the_levels` by less than this. The level of infection is the number of infected people, weighted with their infectiousness; the windows are [1/50, 1/20] and [3, 5].
 
@@ -78,14 +78,14 @@ Ages run from 0 to a maximal age *ω*. *μ* is the death rate, *m* the birth rat
 | Uniqueness for lifelong immunity | El-Doma 2006, p. 53; Franceschetti, Pugliese and Breda 2012 for SIR with separable mixing |
 | Uniqueness with fading immunity | called an open problem by El-Doma 2006, p. 58, in a broader model, and left open in section 8 of the paper |
 | A unique equilibrium with infection for *R₀ > 1* in "a new age-structured SIRS endemic model" | Khan and Zaman 2018, **not read in full** |
-| An equilibrium with infection above the threshold in an age-structured SIRS model with vaccination | Li and Gupur 2004, **not read in full** |
+| An equilibrium with infection above the threshold in an age-structured SIRS model with vaccination | Gupur and Li 2004, **not read in full** |
 | Several equilibria with infection: SIR with mixing that is not separable | Franceschetti, Pugliese and Breda 2012 |
 | The same with separable mixing, but with deaths from the disease and without recovery | Breda and Visetti 2012 |
-| Two stable levels in a malaria model with age, found numerically | Griffin 2016 |
+| Two stable levels in a malaria model with age, found numerically for some parameters, not the best-fitting ones | Griffin 2016 |
 | An unstable equilibrium with infection, separable mixing, lifelong immunity | Thieme 1991 (abstract only) |
 | With age groups, the equilibrium "could be unstable for unusual or asymmetric choices" of the contact rates, without an example | Hethcote 2000, p. 637 |
 
-We have not checked the proofs of others. **Khan and Zaman 2018 and Li and Gupur 2004 we know only from their abstracts**; the full texts were not available to us. If the model of Khan and Zaman contained the one here, their uniqueness would contradict our examples. The abstract says that people become susceptible again "after a fixed period of time", which would be another model, but we cannot tell.
+We have not checked the proofs of others. **Khan and Zaman 2018 and Gupur and Li 2004 we know only from their abstracts**; the full texts were not available to us. If the model of Khan and Zaman contained the one here, their uniqueness would contradict our examples. The abstract says that people become susceptible again "after a fixed period of time", which would be another model, but we cannot tell.
 
 Breda and Visetti call it well known (p. 25 of the arXiv version) that the equilibrium is unique if the population size is fixed and mixing is of the separable kind. Taken literally, this contradicts our examples. We suppose that models without loss of immunity are meant; the two papers cited there were not read.
 
@@ -122,11 +122,11 @@ The main work was done by an AI model.
 
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the examples, the proofs on paper and in Lean, the literature search, the reviews, the figure and the texts.
 - **Claude Opus 5.6** in a separate chat: the idea of an example with several equilibria, with five age stages. The sessions simplified it.
-- **Further sessions of Claude Opus 5.6**, which took no part in the proof they reviewed: reports on [one level and convergence](../pruefungen/pr-273.md), [two levels](../pruefungen/pr-289.md), [given starts](../pruefungen/pr-290.md), [starts near the levels](../pruefungen/pr-300.md) and [the factor 2](../pruefungen/pr-316.md), and on the [German text and figure](../pruefungen/pr-312.md) with its [last changes](../pruefungen/pr-322.md). All in German.
+- **Further sessions of Claude Opus 5.6**, which took no part in the proof they reviewed: reports on [one level and convergence](../pruefungen/pr-273.md), [two levels](../pruefungen/pr-289.md), [given starts](../pruefungen/pr-290.md), [starts near the levels](../pruefungen/pr-300.md) and [the factor 2](../pruefungen/pr-316.md), and on the [German text and figure](../pruefungen/pr-312.md) with its [last changes](../pruefungen/pr-322.md). One more session read [the files of this entry and this text](../pruefungen/pr-324.md); the errors it found in the text were corrected. All in German.
 - **A model run by Antigravity** (Google; the report does not name it, our log says Gemini, version unknown): a reading of the written proof on the two levels and of the statements of uniqueness and convergence in Lean, not of proofs in Lean ([report](../pruefungen/gegenlesen-antigravity-alter.md), in German).
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came from him.
 
-The files of this entry and this text have not been reviewed yet. No model of another family has checked the proofs in Lean.
+No model of another family has checked the proofs in Lean.
 
 ## References
 
@@ -134,7 +134,7 @@ The files of this entry and this text have not been reviewed yet. No model of an
 - M. El-Doma. *Analysis of an SIRS Age-Structured Epidemic Model with Vaccination and Vertical Transmission of Disease.* [Appl. Appl. Math. 1(1) (2006), 36–61](https://digitalcommons.pvamu.edu/aam/vol1/iss1/4). Read in full.
 - H. W. Hethcote. *The Mathematics of Infectious Diseases.* [SIAM Rev. 42(4) (2000), 599–653](https://doi.org/10.1137/S0036144500371907). Relevant pages read.
 - A. Khan, G. Zaman. *Asymptotic Behavior of an Age-Structured SIRS Endemic Model.* [Appl. Comput. Math. 17(2) (2018), 185–204](http://acmij.az/view.php?id=475&lang=en&menu=journal). Abstract only.
-- X.-Z. Li, G. Gupur. *Global stability of an age-structured SIRS epidemic model with vaccination.* [Discrete Contin. Dyn. Syst. Ser. B 4(3) (2004), 643–652](https://doi.org/10.3934/dcdsb.2004.4.643). Abstract only.
+- G. Gupur, X.-Z. Li. *Global stability of an age-structured SIRS epidemic model with vaccination.* [Discrete Contin. Dyn. Syst. Ser. B 4(3) (2004), 643–652](https://doi.org/10.3934/dcdsb.2004.4.643). Abstract only.
 - A. Franceschetti, A. Pugliese, D. Breda. *Multiple endemic states in age-structured SIR epidemic models.* [Math. Biosci. Eng. 9(3) (2012), 577–599](https://doi.org/10.3934/mbe.2012.9.577). Read.
 - D. Breda, D. Visetti. *Existence, multiplicity and stability of endemic states for an age-structured S–I epidemic model.* [Math. Biosci. 235 (2012), 19–31](https://doi.org/10.1016/j.mbs.2011.10.004), [arXiv:0806.3424](https://arxiv.org/abs/0806.3424). Read in parts.
 - J. T. Griffin. *Is a reproduction number of one a threshold for Plasmodium falciparum malaria elimination?* [Malar. J. 15 (2016), 389](https://doi.org/10.1186/s12936-016-1437-9). Read.

@@ -9,7 +9,7 @@ project:
 
     We prove in Lean 4, for the model of 2019 under its assumptions and with separable mixing (infection rate = susceptibility of one person times infectiousness of the other):
 
-    1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost, so that immunity lasts on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
+    1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost; if a person kept the rates of that age, immunity would then last on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
 
     2. The factor 2. For every factor above 2 there are rates with R0 > 1 and at least three equilibria with infection. What matters is how many mean durations of immunity fit into the maximal life span. The factor 2 is sharp if this number may be arbitrarily large. If it is bounded, the limit may be higher; this is not settled here.
 
@@ -17,7 +17,7 @@ project:
 
     The rates in 2 and 3 are artificial. Nothing follows for real diseases or measures against them. In respiratory infections immunity usually lasts much longer than 1 allows.
 
-    Known before: existence for R0 > 1, no equilibrium with infection for R0 <= 1, and exactly one solution for every start (Okuwa et al.). Several equilibria were known in related models, and Hethcote (2000) remarked, without an example, that with age groups the equilibrium could be unstable for unusual contact rates. Khan and Zaman (2018) report a unique equilibrium with infection for an age-structured SIRS model. Of that paper and of Li and Gupur (2004) we know only the abstracts and cannot say how they relate to our results. We did not check proofs of others. Our limited searches until 26 December 2026 do not show whether the results above were known.
+    Known before: existence for R0 > 1, no equilibrium with infection for R0 <= 1, and exactly one solution for every start (Okuwa et al.). Several equilibria were known in related models, and Hethcote (2000) remarked, without an example, that with age groups the equilibrium could be unstable for unusual contact rates. Khan and Zaman (2018) report a unique equilibrium with infection for an age-structured SIRS model. Of that paper and of Gupur and Li (2004), on such a model with vaccination, we know only the abstracts and cannot say how they relate to our results. We did not check proofs of others. Our limited searches until 26 December 2026 do not show whether the results above were known.
 
     An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has checked them, this text, or whether both agree.
   authors:
@@ -63,12 +63,12 @@ sources:
     relationship: background
     note: "Not read in full, only the abstract. It reports a unique equilibrium with infection whenever R0 > 1, locally stable \"under certain conditions\", for \"a new age-structured SIRS endemic model\" in which people become susceptible again \"after a fixed period of time\". We do not know the assumptions or whether age means the age of a person. If its model contained the one here, its uniqueness would contradict factor_two_is_sharp and two_stable_levels; if it applies to the rates here, exactly_one_equilibrium may overlap with it."
   - title: "Global stability of an age-structured SIRS epidemic model with vaccination"
-    authors: ["Xue-Zhi Li", "Geni Gupur"]
+    authors: ["Geni Gupur", "Xue-Zhi Li"]
     id: "doi:10.3934/dcdsb.2004.4.643"
     type: paper
     location: "Discrete and Continuous Dynamical Systems - Series B 4(3) (2004), 643-652"
     relationship: background
-    note: "Not read in full, only the abstract. According to it the state without infection is stable below the threshold, and an equilibrium with infection exists above it. The abstract mentions neither uniqueness nor stability of that equilibrium. According to El-Doma (2006, p. 39) the model is the one of that paper without infection at birth."
+    note: "Not read in full, only the abstract. According to it the state without infection is stable below the threshold, and an equilibrium with infection exists above it. The abstract mentions neither uniqueness nor stability of that equilibrium. El-Doma (2006) cites it as Li and Gupur. According to p. 39 there, the model is the one of El-Doma without infection at birth."
   - title: "Multiple endemic states in age-structured SIR epidemic models"
     authors: ["Andrea Franceschetti", "Andrea Pugliese", "Dimitri Breda"]
     id: "doi:10.3934/mbe.2012.9.577"
@@ -146,13 +146,14 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all seven theorems as they stand in the library"
+    - "Claude Opus 5.6 (Anthropic), another session that took no part in the draft or the proofs: the statements of this entry, their translation to the library, the check scripts and the texts"
     - "Antigravity (Google; the report does not name the model, the log of the project says Gemini, version unknown): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions, except for Antigravity. All reports are in German.
-    THIS ENTRY ITSELF (ChallengeAgeSIRS.lean, SolutionAgeSIRS.lean, this file, EXPLAINER.md) HAS NOT BEEN REVIEWED YET. The reviews below are about the theorems in the library, from which the entry is derived.
-    Before the proofs, other sessions read the statements (pruefungen/altersstruktur-eindeutig-lean-aussage, -einpendeln-lean-aussage, -existenz-lean-aussage, -zwei-niveaus-lean-aussage, -grenze-2-lean-aussage). The initial version of the statement on convergence excluded usual starts and was corrected.
-    After the proofs, further sessions built them, checked the axioms, ran leanchecker on the new files, wrote the statements out in plain terms and derived them in Lean: pruefungen/pr-273.md (uniqueness and convergence), pr-289.md (two stable levels and the third equilibrium), pr-290.md (solutions for given starts),
-    pr-300.md (starts near the two levels), pr-316.md (the factor 2). No error was found in the statements or the proofs in Lean. In pr-316.md the older written proof was not checked. The proof of unique_iff_factor_le_two follows one that the reader of the statement had supplied; a third session reviewed it.
+    This entry, 26 December 2026 (pruefungen/pr-324.md): a session that took no part in writing it compared the definitions with the source and the library, built both files, checked that the seven statements agree in them, read the check scripts and the texts, and found no error in the Lean files. It found four errors in the texts and the project log; those in the texts were corrected. It did not read Hethcote (2000) again. The reviews below are about the theorems in the library, from which the entry is derived.
+    Before the proofs, other sessions read the statements (pruefungen/altersstruktur-eindeutig-lean-aussage, -einpendeln-lean-aussage, -existenz-lean-aussage, -zwei-niveaus-lean-aussage, -grenze-2-lean-aussage). The initial version of the statement on convergence excluded usual starts and was corrected. The initial version of the statement on starts near the two levels was too weak, since it was met by a start that differs at a single age only; it was changed after an objection of its reviewer.
+    After the proofs, further sessions built them, checked the axioms, ran leanchecker on the new files and compared the statements with their plain wording; except in pr-300.md they also wrote them out in plain terms and derived them in Lean: pruefungen/pr-273.md (uniqueness and convergence), pr-289.md (two stable levels and the third equilibrium), pr-290.md (solutions for given starts),
+    pr-300.md (starts near the two levels), pr-316.md (the factor 2). No error was found in the final statements or the proofs in Lean. In pr-316.md the older written proof was not checked. The proof of unique_iff_factor_le_two follows one that the reader of the statement had supplied; a third session reviewed it.
     Antigravity, 25 December 2026 (pruefungen/gegenlesen-antigravity-alter.md): found small gaps in the written proof on the two levels, which were closed, and no error that affects a result; found that the statements of uniqueness and convergence agree with the source, of which it could read pages 1 to 19. It did not check proofs in Lean.
     No model of another family has read the statements on the factor 2, on the two stable levels and on given starts in Lean, or the texts of this entry.
 

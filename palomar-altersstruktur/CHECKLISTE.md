@@ -33,15 +33,16 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 - [x] Eigener Abgleich beider Dateien im Container: alle in den sieben Aussagen benutzten Definitionen gleich.
 - [x] Prüfskripte um das vierte Paar erweitert, mit eigenen Negativkontrollen. Vorhandene Prüfungen unverändert. Quelltextprüfung samt allen Kontrollen im Container bestanden.
 - [x] Metadaten gegen das Schema v0.4 geprüft. Einzige Abweichung: Autor und Verantwortlicher als Objekt mit ORCID statt als Text, genau wie im registrierten Netzsatz.
-- [x] Titel von Khan und Zaman 2018 und von Li und Gupur 2004 auf den Verlagsseiten oder bei Crossref nachgesehen. Li und Gupur: Seiten 643–652 laut Crossref, El-Doma druckt 645–654.
+- [x] Titel von Khan und Zaman 2018 und von Gupur und Li 2004 auf den Verlagsseiten oder bei Crossref nachgesehen. Gupur und Li (Reihenfolge laut Verlag, El-Doma zitiert umgekehrt): Seiten 643–652 laut Crossref, El-Doma druckt 645–654.
 - [x] Englische Fassung des Bildes (`figure/figure_en.py`, nur die Beschriftung ist anders als beim Original).
 - [x] Suche nach fremden Lean-Beweisen, siehe unten.
+- [x] Gegenlese des Eintrags durch eine andere Sitzung am Stand fa6d1bf (`pruefungen/pr-324.md`): Lean und Prüfskripte bestanden, vier nötige Änderungen (N1 bis N4). N1 bis N3 und die Anregungen A1 bis A6 sind eingearbeitet, N4 steht unter „Offen“.
 
 ## Offen
 
 - [ ] `lake comparator` und voller Lauf auf GitHub. Im Container fehlt `bwrap`. Der vierte Vergleich verlängert den Lauf, die Zeitgrenzen in `.github/workflows/lean.yml` sind unverändert.
-- [ ] Gegenlese des Eintrags durch eine andere Sitzung: Aussagen, Übersetzung, Skripte, Metadaten, `EXPLAINER.md`, `KURZFASSUNG.md`.
-- [ ] Danach unter `review` in den Metadaten und am Ende von „Who did what“ nachtragen, dass der Eintrag gelesen ist. Dort steht jetzt ausdrücklich das Gegenteil.
+- [ ] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) vor diesem Eintrag mergen, die Texte verweisen darauf.
+- [ ] Runde 14 in `LOG.md` nachtragen (Koordinator): Faktor 2 (314, 316), Bild und Erklärung (312, 322) und dieser Eintrag fehlen dort.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Bisher las Antigravity nur den Handbeweis zu zwei Niveaus und die Aussagen zu Eindeutigkeit und Einpendeln. Faktor 2, zwei Niveaus und gegebene Starts in Lean sowie die Texte hat keines gelesen.
 - [ ] Welches Modell hinter Antigravity stand: Der Bericht nennt keines, `LOG.md` sagt „Gemini, Modellversion nicht ausgewiesen“. So steht es auch im Eintrag.
 - [ ] Wortlaut von Titel und Abstract: Freigabe durch Justus. Danach keine Änderung ohne neue Freigabe.
@@ -52,7 +53,7 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 
 | Wo | Wonach | Ergebnis |
 |---|---|---|
-| Websuche, vier Anfragen | Epidemiemodelle mit Alter in Lean und Mathlib; in atlas-lean und left-to-solve-biology; McKendrick–von Foerster; Isabelle, Coq, Rocq | kein fremder Beweis zu einem Epidemiemodell mit Lebensalter. Gefunden: eine Arbeit zum einfachen SIR-Modell in Isabelle/HOL (arXiv 2605.02474) und eine mit Lean-Anhang zu Wachstumsrate und Reproduktionszahlen (arXiv 2605.30382), beide anderes Thema |
+| Websuche, vier Anfragen | Epidemiemodelle mit Alter in Lean und Mathlib; in atlas-lean und left-to-solve-biology; McKendrick–von Foerster; Isabelle, Coq, Rocq | kein fremder Beweis zu einem Epidemiemodell mit Lebensalter. Gefunden: eine Arbeit zum einfachen SIR-Modell in Isabelle/HOL (arXiv 2605.02474) und eine zu Wachstumsrate und Reproduktionszahlen (arXiv 2605.30382), beide anderes Thema |
 | Palomar, Schnittstelle, 4677 Einträge | 17 Suchwörter, dazu MSC 92D (nur die ersten 25 Treffer) | kein Eintrag zu Epidemien mit Altersstruktur. PALOMAR-2026-12-11-000035 betrifft die effektive Populationsgröße mit Altersstruktur, anderes Thema. Zu Epidemien sonst die beiden eigenen Einträge |
 
 Keine Suche wurde vom Sicherheitsfilter gestoppt.
