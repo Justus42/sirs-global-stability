@@ -1,0 +1,8 @@
+omega=  0.5  closed form 0.409319  quadrature of P 0.409312
+omega=  2.0  closed form 0.179174  quadrature of P 0.179167
+omega=  3.2  closed form 0.048291  quadrature of P 0.048284
+omega=  4.0  closed form 0.036574  quadrature of P 0.036567
+omega=  6.0  closed form 0.020567  quadrature of P 0.020560
+omega=  9.5  closed form 0.010486  quadrature of P 0.010479
+omega= 11.0  closed form 0.008532  quadrature of P 0.008526
+Psi from the definition 0.5126061995186175  closed form 0.5136920931492706

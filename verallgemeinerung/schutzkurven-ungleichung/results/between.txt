@@ -1,0 +1,31 @@
+I < 0 means: the intermediate inequality is violated.  Control: P=exp(-t), where it is a theorem.
+P=exp(-t)                                        h=0.01 p(0)T=0.995 L= 10  I= 5.5344   J/J0 at the end 1.00000
+P=exp(-t)                                        h=0.01 p(0)T=0.995 L=100  I= 6.9082   J/J0 at the end 1.00000
+P=exp(-t)                                        h=0.01 p(0)T=0.995 L=300  I= 9.9609   J/J0 at the end 1.00000
+P=exp(-t)                                        h=0.0025 p(0)T=0.999 L= 10  I= 5.6576   J/J0 at the end 1.00000
+P=exp(-t)                                        h=0.0025 p(0)T=0.999 L=100  I= 7.0669   J/J0 at the end 1.00000
+P=exp(-t)                                        h=0.0025 p(0)T=0.999 L=300  I= 10.1985   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.01 p(0)T=0.500 L= 10  I= 0.5029   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.01 p(0)T=0.500 L=100  I=-9.5938   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.01 p(0)T=0.500 L=300  I=-32.0307   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.0025 p(0)T=0.500 L= 10  I= 0.5512   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.0025 p(0)T=0.500 L=100  I=-9.7939   J/J0 at the end 1.00000
+triangle P=max(1-t,0)                            h=0.0025 p(0)T=0.500 L=300  I=-32.7830   J/J0 at the end 1.00000
+gamma k=2                                        h=0.01 p(0)T=0.020 L= 10  I= 0.6618   J/J0 at the end 1.00000
+gamma k=2                                        h=0.01 p(0)T=0.020 L=100  I=-11.1395   J/J0 at the end 1.00000
+gamma k=2                                        h=0.01 p(0)T=0.020 L=300  I=-37.3644   J/J0 at the end 1.00000
+gamma k=2                                        h=0.0025 p(0)T=0.005 L= 10  I= 0.6919   J/J0 at the end 1.00000
+gamma k=2                                        h=0.0025 p(0)T=0.005 L=100  I=-11.2580   J/J0 at the end 1.00000
+gamma k=2                                        h=0.0025 p(0)T=0.005 L=300  I=-37.8133   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.01 p(0)T=0.029 L= 10  I= 1.7151   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.01 p(0)T=0.029 L=100  I=-7.8185   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.01 p(0)T=0.029 L=300  I=-29.0042   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.0025 p(0)T=0.007 L= 10  I= 1.7589   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.0025 p(0)T=0.007 L=100  I=-7.8556   J/J0 at the end 1.00000
+SIRS, rates 1 and 5                              h=0.0025 p(0)T=0.007 L=300  I=-29.2211   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.01 p(0)T=0.748 L= 10  I= 5.8256   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.01 p(0)T=0.748 L=100  I= 1.9564   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.01 p(0)T=0.748 L=300  I=-6.6420   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.0025 p(0)T=0.750 L= 10  I= 6.0064   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.0025 p(0)T=0.750 L=100  I= 2.0614   J/J0 at the end 1.00000
+convex, not log-convex: (max(1-t,0)+exp(-t))/2   h=0.0025 p(0)T=0.750 L=300  I=-6.7053   J/J0 at the end 1.00000
