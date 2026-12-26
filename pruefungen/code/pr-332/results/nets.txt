@@ -1,0 +1,2 @@
+mix Netze 500  Schwankung Ende < 1e-3: 500  sonst kleiner als zur Halbzeit*0.7: 0  nicht fallend: 0  groesste Schwankung 0.0  Abstand zum Gleichgewicht: Median 3.2e-12, groesster 1.6e-09  R0 1.08..30.8
+chain Netze 500  Schwankung Ende < 1e-3: 463  sonst kleiner als zur Halbzeit*0.7: 1  nicht fallend: 36  groesste Schwankung 19.5687  Abstand zum Gleichgewicht: Median 3.6e-12, groesster 6.3  R0 1.08..30.5
