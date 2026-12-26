@@ -1,6 +1,6 @@
 # Zu (∗): Gegenbeispiel, Grenze, Zwischenungleichung. Herleitungen
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handrechnung, dazu gesicherte und ungesicherte Rechnungen, jeweils gekennzeichnet. Von keinem Mathematiker gelesen. Bezeichnungen wie in [K] = `../schutzverlauf-klasse/SATZ.md`. Es ist S = 1 − P∗J, P(t) = P(ζ > t), P(0+) = 1, T = E ζ, p die Dichte von ζ, und
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handrechnung, dazu gesicherte und ungesicherte Rechnungen, jeweils gekennzeichnet. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-348.md`), deren Befunde sind eingearbeitet. Von keinem Mathematiker gelesen. Bezeichnungen wie in [K] = `../schutzverlauf-klasse/SATZ.md`. Es ist S = 1 − P∗J, P(t) = P(ζ > t), P(0+) = 1, T = E ζ, p die Dichte von ζ, und
 
 ```
 Psi = ⟨ln S⟩ + ln⟨J/S⟩ − ln⟨J⟩ .        (∗) sagt Psi ≥ 0.
@@ -61,25 +61,27 @@ Beide Schranken sind gesichert, die Programme benutzen verschiedene Bibliotheken
 | N = 8 | 0,098 | 0,066 | 0,043 | 0,031 | 0,057 (bei s = 0,03) |
 | N = 12 | 0,096 | 0,063 | | | |
 
-Alle Werte mit s = 0,1, außer dem letzten. Der Abstand schrumpft nur mit dem Logarithmus der Länge. **Deutung:** Damit S zur Stufe wird, müssen sich die Schutzdauern um einen Zeitpunkt der Periode häufen. Re P̂ ≥ 0 erlaubt das nur, wenn sich die Häufung über viele Größenordnungen von ζ verteilt.
+Alle Werte mit s = 0,1, außer dem letzten. Eine Verletzung fand diese Suche nie, der kleinste Wert ist +0,031. Der Abstand schrumpft nur langsam, etwa mit dem Logarithmus der Länge. **Deutung:** Damit S zur Stufe wird, müssen sich die Schutzdauern um einen Zeitpunkt der Periode häufen. Re P̂ ≥ 0 erlaubt das nur, wenn sich die Häufung über viele Größenordnungen von ζ verteilt.
 
-**Höchstdauer.** Eine Schranke ζ ≤ L allein schließt den Mechanismus nicht aus. Nur L/τ zählt, und τ ist frei. Schneidet man das Beispiel sehr weit hinten ab und gleicht den kleinen Fehler mit etwas größerem δ aus, bleibt die Verletzung (überschlagen, nicht ausgeführt).
+**Höchstdauer.** Eine Schranke ζ ≤ L allein schließt den Mechanismus nicht aus. Nur L/τ zählt, und τ ist frei. Schneidet man das Beispiel sehr weit hinten ab und gleicht den kleinen Fehler mit etwas größerem δ aus, bleibt die Verletzung (überschlagen, nicht ausgeführt). Ein gesichertes Beispiel mit begrenztem ζ und Gewichten 1/n statt qⁿ/n steht in `../../pruefungen/pr-348.md`, Abschnitt 3 (vom Prüfer, noch nicht gegengelesen).
 
 ## 4. Zusatzbedingung: nur ein Gipfel
 
-*Steigt p bis zu einer Stelle und fällt danach, ist für jede Periode τ |Στp((x+k)τ) − 1| ≤ τ·max p,* also |F(x) − x| ≤ τ·max p·min(x, 1−x). Das ist der übliche Vergleich von Summe und Integral. ∎ Kurze Perioden geben also immer fast gerade Sägezähne, egal wie lang der Auslauf ist. Der Mechanismus aus Abschnitt 2 braucht dagegen eine Periode, die gegen die Schutzdauer winzig ist. Er ist damit ausgeschlossen, **(∗) aber nicht bewiesen**.
+*Steigt p bis zu einer Stelle und fällt danach, ist für jede Periode τ |Στp((x+k)τ) − 1| ≤ τ·max p,* also |F(x) − x| ≤ τ·max p·min(x, 1−x). Das ist der übliche Vergleich von Summe und Integral. ∎ Perioden, die kurz gegen 1/max p sind, geben also immer fast gerade Sägezähne.
+
+**Was das nicht sagt:** Hat ζ einen schmalen, hohen Gipfel und einen langen Auslauf, ist τ·max p bei Perioden von der Größe der Gipfelstelle nicht klein, und die Abschätzung ist leer. Dieser Fall ist hier weder durch die Abschätzung noch durch die Suche gedeckt. Eine Ergänzung dazu und eine Rechnung mit einem Gipfel bis 300 Perioden, ohne Verletzung, stehen in `../../pruefungen/pr-348.md`, Abschnitt 4 (vom Prüfer, noch nicht gegengelesen). (∗) ist auch damit für Verteilungen mit einem Gipfel **nicht bewiesen**.
 
 **Suche** (Gleitkomma). Quotient = Psi/(ln⟨S⟩ − ⟨ln S⟩), negativ heißt Verletzung. Schutzkurve und Verlauf werden zugleich gewählt.
 
 | Programm | Klasse | kleinster Quotient | Kontrolle: Bedingung um 0,05 gelockert |
 |---|---|---|---|
-| `one_pulse.py`, ein Stoß | ein Gipfel | 0,675 (24 Zellen je Periode), kleinster bei Gipfel nahe τ/2 | verletzt |
+| `one_pulse.py`, ein Stoß | ein Gipfel, ζ ≤ 2, 4 und 6 Perioden (24, 12 und 6 Zellen je Periode) | 0,675 / 0,700 / 0,725, kleinster bei Gipfel nahe τ/2 | verletzt |
 | `one_pulse.py`, ein Stoß | alle, ζ ≤ 6 Perioden | 0,46 | verletzt |
-| `many_pulses.py joint`, bis 24 Stöße | ein Gipfel | 0,63 (20 Läufe) | 8 von 8 verletzt |
+| `many_pulses.py joint`, bis 24 Stöße | ein Gipfel, ζ ≤ 2 bis 4 Perioden | 0,63 (20 Läufe) | 8 von 8 verletzt |
 | `many_pulses.py joint`, 16 Stöße | alle, ζ ≤ 2 Perioden | 0,57 (8 Läufe) | 8 von 8 verletzt |
-| dasselbe, eine Störung in unendlich langer Periode | ein Gipfel / alle | 0,48 / 0,45 (je 8 Läufe) | nicht gerechnet |
+| dasselbe, eine Störung in unendlich langer Periode | ein Gipfel / alle, ζ ≤ 2 Musterlängen | 0,48 / 0,45 (je 8 Läufe) | nicht gerechnet |
 
-**Feste Schutzkurven** (`many_pulses.py fixed`, Periode 3T, bis 192 Stöße). Der Quotient wird bei großen Störungen für jede Kurve klein, auch bei der Exponentialverteilung, wo (∗) ein Satz ist. Vergleichen muss man deshalb mit der ersten Zeile:
+**Feste Schutzkurven** (`many_pulses.py fixed`, nur die Periode 3T, bis 192 Stöße, je sechs Starts). Der Quotient wird bei großen Störungen für jede Kurve klein, auch bei der Exponentialverteilung, wo (∗) ein Satz ist. Vergleichen muss man deshalb mit der ersten Zeile. Alle Kurven außer der letzten vor der Kontrolle liegen 3 bis 16 % darunter:
 
 | ζ | 16 | 32 | 64 Stöße je T |
 |---|---|---|---|
@@ -128,7 +130,7 @@ Die frühere Suche (`../schutzverlauf-klasse/convex_attack.py`) fand das nicht, 
 ## 6. Was das für einen Beweis heißt
 
 1. (∗) für alle P mit Re P̂ ≥ 0 ist falsch. Vermutung A ist damit **nicht** widerlegt, aber der Weg dorthin über (∗) trägt nicht allgemein.
-2. Ein Beweis muss mehr über P benutzen als Re P̂ ≥ 0. „Nur ein Gipfel“ ist einfach, trifft Gamma und SIRS und hielt hier stand.
+2. Ein Beweis muss mehr über P benutzen als Re P̂ ≥ 0. „Nur ein Gipfel“ ist einfach, trifft Gamma und SIRS und hielt in den Suchen aus Abschnitt 4 stand.
 3. Er darf nicht über die Zwischenungleichung laufen, auch nicht für konvexe P.
 
 ## 7. Programme
