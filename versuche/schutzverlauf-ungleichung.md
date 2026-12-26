@@ -18,5 +18,5 @@
 **Offen geblieben:**
 
 - **(∗) für konvexe P bei ungleichen Stößen.** Zwischen Stößen ist S konkav, das gibt (∗) nur für gleiche Stöße in gleichem Abstand.
-- **(∗) für das gewöhnliche SIRS** (Summe zweier Exponentialzeiten): hier nicht angegangen.
+- **(∗) für alle Verteilungen mit einem Gipfel.** Für das gewöhnliche SIRS und Gamma mit Form 1 bis 2 behauptet bewiesen (`verallgemeinerung/schutzverlauf-sirs/SATZ.md`). Der Weg dort braucht eine Bernstein-Bedingung an 1/f̂. Bei nie steigendem Risiko hat das Fehlerglied das falsche Vorzeichen.
 - **Ein nach 4.1(iii) erlaubter Start, der nicht einläuft**, für das Beispiel aus Satz 2.
