@@ -40,13 +40,13 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 
 ## Offen
 
-- [ ] `lake comparator` und voller Lauf auf GitHub. Im Container fehlt `bwrap`. Der vierte Vergleich verlängert den Lauf, die Zeitgrenzen in `.github/workflows/lean.yml` sind unverändert.
-- [ ] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) vor diesem Eintrag mergen, die Texte verweisen darauf.
-- [ ] Runde 14 in `LOG.md` nachtragen (Koordinator): Faktor 2 (314, 316), Bild und Erklärung (312, 322) und dieser Eintrag fehlen dort.
+- [x] `lake comparator` und voller Lauf auf GitHub am Commit 838f0a9 bestanden (Lauf 51927774701, Build 47 Minuten bei einer Grenze von 75).
+- [x] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) ist auf `main`.
+- [x] Runde 14 steht in `LOG.md` (Pull Request 327), auch Faktor 2, Bild und Erklärung und dieser Eintrag.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Bisher las Antigravity nur den Handbeweis zu zwei Niveaus und die Aussagen zu Eindeutigkeit und Einpendeln. Faktor 2, zwei Niveaus und gegebene Starts in Lean sowie die Texte hat keines gelesen.
-- [ ] Welches Modell hinter Antigravity stand: Der Bericht nennt keines, `LOG.md` sagt „Gemini, Modellversion nicht ausgewiesen“. So steht es auch im Eintrag.
+- [x] Welches Modell hinter Antigravity stand: Gemini 4 Helium, Stufe high, laut Justus (26.12.2026). Der Bericht selbst nennt keines, beides steht so im Eintrag.
 - [ ] Wortlaut von Titel und Abstract: Freigabe durch Justus. Danach keine Änderung ohne neue Freigabe.
-- [ ] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) lesen lassen und vor diesem Eintrag mergen, die Texte verweisen darauf.
+- [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
 - [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
 - [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.
 

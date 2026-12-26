@@ -152,7 +152,7 @@ review:
   reviewers:
     - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all seven theorems as they stand in the library"
     - "Claude Opus 5.6 (Anthropic), another session that took no part in the draft or the proofs: the statements of this entry, their translation to the library, the check scripts and the texts"
-    - "Antigravity (Google; the report does not name the model, the log of the project says Gemini, version unknown): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
+    - "A model run by Antigravity (Google; Gemini 4 Helium, high, according to Justus Jeserigk; the report does not name it): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions, except for Antigravity. All reports are in German.
     This entry, 26 December 2026 (pruefungen/pr-324.md): a session that took no part in writing it compared the definitions with the source and the library, built both files, checked that the seven statements agree in them, read the check scripts and the texts, and found no error in the Lean files. It found four errors in the texts and the project log; those in the texts were corrected. It did not read Hethcote (2000) again. The reviews below are about the theorems in the library, from which the entry is derived.
