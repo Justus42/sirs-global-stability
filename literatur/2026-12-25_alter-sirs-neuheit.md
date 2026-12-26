@@ -5,6 +5,7 @@ hat den Stand `bc54d45` gegengelesen (`pruefungen/pr-260.md`), ihre Befunde sind
 **Nachtrag vom selben Tag:** El-Doma 2006 und Tudor 1985 sind jetzt ganz gelesen (von Justus beschafft). Khan und Zaman 2018 sind neu eingeordnet, auch
 gegenüber den Ergebnissen aus Runde 12. Eine andere Sitzung hat den Nachtrag am Stand `f596ce7` geprüft
 (`pruefungen/pr-282.md`), ihre Befunde sind eingearbeitet.
+**Nachgetragen am 26.12.2026** (Logbuch-Thread): Ergebnisse zu Tudor aus `pruefungen/tudor-1985.md`, `verallgemeinerung/tudor-eindeutigkeit/BEWEIS.md` und `verallgemeinerung/altersstruktur-dauerwelle/BEWEIS.md`, gegengelesen in `pruefungen/pr-293.md`, `pr-303.md` und `pr-302.md`.
 [V] = Volltext der einschlägigen Abschnitte gelesen, [A] = nur Abstract oder Referat, [S] = nur Suchauszug, [E] = eigene Überlegung, ungeprüft.
 
 ## 1. Ergebnis
@@ -32,8 +33,9 @@ gegenüber den Ergebnissen aus Runde 12. Eine andere Sitzung hat den Nachtrag am
 5. **Nicht neu ist, dass es zu jedem Start genau eine Lösung für alle Zeiten gibt:** Okuwa u. a. 2019, Proposition 2.2, und für stetige Raten schon El-Doma 2006,
    Theorem 2 [V]. Ein Lean-Beweis davon wäre eine Formalisierung, kein neuer Satz.
 6. **Tudor vermutete 1985**, dass bei lebenslanger Immunität mit Altersgruppen genau ein Gleichgewicht alles anzieht. Einen Beweis oder eine Widerlegung für genau
-   sein Modell habe ich in der Literatur nicht gefunden. Unsere Sätze entscheiden sie nicht. Ein Rechenbeispiel des Prüfers widerlegt die Hälfte zur Stabilität,
-   Status behauptet (Abschnitt 5).
+   sein Modell habe ich in der Literatur nicht gefunden. Unsere Sätze entscheiden sie nicht. **Die Hälfte zur Stabilität ist in
+   Tudors Allgemeinheit widerlegt**, durch zwei geprüfte Beispiele mit drei Gruppen (Abschnitt 5, `pruefungen/tudor-1985.md`). Hethcote 2000 nannte die Möglichkeit schon, ohne Beispiel.
+   **Die Hälfte zur Eindeutigkeit ist ebenfalls widerlegt**, durch geprüfte Beispiele mit vier Gruppen (`verallgemeinerung/tudor-eindeutigkeit/BEWEIS.md`).
 
 ## 2. Die beiden Ausgangsarbeiten
 
@@ -253,14 +255,22 @@ Zum SIRS-Fall, um den es bei uns geht, sagt Tudor über das Gleichgewicht mit In
 
 | Arbeit | Lesestand | Was sie zur Vermutung sagt |
 |---|---|---|
-| Zhou, Wang, Xiao, Li 2019, 10.1016/j.mbs.2018.12.003 | [A] (PubMed) | SIR mit Altersgruppen, vermutlich dieselbe Modellart. Bei R0 > 1 global stabil „under a sufficient condition“. **Teilantwort**, die Bedingung kennen wir nicht. Laut Suchauszug [S] nennen sie den Fall mit Altersgruppen bei Empfänglichen **und** Infizierten noch offen |
+| **Hethcote 2000**, SIAM Review 42, 599–653, S. 637 | [V], einschlägige Seiten | Altersgruppen wie bei Tudor, zusätzlich mit Latenzzeit: Das Gleichgewicht „could be unstable for unusual or asymmetric choices“ der Kontaktraten. Ohne Beispiel und Beweis, ohne Bezug auf Tudors Vermutung |
+| Zhou, Wang, Xiao, Li 2019, 10.1016/j.mbs.2018.12.003 | [V], S. 27–30 und Schluss | dasselbe Gruppenmodell, allgemeiner. Nennen die globale Stabilität „still an open problem“. Ihr Satz braucht eine Bedingung, die bei Tudor **nie** erfüllt ist, weil dort niemand von außen in die oberen Gruppen kommt. Er sagt zu Tudors Vermutung also nichts |
+| Kuniya 2018, 10.3390/math6090147 | [V], Modell, Umformung, Diskussion | entspricht Tudors Modell mit zwei Gruppen, von denen nur die zweite ansteckt. Numerisch stabil. Mit einer dritten Gruppe kippt es |
+| Andreasen 1992, Tekster fra IMFUFA 233, Roskilde | [V], in Teilen | stetiges Alter, trennbare Kontakte: Instabilität und Dauerwelle durch Näherungsrechnung und Simulation, kein strenger Beweis |
 | Kuniya 2011, 10.1016/j.nonrwa.2011.03.011 | [S] | macht aus dem SIR-Modell mit Alter ein System mit Altersgruppen. Global stabil unter Zusatzannahmen, die wir nicht kennen. Zitiert Tudor |
 | Franceschetti u. a. 2012 | [V] | **mehrere** Gleichgewichte und Dauerwellen bei drei Altersklassen. Aber: Das Alter läuft stetig, jeder verlässt eine Klasse genau an der Altersgrenze. Bei Tudor geschieht der Wechsel zufällig mit fester Rate |
 | Thieme 1991 [A], Kuniya und Inaba 2023 [V] | | genau ein Gleichgewicht, das instabil sein kann, auch bei trennbaren Kontakten. Ebenfalls stetiges Alter |
 
-**Rechnung des Prüfers:** Die Hälfte zur Stabilität scheitert schon bei **drei Gruppen**. Sein Beispiel (γ = 100, nur Gruppe 3 steckt an) hat ein inneres Gleichgewicht
-mit zwei wachsenden Störungen, in Brüchen exakt gerechnet (`pruefungen/pr-282.md`, Befund 5). Ich habe es mit eigenem Programm nachgerechnet: Gleichgewicht exakt,
-Eigenwerte in Gleitkomma 0,112 ± 27,87i. Status **behauptet**. Die Hälfte zur Eindeutigkeit ist davon nicht berührt.
+**Widerlegt ist die Hälfte zur Stabilität**, in der allgemeinen Fassung und schon bei **drei Gruppen**. Das erste Beispiel stammt vom Prüfer (`pruefungen/pr-282.md`, Befund 5: γ = 100,
+nur Gruppe 3 steckt an, führendes Eigenwertpaar 0,112 ± 27,87i). Ein zweites mit lauter positiven Kontakten und Sterberaten steht in `pruefungen/tudor-1985.md` (0,098 ± 27,87i).
+Status der Instabilität: **geprüft**, je zwei unabhängig geschriebene Programme, exakt oder mit Fehlerschranken (`pruefungen/pr-293.md`, Abschnitt 4). Kein Lean.
+**Widerlegt ist auch die Hälfte zur Eindeutigkeit**, bei **vier Gruppen**: mindestens drei Gleichgewichte, zwei stabil, **geprüft** (`pruefungen/pr-303.md`). Höchstens eines bis drei Gruppen ist **behauptet**.
+Zhou u. a. 2019 nennen die Frage für Altersgruppen auf S. 28 lohnend. Neuheit ist nicht belegt.
+**Offen bleibt** die Stabilität bei Tudors besonderer Kontaktform aus seinem Abschnitt IV, mit der er Masern rechnet.
+**Dauerwelle:** In beiden instabilen Beispielen gibt es eine stabile periodische Lösung, **geprüft** (`pruefungen/pr-302.md`). Für stetiges Alter zeigen Kuniya 2019 und Kuniya und Inaba 2023 (10.3934/mbe.2023581) schon
+periodische Lösungen nahe einem kritischen Wert. Neu wären höchstens die festen Zahlen, die Größe der Welle, ihre nachgewiesene Stabilität und der Startbereich.
 
 **Weitere Überlegungen [E, nicht bewiesen]:**
 - Tudor lässt beliebig viele Gruppen zu. Viele schmale Gruppen nähern das stetige Alter an. Die Beispiele von Franceschetti u. a. und von Thieme sprechen deshalb
@@ -279,8 +289,8 @@ Eigenwerte in Gleitkomma 0,112 ± 27,87i. Status **behauptet**. Die Hälfte zur 
   jeder durchläuft. Es widerlegt die Vermutung also nicht. Es ist auch in stetigem Alter gerechnet.
 - Das Gegenbeispiel in Lean und die Wellen bei langer Immunität haben Schutzverlust, die Vermutung nicht.
 
-**Einschätzung:** Ein eigener Auftrag dazu lohnt kaum. Dass Altersstruktur bei lebenslanger Immunität instabil machen kann, ist seit Thieme 1991 bekannt. Wer das
-Beispiel verwenden will, muss vorher Zhou u. a. 2019 im Volltext lesen.
+**Einschätzung:** Dass Altersstruktur bei lebenslanger Immunität instabil machen kann, ist seit Thieme 1991 bekannt. Neu wären höchstens die exakten Beispiele für Tudors Gruppenmodell und der Nachweis der Welle darin.
+Wer sie verwendet, nennt Hethcote 2000, Thieme 1991, Andreasen 1992, Franceschetti u. a. 2012, Kuniya 2019 und Kuniya und Inaba 2023 dazu und sagt, was offen ist.
 
 ## 6. Gibt es den positiven Satz aus Auftrag 2 schon?
 
@@ -330,7 +340,7 @@ Nach Wichtigkeit. Gelesen sind inzwischen El-Doma 2006 und Tudor 1985. Nummern 1
 2. Li, Gupur 2004: <https://www.aimsciences.org/article/doi/10.3934/dcdsb.2004.4.643> (der PDF-Link der Seite führt auf Fehler 404)
 3. Lafaye, Langlais 1993: kein Link gefunden. Inabas Buch von 2017 (10.1007/978-981-10-0188-8) ist ebenfalls ungelesen.
 4. Thieme 1991: <https://link.springer.com/chapter/10.1007/978-3-642-45692-3_10> (wichtig für alles zu Wellen)
-5. Zhou, Wang, Xiao, Li 2019: <https://doi.org/10.1016/j.mbs.2018.12.003> und Kuniya 2011: <https://doi.org/10.1016/j.nonrwa.2011.03.011> (nur für Tudors Vermutung)
+5. Kuniya 2011: <https://doi.org/10.1016/j.nonrwa.2011.03.011> (nur für Tudors Vermutung)
 6. Wang u. a. 2026: <https://link.springer.com/article/10.1186/s13662-026-04069-0> (frei, Server antwortet mit Fehler 503)
 7. Cha, Iannelli, Milner 1998 und 1997 („Are multiple endemic equilibria possible?“), SIR: kein freier Volltext gefunden
 8. Budhwar, Daniel, Kumar 2020: Springer Proc. Math. Stat. 307, 207–219, kein freier Volltext gefunden

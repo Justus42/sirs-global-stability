@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur, zwei stabile Niveaus, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis eine andere Sitzung den Beweis geprüft hat und der Lauf auf GitHub grün ist. Lean nimmt den Beweis lokal an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen (Pull Request 284). Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft** (`pruefungen/pr-289.md`, beide Prüfungen auf GitHub grün). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen (Pull Request 284). Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
 
 Grundlage: `../altersstruktur-zwei-niveaus/BEWEIS.md`, Satz 1 (Teil 2), Satz 2 und das Beispiel aus Abschnitt 6. Baut auf den Dateien zu `../altersstruktur-einpendeln-lean/BEWEIS.md` auf.
 
