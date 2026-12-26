@@ -1,0 +1,16 @@
+g/w=2.0: largest static gain found 0.999836  pulses [ 1.1212 29.9641  0.0003] pauses [ 0.6932 10.2255]
+g/w=2.5: largest static gain found 0.999893  pulses [ 1.1051 29.9641  0.0003] pauses [0.6109 7.1718]
+g/w=3.0: largest static gain found 1.000100  pulses [ 1.0932 29.9641  0.0003] pauses [0.5493 5.5765]
+g/w=4.0: largest static gain found 1.001229  pulses [ 1.0766 29.1111  0.0013] pauses [0.4621 3.4545]
+g/w=10.0: largest static gain found 1.010195  pulses [ 1.0412 29.9641  0.004 ] pauses [0.2558 1.1894]
+g/w=30.0: largest static gain found 1.018312  pulses [ 1.0216 29.9641  0.0043] pauses [0.1173 0.4149]
+g/w=100.0: largest static gain found 1.021132  pulses [ 1.0133 29.9641  0.0037] pauses [0.0498 0.1367]
+grid design g/w=6.0: gain 1.004466 pauses 0.30 2.10 pulses [1.0736 8.0045 0.0025]
+g/w=6.0 floor=0.0001 cities=80 steps=100 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.00e-02', '4.76e-04', '1.10e-04', '1.04e-04', '1.04e-04']  wave i 1.6e-05..0.62
+g/w=6.0 floor=0.0001 cities=80 steps=200 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.00e-02', '3.82e-04', '1.10e-05', '4.48e-06', '4.36e-06']  wave i 1.6e-05..0.62
+g/w=6.0 floor=1e-06 cities=80 steps=100 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.14e-02', '3.55e-02', '1.45e-01', '5.66e-01', 'nan']  wave i 1.6e-07..0.62
+g/w=6.0 floor=1e-06 cities=80 steps=200 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.13e-02', '3.46e-02', '1.41e-01', '5.51e-01', '1.62e+00']  wave i 1.6e-07..0.62
+g/w=6.0 floor=1e-08 cities=80 steps=100 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.15e-02', '3.71e-02', '1.59e-01', '6.34e-01', 'nan']  wave i 1.7e-09..0.62
+g/w=6.0 floor=1e-08 cities=80 steps=200 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.14e-02', '3.62e-02', '1.54e-01', '6.18e-01', '1.63e+00']  wave i 1.7e-09..0.62
+g/w=2.0 floor=1e-08 cities=80 steps=100 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.00e-02', '7.69e-06', '7.69e-06', '7.69e-06', '7.69e-06']  wave i 5.1e-09..0.74
+g/w=2.0 floor=1e-08 cities=80 steps=200 start=0.01: max |log(I/wave)| in period 1,5,10,15,30 (nan: step too coarse): ['1.00e-02', '3.29e-07', '3.29e-07', '3.29e-07', '3.29e-07']  wave i 5.1e-09..0.74
