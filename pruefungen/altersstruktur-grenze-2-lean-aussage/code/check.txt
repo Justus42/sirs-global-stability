@@ -1,0 +1,23 @@
+control, no rise expected (c <= 2 is proved in Lean):
+c=1 delta=1.0 omega=21.2 omega*delta=21.2: Phi(2)/Phi(1)-1 = -0.02392  no rise
+c=1.9 delta=1.0 omega=61.1053 omega*delta=61.1053: Phi(2)/Phi(1)-1 = -1.54e-25  no rise
+c=2 delta=1.0 omega=21.1 omega*delta=21.1: Phi(2)/Phi(1)-1 = -1.621e-9  no rise
+c=2 delta=1.0 omega=101.1 omega*delta=101.1: Phi(2)/Phi(1)-1 = -2.926e-44  no rise
+above 2:
+c=100 delta=1.0 omega=4.052 omega*delta=4.052: Phi(2)/Phi(1)-1 = 3.751e-5  R0-1 = 0.01871  crossings of 1: 3  smallest susceptibility 6.14e-12
+c=10 delta=1.0 omega=4.52 omega*delta=4.52: Phi(2)/Phi(1)-1 = 0.0003009  R0-1 = 0.01963  crossings of 1: 3  smallest susceptibility 6.14e-12
+c=4 delta=1.0 omega=7.05 omega*delta=7.05: Phi(2)/Phi(1)-1 = 7.807e-5  R0-1 = 0.00321  crossings of 1: 3  smallest susceptibility 1.52e-14
+c=2.5 delta=1.0 omega=17.08 omega*delta=17.08: Phi(2)/Phi(1)-1 = 5.827e-9  R0-1 = 2.269e-7  crossings of 1: 3  smallest susceptibility 1.43e-27
+c=2.1 delta=1.0 omega=81.0952 omega*delta=81.0952: Phi(2)/Phi(1)-1 = 1.343e-36  R0-1 = 3.915e-35  crossings of 1: 3  smallest susceptibility 5.88e-111
+c=2.05 delta=1.0 omega=161.098 omega*delta=161.098: Phi(2)/Phi(1)-1 = 2.551e-71  R0-1 = 7.157e-70  crossings of 1: 3  smallest susceptibility 3.46e-215
+same example, maximal age kept at 10 by a larger delta:
+c=4 delta=0.7037 omega=10.0178 omega*delta=7.05: Phi(2)/Phi(1)-1 = 7.807e-5  R0-1 = 0.00321  crossings of 1: 3  smallest susceptibility 1.07e-14
+c=2.5 delta=1.706 omega=10.0117 omega*delta=17.08: Phi(2)/Phi(1)-1 = 5.827e-9  R0-1 = 2.269e-7  crossings of 1: 3  smallest susceptibility 2.43e-27
+c=2.1 delta=8.107 omega=10.0029 omega*delta=81.0952: Phi(2)/Phi(1)-1 = 1.343e-36  R0-1 = 3.915e-35  crossings of 1: 3  smallest susceptibility 4.77e-110
+the pause must be long enough:
+c=2.1 delta=1.0 omega=3.09524 omega*delta=3.09524: Phi(2)/Phi(1)-1 = -0.09803  no rise
+c=2.1 delta=1.0 omega=6.09524 omega*delta=6.09524: Phi(2)/Phi(1)-1 = -0.003996  no rise
+c=2.1 delta=1.0 omega=11.0952 omega*delta=11.0952: Phi(2)/Phi(1)-1 = -2.004e-5  no rise
+c=2.1 delta=1.0 omega=21.0952 omega*delta=21.0952: Phi(2)/Phi(1)-1 = -4.81e-10  no rise
+c=2.1 delta=1.0 omega=41.0952 omega*delta=41.0952: Phi(2)/Phi(1)-1 = -1.202e-19  no rise
+c=2.1 delta=1.0 omega=61.0952 omega*delta=61.0952: Phi(2)/Phi(1)-1 = 4.102e-28  R0-1 = 2.773e-26  crossings of 1: 3  smallest susceptibility 6.71e-85
