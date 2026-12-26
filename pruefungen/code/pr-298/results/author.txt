@@ -1,0 +1,4 @@
+F 2, 30 y, R0 2.43 and 2.8: +0.0379/1.43 unstable 2 clean True +0.0456/1.57 unstable 2 clean True
+F 1.5, 130 y, R0 4: +0.0076/1.73 unstable 2 clean True
+DE, boosting, Lavine 2013, R0 2.2: +0.0035/0.79 unstable 2 clean True
+DE physical, staged periods, R0 2.20: +0.0012/0.98 unstable 2 clean True

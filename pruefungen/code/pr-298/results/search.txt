@@ -1,0 +1,34 @@
+pert1 physical worst -0.0190 freq 0.94 {'lat': 7.935, 'dur': 16.457, 'imm': 69.836, 'R0': 1.985, 'eta': 0.503} random starts: best -0.0217, unstable 0 of 24
+pert1 polymod worst -0.0256 freq 0.87 {'lat': 8.128, 'dur': 19.737, 'imm': 166.94, 'R0': 1.985, 'eta': 0.644} random starts: best -0.0283, unstable 0 of 24
+pert1 DE worst -0.0063 freq 0.78 {'lat': 7.832, 'dur': 15.69, 'imm': 189.827, 'R0': 2.107, 'eta': 0.729} random starts: best -0.0286, unstable 0 of 24
+pert1 LU worst -0.0225 freq 1.88 {'lat': 8.805, 'dur': 15.043, 'imm': 187.395, 'R0': 7.61, 'eta': 0.628} random starts: best -0.0343, unstable 0 of 24
+pert1 Japan worst -0.0376 freq 1.07 {'lat': 7.595, 'dur': 25.299, 'imm': 186.779, 'R0': 1.983, 'eta': 0.641} random starts: best -0.0466, unstable 0 of 24
+pert1 United-Kingdom worst -0.1039 freq 1.06 {'lat': 8.445, 'dur': 20.391, 'imm': 189.627, 'R0': 1.986, 'eta': 0.795} random starts: best -0.1123, unstable 0 of 24
+pert2 polymod worst -0.0214 freq 1.63 {'lat': 8.051, 'dur': 15.039, 'imm': 190.947, 'R0': 5.182, 'eta': 0.738} random starts: best -0.0261, unstable 0 of 24
+pert2 physical worst -0.0092 freq 0.77 {'lat': 10.015, 'dur': 26.893, 'imm': 126.221, 'R0': 1.985, 'eta': 0.515} random starts: best -0.0177, unstable 0 of 24
+boost polymod worst +0.0004 freq 1.04 {'dur': 23.702, 'imm': 17.025, 'R0': 2.162, 'nu': 7.702} random starts: best -0.0206, unstable 0 of 24
+boost physical worst +0.0039 freq 1.32 {'dur': 19.698, 'imm': 17.028, 'R0': 2.477, 'nu': 8.045} random starts: best +0.0013, unstable 1 of 24
+pert2 DE worst -0.0045 freq 0.80 {'lat': 9.982, 'dur': 15.0, 'imm': 130.513, 'R0': 2.369, 'eta': 0.564} random starts: best -0.0156, unstable 0 of 24
+boost DE worst +0.0224 freq 0.87 {'dur': 25.63, 'imm': 17.035, 'R0': 2.158, 'nu': 12.336} random starts: best -0.0088, unstable 0 of 24
+boost GB worst -0.0144 freq 1.74 {'dur': 28.097, 'imm': 17.012, 'R0': 7.059, 'nu': 3.726} random starts: best -0.0297, unstable 0 of 24
+boost Japan worst -0.0306 freq 1.38 {'dur': 19.67, 'imm': 17.0, 'R0': 2.423, 'nu': 5.378} random starts: best -0.0436, unstable 0 of 24
+boost random worst +0.0518 freq 1.46 {'dur': 19.637, 'imm': 17.065, 'R0': 4.751, 'nu': 7.675} random starts: best +0.0229, unstable 8 of 24
+boost12 polymod worst -0.0792 freq 2.98 {'dur': 20.49, 'imm': 17.0, 'R0': 18.496, 'nu': 1.854} random starts: best -0.1270, unstable 0 of 24
+boost12 physical worst -0.0983 freq 3.19 {'dur': 19.62, 'imm': 17.055, 'R0': 15.94, 'nu': 2.994} random starts: best -0.1311, unstable 0 of 24
+boost12 LU worst -0.0269 freq 2.06 {'dur': 28.487, 'imm': 17.171, 'R0': 12.037, 'nu': 3.007} random starts: best -0.0579, unstable 0 of 24
+boost12 random worst +0.0263 freq 2.25 {'dur': 19.649, 'imm': 17.147, 'R0': 12.384, 'nu': 5.512} random starts: best +0.0030, unstable 1 of 24
+seirs1 polymod worst -0.9474 freq 2.55 {'lat': 4.737, 'dur': 10.574, 'imm': 0.63, 'R0': 1.2, 's': 0.56, 'i': 0.726} random starts: best -1.0908, unstable 0 of 24
+seirs6 polymod worst -0.0217 freq 7.24 {'lat': 2.798, 'dur': 7.0, 'imm': 0.625, 'R0': 1.804, 's': 0.799, 'i': 0.789} random starts: best -0.1803, unstable 0 of 24
+physical imm 30.0 dur 15 F 2.0 Rmin 1.98 seed 0 -> +0.0457 / 1.57 R0 2.79 sus [2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] inf [1.0, 1.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+polymod imm 30.0 dur 15 F 2.0 Rmin 1.98 seed 0 -> +0.0202 / 1.60 R0 3.79 sus [2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] inf [1.0, 1.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+physical imm 130.0 dur 15 F 1.3 Rmin 1.98 seed 0 -> -0.0041 / 1.13 R0 2.31 sus [1.3, 1.3, 1.1, 1.3, 1.3, 1.0, 1.0, 1.1, 1.1, 1.1, 1.0] inf [1.0, 1.0, 1.0, 1.2, 1.1, 1.3, 1.1, 1.3, 1.1, 1.1, 1.0]
+seirs8 polymod worst +0.1862 freq 7.47 {'lat': 2.623, 'dur': 7.042, 'imm': 0.628, 'R0': 1.879, 's': 0.568, 'i': 0.525} random starts: best +0.0564, unstable 3 of 24
+physical imm 130.0 dur 15 F 1.4 Rmin 1.98 seed 0 -> +0.0104 / 1.72 R0 4.17 sus [1.4, 1.4, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 1.0] inf [1.0, 1.0, 1.4, 1.4, 1.0, 1.4, 1.1, 1.0, 1.0, 1.3, 1.0]
+United-Kingdom imm 30.0 dur 15 F 2.0 Rmin 1.98 seed 0 -> -0.0229 / 1.13 R0 2.42 sus [2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.1, 1.0, 1.5, 1.7, 1.0] inf [1.0, 1.0, 1.5, 2.0, 1.0, 1.0, 1.0, 1.8, 1.0, 2.0, 1.1]
+Japan imm 30.0 dur 15 F 2.0 Rmin 1.98 seed 0 -> -0.0178 / 1.00 R0 2.20 sus [2.0, 2.0, 1.2, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.4, 1.0] inf [1.0, 1.0, 1.8, 2.0, 1.9, 1.0, 1.0, 1.1, 1.0, 2.0, 1.0]
+DE imm 130.0 dur 15 F 1.5 Rmin 1.98 seed 0 -> +0.0111 / 0.74 R0 1.98 sus [1.5, 1.5, 1.5, 1.5, 1.1, 1.0, 1.0, 1.5, 1.2, 1.2, 1.5] inf [1.0, 1.0, 1.3, 1.1, 1.1, 1.5, 1.1, 1.0, 1.5, 1.3, 1.5]
+DE imm 130.0 dur 15.0 F 1.3 Rmin 2.43 seed 0 -> +0.0032 / 0.91 R0 2.43 sus [1.3, 1.3, 1.2, 1.1, 1.3, 1.2, 1.0, 1.2, 1.0, 1.3, 1.0] inf [1.0, 1.0, 1.0, 1.0, 1.3, 1.3, 1.2, 1.0, 1.3, 1.0, 1.1]
+polymod imm 130.0 dur 15.0 F 1.5 Rmin 2.43 seed 0 -> -0.0038 / 1.10 R0 2.43 sus [1.5, 1.5, 1.0, 1.4, 1.5, 1.4, 1.4, 1.0, 1.1, 1.1, 1.0] inf [1.0, 1.0, 1.3, 1.4, 1.3, 1.1, 1.0, 1.5, 1.5, 1.1, 1.0]
+physical imm 130.0 dur 15.0 F 1.5 Rmin 2.43 seed 0 -> +0.0063 / 1.35 R0 2.43 sus [1.5, 1.5, 1.0, 1.0, 1.0, 1.2, 1.0, 1.0, 1.0, 1.0, 1.0] inf [1.1, 1.0, 1.1, 1.5, 1.5, 1.0, 1.5, 1.0, 1.0, 1.0, 1.0]
+DE imm 130.0 dur 15 F 1.2 Rmin 1.98 seed 0 -> +0.0027 / 0.73 R0 1.98 sus [1.2, 1.2, 1.2, 1.2, 1.0, 1.0, 1.0, 1.1, 1.0, 1.2, 1.1] inf [1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 1.2, 1.0, 1.2, 1.1, 1.2]
+DE imm 130.0 dur 15.0 F 1.2 Rmin 2.43 seed 0 -> -0.0009 / 0.83 R0 2.43 sus [1.2, 1.2, 1.1, 1.1, 1.2, 1.1, 1.0, 1.2, 1.0, 1.2, 1.2] inf [1.0, 1.0, 1.0, 1.0, 1.2, 1.2, 1.2, 1.0, 1.2, 1.2, 1.2]

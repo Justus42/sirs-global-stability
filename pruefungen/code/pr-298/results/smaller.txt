@@ -1,0 +1,15 @@
+DE, 1.2-fold latency 8 d, infectious 15 d, immunity 130 y, R0 1.98 +0.0024/0.73 (whole spectrum: 2 eigenvalues right of 0) without: -0.0087/0.77
+  author's program: +0.0024/0.73, 2 right of 0
+  participants redrawn: unstable 3 of 20
+  one-year classes: +0.0012/0.73
+DE, 1.3-fold latency 8 d, infectious 15 d, immunity 130 y, R0 2.43 +0.0030/0.91 (whole spectrum: 2 eigenvalues right of 0) without: -0.0153/0.88
+  author's program: +0.0030/0.91, 2 right of 0
+  participants redrawn: unstable 1 of 20
+  one-year classes: -0.0032/0.92
+DE, 1.5-fold latency 8 d, infectious 15 d, immunity 130 y, R0 1.98 +0.0093/0.75 (whole spectrum: 2 eigenvalues right of 0) without: -0.0087/0.77
+  author's program: +0.0093/0.75, 2 right of 0
+  participants redrawn: unstable 11 of 20
+  one-year classes: +0.0084/0.75
+physical, 1.5-fold latency 8 d, infectious 15 d, immunity 130 y, R0 2.43 +0.0052/1.35 (whole spectrum: 2 eigenvalues right of 0) without: -0.0257/1.17
+  author's program: +0.0054/1.35, 2 right of 0
+  participants redrawn: unstable 8 of 20
