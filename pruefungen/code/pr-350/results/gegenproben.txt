@@ -3,10 +3,10 @@ fourteen: ShortStatement ok; ShortMain FAILS: ShortMain.lean:229:92: error: Appl
 unchanged: ShortStatement ok; ShortCohort ok; ShortMain ok;
 plus-instead-of-minus: ShortStatement ok; ShortMain FAILS: ShortMain.lean:187:59: error: Type mismatch
 twice-gamma: ShortStatement ok; ShortMain FAILS: ShortMain.lean:235:36: error: linarith failed to find a contradiction
-no-bound-for-one-level: ShortStatement ok; ShortMain FAILS: ShortMain.lean:227:42: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the
 R0-equal-1-allowed: ShortStatement ok; ShortMain FAILS: ShortMain.lean:204:86: error: Type mismatch
+no-bound-for-one-level: ShortStatement ok; ShortMain FAILS: ShortMain.lean:227:42: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the
 unchanged: audit exit 0
-older-more-susceptible: ShortStatement ok; ShortMain FAILS: ShortMain.lean:318:4: error: linarith failed to find a contradiction
+older-more-susceptible: ShortStatement ok; ShortMain FAILS: ShortMain.lean:320:4: error: 'change' tactic failed, pattern
 gap: ShortCohort ok; ShortMain ok;
 gap: audit exit 1
 FORBIDDEN AXIOM: SIRS.AgeStructure.Cohort.lt_of_fast depends on sorryAx
