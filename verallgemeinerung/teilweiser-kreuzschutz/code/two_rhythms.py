@@ -1,7 +1,8 @@
 """Same parameters, two starts: steady coexistence or lasting waves (history model, protection only, "single").
 
 Second, separately written integration (SciPy, the eight classes themselves) of a rounded example.
-The far start is first carried past its deep troughs by arrival_order.integrate (time 20000).
+The far start is the steady state with the infected of strain 2 cut to a tenth (the rest moved to P).
+The scan over R02 uses another far start with very deep troughs, run by arrival_order.integrate.
 """
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -34,13 +35,6 @@ def start_far():
     return np.array([.40, .1, .05, .05, .05, .15, .1, .1])  # S I1 I2 J1 J2 R1 R2 P
 
 
-def plain(z):
-    """Back from (S, R1, R2, P, log Y1, log Y2, f1, f2) to the eight classes."""
-    S, R1, R2, P, u, v, f1, f2 = z
-    Y1, Y2 = np.exp(u), np.exp(v)
-    return np.array([S, (1 - f1) * Y1, (1 - f2) * Y2, f1 * Y1, f2 * Y2, R1, R2, P])
-
-
 def independent(x0, b1, b2, T, t_eval):
     s = solve_ivp(f, (0, T), x0, args=(b1, b2), method="DOP853", rtol=1e-10, atol=1e-16, t_eval=t_eval)
     assert s.success
@@ -57,18 +51,21 @@ def main():
         o, _, _ = integrate(convert(start_far()), q, False, 2e5, 20, 1e-9)
         print(f"R01 {b1} R02 {R02}: leading real part {lead:.3g}, far start, max/min of strain 1 and 2 at the end "
               f"{np.exp(o[-1, 2] - o[-1, 0]):.4g} {np.exp(o[-1, 3] - o[-1, 1]):.4g}")
-    b2, T = 2.05 * g2, 20000
+    b2, T = 2.05 * g2, 40000
     _, _, (x, _, _, J) = find(b1, b2)
     print("example R02 = 2.05, equilibrium S I1 I2 J1 J2 R1 R2 P:", x[0])
     print("eigenvalues:", np.sort_complex(np.linalg.eigvals(J[0])))
     t = np.linspace(T - 2000, T, 4001)
     near = x[0] * np.array([1, 1.1, .9, 1, 1, 1, 1, 1])
     near[7] = 1 - near[:7].sum()
-    _, late, _ = integrate(convert(start_far()), np.array([b1, b2, a12, a21, g1, g2, w1, w2, w1]), False, 2e4, 20, 1e-9)
-    curves = [independent(near, b1, b2, T, t), independent(plain(late), b1, b2, T, t)]
+    far = x[0] * np.array([1, 1, .1, 1, .1, 1, 1, 1])
+    far[7] = 1 - far[:7].sum()
+    curves = [independent(near, b1, b2, T, t), independent(far, b1, b2, T, t)]
     for name, (u, v) in zip(("near", "far"), curves):
         print(f"independent solver, {name} start: strain 1 from {np.exp(u.min()):.4g} to {np.exp(u.max()):.4g}, "
               f"strain 2 from {np.exp(v.min()):.4g} to {np.exp(v.max()):.4g}")
+    early = independent(far, b1, b2, 2000, np.linspace(0, 2000, 20001))[1]
+    print(f"far start: lowest ln Y2 on the way {early.min():.4g} (first 2000), {curves[1][1].min():.4g} (last 2000)")
     v = curves[1][1]
     peaks = t[1:-1][(v[1:-1] > v[:-2]) & (v[1:-1] >= v[2:])]
     print("times between peaks of strain 2:", np.round(np.diff(peaks), 1))
@@ -78,7 +75,7 @@ def main():
     import matplotlib.pyplot as plt
     ink, muted, colors = "#191919", "#666666", ("#257de0", "#f47230")
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 4), sharey=True, facecolor="#ffffff")
-    for ax, (u, v), title in zip(axes, curves, ("Start nahe am Gleichgewicht: Ruhe", "Anderer Start: Wellen ohne Ende")):
+    for ax, (u, v), title in zip(axes, curves, ("Start nahe am Gleichgewicht: Ruhe", "Variante 2 anfangs auf ein Zehntel: Wellen")):
         for y, c, name in ((u, colors[0], "Variante 1"), (v, colors[1], "Variante 2")):
             ax.plot(t - t[0], 100 * np.exp(y), color=c, lw=2, label=name)
         ax.set(facecolor="#ffffff", yscale="log", xlim=(0, 2000), xlabel="Zeit in Infektionsdauern (Variante 1), später Ausschnitt")

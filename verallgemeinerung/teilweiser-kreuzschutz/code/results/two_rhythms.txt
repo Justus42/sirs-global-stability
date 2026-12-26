@@ -8,7 +8,8 @@ eigenvalues: [-7.69999998e+00+0.j         -9.99983852e-01+0.j
  -1.76455968e-02+0.j         -1.03888080e-02-0.06086002j
  -1.03888080e-02+0.06086002j -3.71374425e-04-0.0531269j
  -3.71374425e-04+0.0531269j ]
-independent solver, near start: strain 1 from 0.001714 to 0.001714, strain 2 from 2.647e-05 to 2.648e-05
+independent solver, near start: strain 1 from 0.001714 to 0.001714, strain 2 from 2.647e-05 to 2.647e-05
 independent solver, far start: strain 1 from 0.001103 to 0.002388, strain 2 from 1.078e-06 to 0.0001332
-times between peaks of strain 2: [136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.
- 136.5]
+far start: lowest ln Y2 on the way -12.84 (first 2000), -13.74 (last 2000)
+times between peaks of strain 2: [137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5
+ 137.  136.5]
