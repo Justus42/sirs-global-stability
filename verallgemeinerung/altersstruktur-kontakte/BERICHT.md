@@ -8,7 +8,7 @@
 2. **Bei RSV hängt alles daran, wie gleichmäßig der Schutz endet.** Endet er mit fester Rate, klingen Schwingungen rasch ab, das Gleichgewicht ist weit von der Instabilität entfernt. Verlieren ihn alle nach ähnlich langer Zeit (im Modell ab 7 Stufen, Streuung höchstens 38 % des Mittels), ist es **instabil**. Das gilt für einen gerechneten Fall. Welche Verteilung echt ist, haben wir nicht nachgeschlagen. Der Schutz ist in diesen Modellen auch gar nicht lang: Entweder hält er rund ein halbes Jahr, oder er ist lebenslang, aber unvollständig.
 3. **Keuchhusten: gedämpft, aber langsam.** Eine Störung schwingt mit Abständen von meist 2 bis 6 Jahren nach und verliert je Schwingung im Mittel ein Drittel. Von selbst dauerhaft wird daraus im Modell nichts.
 4. **Eine Ausnahme mit anderer Ursache.** Nimmt man an, dass Kontakt mit dem Erreger nachlassenden Schutz wieder auffrischt, gibt es instabile Fälle, mit gemessenen Kontakten bei R0 zwischen etwa 2 und 5. Sie liegen nicht nur am Rand: Auch die besten veröffentlichten Schätzwerte für Dauer und Auffrischung sind mit den deutschen Kontakten bei R0 2 bis 2,4 knapp instabil. Bei R0 12 bis 19, das zu diesem Modell veröffentlicht ist, war es mit gemessenen Kontakten stabil. Mischen sich alle gleich, wie dort angenommen, ist es am Rand der Spannen auch bei R0 12 und 16 instabil. Die gemessenen Kontakte dämpfen hier also. Dass Auffrischung Wellen erzeugt, ist bekannt.
-5. **Bei Keuchhusten ist das „Nein“ nicht robust.** Was wir nicht wissen: ob Menschen bei *gleich vielen* Kontakten je nach Alter verschieden empfänglich oder ansteckend sind. Kommen solche Unterschiede zu den gemessenen Kontakten hinzu, genügt im Modell bei R0 um 3 bis 4 und sehr langem Schutz (130 Jahre) rund das **1,4- bis 1,5-fache**. Beim veröffentlichten R0 2,43 braucht es rund das **1,7-fache**, bei R0 2 das 2-fache. Das Beispiel dazu ist schlicht: Kinder unter 2 Jahren sind um diesen Faktor empfänglicher, 2- bis 3-Jährige um denselben Faktor ansteckender. Glättet man diese scharfen Altersgrenzen über 3 Jahre, ist es wieder stabil, mit den Matrizen nach Mistry ebenfalls. Bei RSV mit fester Verlustrate fand die Suche auch bei 30-fachen Unterschieden nichts. Ob Keuchhusten solche Unterschiede hat, haben wir nicht nachgeschlagen.
+5. **Bei Keuchhusten ist das „Nein“ nicht robust.** Was wir nicht wissen: ob Menschen bei *gleich vielen* Kontakten je nach Alter verschieden empfänglich oder ansteckend sind. Kommen solche Unterschiede zu den gemessenen Kontakten hinzu, können im Modell schon kleine genügen: Bei veröffentlichtem R0 (1,98 bis 2,43) und sehr langem Schutz (130 Jahre) kippten einzelne, eigens gesuchte Altersverläufe ab dem **1,5-fachen**, mit den deutschen Kontakten sehr knapp schon ab dem **1,2- bis 1,3-fachen**. Eine Untergrenze kennen wir nicht. In einem schlichten Beispiel (Kinder unter 2 Jahren empfänglicher, 2- bis 3-Jährige um denselben Faktor ansteckender) braucht es mehr: rund das 1,7-fache bei R0 2,43. Glättet man dort (2-fach) die scharfen Altersgrenzen über 3 Jahre, ist es wieder stabil, mit den Matrizen nach Mistry ebenfalls. Bei RSV mit fester Verlustrate fand die Suche auch bei 30-fachen Unterschieden nichts. Ob Keuchhusten solche Unterschiede hat, haben wir nicht nachgeschlagen.
 
 ![Dämpfung in allen Zufallsfällen](daempfung.png)
 
@@ -107,10 +107,10 @@ Hier dürfen Empfänglichkeit und Ansteckungskraft **zusätzlich** zu den gemess
 | Keuchhusten, Schutz 7 Jahre | stabil | stabil | instabil | instabil | instabil |
 | Keuchhusten, Schutz 30 Jahre | **instabil** mit POLYMOD* | **instabil** | instabil | instabil | instabil |
 | ebenso, R0 mindestens 12 | stabil | **instabil** | instabil | instabil | instabil |
-| Keuchhusten, Schutz 130 Jahre | instabil nur mit POLYMOD, mit Berührungen schon bei 1,4* | **instabil** | instabil | instabil | instabil |
+| Keuchhusten, Schutz 130 Jahre | instabil nur mit POLYMOD, in Einzelfällen schon bei 1,2 bis 1,5* | **instabil** | instabil | instabil | instabil |
 | konstruiert: 7 Tage, Schutz 10 Jahre | instabil nur mit POLYMOD | instabil | instabil | instabil | instabil |
 
-Gerechnet mit POLYMOD und mit Großbritannien nach Mistry, wo nicht anders vermerkt mit gleichem Ergebnis. Die Suche mit nur Berührungen lief allein für Schutz 30 Jahre, die Angabe 1,4 bei 130 Jahren stammt aus dem Beispiel darunter. Einige Läufe sind bei den größten F vorzeitig beendet. Dort gilt das Ergebnis vom kleineren F mit, weil derselbe Verlauf erlaubt bleibt. RSV mit lebenslangem Teilschutz ist hier nicht gerechnet. „Stabil“ heißt nur: Die Suche fand nichts. **Sie ist örtlich und blieb nachweislich stecken:** Die mit * markierten Fälle hatte sie ganz oder teilweise übersehen, die Gegenlese fand sie von Hand. Auch die übrigen „stabil“ sind deshalb schwache Hinweise. Keuchhusten: 8 Tage Latenz, 15 Tage ansteckend.
+Gerechnet mit POLYMOD und mit Großbritannien nach Mistry, wo nicht anders vermerkt mit gleichem Ergebnis. Die Suche mit nur Berührungen lief allein für Schutz 30 Jahre, die Angabe 1,2 bis 1,5 bei 130 Jahren stammt aus den Fällen der Gegenlese darunter. Einige Läufe sind bei den größten F vorzeitig beendet. Dort gilt das Ergebnis vom kleineren F mit, weil derselbe Verlauf erlaubt bleibt. RSV mit lebenslangem Teilschutz ist hier nicht gerechnet. „Stabil“ heißt nur: Die Suche fand nichts. **Sie ist örtlich und blieb nachweislich stecken:** Die mit * markierten Fälle hatte sie ganz oder teilweise übersehen, die Gegenlese fand sie von Hand oder mit einer eigenen Suche. Auch die übrigen „stabil“ sind deshalb schwache Hinweise. Keuchhusten: 8 Tage Latenz, 15 Tage ansteckend.
 
 **Das schlichte Beispiel der Gegenlese** (`code/review.py`): Empfänglichkeit im Alter 0 und 1 F-fach, Ansteckungskraft im Alter 2 und 3 F-fach, sonst überall gleich.
 
@@ -125,7 +125,20 @@ Gerechnet mit POLYMOD und mit Großbritannien nach Mistry, wo nicht anders verme
 | nur Berührungen, 30 Jahre, R0 2,8, geglättet über 3 / 5 Jahre | 2 | −0,008 / −0,033 |
 | Großbritannien, Deutschland, Japan nach Mistry, 30 Jahre, R0 2,8 | 2 | stabil |
 
-R0 1,98 bis 2,52 ist für Keuchhusten veröffentlicht (Brett 2026). Der instabile Bereich liegt also teils bei veröffentlichten Werten. Er hängt an scharfen Altersgrenzen und an der Matrix.
+Die Schwellen in dieser Tabelle gelten nur für dieses Beispiel.
+
+**Freie Verläufe kippen früher.** Die Gegenlese hat mit eigener Suche nach ungünstigen Altersverläufen gesucht (elf Altersstufen, Schutz 130 Jahre, Verläufe in `code/review.py`). Unser Programm bestätigt alle vier als instabil:
+
+| Fall | F | R0 | Wachstumsrate, Altersklassen von 2 Jahren / 1 Jahr | instabil nach Neuziehen der Teilnehmer (nur Gegenlese) |
+|---|---|---|---|---|
+| A, deutsche Kontakte | 1,2 | 1,98 | **+0,002** / **+0,001** | 3 von 20 |
+| B, deutsche Kontakte | 1,3 | 2,43 | **+0,003** / −0,003 | 1 von 20 |
+| C, deutsche Kontakte | 1,5 | 1,98 | **+0,009** / **+0,008** | 11 von 20 |
+| D, nur Berührungen, alle Länder | 1,5 | 2,43 | nicht gerechnet / **+0,005** | 8 von 20 |
+
+A und B sind hauchdünn und hängen an der Zusammensetzung der Umfrage. Eine Untergrenze für F folgt daraus nicht.
+
+R0 1,98 bis 2,52 ist für Keuchhusten veröffentlicht (Brett 2026). Der instabile Bereich liegt also teils bei veröffentlichten Werten. Er hängt an der Form des Altersverlaufs und an der Matrix.
 
 **Wie sehen die Verläufe aus der Suche aus** (Schutz 30 Jahre, F = 3, `code/contrast.py`)?
 
@@ -174,7 +187,7 @@ Zum Lesestand: Moore, White, Wearing und Rohani und Lavine 2013 im Volltext, Pit
 Beide Programme sind vom selben KI-Modell und derselben Sitzung.
 
 - **„Nie instabil“ heißt: in dieser Stichprobe.** Schmale Bereiche kann Würfeln übersehen, das zeigt Abschnitt 4: Dort fand erst die gezielte Suche etwas.
-- **Gegenlese.** Eine andere Sitzung (Gegenlese zu PR 298) fand die Fälle mit mehreren Stufen, das schlichte Beispiel in Abschnitt 5, die Auffrischung mit den besten Schätzwerten und den Einfluss der Altersklassen. `code/review.py` rechnet sie mit unserem Programm nach, die Zahlen im Bericht stammen daraus. Mit dem zweiten Programm sind sie nicht geprüft.
+- **Gegenlese.** Eine andere Sitzung (Gegenlese zu PR 298) fand die Fälle mit mehreren Stufen, das schlichte Beispiel und die freien Verläufe in Abschnitt 5, die Auffrischung mit den besten Schätzwerten und den Einfluss der Altersklassen. `code/review.py` rechnet sie mit unserem Programm nach, die Zahlen im Bericht stammen daraus. Mit dem zweiten Programm sind sie nicht geprüft.
 - **Dauern mit mehreren Stufen** sind nur in den Einzelfällen am Ende von Abschnitt 3 gerechnet. Viele Stufen oder eine feste Schutzdauer begünstigen Wellen auch ohne Alter (`verallgemeinerung/IMMUNSTUFEN_LEAN.md`).
 - **Altersklassen.** Knappe Fälle kippen mit der Klassenbreite, in beide Richtungen (Abschnitte 3 und 4).
 - Kontaktzahlen für Säuglinge beruhen auf wenigen Tagebüchern. Tagebuchkontakte sind nicht dasselbe wie Ansteckungen.
@@ -183,7 +196,7 @@ Beide Programme sind vom selben KI-Modell und derselben Sitzung.
 ## 8. Vorschlag
 
 - Den Altersmechanismus **nicht** als Erklärung für RSV oder Keuchhusten anbieten. In einem Eintrag zur Altersstruktur genügt: Mit gemessenen Kontakten und veröffentlichten Raten war das Gleichgewicht bei beiden Krankheiten in der Stichprobe stabil, solange Infektion und Schutz mit fester Rate enden, keine Auffrischung stattfindet und Kontakte in jedem Alter gleich gut übertragen, bei RSV ab 2 Jahren schwächer (nur gerechnet).
-- Falls es weitergehen soll, sind **zwei** Fragen an die Literatur entscheidend. Bei Keuchhusten: Gibt es veröffentlichte Werte, wie stark Empfänglichkeit und Ansteckungskraft bei Keuchhusten **je Kontakt** vom Alter abhängen? Eine sichere Grenze, unter der nichts passiert, haben wir nicht, 1,4-fach kann schon reichen. Bei RSV: Wie stark streut die Schutzdauer von Mensch zu Mensch?
+- Falls es weitergehen soll, sind **zwei** Fragen an die Literatur entscheidend. Bei Keuchhusten: Gibt es veröffentlichte Werte, wie stark Empfänglichkeit und Ansteckungskraft bei Keuchhusten **je Kontakt** vom Alter abhängen? Eine sichere Grenze, unter der nichts passiert, haben wir nicht. Einzelne Fälle kippten schon bei 1,2-fach. Bei RSV: Wie stark streut die Schutzdauer von Mensch zu Mensch?
 
 ## Dateien
 

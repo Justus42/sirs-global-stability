@@ -1,5 +1,5 @@
 """Cases named by the reviewer of this report (another session), recomputed with core.py.
-usage: review.py contrast | stages | rsv | boost"""
+usage: review.py contrast | profiles | stages | rsv | boost"""
 import sys
 from core import *
 import contacts as ct
@@ -40,6 +40,18 @@ if job == "contrast":                               # susceptibility x F at ages
             go("physical", phys, 30, F, r)
     for c in ("United-Kingdom", "Germany", "Japan"):
         go(c, ct.mistry(c), 30, 2, 2.8)
+elif job == "profiles":                             # free profiles found by the reviewer's own search, 130 y
+    lo = [0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 40]
+    step = lambda v: np.array(v, float)[np.searchsorted(lo, age, side="right") - 1]
+    A = ([1.2, 1.2, 1.2, 1.2, 1, 1, 1, 1.1, 1, 1.2, 1.1], [1, 1, 1, 1, 1, 1.2, 1.2, 1, 1.2, 1.1, 1.2])
+    B = ([1.3, 1.3, 1.2, 1.1, 1.3, 1.2, 1, 1.2, 1, 1.3, 1], [1, 1, 1, 1, 1.3, 1.3, 1.2, 1, 1.3, 1, 1.1])
+    C = ([1.5, 1.5, 1.5, 1.5, 1.1, 1, 1, 1.5, 1.2, 1.2, 1.5], [1, 1, 1.3, 1.1, 1.1, 1.5, 1.1, 1, 1.5, 1.3, 1.5])
+    D = ([1.5, 1.5, 1, 1, 1, 1.2, 1, 1, 1, 1, 1], [1.1, 1, 1.1, 1.5, 1.5, 1, 1.5, 1, 1, 1, 1])
+    m = models("SEIRS", 365 / 15, 1 / 130, e=365 / 8)
+    for name, (s, i), r in (("A F=1.2", A, 1.98), ("B F=1.3", B, 2.43), ("C F=1.5", C, 1.98)):
+        for width in (2, 1):
+            show("%s DE all contacts width %d" % (name, width), m, ct.polymod("DE", width=width), r, step(s), step(i))
+    show("D F=1.5 physical", m, phys, 2.43, step(D[0]), step(D[1]))
 elif job == "stages":
     for width in (1, 2):
         C = ct.polymod("DE", physical=True, width=width)
