@@ -1,6 +1,6 @@
-# Kurze Infektion, langer Schutz: Handbeweis
+# Kurze Infektion, langer Schutz: Beweis
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**, nicht gegengelesen, nicht in Lean. Aussagen: `AUSSAGE.md`. Grundlage ist der Hilfssatz in `../altersstruktur-realismus/BERICHT.md`, Abschnitt 3.
+Stand 26.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Aussagen: `AUSSAGE.md`. Den Handbeweis hat eine andere Sitzung gelesen und keinen Fehler gefunden (Pull Request 344). Die Abschnitte 1 bis 3 sind in Lean bewiesen, dort steht die Prüfung durch eine andere Sitzung noch aus. **Abschnitt 4 ist nur Handrechnung.** Grundlage ist der Hilfssatz in `../altersstruktur-realismus/BERICHT.md`, Abschnitt 3.
 
 **Ergebnis der Durchsicht:** Der Hilfssatz gilt auch für messbare Raten. Der Beweis wird sogar kürzer, wenn man zwei Niveaus direkt vergleicht, statt nach dem Druck abzuleiten. Alle Gleichungen und Ungleichungen für Raten gelten in fast jedem Alter, die Anteile sind stetig und haben fast überall die angegebene Ableitung.
 
@@ -69,17 +69,17 @@ Sei K = γ₀ + (√γ₀ − √δ₀)² und H₀ = ∫ h·n > 0. Die Vorausset
 
 Aus i' = J·b·s − g·i ≤ X·(1 − i) − γ₀·i folgt i ≤ X/(X + γ₀). Also ist J = ∫ h·n·i ≤ H₀·X/(X + γ₀), das heißt X + γ₀ ≤ K. Die Ansteckungskraft ist damit höchstens X ≤ K − γ₀ = (√γ₀ − √δ₀)². Nach Abschnitt 2 gibt es höchstens ein solches Gleichgewicht. Dass es bei R0 > 1 mindestens eines gibt, steht schon in Lean (`Setting.exists_balance`). ∎
 
-**Zahlen.** 365/14 + 13,63 ≈ 39,7 ≥ 39.
+**Zahlen.** Für γ₀ ≥ 365/14 ist (√γ₀ − √2)² ≥ γ₀/2, bei γ₀ = 365/14 sind es 13,63 gegen 13,04. Also genügt 1,5·γ₀. Eine feste Zahl (zuerst 39) wäre bei Infektionen unter 9,4 Tagen leer, weil dann R0 ≤ 1 folgt (Befund der Gegenlese).
 
-**Bezug zu R0.** Sind alle anfällig, ist der Anteil der Infizierten in erster Näherung höchstens J·b_max/γ₀, daher R0 ≤ K/γ₀. Die Voraussetzung lässt also höchstens R0 = 1 + (1 − √(δ₀/γ₀))² zu, bei den Zahlen rund 1,52. Umgekehrt genügt ein so kleines R0 nicht, siehe Abschnitt 4.
+**Bezug zu R0.** Sind alle anfällig, ist der Anteil der Infizierten pro Druck höchstens b_max/γ₀, daher R0 ≤ K/γ₀, wenn K die Ansteckungskraft bei vollständig infizierter Bevölkerung begrenzt. Die Voraussetzung lässt also höchstens R0 = 1 + (1 − √(δ₀/γ₀))² zu, bei den Zahlen rund 1,52. Umgekehrt genügt ein so kleines R0 nicht, siehe Abschnitt 4.
 
-**Beispiel (`ShortExampleTheorem`).** Alle gleich empfänglich, ansteckend nur ab einem Alter T ≥ 1, γ = 365/14, δ = 2, Ansteckungskraft 39, wenn alle infiziert sind. Dann ist R0 ≥ 39/γ·(1 − e^(−γT)) ≈ 1,496 > 1.
+**Beispiel (`ShortExampleTheorem`).** Empfänglichkeit 1 bis zum Alter 2, danach 0,9, ansteckend ab dem Alter 3, Höchstalter 4. γ = 365/14, δ = 2, Ansteckungskraft höchstens 1,5·γ, wenn alle infiziert sind. Ab dem Alter 3 ist A ≥ 0,8/γ, also R0 ≥ 1,2.
 
 ## 4. Eine Schranke nur an R0 genügt nicht
 
 > **Behauptung.** Zu δ₀ > 0, γ₀ > 2δ₀ und η > 0 gibt es Raten unter allen Voraussetzungen mit γ = γ₀ und δ = δ₀ in jedem Alter, 1 < R0 < 1 + η und mindestens drei Gleichgewichten mit Infektion.
 
-*Begründung.* Nimm die Raten aus `sharp` (`../altersstruktur-grenze-2-lean/BEWEIS.md`, Abschnitt 2). Die dritte Stufe dauert t, die Empfänglichkeit ist dort ε = κ·e^(−wt) mit festem κ. Für jedes große t ist am Ende i₂ > 2·i₁, wobei i₁ und i₂ zu den Drücken 1 und 2 gehören. Drei Gleichgewichte entstehen, wenn die Ansteckungskraft h der Ältesten so gewählt ist, dass h·i₁ < 1 und h·i₂ > 2 gilt.
+*Begründung.* Nimm die Raten aus `sharp` (`../altersstruktur-grenze-2-lean/BEWEIS.md`, Abschnitt 2). Die dritte Stufe dauert t, die Empfänglichkeit ist dort ε = κ·e^(−wt) mit festem κ. Für jedes große t ist am Ende i₂ > 2·i₁, wobei i₁ und i₂ zu den Drücken 1 und 2 gehören. Der letzte, ansteckende Altersabschnitt sei so kurz, dass sich i₁, i₂ und A darin kaum ändern. Drei Gleichgewichte entstehen, wenn die Ansteckungskraft h der Ältesten so gewählt ist, dass h·i₁ < 1 und h·i₂ > 2 gilt.
 
 Sei A der Anteil der Infizierten beim Druck 1, wenn niemand immun würde, also A' = b − g·A. Dann ist R0 = h·A < A/i₁. Nach der zweiten Stufe klingt alles Frühere in A und i₁ wie e^(−gt) ab, die neue Ansteckung trägt rund ε/g bei, also etwa e^(−wt). Wegen g > w überwiegt sie. Außerdem sind nach langer Zeit fast alle wieder empfänglich, s₁ → 1. Also gilt A/i₁ → 1 für t → ∞, und R0 kommt der 1 beliebig nahe. ∎
 
@@ -97,3 +97,13 @@ In diesen Raten ist die Empfänglichkeit in einem kurzen Altersabschnitt sehr ho
 ## 5. Zahlenprobe zum Lemma
 
 400 zufällige Stufenprofile am Rand der Bedingung (`code/check.py`, 30 Stellen): Das größte i₂/(k·i₁) lag 7·10⁻¹¹ unter 1, verletzt wurde das Lemma nie. Das ist kein Beweis.
+
+## 6. In Lean
+
+| Datei in `lean/SIRS/AgeStructure/` | Inhalt |
+|---|---|
+| `ShortStatement` | die Aussagen |
+| `ShortCohort` | Abschnitt 1: `pos_of_cooperative` (Schritte 1 und 2), `Cohort.lt_of_fast` (δ₀ > 0), `Cohort.lt_of_lifelong` (δ₀ = 0) |
+| `ShortMain` | Abschnitt 2 (`Setting.unique_low`), Abschnitt 3 (`Setting.low_of_weak`), die Sätze `low_level`, `low_transmission`, `low_level_numbers`, `low_transmission_numbers`, `short_example` |
+
+N und Z sind dort nicht durch k − 1 geteilt, sonst ist der Weg derselbe. Die Zahlenfassung mit 1,5·γ₀ und ihre Herleitung aus dem Hauptsatz stammen vom Leser der Aussage (Pull Request 344), `RateBounds.nonneg` folgt seinem `bounds_nonneg`. Den Beweis muss deshalb eine dritte Sitzung prüfen.

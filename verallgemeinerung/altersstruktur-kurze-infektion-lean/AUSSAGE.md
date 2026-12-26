@@ -1,6 +1,6 @@
-# Aussage zum Gegenlesen: SIRS mit Altersstruktur, kurze Infektion und langer Schutz
+# Aussage: SIRS mit Altersstruktur, kurze Infektion und langer Schutz
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/ShortStatement.lean`. Status: **behauptet**, noch kein Lean-Beweis. Handbeweis: `BEWEIS.md`. Ob es den Satz schon gibt, ist nicht geprüft.
+Stand 26.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/ShortStatement.lean`. Status: **behauptet**. Lean nimmt die Beweise an (`ShortMain.lean`), geprüft hat sie noch keine andere Sitzung. Beweisweg: `BEWEIS.md`. Die Aussage hat eine andere Sitzung vorab gelesen (Pull Request 344), danach wurden `LowTransmissionNumbers` und `ShortExampleTheorem` geändert. Ob es den Satz schon gibt, ist nicht geprüft.
 
 Modell, Voraussetzungen (`Valid`), trennbare Kontakte (`Separable`), R0 (`HasR0`) und Gleichgewicht mit Infektion (`IsEndemicAE`, Gleichungen in fast jedem Alter) sind die vorhandenen Definitionen, dieselben wie in `ChallengeAgeSIRS.lean`. Alle Raten sind nur messbar. Neu sind zwei Abkürzungen:
 
@@ -17,9 +17,11 @@ Modell, Voraussetzungen (`Valid`), trennbare Kontakte (`Separable`), R0 (`HasR0`
 
 > **`LowLevelNumbers`.** Es gibt höchstens ein Gleichgewicht mit Infektion, bei dem sich Empfängliche in jedem Alter höchstens 13-mal im Jahr anstecken würden. (Genau ist die Grenze 13,6.)
 
-> **`LowTransmissionNumbers`.** Ist R0 > 1 und wäre die Ansteckungskraft höchstens 39 im Jahr, wenn alle infiziert wären, gibt es genau ein Gleichgewicht mit Infektion. 39 ist rund das 1,5-Fache der kleinsten erlaubten Genesungsrate 26,1. Hängt keine Rate vom Alter ab und dauert die Infektion 14 Tage, heißt das ungefähr: R0 zwischen 1 und 1,5.
+> **`LowTransmissionNumbers`.** Sei γ₀ ≥ 365/14 eine untere Schranke der Genesungsrate. Ist R0 > 1 und wäre die Ansteckungskraft höchstens 1,5·γ₀, wenn alle infiziert wären, gibt es genau ein Gleichgewicht mit Infektion.
 
-> **`ShortExampleTheorem`.** Die Voraussetzungen von `LowTransmissionNumbers` sind erfüllbar, zu jeder Geburtenzahl.
+> **`ShortExampleTheorem`.** Die Voraussetzungen von `LowTransmissionNumbers` sind erfüllbar, zu jeder Geburtenzahl, auch wenn Ältere weniger empfänglich sind als Jüngere.
+
+**Was 1,5·γ₀ heißt** (Formulierung aus der Gegenlese, von Hand): Man denke sich eine Bevölkerung ohne Schutz, in der alle so empfänglich sind wie die empfänglichste Altersgruppe und die Infektion in jedem Alter so lange dauert wie die längste. Steckt ein Infizierter dort höchstens etwa 1,5 andere an und ist das wirkliche R0 größer als 1, gibt es genau ein Dauerniveau. Hängt keine Rate vom Alter ab, heißt das: R0 zwischen 1 und etwa 1,5. Dann ist die Eindeutigkeit aber schon ohne diesen Satz klar, bei jedem R0 (Satz C in `../altersstruktur-eindeutig/BEWEIS.md`, Handbeweis). Neues sagt der Satz nur für Raten, die vom Alter abhängen.
 
 **„Im Mittel höchstens 14 Tage“** meint die Rate in jedem Alter: Bei fester Rate γ dauert die Infektion im Mittel 1/γ.
 

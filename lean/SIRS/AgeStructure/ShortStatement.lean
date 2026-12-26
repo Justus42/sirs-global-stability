@@ -69,17 +69,20 @@ def LowLevelNumbers : Prop :=
       P.ForceAtMost I 13 → P.ForceAtMost I' 13 →
         EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω)
 
-/-- `LowTransmissionTheorem` in numbers, for rates per year: the same durations, and a force of infection of at most 39 per
-year if the whole population were infected. This is about 1.5 times the smallest admissible recovery rate `365 / 14`. -/
+/-- `LowTransmissionTheorem` in numbers, for rates per year: the infection lasts at most 14 days, immunity at least half a
+year, and the force of infection, if the whole population were infected, is at most 1.5 times the smallest recovery rate
+`γ₀`. The bound grows with `γ₀`, because a fixed number would exclude `1 < R0` for much shorter infections. -/
 def LowTransmissionNumbers : Prop :=
-  ∀ P : Params, P.Valid → P.Separable → P.RateBounds (365 / 14) 2 → P.ForceAtMost P.pop 39 →
+  ∀ P : Params, P.Valid → P.Separable → ∀ γ₀ ≥ 365 / 14, P.RateBounds γ₀ 2 → P.ForceAtMost P.pop (3 / 2 * γ₀) →
     (∃ r, P.HasR0 r ∧ 1 < r) →
       ∃ S I R : ℝ → ℝ, P.IsEndemicAE S I R ∧ ∀ S' I' R' : ℝ → ℝ, P.IsEndemicAE S' I' R' →
         EqOn S' S (Icc 0 P.ω) ∧ EqOn I' I (Icc 0 P.ω) ∧ EqOn R' R (Icc 0 P.ω)
 
-/-- The assumptions of `LowTransmissionNumbers` can be satisfied together, for every number `B` of births per year. -/
+/-- The assumptions of `LowTransmissionNumbers` can be satisfied together, for every number `B` of births per year, with
+recovery much faster than the loss of immunity and with some older people less susceptible than some younger ones. -/
 def ShortExampleTheorem : Prop :=
   ∀ B > 0, ∃ P : Params, P.Valid ∧ P.Separable ∧ P.B = B ∧ (∀ a, P.γ a = 365 / 14 ∧ P.δ a = 2) ∧
-    P.ForceAtMost P.pop 39 ∧ ∃ r, P.HasR0 r ∧ 1 < r
+    P.ForceAtMost P.pop (3 / 2 * (365 / 14)) ∧ (∃ r, P.HasR0 r ∧ 1 < r) ∧
+    ∃ a ∈ Ioo 0 P.ω, ∃ a' ∈ Ioo a P.ω, ∃ σ ∈ Ioo 0 P.ω, P.β a' σ < P.β a σ
 
 end SIRS.AgeStructure
