@@ -15,10 +15,11 @@ rate `γ` is at most twice the rate `δ` at which immunity is lost. `SharpTheore
 than 2 would do, not even for rates `γ` and `δ` that are the same at every age. `ThresholdTheorem` puts both
 sides together.
 
-The maximal age `ω`, the birth, death and transmission rates may depend on the factor `c` and on `δ`. So 2 is
-the sharp factor if people may live arbitrarily long. For a fixed maximal age a larger factor may still
-give uniqueness; nothing is said about that. The rates are artificial, and nothing is said about how large `ω`
-is, about stability, or about solutions that depend on time.
+The maximal age `ω`, the birth, death and transmission rates may depend on `c`, `δ₀` and `B`. What matters is
+`ω * δ₀`, the maximal age measured in mean durations of immunity: 2 is the sharp factor if this number may be
+arbitrarily large. If it is bounded, a larger factor may still give uniqueness; nothing is said about that.
+The rates are artificial, and nothing is said about how large `ω * δ₀` is, about stability, or about solutions
+that depend on time.
 -/
 
 open Set MeasureTheory
@@ -41,8 +42,8 @@ def UniquenessClaimUpTo (c : ℝ) : Prop :=
     ∀ S I R S' I' R' : ℝ → ℝ, P.IsEndemic S I R → P.IsEndemic S' I' R' →
       EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω)
 
-/-- **Both sides.** The equilibrium with infection is unique for all parameters with `γ ≤ c * δ` exactly if
-`c ≤ 2`. -/
+/-- **Both sides.** There is at most one equilibrium with infection for all parameters with `γ ≤ c * δ` and
+`1 < R0` exactly if `c ≤ 2`. -/
 def ThresholdTheorem : Prop := ∀ c : ℝ, UniquenessClaimUpTo c ↔ c ≤ 2
 
 end SIRS.AgeStructure
