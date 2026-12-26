@@ -1,7 +1,7 @@
 # Für welche Schutzverläufe pendelt sich jeder Verlauf ein? Herleitungen
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, noch von keiner anderen Sitzung gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
-[F] = Forien, Pang, Pardoux, Zotsa-Ngoufack, [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Quelltext gelesen. [V] = `../forien-voraussetzungen/` (Pull Request 329, Prüfberichte 330 und 331). [K] = `../schutzkurven-logkonvex/SATZ.md`, [P] = `../schutzkurven-spaet/SATZ.md`, [S] = `../schutzkurven-vermutung/SATZ.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`), deren Befunde sind hier eingearbeitet. Von keinem Mathematiker gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
+[F] = Forien, Pang, Pardoux, Zotsa-Ngoufack, [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Quelltext gelesen. [V] = `../forien-voraussetzungen/` (Pull Request 329, Prüfberichte 330 und 331). [K] = `../schutzkurven-logkonvex/SATZ.md`, [P] = `../schutzkurven-spaet/SATZ.md`, [S] = `../schutzkurven-vermutung/SATZ.md`, [G] = `../forien-gegenbeispiel/` (Pull Request 333).
 
 ## 1. Modell
 
@@ -23,20 +23,23 @@ Zulässig ist λ̄ genau dann, wenn λ̄ ≤ c·P für ein c (setze λ(t) = 1_{�
 
 **Netz.** F_i = Σ_j λ̄_ij ∗ J_j, J_i = S_iF_i, S_i = 1 − P_i∗J_i, mit beliebigen λ̄_ij ≥ 0 (beschränkt, integrierbar, von beschränkter Variation), R_ij = ∫λ̄_ij irreduzibel, R0 = Spektralradius von (R_ij).
 
+**Lokal stabil** heißt wie in [P], Folgerung 2a: Liegt die ganze Vorgeschichte nahe am Gleichgewicht, bleibt der Verlauf nahe und läuft hinein. **Instabil** heißt hier nur: Die charakteristische Gleichung hat eine Nullstelle mit positivem Realteil. Dass dann auch ein nach 4.1(iii) in [F] erlaubter Start nicht einläuft, ist eine eigene Aussage. Bewiesen (von Hand) ist sie nur in [G] für die dortigen Beispiele.
+
 ## 2. Aussagen
 
 | | Aussage | Status |
 |---|---|---|
 | **Satz 1** | Ganz-oder-gar-nicht, und das Risiko, den Schutz zu verlieren, steigt nie mit der Zeit seit der Ansteckung (P log-konvex; allgemeiner: 1/P̂ ist eine Bernstein-Funktion). Dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jedes Netz jeder Start mit Infektion ins Gleichgewicht | behauptet |
 | **Satz 2** | ζ = I + D, I exponentiell mit Rate c, D unabhängig davon mit nie steigendem Risiko oder aus zwei Schutzzuständen ([P]), und e^{ct}λ̄(t) fällt nie. Dann dasselbe | behauptet, folgt aus [K] und [P] |
-| **Satz 3** | **Notwendig:** Ist Re P̂(iω) < 0 für ein ω, gibt es ein zulässiges λ̄ und ein R0 > 1, bei denen kleine Störungen wachsen (Nullstelle mit positivem Realteil) | behauptet |
+| **Satz 3** | **Notwendig:** Ist Re P̂(iω) < 0 für ein ω, gibt es ein zulässiges λ̄ und ein R0 > 1, bei denen das Gleichgewicht instabil ist. Zulässig im Sinn von K2, λ̄ hat dort beschränkten Träger | behauptet |
 | **Satz 4** | Ist Re P̂(iω) ≥ 0 für alle ω, ist das Gleichgewicht für **jedes** zulässige λ̄ und jedes R0 > 1 lokal stabil, auch im Netz | behauptet |
-| **Satz 5** | Eine Bevölkerung, λ̄(t) = βe^{−ct}: Ist Re P̂(iω) ≥ 0 für alle ω, läuft jeder Start mit Infektion ins Gleichgewicht. Verletzt P die Bedingung und ist e^{−ct} ≤ C·P für alle großen c, gibt es β, c mit wachsender Störung. Die Grenze ist hier also genau | behauptet, im Kern Stech und Williams 1981 |
+| **Satz 5** | Eine Bevölkerung, λ̄(t) = βe^{−ct}: Ist Re P̂(iω) ≥ 0 für alle ω, läuft jeder Start mit Infektion ins Gleichgewicht. Verletzt P die Bedingung und ist e^{−ct} ≤ C·P für alle großen c, gibt es β, c mit instabilem Gleichgewicht. Für kleine Störungen ist die Grenze hier also genau | behauptet, im Kern Stech und Williams 1981 |
 | Satz 6 | Ist Re P̂ ≥ 0, liegt bei einer Bevölkerung für jedes λ̄ der Mittelwert von F auf Dauer **nie über** F*. Wellen erhöhen die mittlere Zahl der Ansteckungen dann nicht | behauptet |
 | Beispiel 7 | Exakt gerechnet, jenseits der Grenze: ζ gammaverteilt mit Form 3 (Mittel 3), λ̄(t) = 330 e^{−300t}, R0 = 11/10. Zwei Nullstellen rechts der Achse, etwa 0,00827 ± 3,196i | behauptet, ein Programm |
 
 **Vermutung A** (ganz-oder-gar-nicht). *Für eine Verteilung von ζ mit E ζ < ∞ sind gleichwertig: (a) für jedes zulässige λ̄ und jedes R0 > 1 läuft jeder Start mit Infektion ins Gleichgewicht, (b) Re P̂(iω) = ∫P(t)cos(ωt)dt ≥ 0 für alle ω.*
-Bewiesen (von Hand) ist: Verletzt P (b), wachsen für ein λ̄ kleine Störungen. Und (a) gilt, wenn das Risiko nie steigt. **Offen** sind die Verläufe dazwischen, etwa Gammaverteilungen mit Form k mit 1 < k ≤ 2 (Form ≤ 1: Satz 1, Form > 2: Satz 3) und das gewöhnliche SIRS (ζ Summe zweier Exponentialzeiten), wenn λ̄ nicht unter Satz 2 fällt. Es genügt eine einzige Ungleichung über P, siehe 6.
+**(b) ⇒ (a)** ist von Hand bewiesen, wenn das Risiko nie steigt (Satz 1). **Offen** sind die Verläufe dazwischen, etwa Gammaverteilungen mit Form k mit 1 < k ≤ 2 (Form ≤ 1: Satz 1, Form > 2: Satz 3) und das gewöhnliche SIRS (ζ Summe zweier Exponentialzeiten), wenn λ̄ nicht unter Satz 2 fällt. Dafür genügt eine einzige Ungleichung über P, siehe 6.
+**(a) ⇒ (b)** ist nur für kleine Störungen gezeigt: Verletzt P (b), ist das Gleichgewicht für ein λ̄ instabil (Satz 3). Dass dann auch ein erlaubter Start nicht einläuft, ist allgemein **offen**. Der naheliegende Weg ist das Verfahren aus [G], Abschnitt 4 und 5.
 
 **Vermutung B** (allmählich). *Erst eine Schutzphase, deren Risiko zu enden nie steigt, danach steigt die Empfänglichkeit bei jedem Menschen konkav, also am Anfang am schnellsten: dann gilt (a) ebenso.* Nur gerechnet, siehe 7.
 
@@ -56,7 +59,7 @@ Das ist Jensen mit dem Wahrscheinlichkeitsmaß λ̄(u)du/R0. **Der Verlauf der A
 
 Für eine Stadt, danach das Netz. P sei nicht wachsend und integrierbar, λ̄ von beschränkter Variation und nicht null, also λ̄ > 0 auf einem Intervall (b, b+c). Anfangsterme gehen gegen 0 ([F] nach Conjecture 4.1).
 
-**Kompakt.** J ≤ F ≤ λ_*. S = 1 − P∗J ist Lipschitz-stetig bis auf Anfangsterme, F = λ̄∗J gleichgradig stetig, weil Verschieben in L¹ stetig ist. Also ist Ω nicht leer, kompakt, invariant.
+**Kompakt.** J ≤ F ≤ λ_* bei einer Stadt (im Netz siehe unten). S = 1 − P∗J ist Lipschitz-stetig bis auf Anfangsterme, F = λ̄∗J gleichgradig stetig, weil Verschieben in L¹ stetig ist. Also ist Ω nicht leer, kompakt, invariant.
 
 **(i) S > 0 auf ganz Ω.** Es ist S' = ρ − FS mit ρ(t) = ∫J(t−u)P(ζ ∈ du). Aus S(t) = 0 folgte ρ = 0 auf (−∞, t), also J = 0 auf der ganzen Vergangenheit, also S = 1.
 
@@ -70,12 +73,12 @@ E' = F − (1−ε)∫_0^A λ̄(u)F(t−u)du + sE ≥ sE ,   sobald S ≥ 1−ε
 
 denn dann ist F ≥ λ̄∗J ≥ (1−ε)∫_0^Aλ̄F(t−u)du. S ≥ 1−ε gilt, wenn F auf einem genügend langen Stück davor kleiner als ein δ0 ist (und die Anfangsterme klein sind).
 
-**(iv) lim inf F > 0.** Es ist lim sup F ≥ δ0: Sonst wüchse E irgendwann exponentiell. E > 0 gilt für große Zeiten, denn aus F(0) > 0, S(0) > 0 und S(t) ≥ S(0)e^{−∫F} (wer anfangs ganz empfänglich ist) folgt wie in (ii), nur vorwärts, F > 0 zu allen großen Zeiten.
-Angenommen F(t_k) → 0. Nach (ii) ist F vor t_k auf immer längeren Stücken klein. Sei s_k < t_k die letzte Zeit mit F(s_k) = δ0. Dann t_k − s_k → ∞, und ein Grenzverlauf um s_k hat F(0) = δ0 und F ≤ δ0 für alle t ≥ 0. Nach (ii) ist dort immer F > 0, also E > 0, und nach (iii) wächst E exponentiell. Widerspruch zu F ≤ λ_*.
+**(iv) lim inf F > 0.** Es ist lim sup F ≥ δ0: Sonst wüchse E irgendwann exponentiell. Sei δ1 = δ0/2, diesen Wert nimmt F also immer wieder an. E > 0 gilt für große Zeiten, denn aus F(0) > 0, S(0) > 0 und S(t) ≥ S(0)e^{−∫F} (wer anfangs ganz empfänglich ist) folgt wie in (ii), nur vorwärts, F > 0 zu allen großen Zeiten.
+Angenommen F(t_k) → 0. Nach (ii) ist F vor t_k auf immer längeren Stücken klein. Sei s_k < t_k die letzte Zeit mit F(s_k) = δ1. Dann t_k − s_k → ∞, und ein Grenzverlauf um s_k hat F(0) = δ1 und F ≤ δ1 für alle t ≥ 0. Nach (ii) ist dort immer F > 0, also E > 0, und nach (iii) wächst E exponentiell. Widerspruch zu F ≤ λ_*.
 
 Auf Ω sind also F, S und J = SF durch positive Konstanten nach unten beschränkt.
 
-**Netz.** (ii): Aus F_i(t) = 0 folgt J_j = 0 auf Intervallen für alle j mit λ̄_ij ≠ 0, und weiter längs aller Wege. Durch Kreise im Netz überdecken sie wieder eine Halbachse. (iii): Nimm c > 0 als linken Eigenvektor von (1−ε)(∫_0^Aλ̄_ij e^{−sa}da) zum Eigenwert 1 und E = Σ_i c_iΣ_j∫F_j(t−u)w_ij(u)du, w_ij wie oben. Startbedingung: S_i(0) > 0 überall und F(0) ≠ 0.
+**Netz.** *Beschränkt:* Aus P_j∗J_j ≤ 1 folgt ∫J_j ≤ 1/P_j(δ) über jedes Zeitstück der Länge δ, mit δ so klein, dass P_j(δ) > 0. Weil λ̄_ij integrierbar und von beschränkter Variation ist, ist Σ_k sup{λ̄_ij auf [kδ, (k+1)δ]} endlich. Also sind F und J ≤ F beschränkt. (ii): Aus F_i(t) = 0 folgt J_j = 0 auf Intervallen für alle j mit λ̄_ij ≠ 0, und weiter längs aller Wege. Durch Kreise im Netz überdecken sie wieder eine Halbachse. (iii): Nimm c > 0 als linken Eigenvektor von (1−ε)(∫_0^Aλ̄_ij e^{−sa}da) zum Eigenwert 1 und E = Σ_i c_iΣ_j∫F_j(t−u)w_ij(u)du, w_ij wie oben. Startbedingung: S_i(0) > 0 überall und F(0) ≠ 0.
 
 ## 5. Beweise von Satz 1 und 2
 
@@ -95,7 +98,7 @@ Mit (3): R0 ≥ ⟨1/S⟩ ≥ exp(−⟨ln S⟩) ≥ R0. Überall steht Gleichhe
 
 **Satz 1, Netz.** Aus (5) und Jensen: ln⟨J_i⟩ − ⟨ln J_i⟩ ≤ ln⟨F_i⟩ − ⟨ln F_i⟩, kurz Q(J_i) ≤ Q(F_i), mit Gleichheit nur bei konstantem S_i. Sei m_j = ⟨J_j⟩, g_j = exp⟨ln J_j⟩, k = max m_j/g_j, angenommen in Stadt i. Dann ⟨F_i⟩ = ΣR_ijm_j ≤ kΣR_ijg_j, und exp⟨ln F_i⟩ ≥ ΣR_ijg_j (Jensen im Faltungsintegral und Superadditivität des geometrischen Mittels). Also Q(F_i) ≤ ln k = Q(J_i). Gleichheit: S_i, J_i konstant, k = 1, alle J_j konstant. Konstante Lösungen erfüllen J_i = (1−T_iJ_i)(RJ)_i, davon gibt es genau eine positive ([S] 5).
 
-**Letzter Schritt** wie [K] 7: Der Verlauf kommt dem Gleichgewicht mit ganzer Vorgeschichte beliebig nahe, und dort trägt die Linearisierung. Für die Störung j von J gilt j_i = S_i*Σ_jλ̄_ij∗j_j − F_i*P_i∗j_i + (Produkt zweier Störungen) + (kleine Anfangsterme). Der Kern liegt in L¹. Nach Paley und Wiener genügt, dass
+**Letzter Schritt** wie [K] 7: Der Verlauf kommt dem Gleichgewicht mit ganzer Vorgeschichte beliebig nahe, und dort trägt die Linearisierung. Für die Störung j von J gilt j_i = S_i*Σ_jλ̄_ij∗j_j − F_i*P_i∗j_i + (Produkt zweier Störungen) + (kleine Anfangsterme). Der Kern liegt in L¹. J kann durch die Schutzkurve der anfangs Infizierten springen, die Sprünge gehen aber gegen 0 und stecken in den Anfangstermen. Nach Paley und Wiener genügt, dass
 
 ```
 (1 + F_i*P̂_i(z)) ĵ_i = S_i* Σ_j λ̄̂_ij(z) ĵ_j                                                         (6)
@@ -108,7 +111,11 @@ Enthalten ist das SIRS-Netz mit einer oder zwei Immunstufen (κ ein Punktmaß be
 
 ## 6. Satz 3 bis 6 und die Lücke
 
-**Satz 4.** Re P̂ ist in Re z ≥ 0 das Poisson-Integral der Randwerte, also ≥ 0. Sei z ≠ 0, Re z ≥ 0. Dann ist |1 + F*P̂(z)| > 1: P̂(z) ≠ 0 genügt, und für z = e+iω mit ω ≠ 0 ist Im P̂(z) ≠ 0, weil P(t)e^{−et} fällt und nicht konstant ist, für reelles z ≥ 0 ist P̂(z) > 0. In (6) ist in der Stadt mit größtem |ĵ_i|/J_i* die rechte Seite höchstens |ĵ_i|. Also ĵ = 0. ∎
+**Sichere Schutzphase.** *Ist P konstant auf (0, τ) mit τ > 0, dann ist Re P̂(iω) < 0 für ein ω.* Sonst wäre die gerade Fortsetzung von P mit dem Wert P(0+) bei 0 positiv definit (Bochner), und eine positiv definite Funktion, die nahe 0 konstant ist, ist überall konstant, im Widerspruch zu 0 < T < ∞. Jede garantierte Schutzphase, auch eine kurze, liegt also jenseits der Grenze (b). ∎
+
+**Keine Nullstelle.** *Ist Re P̂(iω) ≥ 0 für alle ω, dann ist P̂(z) ≠ 0 für alle z mit Re z ≥ 0.* Für reelles z ist P̂(z) > 0. Für z = e+iω, ω > 0, ist −Im P̂(z) = ∫P(t)e^{−et}sin(ωt)dt eine Summe über die Perioden [2πk/ω, 2π(k+1)/ω]. Jeder Summand ist ≥ 0, weil P(t)e^{−et} nicht steigt, und 0 nur, wenn P(t)e^{−et} im Innern der Periode konstant ist. Ist e > 0, scheidet das in der ersten Periode aus. Ist e = 0, wäre P auf (0, 2π/ω) konstant, im Widerspruch zur sicheren Schutzphase. ∎
+
+**Satz 4.** Re P̂ ist in Re z ≥ 0 das Poisson-Integral der Randwerte, also ≥ 0. Sei Re z ≥ 0. Weil P̂(z) ≠ 0 ist, ist |1 + F*P̂(z)| > 1. In (6) ist in der Stadt mit größtem |ĵ_i|/J_i* die rechte Seite höchstens |ĵ_i|. Also ĵ = 0. ∎
 
 **Satz 3.** Sei Re P̂(iω) < 0, ω > 0. Für kleines e > 0 und z0 = e+iω ist Re P̂(z0) < 0 und Im P̂(z0) < 0. Also hat −P̂(z0) ein Argument θ ∈ (0, π/2). Ein Punktmaß bei d (alle stecken genau d nach der eigenen Ansteckung an) hat für e → 0 die Zahl 1 − e^{−iωd} mit Argument π/2 − ωd/2. Für passendes d ∈ (0, π/ω) sind die Richtungen gleich, und F* > 0 lässt sich so wählen, dass 1 + F*P̂(z0) − e^{−z0d} = 0. Setze R0 = 1 + F*T.
 *Zulässig:* P(t) > 0 für ein t > π/ω, denn sonst wäre ∫P cos(ωt) = ∫_0^{π/ω} ≥ 0. Also ist P(d) > 0, und auch auf einer Umgebung rechts oder links von d (P ist monoton, rechtsstetig). Ersetze das Punktmaß durch eine stetige schmale Dichte dort. Nach Hurwitz bleibt eine Nullstelle nahe z0, also rechts der Achse. ∎
@@ -120,11 +127,11 @@ Enthalten ist das SIRS-Netz mit einer oder zwei Immunstufen (κ ein Punktmaß be
 ```
 
 Mit Cauchy-Schwarz ⟨J⟩² ≤ ⟨J/S⟩⟨JS⟩ ≤ ⟨F⟩⟨J⟩⟨S⟩ = ⟨J⟩², also überall Gleichheit, S ist konstant. Weiter wie oben: F' = 0, F und J konstant. Letzter Schritt mit Satz 4.
-*Rückrichtung.* Für λ̄ ∝ e^{−ct} steht statt 1 − e^{−z0d} die Zahl z0/(c+z0). Ihr Argument durchläuft für c ∈ (0,∞) bei e → 0 ganz (0, π/2). Ob das nötige c zulässig ist, sagt die Zusatzbedingung nur für große c; bei kleinem c kann e^{−ct} ≤ C·P scheitern. Dann bleibt Satz 3. ∎
+*Rückrichtung.* Für λ̄ ∝ e^{−ct} steht statt 1 − e^{−z0d} die Zahl z0/(c+z0). Für z0 → iω hat sie dieselbe Richtung wie −P̂(iω), wenn c = ω|Im P̂(iω)|/|Re P̂(iω)| ist. Zu zeigen ist nur, dass man dieses c beliebig groß bekommt. Sei ω₂ das Infimum aller ω > 0 mit Re P̂(iω) < 0. Wegen Re P̂(0) = T > 0 ist ω₂ > 0 und Re P̂(iω₂) = 0.
+Auch ist Im P̂(iω₂) ≠ 0: Sonst wäre P im Innern jeder Periode der Länge 2π/ω₂ konstant (Summe wie oben), ζ also fast sicher ein Vielfaches von 2π/ω₂. Es ist Re P̂(iω) = E sin(ωζ)/ω, und das hätte bei ω₂ den Wert 0 und die Ableitung Eζ/ω₂ > 0, wäre also kurz vor ω₂ negativ, im Widerspruch zur Wahl von ω₂.
+Nähert sich ω durch Stellen mit Re P̂(iω) < 0 an ω₂, geht also c → ∞, und e^{−ct} ≤ C·P gilt nach Voraussetzung. Dabei geht R0 → 1. ∎
 
 **Satz 6.** (7) und Cauchy-Schwarz geben ⟨J⟩ ≤ ⟨F⟩⟨S⟩, also ⟨S⟩ ≥ 1/R0 für jedes λ̄. Mit ⟨S⟩ = 1 − T⟨J⟩ = 1 − T⟨F⟩/R0 folgt ⟨F⟩ ≤ (R0−1)/T = F*. ∎
-
-**Sichere Schutzphase.** Ist P = 1 auf [0, τ] mit τ > 0, dann ist Re P̂(iω) < 0 für ein ω. Sonst wäre die gerade Fortsetzung von P positiv definit (Bochner), und eine positiv definite Funktion mit P(t) = P(0) auf [0, τ] ist konstant, im Widerspruch zu T < ∞. Jede garantierte Schutzphase, auch eine kurze, liegt also jenseits der Grenze. ∎
 
 **Die Lücke in Vermutung A.** Der Beweis von Satz 1, auch im Netz, braucht (5) nur, um daraus zu schließen:
 
@@ -132,20 +139,20 @@ Mit Cauchy-Schwarz ⟨J⟩² ≤ ⟨J/S⟩⟨JS⟩ ≤ ⟨F⟩⟨J⟩⟨S⟩ = �
 (∗)   ⟨J/S⟩ · exp⟨ln S⟩ ≥ ⟨J⟩   für alle J ≥ 0 mit S = 1 − P∗J > 0, Gleichheit nur für konstantes S .
 ```
 
-**Gilt (∗) für alle P mit Re P̂ ≥ 0, ist Vermutung A bewiesen**, samt Netz (alle übrigen Schritte brauchen nur Re P̂ ≥ 0). Bekannt ist aus (7) nur ⟨J/S⟩⟨S⟩ ≥ ⟨J⟩. Das ist schwächer, weil exp⟨ln S⟩ ≤ ⟨S⟩.
+**Gilt (∗) für alle P mit Re P̂ ≥ 0, ist die Richtung (b) ⇒ (a) bewiesen**, samt Netz. Die übrigen Schritte brauchen nur Re P̂ ≥ 0. Dabei folgt „J konstant“ aus „S konstant“ so: P∗(J − J_0) = 0 für eine Konstante J_0, und weil P̂ auf der imaginären Achse keine Nullstelle hat, ist J = J_0 (Wiener). Die Richtung (a) ⇒ (b) gibt (∗) nicht. Bekannt ist aus (7) nur ⟨J/S⟩⟨S⟩ ≥ ⟨J⟩. Das ist schwächer, weil exp⟨ln S⟩ ≤ ⟨S⟩.
 
 - Umgekehrt folgt aus (∗) wieder Re P̂ ≥ 0 (kleine Mengen J, ein Stoß je Periode τ: Trapezsumme Σ'τP(kτ) ≥ ∫P für alle τ, dazu mehrere Stöße). (∗) wäre also genau die richtige Bedingung.
 - (5) selbst ist für konvexe, nicht log-konvexe P im Allgemeinen falsch (gerechnet: P(t) = max(1−t, 0)). Für konvexe P, also wenn die Dichte von ζ nie steigt, hielt in den Rechnungen eine Ungleichung dazwischen, **⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩**: „Zu den Zeiten, zu denen Menschen sich anstecken, ist ln S im Mittel nicht größer als sonst.“ Aus ihr folgt (∗) mit Jensen. Bei gleichen Stößen in gleichem Abstand gilt Gleichheit. Ein Beweis fehlt. Das ist der nächste sinnvolle Schritt. Summen zweier Exponentialzeiten (gewöhnliches SIRS) haben keine nie steigende Dichte und wären damit noch nicht erfasst.
 
 ## 7. Allmählich steigende Empfänglichkeit
 
-Hier gibt es statt (2) nur (1). (3) gilt weiter, und aus (∗) mit S = mittlere Empfänglichkeit folgte wieder alles für jedes λ̄. Kleine Störungen: Mit G(a) = E exp(−F∫_0^aγ) und K(u) = E∫γ(a)exp(−F∫_0^{a+u}γ)da ist die Gleichung Ĝ(z) = F(λ̄̂(z)/R0)K̂(z), wie im Gegenbeispiel-Thread. Weil λ̄̂/R0 jede Zahl im offenen Einheitskreis annehmen kann, ist „stabil für jedes λ̄“ im Wesentlichen die Bedingung
+Hier gibt es statt (2) nur (1). (3) gilt weiter, und aus (∗) mit S = mittlere Empfänglichkeit folgte wieder alles für jedes λ̄. Kleine Störungen: Mit G(a) = E exp(−F∫_0^aγ) und K(u) = E∫γ(a)exp(−F∫_0^{a+u}γ)da ist die Gleichung Ĝ(z) = F(λ̄̂(z)/R0)K̂(z), wie in [G]. Weil λ̄̂/R0 jede Zahl im offenen Einheitskreis annehmen kann, ist „stabil für jedes λ̄“ im Wesentlichen die Bedingung
 
 ```
 |Ĝ(iω)| ≥ F·|K̂(iω)|   für alle ω und alle F > 0 .                                                   (8)
 ```
 
-Für ganz-oder-gar-nicht ist (8) genau Re P̂ ≥ 0. Für F → 0 wird daraus (in erster Ordnung überschlagen) Re ŵ(iω) ≥ 0 mit der **mittleren Schutzkurve** w(a) = 1 − E γ(a). Für größere F entscheidet w aber nicht allein. Rechnungen (Gleitkomma), alle Menschen mit derselben Kurve γ, Schutzphase davor verschwindend kurz:
+Für ganz-oder-gar-nicht ist (8) genau Re P̂ ≥ 0. Für F → 0 wird daraus (in erster Ordnung überschlagen) Re ŵ(iω) ≥ 0 mit der **mittleren Schutzkurve** w(a) = 1 − E γ(a). Für größere F entscheidet w aber nicht allein. Rechnungen (Gleitkomma), alle Menschen mit derselben Kurve γ, ohne Schutzphase davor. In K2 muss die Ansteckung aber enden, bevor γ > 0 ist. Gemeint ist deshalb der Grenzfall einer zufälligen, im Mittel sehr kurzen Schutzphase Exp(h) mit h → ∞, in der wenige lange geschützt bleiben und stark anstecken. Nach Rechnung des Prüfers bleibt die vierte Zeile für h ≥ 1000 verletzt, am selben Punkt mit h = 100 nicht:
 
 | γ(a) | Re ŵ ≥ 0? | (8) | (∗), ein Stoß je Periode |
 |---|---|---|---|
@@ -155,9 +162,9 @@ Für ganz-oder-gar-nicht ist (8) genau Re P̂ ≥ 0. Für F → 0 wird daraus (i
 | 1 − e^{−a²} | ja | **verletzt** (−0,0092 bei F = 54,6, ω = 17,7) | **verletzt** (−0,113) |
 | 1 − (1+a+a²/2)e^{−a} | nein | verletzt (−0,14) | nicht gerechnet |
 
-Die vierte Zeile zeigt: Mit derselben mittleren Schutzkurve e^{−a²} ist ganz-oder-gar-nicht nach Satz 4 immer stabil, der gleichmäßige allmähliche Verlust bei allen nicht. **Allmählich ist also nicht besser, sondern hier schlechter**, weil sich die Menschen gleicher verhalten. Die Raten dieser Fälle sind extrem (R0 weit über 10).
+Die vierte Zeile zeigt: Mit derselben mittleren Schutzkurve e^{−a²} ist ganz-oder-gar-nicht nach Satz 4 immer stabil, der gleichmäßige allmähliche Verlust bei allen nicht. Allmählich ist also nicht immer besser, hier ist es schlechter, weil sich die Menschen gleicher verhalten. Die Raten dieser Fälle sind extrem (R0 weit über 10).
 
-Unabhängig davon rechnete der Gegenbeispiel-Thread mit λ̄ ∝ e^{−t} und einer Genesung nach Exp(1), danach allmählicher Verlust (Gleitkomma, Zwischenstand): 1 − e^{−x/T} und die lineare Kurve in allen Fällen stabil (die lineare knapp), eine anfangs konvexe Kurve in 3 von 12 Fällen instabil. Das passt zu Vermutung B.
+Unabhängig davon rechnete [G] mit λ̄ ∝ e^{−t} und einer Genesung nach Exp(1), danach allmählicher Verlust (Gleitkomma, dort `results/shapes.txt`): 1 − e^{−x/T} und die lineare Kurve in allen Fällen stabil (die lineare knapp), eine anfangs konvexe Kurve in 3 von 12 Fällen instabil. Das passt zu Vermutung B.
 
 Über (8) hinaus, also für jeden Start, weiß ich hier nichts Bewiesenes. (5) ist auch für 1 − e^{−a} bei sehr großem F leicht verletzt, der Beweis von Satz 1 lässt sich also nicht wörtlich übertragen.
 
@@ -169,7 +176,7 @@ Unabhängig davon rechnete der Gegenbeispiel-Thread mit λ̄ ∝ e^{−t} und ei
 z⁴ + (91/30) z³ + (131/10) z² + (311/10) z + 30 = 0 .
 ```
 
-Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zwei Vorzeichenwechsel, also genau zwei Nullstellen mit positivem Realteil. Das System ist eine gewöhnliche Differentialgleichung (drei Schutzstufen und F), also läuft fast kein Anfangszustand dieser Differentialgleichung ins Gleichgewicht. **Nicht gezeigt** ist das für die nach 4.1(iii) in [F] erlaubten Anfänge, die nur eine Kurve bilden. Das behandelt der Gegenbeispiel-Thread für seine Beispiele. Bei Form 2 sind alle Hurwitz-Determinanten Polynome in F*, ρ mit positiven Koeffizienten, also immer stabil, passend zu Satz 4. Ein verwandtes Beispiel (exponentielle Ansteckung, dann drei Stufen) steht in Lean (`lean/SIRS/ImmuneStages/ThreeStages.lean`).
+Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zwei Vorzeichenwechsel, also genau zwei Nullstellen mit positivem Realteil. Das System ist eine gewöhnliche Differentialgleichung (drei Schutzstufen und F), also läuft fast kein Anfangszustand dieser Differentialgleichung ins Gleichgewicht. **Nicht gezeigt** ist das für die nach 4.1(iii) in [F] erlaubten Anfänge, die nur eine Kurve bilden. Das behandelt [G] für die dortigen Beispiele. Bei Form 2 sind alle Hurwitz-Determinanten Polynome in F*, ρ mit positiven Koeffizienten, also immer stabil, passend zu Satz 4. Ein verwandtes Beispiel (exponentielle Ansteckung, dann drei Stufen) steht in Lean (`lean/SIRS/ImmuneStages/ThreeStages.lean`).
 
 ## 9. Rechnungen
 
@@ -182,13 +189,17 @@ Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zw
 | `single_pulse.py`, `gradual_local.py` | Tabelle in 7 | dort | die unteren Zeilen |
 | `random_runs.py` | Pendelt sich eine Bevölkerung mit zufälligem λ̄ und R0 ein? | je 500 Läufe mit konkav steigender Empfänglichkeit (Vermutung B) und ganz-oder-gar-nicht (Satz 1): keiner schwingt weiter, 21 und 9 klingen am Ende noch ab | nach der Schutzphase noch eine feste Zeit ganz geschützt: 101 von 500 schwingen weiter |
 
-**Grenzen:** `joint_attack.py` benutzt nur 8 und 14 Stützstellen je Periode. Keine Rechnung zu Netzen mit allgemeinem λ̄.
+**Grenzen:** `joint_attack.py` benutzt nur 8 und 14 Stützstellen je Periode. Netze mit allgemeinem λ̄ hat erst der Prüfer gerechnet: 500 Netze unter Satz 1, alle eingependelt, Kontrolle mit steigendem Risiko 36 von 500 mit Wellen (`../../pruefungen/pr-332.md`, Abschnitt 4).
 
-## 10. Schwache Stellen, für den Prüfer
+## 10. Schwache Stellen und Literatur
 
-1. **4 (ii) und (iv):** die Überdeckung der Halbachse und der Grenzübergang bei s_k.
-2. **(4):** übernommen aus [K] (3), dort mit Zustrom γy, hier mit J. Gebraucht wird nur, dass J beschränkt und stetig ist.
-3. **Letzter Schritt in 5:** Paley-Wiener nur als Zitat, wie in [K]. Die Produktstörung ist hier s·f mit s = −P∗j und f = λ̄∗j.
-4. **Satz 3:** nur Instabilität der Linearisierung. Dass dann ein erlaubter Start nicht konvergiert, ist hier nicht gezeigt.
-5. **Satz 5, Rückrichtung:** die Zusatzbedingung an c.
-6. **Neuheit:** nicht belegt. Satz 5 ist im Kern bekannt. Diekmann und Montijn 1982 (laut [V]) klären für feste ζ und beliebiges λ̄, wann die Linearisierung stabil ist. Earn und McCluskey ([arXiv 2512.11003](https://arxiv.org/abs/2512.11003)) beweisen globale Stabilität bei beliebigem Ansteckungsverlauf, aber ohne Rückkehr zur Empfänglichkeit nach einer Infektion. Eine Suche in alphaXiv fand keinen Satz wie Satz 1. Mehr habe ich nicht gesucht.
+1. **(4):** übernommen aus [K] (3), dort mit Zustrom γy, hier mit J. Gebraucht wird nur, dass J beschränkt und stetig ist.
+2. **Letzter Schritt in 5:** Paley-Wiener nur als Zitat, wie in [K]. Die Produktstörung ist hier s·f mit s = −P∗j und f = λ̄∗j.
+3. **Satz 3 und Beispiel 7:** nur Instabilität der Linearisierung, siehe Abschnitt 1.
+4. **Neuheit:** nicht belegt.
+   - **Gripenberg 1981**, *On some epidemic models*, Quart. Appl. Math. 39, 317–327, [doi](https://doi.org/10.1090/qam/636238), **hier von niemandem gelesen** (vom Prüfer gefunden, Volltext von hier aus nicht erreichbar). Laut Abstract dieselbe Gleichung mit beliebiger Ansteckungskraft und Schutzkurve, laut Nakata und Röst mit Bedingungen für globales Einpendeln. Satz 1 für eine Stadt oder Satz 4 könnten dort stehen.
+   - Nakata und Röst 2017, [arXiv 1704.04225](https://arxiv.org/abs/1704.04225) (vom Prüfer gelesen): Für λ̄ = β·P pendelt sich eine Bevölkerung bei jeder Verteilung von ζ mit begrenzter Dauer ein. Kein Widerspruch zu Satz 3, dort wird λ̄ passend gewählt.
+   - Scarabel, Coldwell, Cassidy 2025, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196): dasselbe Modell für eine Bevölkerung, numerisch, auch stabiles Gleichgewicht und stabile Welle nebeneinander.
+   - Diekmann und Montijn 1982 (laut [V]): Für feste ζ und beliebiges λ̄ ist geklärt, wann die Linearisierung stabil ist. Stech und Williams 1981: Kern von Satz 5, im Original nicht gelesen.
+   - Earn und McCluskey, [arXiv 2512.11003](https://arxiv.org/abs/2512.11003): globale Stabilität bei beliebigem Ansteckungsverlauf, aber ohne Rückkehr zur Empfänglichkeit nach einer Infektion.
+   - Eigene Suche in alphaXiv und die des Prüfers (sechs Websuchen, eine in alphaXiv) fanden keinen Satz wie Satz 1 im Netz und nicht die Grenze aus Satz 3 und 4.

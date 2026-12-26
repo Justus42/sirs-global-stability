@@ -12,4 +12,4 @@
 
 **Falsche Treffer in der Suche:** glatte Verläufe auf grobem Raster (Spitzen auf einem einzigen Stützpunkt) und abgeschnittene hohe Alter bei kleinem F. Beides gab „Verletzungen“ sogar im bewiesenen exponentiellen Fall. Abhilfe: exakte Stöße statt Raster, geometrischer Abschluss des Altersrests.
 
-**Offen:** ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ für konvexe P, und (∗) für alle P mit Re P̂ ≥ 0.
+**Offen:** ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ für konvexe P, (∗) für alle P mit Re P̂ ≥ 0, und der Schritt von Satz 3 zu einem erlaubten Start, der nicht einläuft.
