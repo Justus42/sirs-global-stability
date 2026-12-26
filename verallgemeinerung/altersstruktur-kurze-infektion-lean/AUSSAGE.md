@@ -19,7 +19,7 @@ Modell, Voraussetzungen (`Valid`), trennbare Kontakte (`Separable`), R0 (`HasR0`
 
 > **`LowTransmissionNumbers`.** Sei γ₀ ≥ 365/14 eine untere Schranke der Genesungsrate. Ist R0 > 1 und wäre die Ansteckungskraft höchstens 1,5·γ₀, wenn alle infiziert wären, gibt es genau ein Gleichgewicht mit Infektion.
 
-> **`ShortExampleTheorem`.** Die Voraussetzungen von `LowTransmissionNumbers` sind erfüllbar, zu jeder Geburtenzahl, auch wenn Ältere weniger empfänglich sind als Jüngere.
+> **`ShortExampleTheorem`.** Die Voraussetzungen von `LowTransmissionNumbers` sind erfüllbar, zu jeder Geburtenzahl, auch wenn die Empfänglichkeit mit dem Alter sinkt: Jeder über einem Alter c ist weniger empfänglich als jeder unter c (im Beispiel c = 2). Verglichen wird die Ansteckung durch Infizierte über einem Alter d, denn Jüngere stecken im Beispiel niemanden an.
 
 **Was 1,5·γ₀ heißt** (Formulierung aus der Gegenlese, von Hand): Die Infektion dauere in jedem Alter im Mittel höchstens 14 Tage und der Schutz mindestens 6 Monate, die Kontakte seien trennbar. Man denke sich eine Bevölkerung ohne Schutz, in der alle so empfänglich sind wie die empfänglichste Altersgruppe und die Infektion in jedem Alter so lange dauert wie die längste. Steckt ein Infizierter dort höchstens etwa 1,5 andere an und ist das wirkliche R0 größer als 1, gibt es genau ein Dauerniveau. Hängt keine Rate vom Alter ab, heißt das: R0 zwischen 1 und etwa 1,5. Dann ist die Eindeutigkeit aber schon ohne diesen Satz klar, bei jedem R0 (Satz C in `../altersstruktur-eindeutig/BEWEIS.md`, Handbeweis). Neues sagt der Satz nur für Raten, die vom Alter abhängen.
 

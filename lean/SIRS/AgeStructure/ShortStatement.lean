@@ -79,10 +79,11 @@ def LowTransmissionNumbers : Prop :=
         EqOn S' S (Icc 0 P.ω) ∧ EqOn I' I (Icc 0 P.ω) ∧ EqOn R' R (Icc 0 P.ω)
 
 /-- The assumptions of `LowTransmissionNumbers` can be satisfied together, for every number `B` of births per year, with
-recovery much faster than the loss of immunity and with some older people less susceptible than some younger ones. -/
+recovery much faster than the loss of immunity, and with susceptibility that falls with age: everybody older than some age
+`c` is less susceptible than everybody younger than `c`, whenever the infected person is older than some age `d`. -/
 def ShortExampleTheorem : Prop :=
   ∀ B > 0, ∃ P : Params, P.Valid ∧ P.Separable ∧ P.B = B ∧ (∀ a, P.γ a = 365 / 14 ∧ P.δ a = 2) ∧
     P.ForceAtMost P.pop (3 / 2 * (365 / 14)) ∧ (∃ r, P.HasR0 r ∧ 1 < r) ∧
-    ∃ a ∈ Ioo 0 P.ω, ∃ a' ∈ Ioo a P.ω, ∃ σ ∈ Ioo 0 P.ω, P.β a' σ < P.β a σ
+    ∃ c ∈ Ioo 0 P.ω, ∃ d ∈ Ioo 0 P.ω, ∀ a ∈ Ioo 0 c, ∀ a' ∈ Ioo c P.ω, ∀ σ ∈ Ioo d P.ω, P.β a' σ < P.β a σ
 
 end SIRS.AgeStructure

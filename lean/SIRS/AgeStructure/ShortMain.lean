@@ -286,7 +286,7 @@ theorem short_example : ShortExampleTheorem := by
     have h7 : 1 / 10 / g * 10 = 1 / g := by ring
     have h8 : 9 / 10 / g < 1 / g := div_lt_div_of_pos_right (by norm_num) hg0
     linarith
-  refine ⟨P, hS.valid, hS.separable, rfl, fun _ => ⟨rfl, rfl⟩, ?_, ⟨_, M.hasR0 hA, ?_⟩, 3 / 2, ?_, 5 / 2, ?_, 7 / 2, ?_, ?_⟩
+  refine ⟨P, hS.valid, hS.separable, rfl, fun _ => ⟨rfl, rfl⟩, ?_, ⟨_, M.hasR0 hA, ?_⟩, 2, ?_, 3, ?_, ?_⟩
   · refine (ae_restrict_mem measurableSet_Ioo).mono fun a ha => ?_
     have h1 := hconst 1
     simp only [mul_one] at h1
@@ -311,10 +311,14 @@ theorem short_example : ShortExampleTheorem := by
     exact (lt_of_lt_of_le (by norm_num) h2).trans_eq h4.symm
   · exact ⟨by norm_num, by norm_num [hP, stepRates]⟩
   · exact ⟨by norm_num, by norm_num [hP, stepRates]⟩
-  · exact ⟨by norm_num, by norm_num [hP, stepRates]⟩
-  · have : 0 < 3 * g / B := by positivity
-    simp only [hP, stepRates, steps, oldInfect]
-    norm_num
+  · intro a ha a' ha' σ hσ
+    have h1 : steps 1 2 1 (9 / 10) a = 1 := by simp only [steps, ite_eq_left ha.2, ite_self]
+    have h2 : steps 1 2 1 (9 / 10) a' = 9 / 10 := by
+      rw [steps, ite_eq_right (not_lt.2 (by linarith [ha'.1])), ite_eq_right (not_lt.2 ha'.1.le)]
+    have h3 : oldInfect 3 B (3 * g) σ = 3 * g / B := ite_eq_left hσ.1.le
+    have h4 : 0 < 3 * g / B := by positivity
+    change steps 1 2 1 (9 / 10) a' * oldInfect 3 B (3 * g) σ < steps 1 2 1 (9 / 10) a * oldInfect 3 B (3 * g) σ
+    rw [h1, h2, h3]
     linarith
 
 end SIRS.AgeStructure
