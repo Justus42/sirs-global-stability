@@ -1,6 +1,6 @@
 # Gegenbeispiele zur Vermutung von Forien, Pang, Pardoux und Zotsa-Ngoufack: Beweise
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis plus Rechnung mit strenger Fehlerkontrolle, kein Lean, noch nicht gegengelesen. Kurzfassung in Alltagssprache: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis plus Rechnung mit strenger Fehlerkontrolle, kein Lean. Eine andere Sitzung hat die erste Fassung (`abf4225`) gegengelesen und die strengen Rechnungen mit eigenen Programmen bestätigt (`../../pruefungen/pr-333.md`, Pull Request 335). **Danach geändert und noch von keiner dritten Sitzung gelesen:** Beispiel D ohne Unterschiede zwischen den Menschen, das betrifft Schritt 1D in 5.3. Der Gedanke dazu stammt vom Prüfer. Kurzfassung in Alltagssprache: `BERICHT.md`.
 Quelle der Vermutung: [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Conjecture 4.1 und 4.2. Korrigierte Voraussetzungen **K1** und **K2**: `../forien-voraussetzungen/BEWEIS.md` (Pull Request 329). K1 ersetzt in 4.3 die feste Zeit t_δ durch eine zufällige mit endlichem Mittelwert. K2 streicht zusätzlich die Bedingung mit h in 4.4 und verlangt S(0) > 0.
 
 ## 1. Beispiele und Aussagen
@@ -11,13 +11,13 @@ Quelle der Vermutung: [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), 
 |---|---|---|---|
 | **A** (Justus) | 2 für t < 1, sonst 0 | 1 ab t = 6, vorher 0 | K2 |
 | **C_ε**, 0 < ε ≤ 0,03 | c_ε(1_{t<1} + (ε/2)(1 − t/6)) für t < 6, c_ε = 4/(2+3ε) | wie A | K2, und 4.3 im Wortlaut |
-| **D** | 2U für t < η, η ~ Exp(1), U = 1/2 oder 3/2 je mit Wahrscheinlichkeit 1/2, unabhängig von η | 1 ab t = η + 10, vorher 0 | **K1** |
+| **D** | 2 für t < η, η ~ Exp(1), sonst 0 | 1 ab t = η + 10, vorher 0 | **K1** |
 | **B** | c e^(−t) für t < η, η = 10 + Exp(1), c = 2/(1 − e^(−10)/2) | Γ(t − η), Γ(x) = 10s³ − 15s⁴ + 6s⁵ mit s = x/8 auf [0,8], 0 davor, 1 danach | **K1** |
 
-D ist das übliche SIRS-Modell mit exponentieller Ansteckungsdauer und fester Schutzdauer, nur sind die Menschen verschieden stark ansteckend. In B verliert **jeder einzelne** Mensch den Schutz allmählich, Γ ist zweimal stetig differenzierbar.
+D ist das übliche SIRS-Modell mit exponentieller Ansteckungsdauer und fester Schutzdauer. In B verliert **jeder einzelne** Mensch den Schutz allmählich, Γ ist zweimal stetig differenzierbar.
 
 - **Satz 1 (Instabilität).** In A, B, D und jedem C_ε hat die charakteristische Gleichung genau zwei Lösungen mit Re z ≥ 0. Sie sind einfach, konjugiert, nicht reell und haben Re z > 0. A: 0,0668 ± 0,7030i. D: 0,0189 ± 0,3865i. B: 0,02746 ± 0,30074i.
-- **Satz 2 (erlaubte Starts).** In **B, D und C_ε** gibt es Starts, die alle Voraussetzungen von K1 (B, D) oder K2 (C_ε) erfüllen, auch 4.1(iii), und für die (S(t), F(t)) **nicht** gegen das Gleichgewicht (S\*, F\*) läuft. In der unten angegebenen Startmenge 𝒜 ist das sogar der Regelfall: Die Starts, die einlaufen, bilden eine magere Menge. **Conjecture 4.1 ist also auch mit den Voraussetzungen K1 und K2 falsch.**
+- **Satz 2 (erlaubte Starts).** In **B, D und C_ε** gibt es Starts, die alle Voraussetzungen von K1 (B, D) oder K2 (C_ε) erfüllen, auch 4.1(iii), und für die (S(t), F(t)) **nicht** gegen das Gleichgewicht (S\*, F\*) läuft. In der unten angegebenen Startmenge 𝒜 ist das sogar der typische Fall in folgendem Sinn: Die Starts, die einlaufen, bilden eine magere Menge (Baire). Das ist ein topologischer Begriff und sagt nichts über Wahrscheinlichkeiten. **Conjecture 4.1 ist also auch mit den Voraussetzungen K1 und K2 falsch.**
 - **Satz 3 (A).** Dasselbe gilt in A, wenn am Anfang auch schon Genesene da sein dürfen (Alter seit der Infektion beliebig verteilt auf [0, 6]). Für die engere Startmenge aus 4.1(iii) (Alter höchstens 1) ist es für genau dieses Beispiel **nicht gezeigt**, nur simuliert. C_ε liegt beliebig nahe an A.
 - **Satz 4 (Dauerwelle in A).** In A gibt es eine nicht konstante periodische Lösung von (4.10) mit Periode 10,67271 (auf 10⁻⁶ genau) und S, F > 0. **Conjecture 4.2** (nur eine beschränkte positive Lösung auf ganz ℝ) ist also in A falsch, ebenso in B, C_ε, D (Abschnitt 6).
 
@@ -78,16 +78,16 @@ Die Integrale in B sind Potenzreihen in z mit abgeschätztem Rest, F\* ist durch
 
 ### 5.1 Beispiele B und D: Zustand und Rahmen
 
-Ort eines Menschen: x = Zeit seit der Genesung, vor der Genesung negativ (−x ist die restliche Infektionsdauer). b = 8, κ = 1, U = 1 in B. b = 10, κ = 0, c = 2, Γ = 0 auf [0, b) in D. f ist die Dichte von η. ρ(t,x), x < b, ist die Dichte der Menschen am Ort x, ψ(t,x), x < 0, die Dichte ihrer Ansteckungskraft, P = 1 − ∫ρ der Anteil der ganz Empfänglichen (nie infiziert oder x ≥ b).
+Ort eines Menschen: x = Zeit seit der Genesung, vor der Genesung negativ (−x ist die restliche Infektionsdauer). b = 8, κ = 1 in B. b = 10, κ = 0, c = 2, Γ = 0 auf [0, b) in D. f ist die Dichte von η. ρ(t,x), x < b, ist die Dichte der Menschen am Ort x, ψ(t,x), x < 0, die Dichte ihrer Ansteckungskraft, P = 1 − ∫ρ der Anteil der ganz Empfänglichen (nie infiziert oder x ≥ b).
 
 ```
 ρ_t + ρ_x = −Γ F ρ + n f(−x),     ψ_t + ψ_x = −κψ + c n f(−x)  (x < 0),
 F = ∫ψ dx,    S = P + ∫_0^b Γρ dx,    n = S F .                                                        (3)
 ```
 
-Γ = 0 und f = 0 sind für x < 0 beziehungsweise x > 0 mitgemeint. E U = 1 und U ist von η unabhängig, darum genügt für Neuinfizierte c n f.
+Γ = 0 und f = 0 sind für x < 0 beziehungsweise x > 0 mitgemeint.
 
-X = {(ρ, ψ)} mit der L¹-Norm und Gewicht e^(|x|/2) für x < 0, 1 für x ≥ 0. M: ρ, ψ ≥ 0, ∫ρ ≤ 1, ψ ≤ (3/2)cρ. Links in (3) steht eine Verschiebungshalbgruppe, rechts ein Polynom in (ρ, ψ), das X stetig in X abbildet (∫e^(w/2)f(w)dw < ∞). Also gibt es einen Fluss, er ist beliebig oft differenzierbar, und auf M bleibt alles beschränkt. Integriert man längs x − t, kommen (3.5) und (3.6) der Arbeit heraus, deren Lösung eindeutig ist (Theorem 3.1).
+X = {(ρ, ψ)} mit der L¹-Norm und Gewicht e^(|x|/2) für x < 0, 1 für x ≥ 0. M: ρ, ψ ≥ 0, ∫ρ ≤ 1, ψ ≤ cρ. Links in (3) steht eine Verschiebungshalbgruppe, rechts ein Polynom in (ρ, ψ), das X stetig in X abbildet (∫e^(w/2)f(w)dw < ∞). Also gibt es einen Fluss, er ist beliebig oft differenzierbar, und auf M bleibt alles beschränkt. Integriert man längs x − t, kommen (3.5) und (3.6) der Arbeit heraus, deren Lösung eindeutig ist (Theorem 3.1).
 
 *Zerlegung.* Die Linearisierung in E ist die Verschiebung mit Verlust ΓF\*, deren Halbgruppe durch Ce^(−t/2) beschränkt ist, plus ein Operator vom Rang 2 (Störungen von F und n). Also besteht das Spektrum in Re z > −1/2 aus Eigenwerten endlicher Vielfachheit, in jeder Halbebene Re z ≥ −1/2 + δ endlich viele, und die wesentliche Wachstumsrate ist ≤ −1/2. Die Eigenwerte sind mit Vielfachheit die Nullstellen von
 
@@ -101,16 +101,16 @@ Nach Satz 1 ist also (R) erfüllt, mit z0 aus Satz 1.
 
 ### 5.2 Erlaubte Starts
 
-Ein Typ τ = (U, η) hat das Gesetz Q (in B nur η). 𝒜 besteht aus allen Dichten n_0(τ, ξ) = I_0·p(τ, ξ), 0 < ξ < η, mit
+𝒜 besteht aus allen Dichten n_0(η, ξ) = I_0·p(η, ξ), 0 < ξ < η, mit
 
 - I_0 ∈ [1/4, 3/4] (Anteil der anfangs Infizierten), alle übrigen sind ganz empfänglich,
-- p = ½p_ref + ½p', p' ≥ 0, und p' hat das Gesetz Q als Randverteilung in τ. p_ref: τ nach Q, ξ gleichverteilt auf (0, min(1,η)).
+- p = ½p_ref + ½p', p' ≥ 0, und p' hat f als Randverteilung in η. p_ref: η nach f, ξ gleichverteilt auf (0, min(1,η)).
 
 Das ist genau 4.1(iii): (λ, γ, η) hat das Gesetz der Arbeit, ξ ≤ η darf beliebig davon abhängen. 𝒜 ist konvex und abgeschlossen in L¹.
 
-**Alle Voraussetzungen von K1 sind erfüllt.** 2.1: λ ≤ (3/2)c, und sup{λ>0} = η ≤ inf{γ>0}. 4.1: klar. 4.2, 4.3′: t_δ = η + b, E t_δ < ∞. 4.4 für λ̄: In D ist λ̄(t) = 2e^(−t), in B λ̄(t) = c e^(−t)P(η>t), jeweils λ̄(s+t) ≥ e^(−2s)λ̄(t). 4.4 für λ̄₀: Stetig, weil ξ eine Dichte hat. Ferner λ̄₀(t) ≤ λ̄(t), denn t + ξ < η erzwingt η > t und e^(−κξ) ≤ 1 (in D ist U von η unabhängig, aber ξ darf von U abhängen, auch dann ist E[2U1_{η>t+ξ}] ≤ E[2U1_{η>t}] = λ̄(t)). Umgekehrt λ̄₀(t) ≥ ½e^(−2)λ̄(t) wegen des Anteils p_ref. Also λ̄₀(s+t) ≥ h_0(s)λ̄₀(t) mit h_0(0) = 1, h_0(s) = ½e^(−2−2s) für s > 0. F(0) > 0, S(0) ≥ 1/4, R0 = 2 > 1.
+**Alle Voraussetzungen von K1 sind erfüllt.** 2.1: λ ≤ c, und sup{λ>0} = η ≤ inf{γ>0}. 4.1: klar. 4.2, 4.3′: t_δ = η + b, E t_δ < ∞. 4.4 für λ̄: In D ist λ̄(t) = 2e^(−t), in B λ̄(t) = c e^(−t)P(η>t), jeweils λ̄(s+t) ≥ e^(−2s)λ̄(t). 4.4 für λ̄₀: Stetig, weil ξ eine Dichte hat. Ferner λ̄₀(t) ≤ λ̄(t), denn t + ξ < η erzwingt η > t und e^(−κξ) ≤ 1. Umgekehrt λ̄₀(t) ≥ ½e^(−2)λ̄(t) wegen des Anteils p_ref. Also λ̄₀(s+t) ≥ h_0(s)λ̄₀(t) mit h_0(0) = 1, h_0(s) = ½e^(−2−2s) für s > 0. F(0) > 0, S(0) ≥ 1/4, R0 = 2 > 1.
 
-K ordnet n_0 den Zustand zu: Ein Mensch vom Typ (U, η) mit Alter ξ sitzt bei x = −w, w = η − ξ, mit Ansteckungskraft Uce^(−κξ). K ist linear. Stetig ist es, weil das Gewicht e^(w/2) ≤ e^(η/2) ist und die Randverteilung in η feststeht.
+K ordnet n_0 den Zustand zu: Ein Mensch mit Dauer η und Alter ξ sitzt bei x = −w, w = η − ξ, mit Ansteckungskraft ce^(−κξ). K ist linear. Stetig ist es, weil das Gewicht e^(w/2) ≤ e^(η/2) ist und die Randverteilung in η feststeht.
 
 Läuft (S, F) → (S\*, F\*), dann auch der Zustand nach E in X: ρ(t, −w) ist ein verschobener Rest, dessen Norm wie e^(−t/2) abklingt, plus ∫_0^t n(t−s)f(w+s)ds, entsprechend für ψ und für x > 0.
 
@@ -138,13 +138,28 @@ g(t,−w) = ∫_0^w e^(−κs) D(t+s) ds,                                       
 
 *Begründung von (5):* Ein Mensch bei x ≥ 0 wird mit Rate ΓF neu infiziert und fehlt gegenüber einem ganz Empfänglichen mit Rate (1−Γ)F als Neuinfizierter. Also ist −π' = −ΓFπ − (1−Γ)Fu. Die Lösungen von (4) und (5) sind stetig in w und t. *Randwert bei b:* Dort wird man ganz empfänglich.
 
-**Schritt 1: p(0,−w) = 0 und g(0,−w) = 0 für alle w ≥ 0.** Nach (3) in Lemma 1 ist ∫n_0(τ,ξ)H(τ,ξ) auf 𝒜 konstant, H = p(0,−w) + Uce^(−κξ)g(0,−w), w = η − ξ. Ändert man nur I_0, folgt ∫pH = 0 für jedes zugelassene p. Verschiebt man in p' die Masse bei festem Typ, folgt: H hängt für fast jeden Typ nicht von ξ ab, H = h(τ), und E h = 0. Für w → 0 geht g(0,−w) → 0 nach (4), also h(τ) = p(0,0) für fast alle τ. Das ist dieselbe Zahl für alle, also 0. Damit ist für fast alle Typen und alle 0 ≤ w < η
+**Schritt 1.** Nach (3) in Lemma 1 ist ∫n_0(η,ξ)H(η,ξ) auf 𝒜 konstant, H = p(0,−w) + ce^(−κξ)g(0,−w), w = η − ξ. Ändert man nur I_0, folgt ∫pH = 0 für jedes zugelassene p. Verschiebt man in p' die Masse bei festem η, folgt: H hängt für fast jedes η nicht von ξ ab, H = h(η), und E h = 0. Für w → 0 geht g(0,−w) → 0 nach (4), also h(η) = p(0,0) für fast alle η. Das ist dieselbe Zahl für alle, also 0. Damit ist für fast alle η und alle 0 ≤ w < η
 
 ```
-p(0,−w) + U c e^(−κ(η−w)) g(0,−w) = 0 .
+p(0,−w) + c e^(−κ(η−w)) g(0,−w) = 0 .                                                                  (V)
 ```
 
-η ist unbeschränkt. Zu jedem w gibt es daher zwei Typen mit η > w und verschiedenem Faktor Ue^(−κη): in B zwei verschiedene η, in D zwei verschiedene U. Also sind beide Summanden 0.
+η ist unbeschränkt, also gilt (V) für jedes w ≥ 0 mit passenden η.
+
+**Schritt 1D: Beispiel D ist damit fertig.** Hier ist κ = 0, c = 2, Γ = 0 auf [0,b), also D = Su, und (V) heißt p(0,−w) + 2g(0,−w) = 0 für alle w ≥ 0. Ein Mensch, der am Anfang die Restdauer t + w hat, hat zur Zeit t die Restdauer w. Nach (4) und (5) ist
+
+```
+p(0,−(t+w)) = p(t,−w) − ∫_0^t F u ds,      g(0,−(t+w)) = g(t,−w) + ∫_0^t S u ds .
+```
+
+Einsetzen in (V) gibt p(t,−w) + 2g(t,−w) = ∫_0^t (F − 2S)u ds für alle t, w ≥ 0. Rechts steht kein w. Mittelt man links mit f(w), entsteht genau u(t). Also u(t) = ∫_0^t(F − 2S)u ds, nach Gronwall u ≡ 0. Dann ist D ≡ 0, nach (4) g ≡ 0, nach (5) p ≡ 0, also v ≡ 0. Das widerspricht (2) in Lemma 1. ∎ (D)
+
+In Worten: Ein frisch Infizierter ist in derselben Lage wie jemand, der schon am Anfang infiziert war und noch gleich lange ansteckend ist. Der Tausch gegen einen solchen Menschen darf nach (V) nichts bewirken.
+
+*Herkunft.* Dieser Schluss ist ein Vorschlag des Prüfers (`../../pruefungen/pr-333.md`, Abschnitt 4), vom Verfasser aus (4), (5) und (V) selbst nachgerechnet.
+*Gegengelesene ältere Fassung (D′).* In `abf4225` war λ = 2U für t < η, U = 1/2 oder 3/2 mit gleicher Wahrscheinlichkeit, unabhängig von η. Dort gilt (V) mit 2U statt 2 für beide Werte von U, also p(0,−w) = g(0,−w) = 0 und sofort D ≡ 0, u ≡ 0. D′ bleibt damit unabhängig von Schritt 1D ein Gegenbeispiel unter K1.
+
+**Ab hier Beispiel B.** Zu jedem w gibt es zwei verschiedene η > w, also zwei verschiedene Faktoren e^(−κη) in (V). Damit sind beide Summanden 0: p(0,−w) = 0 und g(0,−w) = 0 für alle w ≥ 0.
 
 **Schritt 2: D ≡ 0 auf [0,∞).** Das ist (4) mit g(0,−w) = 0 für alle w.
 
@@ -154,9 +169,9 @@ p(0,−w) + U c e^(−κ(η−w)) g(0,−w) = 0 .
 S(t) u(t) = ∫_0^{min(t,b)} Γ(x) ρ(t,x) [Y(t) + σ] dx ,     also  S(t)|u(t)| ≤ C_T ∫_0^t |u| .
 ```
 
-S(t) ≥ P(t) ≥ P(0)exp(−∫_0^tF) > 0. Nach Gronwall ist u ≡ 0. (In D ist Γ = 0 und die rechte Seite von vornherein 0.)
+S(t) ≥ P(t) ≥ P(0)exp(−∫_0^tF) > 0. Nach Gronwall ist u ≡ 0.
 
-**Schritt 4.** Also Y ≡ 0 und σ ≡ 0. Für t ≥ b ist p(t,x) = 0 auf [0,b), denn wer dort ist, genas zur Zeit t − x ≥ 0. Nach (5) ist p(t,−w) = p(t+w,0) − ∫Fu = 0, und g = 0 nach (4). Also v(t) = 0 für alle t ≥ b. Das widerspricht (2) in Lemma 1. ∎
+**Schritt 4.** Also Y ≡ 0 und σ ≡ 0. Für t ≥ b ist p(t,x) = 0 auf [0,b), denn wer dort ist, genas zur Zeit t − x ≥ 0. Nach (5) ist p(t,−w) = p(t+w,0) − ∫Fu = 0, und g = 0 nach (4). Also v(t) = 0 für alle t ≥ b. Das widerspricht (2) in Lemma 1. ∎ (B)
 
 ### 5.4 Beispiele C_ε und A
 
@@ -190,10 +205,11 @@ Auf 𝒜 ist ∫m'p(0,·) konstant, auch wenn man m' streckt, also 0. Damit ist 
 
 Aus S' = n(t−6) − SF, S beschränkt und ∫F = ∞ folgt S(t) = ∫_{−∞}^{t−6} n(s)exp(−∫_{s+6}^tF)ds. Das ist mit S = 1 − ∫_{t−6}^tn die zweite Gleichung in (4.10), die erste ist F = 2∫_{t−1}^tn. (S, F) ist also eine Lösung von (4.10) auf ganz ℝ, neben der konstanten. ∎
 
-**B, C_ε, D.** Nach Satz 1 und dem Standardsatz über instabile Mannigfaltigkeiten (φ_{t_1} ist glatt, das Spektrum trifft den Einheitskreis nicht) gibt es einen nicht konstanten Verlauf auf (−∞, 0], der für t → −∞ aus E kommt. Nahe E sind S, F und n positiv, also auch ρ, ψ und m, die nur von der Vergangenheit von n abhängen. Der Verlauf setzt sich für t > 0 in M fort. Das ist eine zweite beschränkte positive Lösung von (4.10). ∎
+**B, C_ε, D.** Nach Satz 1 und dem Standardsatz über instabile Mannigfaltigkeiten (φ_{t_1} ist glatt, das Spektrum trifft den Einheitskreis nicht) gibt es einen nicht konstanten Verlauf auf (−∞, 0], der für t → −∞ aus E kommt. Nahe E sind S, F und n positiv, also auch ρ, ψ und m, die nur von der Vergangenheit von n abhängen. Der Verlauf setzt sich für t > 0 in M fort. S und F bleiben positiv. Die zweite Gleichung in (4.10) gilt, weil von t → −∞ kein Rest bleibt: P ist beschränkt, P' = Zufluss bei b − FP, und F liegt für t → −∞ nahe F\* > 0, also ist P das Integral über alle früheren Infektionen (in C_ε ebenso mit S). Das ist eine zweite beschränkte positive Lösung von (4.10). ∎
 
 ## 7. Was streng ist und was nicht
 
-- Satz 1 und 4 hängen an je einem Programm. Für die Nullstellen von A und D gibt es eine zweite, unabhängig geschriebene Rechnung mit strenger Fehlerkontrolle im Nachbarauftrag (`../forien-voraussetzungen/instab.py`, nur die Lage der Nullstelle, nicht die Anzahl). Für B, für die Anzahl und für die Dauerwelle fehlt ein zweites Programm.
-- Der Beweis nennt keinen einzelnen Start, der nicht einläuft. Er zeigt, dass es ihn gibt und dass das der Regelfall ist.
+- Satz 1 und die Dauerwelle in Satz 4 sind von zwei unabhängig geschriebenen Programmen mit strenger Fehlerkontrolle bestätigt (hier und `../../pruefungen/code/pr-333/`). Beide stammen vom selben KI-Modell.
+- Satz 2 und 3 sind Handbeweise. Schritt 1D hat noch keine dritte Sitzung gelesen.
+- Der Beweis nennt keinen einzelnen Start, der nicht einläuft. Er zeigt, dass es ihn gibt und dass die einlaufenden Starts eine magere Menge bilden.
 - Dass die Verläufe in B und D auf eine Dauerwelle zulaufen, ist nur simuliert (`simulate.py`).
