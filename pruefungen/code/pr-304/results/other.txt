@@ -1,0 +1,4 @@
+eps=0.02 eps*g/w=2.85: 400 sets, breakdown 0, not annual 0, two annual waves 0 []
+eps=0.05 eps*g/w=2.85: 400 sets, breakdown 0, not annual 0, two annual waves 0 []
+eps=0.1 eps*g/w=2.85: 400 sets, breakdown 0, not annual 0, two annual waves 0 []
+eps=0.3 eps*g/w=2.85: 400 sets, breakdown 0, not annual 0, two annual waves 0 []
