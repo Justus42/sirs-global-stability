@@ -1,0 +1,6 @@
+infected-not-compared: LevelStartsStatement ok; LevelStartsMain FAILS: LevelStartsMain.lean:39:13: error: Tactic `rcases` failed: `right✝ : Real.instLE.1 |R₀ x - R₀' x| (ε * 
+high-bound-larger: LevelStartsStatement ok; LevelStartsMain FAILS: LevelStartsMain.lean:138:59: error: Application type mismatch: The argument
+unchanged: LevelStartsStatement ok; LevelStartsMain ok;
+low-start-tends-to-high-level: LevelStartsStatement ok; LevelStartsMain FAILS: LevelStartsMain.lean:137:29: error: Application type mismatch: The argument
+distance-0-allowed: LevelStartsStatement ok; LevelStartsMain FAILS: LevelStartsMain.lean:138:83: error: Application type mismatch: The argument
+bound-attained: LevelStartsStatement ok; LevelStartsMain FAILS: LevelStartsMain.lean:137:56: error: Application type mismatch: The argument
