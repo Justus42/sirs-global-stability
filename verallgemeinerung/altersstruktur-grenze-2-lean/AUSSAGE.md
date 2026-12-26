@@ -1,6 +1,6 @@
-# Aussage zum Gegenlesen: SIRS mit Altersstruktur, die 2 ist scharf
+# Aussage: SIRS mit Altersstruktur, die 2 ist scharf
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/SharpStatement.lean`. Status: **behauptet**, noch kein Lean-Beweis. Vorab gelesen von einer anderen Sitzung (Commit `02a987b`, Pull Request 314): Am Lean-Code war nichts zu ändern, der Absatz zur Lebensspanne und zwei Kommentare sind danach berichtigt. Handbeweis: Satz B in `../altersstruktur-eindeutig/BEWEIS.md`, Abschnitt 4, dort unter schwächeren Voraussetzungen (siehe unten).
+Stand 26.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/SharpStatement.lean`. Der Lean-Beweis steht in `SharpMain.lean`, Weg und Status in `BEWEIS.md`. Die Aussage wurde vor dem Beweis von einer anderen Sitzung gelesen (Commit `02a987b`, nachgelesen `ebbc218`, Pull Request 314): Am Lean-Code war nichts zu ändern, der Absatz zur Lebensspanne und zwei Kommentare sind danach berichtigt. Handbeweis: Satz B in `../altersstruktur-eindeutig/BEWEIS.md`, Abschnitt 4, dort unter schwächeren Voraussetzungen (siehe unten).
 
 Modell, Voraussetzungen (`Valid`), trennbare Kontakte (`Separable`), R0 (`HasR0`) und Gleichgewicht mit Infektion (`IsEndemic`, `ThreeEndemic`) sind die vorhandenen Definitionen aus `Statement.lean`, unverändert. γ ist die Genesungsrate, δ die Rate des Immunitätsverlusts, ω das Höchstalter.
 
@@ -20,8 +20,6 @@ Der zweite Satz ist nur die Zusammenfassung: „c ≤ 2 genügt“ steht schon i
 **Unterschiede zu Satz B im Handbeweis**
 - Dort sind Empfänglichkeit und Ansteckungskraft fast beliebig. Hier gelten alle Voraussetzungen der Arbeit. Annahme 3.3.1 verlangt, dass die Ältesten jeden anstecken können, die Empfänglichkeit muss also in jedem Alter positiv sein. Der Handbeweis setzt sie zwischen den Pulsen auf 0.
 - R0 > 1 steht hier ausdrücklich da.
-
-**Beweisplan** (von Hand, nicht gegengelesen): Statt der Ableitung nach dem Druck werden zwei Kohorten mit Druck J und 2J verglichen. Die Empfänglichkeit hat drei Stufen: mittel, kurz sehr hoch, dann lange sehr klein, aber positiv. Am Ende sind bei doppeltem Druck mehr als doppelt so viele infiziert, sobald c > 2 und die letzte Stufe lang genug ist. Ansteckend sind nur die Ältesten. Eine Rechnung mit 40 Stellen, ohne Fehlerschranken, fand das für c = 2,2, 2,5, 4 und 10. Das ist ein Hinweis, kein Beleg.
 
 **Nicht enthalten**
 - Wie groß ω·δ₀ sein muss, und was bei beschränktem ω·δ₀ gilt.
