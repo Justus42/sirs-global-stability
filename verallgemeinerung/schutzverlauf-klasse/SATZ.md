@@ -206,7 +206,7 @@ Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zw
 
 ## 11. Gripenberg 1981 im Vergleich
 
-G. Gripenberg, *On some epidemic models*, Quart. Appl. Math. 39 (1981), 317–327, [doi](https://doi.org/10.1090/qam/636238). Volltext am 26.12.2026 gelesen (PDF von Justus). Seinen Beweis habe ich im Ganzen nachvollzogen, nicht Zeile für Zeile geprüft. **Dieser Abschnitt ist noch von keiner anderen Sitzung gelesen.**
+G. Gripenberg, *On some epidemic models*, Quart. Appl. Math. 39 (1981), 317–327, [doi](https://doi.org/10.1090/qam/636238). Volltext am 26.12.2026 gelesen (PDF von Justus). Seinen Beweis habe ich im Ganzen nachvollzogen, nicht Zeile für Zeile geprüft. Der Vergleich ist von einer anderen Sitzung am Aufsatz gegengelesen (`../../pruefungen/pr-339.md`), deren Befunde sind eingearbeitet.
 
 **Modell** (Gleichung (1.1), S. 317). Eine Bevölkerung, Schutz endet auf einen Schlag, Ansteckungskraft beliebig vom Alter der Infektion abhängig:
 
@@ -222,7 +222,7 @@ Das ist unser Modell (2) für eine Stadt: x = J, A = P, a = λ̄/R0, k·p(∞) =
 var(h) < 1 ,     h = A − ∫_t^∞ a + a∗h                                       (2.5), (2.6) bei Gripenberg.      (9)
 ```
 
-(var = Gesamtschwankung auf [0, ∞). Für ∫A = ∞ kommt eine Zusatzbedingung an A dazu, R0 ≤ 1 gibt Aussterben.) Er schreibt selbst, die Bedingung könne im Allgemeinen sehr schwer zu prüfen sein und scheine keine offensichtliche biologische Bedeutung zu haben (S. 319). Seine **Proposition** (S. 319) nennt Fälle, in denen (9) gilt. I ist die ansteckende Zeit, D die Schutzzeit danach, **D beliebig verteilt**:
+(var = Gesamtschwankung auf [0, ∞). Für ∫A = ∞ kommen eine Zusatzbedingung an A und f ∈ L¹ dazu, R0 ≤ 1 gibt Aussterben.) An zwei Stellen verlangt er mehr als Satz 1: A(0) = 1 mit Rechtsstetigkeit schließt P(0+) < 1 aus, und p ist stetig mit p(0) > 0. Er schreibt selbst, die Bedingung könne im Allgemeinen sehr schwer zu prüfen sein und scheine keine offensichtliche biologische Bedeutung zu haben (S. 319). Seine **Proposition** (S. 319) nennt Fälle, in denen (9) gilt. I ist die ansteckende Zeit, D die Schutzzeit danach, **D beliebig verteilt**:
 
 - (2.10) mit t_0 = 0: I ~ Exp(c), konstant ansteckend, **E D < 1/c = E I**.
 - (2.10) mit Latenzzeit t_0 und (2.12) mit zufälliger Latenzzeit: dasselbe mit einer strengeren Schranke an E D.
@@ -231,7 +231,7 @@ var(h) < 1 ,     h = A − ∫_t^∞ a + a∗h                                  
 **Zwei einfache Folgerungen** (meine Rechnung). Die Laplace-Transformierte des Maßes dh ist zÂ(z)/(1−â(z)) − 1.
 
 - *(9) hängt nicht von R0 ab und schließt Instabilität für jedes R0 aus.* Aus (9) folgt |zÂ/(1−â) − 1| < 1, also Re(zÂ/(1−â)) > 0 für Re z ≥ 0, z ≠ 0. Eine Nullstelle von 1 + F*Â = â verlangte zÂ/(1−â) = −z/F*, mit Realteil ≤ 0. In Beispiel 7 und in A, C und D aus [G] ist also var(h) ≥ 1. Sie widersprechen dem Theorem nicht. B fällt nicht in sein Modell.
-- *Für keine Schutzkurve mit Re P̂ ≥ 0 gilt (9) bei jeder zulässigen Ansteckungskraft.* Nimm d mit P > 0 nahe d und a als schmale Dichte bei d. An der Stelle z = 2πi/d geht 1 − â → 0, während P̂(z) ≠ 0 bleibt (Abschnitt 6, „Keine Nullstelle“). Also wächst var(h) über jede Schranke.
+- *Für keine Schutzkurve mit endlichem T gilt (9) bei jeder zulässigen Ansteckungskraft.* Sei m = ∫t·a(t)dt die mittlere Generationszeit. Für z → 0 folgt h(∞) = T/m − 1, und h(0) = 0. Also ist var(h) ≥ |T/m − 1|, und (9) verlangt **T < 2m**. Ist a gleichverteilt auf [0, ε] mit kleinem ε, scheitert das (Gedanke des Prüfers, `../../pruefungen/pr-339.md`).
 
 **Vergleich.**
 
@@ -241,7 +241,7 @@ var(h) < 1 ,     h = A − ∫_t^∞ a + a∗h                                  
 | Satz 1, Netz | nein |
 | Satz 2, eine Stadt | **Überschneidung.** Mit I ~ Exp(c) und λ̄ ∝ e^{−ct} ist dh = c·P(D > t)dt, (9) heißt also genau c·E D < 1. Dafür darf D bei ihm beliebig verteilt sein. Satz 2 erlaubt beliebig langen Schutz, verlangt aber nie steigendes Risiko oder zwei Schutzzustände |
 | Satz 3, 4 und 6 | nein. Eine Notwendigkeit, eine Grenze oder Instabilität behandelt er nicht |
-| Satz 5 | **Überschneidung** wie bei Satz 2. Er erreicht dort auch Kurven, die (b) verletzen, zum Beispiel festen Schutz kürzer als E I. Kein Widerspruch, denn (b) meint jedes λ̄. In [P] Abschnitt 6 ist dieser Fall enthalten (γT < Θ, und immer ist Θ ≥ 1) |
+| Satz 5 | **Überschneidung** wie bei Satz 2. Er erreicht dort auch Kurven, die (b) verletzen, zum Beispiel festen Schutz kürzer als E I. Kein Widerspruch, denn (b) meint jedes λ̄. In [P] Abschnitt 6 ist der Fall ohne Latenz mit exponentieller Dauer enthalten (γT < Θ, und immer ist Θ ≥ 1), die übrigen Fälle der Proposition nicht |
 | Vermutung A | nein. Einzelne Paare in der offenen Lücke sind durch (9) erledigt |
 | Gegenbeispiele | nein. Für periodische Lösungen von (1.1) verweist er auf seine Arbeit *Periodic solutions of an epidemic model*, J. Math. Biol. 10 (1980), 271–280 (S. 318). **Die hat hier niemand gelesen** |
 

@@ -49,7 +49,7 @@ A bis D stehen in `../forien-gegenbeispiel/`, alle mit R0 = 2. Die Instabilität
 ## Was das medizinisch heißt
 
 - **Gibt es eine garantierte Schutzphase, die auf einen Schlag endet, ist (b) immer verletzt**, auch wenn sie kurz ist. Dann gibt es eine Ansteckungskraft, bei der das Gleichgewicht instabil ist. Ein Satz „pendelt sich immer ein“, der nur den Schutzverlauf nennt, ist dafür also nicht zu erwarten. Wo echte Krankheiten liegen, habe ich nicht mit Daten geprüft.
-- Das heißt nicht, dass dort immer Wellen kommen. Entscheidend ist auch die Ansteckungskraft: Bleibt sie gleich, solange jemand nicht wieder empfänglich ist, pendelt sich eine Bevölkerung bei jeder begrenzten Schutzdauer ein (Nakata und Röst 2017). Auch wenn der Schutz im Mittel kürzer hält als die ansteckende Zeit, pendelt es sich ein (Gripenberg 1981, exponentielle Ansteckungsdauer, eine Bevölkerung). Sonst zählt, wie lange der Schutz im Verhältnis zur ansteckenden Zeit hält. Zahlen dazu: `../schutzkurven-spaet/SATZ.md`, Abschnitt 6.
+- Das heißt nicht, dass dort immer Wellen kommen. Entscheidend ist auch die Ansteckungskraft: Bleibt sie gleich, solange jemand nicht wieder empfänglich ist, pendelt sich eine Bevölkerung bei jeder begrenzten Schutzdauer ein (Nakata und Röst 2017). Eine Bevölkerung pendelt sich auch ein, wenn die Menschen exponentiell lange und **gleichbleibend** ansteckend sind und **danach** im Mittel kürzer geschützt, als sie ansteckend waren (Gripenberg 1981). Lässt die Ansteckungskraft in dieser Zeit schnell nach, gilt das nicht mehr. Sonst zählt, wie lange der Schutz im Verhältnis zur ansteckenden Zeit hält. Zahlen dazu: `../schutzkurven-spaet/SATZ.md`, Abschnitt 6.
 - **Allmählicher Verlust allein garantiert kein Einpendeln.** Das zeigt Beispiel B. In Rechnungen, zum Teil mit unrealistisch hohen Raten, dämpfte vor allem, wenn die Menschen ihren Schutz zu verschiedenen Zeiten verlieren.
 
 Das Modell kennt keine Geburten, Jahreszeiten oder neuen Varianten.
@@ -63,11 +63,11 @@ Das Modell kennt keine Geburten, Jahreszeiten oder neuen Varianten.
 
 ## Neuheit
 
-Nicht belegt, aber die wichtigste Lücke ist kleiner geworden. **Gripenberg 1981**, *On some epidemic models* ([doi](https://doi.org/10.1090/qam/636238)), ist jetzt im Volltext gelesen. Vergleich mit Fundstellen: `SATZ.md`, Abschnitt 11 (noch nicht gegengelesen).
+Nicht belegt, aber die wichtigste Lücke ist kleiner geworden. **Gripenberg 1981**, *On some epidemic models* ([doi](https://doi.org/10.1090/qam/636238)), ist jetzt im Volltext gelesen. Vergleich mit Fundstellen: `SATZ.md`, Abschnitt 11, gegengelesen in `../../pruefungen/pr-339.md`.
 
 - **Gleiches Modell** für eine Bevölkerung mit Schutz auf einen Schlag und beliebiger Ansteckungskraft. Netze und allmählicher Verlust kommen nicht vor.
 - **Sein Satz ist anders gebaut:** Jeder Verlauf pendelt sich ein, wenn Schutzkurve und Ansteckungskraft in einem technischen Sinn nahe genug beieinander liegen. Wichtigster Fall: zufällig (exponentiell) lange und gleichbleibend ansteckend, danach im Mittel **kürzer geschützt als ansteckend**, bei beliebiger Verteilung der Schutzdauer.
-- **Unser Satz 1 steht dort nicht.** Kein Schutzverlauf aus unserer Klasse erfüllt seine Bedingung bei jeder Ansteckungskraft. Für eine Bevölkerung überschneiden sich beide Arbeiten aber, auch bei Satz 2 und 5.
+- **Unser Satz 1 steht dort nicht.** Kein Schutzverlauf erfüllt seine Bedingung bei jeder Ansteckungskraft. Für eine Bevölkerung überschneiden sich beide Arbeiten aber, auch bei Satz 2 und 5.
 - Die Grenze (b), Vermutung A, die Netze und die Gegenbeispiele stehen dort auch nicht. Für Dauerwellen verweist er auf seine Arbeit von 1980 (*Periodic solutions of an epidemic model*, J. Math. Biol. 10, 271–280). **Die hat hier niemand gelesen**, sie betrifft die Neuheit der Dauerwelle in Beispiel A.
 
 Bekannt ist außerdem:
