@@ -41,7 +41,7 @@ A bis D stehen in `../forien-gegenbeispiel/`, alle mit R0 = 2. Die Instabilität
 | Beispiel | Fassung | Gleichgewicht instabil | Ein erlaubter Start pendelt sich nicht ein |
 |---|---|---|---|
 | **B:** mindestens 10 Zeiteinheiten geschützt, dann verliert **jeder glatt und allmählich** über 8 Zeiteinheiten | K1 | ja | ja, Handbeweis |
-| **D:** zufällig lange ansteckend (Mittel 1), dann genau 10 geschützt, dazu Menschen verschieden stark ansteckend | K1 | ja | ja, Handbeweis. Ohne die Unterschiede zwischen den Menschen noch offen, der Prüfer hat einen Beweisvorschlag |
+| **D**, das gewöhnliche SIRS-Modell mit festem Schutz: zufällig lange ansteckend (Mittel 1), dann genau 10 geschützt | K1 | ja | ja, Handbeweis. Gegengelesen ist er für Menschen, die verschieden stark ansteckend sind. Der Schritt für lauter gleich ansteckende Menschen stammt vom Prüfer, der Verfasser dort hat ihn nachgerechnet |
 | **C:** wie A, dazu eine kleine Restansteckung bis zur Zeit 6 | K2 | ja | ja, Handbeweis |
 | **A:** 1 Zeiteinheit ansteckend, dann genau 5 geschützt | K2 | ja, folgt schon aus Diekmann und Montijn 1982. Dazu eine streng gerechnete Dauerwelle | nur simuliert |
 | **Beispiel 7 hier:** Schutzdauer gammaverteilt mit Form 3, sehr kurze Ansteckung, R0 = 1,1 | K1 | ja, exakt gerechnet, vom Prüfer bestätigt | nicht gezeigt |
