@@ -1,0 +1,4 @@
+Phi(0)= 43.84989775237397  max/Phi(0)= 4.044588287395824 at F0= 0.040816153977644626
+R0 0.5 equilibria with infection: 2 [0.00419562 0.18600404]
+R0 0.8 equilibria with infection: 2 [0.00092067 0.30837972]
+R0 0.95 equilibria with infection: 2 [2.02030082e-04 3.08379720e-01]
