@@ -1,0 +1,2 @@
+as in Lean:                    levels [0.02882, 0.32191, 3.82545] R0 14.537
+22-year-olds infect nobody:    levels [0.00425, 0.35068, 3.82478] R0 4.537 infected in %: [2.64, 11.8, 73.75]

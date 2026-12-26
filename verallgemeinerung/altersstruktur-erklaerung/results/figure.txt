@@ -1,0 +1,21 @@
+cells of 1/20 year
+  low  equilibrium: level 0.028821, infected 4.03 %
+       start with 1 % infected: level in the window from year 98.2, for 70 years at year 168.2
+       infected in %: year 0: 1.0, year 50: 5.6, year 100: 4.6, year 250: 4.0, year 600: 4.0
+  high equilibrium: level 3.825449, infected 73.71 %
+       start with 20 % infected: level in the window from year 72.9, for 70 years at year 142.9
+       infected in %: year 0: 20.0, year 50: 49.3, year 100: 69.5, year 250: 73.7, year 600: 73.7
+cells of 1/40 year
+  low  equilibrium: level 0.028821, infected 4.03 %
+       start with 1 % infected: level in the window from year 98.2, for 70 years at year 168.2
+       infected in %: year 0: 1.0, year 50: 5.6, year 100: 4.6, year 250: 4.0, year 600: 4.0
+  high equilibrium: level 3.825449, infected 73.73 %
+       start with 20 % infected: level in the window from year 73.0, for 70 years at year 142.9
+       infected in %: year 0: 20.0, year 50: 49.2, year 100: 69.5, year 250: 73.7, year 600: 73.7
+cells of 1/80 year
+  low  equilibrium: level 0.028821, infected 4.03 %
+       start with 1 % infected: level in the window from year 98.2, for 70 years at year 168.2
+       infected in %: year 0: 1.0, year 50: 5.6, year 100: 4.6, year 250: 4.0, year 600: 4.0
+  high equilibrium: level 3.825449, infected 73.74 %
+       start with 20 % infected: level in the window from year 73.0, for 70 years at year 143.0
+       infected in %: year 0: 20.0, year 50: 49.2, year 100: 69.5, year 250: 73.7, year 600: 73.7

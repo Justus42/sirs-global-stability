@@ -1,0 +1,22 @@
+Booster dates that infection does not move: exact calendar, period M, cohorts evenly spread, gradual loss sigma.
+k(c) = int_0^{M-c} (E sigma)(a) [1 + F IU(M-c-a)] [u(a,c) - U(c)] da   (SATZ.md, section 5), where
+E(a) = exp(-F int sigma), U(c) = u(0,c) = mean susceptibility at time c after a fresh booster or infection,
+u(a,c) = the same for somebody who had clock a, IU = int U. Characteristic equation for infectious period 1/gamma, up to
+relative errors of order 1/(gamma M):  z + F beta khat(z) + F beta z/(gamma+z) V(z) = 0, V = transform of S(c) U(c),
+S(c) = int_0^{M-c} (E sigma)(a) [1 + F IU(M-c-a)] da.
+Usage: calendar_kernel.py attack   random search with local ascent for zeros of khat in Re z >= 0 (gradual loss, up to
+three steep ramps, remainder q of susceptibility from the start, any force of infection F M between 0.003 and 12,
+R0 up to 10).
+runs 44, about 5280 cases; best cases with Re z > 0 on the grid n = 1600: 2
+grid check of the best cases with large F, Re z * M for n = 1600, 3200, 6400:
+  F M = 12.2: 0.0230 -0.0608 -0.0808
+  F M = 12.2: 0.0042 -0.0505 -0.0638
+eight best (Re z * M, Im z * M):
+  n=400 0.7030 28.03  n=1600 0.0230 7.96 | F M = 12.2, sigma at 9 points [0.72 0.72 0.72 0.72 0.72 0.72 0.72 0.84 0.88]
+  n=400 3.5553 21.47  n=1600 0.0042 7.29 | F M = 12.2, sigma at 9 points [0.61 0.61 0.61 0.61 0.61 0.61 0.61 0.63 0.73]
+  n=400 -0.0171 6.56  n=1600 -0.0171 6.56 | F M = 0.00257, sigma at 9 points [0.44 0.44 0.44 0.44 0.44 0.44 0.44 0.44 0.44]
+  n=400 -0.0184 6.56  n=1600 -0.0184 6.56 | F M = 0.0328, sigma at 9 points [0.08 0.08 0.08 0.08 0.08 0.08 0.08 0.08 0.09]
+  n=400 -0.0187 6.51  n=1600 -0.0187 6.51 | F M = 0.101, sigma at 9 points [0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01]
+  n=400 -0.0229 6.58  n=1600 -0.0230 6.58 | F M = 0.372, sigma at 9 points [0.58 0.58 0.58 0.58 0.58 0.58 0.58 0.58 0.6 ]
+  n=400 5.3042 23.39  n=1600 -0.0308 9.23 | F M = 12.2, sigma at 9 points [0.8  0.8  0.8  0.8  0.8  0.8  0.9  0.96 0.97]
+  n=400 -0.0417 6.73  n=1600 -0.0417 6.73 | F M = 0.0205, sigma at 9 points [0.43 0.43 0.43 0.43 0.43 0.43 0.43 0.43 0.47]

@@ -1,0 +1,11 @@
+Positive control for any_interval.py: gradual loss, high R0, long intervals (no vaccination is v -> infinity; there the
+author of PR 319 found growing oscillations for R0 > 20).  sigma = Gamma distribution functions; last
+rows: three steps at 0.05, 0.83, 1.90 with weights 0.0013, 0.0321, 0.9666, cv 0.04, the author's case R0 = 68. Force F per unit time, intervals v up to L.
+margin <= 0 = some distribution of intervals, dates not moved by infection, is unstable for short infection. Also the leading zero of khat for the exactly fixed interval L (Newton).
+cv=0.3 F=1 L=5 n=500: margin +0.9409 at omega 6.47; R0 at v=L 2.3; exactly fixed v=L: leading zero -1.7863+6.522i
+cv=0.3 F=10 L=5 n=1000: margin +0.9863 at omega 8.44; R0 at v=L 9.8; exactly fixed v=L: leading zero -0.9818+8.261i
+cv=0.1 F=50 L=5 n=2000: margin +0.7127 at omega 7.62; R0 at v=L 49.2; exactly fixed v=L: leading zero -0.3595+7.561i
+cv=0 F=54.6 L=4 n=1600: margin +0.3269 at omega 7.24; R0 at v=L 78.8; exactly fixed v=L: leading zero -0.3151+7.311i
+cv=0 F=54.6 L=8 n=3200: margin +0.1143 at omega 7.24; R0 at v=L 72.9; exactly fixed v=L: leading zero -0.0842+7.245i
+cv=0 F=54.6 L=16 n=4000: margin +0.0331 at omega 7.24; R0 at v=L 70.1; exactly fixed v=L: leading zero -0.0203+7.225i
+cv=0 F=54.6 L=24 n=6000: margin +0.0196 at omega 7.24; R0 at v=L 69.2; exactly fixed v=L: leading zero -0.0009+7.223i

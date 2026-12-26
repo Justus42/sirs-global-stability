@@ -1,0 +1,304 @@
+module
+
+public import SIRS.AgeGroups.Main
+
+/-!
+Independent check of pull request 317. The conjecture of Tudor 1985 is written down again from pages 137 to 143
+of the paper, coordinate by coordinate and without any definition of `SIRS/`. Then its failure is derived from the
+theorems of the pull request. The model here has no `ε`, because the conjecture is about lifelong immunity.
+Group `i = 0` is Tudor's group 1.
+-/
+
+@[expose] public section
+
+open Set Filter Topology SIRS.AgeGroups
+
+namespace Pruefer317
+
+/-- The rates, as on pages 134 to 136. -/
+structure Rates (n : ℕ) where
+  (N η ρ μ θ γ : Fin n → ℝ) (φ : ℝ) (lam : Fin n → Fin n → ℝ)
+
+variable {n : ℕ} (D : Rates n)
+
+namespace Rates
+
+/-- `Σ_j λ_ij (N_j / N_i) I_j` -/
+noncomputable def foi (I : Fin n → ℝ) (i : Fin n) : ℝ := ∑ j, D.lam i j * (D.N j / D.N i) * I j
+
+/-- `ρ_{i-1} (N_{i-1} / N_i) X_{i-1}`, zero for the first group. -/
+noncomputable def aged (X : Fin n → ℝ) (i : Fin n) : ℝ :=
+  ∑ j, if j.val + 1 = i.val then D.ρ j * (D.N j / D.N i) * X j else 0
+
+/-- `(1 - φ) / N_1 · Σ_k η_k N_k` in the first group. -/
+noncomputable def born (i : Fin n) : ℝ := if i.val = 0 then (1 - D.φ) / D.N i * ∑ k, D.η k * D.N k else 0
+
+/-- `S_i'` in (2.4) with `ε = 0`. -/
+noncomputable def dS (S I : Fin n → ℝ) (i : Fin n) : ℝ :=
+  -(D.foi I i * S i) + D.born i + D.aged S i - (D.ρ i + D.μ i + D.θ i) * S i
+
+/-- `I_i'` in (2.4). -/
+noncomputable def dI (S I : Fin n → ℝ) (i : Fin n) : ℝ :=
+  D.foi I i * S i + D.aged I i - (D.ρ i + D.μ i + D.γ i) * I i
+
+/-- What the model demands, with all rates and contacts allowed to be zero. -/
+structure Model : Prop where
+  N_pos : ∀ i, 0 < D.N i
+  births : 0 < ∑ k, D.η k * D.N k
+  signs : ∀ i, 0 ≤ D.η i ∧ 0 ≤ D.ρ i ∧ 0 ≤ D.μ i ∧ 0 ≤ D.θ i ∧ 0 ≤ D.γ i
+  contacts : ∀ i j, 0 ≤ D.lam i j
+  φ_mem : 0 ≤ D.φ ∧ D.φ ≤ 1
+  ages : ∀ i : Fin n, D.ρ i = 0 ↔ i.val + 1 = n
+  eq23a : ∀ i : Fin n, i.val = 0 → 1 / D.N i * ∑ k, D.η k * D.N k = D.ρ i + D.μ i
+  eq23b : ∀ i j : Fin n, j.val + 1 = i.val → D.ρ j * (D.N j / D.N i) = D.ρ i + D.μ i
+
+/-- Everything positive, except `ρ` in the last group. -/
+def AllPositive : Prop :=
+  (∀ i, 0 < D.η i ∧ 0 < D.μ i ∧ 0 < D.θ i ∧ 0 < D.γ i) ∧ (0 < D.φ ∧ D.φ < 1) ∧ ∀ i j, 0 < D.lam i j
+
+/-- The equilibrium without infection, by the formulas of Corollary 3.3. -/
+def Free (S : Fin n → ℝ) : Prop := ∀ i, S i = 1 / (D.ρ i + D.μ i + D.θ i) * (D.born i + D.aged S i)
+
+/-- `S(A) > 0`: `A v = z v` for some `v ≠ 0` and `Re z > 0`, with `A` from page 139. -/
+def Spreads : Prop := ∃ S, D.Free S ∧ ∃ (z : ℂ) (v : Fin n → ℂ), v ≠ 0 ∧ 0 < z.re ∧ ∀ i,
+  ∑ j, ((D.lam i j * (D.N j / D.N i) * S i - (if i = j then D.ρ i + D.μ i + D.γ i else 0)
+    + (if j.val + 1 = i.val then D.ρ j * (D.N j / D.N i) else 0) : ℝ) : ℂ) * v j = z * v i
+
+/-- An equilibrium in the interior of `B`. -/
+def Inner (S I : Fin n → ℝ) : Prop :=
+  (∀ i, 0 < S i ∧ 0 < I i ∧ S i + I i < 1) ∧ ∀ i, D.dS S I i = 0 ∧ D.dI S I i = 0
+
+/-- A solution for `t ≥ 0` that starts in `B`. -/
+def Sol (S I : ℝ → Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ S 0 i ∧ 0 ≤ I 0 i ∧ S 0 i + I 0 i ≤ 1) ∧ ∀ t, 0 ≤ t → ∀ i,
+    HasDerivWithinAt (fun τ => S τ i) (D.dS (S t) (I t) i) (Ici 0) t ∧
+    HasDerivWithinAt (fun τ => I τ i) (D.dI (S t) (I t) i) (Ici 0) t
+
+/-- Stable, tested only with starts in `B - M`. -/
+def Stable (Se Ie : Fin n → ℝ) : Prop :=
+  ∀ ε > 0, ∃ δ > 0, ∀ S I, D.Sol S I → (∃ i, 0 < I 0 i) → (∀ i, |S 0 i - Se i| < δ ∧ |I 0 i - Ie i| < δ) →
+    ∀ t, 0 ≤ t → ∀ i, |S t i - Se i| < ε ∧ |I t i - Ie i| < ε
+
+/-- Every solution that starts in `B - M` tends to the equilibrium. -/
+def Attracts (Se Ie : Fin n → ℝ) : Prop :=
+  ∀ S I, D.Sol S I → (∃ i, 0 < I 0 i) →
+    ∀ i, Tendsto (fun t => S t i) atTop (𝓝 (Se i)) ∧ Tendsto (fun t => I t i) atTop (𝓝 (Ie i))
+
+/-- The assumptions of the conjecture, and everything positive. -/
+def Hyp : Prop := D.Model ∧ D.AllPositive ∧ (∀ i, D.θ i < D.γ i) ∧ D.Spreads
+
+/-- The same rates in the notation of the pull request. -/
+def toP : Params n := ⟨D.N, D.η, D.ρ, D.μ, D.θ, D.γ, fun _ => 0, D.φ, D.lam⟩
+
+end Rates
+
+/-! ### The dictionary -/
+
+theorem before_eq (a : ℝ) (x : Fin n → ℝ) (i : Fin n) :
+    before a x i = (if i.val = 0 then a else 0) + ∑ j, if j.val + 1 = i.val then x j else 0 := by
+  by_cases h : i.val = 0
+  · rw [before_zero _ _ h, ite_eq_left h, Finset.sum_eq_zero, add_zero]
+    intro j _; rw [ite_eq_right (by omega)]
+  · rw [before_pos _ _ h, ite_eq_right h, zero_add, Finset.sum_eq_single ⟨i.val - 1, by omega⟩]
+    · rw [ite_eq_left (by simp only; omega)]
+    · intro j _ hj; rw [ite_eq_right]; intro h1; exact hj (Fin.ext (by simp only; omega))
+    · intro h1; exact absurd (Finset.mem_univ _) h1
+
+theorem aged_eq (X : Fin n → ℝ) (i : Fin n) :
+    (∑ j, if j.val + 1 = i.val then D.ρ j * D.N j * X j else 0) / D.N i = D.aged X i := by
+  rw [Finset.sum_div, Rates.aged]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  split_ifs
+  · ring
+  · simp
+
+theorem field_eq (S I : Fin n → ℝ) : D.toP.field (S, I) = (D.dS S I, D.dI S I) := by
+  refine Prod.ext (funext fun i => ?_) (funext fun i => ?_)
+  · simp only [Params.field, Rates.toP, before_eq, add_div, aged_eq, Rates.dS, Params.force, Rates.foi, Rates.born,
+      Params.births]
+    split_ifs <;> ring
+  · simp only [Params.field, Rates.toP, before_eq, add_div, aged_eq, Rates.dI, Params.force, Rates.foi]
+    split_ifs <;> ring
+
+theorem valid_iff : D.toP.Valid ↔ D.Model := by
+  constructor
+  · intro h
+    refine ⟨h.N_pos, h.births_pos, fun i => ⟨h.η_nonneg i, ?_, h.μ_nonneg i, h.θ_nonneg i, h.γ_nonneg i⟩,
+      h.lam_nonneg, h.φ_mem, fun i => ⟨fun h0 => ?_, h.ρ_last i⟩, fun i hi => ?_, fun i j hj => ?_⟩
+    · rcases (by omega : i.val + 1 < n ∨ i.val + 1 = n) with h1 | h1
+      · exact (h.ρ_pos i h1).le
+      · exact (h.ρ_last i h1).ge
+    · by_contra h1
+      exact (h.ρ_pos i (by omega)).ne' h0
+    · have h1 := h.balance i
+      rw [before_zero _ _ hi] at h1
+      rw [one_div_mul_eq_div]; exact h1
+    · have h1 := h.balance i
+      rw [before_pos _ _ (by omega), show (⟨i.val - 1, by omega⟩ : Fin n) = j from Fin.ext (by simp only; omega)] at h1
+      rw [← mul_div_assoc]; exact h1
+  · intro h
+    refine ⟨h.N_pos, h.births, fun i => (h.signs i).1, fun i hi => (h.signs i).2.1.lt_of_ne fun h0 => ?_,
+      fun i hi => (h.ages i).2 hi, fun i => (h.signs i).2.2.1, fun i => (h.signs i).2.2.2.1,
+      fun i => (h.signs i).2.2.2.2, fun _ => le_rfl, h.φ_mem, h.contacts, fun i => ?_⟩
+    · have := (h.ages i).1 h0.symm
+      omega
+    · by_cases hi : i.val = 0
+      · rw [before_zero _ _ hi, ← one_div_mul_eq_div]; exact h.eq23a i hi
+      · rw [before_pos _ _ hi]
+        have := h.eq23b i ⟨i.val - 1, by omega⟩ (by simp only; omega)
+        rw [← mul_div_assoc] at this; exact this
+
+theorem inner_iff (S I : Fin n → ℝ) : D.Inner S I ↔ (S, I) ∈ D.toP.interiorEquilibria := by
+  simp only [Rates.Inner, Params.interiorEquilibria, Params.IsEquilibrium, inside, mem_ofPred_eq, field_eq,
+    Prod.mk_eq_zero, funext_iff, Pi.zero_apply, forall_and]
+
+theorem free_iff (h : D.Model) (S : Fin n → ℝ) : D.Free S ↔ D.toP.IsEquilibrium (S, 0) := by
+  have hk : ∀ i, 0 < D.ρ i + D.μ i + D.θ i := fun i => by
+    have := ((valid_iff D).2 h).leave_pos i
+    have h2 := (h.signs i).2.2.2.1
+    simp only [Rates.toP] at this
+    linarith
+  simp only [Params.IsEquilibrium, field_eq, Prod.mk_eq_zero, funext_iff, Pi.zero_apply, Rates.Free, Rates.dS,
+    Rates.dI, Rates.foi, Rates.aged, mul_zero, Finset.sum_const_zero, zero_mul, ite_self]
+  constructor
+  · refine fun h1 => ⟨fun i => ?_, fun i => by ring⟩
+    have h2 := h1 i
+    have := hk i
+    rw [one_div_mul_eq_div, eq_div_iff this.ne'] at h2
+    linarith
+  · intro h1 i
+    have h2 := h1.1 i
+    have := hk i
+    rw [one_div_mul_eq_div, eq_div_iff this.ne']
+    linarith
+
+/-- There is only one equilibrium without infection, so `S(A)` is well defined. -/
+theorem free_unique {S S' : Fin n → ℝ} (hS : D.Free S) (hS' : D.Free S') : S = S' := by
+  funext i
+  induction i using group_induction with
+  | h i ih =>
+    rw [hS i, hS' i]
+    congr 2
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with hj
+    · have h1 := ih (by omega)
+      rw [show (⟨i.val - 1, by omega⟩ : Fin n) = j from Fin.ext (by simp only; omega)] at h1
+      rw [h1]
+    · rfl
+
+theorem spreads_of (h : D.Model) (hs : D.toP.SAPositive) : D.Spreads := by
+  obtain ⟨S, h1, z, hz, h2⟩ := hs
+  refine ⟨S, (free_iff D h S).2 h1, z, ?_⟩
+  rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not] at hz
+  obtain ⟨v, hv, h3⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hz
+  refine ⟨v, hv, h2, fun i => ?_⟩
+  have h4 := congrFun h3 i
+  rw [Matrix.sub_mulVec, Pi.sub_apply, Pi.zero_apply, sub_eq_zero, Algebra.algebraMap_eq_smul_one,
+    Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply, smul_eq_mul] at h4
+  rw [h4]
+  rfl
+
+theorem sol_iff (S I : ℝ → Fin n → ℝ) :
+    D.Sol S I ↔ (S 0, I 0) ∈ box n ∧ SIRS.Solves D.toP.field fun t => (S t, I t) := by
+  refine and_congr Iff.rfl (forall₂_congr fun t _ => ?_)
+  rw [field_eq]
+  constructor
+  · intro h
+    exact (hasDerivWithinAt_pi.2 fun i => (h i).1).prodMk (hasDerivWithinAt_pi.2 fun i => (h i).2)
+  · intro h i
+    exact ⟨(hasDerivWithinAt_pi.1 (hasFDerivAt_fst.comp_hasDerivWithinAt t h)) i,
+      (hasDerivWithinAt_pi.1 (hasFDerivAt_snd.comp_hasDerivWithinAt t h)) i⟩
+
+/-! ### The results, in Tudor's words -/
+
+/-- (a), also with zero rates and contacts. That the fractions add up to at most 1 is not even needed. -/
+theorem plain_a (hn : n ≤ 3) (h : D.Model) {S I S' I' : Fin n → ℝ} (h1 : D.Inner S I) (h2 : D.Inner S' I') :
+    S = S' ∧ I = I' := by
+  rw [inner_iff] at h1 h2
+  exact Prod.ext_iff.1 (at_most_three n hn D.toP ((valid_iff D).2 h) (fun _ => rfl) _ _ h1.2 h2.2
+    (fun i => (h1.1 i).2.1) fun i => (h2.1 i).2.1)
+
+/-- Forget `ε`. -/
+def ofP (P : Params n) : Rates n := ⟨P.N, P.η, P.ρ, P.μ, P.θ, P.γ, P.φ, P.lam⟩
+
+theorem toP_ofP {P : Params n} (h : P.Lifelong) : (ofP P).toP = P := by
+  obtain ⟨N, η, ρ, μ, θ, γ, ε, φ, lam⟩ := P
+  obtain rfl : ε = fun _ => 0 := funext h
+  rfl
+
+theorem hyp_of {P : Params n} (h : P.Assumptions) (hp : P.Positive) : (ofP P).Hyp := by
+  have e := toP_ofP h.lifelong
+  have hm := (valid_iff (ofP P)).1 (e.symm ▸ h.valid)
+  exact ⟨hm, ⟨fun i => ⟨hp.η_pos i, hp.μ_pos i, hp.θ_pos i, hp.γ_pos i⟩, ⟨hp.φ_pos, hp.φ_lt⟩, hp.lam_pos⟩,
+    h.recovery, spreads_of _ hm (e.symm ▸ h.spreads)⟩
+
+/-- (b) -/
+theorem plain_b : ∃ D : Rates 4, D.Hyp ∧ ∃ S₁ I₁ S₂ I₂ S₃ I₃, D.Inner S₁ I₁ ∧ D.Inner S₂ I₂ ∧ D.Inner S₃ I₃ ∧
+    (S₁, I₁) ≠ (S₂, I₂) ∧ (S₁, I₁) ≠ (S₃, I₃) ∧ (S₂, I₂) ≠ (S₃, I₃) := by
+  obtain ⟨h1, h2, s₁, e₁, s₂, e₂, s₃, e₃, h⟩ := fourGroups_theorem
+  have e := toP_ofP h1.lifelong
+  refine ⟨ofP fourGroups, hyp_of h1 h2, s₁.1, s₁.2, s₂.1, s₂.2, s₃.1, s₃.2, ?_, ?_, ?_, h⟩ <;>
+    rw [inner_iff, e] <;> assumption
+
+/-- (c), even if only starts with infection count. -/
+theorem plain_c : ∃ D : Rates 3, D.Hyp ∧ ∃ S I, D.Inner S I ∧
+    (∀ S' I', D.Inner S' I' → S' = S ∧ I' = I) ∧ ¬ D.Stable S I := by
+  obtain ⟨h1, h2, ⟨Se, Ie⟩, he, hs⟩ := threeGroups_theorem
+  have e := toP_ofP h1.lifelong
+  have hin : (ofP threeGroups).Inner Se Ie := by rw [inner_iff, e, he]; rfl
+  refine ⟨ofP threeGroups, hyp_of h1 h2, Se, Ie, hin, fun S' I' h => ?_, fun hst => hs ?_⟩
+  · rw [inner_iff, e, he] at h
+    exact Prod.ext_iff.1 h
+  · intro ε hε
+    obtain ⟨δ, hδ, h3⟩ := hst ε hε
+    refine ⟨min δ (Ie 0), lt_min hδ (hin.1 0).2.1, fun u hu h0 hd t ht => ?_⟩
+    have hd1 := fun i => (dist_le_pi_dist (u 0).1 Se i).trans_lt ((le_max_left _ _).trans_lt hd)
+    have hd2 := fun i => (dist_le_pi_dist (u 0).2 Ie i).trans_lt ((le_max_right _ _).trans_lt hd)
+    have h4 := h3 (fun t => (u t).1) (fun t => (u t).2) ((sol_iff _ _ _).2 ⟨h0, by rw [e]; exact hu⟩)
+      ⟨0, by
+        have := (hd2 0).trans_le (min_le_right _ _)
+        rw [Real.dist_eq, abs_lt] at this
+        linarith⟩
+      (fun i => ⟨(hd1 i).trans_le (min_le_left _ _), (hd2 i).trans_le (min_le_left _ _)⟩) t ht
+    exact max_lt ((dist_pi_lt_iff hε).2 fun i => (h4 i).1) ((dist_pi_lt_iff hε).2 fun i => (h4 i).2)
+
+/-- With four groups also the mere attraction fails: an equilibrium does not move to another one. -/
+theorem plain_no_attraction : ∃ D : Rates 4, D.Hyp ∧ ∃ S I, D.Inner S I ∧ ¬ D.Attracts S I := by
+  obtain ⟨D, h, S₁, I₁, S₂, I₂, -, -, h1, h2, -, h3, -⟩ := plain_b
+  refine ⟨D, h, S₁, I₁, h1, fun ha => h3 ?_⟩
+  have h4 := ha (fun _ => S₂) (fun _ => I₂)
+    ⟨fun i => ⟨(h2.1 i).1.le, (h2.1 i).2.1.le, (h2.1 i).2.2.le⟩, fun t _ i => by
+      rw [(h2.2 i).1, (h2.2 i).2]
+      exact ⟨hasDerivWithinAt_const _ _ _, hasDerivWithinAt_const _ _ _⟩⟩ ⟨0, (h2.1 0).2.1⟩
+  exact Prod.ext (funext fun i => tendsto_nhds_unique (h4 i).1 tendsto_const_nhds)
+    (funext fun i => tendsto_nhds_unique (h4 i).2 tendsto_const_nhds)
+
+/-- **Tudor's conjecture**, for `n` groups, with everything positive. -/
+def Conjecture (n : ℕ) : Prop := ∀ D : Rates n, D.Hyp →
+  (∀ S I S' I', D.Inner S I → D.Inner S' I' → S = S' ∧ I = I') ∧
+    ∀ S I, D.Inner S I → D.Stable S I ∧ D.Attracts S I
+
+/-- The same without `AllPositive`, closest to the words of the paper. -/
+def ConjectureLiteral (n : ℕ) : Prop := ∀ D : Rates n, D.Model → (∀ i, D.θ i < D.γ i) → D.Spreads →
+  (∀ S I S' I', D.Inner S I → D.Inner S' I' → S = S' ∧ I = I') ∧
+    ∀ S I, D.Inner S I → D.Stable S I ∧ D.Attracts S I
+
+theorem plain_fails : ¬ Conjecture 3 ∧ ¬ Conjecture 4 ∧ ¬ ConjectureLiteral 3 ∧ ¬ ConjectureLiteral 4 := by
+  have h3 : ¬ Conjecture 3 := fun h => by
+    obtain ⟨D, h1, S, I, h2, -, h3⟩ := plain_c
+    exact h3 ((h D h1).2 S I h2).1
+  have h4 : ¬ Conjecture 4 := fun h => by
+    obtain ⟨D, h1, S, I, h2, h3⟩ := plain_no_attraction
+    exact h3 ((h D h1).2 S I h2).2
+  exact ⟨h3, h4, fun h => h3 fun D h1 => h D h1.1 h1.2.2.1 h1.2.2.2,
+    fun h => h4 fun D h1 => h D h1.1 h1.2.2.1 h1.2.2.2⟩
+
+#print axioms plain_a
+#print axioms plain_b
+#print axioms plain_c
+#print axioms plain_no_attraction
+#print axioms plain_fails
+#print axioms SIRS.AgeGroups.conjecture_fails
+#print axioms SIRS.AgeGroups.not_tudorConjecture
+
+end Pruefer317

@@ -1,0 +1,245 @@
+module
+
+public import SIRS.AgeStructure.SharpMain
+public import Plain
+
+/-!
+Independent check of pull request 316. `plain_sharp` and `plain_threshold` use no definition of `SIRS/`: the
+assumptions (`Setup`), equilibria as integral equations (`Equi`) and `R0` as a double integral are written with
+Mathlib only; the last two are from `Plain.lean` of the check of pull request 273. Both are derived from
+`sharp` and `threshold` as they are stated, not from their proofs.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory SIRS.AgeStructure
+
+namespace Pruefer316
+
+/-- The assumptions of the paper, with separable mixing: `Pruefer.Assumptions` without `slow`. -/
+structure Setup (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) : Prop where
+  hω : 0 < ω
+  hB : 0 < B
+  mm : Measurable m
+  mμ : Measurable μ
+  mγ : Measurable γ
+  mδ : Measurable δ
+  m1 : Measurable β₁
+  m2 : Measurable β₂
+  bm : ∀ a ∈ Ioo 0 ω, 0 ≤ m a ∧ m a ≤ C
+  bγ : ∀ a ∈ Ioo 0 ω, 0 ≤ γ a ∧ γ a ≤ C
+  bδ : ∀ a ∈ Ioo 0 ω, 0 ≤ δ a ∧ δ a ≤ C
+  b1 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₁ a ∧ β₁ a ≤ C
+  b2 : ∀ a ∈ Ioo 0 ω, 0 ≤ β₂ a ∧ β₂ a ≤ C
+  hμ : ∀ a ∈ Ioo 0 ω, 0 ≤ μ a
+  iμ : ∀ a ∈ Ioo 0 ω, IntervalIntegrable μ volume 0 a
+  dμ : Tendsto (fun a => ∫ t in 0..a, μ t) (nhdsWithin ω (Iio ω)) atTop
+  net : ∫ a in 0..ω, m a * Pruefer.N ω B μ a = B
+  old : ∃ d ∈ Ioo 0 ω, ∃ c > 0, ∀ a ∈ Ioo 0 ω, ∀ σ ∈ Ioo (ω - d) ω, c ≤ β₁ a * β₂ σ
+  mean : ∀ ε > 0, ∃ h₀ > 0, ∀ h, |h| < h₀ →
+    ∫ a in 0..ω, |(Ioo 0 ω).indicator β₁ (a + h) - (Ioo 0 ω).indicator β₁ a| ≤ ε
+
+variable {ω B C : ℝ} {m μ γ δ β₁ β₂ : ℝ → ℝ}
+
+/-- `1 < R0` and three equilibria with infection, with three different forces of infection. -/
+def Three (ω B : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ) : Prop :=
+  ∃ S₁ I₁ R₁ S₂ I₂ R₂ S₃ I₃ R₃ : ℝ → ℝ,
+    Pruefer.Equi ω B m μ γ δ β₁ β₂ S₁ I₁ R₁ ∧ Pruefer.Equi ω B m μ γ δ β₁ β₂ S₂ I₂ R₂ ∧
+    Pruefer.Equi ω B m μ γ δ β₁ β₂ S₃ I₃ R₃ ∧
+    0 < ∫ σ in 0..ω, β₂ σ * I₁ σ ∧ ∫ σ in 0..ω, β₂ σ * I₁ σ < ∫ σ in 0..ω, β₂ σ * I₂ σ ∧
+    ∫ σ in 0..ω, β₂ σ * I₂ σ < ∫ σ in 0..ω, β₂ σ * I₃ σ
+
+/-- `∫ over 0..ω` only sees the ages strictly between. -/
+theorem int_congr {f g : ℝ → ℝ} (hω : 0 ≤ ω) (h : ∀ x ∈ Ioo 0 ω, f x = g x) :
+    ∫ x in 0..ω, f x = ∫ x in 0..ω, g x := by
+  rw [intervalIntegral.integral_of_le hω, intervalIntegral.integral_of_le hω, integral_Ioc_eq_integral_Ioo,
+    integral_Ioc_eq_integral_Ioo]
+  exact setIntegral_congr_fun measurableSet_Ioo h
+
+/-- **The factor 2 is sharp**, in plain terms. -/
+theorem plain_sharp : ∀ c > 2, ∀ δ₀ > 0, ∀ B > 0, ∃ (ω C : ℝ) (m μ β₁ β₂ : ℝ → ℝ),
+    Setup ω B C m μ (fun _ => c * δ₀) (fun _ => δ₀) β₁ β₂ ∧
+    1 < Pruefer.R0 ω B μ (fun _ => c * δ₀) β₁ β₂ ∧
+    Three ω B m μ (fun _ => c * δ₀) (fun _ => δ₀) β₁ β₂ := by
+  intro c hc δ₀ hδ B hB
+  obtain ⟨P, hV, ⟨β₁, β₂, m1, m2, ⟨C₂, hC₂⟩, hβ⟩, hPB, hr, ⟨r, hR, hr1⟩, S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃,
+    e₁, e₂, e₃, hlt⟩ := sharp c hc δ₀ hδ B hB
+  obtain ⟨C₁, hC₁⟩ := hV.bounded
+  have hω : 0 < P.ω := hV.ω_pos
+  obtain ⟨d, ⟨hd0, hd1⟩, k, hk, hold⟩ := hV.oldest_infect
+  have hγ : P.γ = fun _ => c * δ₀ := funext fun a => (hr a).2
+  have hδ' : P.δ = fun _ => δ₀ := funext fun a => (hr a).1
+  set Q := Pruefer.par P.ω B P.m P.μ (fun _ => c * δ₀) (fun _ => δ₀) β₁ β₂ with hQ
+  have hQω : Q.ω = P.ω := rfl
+  have hpop : ∀ a, P.pop a = Pruefer.N P.ω B P.μ a := fun a => by
+    by_cases h : a < P.ω <;> simp [Params.pop, Params.survival, Pruefer.N, hPB, h]
+  -- an old age `s`, with positive infectivity
+  have hs : P.ω - d / 2 ∈ Ioo 0 P.ω := ⟨by linarith, by linarith⟩
+  have hs' : P.ω - d / 2 ∈ Ioo (P.ω - d) P.ω := ⟨by linarith, by linarith⟩
+  set s := P.ω - d / 2
+  have h2s : 0 < β₂ s := by
+    have h1 := hold s hs s hs'
+    rw [hβ s hs s hs] at h1
+    refine lt_of_le_of_ne (hC₂ s hs).2.1 fun h0 => ?_
+    rw [← h0, mul_zero] at h1; linarith
+  have h1s : ∀ a ∈ Ioo 0 P.ω, 0 < β₁ a := fun a ha => by
+    have h1 := hold a ha s hs'
+    rw [hβ a ha s hs] at h1
+    exact pos_of_mul_pos_left (hk.trans_le h1) h2s.le
+  have A : Setup P.ω B (max C₁ C₂) P.m P.μ (fun _ => c * δ₀) (fun _ => δ₀) β₁ β₂ :=
+    { hω := hω
+      hB := hB
+      mm := hV.m_measurable
+      mμ := hV.μ_measurable
+      mγ := measurable_const
+      mδ := measurable_const
+      m1 := m1
+      m2 := m2
+      bm := fun a ha => ⟨(hC₁ a ha).1.1, (hC₁ a ha).1.2.trans (le_max_left _ _)⟩
+      bγ := fun a ha => by
+        have := (hC₁ a ha).2.1; rw [hγ] at this; exact ⟨this.1, this.2.trans (le_max_left _ _)⟩
+      bδ := fun a ha => by
+        have := (hC₁ a ha).2.2.1; rw [hδ'] at this; exact ⟨this.1, this.2.trans (le_max_left _ _)⟩
+      b1 := fun a ha => ⟨(hC₂ a ha).1.1, (hC₂ a ha).1.2.trans (le_max_right _ _)⟩
+      b2 := fun a ha => ⟨(hC₂ a ha).2.1, (hC₂ a ha).2.2.trans (le_max_right _ _)⟩
+      hμ := hV.μ_nonneg
+      iμ := hV.μ_integrable
+      dμ := hV.μ_infinite
+      net := by
+        have e : ∫ a in 0..P.ω, P.m a * Pruefer.N P.ω B P.μ a = B * ∫ a in 0..P.ω, P.m a * P.survival a := by
+          rw [← intervalIntegral.integral_const_mul]
+          refine intervalIntegral.integral_congr fun a _ => ?_
+          simp only [← hpop, Params.pop, hPB]; ring
+        rw [e, hV.net_reproduction, mul_one]
+      old := ⟨d, ⟨hd0, hd1⟩, k, hk, fun a ha σ hσ => by
+        rw [← hβ a ha σ ⟨by linarith [hσ.1], hσ.2⟩]; exact hold a ha σ hσ⟩
+      mean := fun ε hε => by
+        obtain ⟨h₀, hh, H⟩ := hV.continuous_in_mean (ε * β₂ s) (mul_pos hε h2s)
+        refine ⟨h₀, hh, fun h hh' => ?_⟩
+        have e : ∀ x, P.βext x s = (Ioo 0 P.ω).indicator β₁ x * β₂ s := fun x => by
+          by_cases hx : x ∈ Ioo 0 P.ω
+          · rw [Params.βext, ite_eq_left (show x ∈ Ioo 0 P.ω ∧ s ∈ Ioo 0 P.ω from ⟨hx, hs⟩),
+              indicator_of_mem hx, hβ x hx s hs]
+          · rw [Params.βext, ite_eq_right (show ¬(x ∈ Ioo 0 P.ω ∧ s ∈ Ioo 0 P.ω) from fun q => hx q.1),
+              indicator_of_notMem hx, zero_mul]
+        have h1 := H h hh' s
+        simp only [e, ← sub_mul, abs_mul, abs_of_pos h2s, intervalIntegral.integral_mul_const] at h1
+        exact le_of_mul_le_mul_right h1 h2s }
+  -- the parameters with the product form at all ages
+  have hSep : Q.Separable :=
+    ⟨β₁, β₂, m1, m2, ⟨max C₁ C₂, fun a ha => ⟨A.b1 a ha, A.b2 a ha⟩⟩, fun _ _ _ _ => rfl⟩
+  have hβext : ∀ a σ, Q.βext a σ = P.βext a σ := fun a σ => by
+    by_cases h : a ∈ Ioo 0 P.ω ∧ σ ∈ Ioo 0 P.ω
+    · rw [Params.βext, Params.βext, ite_eq_left h, ite_eq_left (show a ∈ Ioo 0 Q.ω ∧ σ ∈ Ioo 0 Q.ω from h)]
+      exact (hβ a h.1 σ h.2).symm
+    · rw [Params.βext, Params.βext, ite_eq_right h, ite_eq_right (show ¬(a ∈ Ioo 0 Q.ω ∧ σ ∈ Ioo 0 Q.ω) from h)]
+  have hQV : Q.Valid :=
+    { ω_pos := hω
+      B_pos := hB
+      m_measurable := hV.m_measurable
+      μ_measurable := hV.μ_measurable
+      γ_measurable := measurable_const
+      δ_measurable := measurable_const
+      β_measurable := (m1.comp measurable_fst).mul (m2.comp measurable_snd)
+      bounded := by
+        refine ⟨C₁, fun a ha => ?_⟩
+        obtain ⟨b1, b2, b3, b4⟩ := hC₁ a ha
+        rw [hγ] at b2
+        rw [hδ'] at b3
+        refine ⟨b1, b2, b3, fun σ hσ => ?_⟩
+        have := b4 σ hσ
+        rwa [hβ a ha σ hσ] at this
+      μ_nonneg := hV.μ_nonneg
+      μ_integrable := hV.μ_integrable
+      μ_infinite := hV.μ_infinite
+      net_reproduction := hV.net_reproduction
+      oldest_infect := A.old
+      continuous_in_mean := fun ε hε => by
+        obtain ⟨h₀, hh, H⟩ := hV.continuous_in_mean ε hε
+        refine ⟨h₀, hh, fun h hh' σ => ?_⟩
+        simp only [hβext]; exact H h hh' σ }
+  -- `R0`
+  have hN : ∀ φ : ℝ → ℂ, ∀ a ∈ Ioo 0 P.ω, P.nextGen φ a = Q.nextGen φ a := fun φ a ha => by
+    unfold Params.nextGen
+    rw [hQω, intervalIntegral.integral_of_le hω.le, intervalIntegral.integral_of_le hω.le,
+      integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+    refine setIntegral_congr_fun measurableSet_Ioo fun σ hσ => ?_
+    have h1 : P.β a σ = Q.β a σ := hβ a ha σ hσ
+    have h2 : P.pop σ = Q.pop σ := by rw [hpop, Pruefer.N_eq]
+    simp only [h1, h2, hγ]; rfl
+  have hQR : Q.HasR0 r := by
+    obtain ⟨h0, K, hK, hsp⟩ := hR
+    refine ⟨h0, K, fun φ => (hK φ).trans ?_, hsp⟩
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha using hN φ a ha
+  have eR := Pruefer.R0_eq hQV hSep hQR
+  -- the equilibria
+  have hE : ∀ {S I R}, P.IsEndemic S I R → Pruefer.Equi P.ω B P.m P.μ (fun _ => c * δ₀) (fun _ => δ₀) β₁ β₂ S I R :=
+    fun {S I R} E => by
+    refine (Pruefer.equi_iff hQV m1 A.b1 S I R).2 ?_
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := E.1.ae hV
+    refine ⟨h1, h2, h3, fun a ha => by rw [h4 a ha, hpop, Pruefer.N_eq], h5, h6, ?_⟩
+    filter_upwards [h7, ae_restrict_mem measurableSet_Ioo] with a ha hm
+    have h8 : P.force I a = Q.force I a := by
+      unfold Params.force
+      exact int_congr hω.le fun σ hσ => by rw [hβ a hm σ hσ]; rfl
+    rw [h8, hγ, hδ'] at ha
+    exact ha
+  have hF : ∀ I : ℝ → ℝ, P.force I s = β₁ s * ∫ σ in 0..P.ω, β₂ σ * I σ := fun I => by
+    rw [← intervalIntegral.integral_const_mul]
+    exact int_congr hω.le fun σ hσ => by rw [hβ s hs σ hσ, mul_assoc]
+  obtain ⟨l1, l2, l3⟩ := hlt s ⟨hs.1.le, hs.2⟩
+  rw [hF] at l1
+  rw [hF, hF] at l2 l3
+  have p := h1s s hs
+  exact ⟨P.ω, max C₁ C₂, P.m, P.μ, β₁, β₂, A, eR ▸ hr1, S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃, hE e₁, hE e₂, hE e₃,
+    pos_of_mul_pos_right l1 p.le, lt_of_mul_lt_mul_left l2 p.le, lt_of_mul_lt_mul_left l3 p.le⟩
+
+/-- At most one equilibrium with infection, for all rates with `γ ≤ c * δ` at every age and `1 < R0`. -/
+def Unique (c : ℝ) : Prop :=
+  ∀ (ω B C : ℝ) (m μ γ δ β₁ β₂ : ℝ → ℝ), Setup ω B C m μ γ δ β₁ β₂ → (∀ a ∈ Ioo 0 ω, γ a ≤ c * δ a) →
+    1 < Pruefer.R0 ω B μ γ β₁ β₂ →
+    ∀ S I R S' I' R', Pruefer.Equi ω B m μ γ δ β₁ β₂ S I R → (∃ a ∈ Icc 0 ω, I a ≠ 0) →
+      Pruefer.Equi ω B m μ γ δ β₁ β₂ S' I' R' → (∃ a ∈ Icc 0 ω, I' a ≠ 0) →
+      ∀ a ∈ Icc 0 ω, S a = S' a ∧ I a = I' a ∧ R a = R' a
+
+/-- **Both sides**, in plain terms. -/
+theorem plain_threshold (c : ℝ) : Unique c ↔ c ≤ 2 := by
+  constructor
+  · intro hU
+    by_contra hc
+    obtain ⟨ω, C, m, μ, β₁, β₂, A, hR, S₁, I₁, R₁, S₂, I₂, R₂, -, -, -, e₁, e₂, -, l1, l2, -⟩ :=
+      plain_sharp c (not_le.1 hc) 1 one_pos 1 one_pos
+    have inf : ∀ I : ℝ → ℝ, 0 < ∫ σ in 0..ω, β₂ σ * I σ → ∃ a ∈ Icc 0 ω, I a ≠ 0 := fun I hI => by
+      by_contra hcon
+      push Not at hcon
+      rw [int_congr (g := fun _ => 0) A.hω.le fun x hx => by rw [hcon x (Ioo_subset_Icc_self hx), mul_zero]] at hI
+      simp at hI
+    have h := hU ω 1 C m μ _ _ β₁ β₂ A (fun _ _ => le_rfl) hR _ _ _ _ _ _ e₁ (inf _ l1) e₂ (inf _ (l1.trans l2))
+    exact l2.ne (int_congr A.hω.le fun x hx => by rw [(h x (Ioo_subset_Icc_self hx)).2.1])
+  · intro hc ω B C m μ γ δ β₁ β₂ A hs hR S I R S' I' R' E hI E' hI' a ha
+    have A' : Pruefer.Assumptions ω B C m μ γ δ β₁ β₂ :=
+      ⟨A.hω, A.hB, A.mm, A.mμ, A.mγ, A.mδ, A.m1, A.m2, A.bm, A.bγ, A.bδ, A.b1, A.b2, A.hμ, A.iμ, A.dμ, A.net, A.old,
+        A.mean, fun a ha => (hs a ha).trans (mul_le_mul_of_nonneg_right hc (A.bδ a ha).1)⟩
+    obtain ⟨S₀, I₀, R₀, -, U⟩ := (Pruefer.plain ω B C m μ γ δ β₁ β₂ A').2 hR
+    obtain ⟨u1, u2, u3⟩ := U S I R E hI a ha
+    obtain ⟨v1, v2, v3⟩ := U S' I' R' E' hI' a ha
+    exact ⟨u1.trans v1.symm, u2.trans v2.symm, u3.trans v3.symm⟩
+
+/-! ### Remarks in `AUSSAGE.md` -/
+
+theorem claim_two : UniquenessClaimUpTo 2 ↔ UniquenessClaimSlow := Iff.rfl
+
+/-- The side `c ≤ 2` is not empty at the border: `γ = 2 * δ`, `R0` about 10. -/
+theorem border : ∃ P : Params, P.Valid ∧ P.Separable ∧
+    (∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.γ a ≤ 2 * P.δ a) ∧ (∃ r, P.HasR0 r ∧ 1 < r) := by
+  obtain ⟨h1, h2, h3, r, h4, h5, -⟩ := example_unique 1 one_pos
+  exact ⟨_, h1, h2, h3, r, h4, by linarith⟩
+
+end Pruefer316
+
+#print axioms SIRS.AgeStructure.sharp
+#print axioms SIRS.AgeStructure.threshold
+#print axioms Pruefer316.plain_sharp
+#print axioms Pruefer316.plain_threshold
+#check (SIRS.AgeStructure.sharp : SIRS.AgeStructure.SharpTheorem)
+#check (SIRS.AgeStructure.threshold : SIRS.AgeStructure.ThresholdTheorem)

@@ -1,0 +1,8 @@
+starts-outside-B: FAILS: starts-outside-B.lean:218:20: error: Tactic `introN` failed: There are no additional binders or `let` bindings
+planted-sorry: ok; 'SIRS.AgeGroups.threeGroups_miss' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+unchanged: ok; 'SIRS.AgeGroups.threeGroups_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+ball-too-large: FAILS: ball-too-large.lean:201:83: error: Application type mismatch: The argument
+every-equilibrium: FAILS: every-equilibrium.lean:218:20: error: Tactic `introN` failed: There are no additional binders or `let` binding
+starts-without-infection: FAILS: starts-without-infection.lean:243:58: error: Function expected at
+solutions-tend: FAILS: solutions-tend.lean:241:4: error: Type mismatch
+distance-0-allowed: FAILS: distance-0-allowed.lean:235:56: error: Application type mismatch: The argument

@@ -1,0 +1,22 @@
+Exact checks with rational arithmetic (python-flint), no floating point in the statements marked EXACT.
+1. arXiv 2109.05605 (S. Elgart, "A perturbative approach to the analysis of many-compartment models ..."), model (2.1):
+   compartments S_0..S_n, waning rate delta, birth = death rate mu, recovery rate r. The paper checks small n and
+   conjectures that the endemic equilibrium is stable for every n. Case beta_i = 0 for i < n, no vaccination.
+   The force F = beta_n I is chosen rational, then the equilibrium and the characteristic polynomial are rational.
+2. Theorem E of SATZ.md: root of  Phi(z) = q z (1-w)(1+2w) + (1-q)(z-3+3w)(1+w),  w = exp(-z/3), near 3 ln 2 + 3 pi i.
+n=2  largest oscillating mode -0.0178 +0.4639i per year, delta=1/8 F=1/128 R0=1.108 infected 0.027 %; EXACT number of zeros in Re z > 0: 0; signs of the polynomial all positive: True
+n=3  largest oscillating mode -0.0064 +0.4616i per year, delta=3/16 F=1/128 R0=1.109 infected 0.027 %; EXACT number of zeros in Re z > 0: 0; signs of the polynomial all positive: True
+n=4  largest oscillating mode +0.0036 +0.6705i per year, delta=1/2 F=1/64 R0=1.118 infected 0.054 %; EXACT number of zeros in Re z > 0: 2; signs of the polynomial all positive: True
+n=5  largest oscillating mode +0.0267 +1.3323i per year, delta=5/4 F=1/16 R0=1.244 infected 0.193 %; EXACT number of zeros in Re z > 0: 2; signs of the polynomial all positive: True
+n=6  largest oscillating mode +0.0525 +2.6425i per year, delta=3 F=1/4 R0=1.502 infected 0.640 %; EXACT number of zeros in Re z > 0: 2; signs of the polynomial all positive: True
+n=7  largest oscillating mode +0.0866 +2.6250i per year, delta=7/2 F=1/4 R0=1.502 infected 0.640 %; EXACT number of zeros in Re z > 0: 2; signs of the polynomial all positive: True
+n=8  largest oscillating mode +0.1152 +2.6099i per year, delta=4 F=1/4 R0=1.502 infected 0.640 %; EXACT number of zeros in Re z > 0: 2; signs of the polynomial all positive: True
+q=0.99  zero 2.07039292 +9.42022168i  EXACT (interval Newton contracts, Re > 0): True
+q=0.90  zero 1.98388729 +9.37899048i  EXACT (interval Newton contracts, Re > 0): True
+q=0.70  zero 1.75240451 +9.28789151i  EXACT (interval Newton contracts, Re > 0): True
+q=0.50  zero 1.44592094 +9.20606464i  EXACT (interval Newton contracts, Re > 0): True
+q=0.30  zero 1.02193700 +9.16028298i  EXACT (interval Newton contracts, Re > 0): True
+q=0.20  zero 0.74353576 +9.17344511i  EXACT (interval Newton contracts, Re > 0): True
+q=0.10  zero 0.40420099 +9.24219162i  EXACT (interval Newton contracts, Re > 0): True
+q=0.05  zero 0.20911416 +9.31367248i  EXACT (interval Newton contracts, Re > 0): True
+q=0.01  zero 0.04258767 +9.39867583i  EXACT (interval Newton contracts, Re > 0): True

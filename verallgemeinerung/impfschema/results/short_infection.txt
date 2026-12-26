@@ -1,0 +1,96 @@
+Statement A of SATZ.md: shape of protection and schedule fixed, protection time T / infectious period D_I grows.
+Columns: number of growing modes, true fast mode (Re z) * T, predicted -(F+m+w0)/2 * T, own period / T.
+Last block: exactly fixed interval for contrast (theorem 3 of ../auffrischung/SATZ.md), approximated by cv = 0.002.
+
+R0=2 cx=1 cv=0.1
+  T/D_I=    26 M/T 3.19  growing modes  0  Re z*T   -0.394  predicted   -0.985  period/T 1.4022  Im z/Omega 0.990
+  T/D_I=    52 M/T 3.19  growing modes  0  Re z*T   -0.542  predicted   -0.992  period/T 0.9804  Im z/Omega 1.005
+  T/D_I=   104 M/T 3.19  growing modes  0  Re z*T   -0.886  predicted   -0.996  period/T 0.6893  Im z/Omega 0.973
+  T/D_I=   260 M/T 3.19  growing modes  0  Re z*T   -0.998  predicted   -0.998  period/T 0.4344  Im z/Omega 1.000
+  T/D_I=  1040 M/T 3.19  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.2168  Im z/Omega 1.000
+  T/D_I=  4160 M/T 3.19  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.1084  Im z/Omega 1.000
+  T/D_I= 16640 M/T 3.19  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.0542  Im z/Omega 1.000
+
+R0=2 cx=1 cv=0.05
+  T/D_I=    26 M/T 3.20  growing modes  0  Re z*T   -0.245  predicted   -0.985  period/T 1.3987  Im z/Omega 0.977
+  T/D_I=    52 M/T 3.20  growing modes  0  Re z*T   -0.233  predicted   -0.992  period/T 0.9779  Im z/Omega 0.991
+  T/D_I=   104 M/T 3.20  growing modes  0  Re z*T   -0.341  predicted   -0.996  period/T 0.6875  Im z/Omega 0.937
+  T/D_I=   260 M/T 3.20  growing modes  0  Re z*T   -0.518  predicted   -0.998  period/T 0.4333  Im z/Omega 0.992
+  T/D_I=  1040 M/T 3.20  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.2163  Im z/Omega 1.000
+  T/D_I=  4160 M/T 3.20  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.1081  Im z/Omega 1.000
+  T/D_I= 16640 M/T 3.20  growing modes  0  Re z*T   -1.000  predicted   -1.000  period/T 0.0540  Im z/Omega 1.000
+
+R0=2 cx=0.5 cv=0.1
+  T/D_I=    26 M/T 3.33  growing modes  0  Re z*T   -0.217  predicted   -0.484  period/T 1.3782  Im z/Omega 1.032
+  T/D_I=    52 M/T 3.33  growing modes  0  Re z*T   -0.198  predicted   -0.492  period/T 0.9633  Im z/Omega 1.007
+  T/D_I=   104 M/T 3.33  growing modes  0  Re z*T   -0.407  predicted   -0.496  period/T 0.6772  Im z/Omega 0.997
+  T/D_I=   260 M/T 3.33  growing modes  0  Re z*T   -0.469  predicted   -0.498  period/T 0.4268  Im z/Omega 0.998
+  T/D_I=  1040 M/T 3.33  growing modes  0  Re z*T   -0.497  predicted   -0.499  period/T 0.2130  Im z/Omega 1.000
+  T/D_I=  4160 M/T 3.33  growing modes  0  Re z*T   -0.499  predicted   -0.499  period/T 0.1065  Im z/Omega 1.000
+  T/D_I= 16640 M/T 3.33  growing modes  0  Re z*T   -0.500  predicted   -0.500  period/T 0.0532  Im z/Omega 1.000
+
+R0=2 cx=0.35 cv=0.1
+  T/D_I=    26 M/T 3.33  growing modes  2  Re z*T    0.088  predicted   -0.484  period/T 1.3686  Im z/Omega 1.043
+  T/D_I=    52 M/T 3.33  growing modes  0  Re z*T   -0.012  predicted   -0.492  period/T 0.9565  Im z/Omega 0.956
+  T/D_I=   104 M/T 3.33  growing modes  0  Re z*T   -0.814  predicted   -0.496  period/T 0.6723  Im z/Omega 0.985
+  T/D_I=   260 M/T 3.33  growing modes  0  Re z*T   -0.508  predicted   -0.498  period/T 0.4237  Im z/Omega 1.001
+  T/D_I=  1040 M/T 3.33  growing modes  0  Re z*T   -0.499  predicted   -0.500  period/T 0.2115  Im z/Omega 1.000
+  T/D_I=  4160 M/T 3.33  growing modes  0  Re z*T   -0.500  predicted   -0.500  period/T 0.1057  Im z/Omega 1.000
+  T/D_I= 16640 M/T 3.33  growing modes  0  Re z*T   -0.500  predicted   -0.500  period/T 0.0528  Im z/Omega 1.000
+
+R0=1.5 cx=0.25 cv=1
+  T/D_I=    26 M/T 4.45  growing modes  0  Re z*T   -0.248  predicted   -0.221  period/T 2.6438  Im z/Omega 1.320
+  T/D_I=    52 M/T 4.45  growing modes  2  Re z*T    0.156  predicted   -0.223  period/T 1.8538  Im z/Omega 1.165
+  T/D_I=   104 M/T 4.45  growing modes  2  Re z*T    0.414  predicted   -0.224  period/T 1.3052  Im z/Omega 1.022
+  T/D_I=   260 M/T 4.45  growing modes  0  Re z*T   -0.393  predicted   -0.224  period/T 0.8234  Im z/Omega 0.907
+  T/D_I=  1040 M/T 4.45  growing modes  0  Re z*T   -0.208  predicted   -0.225  period/T 0.4112  Im z/Omega 0.997
+  T/D_I=  4160 M/T 4.45  growing modes  0  Re z*T   -0.226  predicted   -0.225  period/T 0.2055  Im z/Omega 1.000
+  T/D_I= 16640 M/T 4.45  growing modes  0  Re z*T   -0.221  predicted   -0.225  period/T 0.1027  Im z/Omega 1.000
+
+R0=3 cx=0.5 cv=0.1
+  T/D_I=    26 M/T 2.49  growing modes  0  Re z*T   -0.541  predicted   -0.959  period/T 0.9470  Im z/Omega 0.951
+  T/D_I=    52 M/T 2.49  growing modes  0  Re z*T   -0.818  predicted   -0.975  period/T 0.6626  Im z/Omega 0.956
+  T/D_I=   104 M/T 2.49  growing modes  0  Re z*T   -0.920  predicted   -0.983  period/T 0.4661  Im z/Omega 0.999
+  T/D_I=   260 M/T 2.49  growing modes  0  Re z*T   -0.981  predicted   -0.988  period/T 0.2938  Im z/Omega 0.999
+  T/D_I=  1040 M/T 2.49  growing modes  0  Re z*T   -0.990  predicted   -0.990  period/T 0.1467  Im z/Omega 1.000
+  T/D_I=  4160 M/T 2.49  growing modes  0  Re z*T   -0.991  predicted   -0.991  period/T 0.0733  Im z/Omega 1.000
+  T/D_I= 16640 M/T 2.49  growing modes  0  Re z*T   -0.991  predicted   -0.991  period/T 0.0366  Im z/Omega 1.000
+
+R0=3 cx=1 cv=0.2
+  T/D_I=    26 M/T 2.20  growing modes  0  Re z*T   -1.303  predicted   -1.468  period/T 0.9638  Im z/Omega 1.011
+  T/D_I=    52 M/T 2.20  growing modes  0  Re z*T   -1.495  predicted   -1.484  period/T 0.6744  Im z/Omega 1.002
+  T/D_I=   104 M/T 2.20  growing modes  0  Re z*T   -1.492  predicted   -1.492  period/T 0.4744  Im z/Omega 1.000
+  T/D_I=   260 M/T 2.20  growing modes  0  Re z*T   -1.497  predicted   -1.497  period/T 0.2991  Im z/Omega 1.000
+  T/D_I=  1040 M/T 2.20  growing modes  0  Re z*T   -1.499  predicted   -1.499  period/T 0.1493  Im z/Omega 1.000
+  T/D_I=  4160 M/T 2.20  growing modes  0  Re z*T   -1.500  predicted   -1.500  period/T 0.0746  Im z/Omega 1.000
+  T/D_I= 16640 M/T 2.20  growing modes  0  Re z*T   -1.500  predicted   -1.500  period/T 0.0373  Im z/Omega 1.000
+
+R0=5 cx=0.7 cv=0.1
+  T/D_I=    26 M/T 1.96  growing modes  0  Re z*T   -1.229  predicted   -1.851  period/T 0.6693  Im z/Omega 1.067
+  T/D_I=    52 M/T 1.96  growing modes  0  Re z*T   -1.535  predicted   -1.882  period/T 0.4688  Im z/Omega 1.012
+  T/D_I=   104 M/T 1.96  growing modes  0  Re z*T   -1.937  predicted   -1.897  period/T 0.3299  Im z/Omega 1.001
+  T/D_I=   260 M/T 1.96  growing modes  0  Re z*T   -1.904  predicted   -1.907  period/T 0.2081  Im z/Omega 1.000
+  T/D_I=  1040 M/T 1.96  growing modes  0  Re z*T   -1.910  predicted   -1.912  period/T 0.1039  Im z/Omega 1.000
+  T/D_I=  4160 M/T 1.96  growing modes  0  Re z*T   -1.912  predicted   -1.913  period/T 0.0519  Im z/Omega 1.000
+  T/D_I= 16640 M/T 1.96  growing modes  0  Re z*T   -1.914  predicted   -1.913  period/T 0.0260  Im z/Omega 1.000
+
+R0=2 cx=1 cv=0.002
+  T/D_I=    26 M/T 3.20  growing modes  0  Re z*T   -0.193  predicted   -0.985  period/T 1.3976  Im z/Omega 0.972
+  T/D_I=    52 M/T 3.20  growing modes  0  Re z*T   -0.120  predicted   -0.992  period/T 0.9771  Im z/Omega 0.986
+  T/D_I=   104 M/T 3.20  growing modes  0  Re z*T   -0.126  predicted   -0.996  period/T 0.6870  Im z/Omega 0.928
+  T/D_I=   260 M/T 3.20  growing modes  2  Re z*T    0.052  predicted   -0.998  period/T 0.4330  Im z/Omega 0.984
+  T/D_I=  1040 M/T 3.20  growing modes  6  Re z*T    0.205  predicted   -1.000  period/T 0.2161  Im z/Omega 1.024
+  T/D_I=  4160 M/T 3.20  growing modes 10  Re z*T    0.365  predicted   -1.000  period/T 0.1080  Im z/Omega 0.990
+  T/D_I= 16640 M/T 3.20  growing modes 16  Re z*T    0.516  predicted   -1.000  period/T 0.0540  Im z/Omega 1.001
+
+Gradual loss with remainder q (SATZ.md, statement D): fast mode against the formula
+  -(1/2) [ (int s'(s-q) m + s'(0) int s m) / int s (s-q) m + F q ],  s = sigma, m = clock density
+  q=0.3 theta/M=0.9 ct=0.5 cv=0.5 M/D_I=   260  Re z*M   -0.009  formula   -0.519
+  q=0.3 theta/M=0.9 ct=0.5 cv=0.5 M/D_I=  2600  Re z*M   -0.501  formula   -0.519
+  q=0.3 theta/M=0.9 ct=0.5 cv=0.5 M/D_I= 26000  Re z*M   -0.519  formula   -0.519
+  q=0.2 theta/M=1 ct=0.7 cv=1 M/D_I=   260  Re z*M   -0.718  formula   -0.591
+  q=0.2 theta/M=1 ct=0.7 cv=1 M/D_I=  2600  Re z*M   -0.597  formula   -0.591
+  q=0.2 theta/M=1 ct=0.7 cv=1 M/D_I= 26000  Re z*M   -0.586  formula   -0.591
+  q=0 theta/M=1 ct=0.5 cv=0.4 M/D_I=   260  Re z*M   -0.570  formula   -0.735
+  q=0 theta/M=1 ct=0.5 cv=0.4 M/D_I=  2600  Re z*M   -0.733  formula   -0.735
+  q=0 theta/M=1 ct=0.5 cv=0.4 M/D_I= 26000  Re z*M   -0.736  formula   -0.735

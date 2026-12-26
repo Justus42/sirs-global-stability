@@ -1,0 +1,77 @@
+import SIRS.AgeStructure.SharpStatement
+import SIRS.AgeStructure.UniqueMain
+import SIRS.AgeStructure.Main
+
+/-! Checks of the statement `SharpStatement.lean`. None of them proves `SharpTheorem`. -/
+
+open Set MeasureTheory SIRS.AgeStructure
+
+/-- The numbers are real numbers, not natural numbers. -/
+example (h : SharpTheorem) (c δ₀ B : ℝ) (hc : 2 < c) (hδ : 0 < δ₀) (hB : 0 < B) :
+    ∃ P : Params, P.Valid ∧ P.Separable ∧ P.B = B ∧ (∀ a, P.δ a = δ₀ ∧ P.γ a = c * δ₀) ∧
+      (∃ r, P.HasR0 r ∧ 1 < r) ∧ P.ThreeEndemic := h c hc δ₀ hδ B hB
+
+/-- For `c = 2` the claim is literally the proved one. -/
+example : UniquenessClaimUpTo 2 ↔ UniquenessClaimSlow := Iff.rfl
+
+/-- Without the condition on the rates it is literally the refuted claim, so the condition does the work. -/
+example : UniquenessClaim ↔ ∀ P : Params, P.Valid → P.Separable → (∃ r, P.HasR0 r ∧ 1 < r) →
+    ∀ S I R S' I' R' : ℝ → ℝ, P.IsEndemic S I R → P.IsEndemic S' I' R' →
+      EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) := Iff.rfl
+
+/-- A larger factor is a stronger claim, for all real factors, negative ones included. -/
+theorem claim_antitone {c d : ℝ} (hcd : c ≤ d) (h : UniquenessClaimUpTo d) : UniquenessClaimUpTo c := by
+  intro P hV hS hc
+  refine h P hV hS ?_
+  obtain ⟨C, hC⟩ := hV.bounded
+  filter_upwards [hc, ae_restrict_mem measurableSet_Ioo] with a ha hmem
+  exact ha.trans (mul_le_mul_of_nonneg_right hcd (hC a hmem).2.2.1.1)
+
+/-- The side `c ≤ 2` of the summary holds already. -/
+theorem claim_of_le {c : ℝ} (hc : c ≤ 2) : UniquenessClaimUpTo c := claim_antitone hc uniquenessClaimSlow
+
+/-- The three equilibria of `ThreeEndemic` are different on `[0, ω]`, pairwise. -/
+theorem three_different {P : Params} (hω : 0 < P.ω) (h : P.ThreeEndemic) :
+    ∃ I₁ I₂ I₃ : ℝ → ℝ, (∃ S R, P.IsEndemic S I₁ R) ∧ (∃ S R, P.IsEndemic S I₂ R) ∧
+      (∃ S R, P.IsEndemic S I₃ R) ∧ ¬ EqOn I₁ I₂ (Icc 0 P.ω) ∧ ¬ EqOn I₂ I₃ (Icc 0 P.ω) ∧
+      ¬ EqOn I₁ I₃ (Icc 0 P.ω) := by
+  obtain ⟨S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃, e₁, e₂, e₃, hlt⟩ := h
+  have h0 := hlt 0 ⟨le_rfl, hω⟩
+  exact ⟨I₁, I₂, I₃, ⟨_, _, e₁⟩, ⟨_, _, e₂⟩, ⟨_, _, e₃⟩,
+    fun h => h0.2.1.ne (force_congr P hω.le h 0), fun h => h0.2.2.ne (force_congr P hω.le h 0),
+    fun h => (h0.2.1.trans h0.2.2).ne (force_congr P hω.le h 0)⟩
+
+/-- `SharpTheorem` refutes the claim for every factor above 2, even for constant rates. -/
+theorem not_claim_of_sharp (h : SharpTheorem) {c : ℝ} (hc : 2 < c) : ¬ UniquenessClaimUpTo c := by
+  intro hU
+  obtain ⟨P, hV, hS, -, hr, hR, S₁, I₁, R₁, S₂, I₂, R₂, S₃, I₃, R₃, e₁, e₂, -, hlt⟩ :=
+    h c hc 1 one_pos 1 one_pos
+  have h12 := (hU P hV hS (ae_of_all _ fun a => by rw [(hr a).1, (hr a).2]) hR _ _ _ _ _ _ e₁ e₂).2.1
+  exact (hlt 0 ⟨le_rfl, hV.ω_pos⟩).2.1.ne (force_congr P hV.ω_pos.le h12 0)
+
+/-- So the summary contains nothing beyond `SharpTheorem` and the proved theorem. -/
+theorem threshold_of_sharp (h : SharpTheorem) : ThresholdTheorem := fun _ =>
+  ⟨fun hU => not_lt.1 fun hc => not_claim_of_sharp h hc hU, claim_of_le⟩
+
+/-- Under the assumptions of the paper with separable mixing the susceptibility is at least a positive constant. -/
+theorem suscept_ge {P : Params} (hV : P.Valid) {β₁ β₂ : ℝ → ℝ} {C : ℝ}
+    (hC : ∀ a ∈ Ioo 0 P.ω, β₁ a ∈ Icc 0 C ∧ β₂ a ∈ Icc 0 C)
+    (h : ∀ a ∈ Ioo 0 P.ω, ∀ σ ∈ Ioo 0 P.ω, P.β a σ = β₁ a * β₂ σ) :
+    ∃ e > 0, ∀ a ∈ Ioo 0 P.ω, e ≤ β₁ a := by
+  obtain ⟨d, hd, c, hc, hcβ⟩ := hV.oldest_infect
+  obtain ⟨σ, hσ⟩ : ∃ σ, σ ∈ Ioo (P.ω - d) P.ω := nonempty_Ioo.2 (by linarith [hd.1])
+  have hσ' : σ ∈ Ioo 0 P.ω := ⟨by linarith [hσ.1, hd.2], hσ.2⟩
+  have h1 : ∀ a ∈ Ioo 0 P.ω, c ≤ β₁ a * C := fun a ha =>
+    ((hcβ a ha σ hσ).trans_eq (h a ha σ hσ')).trans (mul_le_mul_of_nonneg_left (hC σ hσ').2.2 (hC a ha).1.1)
+  have hC0 : 0 < C := by
+    have h2 := h1 σ hσ'
+    have h3 := (hC σ hσ').1.1
+    rcases (h3.trans (hC σ hσ').1.2).lt_or_eq with h4 | h4
+    · exact h4
+    · rw [← h4, mul_zero] at h2; linarith
+  exact ⟨c / C, div_pos hc hC0, fun a ha => (div_le_iff₀ hC0).2 (h1 a ha)⟩
+
+#print axioms claim_of_le
+#print axioms three_different
+#print axioms threshold_of_sharp
+#print axioms suscept_ge

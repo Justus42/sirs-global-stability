@@ -1,0 +1,6 @@
+The same susceptibility and F as in conjecture.py, booster rate nu = 1/10 and nu = 0 (no vaccination at all).
+Zero of Z = K2^ m^ - K1^ f^ (limit of short infection) by plain midpoint quadrature and Newton, floating point, for two grids.
+nu=0.1: grid 0.001: zero 0.015895+6.125562j, R0 4.8545
+nu=0.1: grid 0.0002: zero 0.015897+6.125563j, R0 4.8545
+nu=0.0: grid 0.001: zero 0.028065+6.123521j, R0 4.8387
+nu=0.0: grid 0.0002: zero 0.028067+6.123522j, R0 4.8387
