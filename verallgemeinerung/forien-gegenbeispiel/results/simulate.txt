@@ -1,0 +1,11 @@
+range of the force of infection F over the last 60 time units, equilibrium value for comparison
+A  I(0)=0.01 dt=0.01  F between 0.0024 and 0.5971   F* = 0.1667
+A  I(0)=0.50 dt=0.01  F between 0.0024 and 0.5971   F* = 0.1667
+D  I(0)=0.01 dt=0.02  F between 0.0097 and 0.2730   F* = 0.0909
+D  I(0)=0.01 dt=0.01  F between 0.0098 and 0.2690   F* = 0.0909
+D  I(0)=0.50 dt=0.02  F between 0.0097 and 0.2730   F* = 0.0909
+D  I(0)=0.50 dt=0.01  F between 0.0098 and 0.2690   F* = 0.0909
+B  I(0)=0.01 dt=0.02  F between 0.0009 and 0.3033   F* = 0.0670
+B  I(0)=0.01 dt=0.01  F between 0.0009 and 0.2996   F* = 0.0670
+B  I(0)=0.50 dt=0.02  F between 0.0009 and 0.3033   F* = 0.0670
+B  I(0)=0.50 dt=0.01  F between 0.0009 and 0.2996   F* = 0.0670

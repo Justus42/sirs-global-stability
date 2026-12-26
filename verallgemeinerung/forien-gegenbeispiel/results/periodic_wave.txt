@@ -1,0 +1,10 @@
+approximate frequency 0.588715095471655, period 10.672709695249
+uniform contraction for all w in [w0 - 1e-9, w0 + 1e-9]:
+   Y <= 5.29e-07, Z1 <= 0.192 (tail 0.139), |A| <= 225.9, radius r = 1.31e-06
+end point -1: eta = 9.781e-10
+   Y <= 4.97e-15, Z1 <= 0.192 (tail 0.139), |A| <= 225.9, radius r = 1.23e-14
+end point +1: eta = -9.781e-10
+   Y <= 2.10e-15, Z1 <= 0.192 (tail 0.139), |A| <= 225.9, radius r = 5.20e-15
+eta changes sign: a true wave exists.
+period in [10.672710 +/- 3.23e-7]  |c_1| >= 0.05964577469504684
+S between 0.217563 and 0.958793, F between 0.001158 and 0.598322 (outer bounds); equilibrium S* = 1/2, F* = 1/6
