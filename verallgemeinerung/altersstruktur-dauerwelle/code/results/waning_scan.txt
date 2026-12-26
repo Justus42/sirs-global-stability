@@ -1,0 +1,9 @@
+control: eps = 0, g = 100, J = 8: 0.112124 (rigorous.py: 0.112124)
+eps = 0.00 (protection for ever): largest real part +1.4706 at g = 1000, J = 100.00
+eps = 0.01 (protection 100 life spans): largest real part +0.0761 at g = 100, J = 2.30
+eps = 0.02 (protection 50 life spans): largest real part +0.0658 at g = 200, J = 0.57
+eps = 0.03 (protection 33 life spans): largest real part +0.0594 at g = 400, J = 0.21
+eps = 0.04 (protection 25 life spans): largest real part +0.0531 at g = 400, J = 0.21
+eps = 0.05 (protection 20 life spans): largest real part +0.0468 at g = 400, J = 0.21
+eps = 0.10 (protection 10 life spans): largest real part +0.0183 at g = 1000, J = 0.10
+eps = 0.20 (protection 5 life spans): largest real part -0.0376 at g = 1000, J = 0.10

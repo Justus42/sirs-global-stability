@@ -1,0 +1,21 @@
+Example 1, chain
+  N_0 near u = 1: UA UB DEL = .96 1.04 0, half-widths .02 .02 .04 .04 -> .003 .003 .003 .003, degree 6
+    tube u in [0.9600, 1.0401]: 4 pieces proved, 0 failed 
+      u' in [0.961796, 1.037969], |w'| <= 5.52e-04 6.70e-04 4.99e-04 5.26e-04, smallest step of u towards 1: 9.000e+00 
+  N_1: UA UB DEL = .96 1.04 0, half-widths .003 .003 .003 .003 -> 3e-4 3e-4 3e-4 3e-4, degree 4
+    tube u in [0.9600, 1.0401]: 8 pieces proved, 0 failed 
+      u' in [0.962043, 1.037720], |w'| <= 8.11e-05 9.84e-05 7.36e-05 7.73e-05, smallest step of u towards 1: 9.000e+00 
+  N_2: UA UB DEL = .96 1.04 0, half-widths 3e-4 3e-4 3e-4 3e-4 -> 3e-5 3e-5 3e-5 3e-5, degree 4
+    tube u in [0.9600, 1.0401]: 16 pieces proved, 0 failed 
+      u' in [0.962064, 1.037697], |w'| <= 8.22e-06 9.92e-06 7.36e-06 7.75e-06, smallest step of u towards 1: 9.000e+00 
+  N_3: UA UB DEL = .96 1.04 0, half-widths 3e-5 3e-5 3e-5 3e-5 -> 1e-5 1e-5 1e-5 1e-5, degree 4
+    tube u in [0.9600, 1.0401]: 16 pieces proved, 0 failed 
+      u' in [0.962066, 1.037695], |w'| <= 9.42e-07 1.10e-06 7.40e-07 8.04e-07, smallest step of u towards 1: 9.000e+00 
+  N_4: UA UB DEL = .96 1.04 .001, half-widths 1e-5 1e-5 1e-5 1e-5 -> 1e-5 1e-5 1e-5 1e-5, degree 4
+    tube u in [0.9600, 1.0401]: 29 pieces proved, 0 failed 
+      u' in [0.962066, 1.037694], |w'| <= 4.17e-07 4.60e-07 2.50e-07 2.89e-07, smallest step of u towards 1: 4.422e-05
+      centre zone: crossing times in [0.242129108, 0.242182512] 
+    contraction on |u-1| <= 0.001001: 400 pieces, 0 failed , factor <= 0.981749
+      crossing times in [0.242129107, 0.242182521], common window [0.242082258, 0.242229370] 
+  same return on all pieces, and it is the period of orbit.py
+  PROVED

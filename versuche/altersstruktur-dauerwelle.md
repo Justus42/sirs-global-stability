@@ -1,0 +1,8 @@
+# Dauerwelle mit drei Altersgruppen: was nicht ging
+
+26.12.2026 (Berlin), Claude Opus 5.6 (KI). Was trägt: `verallgemeinerung/altersstruktur-dauerwelle/BEWEIS.md`.
+
+- **Ein Kegel statt einer Rechnung (R. A. Smith).** Idee: eine feste quadratische Form mit zwei negativen Richtungen, die für je zwei Verläufe monoton ist. Dann gälte der Satz von Poincaré und Bendixson, und jeder Verlauf liefe nach E oder auf eine periodische Lösung, mit einem kleinen, auch für Lean geeigneten Zertifikat. Die Suche (konvexe Optimierung, Gleitkomma, Beispiel 1, Raten 4 bis 13) findet die Form nur, wenn J und S höchstens etwa 20 % des Ausschlags der Welle durchlaufen, bei 40 % nicht mehr. Eine Form, die vom Zustand abhängt, oder ein Beispiel mit kleiner Welle ist nicht versucht. **Aussichtsreichster Weg, falls die Welle doch einmal nach Lean soll.**
+- **Mittelwertform mit einfachen Intervallen** (Lohner-Verfahren erster Ordnung) für den Startbereich. In den Anteilen selbst wachsen die Schranken in der Phase, in der die Infektion wieder ansteigt, schon ab einer Breite von rund 0,1 % über alles. Mit ln(I) statt I reicht es für eine Röhre von 0,05 % Dicke und rund 10.000 Stücke, auch das nicht überall. Erst Polynome vom Grad 4 bis 6 statt linearer Näherung gaben 2 bis 4 % Dicke mit 89 Stücken.
+- **Größerer Quader Q.** Mit ± 3 % in allen sechs Größen wären es Tausende Teile und rund eine halbe Stunde Rechnung, mit ± 10 % ist es so nicht machbar. Nicht versucht.
+- **Taylorordnung 30 bei 320 Bit** genügt in `orbit.py` nicht: Der Rest wird über einen Umlauf um viele Größenordnungen verstärkt, der Krawczyk-Test mit Radius 10⁻⁴⁰ schlägt fehl. Ordnung 44 und Radius 10⁻³³ gehen.
