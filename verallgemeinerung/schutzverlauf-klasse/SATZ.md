@@ -23,7 +23,7 @@ Zulässig ist λ̄ genau dann, wenn λ̄ ≤ c·P für ein c (setze λ(t) = 1_{�
 
 **Netz.** F_i = Σ_j λ̄_ij ∗ J_j, J_i = S_iF_i, S_i = 1 − P_i∗J_i, mit beliebigen λ̄_ij ≥ 0 (beschränkt, integrierbar, von beschränkter Variation), R_ij = ∫λ̄_ij irreduzibel, R0 = Spektralradius von (R_ij).
 
-**Lokal stabil** heißt wie in [P], Folgerung 2a: Liegt die ganze Vorgeschichte nahe am Gleichgewicht, bleibt der Verlauf nahe und läuft hinein. **Instabil** heißt hier nur: Die charakteristische Gleichung hat eine Nullstelle mit positivem Realteil. Dass dann auch ein nach 4.1(iii) in [F] erlaubter Start nicht einläuft, ist eine eigene Aussage. Bewiesen (von Hand) ist sie nur in [G] für die dortigen Beispiele.
+**Lokal stabil** heißt wie in [P], Folgerung 2a: Liegt die ganze Vorgeschichte nahe am Gleichgewicht, bleibt der Verlauf nahe und läuft hinein. **Instabil** heißt hier nur: Die charakteristische Gleichung hat eine Nullstelle mit positivem Realteil. Dass dann auch ein nach 4.1(iii) in [F] erlaubter Start nicht einläuft, ist eine eigene Aussage. Bewiesen (von Hand) ist sie nur in [G] für die dortigen Beispiele B, C und D, nicht für A.
 
 ## 2. Aussagen
 
@@ -176,7 +176,7 @@ Unabhängig davon rechnete [G] mit λ̄ ∝ e^{−t} und einer Genesung nach Exp
 z⁴ + (91/30) z³ + (131/10) z² + (311/10) z + 30 = 0 .
 ```
 
-Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zwei Vorzeichenwechsel, also genau zwei Nullstellen mit positivem Realteil. Das System ist eine gewöhnliche Differentialgleichung (drei Schutzstufen und F), also läuft fast kein Anfangszustand dieser Differentialgleichung ins Gleichgewicht. **Nicht gezeigt** ist das für die nach 4.1(iii) in [F] erlaubten Anfänge, die nur eine Kurve bilden. Das behandelt [G] für die dortigen Beispiele. Bei Form 2 sind alle Hurwitz-Determinanten Polynome in F*, ρ mit positiven Koeffizienten, also immer stabil, passend zu Satz 4. Ein verwandtes Beispiel (exponentielle Ansteckung, dann drei Stufen) steht in Lean (`lean/SIRS/ImmuneStages/ThreeStages.lean`).
+Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zwei Vorzeichenwechsel, also genau zwei Nullstellen mit positivem Realteil. Das System ist eine gewöhnliche Differentialgleichung (drei Schutzstufen und F), also läuft fast kein Anfangszustand dieser Differentialgleichung ins Gleichgewicht. **Nicht gezeigt** ist das für die nach 4.1(iii) in [F] erlaubten Anfänge, die nur eine Kurve bilden. Das behandelt [G] für die dortigen Beispiele B, C und D. Bei Form 2 sind alle Hurwitz-Determinanten Polynome in F*, ρ mit positiven Koeffizienten, also immer stabil, passend zu Satz 4. Ein verwandtes Beispiel (exponentielle Ansteckung, dann drei Stufen) steht in Lean (`lean/SIRS/ImmuneStages/ThreeStages.lean`).
 
 ## 9. Rechnungen
 
