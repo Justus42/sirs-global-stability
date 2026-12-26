@@ -1,0 +1,6 @@
+example 1 | contraction on |u-1| <= 0.002: 400 pieces, 0 failed , factor <= 0.987387
+  400 pieces: smallest tau 1.05e-06, largest crossing offset 2.62e-07, largest |t_k - t_(k+1)| 1.33e-07, smallest I3'/I3* 48.32
+  same crossing on every common face: True
+example 2 | contraction on |u-1| <= 0.002: 400 pieces, 0 failed , factor <= 0.994035
+  400 pieces: smallest tau 1.08e-06, largest crossing offset 2.70e-07, largest |t_k - t_(k+1)| 1.19e-07, smallest I3'/I3* 44.82
+  same crossing on every common face: True

@@ -1,0 +1,30 @@
+example 2, N = 60; float guess y(0) = [1.37939303 1.52084767 1.4833981  0.98247423 1.03203927], T = 0.240110432721, residual 1.1e-15
+residual before last correction 9.0e-58; |a_k| at k = 0, 20, N/2, N: ['1.0e+00', '1.2e-09', '2.3e-14', '1.6e-28']
+largest finite part (0.1566580018077437, 61) tail part [0.1657, 0.1682, 0.1634, 0.2547, 0.1754, 0.1704]
+Y = 1.638e-26, Z1 = 0.3200, Z2 = 3.539e+04   (16 s)
+PROVED: exactly one solution within r = 4.817e-26 of the trigonometric polynomial (norm: |omega|/32 + sum w_i ||a_i||_1)
+T    = [0.2401104327210707783393261 +/- 4.23e-26]
+y1(0) = [1.379393034884547492669620 +/- 5.99e-25]
+y2(0) = [1.520847666049618027381599 +/- 5.39e-25]
+y3(0) = [1.483398104504707469055473 +/- 5.20e-25]
+y4(0) = [0.982474230312435547660949 +/- 1.72e-25]
+y5(0) = [1.032039268420591475078942 +/- 3.82e-25]
+y6(0) = [1.00000000000000000000000 +/- 1.55e-25]
+I3'/I3* at t = 0: [44.86974000 +/- 6.17e-10] (> 0, so the orbit is not constant)
+variational equation: 256 steps, one-step error (inf norm) <= 1.32e-25
+K = 9.257e+00, error of the monodromy matrix <= 2.89e-21
+check V f = f: 3.9521782263214535e-19
+multipliers (float): [ 9.52604171e-01-1.04083409e-17j -1.49920481e-12-4.38234861e-09j
+ -1.49920481e-12+4.38234861e-09j -2.52621829e-12+7.96947407e-29j
+ -2.51688020e-03-1.70472827e-02j -2.51688020e-03+1.70472827e-02j]
+   Gershgorin disc: |centre| = 0.9526041707, radius <= 2.22e-04
+   Gershgorin disc: |centre| = 0.0172320786, radius <= 3.35e-03
+   Gershgorin disc: |centre| = 0.0172320786, radius <= 1.57e-04
+   Gershgorin disc: |centre| = 0.0000000044, radius <= 4.33e-05
+   Gershgorin disc: |centre| = 0.0000000044, radius <= 7.46e-07
+   Gershgorin disc: |centre| = 0.0000000000, radius <= 4.56e-04
+PROVED: all nontrivial multipliers have modulus <= 0.95282629
+PROVED: a real multiplier lies within 1e-10 of 0.9526041707
+I3 on the orbit within [0.030308 %, 0.567203 %]
+   values taken at grid points (error < 1e-20): 0.03033 % and 0.56637 %
+S_i, I_i > 0 on the orbit: True ; S_i + I_i < 1: True
