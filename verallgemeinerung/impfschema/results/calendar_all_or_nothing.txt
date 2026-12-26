@@ -1,0 +1,14 @@
+Booster dates that infection does not move (exact calendar, period 1), ALL-OR-NOTHING protection with survival curve P.
+Limit kernel k(c) = D(c) int_0^{1-c} s, D + F P*D = P (difference in the chance of being susceptible c later between a
+susceptible and a freshly protected person), s = share susceptible at time a after the date (SATZ.md, section 5).
+Random search with local ascent for zeros of khat in Re z >= 0. P: mixture of up to three Gamma laws (cv >= 0.05) and a
+share that is never protected; force of infection F between 0.003 and 30 per period.
+runs 48, about 5800 cases; best cases with Re z > 0 on the grid n = 2000: 0
+  n=500 -1.1378 37.38  n=2000 -1.1392 37.39 | F = 30, P at 9 points [0.98 0.98 0.   0.   0.   0.   0.   0.   0.  ]
+  n=500 -1.1383 37.85  n=2000 -1.1400 37.85 | F = 30, P at 9 points [0.95 0.95 0.   0.   0.   0.   0.   0.   0.  ]
+  n=500 -1.1391 36.64  n=2000 -1.1404 36.65 | F = 30, P at 9 points [1. 1. 0. 0. 0. 0. 0. 0. 0.]
+  n=500 -1.1457 16.69  n=2000 -1.1458 16.69 | F = 30, P at 9 points [0.18 0.18 0.18 0.13 0.   0.   0.   0.   0.  ]
+  n=500 -1.1506 25.33  n=2000 -1.1512 25.33 | F = 30, P at 9 points [0.4  0.4  0.22 0.   0.   0.   0.   0.   0.  ]
+  n=500 -1.1619 32.18  n=2000 -1.1630 32.18 | F = 30, P at 9 points [0.72 0.72 0.   0.   0.   0.   0.   0.   0.  ]
+  n=500 -1.1659 23.51  n=2000 -1.1664 23.51 | F = 30, P at 9 points [0.33 0.33 0.31 0.   0.   0.   0.   0.   0.  ]
+  n=500 -1.1880 19.96  n=2000 -1.1883 19.96 | F = 30, P at 9 points [0.24 0.23 0.23 0.   0.   0.   0.   0.   0.  ]

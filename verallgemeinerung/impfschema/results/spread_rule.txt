@@ -1,0 +1,29 @@
+How wide must the spread of the booster interval be? Test of the rule of thumb in SATZ.md, section 3:
+stable if |chi(Omega)| < (F + m + w0) / (Omega Q_M), chi = characteristic function of the spread, own period 2 pi / Omega.
+For each biology and 24 infection levels (doses): the largest spread that still gives a growing mode, scanned downwards.
+sd: Gamma, entry = standard deviation / own period. window: uniform, entry = window width / own period.
+Each entry: largest unstable value over all levels, value of the rule there, doses per person-year there.
+T=   365 days R0=2 cx=0.5  sd: 0.24 (rule 0.20, doses/yr 0.24)   window: 0.70 (rule 0.65, doses/yr 0.24)
+T=   365 days R0=2 cx=1    sd: 0.12 (rule 0.06, doses/yr 0.50)   window: 0.40 (rule 0.25, doses/yr 0.47)
+T=   365 days R0=3 cx=0.5  sd: 0.20 (rule 0.16, doses/yr 0.55)   window: 0.65 (rule 0.55, doses/yr 0.55)
+T=   365 days R0=3 cx=1    sd: 0.08 (rule 0.00, doses/yr 0.88)   window: 0.30 (rule 0.00, doses/yr 0.83)
+T=   365 days R0=5 cx=0.5  sd: 0.16 (rule 0.00, doses/yr 0.82)   window: 0.50 (rule 0.00, doses/yr 0.82)
+T=   365 days R0=5 cx=1    sd: 0.04 (rule 0.00, doses/yr 1.52)   window: 0.15 (rule 0.00, doses/yr 1.52)
+T=   730 days R0=2 cx=0.5  sd: 0.30 (rule 0.26, doses/yr 0.15)   window: 1.60 (rule 0.75, doses/yr 0.14)
+T=   730 days R0=2 cx=1    sd: 0.16 (rule 0.12, doses/yr 0.27)   window: 0.50 (rule 0.40, doses/yr 0.27)
+T=   730 days R0=3 cx=0.5  sd: 0.24 (rule 0.20, doses/yr 0.22)   window: 0.70 (rule 0.60, doses/yr 0.33)
+T=   730 days R0=3 cx=1    sd: 0.12 (rule 0.04, doses/yr 0.48)   window: 0.45 (rule 0.20, doses/yr 0.46)
+T=   730 days R0=5 cx=0.5  sd: 0.16 (rule 0.08, doses/yr 0.45)   window: 0.60 (rule 0.30, doses/yr 0.44)
+T=   730 days R0=5 cx=1    sd: 0.08 (rule 0.00, doses/yr 0.85)   window: 0.30 (rule 0.00, doses/yr 0.81)
+T=  1825 days R0=2 cx=0.5  sd: 0.34 (rule 0.28, doses/yr 0.08)   window: 1.75 (rule 1.65, doses/yr 0.08)
+T=  1825 days R0=2 cx=1    sd: 0.22 (rule 0.22, doses/yr 0.08)   window: 0.70 (rule 0.65, doses/yr 0.08)
+T=  1825 days R0=3 cx=0.5  sd: 0.28 (rule 0.24, doses/yr 0.12)   window: 0.80 (rule 0.75, doses/yr 0.12)
+T=  1825 days R0=3 cx=1    sd: 0.18 (rule 0.16, doses/yr 0.17)   window: 0.60 (rule 0.55, doses/yr 0.17)
+T=  1825 days R0=5 cx=0.5  sd: 0.22 (rule 0.18, doses/yr 0.17)   window: 0.65 (rule 0.60, doses/yr 0.17)
+T=  1825 days R0=5 cx=1    sd: 0.12 (rule 0.00, doses/yr 0.38)   window: 0.45 (rule 0.25, doses/yr 0.28)
+T=  3650 days R0=2 cx=0.5  sd: 0.34 (rule 0.32, doses/yr 0.04)   window: 1.80 (rule 1.70, doses/yr 0.04)
+T=  3650 days R0=2 cx=1    sd: 0.24 (rule 0.22, doses/yr 0.05)   window: 0.75 (rule 0.75, doses/yr 0.05)
+T=  3650 days R0=3 cx=0.5  sd: 0.30 (rule 0.28, doses/yr 0.06)   window: 1.60 (rule 1.60, doses/yr 0.05)
+T=  3650 days R0=3 cx=1    sd: 0.22 (rule 0.22, doses/yr 0.08)   window: 0.70 (rule 0.70, doses/yr 0.08)
+T=  3650 days R0=5 cx=0.5  sd: 0.24 (rule 0.22, doses/yr 0.08)   window: 0.75 (rule 0.70, doses/yr 0.08)
+T=  3650 days R0=5 cx=1    sd: 0.16 (rule 0.12, doses/yr 0.17)   window: 0.50 (rule 0.45, doses/yr 0.17)

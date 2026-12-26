@@ -1,0 +1,19 @@
+Example with realistic durations, checked by an independent time simulation (simulate.cpp, no linearisation).
+7 days infectious, R0 = 3. Gradual loss: 80 % protection right after a booster or an infection, the rest is lost at a
+random clock time with mean 2 years, cv 0.45 (read as average susceptibility of everybody). Boosters every 2 years on average.
+clock: the interval is counted from the last infection or booster, spread cv. calendar: dates every 2 years exactly,
+not moved by infection. growth: linear growth rate per year; fit: growth of the first small peaks in the simulation.
+This is a calculation in a simple model. No recommendation for real vaccination programmes.
+Usage: gradual_waves.py path_to_simulate
+clock cv 0.1   equilibrium 0.2284 %, doses/yr 0.4286, growing modes 2, growth +0.232, period 1.95 yr | simulation: fit +0.231, years 200-300: min 0.00013 max 1.955 mean 0.3017 %, doses/yr 0.4053
+clock cv 0.2   equilibrium 0.3362 %, doses/yr 0.4000, growing modes 2, growth +0.168, period 1.90 yr | simulation: fit +0.167, years 200-300: min 0.01051 max 1.502 mean 0.3622 %, doses/yr 0.3941
+clock cv 0.3   equilibrium 0.4367 %, doses/yr 0.3799, growing modes 2, growth +0.079, period 1.84 yr | simulation: fit +0.080, years 200-300: min 0.06286 max 1.335 mean 0.4423 %, doses/yr 0.3786
+clock cv 0.5   equilibrium 0.5711 %, doses/yr 0.3772, growing modes 0, growth -0.032, period 1.73 yr | simulation: fit -0.030, years 200-300: min 0.57120 max 0.571 mean 0.5712 %, doses/yr 0.3769
+clock cv 1.0   equilibrium 0.7275 %, doses/yr 0.4964, growing modes 0, growth -0.123, period 1.60 yr | simulation: fit -0.122, years 200-300: min 0.72716 max 0.727 mean 0.7272 %, doses/yr 0.4960
+no boosters    equilibrium 1.4008 %, doses/yr 0.0000, growing modes 0, growth -0.409, period 1.24 yr | simulation: fit -0.408, years 200-300: min 1.40001 max 1.400 mean 1.4000 %, doses/yr 0.0000
+calendar exact equilibrium 0.0983 %, doses/yr 0.4995; simulation with a kick of 30 % at year 100:
+   years   0- 20: min 0.09242 max 0.14745 %
+   years  80-100: min 0.09852 max 0.09852 %
+   years 100-110: min 0.09553 max 0.12807 %
+   years 120-140: min 0.09852 max 0.09852 %
+   years 180-200: min 0.09852 max 0.09852 %
