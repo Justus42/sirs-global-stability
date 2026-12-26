@@ -1,0 +1,30 @@
+example 1, N = 60; float guess y(0) = [1.40678104 1.56183485 1.5211578  0.97932685 1.03376368], T = 0.242160742021, residual 6.7e-16
+residual before last correction 5.9e-58; |a_k| at k = 0, 20, N/2, N: ['1.0e+00', '3.9e-09', '1.4e-13', '5.7e-27']
+largest finite part (0.1758690362933477, -61) tail part [0.1722, 0.1763, 0.1758, 0.1756, 0.1751, 0.1754]
+Y = 6.528e-25, Z1 = 0.3516, Z2 = 3.458e+04   (20 s)
+PROVED: exactly one solution within r = 2.014e-24 of the trigonometric polynomial (norm: |omega|/32 + sum w_i ||a_i||_1)
+T    = [0.242160742021614472940739 +/- 8.65e-25]
+y1(0) = [1.4067810395011116759063 +/- 2.98e-23]
+y2(0) = [1.56183484546444652471308 +/- 8.46e-24]
+y3(0) = [1.5211577962110818150810 +/- 5.03e-23]
+y4(0) = [0.9793268529283213293728 +/- 1.08e-23]
+y5(0) = [1.03376368452908465221361 +/- 9.38e-24]
+y6(0) = [1.00000000000000000000000 +/- 6.45e-24]
+I3'/I3* at t = 0: [48.37260223 +/- 4.47e-9] (> 0, so the orbit is not constant)
+variational equation: 256 steps, one-step error (inf norm) <= 5.88e-24
+K = 1.003e+01, error of the monodromy matrix <= 1.51e-19
+check V f = f: 2.2353549583370226e-17
+multipliers (float): [ 9.45350836e-01+1.04083409e-17j -1.15257363e-12-2.96430046e-09j
+ -1.15257363e-12+2.96430046e-09j -2.26486193e-12-1.10813007e-28j
+ -2.44936640e-03-1.64898576e-02j -2.44936640e-03+1.64898576e-02j]
+   Gershgorin disc: |centre| = 0.9453508360, radius <= 2.47e-04
+   Gershgorin disc: |centre| = 0.0166707768, radius <= 3.01e-03
+   Gershgorin disc: |centre| = 0.0166707768, radius <= 1.47e-04
+   Gershgorin disc: |centre| = 0.0000000030, radius <= 4.06e-05
+   Gershgorin disc: |centre| = 0.0000000030, radius <= 2.68e-06
+   Gershgorin disc: |centre| = 0.0000000000, radius <= 4.67e-04
+PROVED: all nontrivial multipliers have modulus <= 0.94559820
+PROVED: a real multiplier lies within 1e-10 of 0.9453508360
+I3 on the orbit within [0.025848 %, 0.600951 %]
+   values taken at grid points (error < 1e-20): 0.02586 % and 0.59996 %
+S_i, I_i > 0 on the orbit: True ; S_i + I_i < 1: True

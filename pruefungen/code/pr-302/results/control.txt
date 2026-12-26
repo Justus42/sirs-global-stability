@@ -1,0 +1,5 @@
+example 1, N = 40; float guess y(0) = [1.40678104 1.56183485 1.5211578  0.97932685 1.03376368], T = 0.242160742021, residual 6.7e-16
+residual before last correction 5.8e-58; |a_k| at k = 0, 20, N/2, N: ['1.0e+00', '3.9e-09', '3.9e-09', '4.8e-18']
+largest finite part (7.837553899475203, -1) tail part [0.256, 0.2621, 0.2612, 0.261, 0.2603, 0.2608]
+Y = 8.108e-04, Z1 = 8.0935, Z2 = 3.458e+04   (5 s)
+control: Z1 >= 1, nothing proved, as it should be
