@@ -1,0 +1,7 @@
+N= 8 zeta <= 1e+02 periods, s=0.1: smallest Psi 0.0983
+N=12 zeta <= 1e+02 periods, s=0.1: smallest Psi 0.0956
+N= 8 zeta <= 1e+04 periods, s=0.1: smallest Psi 0.0655
+N= 8 zeta <= 1e+06 periods, s=0.1: smallest Psi 0.0434
+N=12 zeta <= 1e+04 periods, s=0.1: smallest Psi 0.0625
+N= 8 zeta <= 1e+08 periods, s=0.1: smallest Psi 0.0314
+N= 8 zeta <= 1e+11 periods, s=0.03: smallest Psi 0.0574

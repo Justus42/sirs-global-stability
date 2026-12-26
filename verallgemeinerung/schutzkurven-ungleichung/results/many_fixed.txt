@@ -1,0 +1,9 @@
+gamma:1      smallest ratio with 16, 32, 64 cells per E zeta: 0.7087 0.5491 0.4479
+gamma:1.25   smallest ratio with 16, 32, 64 cells per E zeta: 0.6696 0.5235 0.4352
+gamma:1.5    smallest ratio with 16, 32, 64 cells per E zeta: 0.6399 0.5044 0.4334
+gamma:2      smallest ratio with 16, 32, 64 cells per E zeta: 0.5982 0.4782 0.4043
+gamma:6      smallest ratio with 16, 32, 64 cells per E zeta: -14233.0095 -14482.3645 -14544.9994
+mix          smallest ratio with 16, 32, 64 cells per E zeta: 0.7122 0.5663 0.4497
+sirs:1.5     smallest ratio with 16, 32, 64 cells per E zeta: 0.6006 0.4797 0.4017
+sirs:5       smallest ratio with 16, 32, 64 cells per E zeta: 0.6332 0.5002 0.4153
+triangle     smallest ratio with 16, 32, 64 cells per E zeta: 0.6240 0.4957 0.4126

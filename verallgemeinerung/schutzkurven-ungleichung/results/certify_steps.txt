@@ -1,0 +1,4 @@
+A=10 w=3/10 s=1/10  Psi <= 0.280313  certified negative: False
+A=60 w=9/25 s=9/100  Psi <= -0.011586  certified negative: True
+A=100 w=1/3 s=1/25  Psi <= -0.070283  certified negative: True
+A=1000 w=1/5 s=1/500  Psi <= -0.548022  certified negative: True

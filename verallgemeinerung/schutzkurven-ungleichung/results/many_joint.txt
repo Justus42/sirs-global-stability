@@ -1,0 +1,8 @@
+joint n=12 K=36 star free slack=0.05: 8 of 8 negative, smallest [-33329.3816 -33107.8248 -30605.849  -30604.9198]
+joint n=12 K=48 star peak slack=0.0: 0 of 8 negative, smallest [0.7062 0.7133 0.7265 0.7615]
+joint n=16 K=32 long free slack=0.0: 0 of 8 negative, smallest [0.4453 0.6246 0.6737 0.7609]
+joint n=16 K=32 long peak slack=0.0: 0 of 8 negative, smallest [0.4801 0.4885 0.5152 0.6231]
+joint n=16 K=32 star free slack=0.0: 0 of 8 negative, smallest [0.5653 0.5744 0.5777 0.6485]
+joint n=16 K=32 star peak slack=0.05: 8 of 8 negative, smallest [-22040.4799 -17913.6894 -16771.3349 -15838.4148]
+joint n=16 K=32 star peak slack=0.0: 0 of 8 negative, smallest [0.6973 0.7    0.7276 0.7343]
+joint n=24 K=48 star peak slack=0.0: 0 of 4 negative, smallest [0.6326 0.6818 0.7139 0.7468]
