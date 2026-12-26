@@ -1,0 +1,45 @@
+Recalculation of the counterexample to conjecture (b) that the reviewer of pull request 319 found.
+
+Only the parameters are taken from the review (pruefungen/pr-319.md, section 3); the reviewer's programs were not used.
+Susceptibility 1/5 up to clock time 1, 1/4 up to 21/10, then 1. Force of infection F = 10. Boosters at random, rate 1/10.
+
+The formulas here do not use the function Z of SATZ.md. Because the susceptibility is a step function and boosters come at a
+constant rate r, the model is a small system with delays. x_i = number of people whose clock is in step i (length h_i,
+susceptibility s_i, last step unbounded), y = infected, B = people whose clock starts:
+  B = gamma y + r sum x_i,                        y' = (beta sum s_i x_i - gamma) y,
+  x_i' = J_(i-1) - J_i - (r + s_i beta y) x_i,    J_0 = B,
+  J_i(t) = J_(i-1)(t - h_i) exp(-r h_i - s_i beta int_(t-h_i)^t y),   J_last = 0.
+Part 1: zero of the linearised system in the limit of short infection, enclosed with interval arithmetic (python-flint).
+Part 2: the same linearisation at finite infectious periods (floating point).
+Part 3: the nonlinear system itself in time (counterexample.cpp), started very near the equilibrium (disturbance 1e-10).
+Part 4: ramps instead of jumps, to see how steep the loss has to be.
+Part 5: exactly fixed dates that infection does not move, same susceptibility (floating point).
+
+Part 1. R0 in the limit of short infection: 4.854486
+  zeros with largest real part, 0.3 < Im z < 60: 0.0158973+6.1255629i, -0.0107788+12.2111842i, -0.0378417+56.7427284i, -0.0773198+18.2870664i
+  winding number of the limit function on the circle of radius 1/200 around 0.0158973+6.1255629i, interval arithmetic: 1
+  smallest real part on that circle: 0.0109, so the enclosed zero has Re z > 0
+
+Part 2 and 3. infectious period D | R0 | zero near that of part 1 | two fastest growing zeros | nonlinear system
+  (The fast growing zeros with larger Im z come from the jumps of the susceptibility and need not survive smoothing.)
+  0.00333  | 4.8878 | +0.1035+5.023i | +0.1035+5.023i  -0.7763+8.342i | +0.1035, angular frequency 5.024 (step 0.0001)
+  0.001    | 4.8645 | +0.2459+5.817i | +0.2926+10.928i  +0.2459+5.817i | +0.2925, angular frequency 10.929 (step 5e-05)
+  0.000333 | 4.8578 | +0.1052+6.046i | +0.6996+17.426i  +0.3588+11.965i | +0.6996, angular frequency 17.425 (step 2e-05)
+  0.0001   | 4.8555 | +0.0430+6.104i | +0.9108+35.463i  +0.7078+30.216i | +0.9118, angular frequency 35.471 (step 1e-05)
+  1e-05    | 4.8546 | +0.0186+6.124i | +1.5749+105.653i  +1.5180+110.813i | 
+  1e-07    | 4.8545 | +0.0159+6.126i | +1.9819+1042.923i  +1.8060+1121.559i | 
+
+Part 4. width of the two rises | zero followed from the jump case (limit of short infection)
+  0.01 | +0.01577+6.1258i
+  0.05 | +0.01276+6.1302i
+  0.10 | +0.00387+6.1437i
+  0.15 | -0.01019+6.1652i
+  0.20 | -0.02904+6.1943i
+  0.30 | -0.08013+6.2733i
+  0.40 | -0.14812+6.3781i
+
+Part 5. dates exactly every M | zero, 100, 200, 400 grid steps per time unit
+   4 | -0.0247+6.1291i   -0.0240+6.1287i   -0.0239+6.1286i
+   6 | -0.0014+6.1275i   -0.0008+6.1271i   -0.0006+6.1270i
+   8 | +0.0075+6.1265i   +0.0081+6.1262i   +0.0083+6.1261i
+  12 | +0.0151+6.1257i   +0.0157+6.1253i   +0.0158+6.1252i

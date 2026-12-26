@@ -33,7 +33,8 @@ Der Begleittext [Asymptotic Analysis of Optimal Vaccination Policies](https://do
 
 | Arbeit | Modell | Bewiesen | Nur gerechnet | Leseart |
 |---|---|---|---|---|
-| [Foutel-Rodier, Charpentier, Guérin 2024](https://doi.org/10.1007/s00285-024-02171-z), arXiv 2306.13633 | Uhr seit letzter Infektion oder Impfung, beliebiger Schutzverlauf, auch Geschützte geimpft. **Unser Modell** | Schwelle, genau ein Gleichgewicht darüber, gleichmäßige Abstände am besten für die Schwelle | Stabilität. Die Autoren halten einen Beweis für außer Reichweite | [T] |
+| [Foutel-Rodier, Charpentier, Guérin 2024](https://doi.org/10.1007/s00285-024-02171-z), arXiv 2306.13633 | Uhr seit letzter Infektion oder Impfung, beliebiger Schutzverlauf, auch Geschützte geimpft. **Unser Modell** | Schwelle, gleichmäßige Abstände am besten für die Schwelle. Genau ein Gleichgewicht darüber nur für feste (nicht zufällige) oder stufenförmige Schutzkurven (Prop. 4), das deckt unsere beiden Fassungen ab. Sonst nur numerisch | Stabilität. Die Autoren halten einen Beweis für außer Reichweite | [T] |
+| [Forien, Pang, Pardoux, Zotsa-Ngoufack](https://arxiv.org/abs/2210.04667), arXiv 2210.04667 (vom Prüfer gefunden) | Schutz und Ansteckung zufällige Funktionen der Zeit seit Infektion, allmählicher Verlust, **ohne Impfung** | Schwelle. Läuft die Lösung oberhalb der Schwelle überhaupt gegen einen Grenzwert, dann ist es das eindeutige Gleichgewicht | Conjecture 4.1: Oberhalb der Schwelle läuft jede Lösung gegen das Gleichgewicht. **Hinweis [E], nicht geprüft:** Unsere Beispiele ohne Impfung mit R0 über 46 (`results/clock_gradual.txt`) sprechen dagegen. Ob sie alle Voraussetzungen dort erfüllen, ist offen | [T] |
 | [Elgart 2021](https://arxiv.org/abs/2109.05605) | viele Immunstufen, Impfung | stabil bei genügend langsamem Schutzverlust | Vermutung: stabil für alle Stufenzahlen. **Falsch [E]**, `verallgemeinerung/impfschema/SATZ.md`, Abschnitt 9 | [T] |
 | [Kovacevic, Stilianakis, Veliov 2026](https://doi.org/10.1007/s11538-026-01686-4), arXiv 2511.05688 | Uhr seit Infektion und Uhr seit Impfung | kein Stabilitätssatz gefunden | Schwingungen | [T] |
 | [Hou, Tian 2025](https://arxiv.org/abs/2512.02788) | nur Empfängliche geimpft, Schutz auf Zeit | Stabilität und Hopf-Verzweigung | Beispiele | [A] |
@@ -56,4 +57,5 @@ Am Rand gesehen, andere Frage, [A]: [Gavish, Katriel 2026](https://doi.org/10.10
 - **Vom Sicherheitsfilter gestoppt, nicht umformuliert:** eine Websuche (26.12., etwa 8:20 Uhr) zur Frage, ob Impfung noch Geschützter das Gleichgewicht destabilisiert. Gerade zur Kernfrage kann also etwas fehlen.
 - Nicht durchsucht: MathSciNet, zbMATH, Google Scholar.
 - Nicht im Volltext: Carlsson u. a. 2020 (Verweis auf der Seite der Autorenschaft führt ins Leere), Hadeler und Müller (Impfung nach Alter, nur dem Namen nach).
+- Arino u. a. 2004 und Castillo-Chavez und Feng 1998 hat nur der Verfasser gelesen, der Prüfer kam nicht an die Volltexte.
 - Zuordnungen in der Tabelle mit [A] können falsch sein, vor allem die Spalte „Bewiesen“.

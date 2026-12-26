@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds results/. About 8 minutes on 4 cores. Needs g++, numpy, scipy, matplotlib, python-flint.
+# Rebuilds results/. About 9 minutes on 4 cores. Needs g++, numpy, scipy, matplotlib, python-flint.
 set -e
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -17,3 +17,5 @@ python3 gradual_compare.py > results/gradual_compare.txt
 python3 gradual_waves.py "$SIM" > results/gradual_waves.txt
 python3 gradual_waves.py "$SIM" figure
 python3 age_schedule.py > results/age_schedule.txt
+g++ -O2 -o "$SIM"_ce counterexample.cpp
+python3 counterexample.py "$SIM"_ce > results/counterexample.txt
