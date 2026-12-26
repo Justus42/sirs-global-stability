@@ -1,7 +1,7 @@
 # Tudors Vermutung von 1985 in Lean
 
 26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Lean: `lean/SIRS/AgeGroups/`, Aussagen in `Statement.lean`.
-**Status: behauptet.** (a), (b), (c) und (c+) sind in Lean bewiesen, ohne `sorry`, nur mit den drei üblichen Axiomen. Die Prüfung des Beweises durch eine andere Sitzung steht aus. Die Aussagen hat vorab eine andere Sitzung gelesen (`pruefungen/tudor-lean-aussage/BERICHT.md`, Pull Request 315).
+**Status: geprüft** (`pruefungen/pr-317.md`, (c+) in `pruefungen/tudor-lean-cplus.md`, beide Prüfungen auf GitHub grün). (a), (b), (c) und (c+) sind in Lean bewiesen, ohne `sorry`, nur mit den drei üblichen Axiomen. Die Aussagen hat vorab eine andere Sitzung gelesen (`pruefungen/tudor-lean-aussage/BERICHT.md`, Pull Request 315).
 **Danach geändert:** `UniqueHalf` und `StableHalf` verlangen jetzt positive Raten und Kontakte (Befund 1 dort). (c+) steht unverändert wie gelesen, jetzt in `Miss.lean` neben seinem Beweis.
 
 | Teil | Satz in Lean | Datei |
