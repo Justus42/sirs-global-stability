@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ChallengeAgeSIRS",
+  "solution_module": "SolutionAgeSIRS",
+  "theorem_names": [
+    "AgeSIRS.exactly_one_equilibrium",
+    "AgeSIRS.every_start_settles",
+    "AgeSIRS.factor_two_is_sharp",
+    "AgeSIRS.unique_iff_factor_le_two",
+    "AgeSIRS.two_stable_levels",
+    "AgeSIRS.level_between",
+    "AgeSIRS.starts_near_the_levels"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

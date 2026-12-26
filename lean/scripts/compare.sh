@@ -93,3 +93,11 @@ if [ -n "${network:-}" ]; then
 else
   echo "NOT RUN: lake comparator on the third entry (see above)."
 fi
+if [ -n "${age:-}" ]; then
+  [ -z "${targets:-}${network:-}" ] || new_lake fourth
+  echo "== lake comparator: SolutionAgeSIRS.lean proves the statements in ChallengeAgeSIRS.lean"
+  compare comparator-age-sirs.json || fail "lake comparator rejects SolutionAgeSIRS.lean"
+  echo "COMPARISON OF THE FOURTH ENTRY PASSED"
+else
+  echo "NOT RUN: lake comparator on the fourth entry (see above)."
+fi

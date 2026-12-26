@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Comparator configuration: lean/comparator-age-sirs.json. The repository contains three further sets of such files, which do not belong to this entry.
+version: "v0.4"
+
+project:
+  name: "One or several endemic equilibria in an age-structured SIRS epidemic model with separable mixing"
+  description: |-
+    People catch an infection, recover, are immune for a while and can catch it again. How easily they are infected, how strongly they infect others, how fast they recover and how fast immunity is lost depend on age. Does the infection always settle at the same level, however it began? Okuwa, Inaba and Kuniya (2019) left open whether the equilibrium with infection is unique in such a model, even for separable mixing. El-Doma (2006) had called this an open problem in a broader model.
+
+    We prove in Lean 4, for the model of 2019 under its assumptions and with separable mixing (infection rate = susceptibility of one person times infectiousness of the other):
+
+    1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost, so that immunity lasts on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
+
+    2. The factor 2. For every factor above 2 there are rates with R0 > 1 and at least three equilibria with infection. What matters is how many mean durations of immunity fit into the maximal life span. The factor 2 is sharp if this number may be arbitrarily large. If it is bounded, the limit may be higher; this is not settled here.
+
+    3. Two stable levels. For one choice of rates (R0 about 14.5), two equilibria with infection are both stable, and from every start close enough to one of them the solution tends to it. A third equilibrium lies between them. So the level that is reached can depend on the start.
+
+    The rates in 2 and 3 are artificial. Nothing follows for real diseases or measures against them. In respiratory infections immunity usually lasts much longer than 1 allows.
+
+    Known before: existence for R0 > 1, no equilibrium with infection for R0 <= 1, and exactly one solution for every start (Okuwa et al.). Several equilibria were known in related models, and Hethcote (2000) remarked, without an example, that with age groups the equilibrium could be unstable for unusual contact rates. Khan and Zaman (2018) report a unique equilibrium with infection for an age-structured SIRS model. Of that paper and of Li and Gupur (2004) we know only the abstracts and cannot say how they relate to our results. We did not check proofs of others. Our limited searches until 26 December 2026 do not show whether the results above were known.
+
+    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has checked them, this text, or whether both agree.
+  authors:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+
+classification:
+  arxiv: [math.DS, math.AP, q-bio.PE]
+  msc2020: [92D30, 35Q92, 35B40]
+
+sources:
+  - title: "Mathematical analysis for an age-structured SIRS epidemic model"
+    authors: ["Kento Okuwa", "Hisashi Inaba", "Toshikazu Kuniya"]
+    id: "doi:10.3934/mbe.2019304"
+    type: paper
+    location: "Mathematical Biosciences and Engineering 16(5) (2019), 6071-6102"
+    relationship: adapts
+    note: "Source of the model, system (2.1), of the assumptions (section 2, Assumptions 3.3 and 3.8), of R0 and of the question (section 8: \"we have not yet known whether the endemic steady state is unique or not even in the separable mixing case\"). Existence of an equilibrium with infection for R0 > 1 and none for R0 <= 1 is Theorem 3.7 there, exactly one solution for every start is Proposition 2.2. Read in full."
+    author_endorsement: not-contacted
+  - title: "Analysis of an SIRS Age-Structured Epidemic Model with Vaccination and Vertical Transmission of Disease"
+    authors: ["Mohammed El-Doma"]
+    type: paper
+    location: "Applications and Applied Mathematics 1(1) (2006), Article 4, 36-61, https://digitalcommons.pvamu.edu/aam/vol1/iss1/4"
+    relationship: background
+    note: "A broader model, with vaccination and infection at birth. After a conversion of the maximal age, done by hand and not in Lean, it contains the model here for continuous rates. Uniqueness is called \"an open problem\" (p. 58), except for lifelong immunity, where it is proved (p. 53). Theorem 2 gives exactly one solution for every start. Read in full, proofs not recalculated."
+  - title: "The Mathematics of Infectious Diseases"
+    authors: ["Herbert W. Hethcote"]
+    id: "doi:10.1137/S0036144500371907"
+    type: paper
+    location: "SIAM Review 42(4) (2000), 599-653"
+    relationship: background
+    note: "Page 637, on a model with age groups: the equilibrium with infection \"could be unstable for unusual or asymmetric choices\" of the contact rates. No example and no proof is given there. Only the relevant pages were read."
+  - title: "Asymptotic Behavior of an Age-Structured SIRS Endemic Model"
+    authors: ["A. Khan", "G. Zaman"]
+    type: paper
+    location: "Applied and Computational Mathematics 17(2) (2018), 185-204, http://acmij.az/view.php?id=475&lang=en&menu=journal"
+    relationship: background
+    note: "Not read in full, only the abstract. It reports a unique equilibrium with infection whenever R0 > 1, locally stable \"under certain conditions\", for \"a new age-structured SIRS endemic model\" in which people become susceptible again \"after a fixed period of time\". We do not know the assumptions or whether age means the age of a person. If its model contained the one here, its uniqueness would contradict factor_two_is_sharp and two_stable_levels; if it applies to the rates here, exactly_one_equilibrium may overlap with it."
+  - title: "Global stability of an age-structured SIRS epidemic model with vaccination"
+    authors: ["Xue-Zhi Li", "Geni Gupur"]
+    id: "doi:10.3934/dcdsb.2004.4.643"
+    type: paper
+    location: "Discrete and Continuous Dynamical Systems - Series B 4(3) (2004), 643-652"
+    relationship: background
+    note: "Not read in full, only the abstract. According to it the state without infection is stable below the threshold, and an equilibrium with infection exists above it. The abstract mentions neither uniqueness nor stability of that equilibrium. According to El-Doma (2006, p. 39) the model is the one of that paper without infection at birth."
+  - title: "Multiple endemic states in age-structured SIR epidemic models"
+    authors: ["Andrea Franceschetti", "Andrea Pugliese", "Dimitri Breda"]
+    id: "doi:10.3934/mbe.2012.9.577"
+    type: paper
+    location: "Mathematical Biosciences and Engineering 9(3) (2012), 577-599"
+    relationship: background
+    note: "Lifelong immunity: several equilibria with infection for mixing that is not separable, uniqueness for separable mixing. Read."
+  - title: "Existence, multiplicity and stability of endemic states for an age-structured S-I epidemic model"
+    authors: ["Dimitri Breda", "D. Visetti"]
+    id: "doi:10.1016/j.mbs.2011.10.004"
+    type: paper
+    location: "Mathematical Biosciences 235 (2012), 19-31; arXiv:0806.3424"
+    relationship: background
+    note: "No recovery, deaths from the disease: two equilibria with infection for separable mixing. Read in parts, in the arXiv version. It also calls it well known (p. 25 there) that the equilibrium with infection is unique if the population size is fixed and mixing is of the separable kind. Taken literally this contradicts the examples here; we suppose that models without loss of immunity are meant. The two papers cited there for it were not read."
+  - title: "Is a reproduction number of one a threshold for Plasmodium falciparum malaria elimination?"
+    authors: ["Jamie T. Griffin"]
+    id: "doi:10.1186/s12936-016-1437-9"
+    type: paper
+    location: "Malaria Journal 15 (2016), 389"
+    relationship: background
+    note: "Two stable levels with infection in a malaria model with age and acquired immunity, found numerically for some parameters. Read."
+  - title: "Stability Change of the Endemic Equilibrium in Age-Structured Models for the Spread of S-I-R Type Infectious Diseases"
+    authors: ["Horst R. Thieme"]
+    id: "doi:10.1007/978-3-642-45692-3_10"
+    type: paper
+    location: "Lecture Notes in Biomathematics 92 (1991), 139-158"
+    relationship: background
+    note: "Lifelong immunity: the only equilibrium with infection can be unstable, also for separable mixing. Known to us only from the abstract."
+  - title: "Global stability in an age-structured SIRS malaria transmission model"
+    authors: ["Séraphin Djaoué", "Irépran Damakoa", "Antoine Perasso", "Quentin Richard"]
+    id: "doi:10.1016/j.nonrwa.2026.104716"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 94, 104716; arXiv:2603.15201"
+    relationship: background
+    note: "A related model with mosquitoes. It says that Okuwa, Inaba and Kuniya left uniqueness open. Read in parts, in the arXiv version. The statements here do not cover mosquitoes."
+
+status:
+  scope: >-
+    The seven theorems of ChallengeAgeSIRS.lean. exactly_one_equilibrium and every_start_settles need separable mixing and gamma <= 2 delta at almost every age.
+    factor_two_is_sharp gives rates for every factor c > 2; the maximal age omega and the birth, death and transmission rates may depend on c and delta. two_stable_levels, level_between and starts_near_the_levels are about one example.
+    Not included: whether a larger factor suffices if omega * delta is bounded; how large omega * delta has to be; the exact number of equilibria; the stability of the equilibria in factor_two_is_sharp and of the third one in the example;
+    the behaviour for R0 <= 1 over time; starts far from both levels; the speed of convergence; changed rates near the example; mixing that is not separable; deaths from the disease; seasons; chance; mosquitoes. The numbers behind the figure in EXPLAINER.md are computed, not proved.
+    The count of 0 below refers to the proofs, that is, to SolutionAgeSIRS.lean and the modules of the library SIRS that it imports. ChallengeAgeSIRS.lean contains seven deliberate gaps, one for each statement, as the format requires.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments and web search. The examples, the paper proofs, the Lean proofs, the literature search, the reviews of
+        statements and proofs, the figure and all texts of this entry were produced by the model. The idea of the example with several equilibria, with five age stages, came from the same model in a separate chat; the sessions simplified it and proved it.
+      cost:
+        wall_time: "25 and 26 December 2026, alongside other work in the same project. Computing time was not recorded."
+        spend_usd: "not recorded"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+  notes: >-
+    The main work was done by the AI model listed above. The human maintainer, a physician and not a mathematician, started the project,
+    decided on goals and decides on publication. No idea for a proof came from the maintainer.
+
+fidelity:
+  divergences: >-
+    Bounds on the rates and the product form of the infection rate are required at every age, in the source at almost every age. A population in demographic equilibrium with net reproduction 1 is part of the assumptions, as in the source.
+    The source works with classes of functions and mild solutions (its integral equation (2.17)). Here a solution has a value at every age, is absolutely continuous along every birth cohort, and satisfies the equations at almost every age along it.
+    That this is the same as (2.17) is not formalized. Starts need only be measurable, not continuous.
+    Two notions of equilibrium occur: IsEquilibrium exempts finitely many ages from the equations, IsEquilibriumAE a null set. Under the assumptions every equilibrium of the first kind is one of the second. Uniqueness is stated for the larger class, factor_two_is_sharp gives equilibria of the smaller one.
+    "Close" is measured at every age as a part of the population of that age. A start that differs strongly in a narrow band of ages is not close in this sense.
+    The condition gamma <= 2 delta compares rates. It becomes a comparison of mean durations, 1/delta at most 2/gamma, if deaths are left out and the rates of one age are kept.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all seven theorems as they stand in the library"
+    - "Antigravity (Google; the report does not name the model, the log of the project says Gemini, version unknown): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
+  notes: >-
+    No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions, except for Antigravity. All reports are in German.
+    THIS ENTRY ITSELF (ChallengeAgeSIRS.lean, SolutionAgeSIRS.lean, this file, EXPLAINER.md) HAS NOT BEEN REVIEWED YET. The reviews below are about the theorems in the library, from which the entry is derived.
+    Before the proofs, other sessions read the statements (pruefungen/altersstruktur-eindeutig-lean-aussage, -einpendeln-lean-aussage, -existenz-lean-aussage, -zwei-niveaus-lean-aussage, -grenze-2-lean-aussage). The initial version of the statement on convergence excluded usual starts and was corrected.
+    After the proofs, further sessions built them, checked the axioms, ran leanchecker on the new files, wrote the statements out in plain terms and derived them in Lean: pruefungen/pr-273.md (uniqueness and convergence), pr-289.md (two stable levels and the third equilibrium), pr-290.md (solutions for given starts),
+    pr-300.md (starts near the two levels), pr-316.md (the factor 2). No error was found in the statements or the proofs in Lean. In pr-316.md the older written proof was not checked. The proof of unique_iff_factor_le_two follows one that the reader of the statement had supplied; a third session reviewed it.
+    Antigravity, 25 December 2026 (pruefungen/gegenlesen-antigravity-alter.md): found small gaps in the written proof on the two levels, which were closed, and no error that affects a result; found that the statements of uniqueness and convergence agree with the source, of which it could read pages 1 to 19. It did not check proofs in Lean.
+    No model of another family has read the statements on the factor 2, on the two stable levels and on given starts in Lean, or the texts of this entry.
+
+alignment:
+  namespace: AgeSIRS
+  statements:
+    - source: "Okuwa, Inaba and Kuniya, Theorem 3.7 for separable mixing, and the question of uniqueness in section 8"
+      lean: AgeSIRS.exactly_one_equilibrium
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Existence for R0 > 1 and none for R0 <= 1 is Theorem 3.7, which needs neither separable mixing nor gamma <= 2 delta. Uniqueness is the addition, for gamma <= 2 delta. Library: SIRS.AgeStructure.unique_equilibrium."
+    - source: "Not in the source, except for exactly one solution for every start (Proposition 2.2)"
+      lean: AgeSIRS.every_start_settles
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Library: SIRS.AgeStructure.settling."
+    - source: "Not in the source. The factor 2 cannot be raised if omega * delta may be arbitrarily large"
+      lean: AgeSIRS.factor_two_is_sharp
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Answers the question in section 8 in the negative for general rates. For a bounded omega * delta nothing is stated. Library: SIRS.AgeStructure.sharp."
+    - source: "Not in the source. Both sides in one statement"
+      lean: AgeSIRS.unique_iff_factor_le_two
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Library: SIRS.AgeStructure.threshold."
+    - source: "Not in the source. An example with two stable equilibria with infection"
+      lean: AgeSIRS.two_stable_levels
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Artificial rates, maximal age 70, R0 between 14.5 and 14.6. Library: SIRS.AgeStructure.two_levels."
+    - source: "Not in the source. The third equilibrium in the same example"
+      lean: AgeSIRS.level_between
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Its stability is not stated. Library: SIRS.AgeStructure.middle_level."
+    - source: "Not in the source. Starts near the two levels in the same example"
+      lean: AgeSIRS.starts_near_the_levels
+      module: ChallengeAgeSIRS
+      status: proved
+      note: "Library: SIRS.AgeStructure.level_starts."
+
+acknowledgements: "Lean 4, Mathlib and their contributors."

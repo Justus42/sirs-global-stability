@@ -39,6 +39,7 @@ Lean and Mathlib are pinned to v4.37.1 (`lean-toolchain`, `lakefile.toml`, `lake
 | `comparator.json`, `formalization.yaml` | settings and metadata for Palomar |
 | `ChallengeSAIRS.lean`, `SolutionSAIRS.lean`, `comparator-sairs.json` | the same for Conjecture 15 of arXiv 2109.05122. This was meant as a second entry and was withdrawn on 24 December 2026. It is still built and audited, but `scripts/check.sh` no longer compares the statements with the proofs. Its texts and metadata are in [`../palomar-vermutung-15/`](../palomar-vermutung-15/EXPLAINER.md) |
 | `ChallengeNetworkSAIRS.lean`, `SolutionNetworkSAIRS.lean`, `comparator-network-sairs.json` | a separate entry: `widerFatalTheorem` and `widerExtinctionTheorem` of `SIRS/FatalNetwork/WiderMain.lean`, `unconditionalTheorem` of `SIRS/FatalNetwork/Main.lean` and `counterexample` of `SIRS/FatalNetwork/Counterexample/Final.lean`, with names close to those of arXiv 2202.02993. With one city it contains Conjecture 15. See [`../palomar-netzsatz/`](../palomar-netzsatz/CHECKLISTE.md) |
+| `ChallengeAgeSIRS.lean`, `SolutionAgeSIRS.lean`, `comparator-age-sirs.json` | draft of a separate entry, not submitted: seven theorems of `SIRS/AgeStructure/` (`unique_equilibrium`, `settling`, `sharp`, `threshold`, `two_levels`, `middle_level`, `level_starts`). See [`../palomar-altersstruktur/`](../palomar-altersstruktur/CHECKLISTE.md) |
 | `SIRS/TwoCity/ClassicalConvergence.lean` | two cities: convergence under the conditions of `Classical.lean` |
 | `controls/Controls/` | deliberately inadmissible proofs that the check must reject after building them |
 | `controls/scan/` | texts that must be rejected before anything is built |
@@ -60,9 +61,9 @@ A plain-language account is in [`../palomar/EXPLAINER.md`](../palomar/EXPLAINER.
 - Every Lean file has a module header: `module`, then only `public import …` lines, then `@[expose] public section`,
   with at most one comment `/-! … -/` in between. `SIRS.lean` has no section.
 - The words `public`, `expose`, `meta` and `import` may not occur elsewhere, not even in comments.
-- `Challenge.lean`, `ChallengeSAIRS.lean` and `ChallengeNetworkSAIRS.lean` may only import Mathlib. They are the only files with gaps, each as the
+- `Challenge.lean`, `ChallengeSAIRS.lean`, `ChallengeNetworkSAIRS.lean` and `ChallengeAgeSIRS.lean` may only import Mathlib. They are the only files with gaps, each as the
   whole proof of a theorem that is listed in the `comparator*.json` of the same entry. Nothing may import them.
-- `scripts/check.sh compare` checks that `Solution.lean` and `SolutionNetworkSAIRS.lean` prove exactly these statements, with the Lean kernel and two
+- `scripts/check.sh compare` checks that `Solution.lean`, `SolutionNetworkSAIRS.lean` and `SolutionAgeSIRS.lean` prove exactly these statements, with the Lean kernel and two
   independent ones. It needs `bwrap` and a checkout in which nothing was built. Each entry gets its own fresh `.lake`:
   between two comparisons the script deletes that folder and downloads Mathlib's files again.
 

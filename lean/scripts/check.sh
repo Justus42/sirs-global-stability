@@ -3,7 +3,8 @@
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
 #                     Solution.lean prove the statements in Challenge.lean? The same for the third
-#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, but not for the
+#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, and the fourth,
+#                     SolutionAgeSIRS.lean and ChallengeAgeSIRS.lean, but not for the
 #                     second, SolutionSAIRS.lean and ChallengeSAIRS.lean, which was withdrawn. Needs
 #                     `bwrap`, and a machine on which no proof file was built before. Between two
 #                     entries it deletes lean/.lake and downloads Mathlib's files again
@@ -71,12 +72,23 @@ else
   echo "NOT RUN: $text"
   [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the third entry was not checked::$text"
 fi
+age=()
+if [ -e ChallengeAgeSIRS.lean ]; then
+  modules+=(SolutionAgeSIRS)
+  names=$(python3 -I scripts/source_check.py --targets . comparator-age-sirs.json)
+  mapfile -t age <<<"$names"
+  echo "Compared theorems, fourth entry: ${age[*]}"
+else
+  text="lean/ has no ChallengeAgeSIRS.lean, so the fourth entry was not checked"
+  echo "NOT RUN: $text"
+  [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the fourth entry was not checked::$text"
+fi
 echo "Modules: ${modules[*]}"
 
 if [ "$mode" = build ] || [ "$mode" = all ]; then
   echo "== build"
   lake build SIRS Controls ${targets:+Challenge Solution} ${sairs:+ChallengeSAIRS SolutionSAIRS} \
-    ${network:+ChallengeNetworkSAIRS SolutionNetworkSAIRS}
+    ${network:+ChallengeNetworkSAIRS SolutionNetworkSAIRS} ${age:+ChallengeAgeSIRS SolutionAgeSIRS}
   [ "$mode" = all ] || exit 0
   [ -z "${targets:-}" ] || echo "NOT RUN: lake comparator, this takes a separate call: check.sh compare"
 fi
@@ -99,7 +111,7 @@ if [ "$mode" = compare ]; then
 fi
 
 # The compiled files may only hold our own modules. A forged `Mathlib/Extra.olean` would be trusted.
-own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}${network:+|(Challenge|Solution)NetworkSAIRS\\.[a-z.]+\$}"
+own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}${network:+|(Challenge|Solution)NetworkSAIRS\\.[a-z.]+\$}${age:+|(Challenge|Solution)AgeSIRS\\.[a-z.]+\$}"
 alien=$(find .lake/build/lib/lean -mindepth 1 | { grep -vE "^\.lake/build/lib/lean/($own)" || true; })
 [ -z "$alien" ] || fail "unexpected compiled files: $alien"
 
@@ -272,6 +284,36 @@ broken_network 'without other settings' comparator-network-sairs.json 's/"Soluti
 small_network; rm "$tmp/t/SolutionNetworkSAIRS.lean"
 expect_rejection 'ChallengeNetworkSAIRS.lean, comparator-network-sairs.json: only complete with' source_check "$tmp/t"
 
+echo "== the same controls for the fourth entry"
+small_age() {
+  small
+  local statement='theorem AgeSIRS.main : 1 + 1 = 2 := by'
+  sed "s/^theorem.*/$statement/" "$tmp/t/Challenge.lean" > "$tmp/t/ChallengeAgeSIRS.lean"
+  sed "s/^theorem.*/$statement/" "$tmp/t/Solution.lean" > "$tmp/t/SolutionAgeSIRS.lean"
+  sed 's/"Challenge"/"ChallengeAgeSIRS"/; s/"Solution"/"SolutionAgeSIRS"/; s/SIRS\.main/AgeSIRS.main/' \
+    "$tmp/t/comparator.json" > "$tmp/t/comparator-age-sirs.json"
+}
+# broken_age <text that must appear> <file> <sed script that breaks the file>
+broken_age() {
+  small_age
+  cp "$tmp/t/$2" "$tmp/before"
+  sed -i "$3" "$tmp/t/$2"
+  if cmp -s "$tmp/before" "$tmp/t/$2"; then fail "control changes nothing: $2: $3"; fi
+  expect_rejection "$1" small_check "$2: $3"
+}
+small_age; source_check "$tmp/t" || fail "the small project with the fourth entry is rejected"
+broken_age 'not an admissible import' ChallengeAgeSIRS.lean '3a public import SIRS.Model'
+broken_age 'not an admissible import' SolutionAgeSIRS.lean '3a public import ChallengeAgeSIRS'
+broken_age 'not an admissible import' SolutionAgeSIRS.lean '3a public import Solution'
+broken_age 'not an admissible import' SIRS/Model.lean '3a public import ChallengeAgeSIRS'
+broken_age 'needs the module header' ChallengeAgeSIRS.lean '1,2d; s/^public import/import/; /^@/d'
+broken_age 'SolutionAgeSIRS.lean:8: `sorry`: gap in a proof' SolutionAgeSIRS.lean 's/^  rfl/  sorry/'
+broken_age 'ChallengeAgeSIRS.lean:9: `sorry`: gap in a proof' ChallengeAgeSIRS.lean '$a def AgeSIRS.gap : Nat := sorry'
+broken_age 'without other settings' comparator-age-sirs.json 's/"propext"/"propext", "sorryAx"/'
+broken_age 'without other settings' comparator-age-sirs.json 's/"SolutionAgeSIRS"/"Solution"/'
+small_age; rm "$tmp/t/SolutionAgeSIRS.lean"
+expect_rejection 'ChallengeAgeSIRS.lean, comparator-age-sirs.json: only complete with' source_check "$tmp/t"
+
 echo "== axiom and import audit"
 audit "${modules[@]}"
 if [ -n "${targets:-}" ]; then
@@ -285,6 +327,10 @@ fi
 if [ -n "${network:-}" ]; then
   echo "== statements in ChallengeNetworkSAIRS.lean: gaps only in the compared theorems"
   audit --challenge ChallengeNetworkSAIRS "${network[@]}"
+fi
+if [ -n "${age:-}" ]; then
+  echo "== statements in ChallengeAgeSIRS.lean: gaps only in the compared theorems"
+  audit --challenge ChallengeAgeSIRS "${age[@]}"
 fi
 
 echo "== kernel replay"
