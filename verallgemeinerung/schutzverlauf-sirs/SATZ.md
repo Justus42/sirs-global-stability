@@ -1,6 +1,6 @@
 # (∗) gilt für das gewöhnliche SIRS und für Gammaverteilungen mit Form 1 bis 2
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von niemandem gelesen. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
 
 Ganz-oder-gar-nicht, ζ > 0 die Zeit von der Ansteckung bis zur Rückkehr der Empfänglichkeit (die ansteckende Zeit zählt mit), P(t) = P(ζ > t), T = Eζ < ∞, S = 1 − P∗J, J = SF. ⟨·⟩ ist der Mittelwert unter einem invarianten Maß auf den Grenzverläufen, zum Beispiel über eine Periode. Dort sind J, S ≥ c0 > 0, beschränkt und gleichgradig stetig ([Q] 4).
 
@@ -17,7 +17,7 @@ Anders gesagt: (1/f̂ − 1)/z ist eine Bernstein-Funktion mit dem Wert T bei 0.
 | | Aussage | Status |
 |---|---|---|
 | **Satz 1** | Unter (C) gilt (∗): ⟨J/S⟩·exp⟨ln S⟩ ≥ ⟨J⟩, mit Gleichheit nur, wenn S und J konstant sind | behauptet |
-| **Folgerung 2** | Erfüllt in einem Netz jede Stadt (C) oder die Voraussetzung von [Q] Satz 1, dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jeden Start mit Infektion alles ins Gleichgewicht. Für solche ζ ist (b) ⇒ (a) in Vermutung A also bewiesen | behauptet |
+| **Folgerung 2** | Erfüllt in einem Netz jede Stadt (C) oder die Voraussetzung von [Q] Satz 1, dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jeden Start mit Infektion (S(0) > 0 in jeder Stadt, F(0) nicht überall 0) alles ins Gleichgewicht. Am Anfang dürfen auch schon Genesene und noch Geschützte da sein. Genau daran scheitert (b) ⇒ (a) für andere ζ (`../schutzverlauf-ungleichung/`). Für ζ aus (C) ist (b) ⇒ (a) in Vermutung A also von Hand gezeigt | behauptet |
 | **Beispiele** | (C) gilt für 1. **ζ = I + D mit I ~ Exp(c), D ~ Exp(d) unabhängig, alle c, d > 0 (gewöhnliches SIRS)**, 2. Gammaverteilungen mit Form 1 ≤ k ≤ 2, 3. ζ = I + D mit I ~ Exp(c) und D aus zwei Exponentialzeiten gemischt, falls E I lang genug ist (Abschnitt 5) | behauptet |
 
 (C) enthält Re P̂ ≥ 0: P̂ = 1/(z + 1/ψ) mit der rechten Seite ψ aus (1), und Re ψ(iω) ≥ T > 0. Aus (C) folgt Var ζ ≤ T² (ψ'(0) ≥ 0, falls das zweite Moment endlich ist). [Q] Satz 1 verlangt umgekehrt ein nie steigendes Risiko, dort ist Var ζ ≥ T². Die Klassen berühren sich nur bei der Exponentialverteilung.
@@ -106,7 +106,7 @@ Mit T·r = 1 − X, Lemma 1 (x = X < 1) und S − X = T·r − Z:
 Der letzte Schritt ist Lemma 2, denn m(r) = Q(1−Tr) fällt nicht. Also ⟨ln S⟩ ≥ ln ρ = ln(⟨J⟩/⟨F⟩), das ist (∗).
 *Gleichheit:* Dann gilt in (2) fast überall Gleichheit, also X = S = ρ. S und r sind konstant, und aus S' = 0 folgt J = r. ∎
 
-(Für beliebiges beschränktes periodisches J ≥ 0 mit S ≥ c0 > 0 folgt (∗) ohne den Zusatz zur Gleichheit, indem man J durch J + η ersetzt, η → 0.)
+(Für beliebiges beschränktes periodisches J ≥ 0 mit S ≥ c0 > 0 folgt (∗) ohne den Zusatz zur Gleichheit, indem man J durch J + η ersetzt, η → 0. Ist J unstetig, konvergiert die Glättung in Lemma 2 nur fast überall statt gleichmäßig. Weil alles beschränkt bleibt, genügt das für die Mittelwerte. S ist dann nur Lipschitz-stetig, und S' = −J + r gilt fast überall. Folgerung 2 braucht diesen Zusatz nicht.)
 
 **Folgerung 2.** (∗) heißt ln⟨J_i⟩ − ⟨ln J_i⟩ ≤ ln⟨F_i⟩ − ⟨ln F_i⟩, mit Gleichheit nur bei konstantem S_i, und dann ist auch J_i konstant. Das ist die einzige Stelle, an der [Q] Abschnitt 5 die Schutzkurve benutzt, für eine Stadt und für das Netz. Der letzte Schritt dort braucht nur Re P̂_i ≥ 0 ([Q] Satz 4). In einem Netz darf jede Stadt ihr eigenes P_i haben. ∎
 
