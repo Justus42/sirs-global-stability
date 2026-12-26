@@ -1,0 +1,4 @@
+polymod {'dur': 20.55, 'imm': 65.297, 'R0': 15.19, 'nu': 0.764} unstable 0 growth -0.1488 | swing (max-min)/mean at 100 y 1.6e-04, at 200 y 4.2e-11
+polymod {'dur': 28.886, 'imm': 28.23, 'R0': 15.458, 'nu': 4.595} unstable 0 growth -0.2000 | swing (max-min)/mean at 100 y 2.3e-06, at 200 y 1.7e-14
+polymod {'dur': 24.477, 'imm': 31.111, 'R0': 5.128, 'nu': 1.492} unstable 0 growth -0.0313 | swing (max-min)/mean at 100 y 9.3e-01, at 200 y 4.2e-02
+Japan {'dur': 27.298, 'imm': 39.267, 'R0': 10.64, 'nu': 2.313} unstable 0 growth -0.1671 | swing (max-min)/mean at 100 y 1.9e-06, at 200 y 6.3e-13

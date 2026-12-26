@@ -1,0 +1,1 @@
+pertussis-boost United-Kingdom 1 growth rate -0.11141 frequency 2.5387 unstable 0 True {'dur': 22.4152, 'imm': 62.9464, 'R0': 2.5173, 'nu': 48.3267}

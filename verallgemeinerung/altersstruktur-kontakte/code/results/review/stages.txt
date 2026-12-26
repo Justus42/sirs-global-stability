@@ -1,0 +1,8 @@
+DE physical width 1, 15.5 d, 152 y, 1 infectious and 1 immune stages R0 2.2 growth -0.0284 frequency 0.904 unstable 0 True ok 1 cond 6e+00
+DE physical width 1, 15.5 d, 152 y, 4 infectious and 1 immune stages R0 2.2 growth -0.0165 frequency 1.044 unstable 0 True ok 1 cond 3e+06
+DE physical width 1, 15.5 d, 152 y, 1 infectious and 2 immune stages R0 2.2 growth -0.0241 frequency 0.867 unstable 0 True ok 1 cond 3e+01
+DE physical width 1, 15.5 d, 152 y, 4 infectious and 2 immune stages R0 2.2 growth -0.0088 frequency 1.005 unstable 0 True ok 1 cond 2e+09
+DE physical width 2, 15.5 d, 152 y, 1 infectious and 1 immune stages R0 2.2 growth -0.0127 frequency 0.875 unstable 0 True ok 1 cond 5e+00
+DE physical width 2, 15.5 d, 152 y, 4 infectious and 1 immune stages R0 2.2 growth -0.0044 frequency 1.016 unstable 0 True ok 1 cond 3e+06
+DE physical width 2, 15.5 d, 152 y, 1 infectious and 2 immune stages R0 2.2 growth -0.0072 frequency 0.841 unstable 0 True ok 1 cond 8e+01
+DE physical width 2, 15.5 d, 152 y, 4 infectious and 2 immune stages R0 2.2 growth 0.0012 frequency 0.978 unstable 2 True ok 1 cond 2e+09

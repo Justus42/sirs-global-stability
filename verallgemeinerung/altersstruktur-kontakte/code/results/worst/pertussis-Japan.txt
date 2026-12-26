@@ -1,0 +1,1 @@
+pertussis Japan 1 growth rate -0.03778 frequency 1.1590 unstable 0 True {'lat': 8.8386, 'dur': 18.6181, 'imm': 188.9111, 'R0': 1.9852, 'eta': 0.531}

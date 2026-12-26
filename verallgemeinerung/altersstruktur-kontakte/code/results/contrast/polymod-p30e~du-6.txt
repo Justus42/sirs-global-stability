@@ -1,0 +1,16 @@
+polymod p30e~du F=6 as found, R0 1.45 growth 0.0494 frequency 0.654 unstable 2 True
+polymod p30e~du F=6 R0 1.2 growth 0.0258 frequency 0.485 unstable 2 True
+polymod p30e~du F=6 R0 1.5 growth 0.0492 frequency 0.678 unstable 2 True
+polymod p30e~du F=6 R0 2 growth 0.0115 frequency 0.860 unstable 2 True
+polymod p30e~du F=6 R0 3 growth -0.0562 frequency 1.152 unstable 0 True
+polymod p30e~du F=6 R0 4 growth -0.0761 frequency 1.360 unstable 0 True
+polymod p30e~du F=6 R0 6 growth -0.1105 frequency 1.689 unstable 0 True
+polymod p30e~du F=6 R0 8 growth -0.1439 frequency 1.961 unstable 0 True
+polymod p30e~du F=6 R0 12 growth -0.2146 frequency 2.429 unstable 0 True
+polymod p30e~du F=6 R0 16 growth -0.2775 frequency 2.819 unstable 0 True
+polymod p30e~du F=6 steps blurred over 3 years growth 0.0432 frequency 0.649 unstable 2 True
+polymod p30e~du F=6 steps blurred over 5 years growth 0.0307 frequency 0.646 unstable 2 True
+polymod p30e~du F=6 steps blurred over 7 years growth 0.0185 frequency 0.644 unstable 2 True
+polymod p30e~du F=6 susceptibility only growth -0.0500 frequency nan unstable 0 True
+polymod p30e~du F=6 infectiousness only growth -0.0333 frequency 0.739 unstable 0 True
+polymod p30e~du F=6 participants redrawn: unstable in 20 of 20

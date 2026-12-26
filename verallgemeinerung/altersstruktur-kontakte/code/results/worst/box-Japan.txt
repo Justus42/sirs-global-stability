@@ -1,0 +1,1 @@
+box Japan 1 growth rate -0.00431 frequency 0.5117 unstable 0 True {'dur': 3.8424, 'imm': 199.0616, 'R0': 1.0501}

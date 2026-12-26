@@ -1,0 +1,1 @@
+pertussis-boost polymod 1 growth rate 0.01082 frequency 1.6519 unstable 2 True {'dur': 19.6471, 'imm': 17.0112, 'R0': 4.3933, 'nu': 4.8592}

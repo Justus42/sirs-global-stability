@@ -1,0 +1,3 @@
+eigenvalue growth rate 0.0108 frequency 1.6519 unstable 2 True
+simulated dt=1/100: growth 0.0112 frequency 1.6445 shift 5e-03 swing 3e-04
+simulated dt=1/200: growth 0.0109 frequency 1.6498 shift 1e-03 swing 3e-04

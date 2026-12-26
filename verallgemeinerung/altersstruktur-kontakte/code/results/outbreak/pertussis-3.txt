@@ -1,0 +1,4 @@
+polymod {'lat': 6.065, 'dur': 28.889, 'imm': 138.35, 'R0': 2.127, 'eta': 1.0} unstable 0 growth -0.0344 | swing (max-min)/mean at 100 y 1.5e+00, at 200 y 4.5e-02
+polymod {'lat': 7.395, 'dur': 27.723, 'imm': 27.883, 'R0': 18.195, 'eta': 1.0} unstable 0 growth -0.2896 | swing (max-min)/mean at 100 y 3.9e-09, at 200 y 3.9e-16
+Ireland {'lat': 7.62, 'dur': 17.456, 'imm': 43.777, 'R0': 11.697, 'eta': 1.0} unstable 0 growth -0.2510 | swing (max-min)/mean at 100 y 2.2e-07, at 200 y 1.3e-15
+physical {'lat': 6.895, 'dur': 15.573, 'imm': 36.322, 'R0': 2.057, 'eta': 1.0} unstable 0 growth -0.0390 | swing (max-min)/mean at 100 y 1.4e+00, at 200 y 2.7e-02

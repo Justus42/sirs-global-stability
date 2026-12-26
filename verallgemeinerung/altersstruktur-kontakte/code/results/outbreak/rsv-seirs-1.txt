@@ -1,0 +1,4 @@
+polymod {'lat': 4.12, 'dur': 11.587, 'imm': 0.536, 'R0': 1.959, 's': 0.637, 'i': 0.782} unstable 0 growth -1.6772 | swing (max-min)/mean at 100 y 6.1e-16, at 200 y 6.1e-16
+polymod {'lat': 3.28, 'dur': 7.649, 'imm': 0.474, 'R0': 1.64, 's': 0.617, 'i': 0.74} unstable 0 growth -1.6331 | swing (max-min)/mean at 100 y 7.8e-16, at 200 y 5.2e-16
+Australia {'lat': 5.552, 'dur': 10.258, 'imm': 0.491, 'R0': 2.042, 's': 0.742, 'i': 0.788} unstable 0 growth -1.8714 | swing (max-min)/mean at 100 y 4.6e-16, at 200 y 6.2e-16
+physical {'lat': 4.22, 'dur': 8.002, 'imm': 0.415, 'R0': 2.261, 's': 0.604, 'i': 0.711} unstable 0 growth -2.4888 | swing (max-min)/mean at 100 y 1.1e-15, at 200 y 7.7e-16

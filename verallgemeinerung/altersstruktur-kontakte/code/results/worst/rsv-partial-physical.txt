@@ -1,0 +1,1 @@
+rsv-partial physical 1 growth rate -0.29368 frequency 3.6833 unstable 0 True {'dur': 9.1762, 'R0': 9.8147, 'm': 12.2119, 's1': 0.734, 's2': 0.5616, 's3': 0.3931, 'r2': 0.5638, 'r3': 0.4169}

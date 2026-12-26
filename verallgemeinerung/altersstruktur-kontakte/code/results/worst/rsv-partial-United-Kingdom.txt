@@ -1,0 +1,1 @@
+rsv-partial United-Kingdom 1 growth rate -0.49718 frequency 1.6615 unstable 0 True {'dur': 12.3936, 'R0': 9.8418, 'm': 18.7936, 's1': 0.7321, 's2': 0.551, 's3': 0.2518, 'r2': 0.8089, 'r3': 0.7688}

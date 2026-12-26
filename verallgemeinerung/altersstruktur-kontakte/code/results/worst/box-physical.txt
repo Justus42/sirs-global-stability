@@ -1,0 +1,1 @@
+box physical 1 growth rate -0.00419 frequency 0.7794 unstable 0 True {'dur': 2.2197, 'imm': 198.7278, 'R0': 1.0563}

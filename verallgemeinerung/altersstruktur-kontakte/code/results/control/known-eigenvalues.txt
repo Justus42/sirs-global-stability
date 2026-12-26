@@ -1,0 +1,3 @@
+M10 eigenvalue (0.0597465738+1.6399789289j) | proved value (0.059746573803+1.6399789288j) | difference 8.3e-11 | unstable count (2, True)
+M5 eigenvalue (0.0505098685+2.1400828112j) | proved value (0.050509868539+2.140082811188j) | difference 2.9e-12 | unstable count (2, True)
+M2 eigenvalue (0.250087248+3.2421268188j) | proved value (0.25008724797+3.242126818821j) | difference 7.2e-13 | unstable count (2, True)

@@ -1,0 +1,1 @@
+rsv-seirs United-Kingdom 1 growth rate -0.95400 frequency 2.5997 unstable 0 True {'lat': 5.2545, 'dur': 9.5447, 'imm': 0.6299, 'R0': 1.2004, 's': 0.6674, 'i': 0.5853}

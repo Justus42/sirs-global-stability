@@ -1,0 +1,1 @@
+known example M10 eigenvalue 0.0597 1.6400i | simulated dt=1/200: 0.0597 1.6298i (shift 1e-02, swing 1e-03); dt=1/400: 0.0598 1.6371i (shift 3e-03, swing 1e-03)

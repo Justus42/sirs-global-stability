@@ -1,0 +1,1 @@
+pertussis polymod 1 growth rate -0.02406 frequency 1.6122 unstable 0 True {'lat': 8.3854, 'dur': 15.0908, 'imm': 177.9335, 'R0': 5.1198, 'eta': 0.5031}

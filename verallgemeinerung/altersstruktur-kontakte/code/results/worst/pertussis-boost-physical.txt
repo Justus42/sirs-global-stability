@@ -1,0 +1,1 @@
+pertussis-boost physical 1 growth rate 0.00214 frequency 1.3110 unstable 2 True {'dur': 21.2487, 'imm': 17.0762, 'R0': 2.5927, 'nu': 7.8504}

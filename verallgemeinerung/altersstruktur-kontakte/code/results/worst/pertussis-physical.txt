@@ -1,0 +1,1 @@
+pertussis physical 1 growth rate -0.01673 frequency 0.8761 unstable 0 True {'lat': 7.6068, 'dur': 21.0572, 'imm': 108.6456, 'R0': 1.9809, 'eta': 0.8808}
