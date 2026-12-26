@@ -1,0 +1,6 @@
+start at the equilibrium with strain 2 times 0.9: late max/min of strain 2 = 1
+start at the equilibrium with strain 2 times 0.7: late max/min of strain 2 = 1
+start at the equilibrium with strain 2 times 0.5: late max/min of strain 2 = 1.001
+start at the equilibrium with strain 2 times 0.3: late max/min of strain 2 = 1.002
+start at the equilibrium with strain 2 times 0.1: late max/min of strain 2 = 122.7
+start at the equilibrium with strain 2 times 0.01: late max/min of strain 2 = 123.6

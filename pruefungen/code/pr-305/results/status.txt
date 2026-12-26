@@ -1,0 +1,7 @@
+candidate equilibria per draw: (array([1]), array([400000])) smallest determinant 7.638580284963226e-08
+inside (W): 192545 draws x 6 states, smallest margin 4D1D2/(D1+D2)^2 - q = 2.97e-08; outside (W) the form fails for 40.4% of the last states
+exclusion, inside (W): runs 400, arrived 400, not yet arrived 0
+exclusion, outside (W): runs 400, arrived 400, not yet arrived 0
+exclusion, a protection = 0: runs 400, arrived 400, not yet arrived 0
+coexistence, outside (W): runs 400, arrived 400, not yet arrived 0
+outside (W), 17855 coexistence equilibria with extreme rates: smallest scaled Hurwitz determinant 0.00485, smallest A0/(p1 p2) 0.00288

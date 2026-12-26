@@ -1,0 +1,1 @@
+Radau, equilibrium with strain 2 at a tenth, time 0 to 12000: ok=True, deepest log Y1, Y2 on the way -6.8 -13.5, late range Y1 0.00111-0.002382, Y2 1.325e-06-0.0001265

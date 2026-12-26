@@ -1,0 +1,1 @@
+Radau, far start of the author, time 0 to 12000: ok=True, deepest log Y1, Y2 on the way -51.8 -832.3, late range Y1 0.001099-0.002392, Y2 9.24e-07-0.0001385
