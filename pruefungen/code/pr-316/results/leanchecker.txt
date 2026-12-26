@@ -1,0 +1,5 @@
+kernel accepts SIRS.AgeStructure.SharpStatement
+kernel accepts SIRS.AgeStructure.SharpCohort
+kernel accepts SIRS.AgeStructure.SharpBalance
+kernel accepts SIRS.AgeStructure.SharpRates
+kernel accepts SIRS.AgeStructure.SharpMain
