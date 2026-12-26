@@ -11,7 +11,7 @@ for R0 in (1.2, 2, 5):
 # B: infectivity R0 on [0,1), immunity ends at age zeta; 1+F(1-exp(-zeta z))/z=(1-exp(-z))/z, F=(R0-1)/zeta
 print("B: zeta, R0, root near 2 pi i/zeta, sign predicted by 1-cos(2 pi/zeta) > 0")
 for ze in (1.5, 3, 6):
-    for R0 in (2, 5, 50, 500):
+    for R0 in ((5, 50, 500) if ze == 1.5 else (2, 5, 50, 500)):
         F = mpf(R0-1)/ze; g = lambda z: z+F*(1-exp(-ze*z))-(1-exp(-z))
         print(ze, R0, mp.nstr(findroot(g, mpc(0, 2*pi/ze)*0.9), 8))
 # Krawczyk for A, theta=10, R0=2 on a square around the float root
@@ -42,3 +42,11 @@ def scar(j, kd, R0, tau=5):
             if abs(h(z)) < 1e-15 and z.imag > 1e-3 and abs(z.real) < 2 and (best is None or z.real > best.real): best = z
     return best
 for p in ((20, 2, 2.2), (8, 4.2, 2.2), (9, 4.2, 2.2), (20, 0.1, 2.2), (20, 3.795, 3.75)): print(*p, mp.nstr(scar(*p), 8))
+# D: critical R0 of Diekmann and Montijn 1982 (their time unit is zeta): infectivity constant on [0,1), zeta = 6
+from mpmath import sin, cos
+be = mpf(1)/6                                                          # kernel b = 6 on [0, 1/6]
+S_ = lambda y: (1-cos(be*y))/(be*y)                                    # integral of b(t) sin(y t)
+C_ = lambda y: sin(be*y)/(be*y)                                        # integral of b(t) cos(y t)
+R = lambda y: 1 + S_(y)*y/(1-cos(y))                                   # (3.4)
+y = findroot(lambda y: C_(y) + (1-R(y))*sin(y)/y - 1, 3.6)             # first equation of (3.1), in (pi, 2 pi)
+print("D: zeta 6: b_1 =", mp.nstr(2*S_(2*pi), 6), " critical R0 =", mp.nstr(R(y), 10), " frequency", mp.nstr(y/6, 8))

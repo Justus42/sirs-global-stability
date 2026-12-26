@@ -12,7 +12,6 @@ A: R0, theta, Re(z)*theta, prediction 4 pi^2/((R0-1) theta)
 5 1000 (0.009878084 + 6.2768148j) 0.0098696
 5 10000 (0.00098705196 + 6.2825561j) 0.00098696
 B: zeta, R0, root near 2 pi i/zeta, sign predicted by 1-cos(2 pi/zeta) > 0
-1.5 2 (-5.3900779e-114 + 5.5220948e-114j)
 1.5 5 (-0.14622418 + 3.2152467j)
 1.5 50 (0.024292281 + 4.0851828j)
 1.5 500 (0.0029443885 + 4.1786509j)
@@ -32,3 +31,4 @@ C: j, kd, R0, rightmost root found (positive real part = unstable)
 9 4.2 2.2 (0.0083793981 + 1.0396173j)
 20 0.1 2.2 None
 20 3.795 3.75 (-2.9696531e-5 + 1.1947215j)
+D: zeta 6: b_1 = 0.95493  critical R0 = 1.525371403  frequency 0.58895365

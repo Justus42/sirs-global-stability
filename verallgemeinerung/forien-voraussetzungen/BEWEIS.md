@@ -1,8 +1,8 @@
 # Voraussetzungen der Vermutung von Forien, Pang, Pardoux, Zotsa-Ngoufack: Beweise
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, von niemandem gegengelesen, kein Lean. Ergebnis und Literatur stehen in `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, von einer anderen Sitzung desselben KI-Modells gegengelesen (`../../pruefungen/pr-329.md`), von keinem Mathematiker. Ergebnis und Literatur stehen in `BERICHT.md`.
 
-Quelle: [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), TeX-Quelltext. Nummern nach dieser Fassung.
+Quelle: [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), TeX-Quelltext. Nummern nach dieser Fassung, in der Zeitschriftenfassung (Ann. Appl. Probab. 35(3), 2175–2216) sind Nummern und Voraussetzungen dieselben.
 
 ## 0. Bezeichnungen
 
@@ -22,7 +22,7 @@ Voraussetzungen der Arbeit: **2.1(ii)** sup{λ > 0} ≤ inf{γ > 0}, ebenso für
 
 *Beweis.* Nimm δ = 1/2. Fast sicher ist γ(t_δ) ≥ γ\*/2 > 0, also inf{γ > 0} ≤ t_δ, nach 2.1(ii) also λ(t) = 0 für t > t_δ. Damit ist λ̄(t) = 0 für t > t_δ. Wäre λ̄(t₀) > 0 für ein t₀, dann nach 4.4 λ̄(t₀ + t_δ + 1) ≥ h(t_δ + 1) λ̄(t₀) > 0, Widerspruch. ∎
 
-Betroffen sind Conjecture 4.1, Conjecture 4.2 und Theorem 4.2(ii). Theorem 4.1 und 4.2(i) brauchen 4.3 und 4.4 nicht.
+Betroffen sind Conjecture 4.1, Conjecture 4.2 und Theorem 4.2(ii). Conjecture 4.2 nennt 2.1 nicht noch einmal. Die Arbeit setzt es in Abschnitt 2 aber allgemein voraus, und ohne 2.1(ii) gelten nach Remark 3.2 andere Gleichungen. Theorem 4.1 und 4.2(i) brauchen 4.3 und 4.4 nicht.
 
 **Falls „positive“ bei h nur h ≥ 0 heißen soll:** Bei beschränkter Ansteckungsdauer erzwingt 4.4 dann h(s) = 0 für alle s > 0 (t nahe an sup{λ̄ > 0} einsetzen) und sagt nichts mehr. Die Vermutung ist dann nicht leer, aber falsch, und Theorem 4.2(ii) auch: λ = 2·1_[0,1), γ = 1_[6,∞), ξ gleichverteilt auf [0, 1], I(0) = 1. Dann ist λ̄₀(t) = 2(1−t)⁺ stetig, F(0) = 2, R0 = 2. Bis t = 5 ist niemand empfänglich, also n = 0 und F(t) = 0 für t ∈ [1, 5]. Damit ist F(t) = 0 für alle t ≥ 1. (Der Beweis in der Arbeit benutzt auch h(s₁+s₂) > 0.)
 
@@ -33,9 +33,9 @@ Betroffen sind Conjecture 4.1, Conjecture 4.2 und Theorem 4.2(ii). Theorem 4.1 u
 4.2 ist der Fall δ = 1/2. Für γ₀ folgt dasselbe, weil γ₀ = 1 oder γ₀(t) = γ(t+ξ).
 
 - **K1 (kleinste Änderung):** 4.3 durch 4.3′ ersetzen, sonst nichts.
-- **K2 (weiteste Fassung hier):** 4.3 durch 4.3′ ersetzen, die Bedingung mit h streichen, dafür S(0) > 0 verlangen. Das gilt zum Beispiel immer für I(0) < 1.
+- **K2 (weiter, erlaubt auch beschränkte Ansteckungsdauern):** 4.3 durch 4.3′ ersetzen, die Bedingung mit h streichen, dafür S(0) > 0 verlangen. Das gilt zum Beispiel immer für I(0) < 1.
 
-K1 ist nicht leer: λ = β·1_[0,η), γ = 1_[η+θ,∞), η exponentiell, θ ≥ 0 unabhängig mit E θ < ∞. Hier ist h(s) = e^(−s/Eη). Das ist das übliche SIRS-Modell, das 4.3 wörtlich ausschließt. Beschränkte Ansteckungsdauern schließt K1 wegen 4.4 aus, K2 erlaubt sie.
+K1 ist nicht leer: λ = β·1_[0,η), γ = 1_[η+θ,∞), η exponentiell, θ ≥ 0 unabhängig mit E θ < ∞. Hier ist h(s) = e^(−s/Eη). Das ist das übliche SIRS-Modell, das 4.3 wörtlich ausschließt. Beschränkte Ansteckungsdauern schließt K1 wegen 4.4 aus, K2 erlaubt sie. K1 ist kein Spezialfall von K2: I(0) = 1 ist nur in K1 erlaubt.
 
 Warum γ\* deterministisch bleibt: Ist γ\* zufällig, hängt S bei kleinem F davon ab, wer schon wie oft infiziert war. Ob die Infektion dann bleibt, ist hier nicht untersucht.
 
@@ -75,7 +75,7 @@ R0 ≤ λ\* E η < ∞.
 P(t_½ > t) + ∫₀^{t−L} P(t_½ > t−s) n(s) ds + ∫_{t−L}ᵗ n(s) ds ≤ φ(L) + S(t)(e^(λ*L) − 1),
 ```
 
-denn n(s) ≤ λ\*S(s) ≤ λ\* e^(λ\*(t−s)) S(t). Also S(t) ≥ (γ\*/2)(3/4 − S(t) e^(λ\*L)), und das löst man nach S(t) auf.
+denn n(s) ≤ λ\*S(s) ≤ λ\* e^(λ\*(t−s)) S(t). Also S(t) ≥ (γ\*/2)(3/4 − S(t) e^(λ\*L)), und das löst man nach S(t) auf. S(0) > 0 braucht dieser Schritt nur für t < L, entscheidend ist es in Schritt 2.
 
 **Schritt 2: F(t) > 0 für alle großen t.** Es ist F ≥ σ₀ λ̄ ∗ F, also F ≥ σ₀ᴺ λ̄^(∗N) ∗ F. λ̄ ist rechtsstetig und nicht null, also λ̄ ≥ a > 0 auf einem Intervall [b, b+d]. Dann ist λ̄^(∗N) > 0 auf (Nb, N(b+d)). Für N > b/d überlappen sich diese Intervalle zu aufeinanderfolgenden N und decken alles ab einer Zeit ab. F ist nahe 0 positiv, weil λ̄₀ stetig und F(0) > 0 ist.
 
@@ -117,13 +117,15 @@ Hier ist γ = 1_[ζ,∞) mit einer Zufallszeit ζ ≥ η, E ζ < ∞. Dann γ\* 
 
 Gleichmäßig auf beschränkten Mengen mit Re w ≥ 0 ist E e^(−εwη) = 1 − εwEη + o(ε) und 1 − p̂(εw) = εwm + o(ε). Mit w = 2πi + u wird daraus u = −ε(m w²/c + w Eη) + o(ε), also u = ε(4π²m/c − 2πi Eη) + o(ε) auf der Scheibe |u − εu₀| ≤ εr, u₀ = 4π²m/c − 2πi Eη, 0 < r < 4π²m/c. Diese Scheibe liegt in Re u > 0, die rechte Seite bildet sie für kleines ε stetig in sich ab. Brouwer gibt den Fixpunkt. ∎
 
-Mit exponentiellem η erfüllt das Modell K1, mit beschränktem η K2 (ξ stetig verteilt, I(0) < 1).
+Zum Beispiel erfüllt λ = β·1_[0,η) mit exponentiellem η K1. Für andere λ muss man 4.4 an λ̄ prüfen. K2 ist erfüllt, wenn λ̄ von beschränkter Variation, λ̄₀ stetig und I(0) < 1 ist. Stetig ist λ̄₀ etwa für λ = β·1_[0,η) und ξ = Uη mit unabhängigem, auf [0, 1] gleichverteiltem U.
+
+„Instabil“ heißt in Satz 4 und 5: (C) hat eine Nullstelle mit positivem Realteil. Den Schritt zum nichtlinearen Modell behandelt Abschnitt 6.
 
 **Satz 5 (großes R0, feste Schutzdauer ζ, η ≤ ζ, p fest).** Ist ∫ sin(2πkt/ζ) p(t) dt > 0 für ein k ≥ 1, dann hat (C) für alle genügend großen R0 eine Lösung mit positivem Realteil. Das gilt mit k = 1 immer, wenn die Ansteckung höchstens bis ζ/2 dauert, der Schutz danach also mindestens so lang ist wie Latenz und Ansteckung zusammen.
 
 *Beweis.* (C) heißt 1 − e^(−ζz) = (z/F\*)(p̂(z) − 1), F\* → ∞. Nahe z = iω, ω = 2πk/ζ, gibt der Satz über implizite Funktionen z = iω + (iω/(ζF\*))(p̂(iω) − 1) + O(F\*⁻²), mit Realteil (ω/(ζF\*)) ∫ sin(ωt)p(t)dt + O(F\*⁻²). ∎
 
-Das ist im Kern wohl das Ergebnis von Diekmann und Montijn 1982, siehe `BERICHT.md`. Keine Neuheit behauptet.
+**Satz 5 ist bekannt.** Diekmann und Montijn 1982 beweisen für dieses Modell mehr: Mit wachsendem R0 überqueren Nullstellen die imaginäre Achse nur von links nach rechts, und zwar genau ein Paar zu jedem n ≥ 1 mit ∫ sin(2πnt/ζ)p(t)dt > 0. Auch der Zusatz mit ζ/2 steht dort. Siehe `BERICHT.md`, Abschnitt 3.
 
 **Einzelfälle** (`instab.py`, `results/instab.txt`), Nullstellen mit Krawczyk-Test in Intervallrechnung, nur ein Programm:
 
@@ -137,5 +139,6 @@ Die zweite Zeile bestätigt die Rechnung von Justus (0,0668 + 0,7030i).
 ## 6. Was Instabilität hier zeigt und was nicht
 
 - **Conjecture 4.2** (genau eine beschränkte positive Lösung auf ganz ℝ) ist damit in der korrigierten Fassung falsch, *wenn* der Standardsatz über instabile Mannigfaltigkeiten für diese Gleichung gilt: Es gibt dann eine zweite Lösung, die für t → −∞ aus dem Gleichgewicht kommt. Für das erste Modell der Tabelle, eine Differentialgleichung mit fester Verzögerung, ist das Lehrbuchwissen. Hier nicht ausgeführt.
+- Für feste Schutzdauer ζ geht es ohne diesen Satz: Diekmann und Montijn 1982 leiten aus einem Satz von Gripenberg ab, dass unter milden Annahmen eine periodische Lösung abzweigt. Sie wäre nahe der Abzweigung eine zweite beschränkte positive Lösung auf ganz ℝ. Den Satz von Gripenberg habe ich nicht gelesen.
 - **Conjecture 4.1** ist damit noch nicht streng widerlegt. 4.1(iii) erlaubt nur besondere Anfänge (jeder ganz empfänglich oder gerade infiziert). Es fehlt der Nachweis, dass ein solcher Anfang nicht ins Gleichgewicht läuft. In `sim.py` blieb bei vier erlaubten Anfängen eine Welle. Den Nachweis bearbeitet ein anderer Auftrag.
 - Die Arbeit nennt beide Fassungen gleichwertig. Gezeigt wird dort nur 4.2 ⇒ 4.1. Die Umkehrung ist nicht begründet, denn 4.2 spricht über alle Lösungen auf ℝ, 4.1 nur über Lösungen mit erlaubtem Anfang.
