@@ -1,0 +1,4 @@
+'bounds_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lowLevelNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lowTransmissionFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lowTransmissionNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]

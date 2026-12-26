@@ -1,0 +1,26 @@
+numbers: F = 13.6294, K = 39.7009, K/gamma0 = 1.5228, 39/gamma0 = 1.4959, 365/39 = 9.36 days, 365/13 = 28.1 days
+no age dependence, long life: force = 13.63 at R0 = 8.34; R0 = 1.5 gives force 0.93
+infection of d days, protection 6 months: R0 at most 39/gamma with the fixed 39, K/gamma with gamma0 = gamma
+     14 days: 1.50   1.52
+     12 days: 1.28   1.55
+     10 days: 1.07   1.59
+   9.36 days: 1.00   1.60
+      7 days: 0.75   1.65
+    4.8 days: 0.51   1.70
+lemma, 5000 random profiles with force <= F: smallest Z/i = 5.22e-05 (must be > 0)
+  fixed rates, largest force    13.6 per year: smallest Z/i found 7.48e-07
+  fixed rates, largest force    25.0 per year: smallest Z/i found 1.35e-06
+  fixed rates, largest force    40.0 per year: smallest Z/i found 2.16e-06
+  fixed rates, largest force    60.0 per year: smallest Z/i found 3.23e-06
+  fixed rates, largest force    80.0 per year: smallest Z/i found 4.31e-06
+  fixed rates, largest force   120.0 per year: smallest Z/i found 6.46e-06
+  fixed rates, largest force   200.0 per year: smallest Z/i found -1.67e-03
+  fixed rates, largest force  1000.0 per year: smallest Z/i found -4.10e-03
+  free  rates, largest force    13.6 per year: smallest Z/i found 6.86e-07
+  free  rates, largest force    25.0 per year: smallest Z/i found 1.26e-06
+  free  rates, largest force    40.0 per year: smallest Z/i found 2.01e-06
+  free  rates, largest force    60.0 per year: smallest Z/i found 3.01e-06
+  free  rates, largest force    80.0 per year: smallest Z/i found -1.13e-03
+  free  rates, largest force   120.0 per year: smallest Z/i found -1.30e-02
+  free  rates, largest force   200.0 per year: smallest Z/i found -5.69e-02
+  free  rates, largest force  1000.0 per year: smallest Z/i found -1.12e-01
