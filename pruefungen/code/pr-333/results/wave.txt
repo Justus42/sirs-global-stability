@@ -1,0 +1,19 @@
+newton step 3.1e-05
+newton step 3.9e-09
+newton step 2.0e-16
+newton step 5.5e-31
+newton step 9.5e-47
+newton step 1.9e-47
+newton step 4.6e-47
+newton step 3.7e-47
+newton step 3.5e-47
+newton step 3.6e-47
+newton step 1.4e-47
+newton step 2.3e-47
+newton step 3.5e-47
+newton step 4.6e-47
+K=64  Y <= 3.40e-32  Z1 <= 0.1267 (tail 0.0953)  |A| <= 231.3  Z2 <= 3.44e+04
+PROVED: exactly one wave within r = 7.8e-32 of the approximation
+frequency [0.58871509547165842619 +/- 2.53e-21]   period [10.672709695248621099 +/- 1.42e-20]
+coefficient of cos(w t) in n: 0.11929417, not zero, so the wave is not constant
+S in [0.2179, 0.9585], F in [0.00187, 0.5976]

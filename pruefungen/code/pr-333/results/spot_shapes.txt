@@ -1,0 +1,11 @@
+linear                T= 5  zeros with Re z > 0:   R0=1.5: 0 (-0.000)  R0=2: 0 (-0.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+linear                T=20  zeros with Re z > 0:   R0=1.5: 0 (-0.000)  R0=2: 0 (-0.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+linear                T=50  zeros with Re z > 0:   R0=1.5: 0 (-0.001)  R0=2: 0 (-0.001)  R0=3: 0 (-0.001)  R0=5: 0 (-0.001)
+square                T= 5  zeros with Re z > 0:   R0=1.5: 0 (-0.000)  R0=2: 0 (-0.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+square                T=20  zeros with Re z > 0:   R0=1.5: 2 (2.000)  R0=2: 2 (2.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+square                T=50  zeros with Re z > 0:   R0=1.5: 2 (1.999)  R0=2: 0 (-0.001)  R0=3: 0 (-0.001)  R0=5: 0 (-0.001)
+exponential           T= 5  zeros with Re z > 0:   R0=1.5: 0 (-0.000)  R0=2: 0 (-0.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+exponential           T=20  zeros with Re z > 0:   R0=1.5: 0 (-0.000)  R0=2: 0 (-0.000)  R0=3: 0 (-0.000)  R0=5: 0 (-0.000)
+exponential           T=50  zeros with Re z > 0:   R0=1.5: 0 (-0.001)  R0=2: 0 (-0.001)  R0=3: 0 (-0.001)  R0=5: 0 (-0.000)
+s-shaped over [0,2T]  T=20  zeros with Re z > 0:   R0=2: 2 (2.000)
+loss at once, Gamma distributed time, R0=2: T=10 cv .22/.24: 2.0 -0.0   T=20 cv .36/.38: 2.0 -0.0
