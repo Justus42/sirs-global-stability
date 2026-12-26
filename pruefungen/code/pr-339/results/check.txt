@@ -1,0 +1,21 @@
+1. Proposition of the paper, protection D after infectious period fixed
+(2.10), t0 = 0, c = 1, D = 0.5 (expected var = D)          var(h)   0.5000  h(end)   0.5000  T/m-1   0.5000
+(2.10), t0 = 0, c = 1, D = 0.9 (expected var = D)          var(h)   0.9000  h(end)   0.9000  T/m-1   0.9000
+(2.10), t0 = 0, c = 1, D = 1.1 (expected var = D)          var(h)   1.1000  h(end)   1.1000  T/m-1   1.1000
+(2.11), c = 1, D = 0.5                                     var(h)   0.6667  h(end)   0.6667  T/m-1   0.6667
+(2.11), c = 1, D = 0.9                                     var(h)   0.9333  h(end)   0.9333  T/m-1   0.9333
+(2.11), c = 1, D = 1.1                                     var(h)   1.0667  h(end)   1.0667  T/m-1   1.0667
+2. Counterexamples of the repository, expected var >= 1
+A: infectious 1, then protected 5                          var(h)  13.2032  h(end)  10.9900  T/m-1  10.9900
+D: infectious Exp(1), then protected 10                    var(h)   9.9999  h(end)   9.9999  T/m-1   9.9999
+Example 7 with rho = 3 instead of 300 (grid)               var(h)   7.9993  h(end)   7.9993  T/m-1   7.9993
+3. P = exp(-t), infectiousness concentrated at d = 1: var must blow up
+half width 0.30                                            var(h)   1.9109  h(end)   0.0000  T/m-1   0.0000
+half width 0.10                                            var(h)  18.8547  h(end)   0.0005  T/m-1   0.0000
+half width 0.03                                            var(h)  71.2134  h(end)   0.0368  T/m-1   0.0000
+4. Protected for a shorter time than ill, yet unstable
+   I ~ Exp(1), then protected exactly 1/2, mean infectiousness ~ exp(-ct), infectious only while I lasts
+   c =   1, R0 = 2: 0 zeros with Re z > 0.001
+   c =  45, R0 = 2: 2 zeros with Re z > 0.001, e.g. (0.038268163 + 5.7299095j) (residual 1.3e-15)
+   c = 200, R0 = 3: 0 zeros with Re z > 0.001
+   c = 200, R0 = 6: 0 zeros with Re z > 0.001
