@@ -38,7 +38,8 @@ Der Begleittext [Asymptotic Analysis of Optimal Vaccination Policies](https://do
 | [Kovacevic, Stilianakis, Veliov 2026](https://doi.org/10.1007/s11538-026-01686-4), arXiv 2511.05688 | Uhr seit Infektion und Uhr seit Impfung | kein Stabilitätssatz gefunden | Schwingungen | [T] |
 | [Hou, Tian 2025](https://arxiv.org/abs/2512.02788) | nur Empfängliche geimpft, Schutz auf Zeit | Stabilität und Hopf-Verzweigung | Beispiele | [A] |
 | [Páez Chávez, Gökçe, Götz 2025](https://arxiv.org/abs/2501.17305) | periodische Impfkampagnen, nachlassende Wirkung | kein Satz gefunden | numerische Verzweigungsanalyse | [A] |
-| [Arino u. a. 2004](https://doi.org/10.3934/dcdsb.2004.4.479) | unvollkommener Impfstoff, beliebiger Schutzverlauf | nicht geklärt | nicht geklärt | [A], **Volltext wäre wichtig** |
+| [Arino, Cooke, van den Driessche, Velasco-Hernández 2004](https://doi.org/10.3934/dcdsb.2004.4.479) | SIS (keine Immunität nach Infektion), beliebiger Verlauf des Impfschutzes, **nur Empfängliche** und Neugeborene geimpft | Schwelle für das Verschwinden bei beliebigem Verlauf. Gleichgewicht mit Infektion: stabil bei exponentiellem Verlust (oberhalb der Schwelle global) und bei genau fester Schutzdauer, wenn der Impfstoff ganz schützt (Satz 5.1, lokal) | bei undichtem Impfstoff zwei Gleichgewichte unterhalb der Schwelle, feste Schutzdauer | [T], Sätze und Beweis von 5.1 |
+| [Castillo-Chavez, Feng 1998](https://doi.org/10.1016/S0025-5564%2898%2910016-0) | Tuberkulose nach Alter, **nur Empfängliche** geimpft, kein nachlassender Impfschutz | infektionsfreier Zustand global stabil unter R0 = 1, Gleichgewicht mit Infektion existiert über der Schwelle, optimal ist Impfung in einem oder zwei Altern. **Keine** Stabilität des Gleichgewichts mit Infektion | keine Wellen untersucht | [T] |
 | [Barbarossa, Röst](https://arxiv.org/abs/1501.03451), [Barbarossa, Polner, Röst](https://arxiv.org/abs/1606.03962), [Opoku-Sarkodie u. a.](https://arxiv.org/abs/2305.07947), [Scarabel u. a. 2025](https://doi.org/10.1007/s00285-025-02264-3) | Auffrischung durch Kontakt mit dem Erreger, nicht durch ein Schema | Stabilitätswechsel, Hopf-Verzweigung (je nach Arbeit) | Verzweigungsbilder | [A] |
 | [Carlsson u. a. 2020](https://doi.org/10.1016/j.jtbi.2020.110265) | Schutzverlust und Auffrischung nach Infektion und Impfung | nicht geklärt | nicht geklärt | [A] |
 
@@ -48,9 +49,11 @@ Alle [A]: [Heffernan, Keeling 2009](https://doi.org/10.1098/rspb.2009.0057), [La
 
 Am Rand gesehen, andere Frage, [A]: [Gavish, Katriel 2026](https://doi.org/10.1007/s11538-026-01741-0) (Jahreszeiten), [Zotsa Ngoufack 2026](https://arxiv.org/abs/2609.04601) und [Guérin, Zotsa Ngoufack 2025](https://arxiv.org/abs/2505.00601) (Zufallsmodelle mit Schutzverlust), [Kumar, Abbas 2020](https://arxiv.org/abs/2012.10068) (Alter).
 
+**Arino u. a. 2004 zeigt den Unterschied gut [E]:** Dort wird nur geimpft, wer empfänglich ist, und nach einer Infektion bleibt kein Schutz. Dann ist selbst eine genau feste Schutzdauer stabil. In unserem Modell werden auch Geschützte geimpft, und die Infektion hinterlässt Schutz. Der Satz überträgt sich also nicht und widerspricht unseren Beispielen nicht.
+
 ## 5. Lücken
 
 - **Vom Sicherheitsfilter gestoppt, nicht umformuliert:** eine Websuche (26.12., etwa 8:20 Uhr) zur Frage, ob Impfung noch Geschützter das Gleichgewicht destabilisiert. Gerade zur Kernfrage kann also etwas fehlen.
 - Nicht durchsucht: MathSciNet, zbMATH, Google Scholar.
-- Nicht im Volltext: Arino u. a. 2004, Castillo-Chavez und Feng 1998 (Alter und optimale Impfstrategie, nur im Suchauszug gesehen), Hadeler und Müller (Impfung nach Alter, nur dem Namen nach).
+- Nicht im Volltext: Carlsson u. a. 2020 (Verweis auf der Seite der Autorenschaft führt ins Leere), Hadeler und Müller (Impfung nach Alter, nur dem Namen nach).
 - Zuordnungen in der Tabelle mit [A] können falsch sein, vor allem die Spalte „Bewiesen“.
