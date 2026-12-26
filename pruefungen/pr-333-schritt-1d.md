@@ -43,3 +43,7 @@ p(t,−w) = −∫_t^{t+w+10} F u ds,        g(t,−w) = ∫_t^{t+w} S u ds .
 | Zahl der instabilen Nullstellen in D | genau 2, Windungszahl mit Ableitungsschranke (kleinster Betrag am Rand 0,069, Schranke je Schritt 0,0006, Gleitkomma). Auf der imaginären Achse keine: Dort müsste y² = 21/121 und sin(10y) = −y gelten, das passt nicht |
 | Formeln (4) und (5) für p und g | an einem Verlauf fern vom Gleichgewicht mit kleinen Störungen des nichtlinearen Modells verglichen, fünf Restdauern, Übereinstimmung auf mindestens vier Nachkommastellen |
 | Üblicher Start, ξ = 0, I(0) = 0,01, 0,5 und 1 | schwingt dauerhaft, `code/pr-329/results/sim.txt`, Modell A dort. Simulation, kein Beleg |
+
+## 5. Nachtrag: neuer Stand `0319657`
+
+26.12.2026, derselbe Leser. `BEWEIS.md` sha256 `288787fd…`, `BERICHT.md` sha256 `c3e66719…`. Den ganzen Unterschied zu `71f7781` gelesen, geändert ist nur Text. **Beide Befunde sind richtig eingearbeitet, kein neuer Befund.** Die Grenze bei D steht jetzt in `BERICHT.md`, in `BEWEIS.md`, Abschnitt 7, und in `versuche/`. Von mir aus kann Pull Request 333 an diesem Stand auf `main`. Für A, B, C und die Dauerwelle gilt weiter `pr-333.md`.
