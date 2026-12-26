@@ -1,0 +1,21 @@
+A. Beispiel 7: Zustand (V1,V2,V3,F), V-Kette mit Rate 1, S=1-V1-V2-V3, F'=rho*(R0*S*F-F)
+  Rest im Gleichgewicht [0, 0, 0, 0]
+  charakteristisches Polynom s**4 + 91*s**3/30 + 131*s**2/10 + 311*s/10 + 30
+  Wurzel (Intervall) [-1.52494098461 +/- 1.39e-12] + [0.782286425643 +/- 2.65e-13]j Re>0 sicher: False
+  Wurzel (Intervall) [-1.52494098461 +/- 1.39e-12] + [-0.782286425643 +/- 2.65e-13]j Re>0 sicher: False
+  Wurzel (Intervall) [0.00827431794195 +/- 2.67e-15] + [3.19577625368 +/- 1.53e-12]j Re>0 sicher: True
+  Wurzel (Intervall) [0.00827431794195 +/- 2.67e-15] + [-3.19577625368 +/- 1.53e-12]j Re>0 sicher: True
+B. Satz 5, Rueckrichtung: c = w*|Im P|/|Re P| und R0 bei Annaeherung an den Vorzeichenwechsel von Re P^ (zeigt: beliebig grosse c genuegen)
+  Form 2.2 w 9.0417 c 16339.8 R0 1.01092 Rest 0.0 Re Wurzel daneben 5.304e-5
+  Form 2.2 w 7.16381 c 62441.0 R0 1.00179 Rest 0.0 Re Wurzel daneben 0.0002394
+  Form 2.2 w 6.97602 c 559838.0 R0 1.00019 Rest 0.0 Re Wurzel daneben 0.0002686
+  Form 3.0 w 2.25167 c 114.908 R0 1.12441 Rest 0.0 Re Wurzel daneben 0.000398
+  Form 3.0 w 1.78401 c 447.314 R0 1.01911 Rest 7.7e-34 Re Wurzel daneben 0.001728
+  Form 3.0 w 1.73725 c 4045.23 R0 1.00199 Rest 4.81e-35 Re Wurzel daneben 0.001892
+  Form 5.0 w 0.944505 c 9.0211 R0 1.4207 Rest 1.23e-32 Re Wurzel daneben 0.001026
+  Form 5.0 w 0.748339 c 42.8323 R0 1.04921 Rest 0.0 Re Wurzel daneben 0.002619
+  Form 5.0 w 0.728722 c 398.895 R0 1.00495 Rest 0.0 Re Wurzel daneben 0.002739
+C. Gitterfall zu Satz 4: zeta in {0,1,2,..}: P nicht konstant, aber P^(2 pi i)=0
+   zeta=1 |P^(2 pi i)| = 1.08e-33  kleinstes Re P^ = -0.21723
+   0:0.5, 1:0.3, 2:0.2 |P^(2 pi i)| = 7.53e-34  kleinstes Re P^ = -0.082808
+   geometrisch auf 0,1,2,.. |P^(2 pi i)| = 1.04e-33  kleinstes Re P^ = -0.059477

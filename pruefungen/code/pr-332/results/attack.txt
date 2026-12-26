@@ -1,0 +1,10 @@
+zulaessig Stoesse 1 Laeufe 18 kleinstes Verhaeltnis 0.9386 davon < 0: 0
+zulaessig Stoesse 2 Laeufe 18 kleinstes Verhaeltnis 0.9829 davon < 0: 0
+zulaessig Stoesse 3 Laeufe 18 kleinstes Verhaeltnis 0.7291 davon < 0: 0
+zulaessig Stoesse 5 Laeufe 18 kleinstes Verhaeltnis 0.8668 davon < 0: 0
+zulaessig Stoesse 8 Laeufe 18 kleinstes Verhaeltnis 0.7901 davon < 0: 0
+Kontrolle (Re P^<0) Stoesse 1 Laeufe 6 kleinstes Verhaeltnis -959.2562 davon < 0: 6
+Kontrolle (Re P^<0) Stoesse 2 Laeufe 6 kleinstes Verhaeltnis -7027.1061 davon < 0: 6
+Kontrolle (Re P^<0) Stoesse 3 Laeufe 6 kleinstes Verhaeltnis -130.2839 davon < 0: 4
+Kontrolle (Re P^<0) Stoesse 5 Laeufe 6 kleinstes Verhaeltnis -6763876.5489 davon < 0: 5
+Kontrolle (Re P^<0) Stoesse 8 Laeufe 6 kleinstes Verhaeltnis -6989938393.8211 davon < 0: 4
