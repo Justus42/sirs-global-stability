@@ -1,0 +1,13 @@
+sizes-ignored: Statement ok; Unique FAILS: Unique.lean:148:18: error: linarith failed to find a contradiction
+contacts-transposed: Statement ok; Unique FAILS: Unique.lean:154:42: error: Application type mismatch: The argument
+infection-in-one-group-only: Statement ok; Unique FAILS: Unique.lean:227:38: error: Application type mismatch: The argument
+three-groups-stable: Statement ok; Unique ok; Dynamics ok; Examples ok; Instability FAILS: Instability.lean:336:81: error: Application type mismatch: The argument
+planted-sorry: Unique ok; Dynamics ok; Examples ok; Instability ok; Main ok;
+unchanged: Statement ok; Unique ok; Dynamics ok; Examples ok; Instability ok; Main ok;
+   'SIRS.AgeGroups.conjecture_fails' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+   'SIRS.AgeGroups.at_most_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+four-groups-in-a: Statement ok; Unique FAILS: Unique.lean:332:21: error: Application type mismatch: The argument
+growth-one-third: Instability FAILS: Instability.lean:94:2: error: ring failed, ring expressions not equal up to an additive co
+a-without-lifelong: Statement ok; Unique FAILS: Unique.lean:226:36: error: Tactic `introN` failed: There are no additional binders or `let
+contacts-3701: Statement ok; Unique ok; Dynamics ok; Examples FAILS: Examples.lean:108:50: error: unsolved goals
+halves-swapped: Statement ok; Unique ok; Dynamics ok; Examples ok; Instability ok; Main FAILS: Main.lean:21:64: error: Application type mismatch: The argument

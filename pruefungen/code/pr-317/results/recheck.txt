@@ -1,0 +1,16 @@
+== four groups
+(2.3a), (2.3b), positive, gamma > theta: ok
+S(A) >= 2527 by a positive vector
+equilibrium S1 = 24187/30000 exact; eigenvalues with positive real part: 0 ~ (-0.3828+0j)
+equilibrium S1 = 361/625 exact; eigenvalues with positive real part: 3 ~ (0.2041+0j)
+equilibrium S1 = 361/800 exact; eigenvalues with positive real part: 0 ~ (-0.39+0j)
+largest/smallest contact ~ 947.5 | proportionate form b_i a_j: False | reciprocal: False
+== three groups
+(2.3a), (2.3b), positive, gamma > theta: ok
+S(A) >= 408 by a positive vector
+equilibrium S1 = 19/25 exact; eigenvalues with positive real part: 2 ~ (0.156+11.2511j)
+largest/smallest contact ~ 24.2 | proportionate form b_i a_j: False | reciprocal: False
+equilibria in AUSSAGE.md equal those in Lean
+~ four groups, equilibria found from 4000 random starts: 3 S1 = [0.45125, 0.5776, 0.80623]
+~ three groups, S3 moved by 0.0001: largest distance of S1, S2, S3 in t 0-10: 0.0006; 10-20: 0.0030; 20-40: 0.0620; 50-60: 0.2384;
+~ three groups, S3 moved by 0.01: largest distance of S1, S2, S3 in t 0-10: 0.0564; 10-20: 0.1528; 20-40: 0.2684; 50-60: 0.2824;
