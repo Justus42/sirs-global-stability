@@ -1,0 +1,26 @@
+  Newton 0: defect 2.4e-05
+  Newton 1: defect 3.5e-08
+  Newton 2: defect 3.1e-14
+  Newton 3: defect 3.6e-20
+  Newton 4: defect 3.8e-26
+  Newton 5: defect 4.1e-32
+  Newton 6: defect 4.3e-38
+  Newton 7: defect 4.5e-44
+  Newton 8: defect 4.8e-50
+  sizes: Y*G 1.1886810070115828e-49  I - Y*DG 8.519702024738573e-06  G 4.810405264720873e-50
+Example 2. Krawczyk test on a box of radius 1e-33: PASSED
+  period T = [0.240110432721070778339326071874 +/- 5.00e-31]
+  point / equilibrium = ['[1.3793930348845474927 +/- 3.04e-20]', '[1.5208476660496180274 +/- 1.85e-20]', '[1.4833981045047074691 +/- 4.46e-20]', '[0.98247423031243554766 +/- 9.50e-22]', '[1.0320392684205914751 +/- 2.11e-20]'] 1
+  S_1 stays in [0.1810506, 0.3799361], equilibrium 0.2710607
+  S_2 stays in [0.0463915, 0.1133241], equilibrium 0.0743998
+  S_3 stays in [0.0128908, 0.0303007], equilibrium 0.0204225
+  I_1 stays in [0.0042290, 0.0597902], equilibrium 0.0210492
+  I_2 stays in [0.0011802, 0.0200400], equilibrium 0.0063960
+  I_3 stays in [0.0003032, 0.0056667], equilibrium 0.0017739
+  I_3 really gets below 0.0003033 and above 0.0056640
+  I_3' at the start / I_3* = [44.8697399994 +/- 1.66e-11] > 0, so the solution is not constant
+  max-norm of DP^256 <= 4.707e-06  < 1: STABLE
+  so every multiplier of the return map has modulus <= 0.953214
+  leading multiplier (not needed for the proof): [0.95276833 +/- 1.63e-9]
+  coordinates of region.cpp: u = [1.00021204586 +/- 2.03e-13]  max |w_i| <= 1.1e-07 (inside the contraction zone)
+  time 50 s, precision 320 bits, 400 steps, order 44

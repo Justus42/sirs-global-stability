@@ -1,0 +1,5 @@
+Example 2, tube
+  N_0: UA UB DEL = .25 2 .03, half-widths .02 .02 .04 .04 -> .02 .02 .04 .04, degree 6
+    tube u in [0.2500, 2.0000]: 89 pieces proved, 0 failed 
+      u' in [0.250778, 1.867484], |w'| <= 1.03e-03 1.22e-03 1.15e-03 1.27e-03, smallest step of u towards 1: 7.774e-04 
+  PROVED

@@ -1,0 +1,18 @@
+Example 2, chain
+  N_0 near u = 1: UA UB DEL = .96 1.04 0, half-widths .02 .02 .04 .04 -> .003 .003 .003 .003, degree 6
+    tube u in [0.9600, 1.0401]: 4 pieces proved, 0 failed 
+      u' in [0.961492, 1.038304], |w'| <= 5.62e-04 6.80e-04 5.26e-04 5.55e-04, smallest step of u towards 1: 9.000e+00 
+  N_1: UA UB DEL = .96 1.04 0, half-widths .003 .003 .003 .003 -> 3e-4 3e-4 3e-4 3e-4, degree 4
+    tube u in [0.9600, 1.0401]: 8 pieces proved, 0 failed 
+      u' in [0.961768, 1.038028], |w'| <= 8.28e-05 1.01e-04 7.77e-05 8.16e-05, smallest step of u towards 1: 9.000e+00 
+  N_2: UA UB DEL = .96 1.04 0, half-widths 3e-4 3e-4 3e-4 3e-4 -> 3e-5 3e-5 3e-5 3e-5, degree 4
+    tube u in [0.9600, 1.0401]: 16 pieces proved, 0 failed 
+      u' in [0.961791, 1.038004], |w'| <= 8.36e-06 1.01e-05 7.78e-06 8.17e-06, smallest step of u towards 1: 9.000e+00 
+  N_3: UA UB DEL = .96 1.04 0, half-widths 3e-5 3e-5 3e-5 3e-5 -> 1e-5 1e-5 1e-5 1e-5, degree 4
+    tube u in [0.9600, 1.0401]: 16 pieces proved, 0 failed 
+      u' in [0.961793, 1.038002], |w'| <= 9.28e-07 1.08e-06 7.96e-07 8.30e-07, smallest step of u towards 1: 9.000e+00 
+  N_4: UA UB DEL = .96 1.04 .001, half-widths 1e-5 1e-5 1e-5 1e-5 -> 1e-5 1e-5 1e-5 1e-5, degree 4
+    tube u in [0.9600, 1.0401]: 29 pieces proved, 0 failed 
+      u' in [0.961793, 1.038001], |w'| <= 3.93e-07 4.27e-07 2.79e-07 2.86e-07, smallest step of u towards 1: 3.711e-05 
+    contraction on |u-1| <= 0.002: 400 pieces, 0 failed , factor <= 0.988704 
+  PROVED
