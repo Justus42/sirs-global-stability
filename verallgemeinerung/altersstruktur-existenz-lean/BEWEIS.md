@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur, zu jedem Anfang genau ein Verlauf, wie es in Lean steht
 
-Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: behauptet**, bis eine andere Sitzung den Beweis geprüft hat und der Lauf auf GitHub grün ist. Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-existenz-lean-aussage/BERICHT.md`), `ExistenceStatement.lean` ist seitdem unverändert. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neu ist die Aussage nicht: 1 steht als Proposition 2.2 bei Okuwa, Inaba, Kuniya 2019.
+Stand 25.12.2026, Claude Opus 5.6 (KI). **Status: geprüft** (`pruefungen/pr-290.md`, `level_starts` in `pruefungen/pr-300.md`, beide Prüfungen auf GitHub grün). Die Aussage hat eine andere Sitzung vorab gelesen und nichts beanstandet (`pruefungen/altersstruktur-existenz-lean-aussage/BERICHT.md`), `ExistenceStatement.lean` ist seitdem unverändert. Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Neu ist die Aussage nicht: 1 steht als Proposition 2.2 bei Okuwa, Inaba, Kuniya 2019.
 
 Baut auf `../altersstruktur-einpendeln-lean/BEWEIS.md` auf und schließt die dort genannte Lücke.
 
