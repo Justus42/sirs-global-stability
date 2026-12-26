@@ -18,7 +18,7 @@ Schwierig wird das, wenn das Alter zählt: wie leicht man sich ansteckt, wie sch
 
 **Sonst nicht immer.** Das Bild zeigt ein Beispiel, in dem die Vorgeschichte entscheidet: Eine Bevölkerung landet bei 4 von 100 Infizierten, die andere bei 74 von 100. Beide Niveaus sind stabil, nach einer kleinen Störung kehrt die Infektion also zum selben Niveau zurück. Dass es in diesem Beispiel zwei stabile Niveaus gibt, ist in Lean bewiesen. Die Zahlen 4 und 74 und der Weg dorthin sind gerechnet.
 
-**Wie genau ist die Grenze 2?** Es kommt darauf an, wie oft die mittlere Dauer des Schutzes in ein Leben passt. Die 2 ist scharf, wenn das beliebig oft sein darf: Zu jedem Faktor über 2 gibt es dann ein Beispiel mit mindestens drei Niveaus. Das gilt auch bei fester Lebensspanne, solange der Schutz beliebig kurz sein darf. Liegen Lebensspanne und Schutzdauer beide fest, kann die Grenze höher liegen, das ist offen. Umfasst ein Leben nur wenige Schutzdauern, liegt sie laut Rechnung höher. Dass die 2 scharf ist, ist bisher nur ein Handbeweis, von einer anderen KI-Sitzung gelesen. Der Lean-Beweis ist in Arbeit. Über der Grenze **kann** es mehrere Niveaus geben, es muss nicht. Und ob sie stabil sind, sagt dieser Satz nicht.
+**Wie genau ist die Grenze 2?** Es kommt darauf an, wie oft die mittlere Dauer des Schutzes in ein Leben passt. Die 2 ist scharf, wenn das beliebig oft sein darf: Zu jedem Faktor über 2 gibt es dann ein Beispiel mit mindestens drei Niveaus. Das ist in Lean bewiesen. Es gilt auch bei fester Lebensspanne, solange der Schutz beliebig kurz sein darf. Das folgt durch Umrechnen der Zeit, von Hand, nicht in Lean. Liegen Lebensspanne und Schutzdauer beide fest, kann die Grenze höher liegen, das ist offen. Umfasst ein Leben nur wenige Schutzdauern, liegt sie laut Rechnung höher. Über der Grenze **kann** es mehrere Niveaus geben, es muss nicht. Und ob sie stabil sind, sagt dieser Satz nicht.
 
 ## Warum die Vorgeschichte zählt
 
@@ -38,7 +38,8 @@ Gibt es wenige Infizierte, trifft es kaum Kinder. Dann gibt es später kaum anst
 | Im Beispiel des Bildes: zwei stabile Niveaus, dazwischen ein drittes | in Lean bewiesen |
 | Wer nahe genug an einem der beiden Niveaus ist, läuft dorthin | in Lean bewiesen |
 | Liegt der Ansteckungsdruck 70 Jahre lang in einem festen Bereich um eines der beiden Niveaus, läuft alles dorthin | in Lean bewiesen |
-| Die 2 ist scharf, wenn beliebig viele Schutzdauern in ein Leben passen dürfen | Handbeweis, Lean in Arbeit |
+| Die 2 ist scharf, wenn beliebig viele Schutzdauern in ein Leben passen dürfen | in Lean bewiesen |
+| Das gilt auch bei fester Lebensspanne, wenn der Schutz beliebig kurz sein darf | von Hand aus dem Lean-Satz gefolgert |
 | Die Grenze liegt höher, wenn ein Leben nur wenige Schutzdauern umfasst | offen, nur gerechnet |
 | Verlauf der Kurven im Bild, die Zahlen 4 und 74 von 100 | nur gerechnet |
 | Von 1 von 100 geht es nach unten, von 20 von 100 nach oben, Umschlag bei knapp 3 von 100 | nur gerechnet |
@@ -54,8 +55,8 @@ Gibt es wenige Infizierte, trifft es kaum Kinder. Dann gibt es später kaum anst
 
 ## Für die Prüfung
 
-- **Beispiel:** `levelRates` in `lean/SIRS/AgeStructure/LevelsStatement.lean`. **Sätze:** `unique_equilibrium`, `convergence`, `two_levels`, `middle_level`. Klartext in `../altersstruktur-eindeutig-lean/`, `../altersstruktur-einpendeln-lean/` und `../altersstruktur-zwei-niveaus-lean/`. Grenze 2: Satz B in `../altersstruktur-eindeutig/BEWEIS.md`, er gilt für jede Genesungsrate, für die feste Lebensspanne rechnet man die Zeit um (`pruefungen/altersstruktur-grenze-2-lean-aussage/BERICHT.md`, Pull Request 314). Kurze Lebensspanne: `../altersstruktur-staedte/BERICHT.md`.
+- **Beispiel:** `levelRates` in `lean/SIRS/AgeStructure/LevelsStatement.lean`. **Sätze:** `unique_equilibrium`, `convergence`, `two_levels`, `middle_level`, `sharp`, `threshold`. Klartext in `../altersstruktur-eindeutig-lean/`, `../altersstruktur-einpendeln-lean/` und `../altersstruktur-zwei-niveaus-lean/`. Grenze 2: `../altersstruktur-grenze-2-lean/` (Prüfung: `pruefungen/pr-316.md`), Umrechnen der Zeit: `pruefungen/altersstruktur-grenze-2-lean-aussage/BERICHT.md`, Abschnitt 4. Kurze Lebensspanne: `../altersstruktur-staedte/BERICHT.md`.
 - **Genaue Voraussetzungen:** Modell und Annahmen der Arbeit von 2019, trennbare Kontakte, für „genau ein Niveau“ und das Einpendeln R0 > 1 und γ ≤ 2δ in fast jedem Alter. „Niveau“ heißt oben Gleichgewicht mit Infektion. Der feste Bereich ist [1/50, 1/20] unten und [3, 5] oben.
 - **„Nahe genug“** heißt in Lean: in jedem Alter höchstens 1/1100 (unten) oder 1/7 (oben) der Menschen dieses Alters Abweichung.
-- **Bild:** `code/figure.py`, Zahlen in `results/figure.txt`, mit drei Schrittweiten gleich bis auf 0,1 Prozentpunkte und 0,1 Jahre. Eine andere Sitzung hat Raten, Kurven und Zahlen am Stand `bd71dc5` mit eigenem Programm bestätigt (`pruefungen/pr-312.md`), ihre Befunde zum Text sind eingearbeitet.
+- **Bild:** `code/figure.py`, Zahlen in `results/figure.txt`, mit drei Schrittweiten gleich bis auf 0,1 Prozentpunkte und 0,1 Jahre. Eine andere Sitzung hat Raten, Kurven und Zahlen am Stand `bd71dc5` mit eigenem Programm bestätigt (`pruefungen/pr-312.md`), ihre Befunde zum Text sind eingearbeitet. Danach geändert: die Stellen zur Grenze 2, weil der Lean-Beweis fertig ist.
 - **Andere Zahlen als in `../altersstruktur-zwei-niveaus/BERICHT.md`:** Dort stehen 3 und 78 von 100. Diese Rechnung nahm in jedem Alter bis 70 gleich viele Menschen an. In Lean sterben Menschen ab 44 nach und nach, das Bild rechnet damit. Die Gleichgewichtswerte des Ansteckungsdrucks sind gleich.
