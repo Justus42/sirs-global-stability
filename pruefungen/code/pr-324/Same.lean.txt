@@ -1,0 +1,38 @@
+module
+
+public import SolutionAgeSIRS
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory AgeSIRS
+
+namespace Pruefer324
+
+variable {B : ℝ}
+
+/-- An equilibrium, seen as a solution that does not change, tends to itself; limits are unique. -/
+theorem limit_eq {P : Params} {S I R S' I' R' : ℝ → ℝ}
+    (h : P.TendsTo (fun _ => S) (fun _ => I) (fun _ => R) S' I' R') :
+    EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) :=
+  ⟨fun _ ha => tendsto_nhds_unique tendsto_const_nhds (h.1.tendsto_at ha),
+   fun _ ha => tendsto_nhds_unique tendsto_const_nhds (h.2.1.tendsto_at ha),
+   fun _ ha => tendsto_nhds_unique tendsto_const_nhds (h.2.2.tendsto_at ha)⟩
+
+/-- In each of the two windows of `two_stable_levels` there is exactly one equilibrium with infection. So the
+equilibria of `starts_near_the_levels` are the same. -/
+theorem one_in_each_window (hB : 0 < B) :
+    ∃ S₁ I₁ R₁ S₂ I₂ R₂ : ℝ → ℝ, (levelRates B).IsEndemicAE S₁ I₁ R₁ ∧ (levelRates B).IsEndemicAE S₂ I₂ R₂ ∧
+      level B I₁ ∈ Ioo (1 / 50) (1 / 20) ∧ level B I₂ ∈ Ioo 3 5 ∧
+      ∀ S I R : ℝ → ℝ, (levelRates B).IsEndemicAE S I R →
+        (level B I ∈ Icc (1 / 50) (1 / 20) →
+          EqOn S S₁ (Icc 0 70) ∧ EqOn I I₁ (Icc 0 70) ∧ EqOn R R₁ (Icc 0 70)) ∧
+        (level B I ∈ Icc 3 5 → EqOn S S₂ (Icc 0 70) ∧ EqOn I I₂ (Icc 0 70) ∧ EqOn R R₂ (Icc 0 70)) := by
+  obtain ⟨-, -, -, S₁, I₁, R₁, S₂, I₂, R₂, ⟨a1, a2, -, -, a5⟩, b1, b2, -, -, b5⟩ := two_stable_levels B hB
+  refine ⟨S₁, I₁, R₁, S₂, I₂, R₂, a1, b1, a2, b2, fun S I R E => ?_⟩
+  have sol : (levelRates B).IsSolutionAE (fun _ => S) (fun _ => I) (fun _ => R) := Params.isSolutionAE_iff.2 ((SIRS.AgeStructure.Params.isEquilibriumAE_iff _ S I R).1 (Params.isEndemicAE_iff.1 E).1)
+  exact ⟨fun h => limit_eq (a5 _ _ _ sol ⟨1, one_pos, fun _ _ => h⟩),
+    fun h => limit_eq (b5 _ _ _ sol ⟨1, one_pos, fun _ _ => h⟩)⟩
+
+end Pruefer324
+
+#print axioms Pruefer324.one_in_each_window

@@ -1,0 +1,8 @@
+rates 10/5 up to age 20, then 0; infected at 10.0: infection 0.100 y, immunity 0.200 y (given recovery), ratio 2.00
+rates 10/5 up to age 20, then 0; infected at 19.5: infection 0.436 y, immunity 7.755 y (given recovery), ratio 17.78
+rates 10/5 up to age 20, then 0; infected at 19.7: infection 2.584 y, immunity 18.370 y (given recovery), ratio 7.11
+rates 10/5 up to age 20, then 0; infected at 19.9: infection 18.457 y, immunity 37.799 y (given recovery), ratio 2.05
+rates 10/5 up to age 20, then 0.02/0.01; infected at 10.0: infection 0.100 y, immunity 0.200 y (given recovery), ratio 2.00
+rates 10/5 up to age 20, then 0.02/0.01; infected at 19.5: infection 0.312 y, immunity 6.218 y (given recovery), ratio 19.91
+rates 10/5 up to age 20, then 0.02/0.01; infected at 19.7: infection 1.669 y, immunity 14.804 y (given recovery), ratio 8.87
+rates 10/5 up to age 20, then 0.02/0.01; infected at 19.9: infection 11.690 y, immunity 28.340 y (given recovery), ratio 2.42

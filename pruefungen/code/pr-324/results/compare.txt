@@ -1,0 +1,9 @@
+AgeSIRS.starts_near_the_levels: challenge has gap true, solution false
+AgeSIRS.level_between: challenge has gap true, solution false
+AgeSIRS.two_stable_levels: challenge has gap true, solution false
+AgeSIRS.unique_iff_factor_le_two: challenge has gap true, solution false
+AgeSIRS.factor_two_is_sharp: challenge has gap true, solution false
+AgeSIRS.every_start_settles: challenge has gap true, solution false
+AgeSIRS.exactly_one_equilibrium: challenge has gap true, solution false
+compared 78 declarations of ChallengeAgeSIRS, differences 0
+exit 0

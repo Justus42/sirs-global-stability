@@ -1,0 +1,34 @@
+import Lean
+open Lean
+/-- Compare every constant of Challenge with the one of the same name in Solution; report what the seven statements reach. -/
+def load (m : Name) : IO (Std.HashMap Name ConstantInfo) := do
+  let env ← importModules #[{module := m}] {} (level := .private)
+  let some i := env.getModuleIdx? m | throw (.userError "no module")
+  return (env.header.moduleData[i.toNat]!.constants).foldl (fun h c => h.insert c.name c) {}
+unsafe def main (args : List String) : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let a ← load args[0]!.toName; let b ← load args[1]!.toName
+  let targets := args.drop 2 |>.map String.toName
+  let mut todo := targets.toArray; let mut seen : Std.HashSet Name := {}; let mut bad := 0; let mut n := 0
+  while h : todo.size > 0 do
+    let c := todo[todo.size-1]; todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    let some x := a[c]? | continue
+    n := n + 1
+    let isT := targets.contains c
+    match b[c]? with
+    | none => IO.println s!"MISSING {c}"; bad := bad+1
+    | some y =>
+      if x.type != y.type || x.levelParams != y.levelParams then IO.println s!"TYPE DIFFERS {c}"; bad := bad+1
+      unless isT do
+        if x.value? (allowOpaque := true) != y.value? (allowOpaque := true) then IO.println s!"VALUE DIFFERS {c}"; bad := bad+1
+      match x, y with
+      | .inductInfo p, .inductInfo q => if p.ctors != q.ctors || p.numParams != q.numParams then IO.println s!"IND DIFFERS {c}"; bad := bad+1
+      | _, _ => pure ()
+      if isT then IO.println s!"{c}: challenge has gap {(x.value? (allowOpaque := true)).any (·.getUsedConstants.contains ``sorryAx)}, solution {(y.value? (allowOpaque := true)).any (·.getUsedConstants.contains ``sorryAx)}"
+    todo := todo ++ x.type.getUsedConstants
+    unless isT do if let some v := x.value? (allowOpaque := true) then todo := todo ++ v.getUsedConstants
+    if let .inductInfo p := x then todo := todo ++ p.ctors.toArray
+  IO.println s!"compared {n} declarations of {args[0]!}, differences {bad}"
+  return if bad == 0 then 0 else 1
