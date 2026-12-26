@@ -1,0 +1,135 @@
+# (∗) gilt für das gewöhnliche SIRS und für Gammaverteilungen mit Form 1 bis 2
+
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
+
+Ganz-oder-gar-nicht, ζ > 0 die Zeit von der Ansteckung bis zur Rückkehr der Empfänglichkeit (die ansteckende Zeit zählt mit), P(t) = P(ζ > t), T = Eζ < ∞, S = 1 − P∗J, J = SF. ⟨·⟩ ist der Mittelwert unter einem invarianten Maß auf den Grenzverläufen, zum Beispiel über eine Periode. Dort sind J, S ≥ c0 > 0, beschränkt und gleichgradig stetig ([Q] 4).
+
+## 1. Aussagen
+
+**Bedingung (C).** Mit f̂(z) = E e^{−zζ} gibt es b ≥ 0 und ein Maß μ ≥ 0 auf (0,∞) mit ∫min(u,1)μ(du) < ∞ und
+
+```
+(1 − f̂(z)) / (z·f̂(z)) = T + bz + ∫_0^∞ (1 − e^{−zu}) μ(du)      für z > 0 .                              (1)
+```
+
+Anders gesagt: (1/f̂ − 1)/z ist eine Bernstein-Funktion mit dem Wert T bei 0.
+
+| | Aussage | Status |
+|---|---|---|
+| **Satz 1** | Unter (C) gilt (∗): ⟨J/S⟩·exp⟨ln S⟩ ≥ ⟨J⟩, mit Gleichheit nur, wenn S und J konstant sind | behauptet |
+| **Folgerung 2** | Erfüllt in einem Netz jede Stadt (C) oder die Voraussetzung von [Q] Satz 1, dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jeden Start mit Infektion (S(0) > 0 in jeder Stadt, F(0) nicht überall 0) alles ins Gleichgewicht. Am Anfang dürfen auch schon Genesene und noch Geschützte da sein. Genau daran scheitert (b) ⇒ (a) für andere ζ (`../schutzverlauf-ungleichung/`). Für ζ aus (C) ist (b) ⇒ (a) in Vermutung A also von Hand gezeigt | behauptet |
+| **Beispiele** | (C) gilt für 1. **ζ = I + D mit I ~ Exp(c), D ~ Exp(d) unabhängig, alle c, d > 0 (gewöhnliches SIRS)**, 2. Gammaverteilungen mit Form 1 ≤ k ≤ 2, 3. ζ = I + D mit I ~ Exp(c) und D aus zwei Exponentialzeiten gemischt, falls E I lang genug ist (Abschnitt 5) | behauptet |
+
+(C) enthält Re P̂ ≥ 0: P̂ = 1/(z + 1/ψ) mit der rechten Seite ψ aus (1), und Re ψ(iω) ≥ T > 0. Aus (C) folgt Var ζ ≤ T² (ψ'(0) ≥ 0, falls das zweite Moment endlich ist). [Q] Satz 1 verlangt umgekehrt ein nie steigendes Risiko, dort ist Var ζ ≥ T². Die Klassen berühren sich nur bei der Exponentialverteilung.
+
+## 2. Der Gedanke
+
+Sei r(t) = E J(t−ζ) der Strom derer, die gerade wieder empfänglich werden, und Z = P∗J = 1 − S. Setze
+
+```
+X := 1 − T·r .
+```
+
+X ist die Empfänglichkeit, die im Gleichgewicht zu diesem Rückstrom gehörte. S und X haben denselben Mittelwert. Der Beweis braucht zwei Dinge: eine Ungleichung für Zahlen (Lemma 1), die S mit X vergleicht und bei der ein Fehlerglied Q(X)(S−X) mit **fallendem** Q übrig bleibt, und die Aussage, dass dieses Glied im Mittel das richtige Vorzeichen hat (Lemma 2). Nur Lemma 2 benutzt (C). Beim gewöhnlichen SIRS ist S − X ein Vielfaches von r', und das Glied hat Mittelwert 0.
+
+## 3. Lemma 1 (Zahlen)
+
+> **Lemma 1.** *Zu jedem ρ ∈ (0,1) gibt es eine nicht wachsende Funktion Q: (−∞,1) → ℝ mit*
+> ```
+> (1−x)(1 − ρ/S) ≤ (1−ρ)·ln(S/ρ) + Q(x)(S − x)      für alle x < 1, 0 < S ≤ 1 ,                         (2)
+> ```
+> *und Gleichheit gilt nur für x = S = ρ.*
+
+*Beweis.* Sei φ_x(S) = (1−x)(1−ρ/S) − (1−ρ)ln(S/ρ) und G(S;x) = φ_x(S)/(S−x) für S ≠ x. (2) heißt φ_x(S) ≤ Q(x)(S−x), also G(S;x) ≤ Q(x) für S > x, G(S;x) ≥ Q(x) für S < x, und φ_x(x) ≤ 0. Sei
+
+```
+Q₋(x) = sup_{x<S≤1} G(S;x) ,    Q₊(x) = inf_{0<S<x} G(S;x)   (= +∞ für x ≤ 0) .
+```
+
+**(i) Diagonale.** Sei h(S) = (1−ρ)ln(S/ρ) − (1−S)(1−ρ/S). Es ist S²h'(S) = (S−ρ)(S+1), also h ≥ 0 mit Gleichheit nur bei S = ρ. Und φ_x(x) = −h(x).
+
+**(ii) Monotonie.** (S−x)²·∂G/∂x = φ_x(S) − (1−ρ/S)(S−x) = −h(S) ≤ 0. Also fällt G in x (schwach) für jedes S. Mit wachsendem x wird die Menge {S > x} kleiner und {S < x} größer. Also sind **Q₋ und Q₊ nicht wachsend.**
+
+**(iii) Q₋(x) < Q₊(x) für 0 < x < 1, x ≠ ρ.** φ_x(S) → −∞ für S → 0, und φ_x(x) < 0. Also geht G gegen −∞ für S ↓ x, gegen +∞ für S ↑ x, und gegen +∞ für S → 0. Supremum und Infimum werden daher angenommen, und es genügt für alle 0 < p < x < s ≤ 1
+
+```
+C(p,s) := (s−x)φ_x(p) + (x−p)φ_x(s) < 0 .                                                              (3)
+```
+
+Es ist φ_x'' = −2ρ(1−x)/S³ + (1−ρ)/S². φ_x ist also konkav auf (0, σ] und konvex auf [σ, ∞), σ = 2ρ(1−x)/(1−ρ).
+- *s ≤ σ:* Wegen der Konkavität ist C(p,s) ≤ (s−p)φ_x(x) < 0.
+- *s > σ:* C(p,·) ist konvex auf [max(x,σ), 1], also höchstens so groß wie an den Enden. Bei x ist es (x−p)φ_x(x) < 0, bei σ > x gilt der erste Fall. Es bleibt s = 1.
+
+*s = 1.* Sei f = 1−x, g = 1−p, also 0 < f < g < 1, und M(u) = 1 − u − ln u. Ausmultipliziert:
+
+```
+C(p,1)/(1−ρ) = −(ρ/(1−ρ))·(g/p)·f² + M(p)·f + g·ln ρ .                                                  (4)
+```
+
+Als Funktion von ρ ∈ (0,1) geht das an beiden Enden gegen −∞ und hat die Ableitung −g f²/(p(1−ρ)²) + g/ρ. Sie verschwindet genau bei dem einen ρ̂ mit (1−ρ̂)²/ρ̂ = f²/p. Dort ist (4) gleich M(p)f − g(1−ρ̂) + g ln ρ̂ = M(p)f − g·M(ρ̂). Mit f = (1−ρ̂)√p/√ρ̂ ist das genau dann negativ, wenn
+
+```
+A(p) < A(ρ̂) ,     A(u) := √u·M(u)/(1−u) .                                                              (5)
+```
+
+A wächst streng auf (0,1): 2u(ln A)' = 1 − 2(1+u)/M(u) + 2u/(1−u) = (1+u)·(1/(1−u) − 2/M(u)) > 0, weil −ln u > 1−u, also M(u) > 2(1−u) ist. Und p < ρ̂: Aus f < g folgt (1−ρ̂)²/ρ̂ < (1−p)²/p, und (1−u)²/u fällt auf (0,1). Also gelten (5) und (3).
+
+**(iv) x = ρ.** φ_ρ(S) = (1−ρ)(1 − ρ/S − ln(S/ρ)) ≤ 0, Gleichheit nur bei S = ρ, und φ_ρ ist dort von zweiter Ordnung. Also Q₋(ρ) = Q₊(ρ) = 0.
+
+**(v) Wahl.** Für jedes x < 1 ist Q₋(x) endlich (für x ≤ 0 wegen φ_x → −∞ bei 0). Setze Q(x) = min( Q₋(x) + 1, (Q₋(x)+Q₊(x))/2 ). Q wächst nicht, Q₋ ≤ Q ≤ Q₊, beides streng für x ≠ ρ. Das gibt (2), für S = x aus (i). Gleichheit ist nur bei x = ρ möglich, und dort nach (iv) nur für S = ρ. ∎
+
+## 4. Lemma 2 (Mittelwerte) und Beweis von Satz 1
+
+> **Lemma 2.** *Unter (C) ist ⟨m(r)(Z − T·r)⟩ ≥ 0 für jede nicht fallende Funktion m auf einem kompakten Intervall, das alle Werte von r enthält.*
+
+*Beweis.* Sei zuerst J durch eine Glättung J∗χ_η ersetzt (χ_η glatt, Träger in [0,η]), also J beschränkt mit beschränkter stetiger Ableitung. Dann ist
+
+```
+Z(t) − T·r(t) = b·r'(t) + ∫_0^∞ ( r(t) − r(t−u) ) μ(du) .                                              (6)
+```
+
+Verschwindet J vor einem Zeitpunkt, haben beide Seiten nach (1) dieselbe Laplace-Transformierte (Ẑ = Ĵ(1−f̂)/z, r̂ = Ĵf̂) und sind stetig, also gleich. Allgemein schneidet man J weit in der Vergangenheit glatt ab und lässt den Schnitt gegen −∞ gehen. Das konvergiert wegen |r(t)−r(t−u)| ≤ const·min(u,1).
+Sei m stetig, M' = m, M also konvex. Dann ist ⟨m(r)r'⟩ = ⟨(M(r))'⟩ = 0 und m(r(t))(r(t)−r(t−u)) ≥ M(r(t)) − M(r(t−u)), dessen Mittelwert 0 ist. Also ⟨m(r)(Z−Tr)⟩ ≥ 0. Für η → 0 konvergieren r und Z gleichmäßig. Ein unstetiges monotones m ist punktweiser Grenzwert gleichmäßig beschränkter stetiger monotoner Funktionen. ∎
+
+**Beweis von Satz 1.** Setze ρ := ⟨J⟩/⟨F⟩. Wegen J = SF und 0 < S < 1 ist ρ ∈ (0,1). Es ist S' = −J + r, stetig, und (S − ρ ln S)' hat Mittelwert 0:
+
+```
+0 = ⟨(1 − ρ/S)(r − J)⟩ = ⟨r(1 − ρ/S)⟩ − ⟨J − ρF⟩ = ⟨r(1 − ρ/S)⟩ .
+```
+
+Mit T·r = 1 − X, Lemma 1 (x = X < 1) und S − X = T·r − Z:
+
+```
+0 = ⟨(1−X)(1 − ρ/S)⟩ ≤ (1−ρ)⟨ln(S/ρ)⟩ − ⟨Q(1−T·r)·(Z − T·r)⟩ ≤ (1−ρ)⟨ln(S/ρ)⟩ .
+```
+
+Der letzte Schritt ist Lemma 2, denn m(r) = Q(1−Tr) fällt nicht. Also ⟨ln S⟩ ≥ ln ρ = ln(⟨J⟩/⟨F⟩), das ist (∗).
+*Gleichheit:* Dann gilt in (2) fast überall Gleichheit, also X = S = ρ. S und r sind konstant, und aus S' = 0 folgt J = r. ∎
+
+(Für beliebiges beschränktes periodisches J ≥ 0 mit S ≥ c0 > 0 folgt (∗) ohne den Zusatz zur Gleichheit, indem man J durch J + η ersetzt, η → 0. Ist J unstetig, konvergiert die Glättung in Lemma 2 nur fast überall statt gleichmäßig. Weil alles beschränkt bleibt, genügt das für die Mittelwerte. S ist dann nur Lipschitz-stetig, und S' = −J + r gilt fast überall. Folgerung 2 braucht diesen Zusatz nicht.)
+
+**Folgerung 2.** (∗) heißt ln⟨J_i⟩ − ⟨ln J_i⟩ ≤ ln⟨F_i⟩ − ⟨ln F_i⟩, mit Gleichheit nur bei konstantem S_i, und dann ist auch J_i konstant. Das ist die einzige Stelle, an der [Q] Abschnitt 5 die Schutzkurve benutzt, für eine Stadt und für das Netz. Der letzte Schritt dort braucht nur Re P̂_i ≥ 0 ([Q] Satz 4). In einem Netz darf jede Stadt ihr eigenes P_i haben. ∎
+
+## 5. Beispiele
+
+1. **Gewöhnliches SIRS.** f̂ = cd/((c+z)(d+z)), also (1−f̂)/(zf̂) = (c+d+z)/(cd) = T + z/(cd). (C) mit b = 1/(cd), μ = 0. Lemma 2 ist hier eine Gleichung.
+2. **Gamma, Form k, Skala θ.** f̂ = (1+θz)^{−k}, also (1−f̂)/(zf̂) = ((1+θz)^k − 1)/z = ∫_0^1 kθ(1+θzs)^{k−1}ds. Für 0 ≤ k−1 ≤ 1 ist (1+θzs)^{k−1} eine Bernstein-Funktion von z, das Mittel über s auch. Wert bei 0: kθ = T.
+3. **Exponentielle Ansteckung, zwei Schutzklassen.** ζ = I + D, I ~ Exp(c), D mit Dichte w₁γ₁e^{−γ₁t} + w₂γ₂e^{−γ₂t}. Mit κ = w₁γ₁+w₂γ₂, p = γ₁γ₂/κ, q = w₁γ₂+w₂γ₁ (q ≥ p) ist
+   (1−f̂)/(zf̂) = 1/c + (1/(cκ))·( z + c + q − p + (c−p)(q−p)/(z+p) ). Das ist Bernstein, wenn c ≤ p, also **E I ≥ w₁/γ₂ + w₂/γ₁**. Für kürzere Ansteckung greift der Beweis nicht.
+
+**Nicht erfasst:** Mischungen wie in 3. mit langem Schutz, Gammaverteilungen mit Form über 2 (dort ist Re P̂ ≥ 0 verletzt, [Q] Satz 3), konvexe P wie max(1−t, 0): Dort ist (1/f̂−1)/z = ½ + Σ_{n≥1} 2z/(z²+4π²n²), und das ist keine Bernstein-Funktion.
+
+**Trägt der Weg für alle Verteilungen mit einem Gipfel?** So nicht. Lemma 1 gilt immer. Ohne (C) hat ⟨Q(X)(S−X)⟩ aber kein festes Vorzeichen: Bei nie steigendem Risiko (Var ζ > T²) ist es für monotones Q genau umgekehrt, obwohl (∗) dort nach [Q] Satz 1 auch gilt. Ein gemeinsamer Beweis müsste beide Fälle verbinden.
+
+## 6. Kontrollen (`check.py`, Gleitkomma, `results/check.txt`)
+
+- Lemma 1: Q₋ < Q₊ auf einem Raster in ρ und x, beide nicht wachsend. (4) an 20000 zufälligen Punkten, immer negativ.
+- Lemma 2 und (∗) an je 3000 zufälligen periodischen Verläufen für SIRS (Raten 1 und 1, 1 und 1/30) und Gamma (Form 1,2, 1,5, 2): keine Verletzung über den Rundungsfehler hinaus. Beim SIRS ist Lemma 2 auf 10⁻⁸ eine Gleichung.
+- Gegenprobe Gamma mit Form 6: (∗) und Lemma 2 werden verletzt gefunden.
+
+## 7. Schwache Stellen
+
+1. (6): Gleichheit über Laplace-Transformierte und das Abschneiden in der Vergangenheit.
+2. Lemma 1 (iii): die Zurückführung auf s = 1 über konkav/konvex.
+3. Folgerung 2 stützt sich ganz auf [Q] Abschnitt 4 bis 6 (gelesen in `../../pruefungen/pr-332.md`, kein Lean).
+4. Neuheit nicht gesucht, nicht behauptet.

@@ -1,0 +1,9 @@
+1. smallest relative gap Q_plus - Q_minus: 2.726e-02  both nonincreasing: True
+2. largest error of the quadratic identity: 1.8e-15  N < 0 in all samples
+3. law of zeta                     min ln<F>+<ln S>-ln<J>    min <m(r)(Z-Tr)> (normalised)
+   exp + exp, rates 1 and 1            2.927e-06                   -7.731e-09
+   exp + exp, rates 1 and 1/30         6.486e-06                   -1.247e-08
+   gamma, shape 1.2                    1.621e-05                    1.406e-06
+   gamma, shape 1.5                    1.450e-05                    9.189e-07
+   gamma, shape 2                      4.286e-06                   -1.769e-09
+   control: gamma, shape 6            -2.380e-02                   -3.876e+00
