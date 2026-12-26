@@ -61,3 +61,10 @@ dV2 = g2*u2 - w2*V2 - b1*(1-eps)*V2*u1
 dW = s0+(1-eps)*V2-g1/b1 - (1-kk*g2)*(s0+V1-g2/b2) + kk*dV2
 cl = g2/b2+(1-eps)*(1-g2/b2)*g2/(g2+w2)-g1/b1 - (1-kk*g2)*V1 - kk*(g2*(u1+V1)+b1*(1-eps)*V2*u1)
 print("Johnston et al. (strain 1 cannot invade): W' - claim =", sp.simplify(dW-cl))
+
+# ---------- corollary 3 at commit 1465418: Q = R2 + J1 + P on the face without strain 2 ----------
+W = b1*a21*(i1+J1)*Q2
+Ps = sp.symbols("P", nonnegative=True)
+for name, gain, loss, l in (("single", w1*Ps, w1+w2, w2), ("reset", 0, w3, w3)):
+    dQ = (-W-(w2+m)*Q2+gain) + (W-(g1+m)*J1) + (g1*J1-(loss+m)*Ps)
+    print(f"history, {name}: Q' + mQ + w2 R2 + l P =", sp.expand(dQ+m*(Q2+J1+Ps)+w2*Q2+l*Ps))

@@ -10,3 +10,5 @@ history, reset: W' - claim = 0
 history: E1*E2 at a12=a21=0: 1
 Johnston et al. (strain 2 cannot invade): W' - claim = 0
 Johnston et al. (strain 1 cannot invade): W' - claim = 0
+history, single: Q' + mQ + w2 R2 + l P = 0
+history, reset: Q' + mQ + w2 R2 + l P = 0
