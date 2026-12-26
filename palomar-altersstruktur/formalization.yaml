@@ -105,6 +105,11 @@ sources:
     relationship: background
     note: "A related model with mosquitoes. It says that Okuwa, Inaba and Kuniya left uniqueness open. Read in parts, in the arXiv version. The statements here do not cover mosquitoes."
 
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/tree/59c1512"
+    relationship: independent
+    note: "AgeStructuredSEQIR/Model.lean and AgeStructuredSEQIR/ReproductionNumber.lean, main branch at commit 59c1512, seen on 26 December 2026: a model with age, quarantine, separable mixing and lifelong immunity (Kumar and Abbas 2020, arXiv:2012.10068). Proved there: the equilibria with infection are the solutions of one scalar equation. Nothing on how many there are, on loss of immunity or on convergence. AgeStructuredMalaria.lean and AgeStructuredMalariaWanted.lean, the same commit: definitions and auxiliary lemmas for the malaria model of arXiv:2603.15201, and target statements without proof, among them a unique equilibrium with infection without loss of immunity. Statements read, not compiled, not checked and not used here. A limited search of public Lean repositories (literatur/2026-12-26_alter-lean-repos.md, in German) found no Lean proof of the theorems of this entry."
+
 status:
   scope: >-
     The seven theorems of ChallengeAgeSIRS.lean. exactly_one_equilibrium and every_start_settles need separable mixing and gamma <= 2 delta at almost every age.

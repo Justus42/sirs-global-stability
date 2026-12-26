@@ -89,7 +89,9 @@ We have not checked the proofs of others. **Khan and Zaman 2018 and Gupur and Li
 
 Breda and Visetti call it well known (p. 25 of the arXiv version) that the equilibrium is unique if the population size is fixed and mixing is of the separable kind. Taken literally, this contradicts our examples. We suppose that models without loss of immunity are meant; the two papers cited there were not read.
 
-We found no earlier source for the condition *γ ≤ 2δ*, for its sharpness, or for several equilibria in exactly this model. **This does not show that there is none.** The searches were limited; gaps are listed in a [report in German](../literatur/2026-12-25_alter-sirs-neuheit.md). A search for proofs about epidemic models with age in Lean and other proof assistants, on 26 December 2026, found none by others. It did not cover the source text of the large public Lean collections; see [`CHECKLISTE.md`](CHECKLISTE.md) (in German).
+We found no earlier source for the condition *γ ≤ 2δ*, for its sharpness, or for several equilibria in exactly this model. **This does not show that there is none.** The searches were limited; gaps are listed in a [report in German](../literatur/2026-12-25_alter-sirs-neuheit.md).
+
+In a limited search of public Lean repositories on 26 December 2026 we found no Lean proof of these theorems ([report](../literatur/2026-12-26_alter-lean-repos.md), in German). Lean work by others on epidemic models with age exists: [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean) contains a proof that the equilibria with infection of a model with quarantine, separable mixing and lifelong immunity (Kumar and Abbas 2020, [arXiv:2012.10068](https://arxiv.org/abs/2012.10068)) are the solutions of one scalar equation, and definitions with unproved target statements for the malaria model of Djaoué and others. We have read these statements, but not checked the proofs.
 
 ## How the proofs work
 

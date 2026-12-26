@@ -46,19 +46,21 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Bisher las Antigravity nur den Handbeweis zu zwei Niveaus und die Aussagen zu Eindeutigkeit und Einpendeln. Faktor 2, zwei Niveaus und gegebene Starts in Lean sowie die Texte hat keines gelesen.
 - [ ] Welches Modell hinter Antigravity stand: Der Bericht nennt keines, `LOG.md` sagt „Gemini, Modellversion nicht ausgewiesen“. So steht es auch im Eintrag.
 - [ ] Wortlaut von Titel und Abstract: Freigabe durch Justus. Danach keine Änderung ohne neue Freigabe.
-- [ ] Kurz vor der Einreichung die Suche in fremden Lean-Repos wiederholen, dann auch im Quelltext, siehe Lücken.
+- [ ] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) lesen lassen und vor diesem Eintrag mergen, die Texte verweisen darauf.
+- [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
 - [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.
 
 ## Suche nach fremden Beweisen, 26.12.2026, etwa 9:00 bis 9:15 Uhr (UTC)
 
 | Wo | Wonach | Ergebnis |
 |---|---|---|
-| Websuche, vier Anfragen | Epidemiemodelle mit Alter in Lean und Mathlib; in atlas-lean und left-to-solve-biology; McKendrick–von Foerster; Isabelle, Coq, Rocq | kein fremder Beweis zu einem Epidemiemodell mit Lebensalter. Gefunden: eine Arbeit zum einfachen SIR-Modell in Isabelle/HOL (arXiv 2605.02474) und eine zu Wachstumsrate und Reproduktionszahlen (arXiv 2605.30382), beide anderes Thema |
+| Websuche, vier Anfragen | Epidemiemodelle mit Alter in Lean und Mathlib; in atlas-lean und left-to-solve-biology; McKendrick–von Foerster; Isabelle, Coq, Rocq | kein Treffer zu einem Epidemiemodell mit Lebensalter (es gibt aber welche, siehe letzte Zeile). Gefunden: eine Arbeit zum einfachen SIR-Modell in Isabelle/HOL (arXiv 2605.02474) und eine zu Wachstumsrate und Reproduktionszahlen (arXiv 2605.30382), beide anderes Thema |
 | Palomar, Schnittstelle, 4677 Einträge | 17 Suchwörter, dazu MSC 92D (nur die ersten 25 Treffer) | kein Eintrag zu Epidemien mit Altersstruktur. PALOMAR-2026-12-11-000035 betrifft die effektive Populationsgröße mit Altersstruktur, anderes Thema. Zu Epidemien sonst die beiden eigenen Einträge |
+| Quelltext von atlas-lean, left-to-solve-biology mit zehn Forks und kleineren Repos (Literaturthread, 9:09 bis etwa 9:25 Uhr UTC, `literatur/2026-12-26_alter-lean-repos.md`) | Liste im Bericht | **kein fremder Beweis zu den sieben Sätzen.** Aber fremde Lean-Arbeit zu Epidemien mit Lebensalter in atlas-lean: ein Beweis zu Kumar und Abbas 2020 (lebenslange Immunität, Gleichgewichte als Lösungen einer Gleichung) und unbewiesene Zielaussagen zu Djaoué u. a. 2026. Beides ist in `EXPLAINER.md` und den Metadaten genannt, nicht nachgeprüft |
 
 Keine Suche wurde vom Sicherheitsfilter gestoppt.
 
-**Lücken:** Der Quelltext von atlas-lean, left-to-solve-biology und deren Forks wurde für das Thema Alter nicht durchsucht, diese Sitzung hat darauf keinen Zugriff. Eine Codesuche auf GitHub gab es nicht. Die Suchen vom 24. und 25.12. dort hatten andere Suchwörter. „Nicht gefunden“ heißt nicht „gibt es nicht“.
+**Lücken:** Eine Codesuche über ganz GitHub gab es nicht. In atlas-lean sind nur die naheliegenden Ordner durchsucht, von left-to-solve-biology nur zehn Forks. Einzelheiten in Abschnitt 5 des Berichts. „Nicht gefunden“ heißt nicht „gibt es nicht“.
 
 ## Wortlaut, der leicht falsch wird
 
