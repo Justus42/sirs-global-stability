@@ -1,0 +1,2 @@
+periodic orbit, step ~0.02: period 136.73656942, residual 7.7e-13, |Floquet multipliers| [0.999997 0.937195 0.237152 0.237152 0.08955  0.       0.      ]
+periodic orbit, step ~0.01: period 136.73656942, residual 1.2e-12, |Floquet multipliers| [0.999997 0.937195 0.237152 0.237152 0.08955  0.       0.      ]
