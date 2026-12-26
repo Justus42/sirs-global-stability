@@ -1,0 +1,101 @@
+import SIRS.AgeGroups.Statement
+/-!
+Checks of the reader for `SIRS/AgeGroups/Statement.lean` (commit 5afee79). Not part of the project's proofs.
+Copy it to a `.lean` file outside the repository and run `lake env lean <file>` in `lean/`.
+
+* `stableHalf_fails_trivially`: with zero contacts allowed, `¬ StableHalf 3` needs no unstable equilibrium.
+* `fails_of_examples`: (b) and (c) already give the summary for positive rates and contacts.
+-/
+open Set Filter Topology SIRS SIRS.AgeGroups SIRS.AgeGroups.Params
+
+/-- Only the first group has contacts, and only among its own members. -/
+noncomputable def lonely : Params 3 where
+  N _ := 1
+  η _ := 1 / 3
+  ρ := ![1, 1, 0]
+  μ := ![0, 0, 1]
+  θ _ := 0
+  γ _ := 1
+  ε _ := 0
+  φ := 0
+  lam := ![![4, 0, 0], ![0, 0, 0], ![0, 0, 0]]
+
+theorem lonely_valid : lonely.Valid := by
+  constructor
+  all_goals first
+    | (intro i j; fin_cases i <;> fin_cases j <;> norm_num [lonely])
+    | (intro i; fin_cases i <;> norm_num [lonely, before, births, Fin.sum_univ_succ])
+    | (norm_num [lonely, before, births, Fin.sum_univ_succ])
+
+theorem lonely_spreads : lonely.SAPositive := by
+  refine ⟨![1, 1, 1], ?_, 2, ?_, by norm_num⟩
+  · refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> fin_cases i <;>
+      norm_num [field, force, lonely, before, births, Fin.sum_univ_succ]
+  · rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not, Matrix.det_fin_three]
+    simp [matrixA, lonely, Matrix.algebraMap_matrix_apply]
+    norm_num
+
+theorem lonely_assumptions : lonely.Assumptions :=
+  ⟨lonely_valid, fun _ => rfl, fun _ => by norm_num [lonely], lonely_spreads⟩
+
+theorem lonely_interior :
+    ((![1/2, 1/2, 1/2], ![1/4, 1/8, 1/16]) : State 3) ∈ lonely.interiorEquilibria := by
+  refine ⟨fun i => ?_, ?_⟩
+  · fin_cases i <;> norm_num
+  · refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> fin_cases i <;>
+      norm_num [field, force, lonely, before, births, Fin.sum_univ_succ]
+
+/-- Infective people only in the last group. They infect nobody. -/
+noncomputable def away (t : ℝ) : State 3 :=
+  (![1, 1, 1 - Real.exp (-t) / 2], ![0, 0, Real.exp (-2 * t) / 2])
+
+theorem field_away (t : ℝ) :
+    lonely.field (away t) = (![0, 0, Real.exp (-t) / 2], ![0, 0, -Real.exp (-2 * t)]) := by
+  refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> fin_cases i <;>
+    norm_num [field, force, lonely, before, births, away, Fin.sum_univ_succ]
+  ring
+
+theorem away_solves : Solves lonely.field away := by
+  intro t _
+  have h1 : HasDerivAt (fun t : ℝ => 1 - Real.exp (-t) / 2) (Real.exp (-t) / 2) t := by
+    convert ((hasDerivAt_neg t).exp.div_const 2).const_sub 1 using 1
+    ring
+  have h2 : HasDerivAt (fun t : ℝ => Real.exp (-2 * t) / 2) (-Real.exp (-2 * t)) t := by
+    convert (((hasDerivAt_id' t).const_mul (-2)).exp).div_const 2 using 1
+    ring
+  rw [field_away]
+  refine (HasDerivAt.prodMk ?_ ?_).hasDerivWithinAt
+  · rw [hasDerivAt_pi]
+    intro i
+    fin_cases i
+    exacts [hasDerivAt_const t 1, hasDerivAt_const t 1, h1]
+  · rw [hasDerivAt_pi]
+    intro i
+    fin_cases i
+    exacts [hasDerivAt_const t 0, hasDerivAt_const t 0, h2]
+
+theorem stableHalf_fails_trivially : ¬ StableHalf 3 := by
+  intro h
+  have hlim := (h lonely lonely_assumptions _ lonely_interior).2 away away_solves ⟨fun i => ?_, ?_⟩
+  · have h0 : Tendsto (fun t => (away t).2 0) atTop (𝓝 (1 / 4)) := by
+      have := ((continuous_apply (0 : Fin 3)).comp continuous_snd).continuousAt.tendsto.comp hlim
+      simpa [Function.comp_def] using this
+    have h1 : Tendsto (fun t => (away t).2 0) atTop (𝓝 0) := by simp [away]
+    exact absurd (tendsto_nhds_unique h0 h1) (by norm_num)
+  · fin_cases i <;> norm_num [away]
+  · intro hh
+    have := hh.2 2
+    norm_num [away] at this
+
+/-- The summary with positive rates and contacts. It follows from (b) and (c) just as directly. -/
+theorem fails_of_examples (hb : FourGroupsTheorem) (hc : ThreeGroupsTheorem) :
+    (¬ ∀ P : Params 4, P.Assumptions → P.Positive → P.interiorEquilibria.Subsingleton) ∧
+    (¬ ∀ P : Params 3, P.Assumptions → P.Positive → ∀ e ∈ P.interiorEquilibria,
+      StableIn P.field (box 3) e ∧
+        ∀ u : ℝ → State 3, Solves P.field u → u 0 ∈ box 3 \ healthy 3 → Tendsto u atTop (𝓝 e)) := by
+  obtain ⟨a, p, s, hs, s', hs', -, -, hne, -, -⟩ := hb
+  obtain ⟨a', p', e, he, hn⟩ := hc
+  exact ⟨fun h => hne (h _ a p hs hs'), fun h => hn (h _ a' p' e (he ▸ rfl)).1⟩
+
+#print axioms stableHalf_fails_trivially
+#print axioms fails_of_examples

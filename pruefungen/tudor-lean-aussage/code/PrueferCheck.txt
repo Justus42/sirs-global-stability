@@ -1,0 +1,2 @@
+'stableHalf_fails_trivially' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fails_of_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
