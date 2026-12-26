@@ -1,6 +1,6 @@
 # Gegenbeispiele zur Vermutung von Forien, Pang, Pardoux und Zotsa-Ngoufack: Beweise
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis plus Rechnung mit strenger Fehlerkontrolle, kein Lean. Eine andere Sitzung hat die erste Fassung (`abf4225`) gegengelesen und die strengen Rechnungen mit eigenen Programmen bestätigt (`../../pruefungen/pr-333.md`, Pull Request 335). **Danach geändert und noch von keiner dritten Sitzung gelesen:** Beispiel D ohne Unterschiede zwischen den Menschen, das betrifft Schritt 1D in 5.3. Der Gedanke dazu stammt vom Prüfer. Kurzfassung in Alltagssprache: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis plus Rechnung mit strenger Fehlerkontrolle, kein Lean. Eine andere Sitzung hat die erste Fassung (`abf4225`) gegengelesen und die strengen Rechnungen mit eigenen Programmen bestätigt (`../../pruefungen/pr-333.md`, Pull Request 335). Danach kam Beispiel D ohne Unterschiede zwischen den Menschen dazu (Schritt 1D in 5.3). Der Gedanke stammt vom Prüfer, eine dritte Sitzung hat ihn gelesen und keinen Fehler gefunden (Pull Request 337). Kurzfassung in Alltagssprache: `BERICHT.md`.
 Quelle der Vermutung: [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Conjecture 4.1 und 4.2. Korrigierte Voraussetzungen **K1** und **K2**: `../forien-voraussetzungen/BEWEIS.md` (Pull Request 329). K1 ersetzt in 4.3 die feste Zeit t_δ durch eine zufällige mit endlichem Mittelwert. K2 streicht zusätzlich die Bedingung mit h in 4.4 und verlangt S(0) > 0.
 
 ## 1. Beispiele und Aussagen
@@ -210,6 +210,7 @@ Aus S' = n(t−6) − SF, S beschränkt und ∫F = ∞ folgt S(t) = ∫_{−∞}
 ## 7. Was streng ist und was nicht
 
 - Satz 1 und die Dauerwelle in Satz 4 sind von zwei unabhängig geschriebenen Programmen mit strenger Fehlerkontrolle bestätigt (hier und `../../pruefungen/code/pr-333/`). Beide stammen vom selben KI-Modell.
-- Satz 2 und 3 sind Handbeweise. Schritt 1D hat noch keine dritte Sitzung gelesen.
+- Satz 2 und 3 sind Handbeweise, gegengelesen, aber nicht in Lean.
+- **Der übliche Start in D ist nicht erfasst.** Schritt 1 verschiebt ξ bei festem η, braucht also Starts, bei denen ξ von η abhängen darf. Ist ξ = 0 für alle und nur I(0) wählbar, folgt aus (3) in Lemma 1 nur u(0) = 0 statt (V). Für diese Starts gibt es nur Simulationen.
 - Der Beweis nennt keinen einzelnen Start, der nicht einläuft. Er zeigt, dass es ihn gibt und dass die einlaufenden Starts eine magere Menge bilden.
 - Dass die Verläufe in B und D auf eine Dauerwelle zulaufen, ist nur simuliert (`simulate.py`).

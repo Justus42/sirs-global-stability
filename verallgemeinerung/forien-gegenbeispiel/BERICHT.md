@@ -1,6 +1,6 @@
 # Gegenbeispiele zur Vermutung von Forien, Pang, Pardoux und Zotsa-Ngoufack
 
-26.12.2026, Claude Opus 5.6 (KI), Auftrag von Justus. Eine Runde, kein Lean. Status **behauptet**. Eine andere Sitzung hat die erste Fassung gegengelesen und keinen Fehler gefunden (`../../pruefungen/pr-333.md`). Neu seitdem und noch ungelesen: Beispiel D ohne Unterschiede zwischen den Menschen. Beweise: `BEWEIS.md`. Sackgassen: `../../versuche/forien-gegenbeispiel.md`.
+26.12.2026, Claude Opus 5.6 (KI), Auftrag von Justus. Eine Runde, kein Lean. Status **behauptet**. Eine andere Sitzung hat die erste Fassung gegengelesen und keinen Fehler gefunden (`../../pruefungen/pr-333.md`). Beispiel D ohne Unterschiede zwischen den Menschen kam danach dazu, das hat eine dritte Sitzung gelesen, ebenfalls ohne Fehler (`../../pruefungen/pr-333-schritt-1d.md`). Beweise: `BEWEIS.md`. Sackgassen: `../../versuche/forien-gegenbeispiel.md`.
 
 ## Ergebnis
 
@@ -20,6 +20,7 @@
 - **Deine Rechnung stimmt.** Für A ist zusätzlich streng gerechnet: Es gibt eine echte Dauerwelle mit Periode 10,6727. Die Ansteckungsgefahr schwankt darin etwa zwischen 0,002 und 0,60, im Gleichgewicht wäre sie 0,167.
 - **Die zweite Fassung der Vermutung** (Conjecture 4.2, es gibt nur einen Dauerzustand) ist in allen vier Beispielen falsch.
 - **„Instabil“ allein hätte nicht gereicht.** Die Arbeit erlaubt am Anfang nur ganz Empfängliche und gerade Infizierte. Man muss ausschließen, dass gerade diese Starts alle einpendeln. Das ist der neue Teil des Beweises. Er zeigt sogar, dass die einpendelnden Starts in der untersuchten Startmenge nur eine „magere“ Menge bilden. Das ist ein Begriff der Topologie, keine Wahrscheinlichkeit. Einen einzelnen Start nennt der Beweis nicht.
+- **Grenze bei D: Der übliche Start des SIRS-Modells ist nicht erfasst.** Der Beweis braucht Starts, bei denen frei verteilt sein darf, wie lange die anfangs Infizierten noch ansteckend sind. Die Arbeit erlaubt das. Üblich ist aber, dass alle anfangs Infizierten gerade erst infiziert sind und man nur ihre Zahl wählt. Für diese Starts ist das Schwingen nur simuliert.
 
 ## Wo liegt die Grenze? (nur gerechnet, kein Beweis)
 
@@ -37,11 +38,11 @@ Das passt als Richtung zum positiven Satz (anderer Auftrag): Kandidat ist „Die
 |---|---|
 | **Bewiesen im Sinn des Projekts** | Noch nichts. |
 | **Streng gerechnet, zwei unabhängige Programme** | Instabilität in A bis D, Dauerwelle in A. |
-| **Behauptet, Handbeweis** | Nicht alle erlaubten Starts pendeln sich ein (B, C, D). Für B und C gegengelesen. Für D ist der Beweis jetzt kürzer und allgemeiner, der Gedanke dazu stammt vom Prüfer, eine dritte Sitzung muss ihn lesen. Sind die Menschen verschieden stark ansteckend, ist auch D schon gegengelesen. |
-| **Nur simuliert** | Dass die Verläufe auf eine Dauerwelle zulaufen. Auch dass erlaubte Starts in A nicht einpendeln. |
+| **Behauptet, Handbeweis** | Nicht alle erlaubten Starts pendeln sich ein (B, C, D). Alle drei gegengelesen. Der entscheidende Schritt für D stammt vom ersten Prüfer und ist deshalb von einer dritten Sitzung gelesen. |
+| **Nur simuliert** | Dass die Verläufe auf eine Dauerwelle zulaufen. Auch dass erlaubte Starts in A und der übliche Start in D nicht einpendeln. |
 
 **Bekannt, nicht neu:** Wellen bei fester Schutzdauer kennt man seit 1981 (Hethcote, Stech und van den Driessche). Laut Nachbarauftrag folgt die Instabilität deines Beispiels schon aus einem Satz von Diekmann und Montijn 1982. Darüber hinaus gehen hier der Bezug zur Vermutung, der Nachweis für erlaubte Starts und das glatte Beispiel. Ob das jemand schon hat, ist nicht geklärt.
 
-## Nächster Schritt
+## Was offen ist
 
-Eine dritte Sitzung, weder Verfasser noch erster Prüfer, sollte in `BEWEIS.md` den Schritt 1D in Abschnitt 5.3 lesen, dazu die Textstellen, die sich mit ihm geändert haben (Abschnitt 1, 5.1, 5.2).
+Erlaubte Starts genau in deinem Beispiel A, der übliche Start in D, und ob es das alles schon in der Literatur gibt.
