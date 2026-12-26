@@ -42,7 +42,7 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 
 - [x] `lake comparator` und voller Lauf auf GitHub am Commit 838f0a9 bestanden (Lauf 51927774701, Build 47 Minuten bei einer Grenze von 75).
 - [x] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) ist auf `main`.
-- [ ] Runde 14 in `LOG.md` nachtragen (Koordinator): Faktor 2 (314, 316), Bild und Erklärung (312, 322) und dieser Eintrag fehlen dort.
+- [x] Runde 14 steht in `LOG.md` (Pull Request 327), auch Faktor 2, Bild und Erklärung und dieser Eintrag.
 - [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Bisher las Antigravity nur den Handbeweis zu zwei Niveaus und die Aussagen zu Eindeutigkeit und Einpendeln. Faktor 2, zwei Niveaus und gegebene Starts in Lean sowie die Texte hat keines gelesen.
 - [x] Welches Modell hinter Antigravity stand: Gemini 4 Helium, Stufe high, laut Justus (26.12.2026). Der Bericht selbst nennt keines, beides steht so im Eintrag.
 - [ ] Wortlaut von Titel und Abstract: Freigabe durch Justus. Danach keine Änderung ohne neue Freigabe.
