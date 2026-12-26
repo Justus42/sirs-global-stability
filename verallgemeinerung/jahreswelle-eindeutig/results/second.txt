@@ -1,0 +1,15 @@
+full model: smallest eps*g/w with two stable annual waves
+eps=0.001: none at 1.59, two at 1.65 (g/w=1653), e.g. R0=1.121 T*w=0.48168 i(0)=0.0001867 / 0.0001013 multipliers 0.956 0.942
+eps=0.003: none at 2.05, two at 2.11 (g/w=704), e.g. R0=1.172 T*w=0.63851 i(0)=0.0007128 / 0.0003667 multipliers 0.916 0.981
+eps=0.005: none at 2.31, two at 2.38 (g/w=475), e.g. R0=1.245 T*w=0.65953 i(0)=0.001415 / 0.0006756 multipliers 0.940 0.927
+eps=0.01: none at 2.90, two at 2.97 (g/w=297), e.g. R0=1.172 T*w=1.06270 i(0)=0.001967 / 0.0008052 multipliers 0.958 0.854
+eps=0.012: none at 2.90, two at 2.97 (g/w=247), e.g. R0=1.245 T*w=0.96263 i(0)=0.002783 / 0.001486 multipliers 0.970 0.953
+eps=0.015: none at 3.23, two at 3.29 (g/w=220), e.g. R0=1.172 T*w=1.27426 i(0)=0.002591 / 0.001216 multipliers 0.974 0.917
+eps=0.02: none at 3.56, two at 3.62 (g/w=181), e.g. R0=1.245 T*w=1.18093 i(0)=0.005268 / 0.001835 multipliers 0.888 0.923
+limit equation of limit.py
+K=1.5 rho=80 K*rho^(1/4)=4.49: one wave
+K=1.5 rho=200 K*rho^(1/4)=5.64: two stable waves at T/T0=1.085, u(0)-log(rho) = 1.109 / 0.286
+K=1.0 rho=350 K*rho^(1/4)=4.33: one wave
+K=1.0 rho=900 K*rho^(1/4)=5.48: two stable waves at T/T0=1.040, u(0)-log(rho) = 0.815 / 0.180
+K=0.5 rho=4000 K*rho^(1/4)=3.98: one wave
+K=0.5 rho=12000 K*rho^(1/4)=5.23: two stable waves at T/T0=1.010, u(0)-log(rho) = 0.456 / 0.141

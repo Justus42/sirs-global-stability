@@ -1,7 +1,7 @@
 """Global test for the cosine season: does ANY non-annual attractor survive at smaller g/w
 than the local threshold of cosine.py?  Start from attractors of period k T found at large
 g/w, then walk: change (c, R0, T) a little, restart from the old state, let it settle, accept
-if the end state is still not T-periodic and c went down (or stayed within 2 %)."""
+if the end state is still not T-periodic.  A second ANNUAL wave is not searched, see second.py."""
 import sys, time
 from multiprocessing import Pool
 import numpy as np

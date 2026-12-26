@@ -1,6 +1,7 @@
 """One city, contact rate R0 g (1 + eps cos(2 pi t / T)), w = 1, g = c.
 For each strength eps: the smallest c = g/w for which the T-periodic wave is unstable for
-some R0 and some T (local test: Newton + multipliers)."""
+some R0 and some T (local test: Newton + multipliers).  Follows ONE wave from eps = 0: a second
+annual wave is invisible here, see second.py."""
 import sys
 from multiprocessing import Pool
 import numpy as np

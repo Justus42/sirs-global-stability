@@ -41,8 +41,9 @@ def F(y, K, n=300):
     return 1 + q[2] + q[5] + q[2] * q[5] - q[3] * q[4]
 
 
-G = [(a, b) for a in np.linspace(-2, 5, 12) for b in np.linspace(-2.5, 2.5, 14)]
-for K in (2.6, 2.8, 2.9, 2.95, 2.96, 2.97, 2.98, 3.0, 3.1):
-    S = sorted((F(np.array(g), K), g) for g in G)[:3]
-    m = min((minimize(F, g, args=(K,), method="Nelder-Mead") for _, g in S), key=lambda r: r.fun)
-    print(f"K={K}: smallest 1+tr+det = {m.fun:.4f} (fine {F(m.x, K, 2000):.4f}) at rho, T = {np.exp(np.clip(m.x, [-3, -2.5], [5, 2.5])).round(3)}", flush=True)
+if __name__ == "__main__":
+    G = [(a, b) for a in np.linspace(-2, 5, 12) for b in np.linspace(-2.5, 2.5, 14)]
+    for K in (2.6, 2.8, 2.9, 2.95, 2.96, 2.97, 2.98, 3.0, 3.1):
+        S = sorted((F(np.array(g), K), g) for g in G)[:3]
+        m = min((minimize(F, g, args=(K,), method="Nelder-Mead") for _, g in S), key=lambda r: r.fun)
+        print(f"K={K}: smallest 1+tr+det = {m.fun:.4f} (fine {F(m.x, K, 2000):.4f}) at rho, T = {np.exp(np.clip(m.x, [-3, -2.5], [5, 2.5])).round(3)}", flush=True)
