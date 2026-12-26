@@ -21,6 +21,6 @@ Example 2. Krawczyk test on a box of radius 1e-33: PASSED
   I_3' at the start / I_3* = [44.8697399994 +/- 1.66e-11] > 0, so the solution is not constant
   max-norm of DP^256 <= 4.707e-06  < 1: STABLE
   so every multiplier of the return map has modulus <= 0.953214
-  leading multiplier (not needed for the proof): [0.95276833 +/- 1.63e-9]
+  leading multiplier (not needed for the proof): 0.9526041707, error below 1e-10
   coordinates of region.cpp: u = [1.00021204586 +/- 2.03e-13]  max |w_i| <= 1.1e-07 (inside the contraction zone)
-  time 50 s, precision 320 bits, 400 steps, order 44
+  time 43 s, precision 320 bits, 400 steps, order 44

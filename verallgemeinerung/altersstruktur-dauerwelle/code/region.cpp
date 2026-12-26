@@ -191,7 +191,8 @@ static M6 invOrth(const M6& B) {                               // B^-1 = B^T (Id
   return mul(T, G); }
 
 struct Set {                                                   // m + C r0 + B r, optionally Dphi = Vm + W Vr
-  V6 m, R0, R; M6 C, B; bool var = false; M6 Vm, W, Vr;
+  V6 m, R0, R; M6 C, B; I time; bool var = false;   // time: elapsed so far
+  M6 Vm, W, Vr;
   V6 box() const { V6 a = mul(C, R0), b = mul(B, R), x; for (int i = 0; i < D; i++) x[i] = m[i] + a[i] + b[i]; return x; }
   void step(I h) {
     M6 A = flowJac(box(), h); V6 z = flowPoint(m, h), m1; for (int i = 0; i < D; i++) m1[i] = I(midp(z[i]));
@@ -208,7 +209,7 @@ struct Set {                                                   // m + C r0 + B r
     double left = t;
     while (left > 0) { V6 X = box(); for (auto& x : X) if (!sane(x) || wid(x) > 1.0) throw Fail("too wide");
       double h = 0.6 / norm(jac(X)); if (1.3 * h > left) h = left;
-      for (int tr = 0;; tr++) { try { step(I(h)); break; } catch (Fail&) { if (tr > 6) throw; h *= 0.5; } }
+      for (int tr = 0;; tr++) { try { step(I(h)); time += I(h); break; } catch (Fail&) { if (tr > 6) throw; h *= 0.5; } }
       left -= h; } }
   // Points of the set are moved along the flow to {v_3 = 0}; with v_3 as time, dz/dv_3 = f/f_6.
   // Result: z' = z + rho (0 - v_3), rho in the returned box; S encloses all points on the way.
@@ -310,7 +311,7 @@ static void taylorTM(const TV& z, std::vector<TV>& X) {        // same recurrenc
       s.fin(); t.fin(); X[k + 1][i] = s; X[k + 1][3 + i] = t; } } }
 
 struct TSet {                                                  // p(s) + B r
-  TV p; V6 R; M6 B = ident();
+  TV p; V6 R; M6 B = ident(); I time;
   V6 prange() const { V6 x; for (int i = 0; i < D; i++) x[i] = p[i].range(); return x; }
   V6 box() const { V6 x = prange(), b = mul(B, R); for (int i = 0; i < D; i++) x[i] += b[i]; return x; }
   void absorb(V6 d) { M6 Bi = invOrth(B); V6 q = mul(Bi, d); for (int i = 0; i < D; i++) R[i] += q[i]; }
@@ -328,7 +329,7 @@ struct TSet {                                                  // p(s) + B r
     double left = t; TM one = th; one.c[0] += I(1.0); one.fin();
     while (left > 0) { V6 X = box(); for (auto& x : X) if (!sane(x) || wid(x) > 1.2) throw Fail("too wide");
       double h = HS / norm(jac(X)); if (1.3 * h > left) h = left;
-      for (int tr = 0;; tr++) { try { step(one * I(h)); break; } catch (Fail&) { if (tr > 6) throw; h *= 0.5; } }
+      for (int tr = 0;; tr++) { try { TM hs = one * I(h); step(hs); time += hs.range(); break; } catch (Fail&) { if (tr > 6) throw; h *= 0.5; } }
       left -= h; } }
   static double HS;
   // On the section: z' = z - rho v_3 with rho in hull f/f_6 along the way (see Set::toSection).
@@ -353,6 +354,16 @@ static TM fitTime(const TV& p, double skip, double& t0) {      // float guess of
   // mixed terms: x = t0 + (up_a - t0) + (up_b - t0) + c_ab
   th.fin(); return th; }
 
+// Which return is it? On each piece v_3 is shown to increase strictly on a window of times around
+// the end time. If the crossing times of all pieces lie in the intersection of all windows, every
+// start has exactly one crossing there, so the pieces together define one single map.
+const double WIN = 1e-4;
+static I crossing(const V6& X, I time, I* window) {             // times of all crossings of the set
+  I f6 = rhs(apriori(X, sym(WIN)))[5]; if (!(f6.lo() > 0)) throw Fail("window");
+  double t = (I(mag(X[5])) / I(f6.lo())).hi(); if (!(t < WIN)) throw Fail("window");
+  if (window) { window->n = -(time - I(WIN)).hi(); window->h = (time + I(WIN)).lo(); }  // inside the window of every member
+  return time + sym(t); }
+
 struct Img { I u, w[4], du; };
 static Img imageTM(const TSet& S, double um, double ur) {       // start had u = um + ur s_0
   TV z = S.section(); TM u; for (int i = 0; i < 5; i++) addsc(u, z[i], ell[i]); for (int i = 0; i < 5; i++) u.c[0] = u.c[0] - ell[i] * I(EQ[i]); u.fin();
@@ -364,6 +375,8 @@ static bool inTube(const Img& o) { bool ok = o.u.lo() > UA && o.u.hi() < UB; for
 
 // ---------------------------------------------------------------- jobs
 struct Stat { std::mutex mu; long pieces = 0, bad = 0; double wmax[4] = {0, 0, 0, 0}; double umin = 9, umax = -9, drift = 9, kappa = 0; std::string why;
+  double hlo = 9, hhi = -9, wlo = -9, whi = 9;                  // crossing times, common window
+  void when(I h) { std::lock_guard<std::mutex> g(mu); hlo = min(hlo, h.lo()); hhi = max(hhi, h.hi()); }
   void good(const Img& o, double dr) { std::lock_guard<std::mutex> g(mu); pieces++; for (int n = 0; n < 4; n++) wmax[n] = max(wmax[n], mag(o.w[n])); umin = min(umin, o.u.lo()); umax = max(umax, o.u.hi()); drift = min(drift, dr); } };
 static std::string tell(const Img& o) { char t[200]; snprintf(t, 200, "u' [%.5f,%.5f] du [%.1e,%.1e] w' %.1e %.1e %.1e %.1e", o.u.lo(), o.u.hi(), o.du.lo(), o.du.hi(), mag(o.w[0]), mag(o.w[1]), mag(o.w[2]), mag(o.w[3])); return t; }
 
@@ -377,13 +390,14 @@ static void tubePiece(double ua, double ub, int depth, Stat& st) {
       else if (ua >= 1 + DEL) { dr = -o.du.hi(); if (!(dr > 0 && o.u.lo() > 1 - DEL)) { ok = false; why = "drift "; } }
       else if (!(o.u.lo() > 1 - DEL && o.u.hi() < 1 + DEL)) { ok = false; why = "centre "; } }
     if (std::getenv("PRINT")) { printf("exact %.17e %.17e", o.u.lo(), o.u.hi()); for (int n = 0; n < 4; n++) printf(" %.17e %.17e", o.w[n].lo(), o.w[n].hi()); puts(""); }
+    if (ok && DEL > 0 && ub > 1 - DEL && ua < 1 + DEL && std::getenv("WINDOW")) st.when(crossing(S.box(), S.time, nullptr));
     if (ok) { st.good(o, dr); return; } why += tell(o);
   } catch (Fail& e) { why = e.what(); }
   if (depth == 0) { std::lock_guard<std::mutex> g(st.mu); st.bad++; st.why = why + " at u = " + std::to_string(ua); return; }
   double m = 0.5 * (ua + ub); tubePiece(ua, m, depth - 1, st); tubePiece(m, ub, depth - 1, st); }
 
 static void dpPiece(double ua, double ub, const double* sc, Stat& st) {  // contraction factor of DP near u = 1
-  try { double um; Set S = tube(ua, ub, true, um); S.startVar(); S.propagate(guess(S.m, 0.02)); V6 sw; I T; S.toSection(sw, T);
+  try { double um; Set S = tube(ua, ub, true, um); S.startVar(); S.propagate(guess(S.m, 0.02)); V6 sw; I T; S.toSection(sw, T); I win, hit = crossing(S.box(), S.time, &win);
     M6 V = S.V(), G = ident(); double e = growth(sw, T); for (auto& r : G) for (auto& x : r) x += sym(e); V = mul(G, V);
     V6 f = rhs(sw); M6 P; for (int i = 0; i < 5; i++) for (int j = 0; j < 5; j++) P[i][j] = V[i][j] - f[i] / f[5] * V[5][j];
     // local coordinates (u, w): z = E + X (u, w); X is column 0 = curve direction, columns n+1 = unit w_n
@@ -394,7 +408,7 @@ static void dpPiece(double ua, double ub, const double* sc, Stat& st) {  // cont
     for (int n = 0; n < 4; n++) for (int j = 0; j < 5; j++) Y[n + 1][j] = (IDX[n] == j ? I(1.0) : I()) - c1[n] * ell[j];
     double kap = 0;
     for (int i = 0; i < 5; i++) { double s = 0; for (int j = 0; j < 5; j++) { I q; for (int a = 0; a < 5; a++) for (int b2 = 0; b2 < 5; b2++) q += Y[i][a] * P[a][b2] * X[b2][j]; s += (I(mag(q)) * I(sc[j]) / I(sc[i])).hi(); } kap = max(kap, s); }
-    std::lock_guard<std::mutex> g(st.mu); st.pieces++; st.kappa = max(st.kappa, kap);
+    std::lock_guard<std::mutex> g(st.mu); st.pieces++; st.kappa = max(st.kappa, kap); st.hlo = min(st.hlo, hit.lo()); st.hhi = max(st.hhi, hit.hi()); st.wlo = max(st.wlo, win.lo()); st.whi = min(st.whi, win.hi());
   } catch (Fail& e) { std::lock_guard<std::mutex> g(st.mu); st.bad++; st.why = e.what(); } }
 
 struct Box { double lo[6], hi[6]; };
@@ -429,12 +443,14 @@ int main(int argc, char** argv) {
     setupPoly(5, dg); parallel(g.size() - 1, th, [&](int i) { tubePiece(g[i], g[i + 1], dep, st); });
     printf("tube u in [%.4f, %.4f]: %ld pieces proved, %ld failed %s\n", a, b, st.pieces, st.bad, st.why.c_str());
     printf("  u' in [%.6f, %.6f], |w'| <= %.2e %.2e %.2e %.2e, smallest step of u towards 1: %.3e\n", st.umin, st.umax, st.wmax[0], st.wmax[1], st.wmax[2], st.wmax[3], st.drift);
+    if (st.hlo <= st.hhi) printf("  centre zone: crossing times in [%.9f, %.9f]\n", st.hlo, st.hhi);
   } else if (cmd == "dp") {                                    // dp PIECES s1 s2 s3 s4
     int n = atoi(argv[3]); double sc[5] = {1, atof(argv[4]), atof(argv[5]), atof(argv[6]), atof(argv[7])};
     std::vector<double> g; for (int i = 0; i < n; i++) g.push_back(1 - DEL + 2 * DEL * i / n); g[0] = 1 - DEL; g.push_back(1 + DEL);
     parallel(n, th, [&](int i) { dpPiece(g[i], g[i + 1], sc, st); });
-    printf("contraction on |u-1| <= %.3f: %ld pieces, %ld failed %s, factor <= %.6f\n", DEL, st.pieces, st.bad, st.why.c_str(), st.kappa);
-    if (!(st.kappa < 1)) st.bad++;
+    printf("contraction on |u-1| <= %.4g: %ld pieces, %ld failed %s, factor <= %.6f\n", DEL, st.pieces, st.bad, st.why.c_str(), st.kappa);
+    printf("  crossing times in [%.9f, %.9f], common window [%.9f, %.9f]\n", st.hlo, st.hhi, st.wlo, st.whi);
+    if (!(st.kappa < 1) || !(st.wlo < st.hlo && st.hhi < st.whi)) st.bad++;
   } else if (cmd == "box") {                                   // box PRE DEPTH lo1 hi1 ... lo6 hi6
     int pre = atoi(argv[3]), dep = atoi(argv[4]); std::vector<Box> v(1); for (int i = 0; i < 6; i++) { v[0].lo[i] = atof(argv[5 + 2 * i]); v[0].hi[i] = atof(argv[6 + 2 * i]); }
     for (int s = 0; s < pre; s++) { std::vector<Box> w; for (auto& b : v) { int k = 0; for (int i = 1; i < 6; i++) if ((b.hi[i] - b.lo[i]) * SPL[i] > (b.hi[k] - b.lo[k]) * SPL[k]) k = i; double m = 0.5 * (b.lo[k] + b.hi[k]); Box p = b, q = b; p.hi[k] = m; q.lo[k] = m; w.push_back(p); w.push_back(q); } v = w; }

@@ -13,6 +13,9 @@ Example 1, chain
       u' in [0.962066, 1.037695], |w'| <= 9.42e-07 1.10e-06 7.40e-07 8.04e-07, smallest step of u towards 1: 9.000e+00 
   N_4: UA UB DEL = .96 1.04 .001, half-widths 1e-5 1e-5 1e-5 1e-5 -> 1e-5 1e-5 1e-5 1e-5, degree 4
     tube u in [0.9600, 1.0401]: 29 pieces proved, 0 failed 
-      u' in [0.962066, 1.037694], |w'| <= 4.17e-07 4.60e-07 2.50e-07 2.89e-07, smallest step of u towards 1: 4.422e-05 
-    contraction on |u-1| <= 0.002: 400 pieces, 0 failed , factor <= 0.981749 
+      u' in [0.962066, 1.037694], |w'| <= 4.17e-07 4.60e-07 2.50e-07 2.89e-07, smallest step of u towards 1: 4.422e-05
+      centre zone: crossing times in [0.242129108, 0.242182512] 
+    contraction on |u-1| <= 0.001001: 400 pieces, 0 failed , factor <= 0.981749
+      crossing times in [0.242129107, 0.242182521], common window [0.242082258, 0.242229370] 
+  same return on all pieces, and it is the period of orbit.py
   PROVED

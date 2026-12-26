@@ -133,11 +133,15 @@ def main():
     print(f"  max-norm of DP^{n} <= {float(nrm):.3e}  {'< 1: STABLE' if nrm < 1 else 'no statement'}")
     assert nrm < 1
     print(f"  so every multiplier of the return map has modulus <= {float(nrm) ** (1 / n) * (1 + 1e-9):.6f}")
-    r, v = arb(1), [arb(1)] * 5                            # power iteration, information only
-    for _ in range(3):
-        v = [sum(P[i, j] * v[j] for j in range(5)) for i in range(5)]
-        r, v = v[0], [x / v[0] for x in v]
-    print("  leading multiplier (not needed for the proof):", r.str(8))
+    # leading multiplier, not needed for the proof: guess by power iteration, then det(DP - x)
+    # must change its sign between guess - 5e-11 and guess + 5e-11
+    v = [arb(1)] * 5
+    for _ in range(2000):
+        v = [mid(sum(P[i, j] * v[j] for j in range(5))) for i in range(5)]
+        r, v = v[0], [mid(x / v[0]) for x in v]
+    d = [(P - arb_mat([[(r + s) * int(i == j) for j in range(5)] for i in range(5)])).det() for s in (-arb("5e-11"), arb("5e-11"))]
+    assert d[0] * d[1] < 0
+    print(f"  leading multiplier (not needed for the proof): {float(r):.10f}, error below 1e-10")
     # the same cycle as in region.cpp: its point lies in the zone where the return map contracts
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"tube{ex}.json")) as fh:
         tb = json.load(fh)

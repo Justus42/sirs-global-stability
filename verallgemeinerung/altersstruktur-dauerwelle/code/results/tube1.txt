@@ -1,5 +1,6 @@
 Example 1, tube
   N_0: UA UB DEL = .25 2 .03, half-widths .02 .02 .04 .04 -> .02 .02 .04 .04, degree 6
     tube u in [0.2500, 2.0000]: 89 pieces proved, 0 failed 
-      u' in [0.251879, 1.848709], |w'| <= 1.01e-03 1.19e-03 1.11e-03 1.22e-03, smallest step of u towards 1: 1.273e-03 
+      u' in [0.251879, 1.848709], |w'| <= 1.01e-03 1.19e-03 1.11e-03 1.22e-03, smallest step of u towards 1: 1.273e-03
+      centre zone: crossing times in [0.240944946, 0.243355980] 
   PROVED

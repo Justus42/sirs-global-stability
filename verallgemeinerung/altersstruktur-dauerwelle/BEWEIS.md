@@ -1,6 +1,6 @@
 # Dauerwelle mit drei Altersgruppen: Beweise
 
-26.12.2026 (Berlin), Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, gestützt auf Programme mit Fehlerschranken, kein Lean, von keinem Mathematiker gelesen. Beide Programme stammen von derselben Sitzung, die Gegenlese durch eine andere steht aus. Kurzfassung: `BERICHT.md`.
+26.12.2026 (Berlin), Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, gestützt auf Programme mit Fehlerschranken, kein Lean, von keinem Mathematiker gelesen. Beide Programme stammen von derselben Sitzung. Gegenlese durch eine andere: `pruefungen/pr-302.md`. Kurzfassung: `BERICHT.md`.
 
 ## 1. Modell und Beispiele
 
@@ -14,7 +14,7 @@ S_i' = 3 S_{i-1} − (3 + J) S_i        I_i' = J S_i + 3 I_{i-1} − 103 I_i    
 
 In Beispiel 2 sind alle Raten und Kontakte positiv, außer denen, die das Modell auf null setzt.
 
-Σ = {I_3 = I_3*, I_3' > 0} heißt Schnitt, P die Abbildung „von Σ einmal um das Gleichgewicht herum zurück nach Σ“.
+Σ = {I_3 = I_3*, I_3' > 0} heißt Schnitt, P(z) ein späterer Punkt desselben Verlaufs auf Σ, hier nach einer Zeit von rund 0,24. In Abschnitt 4 legt das Programm P stückweise fest. Wo zwei Stücke aneinanderstoßen, dürfte P in (a) bis (d) auch zwei verschiedene Rückkehrpunkte meinen, das schadet dort nicht. Für (e) wird gezeigt, dass P nahe Γ eine einzige stetige Abbildung ist.
 
 ## 2. Ergebnisse
 
@@ -72,13 +72,16 @@ Ein zweites Programm, eigene Intervallarithmetik (double, nach außen gerundet),
 | (b) | Auf N_0 mit u ≤ 0,97 ist u' > u und u' < 1,03. Mit u ≥ 1,03 ist u' < u und u' > 0,97. Dazwischen bleibt u' dazwischen | Schritt ≥ 0,00127 | ≥ 0,00077 |
 | (c) | Mit N_k = N([0,96, 1,04]; r_k), r_1 = 0,003, r_2 = 3·10⁻⁴, r_3 = 3·10⁻⁵, r_4 = 10⁻⁵ (alle vier gleich): P(N_0 mit u ∈ [0,96, 1,04]) ⊂ N_1, P(N_1) ⊂ N_2, P(N_2) ⊂ N_3, P(N_3) ⊂ N_4, P(N_4) ⊂ N_4 | ja | ja |
 | (d) | Wie (b) auf N_4 mit 0,001 statt 0,03 | Schritt ≥ 4,4·10⁻⁵ | ≥ 3,7·10⁻⁵ |
-| (e) | Auf der konvexen Hülle K von N_4 ∩ {\|u−1\| ≤ 0,001} ist ‖DP‖ ≤ κ in der Norm max(\|δu\|, \|δw_i\|/0,3) | κ = 0,98175 | 0,98871 |
+| (e) | Auf der konvexen Hülle K von N* = N_4 ∩ {\|u−1\| ≤ 0,001} ist ‖DP‖ ≤ κ in der Norm max(\|δu\|, \|δv_i\|/0,3), mit v_i = z_i − c_i(1) − c_i'(1)(u − 1) | κ = 0,98175 | 0,98871 |
+| (e') | Für **jeden** Start in K steigt I_3 im ganzen Zeitfenster F streng und geht dort genau einmal durch I_3*. Alle in (e) und in (d) bei \|u−1\| ≤ 0,001 benutzten Rückkehrzeiten liegen in F, und die Periode T aus `orbit.py` auch | F = [0,24209, 0,24222], Zeiten in [0,24212, 0,24219] | F = [0,24003, 0,24018], Zeiten in [0,24008, 0,24013] |
 | (f) | Jeder Start in Q trifft N_0 | 64 Teile | 64 Teile |
 
-Bei (e) wird DP auf einer etwas größeren geraden Röhre eingeschlossen, die K enthält (die Krümmung von c ist mitgerechnet).
+Bei (e) wird DP auf einer etwas größeren geraden Röhre eingeschlossen, die K enthält (die Krümmung von c ist mitgerechnet). Die Norm misst v_i, den Abstand zur **Tangente** der Kurve bei u = 1, nicht das gekrümmte w_i. Nur so ist sie eine Norm auf einem linearen Raum, und nur so passt sie zur Strecke zwischen zwei Punkten.
 
-**Beweis von Satz 3.** Sei z ∈ N_0. Nach (a) bleiben alle P^n(z) in N_0. Solange u < 0,97, wächst u je Umlauf um mindestens den Schritt in (b). u erreicht also nach endlich vielen Umläufen [0,97, 1,03], ohne darüber zu springen, und bleibt dort. Von oben genauso. Nach (c) liegen die Punkte vier Umläufe später in N_4 und bleiben dort. Nach (d) kommen sie in N* = N_4 ∩ {|u−1| ≤ 0,001} und bleiben dort. Für x, y ∈ N* liegt die Strecke in K, also ist |P(x) − P(y)| ≤ κ|x − y|. N* ist abgeschlossen und P(N*) ⊂ N*. Nach Banach hat P in N* genau einen Fixpunkt, und alle Folgen laufen exponentiell schnell hinein.
-Der Fixpunkt ist Γ: `orbit.py` bestätigt, dass der Punkt aus Satz 1 in N* liegt (|u−1| < 0,0009, |w| < 9·10⁻⁶). Nähe auf Σ überträgt sich durch stetige Abhängigkeit auf den ganzen Umlauf. Für Q gilt (f). ∎
+**Zu (e'), warum das nötig ist.** Die 400 Stücke in (e) werden einzeln gerechnet, jedes mit seiner eigenen genäherten Rückkehrzeit. Für Banach braucht man aber eine einzige stetige Abbildung. Das Programm zeigt deshalb für jedes Stück k, dass I_3 auf t_k ± 10⁻⁴ streng steigt, und bildet den Durchschnitt F aller dieser Fenster. Weil alle Rückkehrzeiten in F liegen, gehören sie zu demselben, in F einzigen Durchgang. P(x) := Verlauf von x bei seinem Durchgang in F ist damit auf ganz K eindeutig und nach dem Satz über implizite Funktionen glatt, und (d) sagt P(N*) ⊂ N*. (Diese Lücke hat die Gegenlese gefunden.)
+
+**Beweis von Satz 3.** Sei z ∈ N_0. Nach (a) bleiben alle P^n(z) in N_0. Solange u < 0,97, wächst u je Umlauf um mindestens den Schritt in (b). u erreicht also nach endlich vielen Umläufen [0,97, 1,03], ohne darüber zu springen, und bleibt dort. Von oben genauso. Nach (c) liegen die Punkte vier Umläufe später in N_4 und bleiben dort. Nach (d) kommen sie in N* = N_4 ∩ {|u−1| ≤ 0,001} und bleiben dort. Dort ist P nach (e') eine einzige glatte Abbildung. Für x, y ∈ N* liegt die Strecke in K, also ist nach (e) |P(x) − P(y)| ≤ κ|x − y|. N* ist abgeschlossen und P(N*) ⊂ N*. Nach Banach hat P in N* genau einen Fixpunkt, und alle Folgen laufen exponentiell schnell hinein.
+Der Fixpunkt ist Γ: `orbit.py` bestätigt, dass der Punkt aus Satz 1 in N* liegt (|u−1| < 0,0009, |w| < 9·10⁻⁶), und seine Periode T liegt in F. Also ist er ein Fixpunkt von P. Nähe auf Σ überträgt sich durch stetige Abhängigkeit auf den ganzen Umlauf. Für Q gilt (f). ∎
 
 Damit ist die Existenz von Γ ein zweites Mal bewiesen, ohne Krawczyk und mit anderer Arithmetik.
 
@@ -87,7 +90,12 @@ Damit ist die Existenz von Γ ein zweites Mal bewiesen, ohne Krawczyk und mit an
 **Vorweg.** B ist kompakt und wird nicht verlassen. Ist I ≠ 0 am Anfang, dann sind für t > 0 alle S_i, I_i > 0 (1 steckt über das Altern 2 und 3 an, 3 steckt alle an). E ist das einzige Gleichgewicht mit Infektion (`pruefungen/tudor-1985.md`, Abschnitt 3: 1 = (λ/103)(q³ + (3/103)q² + (3/103)²q) mit q = 3/(3+J), die rechte Seite wächst mit q).
 
 **Schritt 1: Die Infektion stirbt nicht aus, mit einer Schranke für alle Starts.** Angenommen, lim sup J ≤ ε. Dann ist schließlich J ≤ 2ε, und nacheinander für i = 1, 2, 3 schließlich S_i ≥ σ_i = (3/(3+3ε))^i. Also gilt schließlich I' ≥ A_ε I komponentenweise, wobei A_ε aus der Matrix A am infektionsfreien Zustand entsteht, wenn man dort S_i = 1 durch σ_i ersetzt. A_ε ist außerhalb der Diagonale nicht negativ und irreduzibel, und S(A_ε) → S(A) ≥ 4440. Für ein festes kleines ε ist S(A_ε) > 0, mit positivem Linkseigenvektor v. Dann wächst v·I exponentiell, Widerspruch zu I ≤ 1. Also ist lim sup J > ε für jeden Start mit I ≠ 0, mit demselben ε.
-Weil B kompakt ist, folgt daraus lim inf J ≥ ε' > 0 für alle diese Starts (Standardsatz: gleichmäßig schwache Persistenz gibt gleichmäßige Persistenz, Thieme 1993, hier aus dem Gedächtnis zitiert).
+
+Daraus folgt: Es gibt ε' > 0 mit lim inf J ≥ ε' für alle diese Starts. Sonst gäbe es zu jedem n (mit 1/n < ε) einen Start x_n mit I ≠ 0 und lim inf J < 1/n. Weil J immer wieder über ε steigt, gibt es Zeiten s_n < t_n mit J(s_n) = ε, J(t_n) = 1/n und J ≤ ε dazwischen. Die Zustände y_n zur Zeit s_n liegen in B, eine Teilfolge konvergiert gegen ein y ∈ B mit J(y) = ε, also I ≠ 0.
+- Bleibt t_n − s_n auf einer Teilfolge beschränkt, dann konvergiert es dort (weitere Teilfolge) gegen ein t*, und der Verlauf von y hat J(t*) = 0. Das geht weder bei t* = 0 (dort J = ε) noch bei t* > 0 (dort J > 0, siehe Vorweg).
+- Geht t_n − s_n gegen unendlich, dann hat der Verlauf von y für alle t ≥ 0 J ≤ ε, also lim sup J ≤ ε. Das ist eben ausgeschlossen worden.
+
+(Das ist ein bekannter Schluss, „gleichmäßig schwache Persistenz gibt gleichmäßige Persistenz“, meines Wissens Thieme 1993. Das Zitat ist ungeprüft, der Beweis braucht es nicht.)
 
 **Schritt 2: die Ausnahmemenge.** E hat vier Eigenwerte mit negativem und zwei mit positivem Realteil, keinen mit Realteil null (`pruefungen/code/tudor-1985/rigorous.py`). Seine lokale stabile Mannigfaltigkeit W ist vierdimensional, und ein Verlauf, der in einer kleinen Umgebung V von E bleibt, liegt in W und läuft nach E. M sei die Menge der Starts, die nach E laufen, also M = ∪_n φ_n⁻¹(W). φ_n ist ein Diffeomorphismus auf sein Bild, also hat M Volumen null.
 

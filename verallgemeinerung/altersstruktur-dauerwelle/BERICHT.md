@@ -1,6 +1,6 @@
 # Läuft die Welle im Tudor-Beispiel wirklich ewig?
 
-26.12.2026 (Berlin), Claude Opus 5.6 (KI), eine Runde, kein Lean. Status: **behauptet**. Von keinem Mathematiker gelesen, Gegenlese durch eine andere Sitzung steht aus. Beweise: `BEWEIS.md`.
+26.12.2026 (Berlin), Claude Opus 5.6 (KI), eine Runde, kein Lean. Status: **behauptet**. Von keinem Mathematiker gelesen. Gegenlese durch eine andere Sitzung: `pruefungen/pr-302.md`. Beweise: `BEWEIS.md`.
 
 **Antwort: Ja, alle drei Stufen gelingen.** In beiden Beispielen mit drei Altersgruppen und lebenslanger Immunität gibt es eine Dauerwelle, sie ist stabil, und viele Starts laufen nachweislich auf sie zu. Das war bisher nur simuliert.
 
@@ -30,8 +30,8 @@ Zeiteinheit ist etwa eine mittlere Lebensdauer. Bei 70 Jahren wären das rund 17
 
 | Arbeit | Lesestand | Was sie zeigt |
 |---|---|---|
-| **Kuniya und Inaba 2023**, 10.3934/mbe.2023581 | Volltext in Auszügen (Einleitung, Annahmen, Hauptsatz, Schluss) | SIR mit **stetigem** Alter und lebenslanger Immunität, besondere Ansteckungskurve. Für einen kritischen Wert eines Parameters zweigt eine periodische Lösung vom Gleichgewicht ab (Hopf-Verzweigung). **Dass Alter allein in SIR Dauerwellen erzeugt, ist damit nach ihrer Angabe im Grundsatz bewiesen** (ihren Beweis habe ich nicht nachgerechnet), für kleine Wellen nahe dem kritischen Wert. Dass die Welle stabil ist, zeigen sie nur in der Simulation. Laut Einleitung war die Existenz bis dahin offen |
-| Kuniya 2019, 10.1016/j.aml.2018.12.010 | Volltext in Auszügen | dasselbe Vorgehen, Ansteckungsfähigkeit in einem einzigen Alter gebündelt |
+| **Kuniya und Inaba 2023**, 10.3934/mbe.2023581 | Volltext in Auszügen (Einleitung, Annahmen, Hauptsatz, Schluss) | SIR mit **stetigem** Alter und lebenslanger Immunität, besondere Ansteckungskurve. Für einen kritischen Wert eines Parameters zweigt eine periodische Lösung vom Gleichgewicht ab (Hopf-Verzweigung). **Dass Alter allein in SIR Dauerwellen erzeugt, ist damit nach ihrer Angabe im Grundsatz bewiesen** (ihren Beweis habe ich nicht nachgerechnet), für kleine Wellen nahe dem kritischen Wert. Dass die Welle stabil ist, zeigen sie nur in der Simulation. Laut Einleitung war die Existenz im Modell von Thieme bis dahin offen. Einen einfacheren Fall hatte Kuniya schon 2019, nächste Zeile |
+| Kuniya 2019, 10.1016/j.aml.2018.12.010 | Volltext in Auszügen | schon vorher dasselbe Vorgehen: SIR mit stetigem Alter, Ansteckungsfähigkeit in einem einzigen Alter gebündelt. Satz 3.1 gibt eine Bedingung, unter der eine periodische Lösung vom Gleichgewicht abzweigt |
 | Thieme 1991, Andreasen 1992/95 | siehe `pruefungen/tudor-1985.md` | instabiles Gleichgewicht bei stetigem Alter, Welle vermutet oder simuliert |
 | Kuniya u. a., Mehrgruppenmodell mit Verzögerung, hdl 20.500.14094/0100497694 | nur überflogen | Dauerwellen durch verzögerte Verhaltensänderung, nicht durch Alter |
 | Li, Song, Zhang, Zhou 2026, arXiv 2610.29062 | Abstract und Einleitung | SIS-Modell im Raum, periodische Lösungen über Hopf-Verzweigung |
