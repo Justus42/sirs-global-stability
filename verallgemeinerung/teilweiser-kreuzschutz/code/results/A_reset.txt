@@ -1,0 +1,1 @@
+A reset {'dies out': 467, 'R2 <= 1': 33}

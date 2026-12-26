@@ -1,0 +1,15 @@
+R01 2.2 R02 1.9: leading real part 0.000642, far start, max/min of strain 1 and 2 at the end 1.509 67.19
+R01 2.2 R02 2.0: leading real part 0.000313, far start, max/min of strain 1 and 2 at the end 1.862 141.4
+R01 2.2 R02 2.05: leading real part -0.000371, far start, max/min of strain 1 and 2 at the end 2.165 123.5
+R01 2.2 R02 2.1: leading real part -0.00204, far start, max/min of strain 1 and 2 at the end 1 1
+example R02 = 2.05, equilibrium S I1 I2 J1 J2 R1 R2 P: [4.00053413e-01 1.50828946e-03 2.17091946e-05 2.05446994e-04
+ 4.76189818e-06 8.86378430e-02 4.95382192e-01 1.41863443e-02]
+eigenvalues: [-7.69999998e+00+0.j         -9.99983852e-01+0.j
+ -1.76455968e-02+0.j         -1.03888080e-02-0.06086002j
+ -1.03888080e-02+0.06086002j -3.71374425e-04-0.0531269j
+ -3.71374425e-04+0.0531269j ]
+independent solver, near start: strain 1 from 0.001714 to 0.001714, strain 2 from 2.647e-05 to 2.647e-05
+independent solver, far start: strain 1 from 0.001103 to 0.002388, strain 2 from 1.078e-06 to 0.0001332
+far start: lowest ln Y2 on the way -12.84 (first 2000), -13.74 (last 2000)
+times between peaks of strain 2: [137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5 137.  136.5
+ 137.  136.5]
