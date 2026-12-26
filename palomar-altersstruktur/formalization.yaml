@@ -9,7 +9,7 @@ project:
 
     We prove in Lean 4, for the model of 2019 under its assumptions and with separable mixing (infection rate = susceptibility of one person times infectiousness of the other):
 
-    1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost; if a person kept the rates of that age, immunity would then last on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
+    1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost; if a person kept the rates of that age, immunity would then last on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with a positive total number of infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
 
     2. The factor 2. For every factor above 2 there are rates with R0 > 1 and at least three equilibria with infection. What matters is how many mean durations of immunity fit into the maximal life span. The factor 2 is sharp if this number may be arbitrarily large. If it is bounded, the limit may be higher; this is not settled here.
 
@@ -89,7 +89,7 @@ sources:
     type: paper
     location: "Malaria Journal 15 (2016), 389"
     relationship: background
-    note: "Two stable levels with infection in a malaria model with age and acquired immunity, found numerically for some parameters. Read."
+    note: "Two stable levels with infection in a malaria model with age and acquired immunity, found numerically for some parameters, not the best-fitting ones. Read."
   - title: "Stability Change of the Endemic Equilibrium in Age-Structured Models for the Spread of S-I-R Type Infectious Diseases"
     authors: ["Horst R. Thieme"]
     id: "doi:10.1007/978-3-642-45692-3_10"
@@ -101,9 +101,9 @@ sources:
     authors: ["Séraphin Djaoué", "Irépran Damakoa", "Antoine Perasso", "Quentin Richard"]
     id: "doi:10.1016/j.nonrwa.2026.104716"
     type: paper
-    location: "Nonlinear Analysis: Real World Applications 94, 104716; arXiv:2603.15201"
+    location: "Nonlinear Analysis: Real World Applications 94 (2027), 104716; arXiv:2603.15201"
     relationship: background
-    note: "A related model with mosquitoes. It says that Okuwa, Inaba and Kuniya left uniqueness open. Read in parts, in the arXiv version. The statements here do not cover mosquitoes."
+    note: "A related model with mosquitoes. Order of the authors as in the journal according to Crossref; arXiv has Djaoue, Richard, Perasso, Damakoa. It says that Okuwa, Inaba and Kuniya left uniqueness open. Read in parts, in the arXiv version. The statements here do not cover mosquitoes."
 
 related_formalizations:
   - id: "https://github.com/facebookresearch/atlas-lean/tree/59c1512"
@@ -116,7 +116,7 @@ status:
     factor_two_is_sharp gives rates for every factor c > 2; the maximal age omega and the birth, death and transmission rates may depend on c and delta. two_stable_levels, level_between and starts_near_the_levels are about one example.
     Not included: whether a larger factor suffices if omega * delta is bounded; how large omega * delta has to be; the exact number of equilibria; the stability of the equilibria in factor_two_is_sharp and of the third one in the example;
     the behaviour for R0 <= 1 over time; starts far from both levels; the speed of convergence; changed rates near the example; mixing that is not separable; deaths from the disease; seasons; chance; mosquitoes. The numbers behind the figure in EXPLAINER.md are computed, not proved.
-    The count of 0 below refers to the proofs, that is, to SolutionAgeSIRS.lean and the modules of the library SIRS that it imports. ChallengeAgeSIRS.lean contains seven deliberate gaps, one for each statement, as the format requires.
+    The count of 0 below refers to the proofs, that is, to SolutionAgeSIRS.lean and the modules of the library SIRS that it imports. ChallengeAgeSIRS.lean contains seven deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -145,14 +145,15 @@ fidelity:
     That this is the same as (2.17) is not formalized. Starts need only be measurable, not continuous.
     Two notions of equilibrium occur: IsEquilibrium exempts finitely many ages from the equations, IsEquilibriumAE a null set. Under the assumptions every equilibrium of the first kind is one of the second. Uniqueness is stated for the larger class, factor_two_is_sharp gives equilibria of the smaller one.
     "Close" is measured at every age as a part of the population of that age. A start that differs strongly in a narrow band of ages is not close in this sense.
-    The condition gamma <= 2 delta compares rates. It becomes a comparison of mean durations, 1/delta at most 2/gamma, if deaths are left out and the rates of one age are kept.
+    The condition gamma <= 2 delta compares rates. It becomes a comparison of mean durations, 1/delta at most 2/gamma, if the rates of one age are kept; with natural deaths counted, it still implies the same comparison. If both rates are zero at an age, it holds there.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all seven theorems as they stand in the library"
     - "Claude Opus 5.6 (Anthropic), another session that took no part in the draft or the proofs: the statements of this entry, their translation to the library, the check scripts and the texts"
-    - "Antigravity (Google; the report does not name the model, the log of the project says Gemini, version unknown): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
+    - "A model run by Antigravity (Google; Gemini 4 Helium, high, according to Justus Jeserigk; the report does not name it): the written proof of the example with two stable levels, and the statements of uniqueness and convergence in Lean, not the proofs in Lean"
+    - "A model run by Antigravity, a second reading (Google; Gemini 4 Helium, high, according to Justus Jeserigk; the report does not name it): the seven statements, the texts of this entry and parts of the proofs, by reading and recalculating, without running Lean"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions, except for Antigravity. All reports are in German.
     This entry, 26 December 2026 (pruefungen/pr-324.md): a session that took no part in writing it compared the definitions with the source and the library, built both files, checked that the seven statements agree in them, read the check scripts and the texts, and found no error in the Lean files. It found four errors in the texts and the project log; those in the texts were corrected. It did not read Hethcote (2000) again. The reviews below are about the theorems in the library, from which the entry is derived.
@@ -160,7 +161,9 @@ review:
     After the proofs, further sessions built them, checked the axioms, ran leanchecker on the new files and compared the statements with their plain wording; except in pr-300.md they also wrote them out in plain terms and derived them in Lean: pruefungen/pr-273.md (uniqueness and convergence), pr-289.md (two stable levels and the third equilibrium), pr-290.md (solutions for given starts),
     pr-300.md (starts near the two levels), pr-316.md (the factor 2). No error was found in the final statements or the proofs in Lean. In pr-316.md the older written proof was not checked. The proof of unique_iff_factor_le_two follows one that the reader of the statement had supplied; a third session reviewed it.
     Antigravity, 25 December 2026 (pruefungen/gegenlesen-antigravity-alter.md): found small gaps in the written proof on the two levels, which were closed, and no error that affects a result; found that the statements of uniqueness and convergence agree with the source, of which it could read pages 1 to 19. It did not check proofs in Lean.
-    No model of another family has read the statements on the factor 2, on the two stable levels and on given starts in Lean, or the texts of this entry.
+    Antigravity, 26 December 2026 (pruefungen/gegenlesen-antigravity-eintrag-alter.md, commit cb4b433): read the seven statements, the texts of this entry and parts of the proofs. It found no error in the statements and none in the parts of the proofs that it read, and small inaccuracies in the texts, which were checked and corrected where they were justified.
+    It recalculated the main steps on the factor 2 and on the two windows, and read and followed those on starts near the levels. It did not run Lean, it only read the file on single birth cohorts in the example (LevelsCohort), and it did not check the proofs of uniqueness, convergence and existence or the file on the rates for the factor 2 (SharpRates). It did not have the full text of the source.
+    No model of another family has checked the proofs in full.
 
 alignment:
   namespace: AgeSIRS

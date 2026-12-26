@@ -15,7 +15,7 @@ This is hard if age matters: for how easily people are infected, how fast they r
 
 ## The answer
 
-**Yes, if protection is short.** Suppose the infection can spread (*R₀ > 1*), and at every age protection lasts on average at most twice as long as the infection. Then the model has exactly one level, and from every start with infected people it is approached. This is proved in Lean. ("At every age" compares the rates of that age: how long the infection and the protection would last if a person kept these rates. The same is meant below.)
+**Yes, if protection is short.** Suppose the infection can spread (*R₀ > 1*), and at every age protection lasts on average at most twice as long as the infection. Then the model has exactly one level, and it is approached from every start with infected people, that is, with a positive total number of them. This is proved in Lean. ("At every age" compares the rates of that age: how long the infection and the protection would last if a person kept these rates. Almost every age is enough, and an age at which nobody recovers and nobody loses protection does no harm. The same is meant below.)
 
 **Otherwise not always.** The figure shows an example in which history decides: one population ends at 4 in 100 infected, the other at 74 in 100. Both levels are stable: after a small disturbance the infection returns to the same level. That this example has two stable levels is proved in Lean. The numbers 4 and 74 and the way there are computed.
 
@@ -27,6 +27,8 @@ In the example only two age groups infect others: people from 44 on strongly, pe
 
 - **Those who are spared up to the age of 20** are almost certainly infected at 21, because in that year people are extremely susceptible. At 23 they recover, stay protected for the rest of their lives, and infect nobody from 44 on.
 - **Those who are infected before 20** recover at 20 and are protected just at 21. At 22 they lose protection, and as adults they can be infected again. This second infection stays, and they infect others from 44 on.
+
+The ages are simplified: these steps happen within the year that begins with the age named, with few exceptions.
 
 If few people are infected, few children are. Then there are hardly any infectious older people later, and it stays at few. If many are infected, almost all children are, later almost all older people are infectious, and it stays at many. Each level maintains itself. The infection does not vanish at the low level either, because *R₀* is far above 1: if it becomes very rare, it grows again.
 
@@ -44,14 +46,14 @@ Ages run from 0 to a maximal age *ω*. *μ* is the death rate, *m* the birth rat
 | Theorem in [`ChallengeAgeSIRS.lean`](../lean/ChallengeAgeSIRS.lean) | What it says |
 |---|---|
 | `exactly_one_equilibrium` | Let *γ ≤ 2δ* at almost every age. For *R₀ > 1* there is exactly one equilibrium with infection, for *R₀ ≤ 1* none |
-| `every_start_settles` | If also *R₀ > 1*: every start with infected people has exactly one solution, and it tends to this equilibrium, uniformly in age |
-| `factor_two_is_sharp` | For every *c > 2* and every *δ > 0* there are rates with *γ = cδ* at every age, *R₀ > 1* and at least three equilibria with infection. The maximal age and the other rates may depend on *c* and *δ* |
-| `unique_iff_factor_le_two` | "With *γ ≤ cδ* and *R₀ > 1* there is never more than one equilibrium with infection" is true exactly if *c ≤ 2* |
+| `every_start_settles` | If also *R₀ > 1*: every start with a positive total number of infected people has exactly one solution, and it tends to this equilibrium, uniformly in age |
+| `factor_two_is_sharp` | For every *c > 2*, every *δ > 0* and every number of births per unit of time there are rates with *γ = cδ* at every age, *R₀ > 1* and at least three equilibria with infection. The maximal age and the other rates may depend on these numbers |
+| `unique_iff_factor_le_two` | "Under the assumptions above, with *γ ≤ cδ* at almost every age and *R₀ > 1*, there is never more than one equilibrium with infection" is true exactly if *c ≤ 2*. Equilibria are meant here in the stricter sense, with at most finitely many ages exempt from the equations |
 | `two_stable_levels` | The example of the figure: *ω = 70*, *14.5 < R₀ < 14.6*, two stable equilibria with infection. Each attracts every solution that at some time is near it, or whose level of infection stays in a fixed window around it for 70 years |
 | `level_between` | A third equilibrium lies between the two |
-| `starts_near_the_levels` | From every start near one of the two there is exactly one solution, and it tends to that equilibrium. These are the same two equilibria as in `two_stable_levels`: each window contains only one |
+| `starts_near_the_levels` | From every start near one of the two there is exactly one solution, and it tends to that equilibrium. These are the same two equilibria as in `two_stable_levels`: each window contains only one. This follows from `two_stable_levels`, but is not a statement of its own |
 
-"Near" means: at every age *S*, *I* and *R* each differ by at most 1/1100 (low level) or 1/7 (high level) of the people of this age; for `starts_near_the_levels` by less than this. The level of infection is the number of infected people, weighted with their infectiousness; the windows are [1/50, 1/20] and [3, 5].
+"Near" means: at every age *S*, *I* and *R* each differ by at most 1/1100 (low level) or 1/7 (high level) of the people of this age; for `starts_near_the_levels` by at most some fixed part that is smaller than this, the same for all ages. The level of infection is the number of infected people, weighted with their infectiousness; the windows are [1/50, 1/20] and [3, 5].
 
 ## What is proved and what is only computed
 
@@ -116,7 +118,7 @@ Accounts in German, each with its Lean files: [one level](../verallgemeinerung/a
 - **The rates of the examples are artificial.** In the example of the figure susceptibility jumps from one age interval to the next by a factor of at least 5 million, some infections last for decades, and *R₀* is about 14.5. The example shows what is possible in the model, not what happens in a real disease. It justifies no measure.
 - **The condition with the 2 does not fit respiratory infections.** There protection usually lasts much longer than twice the infection ([numbers and sources](../verallgemeinerung/altersstruktur-realismus/BERICHT.md), section 3, in German). Whether there is one level then, or several, the theorem does not say.
 - **The model is simple:** one population of constant size, no deaths from the disease, no seasons, no chance, and who infects whom depends only on the susceptibility of the one and the infectiousness of the other.
-- Not proved: the exact number of levels in the examples, how long the settling takes, what happens to starts far from both levels, and what happens if the rates of the example are changed.
+- Not proved: the exact number of levels in the examples, how long the settling takes, what happens to starts far from both levels, what happens over time for *R₀ ≤ 1*, and what happens if the rates of the example are changed.
 
 ## Who did what
 
@@ -125,10 +127,10 @@ The main work was done by an AI model.
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the examples, the proofs on paper and in Lean, the literature search, the reviews, the figure and the texts.
 - **Claude Opus 5.6** in a separate chat: the idea of an example with several equilibria, with five age stages. The sessions simplified it.
 - **Further sessions of Claude Opus 5.6**, which took no part in the proof they reviewed: reports on [one level and convergence](../pruefungen/pr-273.md), [two levels](../pruefungen/pr-289.md), [given starts](../pruefungen/pr-290.md), [starts near the levels](../pruefungen/pr-300.md) and [the factor 2](../pruefungen/pr-316.md), and on the [German text and figure](../pruefungen/pr-312.md) with its [last changes](../pruefungen/pr-322.md). One more session read [the files of this entry and this text](../pruefungen/pr-324.md); the errors it found in the text were corrected. All in German.
-- **A model run by Antigravity** (Google; the report does not name it, our log says Gemini, version unknown): a reading of the written proof on the two levels and of the statements of uniqueness and convergence in Lean, not of proofs in Lean ([report](../pruefungen/gegenlesen-antigravity-alter.md), in German).
+- **A model run by Antigravity** (Gemini 4 Helium, high, according to Justus Jeserigk; the report does not name it): a reading of the written proof on the two levels and of the statements of uniqueness and convergence in Lean, not of proofs in Lean ([report](../pruefungen/gegenlesen-antigravity-alter.md), in German). A second reading, also with Gemini 4 Helium (high) according to him and not named in the report, covered the seven statements, this text and parts of the proofs on the factor 2 and on the two levels, partly recalculated. It did not run Lean and did not check the proofs of uniqueness, convergence and existence. It found no error in the statements and small inaccuracies in the texts, which were corrected where they were justified ([report](../pruefungen/gegenlesen-antigravity-eintrag-alter.md), in German).
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came from him.
 
-No model of another family has checked the proofs in Lean.
+No model of another family has checked the proofs in full.
 
 ## References
 
@@ -141,4 +143,5 @@ No model of another family has checked the proofs in Lean.
 - D. Breda, D. Visetti. *Existence, multiplicity and stability of endemic states for an age-structured S–I epidemic model.* [Math. Biosci. 235 (2012), 19–31](https://doi.org/10.1016/j.mbs.2011.10.004), [arXiv:0806.3424](https://arxiv.org/abs/0806.3424). Read in parts.
 - J. T. Griffin. *Is a reproduction number of one a threshold for Plasmodium falciparum malaria elimination?* [Malar. J. 15 (2016), 389](https://doi.org/10.1186/s12936-016-1437-9). Read.
 - H. R. Thieme. *Stability Change of the Endemic Equilibrium in Age-Structured Models for the Spread of S–I–R Type Infectious Diseases.* [Lect. Notes Biomath. 92 (1991), 139–158](https://doi.org/10.1007/978-3-642-45692-3_10). Abstract only.
-- S. Djaoué, I. Damakoa, A. Perasso, Q. Richard. *Global stability in an age-structured SIRS malaria transmission model.* [Nonlinear Anal. Real World Appl. 94, 104716](https://doi.org/10.1016/j.nonrwa.2026.104716), [arXiv:2603.15201](https://arxiv.org/abs/2603.15201). A related model with mosquitoes, read in parts.
+- S. Djaoué, I. Damakoa, A. Perasso, Q. Richard. *Global stability in an age-structured SIRS malaria transmission model.* [Nonlinear Anal. Real World Appl. 94 (2027), 104716](https://doi.org/10.1016/j.nonrwa.2026.104716), [arXiv:2603.15201](https://arxiv.org/abs/2603.15201), there with the authors in another order. A related model with mosquitoes, read in parts.
+- M. Kumar, S. Abbas. *Analysis of steady state solutions to an age structured SEQIR model with optimal vaccination.* [arXiv:2012.10068](https://arxiv.org/abs/2012.10068) (2020). Known to us only through the Lean files named above.
