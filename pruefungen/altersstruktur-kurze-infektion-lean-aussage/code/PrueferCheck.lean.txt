@@ -1,0 +1,60 @@
+import SIRS.AgeStructure.ShortStatement
+
+/-! Checks of the statement `ShortStatement.lean`. None of them proves one of the two main statements. -/
+
+open Set MeasureTheory SIRS.AgeStructure
+
+/-- All numbers are real numbers. -/
+example (h : LowLevelTheorem) (P : Params) (hV : P.Valid) (hS : P.Separable) (γ₀ δ₀ : ℝ) (h0 : δ₀ ≤ γ₀)
+    (hR : ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), γ₀ ≤ P.γ a ∧ P.δ a ≤ δ₀) (S I R S' I' R' : ℝ → ℝ)
+    (e : P.IsEndemicAE S I R) (e' : P.IsEndemicAE S' I' R')
+    (l : ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.force I a ≤ (√γ₀ - √δ₀) ^ 2)
+    (l' : ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.force I' a ≤ (√γ₀ - √δ₀) ^ 2) : EqOn I I' (Icc 0 P.ω) :=
+  (h P hV hS γ₀ δ₀ h0 hR S I R S' I' R' e e' l l').2.1
+
+/-- The bounds cannot be negative, so the value `0` of `√` for negative numbers never matters. -/
+theorem bounds_nonneg {P : Params} (hV : P.Valid) {γ₀ δ₀ : ℝ} (h0 : δ₀ ≤ γ₀) (hR : P.RateBounds γ₀ δ₀) :
+    0 ≤ δ₀ ∧ 0 ≤ γ₀ := by
+  obtain ⟨C, hC⟩ := hV.bounded
+  have hne : (volume.restrict (Ioo 0 P.ω)) ≠ 0 := by
+    rw [Ne, Measure.restrict_eq_zero, Real.volume_Ioo, sub_zero, ENNReal.ofReal_eq_zero, not_le]
+    exact hV.ω_pos
+  have : (ae (volume.restrict (Ioo 0 P.ω))).NeBot := ae_neBot.2 hne
+  obtain ⟨a, ha, hm⟩ := (hR.and (ae_restrict_mem measurableSet_Ioo)).exists
+  have h1 := (hC a hm).2.2.1.1.trans ha.2
+  exact ⟨h1, h1.trans h0⟩
+
+theorem sq_ge {g : ℝ} (hg : 365 / 14 ≤ g) : g / 2 ≤ (√g - √2) ^ 2 := by
+  have h2 : √2 ≤ 1.4143 := Real.sqrt_le_iff.2 ⟨by norm_num, by norm_num⟩
+  have hs : (5.106 : ℝ) ≤ √g := Real.le_sqrt_of_sq_le (by norm_num; linarith)
+  have hq : √g ^ 2 = g := Real.sq_sqrt (by linarith)
+  have hq2 : √2 ^ 2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
+  nlinarith [mul_nonneg (sub_nonneg.2 hs) (sub_nonneg.2 h2), Real.sqrt_nonneg g, Real.sqrt_nonneg (2 : ℝ)]
+
+/-- The numbers of the first statement follow. -/
+theorem lowLevelNumbers (h : LowLevelTheorem) : LowLevelNumbers := by
+  intro P hV hS hR S I R S' I' R' e e' l l'
+  have hF : (13 : ℝ) ≤ (√(365 / 14) - √2) ^ 2 := by linarith [sq_ge (le_refl (365 / 14 : ℝ))]
+  exact h P hV hS _ _ (by norm_num) hR _ _ _ _ _ _ e e' (l.mono fun _ => (·.trans hF)) (l'.mono fun _ => (·.trans hF))
+
+/-- A version of the second statement that is useful for every infection of at most 14 days: the bound grows with the
+recovery rate. -/
+def LowTransmissionFactor : Prop :=
+  ∀ P : Params, P.Valid → P.Separable → ∀ γ₀ ≥ 365 / 14, P.RateBounds γ₀ 2 → P.ForceAtMost P.pop (1.5 * γ₀) →
+    (∃ r, P.HasR0 r ∧ 1 < r) →
+      ∃ S I R : ℝ → ℝ, P.IsEndemicAE S I R ∧ ∀ S' I' R' : ℝ → ℝ, P.IsEndemicAE S' I' R' →
+        EqOn S' S (Icc 0 P.ω) ∧ EqOn I' I (Icc 0 P.ω) ∧ EqOn R' R (Icc 0 P.ω)
+
+theorem lowTransmissionFactor (h : LowTransmissionTheorem) : LowTransmissionFactor := by
+  intro P hV hS γ₀ hγ hR hF hr
+  exact h P hV hS _ _ (by linarith) hR (hF.mono fun _ ha => ha.trans (by linarith [sq_ge hγ])) hr
+
+/-- It contains the version with the number 39. -/
+theorem lowTransmissionNumbers (h : LowTransmissionFactor) : LowTransmissionNumbers := by
+  intro P hV hS hR hF hr
+  exact h P hV hS _ le_rfl hR (hF.mono fun _ ha => ha.trans (by norm_num)) hr
+
+#print axioms bounds_nonneg
+#print axioms lowLevelNumbers
+#print axioms lowTransmissionFactor
+#print axioms lowTransmissionNumbers
