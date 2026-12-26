@@ -90,3 +90,15 @@ Eine Suche über je 4000 Läufe fand bei zwei und drei Gruppen nichts, bei vier 
 ## 6. Nicht geprüft
 
 Handbeweis `tudor-eindeutigkeit/BEWEIS.md`, die in AUSSAGE.md Abschnitt 4 genannte Literatur, die DOI (Seite hier gesperrt), die Aufwandsschätzung.
+
+## 7. Nachtrag: geänderte Aussagen, Commit `ef6b73e` (Pull Request 317)
+
+Gelesen ist der Unterschied zu `5afee79` in `Statement.lean` (sha256 `8d50d787c8462979…`) und `AUSSAGE.md` (sha256 `68223857a14417a1…`).
+
+**Urteil: passt, die Befunde 1 bis 4 sind erledigt.**
+- `UniqueHalf` und `StableHalf` verlangen jetzt `P.Positive`. Damit ist `ConjectureFailsTheorem` die in Befund 1 vorgeschlagene Aussage, das Beispiel mit Kontakten null greift nicht mehr. Der Kommentar bei `TudorConjecture` sagt offen, dass die Einschränkung nicht bei Tudor steht und warum sie die Widerlegung stärker macht.
+- Modell, Voraussetzungen, Zahlen der Beispiele und die Aussagen (a), (b), (c) sind unverändert.
+- (c+) ist aus der Lean-Datei entfernt und im Klartext als nicht bewiesen gekennzeichnet. Für drei Gruppen ist die Lesart „nur anziehend“ damit offen, das steht so da.
+- Die Ergänzungen zu verbundenen und wechselseitigen Kontakten und dazu, wohin die Verläufe laufen, sind richtig.
+
+**Nicht geprüft:** die Lean-Beweise in Pull Request 317. `code/PrueferCheck.lean.txt` gehört zum alten Stand `5afee79`; `stableHalf_fails_trivially` gilt für die neue Fassung absichtlich nicht mehr.
