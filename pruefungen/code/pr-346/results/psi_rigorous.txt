@@ -1,0 +1,3 @@
+Psi = [-0.171157974903 +/- 7.70e-14]
+grid minimum of E sin(om zeta) for om >= pi: 6.10e-06
+law of N: total 1.000000000000, mean 6.822479 = sinh(2A)/2A 6.822479, sine formula error 2.2e-15

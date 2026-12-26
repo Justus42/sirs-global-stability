@@ -1,0 +1,1 @@
+smallest Psi in 400 random cases: 2.202e-06

@@ -1,0 +1,21 @@
+(4) s <= 1 + 1/R <= 2                            1.0001 <= 2            True
+(5) 2mu+delta <= 3e^-R                     3.40645e-4343 <= 3.40645e-4343 True
+(6) theta0 + 2mu <= 5e^-R                  5.67742e-4343 <= 5.67742e-4343 True
+(8) mass left of z >= 0.3                           0.3 <= 0.312711     True
+real part of first Fourier coeff > 0.9              0.9 <= 0.92388      True
+(9) (5/8+mu)/0.3 <= 2.1                         2.08333 <= 2.1          True
+(9) c1^2 R >= 0.7                                   0.7 <= 0.703937     True
+(9) c1^2 R <= 1.05                             0.703937 <= 1.05         True
+(10) 2e^(-.3R)+3e^-R <= 5e^(-.3R)          2.61568e-1303 <= 6.5392e-1303 True
+4.5 contradiction (R.H.S. < L.H.S.)              33.244 <= 971.258      True
+sup f~ <= 17                                       16.0 <= 17           True
+4.6 s >= 1/160                                  0.00625 <= 0.00669077   True
+(12) lambda <= .26                             0.252982 <= 0.26         True
+(12) supersolution < .34                       0.333293 <= 0.34         True
+kappa <= 1.2 sqrt R                             119.188 <= 120.0        True
+(13) 6e c1^2 <= 17.2/R                           11.481 <= 17.2         True
+4.7 .43                                            0.43 <= 0.4301       True
+4.8(1) .53 sqrt R < .3 beta0                    52.1448 <= 896.546      True
+4.8(3) .44 beta < 1.1 min                      0.421875 <= 0.44         True
+4.8(3) distance z+2-3/4 >= 1.1                      1.1 <= 1.125        True
+4.8 z+a in the pulse                            0.08125 <= 0.125        True

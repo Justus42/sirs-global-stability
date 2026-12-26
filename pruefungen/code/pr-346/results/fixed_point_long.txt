@@ -1,0 +1,8 @@
+R=12 eps=0.1 start width 0.05 | 1000 steps, last change 4e-04 | gap mass/R 4.36e-06, min F/mean 2.0e-52 | c 0.0766, Psi -2.8226
+R=12 eps=0.1 start width 0.05 | 2500 steps, last change 8e-06 | gap mass/R 3.17e-06, min F/mean 1.8e-52 | c 0.0775, Psi -2.8265
+R=12 eps=0.1 start width 0.10 | 2500 steps, last change 1e-04 | gap mass/R 8.34e-06, min F/mean 1.0e-51 | c 0.0683, Psi -2.8015
+R=30 eps=0.05 start width 0.05 | 2500 steps, last change 1e-07 | gap mass/R 1.33e-22, min F/mean 2.5e-206 | c 0.0500, Psi -7.5554
+
+real	1m0.179s
+user	3m2.481s
+sys	0m17.590s
