@@ -5,14 +5,15 @@
     source_check.py --scan FILE  check the text of one file, as if it were a file below SIRS/
     source_check.py --targets ROOT [CONFIG]
                                  print the theorems that CONFIG compares, one per line; CONFIG is
-                                 comparator.json (default), comparator-sairs.json or
-                                 comparator-network-sairs.json
+                                 comparator.json (default), comparator-sairs.json,
+                                 comparator-network-sairs.json or comparator-age-sirs.json
 
 Tree: no symbolic links; every Lean file is one that the later steps look at. Challenge.lean (the
 statements, each with a gap), Solution.lean (the proofs) and comparator.json come together or not at all.
-The same holds for the second entry, ChallengeSAIRS.lean, SolutionSAIRS.lean, comparator-sairs.json, and for
-the third, ChallengeNetworkSAIRS.lean, SolutionNetworkSAIRS.lean, comparator-network-sairs.json.
-Text: no gaps outside the three files with statements, and nothing that runs code during the build or changes how a
+The same holds for the second entry, ChallengeSAIRS.lean, SolutionSAIRS.lean, comparator-sairs.json, for
+the third, ChallengeNetworkSAIRS.lean, SolutionNetworkSAIRS.lean, comparator-network-sairs.json, and for the fourth,
+ChallengeAgeSIRS.lean, SolutionAgeSIRS.lean, comparator-age-sirs.json.
+Text: no gaps outside the four files with statements, and nothing that runs code during the build or changes how a
 statement reads. Nothing in lean/ may read files outside lean/, because scope.py relies on that.
 A file starts with its imports, or with exactly the header described at `HEADER`.
 The text rules are deliberately crude. They also match comments; reword the comment then.
@@ -52,6 +53,7 @@ IMPORTS = {
     "Challenge.lean": ("Mathlib", "only `import Mathlib`"),
     "ChallengeSAIRS.lean": ("Mathlib", "only `import Mathlib`"),
     "ChallengeNetworkSAIRS.lean": ("Mathlib", "only `import Mathlib`"),
+    "ChallengeAgeSIRS.lean": ("Mathlib", "only `import Mathlib`"),
     "SIRS.lean": (r"SIRS(\.[A-Za-z0-9_]+)+", "only `import SIRS.…`"),
     "": (r"(Mathlib|SIRS)(\.[A-Za-z0-9_]+)*", "only `import Mathlib…` and `import SIRS…`"),
 }
@@ -59,7 +61,8 @@ IMPORTS = {
 # The files that the comparison of statements and proofs needs: statements, proofs, configuration.
 ENTRIES = [["Challenge.lean", "Solution.lean", "comparator.json"],
            ["ChallengeSAIRS.lean", "SolutionSAIRS.lean", "comparator-sairs.json"],
-           ["ChallengeNetworkSAIRS.lean", "SolutionNetworkSAIRS.lean", "comparator-network-sairs.json"]]
+           ["ChallengeNetworkSAIRS.lean", "SolutionNetworkSAIRS.lean", "comparator-network-sairs.json"],
+           ["ChallengeAgeSIRS.lean", "SolutionAgeSIRS.lean", "comparator-age-sirs.json"]]
 STATEMENTS = [entry[0] for entry in ENTRIES]
 PAIRS = [name for entry in ENTRIES for name in entry[:2]]
 # The settings of Lake. With `..`, an absolute path or a `file:` address they could take sources from outside

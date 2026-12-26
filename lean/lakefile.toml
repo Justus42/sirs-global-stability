@@ -39,3 +39,10 @@ name = "ChallengeNetworkSAIRS"
 
 [[lean_lib]]
 name = "SolutionNetworkSAIRS"
+
+# The same for a fourth, separate entry: one population with age structure.
+[[lean_lib]]
+name = "ChallengeAgeSIRS"
+
+[[lean_lib]]
+name = "SolutionAgeSIRS"
