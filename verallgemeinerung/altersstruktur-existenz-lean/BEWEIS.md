@@ -22,6 +22,12 @@ Infizierte nur auf einer Nullmenge von Altern zählen in 4 nicht. Für 1 bis 3 m
 
 **Beginnt in** (`StartsAt`): Wer zur Zeit 0 das Alter a hat, hat zur Zeit t das Alter a + t. Für t → 0 laufen S, I, R entlang jedes dieser Jahrgänge gegen den Wert des Anfangs im Alter a.
 
+> **`level_starts`** (Zusatz, Aussage in `LevelStartsStatement.lean`, Beweis in `LevelStartsMain.lean`). Bei den künstlichen Raten `levelRates B` aus `../altersstruktur-zwei-niveaus-lean/BEWEIS.md` gibt es zwei Gleichgewichte mit Infektion, ein unteres mit einem Niveau zwischen 1/50 und 1/20 und ein oberes mit einem Niveau zwischen 3 und 5 (Niveau: die Infizierten aller Alter, gewichtet mit ihrer Ansteckungskraft). Sei ε > 0 und kleiner als 1/1100 (unten) oder 1/7 (oben). Dann gilt:
+> 1. Zu jedem zulässigen Anfang, der in jedem Alter unter 70 bei S, I und R um höchstens den Anteil ε der Menschen dieses Alters vom Gleichgewicht abweicht, gibt es genau einen Verlauf, und er läuft gegen dieses Gleichgewicht, gleichmäßig in allen Altern.
+> 2. Es gibt einen solchen Anfang, bei dem die Gesamtzahl der Infizierten eine andere ist als im Gleichgewicht.
+
+Damit handelt `two_levels` nicht nur von den Gleichgewichten selbst. Weg: Die Anteile ändern sich entlang jedes Jahrgangs höchstens mit fester Geschwindigkeit (`Mild.lip_abs`). Wer zur Zeit 0 nahe am Gleichgewicht ist, ist es deshalb kurz danach noch, mit etwas größerem Abstand (`near_of_start`), und dann greift `two_levels`. Für Punkt 2 wird ein kleiner Anteil aller Menschen zu den Empfänglichen verschoben.
+
 **Unterschiede zur Arbeit:**
 
 - Die Arbeit rechnet mit Klassen von Funktionen, die in fast jedem Alter gleich sind, und mit „mild solutions“, also der Integralgleichung (2.17). Hier hat jeder Verlauf in jedem Alter einen Wert, und die Gleichungen gelten entlang jedes Jahrgangs in fast jedem Alter. Dass es auf Nullmengen nicht ankommt, sagt Aussage 3. Die Gleichheit mit (2.17) selbst ist nicht formalisiert.

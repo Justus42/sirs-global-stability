@@ -28,7 +28,7 @@ Aussagen: `lean/SIRS/AgeStructure/LevelsStatement.lean`. Beweise: `LevelsMain.le
 
 ## 2. Was nicht enthalten ist
 
-- Dass es zu gegebenem Anfang einen Verlauf gibt (Proposition 2.2 der Arbeit, eigener Auftrag). Die Gleichgewichte selbst sind Verläufe, die Bereiche sind also nicht leer. Dass es dort auch andere Verläufe gibt, folgt erst aus Proposition 2.2.
+- Dass es zu gegebenem Anfang einen Verlauf gibt (Proposition 2.2 der Arbeit, eigener Auftrag). Die Gleichgewichte selbst sind Verläufe, die Bereiche sind also nicht leer. Dass es dort auch andere Verläufe gibt, steht in `level_starts`, siehe `../altersstruktur-existenz-lean/BEWEIS.md`.
 - „Genau drei“ Gleichgewichte und die Instabilität des mittleren.
 - Wie schnell sich ein Verlauf einpendelt. Im Beweis halbiert sich der Abstand des Niveaus je Lebensspanne, in der Aussage steht das nicht.
 - Beliebige Raten in der Nähe (Satz 3 dort), Mücken (Satz 4), die befristete Maßnahme (Satz 5).
