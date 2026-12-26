@@ -159,7 +159,7 @@ Dazu fünf Arbeiten, auf die der Prüfer hinweist (Lesestand nach seiner Angabe,
 | Cha, Iannelli, Milner 1997, „Are multiple endemic equilibria possible?“, World Scientific, S. 779–788, zbMATH 1262341 | [A] | der Titel ist unsere Frage. SIR mit Alter, laut Referat „unique endemic equilibria in most cases“. Kein SIRS |
 | Breda, Visetti, arXiv 0806.3424, S. 25 | [V] | „It is well known that, when the population size is fixed and transmission is inter-cohort, one has uniqueness of endemic states.“ **Wörtlich widerspricht das unserem Beispiel.** Gemeint sind wohl Modelle ohne Schutzverlust oder ganz ohne Schutz [E]. Belegt ist es dort nur mit zwei Verweisen: Busenberg, Cooke, Iannelli 1988 und Greenhalgh 1988, beide ungelesen |
 | Lopez, Coutinho 2000, 10.1007/s002850050178 | [A] | Eindeutigkeit für SIR mit Alter, laut Abstract auf weitere Modelle übertragbar. Ob auf SIRS, ist offen |
-| Banasiak, M'pika Massoukou 2014, 10.3934/dcdsb.2014.19.2383 | [S] | SIRS mit Lebensalter und schneller Genesung. Eindeutigkeit im Auszug nicht erwähnt |
+| Banasiak, M'pika Massoukou 2014, 10.3934/dcdsb.2014.19.2383 | **[V]** (Nachtrag 27.12.2026) | trotz des Namens SIRS **kein Schutzverlust**, und die Infektion verschwindet. Keine Aussage zu Gleichgewichten mit Infektion. Einzelheiten in `2026-12-26_kurze-infektion-neuheit.md`, Abschnitt 2 |
 | Yang, Zhou, Li 2022, 10.1016/j.aml.2022.108292 | [S] | SVIRS „age-structured“, Verzweigung rückwärts, also mehrere Gleichgewichte unter der Schwelle. Welches Alter gemeint ist: ungeklärt |
 
 ### Khan und Zaman 2018 gegen unser Beispiel
