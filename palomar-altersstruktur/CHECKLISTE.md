@@ -43,9 +43,9 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 - [x] `lake comparator` und voller Lauf auf GitHub am Commit 838f0a9 bestanden (Lauf 51927774701, Build 47 Minuten bei einer Grenze von 75).
 - [x] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) ist auf `main`.
 - [x] Runde 14 steht in `LOG.md` (Pull Request 327), auch Faktor 2, Bild und Erklärung und dieser Eintrag.
-- [ ] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8). Bisher las Antigravity nur den Handbeweis zu zwei Niveaus und die Aussagen zu Eindeutigkeit und Einpendeln. Faktor 2, zwei Niveaus und gegebene Starts in Lean sowie die Texte hat keines gelesen.
+- [x] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8): Gemini 4 Helium (high) über Antigravity, 26.12.2026 (`pruefungen/gegenlesen-antigravity-eintrag-alter.md`). Kein Fehler in den sieben Sätzen, kleine Textbefunde, geprüft und eingearbeitet. Grenzen: kein Lean-Lauf, Beweise nur in Teilen, die zu Eindeutigkeit, Einpendeln und Existenz gar nicht.
 - [x] Welches Modell hinter Antigravity stand: Gemini 4 Helium, Stufe high, laut Justus (26.12.2026). Der Bericht selbst nennt keines, beides steht so im Eintrag.
-- [ ] Wortlaut von Titel und Abstract: Freigabe durch Justus. Danach keine Änderung ohne neue Freigabe.
+- [x] Wortlaut von Titel und Abstract von Justus freigegeben (26.12.2026, mit „from every start with a positive total number of infected people“). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
 - [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
 - [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.

@@ -1,12 +1,12 @@
 # Eintrag zur Altersstruktur: Lesefassung für Justus
 
-Entwurf, 26.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Kein Mathematiker hat Beweise oder Text gelesen. Eine andere Sitzung desselben KI-Modells hat den Eintrag gegengelesen.
+Entwurf, 26.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Kein Mathematiker hat Beweise oder Text gelesen. Gegengelesen haben ihn eine andere Sitzung desselben KI-Modells und Gemini 4 Helium über Antigravity, dort ohne Lean und die Beweise nur in Teilen.
 
 **Die Frage.** Manche Infektionen kann man immer wieder bekommen, weil der Schutz nachlässt. Pendelt sich so eine Infektion immer auf demselben Niveau ein, egal wie sie angefangen hat, auch wenn Empfänglichkeit, Ansteckungskraft, Krankheitsdauer und Schutz vom Alter abhängen? Eine Arbeit von 2019 (Okuwa, Inaba, Kuniya) ließ offen, ob es nur ein Niveau gibt.
 
 **Was in Lean bewiesen ist** (Lean ist ein Programm, das Beweise Schritt für Schritt prüft). Es gilt das Modell dieser Arbeit mit „trennbaren“ Kontakten: Wie leicht einer den anderen ansteckt, ist die Empfänglichkeit des einen mal die Ansteckungskraft des anderen.
 
-1. **Kurzer Schutz, ein Niveau.** Hält der Schutz in jedem Alter im Mittel höchstens doppelt so lange wie die Infektion und ist R0 über 1, gibt es genau ein Niveau, und jeder Verlauf mit Infizierten läuft dorthin. „In jedem Alter“ meint: so lange, wie beides dauern würde, wenn die Raten dieses Alters gleich blieben.
+1. **Kurzer Schutz, ein Niveau.** Hält der Schutz in jedem Alter im Mittel höchstens doppelt so lange wie die Infektion und ist R0 über 1, gibt es genau ein Niveau, und jeder Verlauf läuft dorthin, bei dem am Anfang die Gesamtzahl der Infizierten über null liegt. „In jedem Alter“ meint: so lange, wie beides dauern würde, wenn die Raten dieses Alters gleich blieben. Fast jedes Alter genügt.
 2. **Die Grenze 2.** Entscheidend ist, wie oft die mittlere Dauer des Schutzes in ein Leben passt. Die 2 ist scharf, lässt sich also nicht vergrößern, wenn das beliebig oft sein darf: Zu jedem Faktor darüber gibt es dann ein Beispiel mit mindestens drei Niveaus. Ist die Zahl begrenzt, kann die Grenze höher liegen, das ist offen.
 3. **Zwei stabile Niveaus.** In einem Beispiel gibt es zwei stabile Niveaus, dazwischen ein drittes. Wer nahe genug an einem der beiden stabilen startet, läuft dorthin.
 
@@ -18,7 +18,7 @@ Entwurf, 26.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Kein Mathematiker
 
 **Dein Anteil im Text**, wie bisher: Du hast das Projekt gestartet, Ziele festgelegt und entscheidest über die Veröffentlichung. Keine Beweisidee kam von dir. Die Hauptarbeit hat das KI-Modell gemacht.
 
-**Bild und Erklärung** in Alltagssprache gehören dazu, im Eintrag auf Englisch: [`EXPLAINER.md`](https://github.com/Justus42/sirs-global-stability/blob/claude/project-thread-75hzv0/palomar-altersstruktur/EXPLAINER.md). Die deutsche Fassung ist die [`ERKLAERUNG.md`](https://github.com/Justus42/sirs-global-stability/blob/main/verallgemeinerung/altersstruktur-erklaerung/ERKLAERUNG.md).
+**Bild und Erklärung** in Alltagssprache gehören dazu, im Eintrag auf Englisch: [`EXPLAINER.md`](https://github.com/Justus42/sirs-global-stability/blob/main/palomar-altersstruktur/EXPLAINER.md). Die deutsche Fassung ist die [`ERKLAERUNG.md`](https://github.com/Justus42/sirs-global-stability/blob/main/verallgemeinerung/altersstruktur-erklaerung/ERKLAERUNG.md).
 
 ---
 
@@ -34,7 +34,7 @@ People catch an infection, recover, are immune for a while and can catch it agai
 
 We prove in Lean 4, for the model of 2019 under its assumptions and with separable mixing (infection rate = susceptibility of one person times infectiousness of the other):
 
-1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost; if a person kept the rates of that age, immunity would then last on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
+1. Short immunity, one level. Suppose that at almost every age the recovery rate is at most twice the rate at which immunity is lost; if a person kept the rates of that age, immunity would then last on average at most twice as long as the infection. If R0 > 1, there is exactly one equilibrium with infection, and from every start with a positive total number of infected people the solution tends to it, uniformly in age. If R0 <= 1, there is none.
 
 2. The factor 2. For every factor above 2 there are rates with R0 > 1 and at least three equilibria with infection. What matters is how many mean durations of immunity fit into the maximal life span. The factor 2 is sharp if this number may be arbitrarily large. If it is bounded, the limit may be higher; this is not settled here.
 
@@ -52,7 +52,7 @@ Menschen stecken sich an, werden gesund, sind eine Weile immun und können sich 
 
 Wir beweisen in Lean 4, für das Modell von 2019 unter dessen Annahmen und mit trennbaren Kontakten (Ansteckungsrate = Empfänglichkeit der einen Person mal Ansteckungskraft der anderen):
 
-1. Kurze Immunität, ein Niveau. In fast jedem Alter sei die Genesungsrate höchstens doppelt so groß wie die Rate, mit der die Immunität verloren geht. Behielte ein Mensch die Raten dieses Alters, hielte die Immunität dann im Mittel höchstens doppelt so lange wie die Infektion. Ist R0 > 1, gibt es genau ein Gleichgewicht mit Infektion, und von jedem Start mit Infizierten läuft die Lösung dorthin, gleichmäßig in allen Altern. Ist R0 <= 1, gibt es keines.
+1. Kurze Immunität, ein Niveau. In fast jedem Alter sei die Genesungsrate höchstens doppelt so groß wie die Rate, mit der die Immunität verloren geht. Behielte ein Mensch die Raten dieses Alters, hielte die Immunität dann im Mittel höchstens doppelt so lange wie die Infektion. Ist R0 > 1, gibt es genau ein Gleichgewicht mit Infektion, und von jedem Start mit einer positiven Gesamtzahl von Infizierten läuft die Lösung dorthin, gleichmäßig in allen Altern. Ist R0 <= 1, gibt es keines.
 
 2. Der Faktor 2. Zu jedem Faktor über 2 gibt es Raten mit R0 > 1 und mindestens drei Gleichgewichten mit Infektion. Entscheidend ist, wie oft die mittlere Dauer der Immunität in die maximale Lebensspanne passt. Der Faktor 2 ist scharf, wenn diese Zahl beliebig groß sein darf. Ist sie beschränkt, kann die Grenze höher liegen; das ist hier nicht geklärt.
 
