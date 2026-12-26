@@ -5,7 +5,8 @@
 **Aufgegeben:**
 
 - **(∗) für alle P mit Re P̂ ≥ 0.** Behauptet widerlegt (Satz 1 dort). Schutzdauern nahe den ungeraden Zahlen mit Gewichten qⁿ/n machen S zwischen den Stößen fast zu einer Stufe.
-- **Vermutung A, (b) ⇒ (a), in voller Allgemeinheit.** Behauptet widerlegt (Satz 2 dort), für Starts mit schon Genesenen und noch Geschützten.
+- **(b) ⇒ (a) aus Vermutung A für beliebige Anfangszustände.** Behauptet widerlegt (Satz 2 dort). Für die Starts der Arbeit (nur ganz Empfängliche und gerade Infizierte) ist Vermutung A offen.
+- **⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ als Weg zu (∗) für konvexe P.** Falsch, sobald p(0+)·Eζ < 1 ist (`versuche/schutzkurven-ungleichung.md`).
 
 **Umwege beim Beweis der Dauerwelle:**
 
@@ -16,6 +17,6 @@
 
 **Offen geblieben:**
 
-- **⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ für konvexe P.** Zwischen Stößen ist S konkav, das gibt (∗) für gleiche Stöße in gleichem Abstand. Bei ungleichen Stößen fehlt, dass S bei niedrigem Stand schneller steigt.
+- **(∗) für konvexe P bei ungleichen Stößen.** Zwischen Stößen ist S konkav, das gibt (∗) nur für gleiche Stöße in gleichem Abstand.
 - **(∗) für das gewöhnliche SIRS** (Summe zweier Exponentialzeiten): hier nicht angegangen.
 - **Ein nach 4.1(iii) erlaubter Start, der nicht einläuft**, für das Beispiel aus Satz 2.

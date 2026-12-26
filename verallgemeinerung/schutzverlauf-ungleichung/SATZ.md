@@ -1,6 +1,6 @@
-# Die fehlende Ungleichung (∗) ist im Allgemeinen falsch, und Vermutung A mit ihr
+# Die fehlende Ungleichung (∗) ist im Allgemeinen falsch, und eine Dauerwelle neben stabilem Gleichgewicht
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, noch von niemandem gelesen. Bezeichnungen und Vorgeschichte: `../schutzverlauf-klasse/SATZ.md` (dort (∗), Vermutung A, Satz 1 bis 6, hier zitiert als [Q]). Kurzfassung in Alltagssprache: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-346.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Bezeichnungen und Vorgeschichte: `../schutzverlauf-klasse/SATZ.md` (dort (∗), Vermutung A, Satz 1 bis 6, hier zitiert als [Q]). Kurzfassung in Alltagssprache: `BERICHT.md`.
 
 Modell für eine Bevölkerung, ganz-oder-gar-nicht: F = λ̄∗J, J = SF, S = 1 − P∗J, P(t) = P(ζ > t), T = Eζ < ∞, R0 = ∫λ̄. ⟨·⟩ ist der Mittelwert über eine Periode.
 
@@ -12,10 +12,10 @@ Modell für eine Bevölkerung, ganz-oder-gar-nicht: F = λ̄∗J, J = SF, S = 1 
 
 | | Aussage | Status |
 |---|---|---|
-| **Satz 1** | Es gibt Verteilungen von ζ mit endlichem Mittel und Re P̂(iω) ≥ 0 für alle ω, für die (∗) verletzt ist | behauptet. Nach Mitteilung der Sitzung, die nach Gegenbeispielen sucht, dort unabhängig nachgerechnet |
-| **Satz 2** | Für solche ζ gibt es ein zulässiges, stetiges λ̄ mit beschränktem Träger und ein R0 > 1, zu denen eine **nicht konstante periodische Lösung** mit S, F > 0 gehört, obwohl das Gleichgewicht nach [Q] Satz 4 lokal stabil ist | behauptet |
-| **Folgerung** | In Vermutung A ist **(b) ⇒ (a) falsch**, wenn am Anfang auch Menschen da sein dürfen, die nicht mehr ansteckend, aber noch geschützt sind. Für Starts, die 4.1(iii) in [F] wörtlich erfüllen, ist nichts gezeigt | behauptet |
-| **Satz 3** | Ist P konvex (die Dichte von ζ steigt nie) und P(0+) = 1, dann gilt (∗) für gleiche scharfe Stöße in gleichem Abstand | behauptet |
+| **Satz 1** | Es gibt Verteilungen von ζ mit endlichem Mittel und Re P̂(iω) ≥ 0 für alle ω, für die (∗) verletzt ist | behauptet, von zwei anderen Sitzungen unabhängig mit strenger Fehlerkontrolle nachgerechnet (`../schutzkurven-ungleichung/`, `../../pruefungen/pr-346.md`) |
+| **Satz 2** | Für die Familie aus Abschnitt 2 mit w = 1/16 und δ ≤ e^{−R}, R ≥ 10⁴, gibt es ein zulässiges, stetiges λ̄ mit beschränktem Träger und ein R0 > 1, zu denen eine **nicht konstante periodische Lösung** mit S, F > 0 gehört, obwohl das Gleichgewicht nach [Q] Satz 4 lokal stabil ist | behauptet |
+| **Folgerung** | **(b) ⇒ (a) gilt nicht mehr, wenn man beliebige Anfangszustände zulässt**, also auch Menschen, die nicht mehr ansteckend, aber noch geschützt sind. **Vermutung A im Wortlaut bleibt offen:** [Q] legt die Fassung K2 fest, und die behält 4.1(iii) aus [F], am Anfang also nur ganz Empfängliche und gerade Infizierte | behauptet |
+| **Satz 3** | Ist P konvex (die Dichte von ζ steigt nie), dann gilt (∗) für gleiche scharfe Stöße in gleichem Abstand | behauptet |
 | **offen** | (∗) für konvexe P und beliebiges J, (∗) für das gewöhnliche SIRS, Vermutung A für praktisch vorkommende Schutzdauern | |
 
 **Größenordnung.** Die Beispiele sind mathematisch, nicht medizinisch. In Satz 2 ist R ≥ 10⁴ und T mindestens von der Größe exp(exp(R)), und R0 = R(∫s+T)/2 ist entsprechend riesig. In den Rechnungen reichen kleinere Werte, T bleibt aber auch dort riesig (Abschnitt 5).
@@ -57,7 +57,7 @@ Bei festem Verhältnis b/η =: 1/k (jedes ist möglich: η = 1/(1/k + Σ_{j≥0}
 
 Gerechnet (w = 0,2, `results/inequality_check.txt`): Ψ = −0,048 bei A = 100, −0,171 bei A = 200, kein Verstoß bei A = 60.
 
-**Warum das nicht am Beweisweg allein liegt.** Zu einer Dauerwelle gehört nach [Q] (3) ⟨ln S⟩ ≤ −ln R0, mit ⟨J/S⟩ = R0⟨J⟩ also gerade die Verletzung von (∗). Verletzt P die Ungleichung, ist also Platz für Wellen, und Satz 2 zeigt, dass es sie gibt. Anschaulich: Vor jedem Stoß ist S groß, und die Infektion würde dort von Runde zu Runde wachsen. In der ersten Hälfte jeder Periode ist aber fast niemand empfänglich. Dort stirbt sie viel stärker ab, als sie später wachsen kann.
+**Warum das nicht am Beweisweg allein liegt.** Zu einer Dauerwelle gehört nach [Q] (3) ⟨ln S⟩ ≤ −ln R0, mit ⟨J/S⟩ = R0⟨J⟩ also gerade die Verletzung von (∗). Verletzt P die Ungleichung, schließt sie Wellen also nicht mehr aus. Dass es sie gibt, zeigt Satz 2, aber nur für die dort genannte Familie. Anschaulich: Vor jedem Stoß ist S groß, und die Infektion würde dort von Runde zu Runde wachsen. In der ersten Hälfte jeder Periode ist aber fast niemand empfänglich. Dort stirbt sie viel stärker ab, als sie später wachsen kann.
 
 ## 4. Satz 2
 
@@ -178,7 +178,7 @@ Sei wieder Φ = ∫_{z+h}^{z+2}gF. Beiträge nach Herkunft u:
 
 - u ∈ [z, z+h]: ≤ R·g(z+2h). u ∈ [z+h, 3/4]: ≤ ½∫gF, beides wie in 4.5.
 - u ∈ [3/4, z+2): κ_τ(u) ≥ u, und mit g(t) ≤ e^{−κ(t−3/4)/ε} für alle t und (13) ist das Mittel von g am Landepunkt ≤ (17,2/R)g(u). Für u ≤ t1 ist s ≤ s1, Beitrag ≤ 0,43∫gF. Für u ≥ t1 ist s ≤ 2, Beitrag ≤ 35∫_{t1}^{z+2}gF.
-- u ∈ [z+2, z+2+εc1] (rückwärts über z+2): ≤ R·e·g(z+2).
+- κ_τ(u) ∈ [z+2, z+2+εc1] (rückwärts über z+2; u selbst darf weiter rechts liegen): ≤ R·e·g(z+2), weil j_τ insgesamt Masse 1 hat.
 
 Also Φ ≤ 2R·g(z+2h) + 2eR·g(z+2) + 70∫_{t1}^{z+2}gF. Das letzte Integral schätzt (12) ab. Mit N = ⌊(t1−t1')/h⌋, g ≤ g(t1) und D_{−1} ≤ Φ/g(t1') ≤ Φ/g(t1) geben die Glieder λ^{i+1}D_{−1} mit i ≥ N zusammen höchstens λ^NΦ. Für kleines ε ist 70λ^N ≤ ½. Der Rest neben der letzten Zelle hat Masse ≤ R und g ≤ g(z+2−h) = e^{2κ}g(z+2). Es bleibt
 
@@ -202,7 +202,7 @@ Damit ist auch z nahe 0: Aus ∫F e^{iπt} > 0 folgt ∫F sin(πt) = 0. Fast die
 
 Die Welle ist eine beschränkte positive Lösung auf ganz ℝ neben dem Gleichgewicht. Conjecture 4.2 aus [F] gilt für dieses (λ̄, ζ) also nicht. Startet man die Bevölkerung im Zustand der Welle zu einer Zeit t0, läuft sie nie ein, obwohl (b) gilt. In diesem Start sind Menschen, deren Ansteckung länger zurückliegt, die nicht mehr anstecken und noch geschützt sind. 4.1(iii) in [F] lässt am Anfang nur ganz Empfängliche und gerade Infizierte zu, deren Dauern außerdem verteilt sind wie bei frisch Infizierten. Dass auch ein solcher Start nicht einläuft, ist **nicht gezeigt**. Dafür müsste man wissen, dass die Welle andere Verläufe anzieht.
 
-Unberührt sind Satz 1 bis 6 aus [Q]. (b) bleibt notwendig für „(∗) gilt“ und genau richtig für lokale Stabilität. Für das Einpendeln bei jedem Start reicht (b) nicht.
+Unberührt sind Satz 1 bis 6 aus [Q]. (b) bleibt notwendig für „(∗) gilt“ und genau richtig für lokale Stabilität. Für das Einpendeln bei beliebigem Anfangszustand reicht (b) nicht.
 
 ## 5. Rechnungen
 
@@ -210,22 +210,22 @@ Unberührt sind Satz 1 bis 6 aus [Q]. (b) bleibt notwendig für „(∗) gilt“
 
 | R | Aw (w = 0,1) | Ergebnis nach 1200 Perioden |
 |---|---|---|
-| 12 | 10⁶ | Welle, zwischen den Stößen unter 10⁻⁷⁰ des Mittelwerts |
-| 4 | 10⁶, 10⁴ | Welle, unter 10⁻³⁵ des Mittelwerts |
+| 12 | 10⁶ | Welle, zwischen den Stößen unter 10⁻⁷⁰ des Mittelwerts. Steht noch nicht still: Dieses Minimum steigt von 10⁻⁷⁵ auf 10⁻⁷¹ |
+| 4 | 10⁶, 10⁴ | Welle, unter 10⁻³⁵ des Mittelwerts, steht still |
 | 4 | 1 (Kontrolle, δ = ½) | Der Stoß zerfließt langsam |
 
 Der Start hat in allen vier Fällen überall einen Anteil von 10⁻⁶ gleichmäßig verteilter Infektionen. Einschränkung: Sehr lange geschützte Klassen behalten in dieser Zeit das Profil des Starts, die Rechnung sagt also nichts über noch viel längere Zeiten. Der Beweis benutzt sie nicht.
 
 ## 6. Satz 3: konvexe P, ein Stoß
 
-P konvex, P(0+) = 1, Stöße der Masse η im Abstand τ. Zwischen zwei Stößen ist S(t) = 1 − ηΣ_{j≥0}P(t+jτ) konkav und steigt von b auf a = b + η. Also liegt S über der Sehne, und ⟨ln S⟩ ≥ (1/(a−b))∫_b^a ln x dx, der Logarithmus des identrischen Mittels. Das ist größer als das logarithmische Mittel L. Also ⟨J/S⟩·exp⟨ln S⟩ > (ln(a/b)/τ)·L = η/τ = ⟨J⟩. ∎
+P konvex, Stöße der Masse η im Abstand τ. Zwischen zwei Stößen ist S(t) = 1 − ηΣ_{j≥0}P(t+jτ) konkav und steigt von b auf a = b + ηP(0+). Sei zuerst P(0+) = 1. Also liegt S über der Sehne, und ⟨ln S⟩ ≥ (1/(a−b))∫_b^a ln x dx, der Logarithmus des identrischen Mittels. Das ist größer als das logarithmische Mittel L. Also ⟨J/S⟩·exp⟨ln S⟩ > (ln(a/b)/τ)·L = η/τ = ⟨J⟩. Ist P(0+) < 1, teilen sich ⟨J/S⟩ = ln(a/b)/(P(0+)τ) und ⟨J⟩ = (a−b)/(P(0+)τ) denselben Faktor, der sich kürzt. ∎
 
-**Warum das für ungleiche Stöße nicht reicht.** S ist auch dann zwischen den Stößen konkav. Die Summe der Schranken hängt aber davon ab, wie sich die Abstände auf niedrige und hohe S verteilen. Man braucht zusätzlich, dass S in Zeiten mit niedrigem S schneller steigt. Das ist die offene Ungleichung ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ in anderer Form.
+**Warum das für ungleiche Stöße nicht reicht.** S ist auch dann zwischen den Stößen konkav. Die Summe der Schranken hängt aber davon ab, wie sich die Abstände auf niedrige und hohe S verteilen. Man bräuchte zusätzlich, dass S in Zeiten mit niedrigem S schneller steigt, also ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩. Das ist falsch, sobald p(0+)·Eζ < 1 ist (p die Dichte von ζ), auch für P(t) = max(1−t, 0) (`../schutzkurven-ungleichung/SATZ.md`). Dieser Weg ist zu, (∗) selbst war dort nicht verletzt.
 
 ## 7. Schwache Stellen
 
 1. **4.2:** Transversalität von Granas nur als Zitat. Gebraucht: 𝒦 konvex und abgeschlossen, U offen in 𝒦, H kompakt und auf ∂U ohne Fixpunkte, H_0 konstant in U.
-2. **4.5 bis 4.7:** viele Fallunterscheidungen am Kreis, vor allem bei der Schnittstelle 3/4 und bei den Punktmassen von j_τ. Hier sollte ein Prüfer zuerst suchen.
+2. **4.5 bis 4.7:** viele Fallunterscheidungen am Kreis, vor allem bei der Schnittstelle 3/4 und bei den Punktmassen von j_τ. Der Prüfer hat sie einzeln nachgerechnet und keinen Fehler gefunden.
 3. Die Welle hat Versatz c und Periode 2 aus dem Fixpunktsatz. λ̄ ist also nicht vorher festgelegt, sondern bis auf eine kleine Verschiebung.
 4. Stabilität der Welle ist nur gerechnet.
 5. **Neuheit** nicht gesucht und nicht behauptet.

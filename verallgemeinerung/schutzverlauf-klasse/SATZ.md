@@ -38,7 +38,7 @@ Zulässig ist λ̄ genau dann, wenn λ̄ ≤ c·P für ein c (setze λ(t) = 1_{�
 | Beispiel 7 | Exakt gerechnet, jenseits der Grenze: ζ gammaverteilt mit Form 3 (Mittel 3), λ̄(t) = 330 e^{−300t}, R0 = 11/10. Zwei Nullstellen rechts der Achse, etwa 0,00827 ± 3,196i | behauptet, ein Programm |
 
 **Vermutung A** (ganz-oder-gar-nicht). *Für eine Verteilung von ζ mit E ζ < ∞ sind gleichwertig: (a) für jedes zulässige λ̄ und jedes R0 > 1 läuft jeder Start mit Infektion ins Gleichgewicht, (b) Re P̂(iω) = ∫P(t)cos(ωt)dt ≥ 0 für alle ω.*
-**Nachtrag Runde 16:** (b) ⇒ (a) ist in dieser Allgemeinheit falsch, wenn am Anfang auch schon Genesene und noch Geschützte da sein dürfen (behauptet, `../schutzverlauf-ungleichung/SATZ.md`). Das Folgende ist der Stand davor.
+**Nachtrag Runde 16:** (b) ⇒ (a) gilt nicht mehr, wenn man beliebige Anfangszustände zulässt, also auch schon Genesene und noch Geschützte (behauptet, `../schutzverlauf-ungleichung/SATZ.md`). Für die hier gemeinten Starts (Fassung K2, 4.1(iii)) ist sie offen. Das Folgende ist der Stand davor.
 **(b) ⇒ (a)** ist von Hand bewiesen, wenn das Risiko nie steigt (Satz 1). **Offen** sind die Verläufe dazwischen, etwa Gammaverteilungen mit Form k mit 1 < k ≤ 2 (Form ≤ 1: Satz 1, Form > 2: Satz 3) und das gewöhnliche SIRS (ζ Summe zweier Exponentialzeiten), wenn λ̄ nicht unter Satz 2 fällt. Dafür genügt eine einzige Ungleichung über P, siehe 6.
 **(a) ⇒ (b)** ist nur für kleine Störungen gezeigt: Verletzt P (b), ist das Gleichgewicht für ein λ̄ instabil (Satz 3). Dass dann auch ein erlaubter Start nicht einläuft, ist allgemein **offen**. Der naheliegende Weg ist das Verfahren aus [G], Abschnitt 4 und 5.
 
@@ -145,7 +145,7 @@ Nähert sich ω durch Stellen mit Re P̂(iω) < 0 an ω₂, geht also c → ∞,
 **Gilt (∗) für alle P mit Re P̂ ≥ 0, ist die Richtung (b) ⇒ (a) bewiesen**, samt Netz. Die übrigen Schritte brauchen nur Re P̂ ≥ 0. Dabei folgt „J konstant“ aus „S konstant“ so: P∗(J − J_0) = 0 für eine Konstante J_0, und weil P̂ auf der imaginären Achse keine Nullstelle hat, ist J = J_0 (Wiener). Die Richtung (a) ⇒ (b) gibt (∗) nicht. Bekannt ist aus (7) nur ⟨J/S⟩⟨S⟩ ≥ ⟨J⟩. Das ist schwächer, weil exp⟨ln S⟩ ≤ ⟨S⟩.
 
 - Umgekehrt folgt aus (∗) wieder Re P̂ ≥ 0 (kleine Mengen J, ein Stoß je Periode τ: Trapezsumme Σ'τP(kτ) ≥ ∫P für alle τ, dazu mehrere Stöße). (∗) wäre also genau die richtige Bedingung.
-- (5) selbst ist für konvexe, nicht log-konvexe P im Allgemeinen falsch (gerechnet: P(t) = max(1−t, 0)). Für konvexe P, also wenn die Dichte von ζ nie steigt, hielt in den Rechnungen eine Ungleichung dazwischen, **⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩**: „Zu den Zeiten, zu denen Menschen sich anstecken, ist ln S im Mittel nicht größer als sonst.“ Aus ihr folgt (∗) mit Jensen. Bei gleichen Stößen in gleichem Abstand gilt Gleichheit. Ein Beweis fehlt. Das ist der nächste sinnvolle Schritt. Summen zweier Exponentialzeiten (gewöhnliches SIRS) haben keine nie steigende Dichte und wären damit noch nicht erfasst.
+- (5) selbst ist für konvexe, nicht log-konvexe P im Allgemeinen falsch (gerechnet: P(t) = max(1−t, 0)). Für konvexe P, also wenn die Dichte von ζ nie steigt, hielt in den Rechnungen eine Ungleichung dazwischen, **⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩**: „Zu den Zeiten, zu denen Menschen sich anstecken, ist ln S im Mittel nicht größer als sonst.“ Aus ihr folgt (∗) mit Jensen. Bei gleichen Stößen in gleichem Abstand gilt Gleichheit. **Berichtigt in Runde 16:** Diese Zwischenungleichung ist falsch, sobald p(0+)·Eζ < 1 ist (p die Dichte von ζ), auch für max(1−t, 0) (`../schutzkurven-ungleichung/SATZ.md`). S muss dafür eine Zeit lang fast null bleiben, deshalb fand die Suche hier sie nicht. (∗) selbst war in diesen Fällen nicht verletzt. Summen zweier Exponentialzeiten (gewöhnliches SIRS) haben keine nie steigende Dichte und wären damit noch nicht erfasst.
 
 ## 7. Allmählich steigende Empfänglichkeit
 
@@ -188,7 +188,7 @@ Hurwitz-Determinanten 91/30, 2591/300, **−7433/1000**, −22299/100. Routh: zw
 | Programm | Frage | Ergebnis | Kontrolle |
 |---|---|---|---|
 | `joint_attack.py` | Gibt es P mit Re P̂ ≥ 0 **und** einen Verlauf, der (∗) verletzt? Beide werden zugleich optimiert | 44 Läufe, keiner. Kleinster Abstand, geteilt durch ln⟨S⟩ − ⟨ln S⟩: 0,49 | Bedingung um 0,15 gelockert: 14 von 16 verletzt |
-| `convex_attack.py` | Hält ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ für konvexe P? | vier Rastergrößen, je 8 Läufe: kleinster Wert 0 | dieselbe Suche mit 1/S statt ln S fand Verletzungen (nicht abgelegt) |
+| `convex_attack.py` | Hält ⟨J ln S⟩ ≤ ⟨J⟩⟨ln S⟩ für konvexe P? | vier Rastergrößen, je 8 Läufe: kleinster Wert 0. **Nein**, siehe Berichtigung in Abschnitt 6 | dieselbe Suche mit 1/S statt ln S fand Verletzungen (nicht abgelegt) |
 | `single_pulse.py`, `gradual_local.py` | Tabelle in 7 | dort | die unteren Zeilen |
 | `random_runs.py` | Pendelt sich eine Bevölkerung mit zufälligem λ̄ und R0 ein? | je 500 Läufe mit konkav steigender Empfänglichkeit (Vermutung B) und ganz-oder-gar-nicht (Satz 1): keiner schwingt weiter, 21 und 9 klingen am Ende noch ab | nach der Schutzphase noch eine feste Zeit ganz geschützt: 101 von 500 schwingen weiter |
 
