@@ -2,6 +2,7 @@ module
 
 public import SIRS.AgeStructure.LevelStartsMain
 public import SIRS.AgeStructure.SharpMain
+public import SIRS.AgeStructure.ShortMain
 
 /-!
 # The proofs for `ChallengeAgeSIRS.lean`
@@ -9,7 +10,8 @@ public import SIRS.AgeStructure.SharpMain
 The proof development is the folder `SIRS/AgeStructure/` of this project. This file repeats the definitions of
 `ChallengeAgeSIRS.lean` word for word and translates: `Params.lib` turns parameters of this file into parameters of the
 library, and every notion here is the notion there. The theorems then are `unique_equilibrium`, `settling`, `sharp`,
-`threshold`, `two_levels`, `middle_level` and `level_starts` of the library.
+`threshold`, `two_levels`, `middle_level`, `level_starts`, `low_level`, `low_level_numbers` and
+`low_transmission_numbers` of the library.
 -/
 
 @[expose] public section
@@ -133,6 +135,15 @@ def ThreeEndemic (P : Params) : Prop :=
 
 /-- At almost every age the recovery rate is at most twice the rate at which immunity is lost. -/
 def SlowRecovery (P : Params) : Prop := ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.γ a ≤ 2 * P.δ a
+
+/-- At almost every age the recovery rate is at least `γ₀`, and the rate at which immunity is lost at most `δ₀`. -/
+def RateBounds (P : Params) (γ₀ δ₀ : ℝ) : Prop :=
+  ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), γ₀ ≤ P.γ a ∧ P.δ a ≤ δ₀
+
+/-- `I σ` is the density of infected people of age `σ`. The force of infection that they exert is at most `x` at almost
+every age. -/
+def ForceAtMost (P : Params) (I : ℝ → ℝ) (x : ℝ) : Prop :=
+  ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.force I a ≤ x
 
 /-- `(S, I, R)` is an equilibrium of the model, with the equations at almost every age. The functions are
 absolutely continuous up to every age below `ω`, so that they are the integrals of their derivatives. All
@@ -447,5 +458,38 @@ theorem starts_near_the_levels (B : ℝ) (hB : 0 < B) :
           (levelRates B).AttractsStarts ε S₂ I₂ R₂ ∧ (levelRates B).HasOtherStart ε S₂ I₂ R₂) := by
   simp only [Params.isEndemicAE_iff, Params.attractsStarts_iff, Params.hasOtherStart_iff]
   exact SIRS.AgeStructure.level_starts B hB
+
+/-- **Long immunity: at most one low level.** Under the assumptions of the paper, with separable mixing, let recovery be at
+least as fast as `γ₀` and loss of immunity at most as fast as `δ₀ ≤ γ₀` at almost every age. Two equilibria with infection
+agree at all ages if at both the force of infection is at most `(√γ₀ - √δ₀) ^ 2` at almost every age. Nothing is said about
+equilibria above this bound. -/
+theorem at_most_one_low_level (P : Params) (valid : P.Valid) (separable : P.Separable) (γ₀ δ₀ : ℝ) (order : δ₀ ≤ γ₀)
+    (rates : P.RateBounds γ₀ δ₀) (S I R S' I' R' : ℝ → ℝ) (level : P.IsEndemicAE S I R) (level' : P.IsEndemicAE S' I' R')
+    (low : P.ForceAtMost I ((√γ₀ - √δ₀) ^ 2)) (low' : P.ForceAtMost I' ((√γ₀ - √δ₀) ^ 2)) :
+    EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) := by
+  exact SIRS.AgeStructure.low_level P.lib (Params.valid_iff.1 valid) separable γ₀ δ₀ order rates _ _ _ _ _ _ (Params.isEndemicAE_iff.1 level)
+    (Params.isEndemicAE_iff.1 level') low low'
+
+/-- **The same in numbers**, for rates per year: if at almost every age the infection lasts on average at most 14 days,
+`γ ≥ 365 / 14`, and immunity at least half a year, `δ ≤ 2`, there is at most one equilibrium with infection whose force of
+infection is at most 13 per year at almost every age. -/
+theorem low_level_in_numbers (P : Params) (valid : P.Valid) (separable : P.Separable) (rates : P.RateBounds (365 / 14) 2)
+    (S I R S' I' R' : ℝ → ℝ) (level : P.IsEndemicAE S I R) (level' : P.IsEndemicAE S' I' R')
+    (low : P.ForceAtMost I 13) (low' : P.ForceAtMost I' 13) :
+    EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) := by
+  exact SIRS.AgeStructure.low_level_numbers P.lib (Params.valid_iff.1 valid) separable rates _ _ _ _ _ _ (Params.isEndemicAE_iff.1 level)
+    (Params.isEndemicAE_iff.1 level') low low'
+
+/-- **Exactly one level if transmission is weak**, for rates per year. At almost every age let the recovery rate be at least
+`γ₀`, where `γ₀ ≥ 365 / 14`, and `δ ≤ 2`. `P.force P.pop a` is the force of infection on people of age `a` if the whole
+population were infected. If it is at most `1.5 * γ₀` at almost every age and `1 < R0`, there is an equilibrium with
+infection, and every equilibrium with infection agrees with it at all ages. -/
+theorem exactly_one_if_transmission_is_weak (P : Params) (valid : P.Valid) (separable : P.Separable) (γ₀ : ℝ)
+    (fast : 365 / 14 ≤ γ₀) (rates : P.RateBounds γ₀ 2) (weak : P.ForceAtMost P.pop (3 / 2 * γ₀))
+    (above : ∃ r, P.HasR0 r ∧ 1 < r) :
+    ∃ S I R : ℝ → ℝ, P.IsEndemicAE S I R ∧ ∀ S' I' R' : ℝ → ℝ, P.IsEndemicAE S' I' R' →
+      EqOn S' S (Icc 0 P.ω) ∧ EqOn I' I (Icc 0 P.ω) ∧ EqOn R' R (Icc 0 P.ω) := by
+  simp only [Params.isEndemicAE_iff]
+  exact SIRS.AgeStructure.low_transmission_numbers P.lib (Params.valid_iff.1 valid) separable γ₀ fast rates weak above
 
 end AgeSIRS
