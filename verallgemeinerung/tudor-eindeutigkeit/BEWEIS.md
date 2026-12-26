@@ -2,8 +2,9 @@
 
 26.12.2026, Claude Opus 5.6 (KI), kein Mathematiker beteiligt. Kein Lean.
 Gegengelesen von einer anderen Sitzung: `pruefungen/pr-303.md` (Pull Request 308). Statuswörter nach diesem Bericht, den Status setzt der Koordinator:
-- **geprüft:** die drei Gegenbeispiele mit vier Gruppen (Satz 2). **Widerlegt** ist damit die Eindeutigkeitshälfte der Vermutung in Tudors Allgemeinheit.
+- **geprüft:** die drei Gegenbeispiele mit vier Gruppen, jedes mit mindestens drei Gleichgewichten, Beispiel 1 mit genau drei (Satz 2). **Widerlegt** ist damit die Eindeutigkeitshälfte der Vermutung in Tudors Allgemeinheit.
 - **behauptet:** Satz 1 (bis drei Gruppen höchstens eines), „vier ist die kleinste Zahl“ und die Folgerung für fünf und mehr Gruppen. Das sind Handbeweise ohne Lean.
+  Ebenso, dass es in Beispiel 2 und 3 nicht mehr als drei sind: Das zeigt bisher nur ein Programm.
 
 Quelle: Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1, im Volltext gelesen. Die Stabilitätshälfte der Vermutung behandelt `pruefungen/tudor-1985.md`.
 
@@ -99,8 +100,8 @@ Zeit in Jahren, eine Geburt je Zeiteinheit, γ_i = 26 (zwei Wochen ansteckend), 
 | **Beispiel 2**, alle Größen positiv außer ε_i und ρ_4 | 15, 10, 35, 15 | 1/1000, 1/1000, 1/200 | 1/1000; 1/100 | λ_14 = 200, λ_22 = 52, λ_32 = 200, λ_44 = 200, sonst 1/2 |
 | **Beispiel 3**, gegenseitige Kontakte | 30, 1, 42, 2 | 0 | 0; 0 | λ_ij = m_ij N_i, m symmetrisch: m_14 = 9, m_23 = 5, m_22 = 55, m_44 = 50, sonst 1/100 |
 
-**Satz 2.** In jedem der drei Beispiele sind Tudors Voraussetzungen erfüllt, S(A) > 0 eingeschlossen, und es gibt genau drei innere Gleichgewichte. Zwei sind lokal asymptotisch stabil, eines ist instabil.
-Dass es nicht mehr als drei sind, zeigt für Beispiel 1 `code/count_exact.py`, für alle drei Beispiele das Programm der Gegenlese.
+**Satz 2.** In jedem der drei Beispiele sind Tudors Voraussetzungen erfüllt, S(A) > 0 eingeschlossen, und es gibt mindestens drei innere Gleichgewichte. Zwei davon sind lokal asymptotisch stabil, eines ist instabil. In Beispiel 1 sind es genau drei.
+Auch in Beispiel 2 und 3 sind es nach dem Programm der Gegenlese genau drei. Ein zweites Programm dafür gibt es nicht, Status **behauptet**. Als Gegenbeispiel genügt „mindestens drei“.
 
 | Anteil Infizierter in % | Gruppe 1 | Gruppe 2 | Gruppe 3 | Gruppe 4 | größter Realteil |
 |---|---|---|---|---|---|
@@ -136,7 +137,7 @@ Weil kein Eigenwert den Realteil null hat, bleiben die drei Gleichgewichte und i
 
 *Beweis.* Man hängt an Beispiel 1 hinten Gruppen an, die niemanden anstecken und sich nicht anstecken (λ_5j = λ_j5 = 0 und so weiter). Dazu teilt man d_4 = 1/15 in ρ_4 > 0 und μ_4 = d_4 − ρ_4 auf, d_4 bleibt gleich. Die ersten vier Gruppen merken davon nichts.
 In den neuen ist I_5 = d_5 I_4/(d_5 + γ_5) > 0 und so fort. Die neue Matrix A ist Block-Dreiecksmatrix, also bleibt S(A) > 0. Die Ableitungsmatrix bekommt nur die Eigenwerte −d_j und −(d_j + γ_j) dazu. Null ist also kein Eigenwert, und nach dem Satz über implizite Funktionen
-überleben die drei Gleichgewichte, wenn man die Nullen bei λ_ij, μ_i, θ_i und φ durch genügend kleine positive Zahlen ersetzt und ρ_i nach (2.3) anpasst. ε_i = 0 und ρ_n = 0 bleiben, das Modell verlangt sie. ∎
+überleben die drei Gleichgewichte, wenn man die Nullen bei λ_ij, μ_i, θ_i und φ durch genügend kleine positive Zahlen ersetzt und ρ_i nach (2.3) anpasst. ρ_n = 0 verlangt das Modell, ε_i = 0 der hier betrachtete Fall lebenslanger Immunität, beide bleiben. ∎
 
 ## 6. Gegenproben und Simulation (Hinweis, kein Beleg)
 
