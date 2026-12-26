@@ -77,3 +77,8 @@ Vorschlag für `AUSSAGE.md`:
 1. **„Eindeutig“ heißt hier „höchstens eines“.** `UniquenessClaimUpTo` behauptet keine Existenz. Im Kommentar zu `ThresholdTheorem` wäre „there is at most one equilibrium with infection“ genauer als „the equilibrium … is unique“.
 2. **Fassung mit fast allen Altern.** `UniqueTheorem` benutzt den weiteren Begriff `IsEndemicAE`. Mit ihm gälte die Zusammenfassung ebenso, weil unter `Valid` jedes `IsEndemic` auch `IsEndemicAE` ist (`Params.IsEquilibrium.ae`). Das wäre näher an der Arbeit, ist aber für diesen Auftrag entbehrlich.
 3. **Übernahme.** `threshold_of_sharp` darf für `ThresholdTheorem` übernommen werden. Dann muss jemand anderes als ich den Beweis prüfen.
+
+## Nachtrag, 26.12.2026: Commit `ebbc218` nachgelesen
+
+**Passt, nichts mehr offen.** Der Verfasser hat die Textkorrektur aus Abschnitt 4 und Vorschlag 1 eingesetzt. Geändert sind gegenüber `02a987b` nur der Dateikopf, der Kommentar zu `ThresholdTheorem` und `AUSSAGE.md`. Der Lean-Code ist Zeile für Zeile derselbe, die Datei baut, die Quellprüfung läuft durch. Prüfsummen: `SharpStatement.lean` `6a3279a8`, `AUSSAGE.md` `2f0e6c83`.
+Der Verfasser übernimmt `threshold_of_sharp`. Den Beweis muss deshalb eine dritte Sitzung prüfen.
