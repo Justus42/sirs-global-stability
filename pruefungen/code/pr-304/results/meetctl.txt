@@ -1,0 +1,1 @@
+control g=40w, one city, 4 segments: starts that do not meet 4 of 40

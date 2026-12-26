@@ -1,0 +1,7 @@
+eps=0.1 eps*g/w=3.8: not annual 37 of 60 (max spread 1.7e+00), two annual 0
+eps=0.02 eps*g/w=2.95: not annual 0 of 60 (max spread 1.6e-04), two annual 0
+eps=0.05 eps*g/w=2.95: not annual 0 of 60 (max spread 5.0e-09), two annual 0
+eps=0.1 eps*g/w=2.95: not annual 0 of 60 (max spread 7.3e-14), two annual 0
+eps=0.2 eps*g/w=2.95: not annual 0 of 60 (max spread 1.2e-14), two annual 0
+eps=0.5 eps*g/w=2.95: not annual 0 of 60 (max spread 3.6e-15), two annual 0
+eps=0.01 eps*g/w=2.7: not annual 0 of 60 (max spread 2.1e-09), two annual 0

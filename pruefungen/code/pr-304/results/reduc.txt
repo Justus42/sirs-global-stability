@@ -1,0 +1,2 @@
+start [0.1, 0.1] i after 200 periods [0.250987   0.29550426]
+start [0, 0.1] i after 200 periods [0.       0.250987]

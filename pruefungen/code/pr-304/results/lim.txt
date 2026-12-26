@@ -1,0 +1,7 @@
+limit K=2.9: two annual waves for rho>=52.5, all larger too: True, K*rho^(1/4)=7.81 (theory 4.30)
+limit K=2.5: two annual waves for rho>=32.8, all larger too: False, K*rho^(1/4)=5.98 (theory 4.30)
+limit K=2.0: two annual waves for rho>=52.5, all larger too: False, K*rho^(1/4)=5.38 (theory 4.30)
+limit K=1.5: two annual waves for rho>=134.4, all larger too: False, K*rho^(1/4)=5.11 (theory 4.30)
+limit K=1.0: two annual waves for rho>=551.0, all larger too: False, K*rho^(1/4)=4.84 (theory 4.30)
+limit K=0.7: two annual waves for rho>=1785.4, all larger too: False, K*rho^(1/4)=4.55 (theory 4.30)
+limit K=0.5: two annual waves for rho>=7318.6, all larger too: True, K*rho^(1/4)=4.62 (theory 4.30)
