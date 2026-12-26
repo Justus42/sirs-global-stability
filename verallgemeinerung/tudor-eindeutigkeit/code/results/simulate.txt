@@ -1,0 +1,21 @@
+Example 1
+  start 0.0: ends at equilibrium 1, relative distance 4.0e-15
+  start 0.2: ends at equilibrium 1, relative distance 1.0e-15
+  start 0.4: ends at equilibrium 1, relative distance 2.4e-13
+  start 0.6: ends at equilibrium 1, relative distance 3.6e-13
+  start 0.8: ends at equilibrium 3, relative distance 1.1e-08
+  start 1.0: ends at equilibrium 3, relative distance 5.8e-09
+Example 2
+  start 0.0: ends at equilibrium 1, relative distance 1.2e-11
+  start 0.2: ends at equilibrium 1, relative distance 5.9e-12
+  start 0.4: ends at equilibrium 1, relative distance 2.0e-13
+  start 0.6: ends at equilibrium 3, relative distance 1.3e-08
+  start 0.8: ends at equilibrium 3, relative distance 1.2e-11
+  start 1.0: ends at equilibrium 3, relative distance 1.8e-12
+Example 3
+  start 0.0: ends at equilibrium 1, relative distance 3.1e-11
+  start 0.2: ends at equilibrium 1, relative distance 1.3e-09
+  start 0.4: ends at equilibrium 1, relative distance 8.3e-09
+  start 0.6: ends at equilibrium 3, relative distance 3.0e-11
+  start 0.8: ends at equilibrium 3, relative distance 4.9e-15
+  start 1.0: ends at equilibrium 3, relative distance 2.3e-12

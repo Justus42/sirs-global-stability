@@ -1,0 +1,64 @@
+== Example 1
+  N     = 15 10 35 15
+  rho   = 1/15 1/10 1/35 0
+  mu    = 0 0 0 1/15
+  theta = 0 0 0 0   phi = 0   gamma = 26 26 26 26
+  lambda: 0 0 0 104
+  lambda: 0 52 0 0
+  lambda: 0 130 0 0
+  lambda: 0 0 0 156
+  Tudor's hypotheses: True   S(A) >= 129.933 > 0: True   mutual contacts: False
+  equilibria with all I_i > 0, proved to exist and to be different: 3
+   S = 0.98877074 0.50189347 0.14652959 0.14407524
+   I = 0.00002872 0.00186554 0.00039213 0.00000728   (error < 8e-60)
+      eigenvalues with positive real part: 0 of 8, leading -0.042121 -0.000000 i (error < 2e-57)
+   S = 0.57790272 0.49543743 0.34985464 0.16694783
+   I = 0.00107953 0.00032010 0.00016016 0.00046820   (error < 4e-59)
+      eigenvalues with positive real part: 1 of 8, leading +0.010654 +0.000000 i (error < 5e-55)
+   S = 0.49186103 0.47162875 0.42594726 0.16706160
+   I = 0.00129959 0.00008250 0.00005023 0.00066224   (error < 1e-59)
+      eigenvalues with positive real part: 0 of 8, leading -0.021774 +0.000000 i (error < 3e-55)
+== Example 2
+  N     = 15 10 35 15
+  rho   = 197/3000 39/400 4/175 0
+  mu    = 1/1000 1/1000 1/200 4/75
+  theta = 1/1000 1/1000 1/1000 1/1000   phi = 1/100   gamma = 26 26 26 26
+  lambda: 1/2 1/2 1/2 200
+  lambda: 1/2 52 1/2 1/2
+  lambda: 1/2 200 1/2 1/2
+  lambda: 1/2 1/2 1/2 200
+  Tudor's hypotheses: True   S(A) >= 157.435 > 0: True   mutual contacts: False
+  equilibria with all I_i > 0, proved to exist and to be different: 3
+   S = 0.88430824 0.49572009 0.12342689 0.10738386
+   I = 0.00023639 0.00144849 0.00039527 0.00002953   (error < 3e-59)
+      eigenvalues with positive real part: 0 of 8, leading -0.021089 -0.000000 i (error < 2e-55)
+   S = 0.63420467 0.47845464 0.21512837 0.12645217
+   I = 0.00088563 0.00057284 0.00027418 0.00017724   (error < 7e-59)
+      eigenvalues with positive real part: 1 of 8, leading +0.010219 -0.000000 i (error < 2e-55)
+   S = 0.48702268 0.43067880 0.29441776 0.12851342
+   I = 0.00126770 0.00020093 0.00013474 0.00033496   (error < 3e-59)
+      eigenvalues with positive real part: 0 of 8, leading -0.017664 -0.000000 i (error < 8e-56)
+== Example 3
+  N     = 30 1 42 2
+  rho   = 1/30 1 1/42 0
+  mu    = 0 0 0 1/2
+  theta = 0 0 0 0   phi = 0   gamma = 26 26 26 26
+  lambda: 3/10 3/10 3/10 270
+  lambda: 1/100 55 5 1/100
+  lambda: 21/50 210 21/50 21/50
+  lambda: 18 1/50 1/50 100
+  Tudor's hypotheses: True   S(A) >= 109.452 > 0: True   mutual contacts: True
+  equilibria with all I_i > 0, proved to exist and to be different: 3
+   S = 0.87425423 0.45373414 0.10601107 0.09323866
+   I = 0.00016101 0.01558078 0.00033239 0.00024726   (error < 4e-59)
+      eigenvalues with positive real part: 0 of 8, leading -0.014134 +0.000000 i (error < 1e-53)
+   S = 0.55203944 0.42185844 0.20791588 0.12936908
+   I = 0.00057357 0.00484276 0.00020017 0.00148579   (error < 7e-59)
+      eigenvalues with positive real part: 1 of 8, leading +0.008555 -0.000000 i (error < 8e-55)
+   S = 0.37067920 0.35863041 0.32211578 0.15628621
+   I = 0.00080579 0.00047610 0.00003384 0.00312950   (error < 7e-60)
+      eigenvalues with positive real part: 0 of 8, leading -0.034369 -0.000000 i (error < 6e-54)
+== Controls
+  Example 1 without lambda_32 (then only three groups can catch the infection by contact), equilibria found: 1
+  Krawczyk test fails on a box without equilibrium: True
+ALL CHECKS PASSED
