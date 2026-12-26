@@ -35,7 +35,7 @@ Tudor, Math. Biosci. 73 (1985) 131–147, 10.1016/0025-5564(85)90081-1. Das Zita
 **Ausdrücklich verlangt, bei Tudor nur stillschweigend:** N_i > 0, ρ_i > 0 außer in der letzten Gruppe, mindestens eine Geburt, alle Raten ≥ 0, 0 ≤ φ ≤ 1.
 **Warum nur positive Kontakte?** Tudor setzt stillschweigend voraus, dass die Kontakte alle Gruppen verbinden, sonst stimmt schon sein Theorem 3.8 nicht. Mit Kontakten null wäre die zweite Hälfte aus einem belanglosen Grund falsch: Eine Infektion, die in einer Gruppe ohne Kontakte beginnt, erreicht die anderen nie.
 Widerlegt ist deshalb die Fassung, in der alles positiv ist. Das ist die stärkere Aussage.
-**Lesart von mir:** „asymptotic stability region“ umfasst Stabilität und Anziehen. Wer nur das Anziehen meint, braucht für drei Gruppen (c+). Auch das ist bewiesen, siehe unten.
+**Lesart von mir:** „asymptotic stability region“ umfasst Stabilität und Anziehen. Wer nur das Anziehen meint, braucht für drei Gruppen (c+). Auch das ist bewiesen, siehe unten. Bei vier Gruppen folgt schon aus (b), dass auch das bloße Anziehen falsch ist: Ein Verlauf, der in einem der drei Gleichgewichte startet, bleibt dort und läuft nicht in die anderen.
 
 ## 2. Die Aussagen
 
