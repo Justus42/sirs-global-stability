@@ -1,7 +1,7 @@
 # Gegenlese des Eintrags zur Altersstruktur durch Antigravity
 
 26.12.2026. Fremde Gegenlese, von Justus veranlasst und weitergegeben. Laut Justus lief sie mit **Gemini 4 Helium (high)**, der Bericht selbst weist das Modell nicht aus.
-**Gelesener Stand:** `main`, Commit `cb4b433`. **Grenzen:** Lean lief dort nicht. Die Beweise zu Faktor 2, zwei Niveaus und Starts wurden in Teilen nachgerechnet, `LevelsCohort` nur gelesen, die Beweise zu Eindeutigkeit, Einpendeln und Existenz sowie `SharpRates` gar nicht geprüft. Die Arbeit von 2019 lag nicht im Volltext vor.
+**Gelesener Stand:** `main`, Commit `cb4b433`. **Grenzen:** Lean lief dort nicht. Die Beweise zu Faktor 2 und zwei Niveaus wurden in Teilen nachgerechnet, die zu Starts nahe den Niveaus nachgelesen und nachvollzogen, `LevelsCohort` nur gelesen, die Beweise zu Eindeutigkeit, Einpendeln und Existenz sowie `SharpRates` gar nicht geprüft. Die Arbeit von 2019 lag nicht im Volltext vor.
 
 ## Was daraus wurde
 
