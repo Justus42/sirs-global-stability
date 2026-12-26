@@ -33,6 +33,11 @@ if job == "contrast":                               # susceptibility x F at ages
             go("physical", phys, 30, 2, r, w)
     for F in (1.3, 1.4, 1.5):
         go("physical", phys, 130, F, 4)
+    for F, r in ((1.3, 3.5), (1.4, 3.5), (1.4, 3), (1.5, 3), (1.6, 2.43), (1.65, 2.43)):
+        go("physical", phys, 130, F, r)
+    for F in (1.5, 1.6, 1.7):
+        for r in (2.43, 3, 3.5):
+            go("physical", phys, 30, F, r)
     for c in ("United-Kingdom", "Germany", "Japan"):
         go(c, ct.mistry(c), 30, 2, 2.8)
 elif job == "stages":
