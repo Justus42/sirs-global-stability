@@ -1,0 +1,4 @@
+psi_mu = psi(z+mu)/(1+mu psi(z+mu)): True
+psi_mu = 1/mu - const/(z+const): True  (derivative completely monotone)
+s = 1 - Pmu*j along a run: largest difference 5.8e-04 (step 0.002)
+end of run: s = 0.3331, 1/R0 = 0.3333
