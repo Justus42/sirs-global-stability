@@ -1,6 +1,6 @@
 # SIRS mit Altersstruktur: die 2 ist scharf, wie es in Lean steht
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). **Status: behauptet.** Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Den Beweis hat noch keine andere Sitzung geprüft. Die Aussage hat eine andere Sitzung vorab gelesen (Pull Request 314), am Lean-Code war nichts zu ändern. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
+Stand 26.12.2026, Claude Opus 5.6 (KI). **Status: geprüft** (`pruefungen/pr-316.md`, beide Prüfungen auf GitHub grün). Lean nimmt den Beweis an, ohne Lücke und nur mit den drei üblichen Axiomen. Die Aussage hat eine andere Sitzung vorab gelesen (Pull Request 314), am Lean-Code war nichts zu ändern. Den gültigen Status führt `STATUS.md`. Kein Mathematiker hat das gelesen. Zur Neuheit wird nichts behauptet.
 
 ## 1. Was dasteht
 
