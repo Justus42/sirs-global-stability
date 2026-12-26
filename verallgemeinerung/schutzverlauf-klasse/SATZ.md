@@ -231,7 +231,7 @@ var(h) < 1 ,     h = A − ∫_t^∞ a + a∗h                                  
 **Zwei einfache Folgerungen** (meine Rechnung). Die Laplace-Transformierte des Maßes dh ist zÂ(z)/(1−â(z)) − 1.
 
 - *(9) hängt nicht von R0 ab und schließt Instabilität für jedes R0 aus.* Aus (9) folgt |zÂ/(1−â) − 1| < 1, also Re(zÂ/(1−â)) > 0 für Re z ≥ 0, z ≠ 0. Eine Nullstelle von 1 + F*Â = â verlangte zÂ/(1−â) = −z/F*, mit Realteil ≤ 0. In Beispiel 7 und in A, C und D aus [G] ist also var(h) ≥ 1. Sie widersprechen dem Theorem nicht. B fällt nicht in sein Modell.
-- *Für keine Schutzkurve mit endlichem T gilt (9) bei jeder zulässigen Ansteckungskraft.* Sei m = ∫t·a(t)dt die mittlere Generationszeit. Für z → 0 folgt h(∞) = T/m − 1, und h(0) = 0. Also ist var(h) ≥ |T/m − 1|, und (9) verlangt **T < 2m**. Ist a gleichverteilt auf [0, ε] mit kleinem ε, scheitert das (Gedanke des Prüfers, `../../pruefungen/pr-339.md`).
+- *Für keine Schutzkurve mit endlichem T gilt (9) bei jeder zulässigen Ansteckungskraft.* Sei m = ∫t·a(t)dt die mittlere Generationszeit. Ist var(h) unendlich, ist nichts zu zeigen. Sonst existiert h(∞), und für z → 0 folgt h(∞) = T/m − 1 (für m = ∞ also −1). Wegen h(0) = 0 ist var(h) ≥ |T/m − 1|, und (9) verlangt **m < ∞ und T < 2m**. Ist a gleichverteilt auf [0, ε] mit kleinem ε, scheitert das (Gedanke des Prüfers, `../../pruefungen/pr-339.md`, bestätigt von einer dritten Sitzung, `../../pruefungen/pr-339-folgerungen.md`).
 
 **Vergleich.**
 
