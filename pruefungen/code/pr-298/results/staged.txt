@@ -1,0 +1,16 @@
+DE physical infectious stages 1 immune stages 1 15 d, 130 y: R0 1.98: -0.0100/0.77 | R0 2.2: -0.0141/0.85 | R0 2.9: -0.0209/1.11 | R0 4: -0.0268/1.51 |
+DE physical infectious stages 4 immune stages 1 15 d, 130 y: R0 1.98: -0.0086/0.88 | R0 2.2: -0.0060/0.97 | R0 2.9: -0.0160/1.27 | R0 4: -0.0203/1.71 |
+DE physical infectious stages 4 immune stages 2 15 d, 130 y: R0 1.98: -0.0026/0.84 | R0 2.2: -0.0020/0.93 | R0 2.9: -0.0113/1.22 | R0 4: -0.0119/1.69 |
+DE all contacts infectious stages 1 immune stages 1 15 d, 130 y: R0 1.98: -0.0087/0.77 | R0 2.2: -0.0117/0.82 | R0 2.9: -0.0250/1.01 | R0 4: -0.0589/1.36 |
+DE all contacts infectious stages 4 immune stages 1 15 d, 130 y: R0 1.98: -0.0126/0.87 | R0 2.2: -0.0151/0.94 | R0 2.9: -0.0163/1.15 | R0 4: -0.0638/1.56 |
+DE all contacts infectious stages 4 immune stages 2 15 d, 130 y: R0 1.98: -0.0056/0.84 | R0 2.2: -0.0096/0.91 | R0 2.9: -0.0130/1.11 | R0 4: -0.0550/1.51 |
+all countries physical infectious stages 1 immune stages 1 15 d, 130 y: R0 1.98: -0.0207/0.97 | R0 2.2: -0.0291/1.08 | R0 2.9: -0.0232/1.33 | R0 4: -0.0284/1.63 |
+all countries physical infectious stages 4 immune stages 1 15 d, 130 y: R0 1.98: -0.0253/1.12 | R0 2.2: -0.0237/1.24 | R0 2.9: -0.0185/1.52 | R0 4: -0.0297/1.85 |
+all countries physical infectious stages 4 immune stages 2 15 d, 130 y: R0 1.98: -0.0232/1.10 | R0 2.2: -0.0204/1.22 | R0 2.9: -0.0123/1.51 | R0 4: -0.0208/1.84 |
+all countries all contacts infectious stages 1 immune stages 1 15 d, 130 y: R0 1.98: -0.0245/0.96 | R0 2.2: -0.0299/1.05 | R0 2.9: -0.0348/1.26 | R0 4: -0.0321/1.46 |
+all countries all contacts infectious stages 4 immune stages 1 15 d, 130 y: R0 1.98: -0.0205/1.10 | R0 2.2: -0.0237/1.20 | R0 2.9: -0.0263/1.44 | R0 4: -0.0259/1.68 |
+all countries all contacts infectious stages 4 immune stages 2 15 d, 130 y: R0 1.98: -0.0152/1.08 | R0 2.2: -0.0179/1.19 | R0 2.9: -0.0208/1.43 | R0 4: -0.0185/1.67 |
+worst: latency 5.64 d, 15.5 d, 152 y, R0 2.20: +0.0012/0.98 (whole spectrum: 2 eigenvalues right of 0)
+  finer numerics: +0.0012/0.98  half-year classes: +0.0022/0.97
+  one-year classes below 20: -0.0088/1.00  five-year classes: -0.0030/0.94
+  participants redrawn: unstable 0 of 20, largest -0.0036 median -0.0095
