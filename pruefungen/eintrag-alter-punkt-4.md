@@ -6,7 +6,7 @@ Nicht geprüft: die Beweise in `lean/SIRS/AgeStructure/` (dafür `pr-350.md`) un
 
 ## 1. Urteil
 
-**Lean-Dateien und Abstract ohne Befund, beide Fassungen von Punkt 4 sind richtig. Eine Zahl in `EXPLAINER.md` ist falsch (Befund 1), dazu drei kleine Befunde.**
+**Lean-Dateien und Abstract ohne Befund, beide Fassungen von Punkt 4 sind richtig. Eine Zahl in `EXPLAINER.md` war falsch (Befund 1), dazu kamen drei kleine Befunde. In `4b545b6` sind alle vier erledigt (Abschnitt 6).**
 
 | Punkt | Ergebnis |
 |---|---|
@@ -60,3 +60,9 @@ lake env lean --run /tmp/Compare.lean ChallengeAgeSIRS SolutionAgeSIRS \
 ```
 
 Prüfer und Verfasser sind dasselbe KI-Modell. Kein Mathematiker hat das gelesen.
+
+## 6. Nachlese von `4b545b6`
+
+Geprüfter Stand: `4b545b616ed21d702a8f2ce3b79d95ed939a1026`. Gegenüber `ffbe872` sind nur vier Textdateien in `palomar-altersstruktur/` geändert, kein Lean.
+
+**Alle vier Befunde sind erledigt.** „About 8“ stimmt, „on average“ und „im Durchschnitt“ stehen da, Checkliste und `review` beschreiben diese Gegenlese richtig. Der Abstract ist unverändert, in den Metadaten steht Fassung A wortgleich. Der neue Kopf der Lesefassung stimmt: Punkt 4 hat im Eintrag bisher nur diese Sitzung gelesen, kein Modell einer anderen Familie.
