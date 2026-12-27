@@ -3,6 +3,8 @@ module
 public import SIRS.InfectionNetwork.Main
 public import SIRS.InfectionAge.Main
 public import SIRS.InfectionResponse.Controls
+public import SIRS.InfectionDelay.Main
+public import SIRS.InfectionDelay.Stability
 public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
 public import SIRS.ProtectionSpread.Main
@@ -13,12 +15,15 @@ public import SIRS.GammaProtection.Border
 
 The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks),
 `SIRS/InfectionResponse/` (caution at high case numbers), `SIRS/FixedProtection/` (protection of fixed length),
-`SIRS/ProtectionSpread/` (arbitrary distributions) and `SIRS/GammaProtection/` (gamma distributions) of this project. This file repeats the definitions of
-`ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`, `Start.lib`, `Net.lib` and `CautiousNet.lib` turn the
-data of this file into the data of the library, and every notion here is the notion there. The theorems then are
-`exactlyOneCourse`, `endemicLevel` and `settling` of the first three folders, `onePopulation` and `exampleResponses` of the
-third, `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and `onlyTheDistributionMatters` of the fourth, and
-`littleVariationGivesWaves` and `gammaWaves` of the fifth, and `exactlyOneCourse`, `settling` and `exactBorder` of the last one.
+`SIRS/ProtectionSpread/` (arbitrary distributions), `SIRS/GammaProtection/` (gamma distributions) and
+`SIRS/InfectionDelay/` (a fixed delay and saturation) of this project. This file repeats the definitions of
+`ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`, `Start.lib`, `Net.lib`, `CautiousNet.lib`,
+`DelayParams.lib` and `DelayStart.lib` turn the data of this file into the data of the library, and every notion here is the
+notion there. The theorems then are `exactlyOneCourse`, `endemicLevel` and `settling` of the first three folders,
+`onePopulation` and `exampleResponses` of the third, `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and
+`onlyTheDistributionMatters` of the fourth, `littleVariationGivesWaves` and `gammaWaves` of the fifth, `exactlyOneCourse`,
+`settling` and `exactBorder` of the sixth, and `exactlyOneCourseAnySize`, `endemicLevel`, `stableAnySize`, `bothFailAnySize`
+and `bothFailExample` of the last one.
 -/
 
 @[expose] public section
@@ -277,6 +282,113 @@ end CautiousNet
 def Params.cautious (P : Params) (g : ℝ → ℝ) (r : ℝ) : CautiousNet (Fin 1) :=
   ⟨⟨fun _ => P.c, fun _ => P.d, fun _ => P.m, fun _ _ => P.lam⟩, fun _ => g, fun _ => r⟩
 
+/-! ## A fixed delay and saturation -/
+
+/-- The data of system (6.1) of Enatsu, Nakata and Muroya (Acta Math. Sci. 32, 2012, 851-865), in the letters used there:
+`S' = B - μ S - β S G(I(t - h)) + δ R`, `I' = β S G(I(t - h)) - (μ + γ) I`, `R' = γ I - (μ + δ) R`. -/
+structure DelayParams where
+  /-- The number of people who join the population per unit of time, all of them susceptible. -/
+  B : ℝ
+  /-- The death rate, the same for all. -/
+  μ : ℝ
+  /-- The transmission rate. -/
+  β : ℝ
+  /-- The strength of the saturation. -/
+  α : ℝ
+  /-- The rate of recovery. -/
+  γ : ℝ
+  /-- The rate at which immunity is lost. -/
+  δ : ℝ
+  /-- The delay. -/
+  h : ℝ
+
+/-- What is given at the start: `S` and `R` at time `0`, and `I` on `[-h, 0]`. They are numbers of people, not fractions. -/
+structure DelayStart where
+  S₀ : ℝ
+  I₀ : ℝ → ℝ
+  R₀ : ℝ
+
+namespace DelayParams
+
+/-- The assumptions of the paper on the data. -/
+structure Valid (P : DelayParams) : Prop where
+  B_pos : 0 < P.B
+  μ_pos : 0 < P.μ
+  β_pos : 0 < P.β
+  α_pos : 0 < P.α
+  γ_pos : 0 < P.γ
+  δ_nonneg : 0 ≤ P.δ
+  h_pos : 0 < P.h
+
+/-- The saturated effect of `x` infectious people. -/
+noncomputable def G (P : DelayParams) (x : ℝ) : ℝ := x / (1 + P.α * x)
+
+/-- The basic reproduction number, (1.3) in the paper. -/
+noncomputable def R0 (P : DelayParams) : ℝ := P.B * P.β / (P.μ * (P.μ + P.γ))
+
+/-- The admissible starts, with a population of any size. The paper also asks for `S`, `I`, `R` to be positive at time `0`. -/
+structure IsStart (P : DelayParams) (A : DelayStart) : Prop where
+  S_nonneg : 0 ≤ A.S₀
+  I_continuous : ContinuousOn A.I₀ (Icc (-P.h) 0)
+  I_nonneg : ∀ θ ∈ Icc (-P.h) 0, 0 ≤ A.I₀ θ
+  R_nonneg : 0 ≤ A.R₀
+
+/-- There was infection at some time in `[-h, 0]`. -/
+def Infected (P : DelayParams) (A : DelayStart) : Prop := ∃ θ ∈ Icc (-P.h) 0, 0 < A.I₀ θ
+
+/-- `S`, `I`, `R` solve the system from time `0` on, with start `A`. At time `0` the derivatives are those from the right. -/
+structure IsCourse (P : DelayParams) (A : DelayStart) (S I R : ℝ → ℝ) : Prop where
+  S_start : S 0 = A.S₀
+  I_start : ∀ θ ∈ Icc (-P.h) 0, I θ = A.I₀ θ
+  R_start : R 0 = A.R₀
+  S_deriv : ∀ t, 0 ≤ t →
+    HasDerivWithinAt S (P.B - P.μ * S t - P.β * S t * P.G (I (t - P.h)) + P.δ * R t) (Ici 0) t
+  I_deriv : ∀ t, 0 ≤ t →
+    HasDerivWithinAt I (P.β * S t * P.G (I (t - P.h)) - (P.μ + P.γ) * I t) (Ici 0) t
+  R_deriv : ∀ t, 0 ≤ t → HasDerivWithinAt R (P.γ * I t - (P.μ + P.δ) * R t) (Ici 0) t
+
+/-- An equilibrium with infection. -/
+structure IsEndemic (P : DelayParams) (S₁ I₁ R₁ : ℝ) : Prop where
+  S_pos : 0 < S₁
+  I_pos : 0 < I₁
+  R_pos : 0 < R₁
+  S_eq : P.B - P.μ * S₁ - P.β * S₁ * P.G I₁ + P.δ * R₁ = 0
+  I_eq : P.β * S₁ * P.G I₁ - (P.μ + P.γ) * I₁ = 0
+  R_eq : P.γ * I₁ - (P.μ + P.δ) * R₁ = 0
+
+/-- The equilibrium `(S₁, I₁, R₁)` is globally asymptotically stable among all courses with infection in the start. A start
+near the equilibrium has infection, because `0 < I₁`. -/
+structure GloballyStable (P : DelayParams) (S₁ I₁ R₁ : ℝ) : Prop where
+  /-- Courses that start near the equilibrium stay near it. -/
+  stays_near : ∀ η > 0, ∃ ζ > 0, ∀ A : DelayStart, P.IsStart A →
+    |A.S₀ - S₁| < ζ → (∀ θ ∈ Icc (-P.h) 0, |A.I₀ θ - I₁| < ζ) → |A.R₀ - R₁| < ζ →
+      ∀ S I R : ℝ → ℝ, P.IsCourse A S I R → ∀ t, 0 ≤ t → |S t - S₁| < η ∧ |I t - I₁| < η ∧ |R t - R₁| < η
+  /-- Every course with infection in the start tends to the equilibrium. -/
+  tends : ∀ A : DelayStart, P.IsStart A → P.Infected A → ∀ S I R : ℝ → ℝ, P.IsCourse A S I R →
+    Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁)
+
+/-- (6.2) in the paper: immunity is lost fast. For `1 < R0` global asymptotic stability is known under this condition. -/
+def FastLoss (P : DelayParams) : Prop := P.β * P.γ / (P.α * (P.μ + P.γ) + P.β) - P.μ < P.δ
+
+/-- Condition (I) of Theorem 1.2 of the paper on the constants `C₁`, `C₂`, for the equilibrium value `I₁`. -/
+structure Constants (P : DelayParams) (I₁ C₁ C₂ : ℝ) : Prop where
+  C₁_pos : 0 < C₁
+  C₂_pos : 0 < C₂
+  C₁_le : ∀ x, 0 ≤ x → x ≤ P.B / P.μ → x ≠ I₁ → C₁ ≤ (P.G x - P.G I₁) / (x - I₁)
+  C₂_le : ∀ x, 0 < x → x ≤ P.B / P.μ → x ≠ I₁ → C₂ ≤ (x / P.G x - I₁ / P.G I₁) / (x - I₁)
+
+/-- The bound `δ₂(α)` of Corollary 6.1 of the paper. It depends on the choice of `C₁` and `C₂`. -/
+noncomputable def lossBound (P : DelayParams) (C₁ C₂ : ℝ) : ℝ :=
+  2 * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ)) +
+    √((2 * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ))) ^ 2 +
+      4 * P.μ * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ)))
+
+/-- (6.3) in the paper: immunity is lost slowly. For `1 < R0` the paper proves global asymptotic stability under this
+condition. -/
+def SlowLoss (P : DelayParams) (C₁ C₂ : ℝ) : Prop := 0 ≤ P.δ ∧ P.δ < P.lossBound C₁ C₂
+
+end DelayParams
+
 /-! ## Protection of fixed length -/
 
 /-- The admissible pasts for the protection `Q`. Only the values of `J₀` at times `u < 0` matter. -/
@@ -511,6 +623,49 @@ theorem hasWave_iff {μ : Measure ℝ} {R p : ℝ} : HasWave μ R p ↔ SIRS.Pro
       h₃.period_pos, h₃.past_periodic, h₃.past_fits, h₃.S_periodic, h₃.F_periodic, h₃.S_pos, h₃.S_lt_one, h₃.F_pos,
       h₃.S_no_limit, h₃.F_no_limit⟩
 
+namespace DelayParams
+
+/-- The same data in the library. -/
+def lib (P : DelayParams) : SIRS.InfectionDelay.Params := ⟨P.B, P.μ, P.β, P.α, P.γ, P.δ, P.h⟩
+
+theorem valid_iff {P : DelayParams} : P.Valid ↔ P.lib.Valid :=
+  ⟨fun h => ⟨h.B_pos, h.μ_pos, h.β_pos, h.α_pos, h.γ_pos, h.δ_nonneg, h.h_pos⟩,
+    fun h => ⟨h.B_pos, h.μ_pos, h.β_pos, h.α_pos, h.γ_pos, h.δ_nonneg, h.h_pos⟩⟩
+
+end DelayParams
+
+/-- The same start in the library. -/
+def DelayStart.lib (A : DelayStart) : SIRS.InfectionDelay.Start := ⟨A.S₀, A.I₀, A.R₀⟩
+
+namespace DelayParams
+
+theorem isStart_iff {P : DelayParams} {A : DelayStart} : P.IsStart A ↔ A.lib.Admissible P.lib :=
+  ⟨fun h => ⟨h.S_nonneg, h.I_continuous, h.I_nonneg, h.R_nonneg⟩,
+    fun h => ⟨h.S_nonneg, h.I_continuous, h.I_nonneg, h.R_nonneg⟩⟩
+
+theorem isCourse_iff {P : DelayParams} {A : DelayStart} {S I R : ℝ → ℝ} :
+    P.IsCourse A S I R ↔ SIRS.InfectionDelay.IsCourse P.lib A.lib S I R :=
+  ⟨fun h => ⟨h.S_start, h.I_start, h.R_start, h.S_deriv, h.I_deriv, h.R_deriv⟩,
+    fun h => ⟨h.S_start, h.I_start, h.R_start, h.S_deriv, h.I_deriv, h.R_deriv⟩⟩
+
+theorem isEndemic_iff {P : DelayParams} {S₁ I₁ R₁ : ℝ} :
+    P.IsEndemic S₁ I₁ R₁ ↔ SIRS.InfectionDelay.IsEndemic P.lib S₁ I₁ R₁ :=
+  ⟨fun h => ⟨h.S_pos, h.I_pos, h.R_pos, h.S_eq, h.I_eq, h.R_eq⟩,
+    fun h => ⟨h.S_pos, h.I_pos, h.R_pos, h.S_eq, h.I_eq, h.R_eq⟩⟩
+
+theorem constants_iff {P : DelayParams} {I₁ C₁ C₂ : ℝ} :
+    P.Constants I₁ C₁ C₂ ↔ SIRS.InfectionDelay.Constants P.lib I₁ C₁ C₂ :=
+  ⟨fun h => ⟨h.C₁_pos, h.C₂_pos, h.C₁_le, h.C₂_le⟩, fun h => ⟨h.C₁_pos, h.C₂_pos, h.C₁_le, h.C₂_le⟩⟩
+
+theorem globallyStable_of {P : DelayParams} {S₁ I₁ R₁ : ℝ}
+    (h : SIRS.InfectionDelay.GloballyAsymptoticallyStable P.lib S₁ I₁ R₁) : P.GloballyStable S₁ I₁ R₁ where
+  stays_near η hη := by
+    obtain ⟨ζ, hζ, h'⟩ := h.stays_near η hη
+    exact ⟨ζ, hζ, fun A hA h₁ h₂ h₃ S I R hc => h' A.lib (isStart_iff.1 hA) h₁ h₂ h₃ S I R (isCourse_iff.1 hc)⟩
+  tends A hA hI S I R hc := h.tends A.lib (isStart_iff.1 hA) hI S I R (isCourse_iff.1 hc)
+
+end DelayParams
+
 /-- The basic reproduction number without births and deaths: the number of people that one person infects if everybody else is
 susceptible. -/
 noncomputable def basicNumber (lam : ℝ → ℝ) : ℝ := ∫ a in Ioi 0, lam a
@@ -644,6 +799,53 @@ theorem caution_examples :
       IsResponse (fun x => (1 - Real.exp (-b * x)) / b) 1 := by
   simp only [isResponse_iff]
   exact SIRS.InfectionResponse.exampleResponses
+
+/-! ## The statements for a fixed delay and saturation -/
+
+/-- **Every start has exactly one course.** In it nothing is negative, and the size of the population tends to `B / μ`. -/
+theorem delay_exactly_one_course (P : DelayParams) (valid : P.Valid) (δ_pos : 0 < P.δ) (A : DelayStart)
+    (start : P.IsStart A) :
+    ∃ S I R : ℝ → ℝ, P.IsCourse A S I R ∧ (∀ t, 0 ≤ t → 0 ≤ S t ∧ 0 ≤ I t ∧ 0 ≤ R t) ∧
+      Tendsto (fun t => S t + I t + R t) atTop (𝓝 (P.B / P.μ)) ∧
+      ∀ S' I' R' : ℝ → ℝ, P.IsCourse A S' I' R' →
+        EqOn S' S (Ici 0) ∧ EqOn I' I (Ici (-P.h)) ∧ EqOn R' R (Ici 0) := by
+  simp only [DelayParams.isCourse_iff]
+  exact SIRS.InfectionDelay.exactlyOneCourseAnySize P.lib (DelayParams.valid_iff.1 valid) δ_pos A.lib
+    (DelayParams.isStart_iff.1 start)
+
+/-- **Exactly one equilibrium with infection**, if `1 < R0`, with explicit values. -/
+theorem delay_exactly_one_level (P : DelayParams) (valid : P.Valid) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ) :
+    P.IsEndemic S₁ I₁ R₁ ↔
+      I₁ = (P.B / P.μ - (P.μ + P.γ) / P.β) / (1 + P.α * (P.μ + P.γ) / P.β + P.γ / (P.μ + P.δ)) ∧
+        S₁ = (P.μ + P.γ) / P.β * (1 + P.α * I₁) ∧ R₁ = P.γ / (P.μ + P.δ) * I₁ := by
+  rw [DelayParams.isEndemic_iff]
+  exact SIRS.InfectionDelay.endemicLevel P.lib (DelayParams.valid_iff.1 valid) above S₁ I₁ R₁
+
+/-- **The equilibrium with infection is globally asymptotically stable**, if `1 < R0` and `0 < δ`, whatever the delay, the
+other rates and the size of the population at the start. -/
+theorem delay_globally_stable (P : DelayParams) (valid : P.Valid) (δ_pos : 0 < P.δ) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ)
+    (level : P.IsEndemic S₁ I₁ R₁) : P.GloballyStable S₁ I₁ R₁ := by
+  exact DelayParams.globallyStable_of (SIRS.InfectionDelay.stableAnySize P.lib (DelayParams.valid_iff.1 valid) δ_pos above
+    S₁ I₁ R₁ (DelayParams.isEndemic_iff.1 level))
+
+/-- **The case in which the conditions (6.2) and (6.3) of the paper both fail**, which the paper leaves open for this system.
+It is contained in `delay_globally_stable` and is stated to show the relation to the paper. Here `0 < δ` need not be assumed,
+it follows. Nothing is said about distributed delays or other functions `G`. -/
+theorem delay_both_conditions_fail (P : DelayParams) (valid : P.Valid) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ)
+    (level : P.IsEndemic S₁ I₁ R₁) (not_fast : ¬ P.FastLoss) (C₁ C₂ : ℝ) (constants : P.Constants I₁ C₁ C₂)
+    (not_slow : ¬ P.SlowLoss C₁ C₂) : P.GloballyStable S₁ I₁ R₁ := by
+  exact DelayParams.globallyStable_of (SIRS.InfectionDelay.bothFailAnySize P.lib (DelayParams.valid_iff.1 valid) above
+    S₁ I₁ R₁ (DelayParams.isEndemic_iff.1 level) not_fast C₁ C₂ (DelayParams.constants_iff.1 constants) not_slow)
+
+/-- **This case occurs**: there are admissible data with `1 < R0` for which (6.2) fails, constants as in (6.3) exist, and (6.3)
+fails for every choice of them. -/
+theorem delay_both_fail_example :
+    ∃ P : DelayParams, P.Valid ∧ 1 < P.R0 ∧ ¬ P.FastLoss ∧ ∃ S₁ I₁ R₁ : ℝ, P.IsEndemic S₁ I₁ R₁ ∧
+      (∃ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂) ∧ ∀ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂ → ¬ P.SlowLoss C₁ C₂ := by
+  obtain ⟨P, hP, hR, hF, ⟨S₁, I₁, R₁, hE, ⟨C₁, C₂, hC⟩, hS⟩, -⟩ := SIRS.InfectionDelay.bothFailExample
+  let P' : DelayParams := ⟨P.B, P.μ, P.β, P.α, P.γ, P.δ, P.h⟩
+  exact ⟨P', DelayParams.valid_iff.2 hP, hR, hF, S₁, I₁, R₁, DelayParams.isEndemic_iff.2 hE,
+    ⟨C₁, C₂, DelayParams.constants_iff.2 hC⟩, fun C₁ C₂ h => hS C₁ C₂ (DelayParams.constants_iff.1 h)⟩
 
 /-! ## The statements for protection of fixed length -/
 

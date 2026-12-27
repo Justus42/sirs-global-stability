@@ -38,6 +38,10 @@ spectral radius of the next-generation matrix.
 `g i (F i)` instead of `F i`. More infectious people never infect fewer, but the effect per infectious person may become
 smaller. For few infections `g i x` is about `r i * x`, and `R0` is taken there. The protection is given by the two stages.
 
+**A fixed delay and saturation.** System (6.1) of Enatsu, Nakata and Muroya (2012), in numbers of people: new infections
+depend on the number of infectious people the time `h` earlier, `β * S t * I (t - h) / (1 + α * I (t - h))`. With a fixed delay
+this is close to the model with caution, but the population may have any size at the start.
+
 **Protection of fixed length.** The same model without births and deaths, for one population and for any probability `Q a` of
 being still protected at time `a` after the infection. `J₀ u` is the number of infections per unit of time at the time `u`
 before the start, `S` is the susceptible fraction:
@@ -61,6 +65,10 @@ longer than `a`. This time counts from the infection. Its variation is the stand
 * `caution_exactly_one_course`, `caution_exactly_one_level`, `caution_always_settles`: the same three statements for networks in
   which people become more careful at high case numbers, or infection saturates. `caution_one_population` gives the
   equilibrium for one population, `caution_examples` four kinds of caution.
+* `delay_exactly_one_course`, `delay_exactly_one_level`, `delay_globally_stable`: the same three statements for the model with a
+  fixed delay and saturation, for every positive rate of losing immunity. Here also stability is proved: courses that start
+  near the equilibrium stay near it. `delay_both_conditions_fail` is the case that the paper leaves open for this system,
+  `delay_both_fail_example` says that this case occurs.
 * `waves_exist`, `wave_in_numbers`: for protection of fixed length there are waves that repeat themselves forever.
 * `settles_with_ordinary_protection`: replace the fixed time of protection in such a wave by the two stages with the same
   mean, and the infection settles.
@@ -75,7 +83,8 @@ longer than `a`. This time counts from the infection. Its variation is the stand
   model.
 
 **What is not said.** Nothing is said about `R0 ≤ 1`, about the speed of convergence, about waves on the way to the
-equilibrium, about stability as a statement of its own, about models in which recovery begins only after the latent period
+equilibrium, about stability as a statement of its own except in the model with a fixed delay, about distributed delays with
+saturation or other laws of infection there, about models in which recovery begins only after the latent period
 (SEIRS), about caution that comes with a delay, follows the number of cases or deaths instead of the present force of
 infection, or is so strong that more infectious people infect fewer, about which other distributions of the time of
 protection make every infection settle, gradual loss of immunity or lifelong immunity, about the stability of the waves,
@@ -343,6 +352,113 @@ end CautiousNet
 def Params.cautious (P : Params) (g : ℝ → ℝ) (r : ℝ) : CautiousNet (Fin 1) :=
   ⟨⟨fun _ => P.c, fun _ => P.d, fun _ => P.m, fun _ _ => P.lam⟩, fun _ => g, fun _ => r⟩
 
+/-! ## A fixed delay and saturation -/
+
+/-- The data of system (6.1) of Enatsu, Nakata and Muroya (Acta Math. Sci. 32, 2012, 851-865), in the letters used there:
+`S' = B - μ S - β S G(I(t - h)) + δ R`, `I' = β S G(I(t - h)) - (μ + γ) I`, `R' = γ I - (μ + δ) R`. -/
+structure DelayParams where
+  /-- The number of people who join the population per unit of time, all of them susceptible. -/
+  B : ℝ
+  /-- The death rate, the same for all. -/
+  μ : ℝ
+  /-- The transmission rate. -/
+  β : ℝ
+  /-- The strength of the saturation. -/
+  α : ℝ
+  /-- The rate of recovery. -/
+  γ : ℝ
+  /-- The rate at which immunity is lost. -/
+  δ : ℝ
+  /-- The delay. -/
+  h : ℝ
+
+/-- What is given at the start: `S` and `R` at time `0`, and `I` on `[-h, 0]`. They are numbers of people, not fractions. -/
+structure DelayStart where
+  S₀ : ℝ
+  I₀ : ℝ → ℝ
+  R₀ : ℝ
+
+namespace DelayParams
+
+/-- The assumptions of the paper on the data. -/
+structure Valid (P : DelayParams) : Prop where
+  B_pos : 0 < P.B
+  μ_pos : 0 < P.μ
+  β_pos : 0 < P.β
+  α_pos : 0 < P.α
+  γ_pos : 0 < P.γ
+  δ_nonneg : 0 ≤ P.δ
+  h_pos : 0 < P.h
+
+/-- The saturated effect of `x` infectious people. -/
+noncomputable def G (P : DelayParams) (x : ℝ) : ℝ := x / (1 + P.α * x)
+
+/-- The basic reproduction number, (1.3) in the paper. -/
+noncomputable def R0 (P : DelayParams) : ℝ := P.B * P.β / (P.μ * (P.μ + P.γ))
+
+/-- The admissible starts, with a population of any size. The paper also asks for `S`, `I`, `R` to be positive at time `0`. -/
+structure IsStart (P : DelayParams) (A : DelayStart) : Prop where
+  S_nonneg : 0 ≤ A.S₀
+  I_continuous : ContinuousOn A.I₀ (Icc (-P.h) 0)
+  I_nonneg : ∀ θ ∈ Icc (-P.h) 0, 0 ≤ A.I₀ θ
+  R_nonneg : 0 ≤ A.R₀
+
+/-- There was infection at some time in `[-h, 0]`. -/
+def Infected (P : DelayParams) (A : DelayStart) : Prop := ∃ θ ∈ Icc (-P.h) 0, 0 < A.I₀ θ
+
+/-- `S`, `I`, `R` solve the system from time `0` on, with start `A`. At time `0` the derivatives are those from the right. -/
+structure IsCourse (P : DelayParams) (A : DelayStart) (S I R : ℝ → ℝ) : Prop where
+  S_start : S 0 = A.S₀
+  I_start : ∀ θ ∈ Icc (-P.h) 0, I θ = A.I₀ θ
+  R_start : R 0 = A.R₀
+  S_deriv : ∀ t, 0 ≤ t →
+    HasDerivWithinAt S (P.B - P.μ * S t - P.β * S t * P.G (I (t - P.h)) + P.δ * R t) (Ici 0) t
+  I_deriv : ∀ t, 0 ≤ t →
+    HasDerivWithinAt I (P.β * S t * P.G (I (t - P.h)) - (P.μ + P.γ) * I t) (Ici 0) t
+  R_deriv : ∀ t, 0 ≤ t → HasDerivWithinAt R (P.γ * I t - (P.μ + P.δ) * R t) (Ici 0) t
+
+/-- An equilibrium with infection. -/
+structure IsEndemic (P : DelayParams) (S₁ I₁ R₁ : ℝ) : Prop where
+  S_pos : 0 < S₁
+  I_pos : 0 < I₁
+  R_pos : 0 < R₁
+  S_eq : P.B - P.μ * S₁ - P.β * S₁ * P.G I₁ + P.δ * R₁ = 0
+  I_eq : P.β * S₁ * P.G I₁ - (P.μ + P.γ) * I₁ = 0
+  R_eq : P.γ * I₁ - (P.μ + P.δ) * R₁ = 0
+
+/-- The equilibrium `(S₁, I₁, R₁)` is globally asymptotically stable among all courses with infection in the start. A start
+near the equilibrium has infection, because `0 < I₁`. -/
+structure GloballyStable (P : DelayParams) (S₁ I₁ R₁ : ℝ) : Prop where
+  /-- Courses that start near the equilibrium stay near it. -/
+  stays_near : ∀ η > 0, ∃ ζ > 0, ∀ A : DelayStart, P.IsStart A →
+    |A.S₀ - S₁| < ζ → (∀ θ ∈ Icc (-P.h) 0, |A.I₀ θ - I₁| < ζ) → |A.R₀ - R₁| < ζ →
+      ∀ S I R : ℝ → ℝ, P.IsCourse A S I R → ∀ t, 0 ≤ t → |S t - S₁| < η ∧ |I t - I₁| < η ∧ |R t - R₁| < η
+  /-- Every course with infection in the start tends to the equilibrium. -/
+  tends : ∀ A : DelayStart, P.IsStart A → P.Infected A → ∀ S I R : ℝ → ℝ, P.IsCourse A S I R →
+    Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁)
+
+/-- (6.2) in the paper: immunity is lost fast. For `1 < R0` global asymptotic stability is known under this condition. -/
+def FastLoss (P : DelayParams) : Prop := P.β * P.γ / (P.α * (P.μ + P.γ) + P.β) - P.μ < P.δ
+
+/-- Condition (I) of Theorem 1.2 of the paper on the constants `C₁`, `C₂`, for the equilibrium value `I₁`. -/
+structure Constants (P : DelayParams) (I₁ C₁ C₂ : ℝ) : Prop where
+  C₁_pos : 0 < C₁
+  C₂_pos : 0 < C₂
+  C₁_le : ∀ x, 0 ≤ x → x ≤ P.B / P.μ → x ≠ I₁ → C₁ ≤ (P.G x - P.G I₁) / (x - I₁)
+  C₂_le : ∀ x, 0 < x → x ≤ P.B / P.μ → x ≠ I₁ → C₂ ≤ (x / P.G x - I₁ / P.G I₁) / (x - I₁)
+
+/-- The bound `δ₂(α)` of Corollary 6.1 of the paper. It depends on the choice of `C₁` and `C₂`. -/
+noncomputable def lossBound (P : DelayParams) (C₁ C₂ : ℝ) : ℝ :=
+  2 * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ)) +
+    √((2 * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ))) ^ 2 +
+      4 * P.μ * C₁ * C₂ * (P.μ + P.γ) * P.B / (P.μ + P.β * P.G (P.B / P.μ)))
+
+/-- (6.3) in the paper: immunity is lost slowly. For `1 < R0` the paper proves global asymptotic stability under this
+condition. -/
+def SlowLoss (P : DelayParams) (C₁ C₂ : ℝ) : Prop := 0 ≤ P.δ ∧ P.δ < P.lossBound C₁ C₂
+
+end DelayParams
+
 /-! ## Protection of fixed length -/
 
 /-- The admissible pasts for the protection `Q`. Only the values of `J₀` at times `u < 0` matter. -/
@@ -572,6 +688,45 @@ theorem caution_one_population (P : Params) (valid : P.Valid) (g : ℝ → ℝ) 
 theorem caution_examples :
     IsResponse (fun x => x) 1 ∧ ∀ b > 0, IsResponse (fun x => min x b) 1 ∧ IsResponse (fun x => x / (1 + b * x)) 1 ∧
       IsResponse (fun x => (1 - Real.exp (-b * x)) / b) 1 := by
+  sorry
+
+/-! ## The statements for a fixed delay and saturation -/
+
+/-- **Every start has exactly one course.** In it nothing is negative, and the size of the population tends to `B / μ`. -/
+theorem delay_exactly_one_course (P : DelayParams) (valid : P.Valid) (δ_pos : 0 < P.δ) (A : DelayStart)
+    (start : P.IsStart A) :
+    ∃ S I R : ℝ → ℝ, P.IsCourse A S I R ∧ (∀ t, 0 ≤ t → 0 ≤ S t ∧ 0 ≤ I t ∧ 0 ≤ R t) ∧
+      Tendsto (fun t => S t + I t + R t) atTop (𝓝 (P.B / P.μ)) ∧
+      ∀ S' I' R' : ℝ → ℝ, P.IsCourse A S' I' R' →
+        EqOn S' S (Ici 0) ∧ EqOn I' I (Ici (-P.h)) ∧ EqOn R' R (Ici 0) := by
+  sorry
+
+/-- **Exactly one equilibrium with infection**, if `1 < R0`, with explicit values. -/
+theorem delay_exactly_one_level (P : DelayParams) (valid : P.Valid) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ) :
+    P.IsEndemic S₁ I₁ R₁ ↔
+      I₁ = (P.B / P.μ - (P.μ + P.γ) / P.β) / (1 + P.α * (P.μ + P.γ) / P.β + P.γ / (P.μ + P.δ)) ∧
+        S₁ = (P.μ + P.γ) / P.β * (1 + P.α * I₁) ∧ R₁ = P.γ / (P.μ + P.δ) * I₁ := by
+  sorry
+
+/-- **The equilibrium with infection is globally asymptotically stable**, if `1 < R0` and `0 < δ`, whatever the delay, the
+other rates and the size of the population at the start. -/
+theorem delay_globally_stable (P : DelayParams) (valid : P.Valid) (δ_pos : 0 < P.δ) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ)
+    (level : P.IsEndemic S₁ I₁ R₁) : P.GloballyStable S₁ I₁ R₁ := by
+  sorry
+
+/-- **The case in which the conditions (6.2) and (6.3) of the paper both fail**, which the paper leaves open for this system.
+It is contained in `delay_globally_stable` and is stated to show the relation to the paper. Here `0 < δ` need not be assumed,
+it follows. Nothing is said about distributed delays or other functions `G`. -/
+theorem delay_both_conditions_fail (P : DelayParams) (valid : P.Valid) (above : 1 < P.R0) (S₁ I₁ R₁ : ℝ)
+    (level : P.IsEndemic S₁ I₁ R₁) (not_fast : ¬ P.FastLoss) (C₁ C₂ : ℝ) (constants : P.Constants I₁ C₁ C₂)
+    (not_slow : ¬ P.SlowLoss C₁ C₂) : P.GloballyStable S₁ I₁ R₁ := by
+  sorry
+
+/-- **This case occurs**: there are admissible data with `1 < R0` for which (6.2) fails, constants as in (6.3) exist, and (6.3)
+fails for every choice of them. -/
+theorem delay_both_fail_example :
+    ∃ P : DelayParams, P.Valid ∧ 1 < P.R0 ∧ ¬ P.FastLoss ∧ ∃ S₁ I₁ R₁ : ℝ, P.IsEndemic S₁ I₁ R₁ ∧
+      (∃ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂) ∧ ∀ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂ → ¬ P.SlowLoss C₁ C₂ := by
   sorry
 
 /-! ## The statements for protection of fixed length -/

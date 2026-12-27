@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # DRAFT, not submitted. Title and abstract are not approved, and no session has reviewed this entry.
+# OPEN: the review of the proofs in lean/SIRS/InfectionDelay (five theorems delay_*) and of the parts of this entry about them is still missing. What `review` says about them holds only after it. Remove this line then.
 # OPEN: the full run on GitHub, including the comparator, is still missing. Remove this line before submission.
 # Comparator configuration: lean/comparator-waning-sirs.json. The repository contains four further sets of such files, which do not belong to this entry.
 version: "v0.4"
@@ -11,7 +12,7 @@ project:
 
     We prove in Lean 4, for a basic reproduction number R0 above 1:
 
-    1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer.
+    1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer. The equilibrium with infection is also globally asymptotically stable in system (6.1) of Enatsu, Nakata and Muroya (2012), a model with a fixed delay and saturation, for every start with infection and every positive rate of losing protection; this includes the case left open there for this system, but says nothing about distributed delays or other laws of infection.
 
     2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness at every time after the infection, the past infections and the mean time of protection, and the infection settles.
 
@@ -57,7 +58,7 @@ sources:
     type: paper
     location: "Acta Mathematica Scientia 32(3) (2012), 851-865"
     relationship: background
-    note: "The same class of saturating functions, slow loss of protection, global stability under a further condition. Read in the authors' version."
+    note: "Source of the model with a fixed delay, system (6.1). For it, conditions (6.2) and (6.3) are sufficient for global stability if R0 > 1; the case in which both fail is called an open problem at the end of section 6. The theorems delay_* are about this system only, not about distributed delays or other functions G. Read in the authors' version, proofs not checked."
   - title: "Monotone iterative techniques to SIRS epidemic models with nonlinear incidence rates and distributed delays"
     authors: ["Yoshiaki Muroya", "Yoichi Enatsu", "Yukihiko Nakata"]
     id: "doi:10.1016/j.nonrwa.2010.12.002"
@@ -211,6 +212,41 @@ sources:
     location: "Mathematical Biosciences 396 (2026), 109671; arXiv:2511.09196"
     relationship: background
     note: "The same class of models, numerically: for gamma distributed durations the shape decides on stability, and a stable equilibrium can coexist with a stable wave. Relevant parts of the arXiv version read, not compared with the printed one."
+  - title: "Stability and bifurcation analysis of epidemic models with saturated incidence rates: An application to a nonmonotone incidence rate"
+    authors: ["Yoichi Enatsu", "Yukihiko Nakata"]
+    id: "doi:10.3934/mbe.2014.11.785"
+    type: paper
+    location: "Mathematical Biosciences and Engineering 11(4) (2014), 785-805"
+    relationship: background
+    note: "Local stability with delays and saturation for all rates. The global question is described as unresolved, even without saturation. Read, proofs not checked."
+  - title: "Global dynamics of a delayed SIRS epidemic model with a wide class of nonlinear incidence rates"
+    authors: ["Yoichi Enatsu", "Eleonora Messina", "Yukihiko Nakata", "Yoshiaki Muroya", "Elvira Russo", "Antonia Vecchio"]
+    id: "doi:10.1007/s12190-011-0507-y"
+    type: paper
+    location: "Journal of Applied Mathematics and Computing 39 (2012), 15-34"
+    relationship: background
+    note: "A related open problem for a more general law of infection, which the theorems here do not answer. Relevant parts of the authors' version read."
+  - title: "A New Lyapunov Function for SIRS Epidemic Models"
+    authors: ["Qian Tang", "Zhidong Teng", "Xamxinur Abdurahman"]
+    id: "doi:10.1007/s40840-016-0315-5"
+    type: paper
+    location: "Bulletin of the Malaysian Mathematical Sciences Society 40(1) (2017), 237-258"
+    relationship: background
+    note: "Not read. We do not know whether it covers the theorems on the model with a fixed delay."
+  - title: "Global Asymptotic Stability of a Generalized SEIRS Epidemic Model"
+    authors: ["Abdelilah Kaddar", "Soufiane Elkhaiar", "Fatiha Eladnani"]
+    id: "doi:10.1007/s12591-016-0313-y"
+    type: paper
+    location: "Differential Equations and Dynamical Systems 28(1) (2020), 217-227"
+    relationship: background
+    note: "Not read. We do not know whether it covers the theorems on the model with a fixed delay."
+  - title: "Global asymptotic stability of a generalized SIRS epidemic model with transfer from infectious to susceptible"
+    authors: ["Yuzhen Bai", "Xiaoqing Mu"]
+    id: "doi:10.11948/2018.402"
+    type: paper
+    location: "Journal of Applied Analysis & Computation 8(2) (2018), 402-412"
+    relationship: background
+    note: "Only the abstract read. We do not know whether it covers the theorems on the model with a fixed delay."
 
 related_formalizations:
   - id: "PALOMAR-2026-12-25-000226"
@@ -222,12 +258,13 @@ related_formalizations:
 
 status:
   scope: >-
-    The twenty-one theorems of ChallengeWaningSIRS.lean. The six on ordinary protection and the five with caution need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
+    The twenty-six theorems of ChallengeWaningSIRS.lean. The six on ordinary protection and the five with caution need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
     a death rate that is the same for all in a city, and susceptible newborns. The theorems on equilibria and on convergence need R0 > 1, for networks also irreducibility. With caution, a function g of the force of infection takes its place; g is zero at 0 with a finite positive slope there, g does not decrease, and g(x)/x does not increase.
+    The five theorems delay_* are about system (6.1) of Enatsu, Nakata and Muroya (2012): one population of any size at the start, births, deaths, one fixed delay h > 0 and the law of infection beta S(t) I(t-h) / (1 + alpha I(t-h)) with alpha > 0. delay_globally_stable needs R0 > 1 and a positive rate delta of losing immunity; attraction holds for every start with infection in [-h, 0]. Distributed delays, other laws of infection and delta = 0 are not included.
     waves_exist, wave_in_numbers and settles_with_ordinary_protection are about one closed population in which the mean infectivity is constant during one unit of time and zero afterwards. little_variation_gives_waves and gamma_waves are about one closed population and an infectivity constructed for the given distribution and R0, for R0 between 1 and a bound that depends on the distribution and may be close to 1. gamma_settles is about one closed population, every admissible infectivity and every R0 > 1. gamma_exact_limit combines it with gamma_waves; the limit is for gamma distributions, not for every distribution with the same variation.
-    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which distributions other than gamma and that of the ordinary SIRS model make every infection settle, gamma distributed protection with births and deaths, in networks or with caution, lifelong protection, gradual loss of protection, caution that follows reported cases, the number of new infections or the number of deaths instead of the present force of infection, caution with a delay or so strong that more infectious people infect fewer,
+    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own except for the model with a fixed delay, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which distributions other than gamma and that of the ordinary SIRS model make every infection settle, gamma distributed protection with births and deaths, in networks or with caution, lifelong protection, gradual loss of protection, caution that follows reported cases, the number of new infections or the number of deaths instead of the present force of infection, caution with a delay or so strong that more infectious people infect fewer,
     deaths from the disease, seasons, chance, movement between cities, networks that are not irreducible. The numbers behind the figures in EXPLAINER.md are computed, not proved.
-    The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains twenty-one deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
+    The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains twenty-six deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -259,6 +296,7 @@ fidelity:
     For protection of fixed length and with an arbitrary distribution, the past is the number of infections per unit of time before time 0. ordinary_case connects this with the model of two phases, for m = 0 and for starts that come from a past; the two-phase model also admits other starts.
     In settles_with_ordinary_protection "the same infectivity" means the same mean infectivity at every time since the infection. Nobody infects others beyond the own protection, so who infects how many changes with the protection. "The same past" means the same number of infections at every earlier time; the susceptible fraction at time 0 differs.
     In the theorems with caution, the response acts on the whole force of infection in a city at the present moment. In several earlier papers saturation acts on the number of infectious people inside the delay integral, which is a different model. R0 is taken while there are few infections. Solutions are required to have a force of infection that is not negative, since the response is given only there; for g(x) = x the library shows that the model and its solutions are the same as without caution (SIRS.InfectionResponse.noResponse).
+    The theorems delay_* use the letters of the paper and numbers of people instead of fractions. There S, I and R satisfy the differential equations themselves, at time 0 with derivatives from the right. The paper asks for S, I and R to be positive at time 0; here they need not be negative, with infection at some time in [-h, 0]. "Globally asymptotically stable" means that solutions that start near the equilibrium stay near it, where near is meant on all of [-h, 0] for I, and that every solution with infection at the start tends to it.
     "Variation" is the standard deviation of the time of protection divided by its mean. This time counts from the infection and includes the infectious period. It is a difference between people, not a gradual loss of protection.
     In waves_exist, (r + 1)/n is a period, not necessarily the smallest one.
     In networks, the entries of the next-generation matrix are numbers of infected people only for cities of equal size; otherwise they are rescaled, which does not change R0. R0 is the spectral radius over the complex numbers.
@@ -266,10 +304,10 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all twenty-one theorems as they stand in the library; another session of the same model: this entry"
+    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all twenty-six theorems as they stand in the library; another session of the same model: this entry"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions. All reports are in German. Another session read this whole entry (pruefungen/eintrag-sirs-einpendeln.md): no finding in the Lean files, ten remarks on the texts, which were taken up.
-    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation and gamma distributions, pruefungen/schutzverlauf-vorsicht-lean-aussage for caution). For networks two explanations were corrected, for protection of fixed length four. The statement on the exact limit for gamma distributions and one line in the definition of a wave of fixed length were read only together with the proofs.
+    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation and gamma distributions, pruefungen/schutzverlauf-vorsicht-lean-aussage for caution, pruefungen/schutzverlauf-verzoegerung-lean-aussage and pruefungen/schutzverlauf-verzoegerung-lean-aussage-2 for the fixed delay). For networks two explanations were corrected, for protection of fixed length four. The statement on the exact limit for gamma distributions and one line in the definition of a wave of fixed length were read only together with the proofs.
     After the proofs, further sessions built them, checked the axioms, ran leanchecker, wrote the theorems out in plain terms and derived them in Lean: pruefungen/pr-371.md (one population), pruefungen/schutzverlauf-sirs-netz-lean.md (networks), pruefungen/pr-393.md (protection of fixed length), pruefungen/pr-395.md (little variation), pruefungen/schutzverlauf-vorsicht-lean (caution) and pruefungen/schutzverlauf-gamma-lean-beweis (gamma distributions). They found no error in the statements or the proofs.
     With caution and for gamma distributions, the session that read the statement also supplied parts of the proof; a third session reviewed all of it.
     The proofs of exactly one equilibrium and the checks that the assumptions can be met came from the sessions that had read the statements, so other sessions reviewed them.
@@ -384,5 +422,30 @@ alignment:
       module: ChallengeWaningSIRS
       status: proved
       note: "Library: SIRS.GammaProtection.exactBorder."
+    - source: "Fixed delay and saturation: exactly one solution for every start"
+      lean: WaningSIRS.delay_exactly_one_course
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionDelay.exactlyOneCourseAnySize."
+    - source: "Fixed delay and saturation: exactly one equilibrium with infection for R0 > 1"
+      lean: WaningSIRS.delay_exactly_one_level
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionDelay.endemicLevel."
+    - source: "Fixed delay and saturation: global asymptotic stability for R0 > 1 and every positive rate of losing immunity"
+      lean: WaningSIRS.delay_globally_stable
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionDelay.stableAnySize."
+    - source: "The case of system (6.1) of Enatsu, Nakata and Muroya (2012) in which (6.2) and (6.3) both fail"
+      lean: WaningSIRS.delay_both_conditions_fail
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionDelay.bothFailAnySize."
+    - source: "This case occurs"
+      lean: WaningSIRS.delay_both_fail_example
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionDelay.bothFailExample."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

@@ -1,6 +1,6 @@
 # Eintrag 4: Lesefassung für Justus
 
-27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Eine andere Sitzung hat den ganzen Eintrag gelesen: Lean ohne Befund, zehn Textbefunde, alle eingearbeitet (`pruefungen/eintrag-sirs-einpendeln.md`). Der volle Lauf auf GitHub steht noch aus. Kein Mathematiker hat Beweise oder Text gelesen.
+27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Eine andere Sitzung hat den Eintrag gelesen: Lean ohne Befund, zehn Textbefunde, alle eingearbeitet (`pruefungen/eintrag-sirs-einpendeln.md`). **Danach dazugekommen ist der Teil zur festen Verzögerung. Seine Aussage ist gelesen, der Beweis und die Texte dazu sind noch in Prüfung.** Der volle Lauf auf GitHub steht noch aus. Kein Mathematiker hat Beweise oder Text gelesen.
 
 ## Worum es geht
 
@@ -16,6 +16,7 @@ Alle drei Punkte sind in Lean bewiesen, einem Programm, das Beweise Schritt für
 - Wann jemand ansteckend ist, spielt keine Rolle, solange er selbst noch geschützt ist.
 - Es gilt auch mit Geburten und Todesfällen und in Netzen aus Städten, wenn die Infektion von jeder Stadt in jede gelangen kann.
 - Es gilt auch, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr gerade ist. Bedingung: Sie reagieren sofort auf die augenblickliche Gefahr und nie so stark, dass mehr Ansteckende weniger Menschen anstecken.
+- Es gilt auch in einem bekannten Modell mit fester Verzögerung und Sättigung, System (6.1) von Enatsu, Nakata und Muroya (2012). Sättigung heißt: Viele Ansteckende wirken weniger als proportional. Dort war das Einpendeln bewiesen, wenn der Schutz schnell genug oder langsam genug verloren geht. Den übrigen Fall nannten die Autoren ein offenes Problem. Für dieses System zeigen wir es für jede positive Rate des Schutzverlusts, jede Verzögerung und jeden Start mit Infektion. Wer nahe am Gleichgewicht startet, bleibt auch nahe („global asymptotisch stabil“).
 
 **2. Alle genau gleich lang geschützt: Es kann für immer Wellen geben.** Es gibt Beispiele, in denen dieselbe Welle immer wiederkommt. Tauscht man dort nur die Art des Schutzes gegen den gewöhnlichen aus, pendelt sich die Infektion ein. R0, mittlere Schutzdauer, mittlerer Ansteckungsverlauf und die Zahl der früheren Ansteckungen bleiben gleich.
 
@@ -37,6 +38,7 @@ Bei anderen Verteilungen gilt diese Grenze nicht. Dort ist nur bewiesen: Schwank
 - **Für echte Krankheiten folgt nichts.** Dort lässt der Schutz meist allmählich nach, im Modell endet er auf einen Schlag.
 - Eine Krankheit mit wenig schwankendem Schutz muss keine Wellen haben.
 - Für Vorsicht, die sich nach gemeldeten Fällen, neuen Ansteckungen oder Todesfällen richtet, ist nichts bewiesen.
+- Für verteilte Verzögerungen (von Mensch zu Mensch verschieden) mit Sättigung und für andere Ansteckungsgesetze in dem Modell von Enatsu, Nakata und Muroya ist nichts bewiesen. Verwandte offene Fragen in zwei weiteren Arbeiten sind allgemeiner und nicht beantwortet.
 - Wie lange das Einpendeln dauert und ob die Dauerwellen eine Störung überstehen, sagen die Sätze nicht.
 - Nicht enthalten sind Tod durch die Krankheit, Zufall, Reisen zwischen Städten und Modelle, in denen die Genesung erst nach der Latenzzeit beginnt (SEIRS).
 
@@ -52,6 +54,7 @@ Zwei Rechnungen zur Einordnung: „R0 knapp über 1“ reicht bei 58 % Schwankun
 
 - **Drei Arbeiten könnten Teile von Punkt 1 schon enthalten:** Huo, Yang und Xiang (2019), Peng und Yang (2020) und Muroya, Kuniya und Enatsu (2015). Wir kennen nur Abstracts oder Referate, das steht offen im Text.
 - Einpendeln unter Bedingungen an die Raten ist bekannt, auch mit Vorsicht oder Sättigung in einem ähnlichen Modell.
+- Ob jemand den offengelassenen Fall im System (6.1) schon vor uns gelöst hat, wissen wir nicht. Gefunden haben wir nichts, die Suche hat aber Lücken. Vier möglicherweise einschlägige Arbeiten haben wir nicht im Volltext gelesen (Tang u. a. 2016, Kaddar u. a. 2016, Bai und Mu 2018, Peng und Yang 2020).
 - Dauerwellen bei fester Schutzdauer sind seit Anfang der 1980er Jahre bekannt. Zu Gammaverteilungen gab es Rechnungen (Gonçalves, Abramson und Gomes 2011).
 - Eine ältere Arbeit zur Schwankung von Verzögerungen (Anderson 1993) haben wir nicht gelesen. Ob die 48 % dort schon stehen, wissen wir nicht.
 
@@ -77,7 +80,7 @@ People catch an infection, recover, are protected for a while and can catch it a
 
 We prove in Lean 4, for a basic reproduction number R0 above 1:
 
-1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer.
+1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer. The equilibrium with infection is also globally asymptotically stable in system (6.1) of Enatsu, Nakata and Muroya (2012), a model with a fixed delay and saturation, for every start with infection and every positive rate of losing protection; this includes the case left open there for this system, but says nothing about distributed delays or other laws of infection.
 
 2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness at every time after the infection, the past infections and the mean time of protection, and the infection settles.
 
@@ -95,7 +98,7 @@ Menschen stecken sich an, werden gesund, sind eine Weile geschützt und können 
 
 Wir beweisen in Lean 4, für eine Basisreproduktionszahl R0 über 1:
 
-1. Gewöhnlicher Schutz: Die Infektion pendelt sich immer ein. Wie im gewöhnlichen SIRS-Modell durchläuft ein Mensch nach der Ansteckung zwei Phasen, die jeweils mit konstanter Rate enden, also zufällig lang sind, und ist danach wieder voll empfänglich. Wann jemand ansteckend ist, spielt keine Rolle, solange die Ansteckungsfähigkeit beschränkt ist und spätestens mit dem Schutz endet. Das gilt auch mit Geburten und Todesfällen und in Netzen von Städten, wenn die Infektion von jeder Stadt in jede gelangen kann, auch über andere. Es gilt weiter, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr um sie herum ist, sofern sie auf die augenblickliche Gefahr ohne Verzögerung reagieren und mehr Ansteckende nie weniger Menschen anstecken.
+1. Gewöhnlicher Schutz: Die Infektion pendelt sich immer ein. Wie im gewöhnlichen SIRS-Modell durchläuft ein Mensch nach der Ansteckung zwei Phasen, die jeweils mit konstanter Rate enden, also zufällig lang sind, und ist danach wieder voll empfänglich. Wann jemand ansteckend ist, spielt keine Rolle, solange die Ansteckungsfähigkeit beschränkt ist und spätestens mit dem Schutz endet. Das gilt auch mit Geburten und Todesfällen und in Netzen von Städten, wenn die Infektion von jeder Stadt in jede gelangen kann, auch über andere. Es gilt weiter, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr um sie herum ist, sofern sie auf die augenblickliche Gefahr ohne Verzögerung reagieren und mehr Ansteckende nie weniger Menschen anstecken. Das Gleichgewicht mit Infektion ist außerdem global asymptotisch stabil in System (6.1) von Enatsu, Nakata und Muroya (2012), einem Modell mit fester Verzögerung und Sättigung, für jeden Start mit Infektion und jede positive Rate des Schutzverlusts. Das schließt den dort für dieses System offengelassenen Fall ein, sagt aber nichts über verteilte Verzögerungen oder andere Ansteckungsgesetze.
 
 2. Alle genau gleich lang geschützt: Die Infektion muss sich nicht einpendeln. Es gibt Beispiele, in einer geschlossenen Bevölkerung, in denen sich dieselbe Welle für immer wiederholt. Ersetzt man nur die Art des Schutzes durch die aus 1 und behält R0, den mittleren Ansteckungsverlauf, die früheren Ansteckungen und die mittlere Schutzdauer bei, pendelt sich die Infektion ein.
 
