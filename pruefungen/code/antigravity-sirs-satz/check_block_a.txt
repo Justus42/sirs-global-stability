@@ -1,0 +1,33 @@
+=== 1. Exact/high-precision numeric checks ===
+gamma0 = 365/14 = 26.0714285714
+delta0 = 2
+F = (sqrt(gamma0) - sqrt(2))^2 = 13.629426335886
+F >= 13: True
+gamma0 / 2 = 13.035714285714
+F >= gamma0 / 2: True
+1 + F / gamma0 = 1.522772516993
+min gamma0 for F >= gamma0/2: 23.3137084990 (days: 15.656025)
+old bound 39 -> 365/39 days = 9.358974
+homogeneous R0 for lambda* = 13: 7.99863014
+homogeneous R0 for lambda* = F : 8.33748568
+best_factor c = 2.6105005589, lhs - gamma0 = 1.00e-58
+
+=== 2. ShortExampleTheorem witness check ===
+H0 / gamma0 = 1.500000000000 (<= 1.5)
+A(3)*g = 0.900000000000 (Lean bound: >= 0.8)
+exact R0 = 1.350000000000 (> 1)
+low_of_weak upper bound on lambda = 0.5 * gamma0 = 13.035714 (> 13!)
+
+=== 3. Cohort lemma checks (floating point) ===
+Positive control 1 (gamma=5, delta=1, pulse l2=200): max i2/(2*i1) = 1.00007465 (expect > 1)
+Positive control 2 (g0=365/14, d0=2, pulse l2=400): max i2/(2*i1) = 1.00003591 (expect > 1)
+Test with delta0=2 > gamma0=1, l2 <= F=0.17157: max i2/(k*i1) = 0.99999961
+2000 random profiles at valid boundary (g0=365/14, d0=2, l2<=F0): max i2/(k*i1) = 0.999739257408 (4.145745571362346, 5)
+
+=== 4. Missing (1 - exp(-gamma0 * sigma)) factor in prose explanation of 1.5*gamma0 ===
+h uniform on [0, 0.005] yr: R0_hyp / (force(pop)/gamma0) = 0.062436
+h uniform on [0, 0.010] yr: R0_hyp / (force(pop)/gamma0) = 0.119730
+h uniform on [0, 0.020] yr: R0_hyp / (force(pop)/gamma0) = 0.220741
+h uniform on [0, 0.050] yr: R0_hyp / (force(pop)/gamma0) = 0.441197
+h uniform on [0, 0.500] yr: R0_hyp / (force(pop)/gamma0) = 0.923288
+h uniform on [0, 1.000] yr: R0_hyp / (force(pop)/gamma0) = 0.961644

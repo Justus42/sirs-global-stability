@@ -1,0 +1,381 @@
+import SIRS.InfectionAge.Controls
+import Mathlib.Probability.Distributions.Exponential
+
+/-! Independent check of pull request 371. `Sol` is my own formulation of the model, without any notion of the repository. -/
+
+open Set Filter Topology MeasureTheory SIRS.InfectionAge
+
+namespace Check371
+
+/-- `S`, `I`, `Q`: susceptible, first stage, second stage. `F`: force of infection. `l a`: infectivity at time `a` after the
+infection. `G`: force of infection from before time 0. Every death (rate `m`) is replaced by a susceptible newborn. -/
+def Sol (c d m : ℝ) (l : ℝ → ℝ) (s₀ i₀ q₀ : ℝ) (G S I Q F : ℝ → ℝ) : Prop :=
+  ContinuousOn S (Ici 0) ∧ ContinuousOn I (Ici 0) ∧ ContinuousOn Q (Ici 0) ∧ Measurable F ∧
+  (∀ T, ∃ B, ∀ t ∈ Icc 0 T, |F t| ≤ B) ∧
+  ∀ t ≥ 0,
+    S t = s₀ + ∫ u in 0..t, (m * (S u + I u + Q u) + d * Q u - S u * F u - m * S u) ∧
+    I t = i₀ + ∫ u in 0..t, (S u * F u - c * I u - m * I u) ∧
+    Q t = q₀ + ∫ u in 0..t, (c * I u - d * Q u - m * Q u) ∧
+    F t = G t + ∫ a in 0..t, Real.exp (-m * a) * l a * (S (t - a) * F (t - a))
+
+theorem min_exp_le (P : Params) (hc : 0 < P.c) (hd : 0 < P.d) {a : ℝ} (ha : 0 ≤ a) :
+    Real.exp (-(min P.c P.d) * a) ≤ P.stillProtected a := by
+  have hi : ∀ g : ℝ → ℝ, Continuous g → IntervalIntegrable g volume 0 a := fun g hg => hg.intervalIntegrable _ _
+  unfold Params.stillProtected
+  rcases le_total P.c P.d with h | h
+  · rw [min_eq_left h]
+    exact le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => by positivity)
+  · rw [min_eq_right h]
+    have h1 : ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * a) ≤
+        ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s)) := by
+      refine intervalIntegral.integral_mono_on ha (hi _ (by fun_prop)) (hi _ (by fun_prop)) fun s hs => ?_
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (by positivity)
+      nlinarith [hs.1]
+    have h2 : ∫ s in 0..a, P.c * Real.exp (-P.c * s) = 1 - Real.exp (-P.c * a) := by
+      have h3 : ∀ s ∈ uIcc 0 a, HasDerivAt (fun s => -Real.exp (-P.c * s)) (P.c * Real.exp (-P.c * s)) s := fun s _ => by
+        have := (((hasDerivAt_id s).const_mul (-P.c)).exp).neg
+        refine this.congr_deriv ?_
+        simp; ring
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h3 (hi _ (by fun_prop))]
+      simp; ring
+    rw [intervalIntegral.integral_mul_const, h2] at h1
+    have h4 : Real.exp (-P.d * a) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+    nlinarith [Real.exp_pos (-P.c * a)]
+
+/-- My formulation and `IsCourse` are the same. -/
+theorem sol_iff {c d m s₀ i₀ q₀ : ℝ} {l G S I Q F : ℝ → ℝ} (h1 : s₀ + i₀ + q₀ = 1) :
+    Sol c d m l s₀ i₀ q₀ G S I Q F ↔
+      IsCourse ⟨c, d, m, l⟩ ⟨i₀, q₀, G⟩ I Q F ∧ ∀ t ≥ 0, S t = 1 - I t - Q t := by
+  have conv : ∀ (J : ℝ → ℝ) (t : ℝ), ∫ s in 0..t, Real.exp (-m * (t - s)) * l (t - s) * J s =
+      ∫ a in 0..t, Real.exp (-m * a) * l a * J (t - a) := fun J t => by
+    have := intervalIntegral.integral_comp_sub_left (fun a => Real.exp (-m * a) * l a * J (t - a)) t (a := 0) (b := t)
+    simp only [sub_sub_cancel, sub_self, sub_zero] at this
+    exact this
+  have hint : ∀ {S I Q F : ℝ → ℝ}, ContinuousOn S (Ici 0) → ContinuousOn I (Ici 0) → ContinuousOn Q (Ici 0) →
+      Measurable F → (∀ T, ∃ B, ∀ t ∈ Icc 0 T, |F t| ≤ B) → ∀ t ≥ 0,
+      IntervalIntegrable (fun u => S u * F u) volume 0 t ∧ IntervalIntegrable S volume 0 t ∧
+      IntervalIntegrable I volume 0 t ∧ IntervalIntegrable Q volume 0 t := by
+    intro S I Q F hS hI hQ hF hb t ht
+    have hs : uIcc 0 t ⊆ Ici 0 := by rw [uIcc_of_le ht]; exact Icc_subset_Ici_self
+    obtain ⟨B, hB⟩ := hb t
+    exact ⟨(intervalIntegrable_of_bounded hF ht hB).continuousOn_mul (hS.mono hs), (hS.mono hs).intervalIntegrable,
+      (hI.mono hs).intervalIntegrable, (hQ.mono hs).intervalIntegrable⟩
+  constructor
+  · rintro ⟨hS, hI, hQ, hF, hb, h⟩
+    have hsum : ∀ t ≥ 0, S t = 1 - I t - Q t := fun t ht => by
+      obtain ⟨e1, e2, e3, -⟩ := h t ht
+      obtain ⟨i1, i2, i3, i4⟩ := hint hS hI hQ hF hb t ht
+      have e4 : (∫ u in 0..t, (m * (S u + I u + Q u) + d * Q u - S u * F u - m * S u)) +
+          (∫ u in 0..t, (S u * F u - c * I u - m * I u)) + (∫ u in 0..t, (c * I u - d * Q u - m * Q u)) = 0 := by
+        rw [← intervalIntegral.integral_add
+            (((((i2.add i3).add i4).const_mul m).add (i4.const_mul d)).sub i1 |>.sub (i2.const_mul m))
+            ((i1.sub (i3.const_mul c)).sub (i3.const_mul m)),
+          ← intervalIntegral.integral_add
+            ((((((i2.add i3).add i4).const_mul m).add (i4.const_mul d)).sub i1 |>.sub (i2.const_mul m)).add
+              ((i1.sub (i3.const_mul c)).sub (i3.const_mul m)))
+            (((i3.const_mul c).sub (i4.const_mul d)).sub (i4.const_mul m))]
+        refine (intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) fun u _ => ?_).trans (by simp)
+        simp only []; ring
+      linarith
+    have cg : ∀ t ≥ 0, ∀ u ∈ uIcc 0 t, S u = 1 - I u - Q u := fun t ht u hu => by
+      rw [uIcc_of_le ht] at hu; exact hsum u hu.1
+    refine ⟨⟨hI, hQ, hF, hb, fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩, hsum⟩
+    · rw [(h t ht).2.1]
+      congr 1
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      simp only [← cg t ht u hu]; ring
+    · rw [(h t ht).2.2.1]
+      congr 1
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only []; ring
+    · rw [(h t ht).2.2.2, ← conv (fun s => S s * F s) t]
+      congr 1
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      simp only [← cg t ht u hu, Params.kernel]
+  · rintro ⟨h, hsum⟩
+    have hS : ContinuousOn S (Ici 0) :=
+      ((continuousOn_const.sub h.y_continuous).sub h.z_continuous).congr fun t ht => hsum t ht
+    refine ⟨hS, h.y_continuous, h.z_continuous, h.F_measurable, h.F_bounded, fun t ht => ?_⟩
+    obtain ⟨i1, i2, i3, i4⟩ := hint hS h.y_continuous h.z_continuous h.F_measurable h.F_bounded t ht
+    have cg : ∀ u ∈ uIcc 0 t, S u = 1 - I u - Q u := fun u hu => by
+      rw [uIcc_of_le ht] at hu; exact hsum u hu.1
+    have e2 : I t = i₀ + ∫ u in 0..t, (S u * F u - c * I u - m * I u) := by
+      rw [h.y_eq t ht]
+      congr 1
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      simp only [← cg u hu]; ring
+    have e3 : Q t = q₀ + ∫ u in 0..t, (c * I u - d * Q u - m * Q u) := by
+      rw [h.z_eq t ht]
+      congr 1
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      ring
+    refine ⟨?_, e2, e3, ?_⟩
+    · have e4 : ∫ u in 0..t, (m * (S u + I u + Q u) + d * Q u - S u * F u - m * S u) =
+          -((∫ u in 0..t, (S u * F u - c * I u - m * I u)) + ∫ u in 0..t, (c * I u - d * Q u - m * Q u)) := by
+        rw [← intervalIntegral.integral_add ((i1.sub (i3.const_mul c)).sub (i3.const_mul m))
+          (((i3.const_mul c).sub (i4.const_mul d)).sub (i4.const_mul m)), ← intervalIntegral.integral_neg]
+        refine intervalIntegral.integral_congr fun u _ => ?_
+        ring
+      rw [e4, hsum t ht]; linarith
+    · rw [h.F_eq t ht, ← conv (fun s => S s * F s) t]
+      congr 1
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      simp only [← cg u hu, Params.kernel]
+
+/-- **The plain statement.** -/
+theorem plain (c d m : ℝ) (hc : 0 < c) (hd : 0 < d) (hm : 0 ≤ m)
+    (l : ℝ → ℝ) (hl : Measurable l) (hl0 : ∀ a ≥ 0, 0 ≤ l a)
+    (C : ℝ) (hlC : ∀ a ≥ 0, l a ≤ C * Real.exp (-(min c d) * a))
+    (s₀ i₀ q₀ : ℝ) (hs : 0 ≤ s₀) (hi : 0 ≤ i₀) (hq : 0 ≤ q₀) (h1 : s₀ + i₀ + q₀ = 1)
+    (G : ℝ → ℝ) (hG : Measurable G) (hG0 : ∀ t ≥ 0, 0 ≤ G t) (B : ℝ) (hGB : ∀ t ≥ 0, G t ≤ B)
+    (hGi : IntegrableOn G (Ioi 0)) (hGl : Tendsto G atTop (𝓝 0)) :
+    (∃ S I Q F, Sol c d m l s₀ i₀ q₀ G S I Q F ∧ ∀ t ≥ 0, 0 ≤ S t ∧ 0 ≤ I t ∧ 0 ≤ Q t ∧ 0 ≤ F t) ∧
+    (∀ S I Q F S' I' Q' F', Sol c d m l s₀ i₀ q₀ G S I Q F → Sol c d m l s₀ i₀ q₀ G S' I' Q' F' →
+      ∀ t ≥ 0, S t = S' t ∧ I t = I' t ∧ Q t = Q' t ∧ F t = F' t) ∧
+    ∀ R, R = ∫ a in Ioi 0, Real.exp (-m * a) * l a → 1 < R → 0 < volume {t | 0 < t ∧ 0 < G t} →
+      ∀ S I Q F, Sol c d m l s₀ i₀ q₀ G S I Q F →
+        Tendsto S atTop (𝓝 (1 / R)) ∧ Tendsto I atTop (𝓝 ((1 - 1 / R) * (d + m) / (c + d + m))) ∧
+        Tendsto Q atTop (𝓝 ((1 - 1 / R) * c / (c + d + m))) ∧
+        Tendsto F atTop (𝓝 ((R - 1) * (c + m) * (d + m) / (c + d + m))) := by
+  have hP : (⟨c, d, m, l⟩ : Params).Valid := ⟨hc, hd, hm, hl, hl0, |C|, fun a ha =>
+    ((hlC a ha).trans (mul_le_mul_of_nonneg_right (le_abs_self C) (Real.exp_pos _).le)).trans
+      (mul_le_mul_of_nonneg_left (min_exp_le ⟨c, d, m, l⟩ hc hd ha) (abs_nonneg C))⟩
+  have hA : (⟨i₀, q₀, G⟩ : Start).Valid := ⟨hi, hq, by change i₀ + q₀ ≤ 1; linarith, hG, hG0, ⟨B, hGB⟩, hGi, hGl⟩
+  refine ⟨?_, ?_, ?_⟩
+  · obtain ⟨y, z, F, h, h0, -⟩ := exactlyOneCourse _ hP _ hA
+    exact ⟨fun t => 1 - y t - z t, y, z, F, (sol_iff h1).2 ⟨h, fun _ _ => rfl⟩,
+      fun t ht => ⟨(h0 t ht).2.2.1, (h0 t ht).1, (h0 t ht).2.1, (h0 t ht).2.2.2⟩⟩
+  · intro S I Q F S' I' Q' F' h h' t ht
+    obtain ⟨k, e⟩ := (sol_iff h1).1 h
+    obtain ⟨k', e'⟩ := (sol_iff h1).1 h'
+    obtain ⟨y, z, F₁, -, -, u⟩ := exactlyOneCourse _ hP _ hA
+    obtain ⟨a1, a2, a3⟩ := u _ _ _ k
+    obtain ⟨b1, b2, b3⟩ := u _ _ _ k'
+    have e1 := (a1 (show t ∈ Ici 0 from ht)).trans (b1 (show t ∈ Ici 0 from ht)).symm
+    have e2 := (a2 (show t ∈ Ici 0 from ht)).trans (b2 (show t ∈ Ici 0 from ht)).symm
+    exact ⟨by rw [e t ht, e' t ht, e1, e2], e1, e2, (a3 (show t ∈ Ici 0 from ht)).trans (b3 (show t ∈ Ici 0 from ht)).symm⟩
+  · intro R hR hR1 hpos S I Q F h
+    obtain ⟨k, e⟩ := (sol_iff h1).1 h
+    have hI : (⟨i₀, q₀, G⟩ : Start).Infected := by
+      intro h0
+      rw [ae_restrict_iff' measurableSet_Ioi, ae_iff] at h0
+      refine hpos.ne' (measure_mono_null (fun t ht => ?_) h0)
+      simp only [mem_ofPred_eq, not_forall]
+      exact ⟨ht.1, ht.2.ne'⟩
+    have hR' : (⟨c, d, m, l⟩ : Params).R0 = R := hR.symm
+    obtain ⟨a1, a2, a3, a4⟩ := settling _ hP (by rw [hR']; exact hR1) _ hA hI _ _ _ k
+    have hR0 : 0 < R := one_pos.trans hR1
+    have p1 : 0 < c + m := by linarith
+    have p2 : 0 < d + m := by linarith
+    have p3 : 0 < c + d + m := by linarith
+    have v1 : (⟨c, d, m, l⟩ : Params).endemicY = (1 - 1 / R) * (d + m) / (c + d + m) := by
+      simp only [Params.endemicY, Params.endemicRate, Params.duration, hR']; field_simp
+    have v2 : (⟨c, d, m, l⟩ : Params).endemicZ = (1 - 1 / R) * c / (c + d + m) := by
+      simp only [Params.endemicZ, Params.endemicRate, Params.duration, hR']; field_simp
+    have v3 : (⟨c, d, m, l⟩ : Params).endemicF = (R - 1) * (c + m) * (d + m) / (c + d + m) := by
+      simp only [Params.endemicF, Params.duration, hR']; field_simp
+    rw [hR'] at a3
+    rw [v1] at a1; rw [v2] at a2; rw [v3] at a4
+    refine ⟨a3.congr' ?_, a1, a2, a4⟩
+    filter_upwards [eventually_ge_atTop 0] with t ht using (e t ht).symm
+
+/-- The equilibrium, in plain algebra and with a proof of my own. -/
+theorem plain_equilibrium (c d m R : ℝ) (hc : 0 < c) (hd : 0 < d) (hm : 0 ≤ m) (hR : 1 < R) (y z F : ℝ) :
+    ((1 - y - z) * F = (c + m) * y ∧ c * y = (d + m) * z ∧ F = R * ((1 - y - z) * F) ∧ F ≠ 0) ↔
+      y = (1 - 1 / R) * (d + m) / (c + d + m) ∧ z = (1 - 1 / R) * c / (c + d + m) ∧
+        F = (R - 1) * (c + m) * (d + m) / (c + d + m) := by
+  have p0 : 0 < R := by linarith
+  have p1 : 0 < c + m := by linarith
+  have p2 : 0 < d + m := by linarith
+  have p3 : 0 < c + d + m := by linarith
+  have p4 : 0 < R - 1 := by linarith
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩
+    have h5 : R * (1 - y - z) = 1 := mul_right_cancel₀ h4 (by linarith)
+    have hz : z * (c + d + m) * R = (R - 1) * c := by linear_combination (-c) * h5 - R * h2
+    have hy : y * (c + d + m) * R = (R - 1) * (d + m) := by linear_combination (-(d + m)) * h5 + R * h2
+    have hF : F = R * ((c + m) * y) := by rw [← h1]; exact h3
+    refine ⟨?_, ?_, ?_⟩
+    · field_simp; linarith
+    · field_simp; linarith
+    · rw [hF, eq_div_iff p3.ne']; linear_combination (c + m) * hy
+  · rintro ⟨rfl, rfl, rfl⟩
+    refine ⟨by field_simp; ring, by field_simp, by field_simp; ring, by positivity⟩
+
+/-- `EndemicLevel` once more, from `plain_equilibrium` and not from the proof in the pull request. -/
+theorem endemicLevel_again : EndemicLevel := by
+  rintro P hP hR
+  have hc := hP.c_pos
+  have hd := hP.d_pos
+  have hm := hP.m_nonneg
+  have p0 : 0 < P.R0 := by linarith
+  have p4 : 0 < P.R0 - 1 := by linarith
+  have v1 : P.endemicY = (1 - 1 / P.R0) * (P.d + P.m) / (P.c + P.d + P.m) := by
+    simp only [Params.endemicY, Params.endemicRate, Params.duration]; field_simp
+  have v2 : P.endemicZ = (1 - 1 / P.R0) * P.c / (P.c + P.d + P.m) := by
+    simp only [Params.endemicZ, Params.endemicRate, Params.duration]; field_simp
+  have v3 : P.endemicF = (P.R0 - 1) * (P.c + P.m) * (P.d + P.m) / (P.c + P.d + P.m) := by
+    simp only [Params.endemicF, Params.duration]; field_simp
+  have q : 0 < 1 - 1 / P.R0 := sub_pos.2 ((div_lt_one p0).2 hR)
+  obtain ⟨h1, h2, h3, -⟩ := (plain_equilibrium P.c P.d P.m P.R0 hc hd hm hR _ _ _).2 ⟨v1, v2, v3⟩
+  refine ⟨⟨h1, h2, h3⟩, by rw [v1]; positivity, by rw [v2]; positivity, by rw [v3]; positivity, ?_, ?_⟩
+  · rw [v1, v2]; field_simp; ring
+  · rintro y z F ⟨k1, k2, k3⟩ k4
+    rw [v1, v2, v3]
+    exact (plain_equilibrium P.c P.d P.m P.R0 hc hd hm hR _ _ _).1 ⟨k1, k2, k3, k4⟩
+
+/-- Without infection at the start `Settling` would be false. -/
+theorem infected_needed : ¬ ∀ P : Params, P.Valid → 1 < P.R0 → ∀ A : Start, A.Valid → ∀ y z F : ℝ → ℝ,
+    IsCourse P A y z F → Tendsto y atTop (𝓝 P.endemicY) := by
+  intro h
+  obtain ⟨P, hP, -, -, -, hR, -⟩ := exampleTheorem 1 one_pos 1 one_pos 0 le_rfl 2 one_lt_two 0 le_rfl
+  have hR1 : 1 < P.R0 := by rw [hR]; norm_num
+  have h1 := h P hP hR1 ⟨0, 0, fun _ => 0⟩ ⟨le_rfl, le_rfl, by norm_num, measurable_const, fun _ _ => le_rfl,
+    ⟨0, fun _ _ => le_rfl⟩, integrableOn_zero, tendsto_const_nhds⟩ (fun _ => 0) (fun _ => 0) (fun _ => 0)
+    ⟨continuousOn_const, continuousOn_const, measurable_const, fun _ => ⟨0, fun _ _ => by simp⟩, by simp, by simp, by simp⟩
+  have h2 := (endemicLevel P hP hR1).2.1
+  rw [← tendsto_nhds_unique tendsto_const_nhds h1] at h2
+  exact h2.false
+
+/-- **The ordinary SIRS model as three differential equations**, derived from `settling`: infectivity `β` during the first
+stage. With `β > c + m` and some infected people at the start everything settles at the known equilibrium. -/
+theorem classical (β c d m : ℝ) (hc : 0 < c) (hd : 0 < d) (hm : 0 ≤ m) (hβ : c + m < β) (S I Q : ℝ → ℝ)
+    (hS : ∀ t, HasDerivAt S (m * (1 - S t) + d * Q t - β * S t * I t) t)
+    (hI : ∀ t, HasDerivAt I (β * S t * I t - (c + m) * I t) t)
+    (hQ : ∀ t, HasDerivAt Q (c * I t - (d + m) * Q t) t)
+    (h0 : 0 ≤ S 0) (h1 : 0 < I 0) (h2 : 0 ≤ Q 0) (hsum : ∀ t, S t + I t + Q t = 1) :
+    Tendsto S atTop (𝓝 ((c + m) / β)) ∧ Tendsto I atTop (𝓝 ((1 - (c + m) / β) * (d + m) / (c + d + m))) ∧
+      Tendsto Q atTop (𝓝 ((1 - (c + m) / β) * c / (c + d + m))) := by
+  have p1 : 0 < c + m := by linarith
+  have p2 : 0 < β := by linarith
+  have cS : Continuous S := continuous_iff_continuousAt.2 fun t => (hS t).continuousAt
+  have cI : Continuous I := continuous_iff_continuousAt.2 fun t => (hI t).continuousAt
+  have cQ : Continuous Q := continuous_iff_continuousAt.2 fun t => (hQ t).continuousAt
+  have hee : ∀ x : ℝ, Real.exp (-m * x) * (β * Real.exp (-c * x)) = β * Real.exp (-(c + m) * x) := fun x => by
+    rw [mul_left_comm, ← Real.exp_add]; congr 2; ring
+  have hsol : Sol c d m (fun a => β * Real.exp (-c * a)) (S 0) (I 0) (Q 0) (fun t => β * I 0 * Real.exp (-(c + m) * t))
+      S I Q (fun t => β * I t) := by
+    refine ⟨cS.continuousOn, cI.continuousOn, cQ.continuousOn, by fun_prop, fun T => ?_, fun t ht => ⟨?_, ?_, ?_, ?_⟩⟩
+    · obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc 0 T) (f := fun t => β * I t) (by fun_prop)
+      exact ⟨B, hB⟩
+    · rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := S) (fun u _ => (hS u).congr_deriv (by rw [hsum]; ring))
+        (Continuous.intervalIntegrable (by fun_prop) _ _)]; ring
+    · rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := I) (fun u _ => (hI u).congr_deriv (by ring))
+        (Continuous.intervalIntegrable (by fun_prop) _ _)]; ring
+    · rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := Q) (fun u _ => (hQ u).congr_deriv (by ring))
+        (Continuous.intervalIntegrable (by fun_prop) _ _)]; ring
+    · have h3 : ∀ a ∈ uIcc 0 t, HasDerivAt (fun a => -(β * (Real.exp (-(c + m) * a) * I (t - a))))
+          (Real.exp (-m * a) * (β * Real.exp (-c * a)) * (S (t - a) * (β * I (t - a)))) a := fun a _ => by
+        have k1 := ((hasDerivAt_id a).const_mul (-(c + m))).exp
+        have k2 : HasDerivAt (fun a => I (t - a)) (-(β * S (t - a) * I (t - a) - (c + m) * I (t - a))) a := by
+          have := (hI (t - a)).comp a ((hasDerivAt_id a).const_sub t)
+          exact this.congr_deriv (by ring)
+        refine ((k1.mul k2).const_mul β).neg.congr_deriv ?_
+        rw [hee]; simp only [id]; ring
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h3 (Continuous.intervalIntegrable (by fun_prop) _ _)]
+      simp; ring
+  have hR : β / (c + m) = ∫ a in Ioi 0, Real.exp (-m * a) * (β * Real.exp (-c * a)) := by
+    simp only [hee]
+    rw [integral_const_mul, integral_exp_mul_Ioi (by linarith : -(c + m) < 0)]
+    rw [mul_zero, Real.exp_zero, neg_div_neg_eq]; field_simp
+  have hexp := (integrableOn_exp_mul_Ioi (by linarith : -(c + m) < 0) 0).const_mul (β * I 0)
+  have hdec : ∀ t ≥ 0, Real.exp (-(c + m) * t) ≤ 1 := fun t ht => Real.exp_le_one_iff.2 (by nlinarith)
+  have h := (plain c d m hc hd hm (fun a => β * Real.exp (-c * a)) (by fun_prop) (fun a _ => by positivity) β
+    (fun a ha => mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by nlinarith [min_le_left c d])) p2.le)
+    (S 0) (I 0) (Q 0) h0 h1.le h2 (hsum 0) (fun t => β * I 0 * Real.exp (-(c + m) * t)) (by fun_prop)
+    (fun t _ => by positivity) (β * I 0) (fun t ht => mul_le_of_le_one_right (by positivity) (hdec t ht)) hexp
+    (by
+      have k : Tendsto (fun t : ℝ => (c + m) * t) atTop atTop := tendsto_id.const_mul_atTop p1
+      have k' := (Real.tendsto_exp_neg_atTop_nhds_zero.comp k).const_mul (β * I 0)
+      rw [mul_zero] at k'
+      refine k'.congr fun t => ?_
+      simp only [Function.comp]; rw [neg_mul])).2.2 _ hR
+    ((one_lt_div p1).2 hβ) (by
+      have : {t : ℝ | 0 < t ∧ 0 < β * I 0 * Real.exp (-(c + m) * t)} = Ioi 0 := by
+        ext t; simp only [mem_ofPred_eq, mem_Ioi]; exact ⟨fun h => h.1, fun h => ⟨h, by positivity⟩⟩
+      rw [this]; simp) S I Q _ hsol
+  rw [one_div_div] at h
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+open ProbabilityTheory in
+/-- `stillProtected a` is the probability that the sum of two independent exponential times with rates `c` and `d`
+exceeds `a`. -/
+theorem stillProtected_prob (P : Params) (hc : 0 < P.c) (hd : 0 < P.d) {a : ℝ} (ha : 0 ≤ a) :
+    ((expMeasure P.c).prod (expMeasure P.d)).real {p | a < p.1 + p.2} = P.stillProtected a := by
+  have := isProbabilityMeasure_expMeasure hc
+  have := isProbabilityMeasure_expMeasure hd
+  have htail : ∀ x : ℝ, (expMeasure P.d).real (Ioi x) = if 0 ≤ x then Real.exp (-(P.d * x)) else 1 := fun x => by
+    rw [← compl_Iic, measureReal_compl measurableSet_Iic, probReal_univ, ← cdf_eq_real, cdf_expMeasure_eq hd]
+    split_ifs <;> ring
+  have hm : MeasurableSet {p : ℝ × ℝ | a < p.1 + p.2} := measurableSet_lt measurable_const (by fun_prop)
+  have h1 : ((expMeasure P.c).prod (expMeasure P.d)).real {p | a < p.1 + p.2} =
+      ∫ x, (expMeasure P.d).real (Ioi (a - x)) ∂expMeasure P.c := by
+    rw [measureReal_def, Measure.prod_apply hm, ← integral_toReal]
+    · refine integral_congr_ae (ae_of_all _ fun x => ?_)
+      simp only [measureReal_def]
+      congr 2
+      ext y; simp only [mem_preimage, mem_ofPred_eq, mem_Ioi]; constructor <;> intro h <;> linarith
+    · exact (measurable_measure_prodMk_left hm).aemeasurable
+    · exact ae_of_all _ fun x => measure_lt_top _ _
+  have hF : ∀ x, 0 ≤ (expMeasure P.d).real (Ioi (a - x)) := fun x => measureReal_nonneg
+  have h2 : ∫ x, (expMeasure P.d).real (Ioi (a - x)) ∂expMeasure P.c =
+      ∫ x in Ioi 0, P.c * Real.exp (-P.c * x) * (expMeasure P.d).real (Ioi (a - x)) := by
+    change ∫ x, _ ∂(volume.withDensity (exponentialPDF P.c)) = _
+    rw [integral_withDensity_eq_integral_toReal_smul (f := exponentialPDF P.c)
+      (measurable_exponentialPDFReal P.c).ennreal_ofReal
+      (ae_of_all _ fun x => ENNReal.ofReal_lt_top), ← integral_Ici_eq_integral_Ioi, ← integral_indicator measurableSet_Ici]
+    refine integral_congr_ae (ae_of_all _ fun x => ?_)
+    by_cases hx : 0 ≤ x
+    · simp only [indicator_of_mem (show x ∈ Ici (0 : ℝ) from hx), exponentialPDF_of_nonneg hx, smul_eq_mul]
+      rw [ENNReal.toReal_ofReal (by positivity), neg_mul]
+    · simp only [indicator_of_notMem (show x ∉ Ici (0 : ℝ) from hx), exponentialPDF_of_neg (not_le.1 hx)]
+      simp
+  have e1 : EqOn (fun x => P.c * Real.exp (-P.c * x) * (expMeasure P.d).real (Ioi (a - x)))
+      (fun x => P.c * Real.exp (-P.c * x) * Real.exp (-P.d * (a - x))) (Ioc 0 a) := fun x hx => by
+    simp only [htail, ite_eq_left (sub_nonneg.2 hx.2), neg_mul]
+  have e2 : EqOn (fun x => P.c * Real.exp (-P.c * x) * (expMeasure P.d).real (Ioi (a - x)))
+      (fun x => P.c * Real.exp (-P.c * x)) (Ioi a) := fun x hx => by
+    have : ¬ 0 ≤ a - x := by have := mem_Ioi.1 hx; linarith
+    simp only [htail, ite_eq_right this, mul_one]
+  have i1 : IntegrableOn (fun x => P.c * Real.exp (-P.c * x) * (expMeasure P.d).real (Ioi (a - x))) (Ioc 0 a) :=
+    (integrableOn_congr_fun e1 measurableSet_Ioc).2
+      (((by fun_prop : Continuous fun x => P.c * Real.exp (-P.c * x) * Real.exp (-P.d * (a - x))).intervalIntegrable
+        0 a).1)
+  have i2 : IntegrableOn (fun x => P.c * Real.exp (-P.c * x) * (expMeasure P.d).real (Ioi (a - x))) (Ioi a) :=
+    (integrableOn_congr_fun e2 measurableSet_Ioi).2
+      ((integrableOn_exp_mul_Ioi (by linarith : -P.c < 0) a).const_mul P.c)
+  rw [h1, h2, ← Ioc_union_Ioi_eq_Ioi ha, setIntegral_union (Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi i1 i2,
+    setIntegral_congr_fun measurableSet_Ioc e1, setIntegral_congr_fun measurableSet_Ioi e2, integral_const_mul,
+    integral_exp_mul_Ioi (by linarith : -P.c < 0), Params.stillProtected, intervalIntegral.integral_of_le ha, add_comm]
+  congr 1
+  field_simp
+
+/-- `EndemicLevel` would be false with `1 ≤ R0`: at `R0 = 1` there is no equilibrium with infection. -/
+theorem R0_gt_one_needed : ¬ ∀ P : Params, P.Valid → 1 ≤ P.R0 → 0 < P.endemicY := by
+  intro h
+  let P : Params := ⟨1, 1, 0, fun a => Real.exp (-a)⟩
+  have hP : P.Valid := ⟨one_pos, one_pos, le_rfl, (by fun_prop : Measurable fun a : ℝ => Real.exp (-a)), fun a _ => (Real.exp_pos _).le, 1, fun a ha => by
+    have := min_exp_le P one_pos one_pos ha
+    simpa [P] using this⟩
+  have hR : P.R0 = 1 := by
+    simp only [Params.R0, Params.kernel, P, neg_zero, zero_mul, Real.exp_zero, one_mul]
+    exact integral_exp_neg_Ioi_zero
+  have := h P hP hR.ge
+  simp only [Params.endemicY, Params.endemicRate, hR] at this
+  norm_num at this
+
+end Check371
+
+#print axioms Check371.plain
+#print axioms Check371.classical
+#print axioms Check371.endemicLevel_again
+#print axioms Check371.stillProtected_prob
+#print axioms Check371.infected_needed
+#print axioms Check371.R0_gt_one_needed
+#check @SIRS.InfectionAge.exactlyOneCourse
+#check @SIRS.InfectionAge.endemicLevel
+#check @SIRS.InfectionAge.settling
+#check @SIRS.InfectionAge.meanDuration
+#check @SIRS.InfectionAge.protectedFraction
+#check @SIRS.InfectionAge.constantCourse
+#check @SIRS.InfectionAge.exampleTheorem

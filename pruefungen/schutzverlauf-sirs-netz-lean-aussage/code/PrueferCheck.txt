@@ -1,0 +1,6 @@
+'NetCheck.endemicLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetCheck.onePopulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetCheck.settling_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetCheck.bounds_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetCheck.exampleTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NetCheck.hard_case' depends on axioms: [propext, Classical.choice, Quot.sound]

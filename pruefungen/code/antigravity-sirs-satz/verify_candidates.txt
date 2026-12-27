@@ -1,0 +1,26 @@
+=== 1. Exact continuous-time SIRS(c, d) check of (*) and Lemma 2 ===
+  SIRS( 1.0,1.00) exact (sub=8): min (*) = -2.434002e-02, min L2 = -1.684386e-03
+  SIRS( 1.0,0.05) exact (sub=8): min (*) = -1.534206e-02, min L2 = -1.020614e-03
+  SIRS(20.0,1.00) exact (sub=8): min (*) = -1.593429e-02, min L2 = -1.130993e-03
+  SIRS( 5.0,0.50) exact (sub=8): min (*) = -2.090633e-02, min L2 = -1.313351e-03
+
+=== 2. Exact Uniform(0,1) P(t)=(1-t)+ check of (*) ===
+  Uniform(0,1) exact piecewise-linear S: min (*) = +2.029662e-03 (1, 0.1709, 0.1)
+
+=== 3. Long-horizon check of delayed SIRS trajectories ===
+  SIRS(1,0.1) del=1.5 R0=10:
+    t_end=   300: rel amps = ['5.230e-01'], F_max = [1.16782]
+    t_end=   800: rel amps = ['5.244e-03'], F_max = [0.82028]
+    t_end=  1600: rel amps = ['1.963e-06'], F_max = [0.81818]
+  SIRS(5,0.5) del=1.0 R0=3:
+    t_end=   250: rel amps = ['6.009e-01'], F_max = [1.45539]
+    t_end=   600: rel amps = ['1.604e-02'], F_max = [0.91569]
+    t_end=  1200: rel amps = ['1.576e-05'], F_max = [0.9091]
+  2-city asym del:
+    t_end=   300: rel amps = ['1.781e-01', '1.720e-01'], F_max = [0.96901, 0.46571]
+    t_end=   800: rel amps = ['2.267e-04', '2.236e-04'], F_max = [0.87311, 0.41989]
+    t_end=  1600: rel amps = ['7.784e-09', '7.697e-09'], F_max = [0.87302, 0.41985]
+  3-city ring delayed:
+    t_end=   400: rel amps = ['6.329e-01', '6.379e-01', '6.206e-01'], F_max = [1.24823, 0.44736, 0.65807]
+    t_end=  1000: rel amps = ['5.516e-03', '5.592e-03', '5.331e-03'], F_max = [0.77839, 0.27797, 0.41267]
+    t_end=  2000: rel amps = ['1.003e-06', '1.015e-06', '9.750e-07'], F_max = [0.77632, 0.27721, 0.41163]

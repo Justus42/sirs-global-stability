@@ -1,0 +1,36 @@
+=== 1. Lemma 1 checks (floating point + Decimal boundary) ===
+50k random (4) + exact rho_hat: max C(p,1)/(1-rho) = -2.658e-15, max (A(p)-A(rho_hat)) = -4.641e-07
+Grid check Q_- < Q_+: min (Q_+ - Q_-) = 1.333125e-01, monotonicity violations = 0
+Decimal check (4) identity residual: 0.00e-44, C(p,1) = -4.983755e+3
+
+=== 2. Periodic (*) and Lemma 2 searches (floating point, FFT N=256) ===
+  [Positive controls - expect violations < 0]
+  PC: Gamma(3,1)             | min(*) = +4.9760e-04 ('fourier', 0.303, 0.1) | minL2 = -5.4399e-02 ('pulse1', 3.074)
+  PC: Gamma(6,1)             | min(*) = -8.2697e-02 ('opt', 9.0, 0.05) | minL2 = -1.6502e-01 ('pulse1', 9.136)
+  [Under (C) - expect >= 0 up to FFT/roundoff]
+  SIRS (1, 1)                | min(*) = -8.2336e-02 ('opt', 1.4, 0.01) | minL2 = -1.7391e-03 ('pulse1', 6.665)
+  SIRS (1, 0.05)             | min(*) = -4.4139e-02 ('opt', 14.7, 0.01) | minL2 = -1.1952e-03 ('pulse1', 78.737)
+  SIRS (20, 1)               | min(*) = -1.6634e-02 ('opt', 3.15, 0.01) | minL2 = -1.3143e-03 ('pulse1', 2.381)
+  Gamma(1.5, 1)              | min(*) = +8.3508e-05 ('fourier', 0.206, 0.1) | minL2 = -1.1232e-16 ('fourier', 0.206)
+  Gamma(2.0, 1)              | min(*) = +1.6050e-03 ('fourier', 0.204, 0.1) | minL2 = -1.6876e-03 ('pulse1', 5.359)
+  Ex3 c=p=1.6 (bnd)          | min(*) = +2.9740e-04 ('fourier', 0.215, 0.1) | minL2 = -1.5490e-03 ('pulse2', 5.048)
+  [Outside (C) - probing boundary]
+  Ex3 c=5>p=1.6 (out C)      | min(*) = +1.9686e-03 ('fourier', 0.094, 0.1) | minL2 = -2.2950e-02 ('pulse2', 2.08)
+  Ex3 c=1,p=0.913 (out C)    | min(*) = +2.9653e-03 ('box', 3.585, 0.1) | minL2 = -2.1589e-03 ('pulse1', 15.054)
+  Uniform(0,1) P=(1-t)+      | min(*) = -6.9395e-03 ('opt', 0.75, 0.01) | minL2 = -5.8294e-02 ('fourier', 1.268)
+  Gamma(2.05, 1)             | min(*) = +4.3103e-03 ('fourier', 0.256, 0.1) | minL2 = -3.4905e-03 ('pulse1', 2.605)
+  Gamma(2.5, 1)              | min(*) = -6.9344e-02 ('opt', 1.75, 0.05) | minL2 = -2.7619e-02 ('pulse1', 3.071)
+  SIRS exact eq (6) residual: max |(Z - Tr) - r'/(cd)| = 1.025e-12
+
+=== 3. Time-domain trajectory searches (floating point) ===
+  PC Gamma(3), beta=300, R0=1.1: tail F in [0.000006, 0.347709] (F*=0.033333, amp=0.347703)
+  Gamma(2), beta=300, R0=1.1   : tail F in [0.050000, 0.050000] (F*=0.050000, amp=2.753353e-14)
+  SIRS(1,1) del=2 R0=5        : tail F in [1.988700, 2.010883] (rel amp=1.103e-02)
+  SIRS(1,0.1) del=1.5 R0=10   : tail F in [0.557070, 1.167823] (rel amp=5.230e-01)
+  SIRS(10,0.2) del=0.3 R0=8   : tail F in [1.372549, 1.372549] (rel amp=1.957e-07)
+  SIRS(5,0.5) del=1.0 R0=3    : tail F in [0.580839, 1.455391] (rel amp=6.009e-01)
+  SIRS(1,1) del=0.5 R0=1.05   : tail F in [0.025000, 0.025000] (rel amp=4.775e-13)
+  SIRS(2,2) del=0.01 R0=20    : tail F in [19.000000, 19.000000] (rel amp=0.000e+00)
+  2-city asym del             : tail rel amps = ['1.781e-01', '1.720e-01'], F_max = [0.969, 0.4657]
+  2-city mix exp+del          : tail rel amps = ['4.514e-08', '3.909e-08'], F_max = [1.4695, 0.4653]
+  3-city ring delayed         : tail rel amps = ['6.329e-01', '6.379e-01', '6.206e-01'], F_max = [1.2482, 0.4474, 0.6581]

@@ -1,0 +1,12 @@
+1/T = m + cd/(c+d+m): ok
+z* = c J*/((c+m)(d+m)): ok
+1 - rho - z* = J*/(c+m): ok
+Lemma A, form after (3): ok
+Lemma A, (3): ok
+Lemma A, squares: ok
+Lemma B, (4): ok
+Lemma B, two parts: ok
+Lemma B, m-part: ok
+(S+z)' = (c+m)y - J: ok
+(2) at 1000000 random points, smallest scaled difference: 4.0e-10
+control, left side of (2) times 1.1: 56361 violations found
