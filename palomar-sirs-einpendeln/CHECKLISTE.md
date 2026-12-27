@@ -39,7 +39,9 @@ Stand 27.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 
 Nicht aufgenommen: aus `GammaProtection` `noWave` (steckt in `gamma_exact_limit`), `oneEquilibrium`, `meanAndVariation`, `specialShapes`, `exampleTheorem`, dann `noResponse` (ohne Vorsicht ist es das bisherige Netzmodell), `leastVariation`, `leastVariationSharp` (Bedingung an Sinusmittel, für Leser schwer verständlich), `ProtectionSpread.wavesExist` (allgemeine Fassung mit Schranke für R0), `meanDuration`, `fixedTimeCase`, `exampleTheorem` (die Voraussetzungen sind erfüllbar), `onePopulation` (ein Netz mit einer Stadt ist das Modell für eine Bevölkerung) und `MeanDuration` (Bedeutung von `duration`). Sie bleiben in der Bibliothek.
 
-## Inhalt vollständig
+## Inhalt
+
+**Noch offen:** Folgerung zur Frage von Enatsu, Nakata und Muroya (feste Verzögerung mit Sättigung), Ja von Justus am 27.12.2026. Texte vorbereitet in `ENTWURF_VERZOEGERUNG.md`, Lean-Beweis fehlt. Alles Übrige ist drin.
 
 Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Noch markiert ist nur der ausstehende GitHub-Lauf: Kommentar „OFFEN“ in `EXPLAINER.md`, Zeile „OPEN“ in `formalization.yaml`, Kopf der `KURZFASSUNG.md`.
 
@@ -58,7 +60,7 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 - [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachgelesen am Stand `96e6578` (Abschnitt 8 des Berichts), danach nur noch zwei Wortänderungen nach Vorschlag des Lesers.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
 - [ ] **Fremde Lean-Repos sind für diese Sätze noch nicht durchsucht.** Vor dem Einreichen nachholen und `related_formalizations` anpassen.
-- [ ] Freigabe von Titel und Abstract durch Justus.
+- [ ] Freigabe von Titel und Abstract durch Justus. Erst, wenn die Folgerung feststeht.
 - [ ] Von Justus bestätigen lassen: Frage und Aufbau des Eintrags kamen aus dem Begleitchat (Claude Opus 5.6), so steht es in `automation`. Und: Dot suchte alle drei nicht gelesenen Arbeiten.
 - [ ] Namen von Peng und Yang (2020) vollständig, falls auffindbar.
 
