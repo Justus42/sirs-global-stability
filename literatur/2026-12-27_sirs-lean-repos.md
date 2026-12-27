@@ -78,7 +78,7 @@ In `formalization.yaml` steht bei `related_formalizations`, fremde Repos seien n
 
 | Quelle | Stand | Tiefe |
 |---|---|---|
-| Palomar | 4677 Einträge, Revision 4680 | 55 Suchwörter und fünf Fachgebiete (MSC 92D, 92, 34K, 45D, 45), nach Titeln gesichtet |
+| Palomar | 4677 Einträge, Revision 4680 | 56 Suchwörter und fünf Fachgebiete (MSC 92D, 92, 34K, 45D, 45), nach Titeln gesichtet |
 | atlas-lean, Hauptzweig | `59c1512`, unverändert | alle Dateinamen (rund 660.000), dazu Volltext der Dateien zu Biologie, Verzögerung, Erneuerungs- und Volterra-Gleichungen |
 | atlas-lean, Vorschläge und Zweige | 57.965 Pull Requests, 22.665 Zweige. 227 Stände neu seit dem letzten Bericht | neue Stände: alle geänderten Dateinamen, Volltext wie oben. Ältere: der am 24. und 26.12. geholte Bestand |
 | left-to-solve-biology | `40df138`, 1359 Pull Requests, dazu zehn Forks (seit gestern ohne neue Stände) | Volltext nach Stichworten |
