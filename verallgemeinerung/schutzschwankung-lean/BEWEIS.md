@@ -1,6 +1,6 @@
 # Beweisweg für Lean
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean vollständig ausgeführt (`lean/SIRS/ProtectionSpread/`). Eine andere Sitzung hat den Beweis geprüft, bestanden (`../../pruefungen/pr-395.md`). Status **geprüft**, sobald auch der GitHub-Lauf zu PR 395 grün ist, vorher kommt er nicht auf `main`. Der Weg weicht an zwei Stellen von `../schutzverlauf-verstaerkung/SATZ.md` ab, damit er in Lean kürzer wird: Abschnitt 1 ganz, Abschnitt 2 Schritte 2 bis 5.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean vollständig ausgeführt (`lean/SIRS/ProtectionSpread/`). Eine andere Sitzung hat den Beweis geprüft, bestanden (`../../pruefungen/pr-395.md`). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Der Weg weicht an zwei Stellen von `../schutzverlauf-verstaerkung/SATZ.md` ab, damit er in Lean kürzer wird: Abschnitt 1 ganz, Abschnitt 2 Schritte 2 bis 5.
 
 | Lean-Datei | Inhalt | Hier |
 |---|---|---|

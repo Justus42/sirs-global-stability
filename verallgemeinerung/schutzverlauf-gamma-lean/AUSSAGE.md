@@ -1,6 +1,6 @@
 # Aussage: Bei gammaverteilter Schutzdauer mit Form höchstens 2 pendelt sich die Infektion immer ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/GammaProtection/Statement.lean`. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen (`../../pruefungen/schutzschwankung-gamma-lean-aussagen/`). Der Beweis in Lean steht in `BEWEIS.md`. Eine dritte Sitzung hat ihn geprüft (`../../pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md`, bestanden). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Handbeweis: `../schutzverlauf-verstaerkung/SATZ.md`, Folgerung 3, Richtung „pendelt sich ein“. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/GammaProtection/Statement.lean`. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen (`../../pruefungen/schutzschwankung-gamma-lean-aussagen/`). Der Beweis in Lean steht in `BEWEIS.md`. Eine dritte Sitzung hat ihn geprüft (`../../pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md`, bestanden). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Handbeweis: `../schutzverlauf-verstaerkung/SATZ.md`, Folgerung 3, Richtung „pendelt sich ein“. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`. Neuheit wird nicht behauptet.
 
 ## Modell
 
