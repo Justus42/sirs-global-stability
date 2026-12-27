@@ -56,10 +56,10 @@ Rückfallfassung mit sieben Sätzen und freigegebenem Abstract: Commit 98e6970d3
 - [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
 - [x] Punkt 4 im Abstract: Justus hat Fassung A gewählt (nur „höchstens ein niedriges Niveau“) und den Abstract damit freigegeben (27.12.2026). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Gegenlese der drei neuen Sätze im Eintrag und der geänderten Texte durch eine andere Sitzung am Stand ffbe872 (`pruefungen/eintrag-alter-punkt-4.md`): Lean ohne Befund, ein Zahlenfehler und kleine Ungenauigkeiten im Text, eingearbeitet.
-- [ ] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie, bisher keine, vorgesehen, sobald der Text fest ist.
-- [ ] Voller Lauf auf GitHub samt `lake comparator` mit zehn Sätzen.
-- [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
-- [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.
+- [x] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie: laut Justus Gemini 4 Helium (high) über Antigravity, 27.12.2026, am Commit 7f6d791 (`pruefungen/gegenlesen-antigravity-eintrag-alter-punkt-4.md`). Kein Fehler in den Sätzen. Die Umschreibung von „schwach“ in `EXPLAINER.md` und `KURZFASSUNG.md` verlangte weniger als Lean und ist berichtigt, mit Erlaubnis von Justus. Grenzen: kein Lean-Lauf, die älteren Beweise, auf denen die Sätze aufbauen, nur in Teilen.
+- [x] Voller Lauf auf GitHub samt `lake comparator` mit zehn Sätzen: am Pull Request 366 (Lauf 52036502912) und auf `main` am Commit 7f6d791 (Lauf 52049139776), beide Prüfungen grün.
+- [x] Suche in fremden Lean-Repos wiederholt, zuletzt am 27.12.2026 von 8:48 bis 8:49 Uhr (UTC), kein Treffer zu den zehn Sätzen (Angabe des Koordinators). Wird nicht am 27.12.2026 eingereicht, kurz vorher noch einmal.
+- [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge der Textänderung vom 27.12.2026.
 
 ## Suche nach fremden Beweisen, 26.12.2026, etwa 9:00 bis 9:15 Uhr (UTC)
 
