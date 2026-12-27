@@ -34,8 +34,8 @@ Die Vergangenheit ist zulässig, wenn sie messbar, nicht negativ und beschränkt
 
 Zwei Dinge ändern sich dabei zwangsläufig mit:
 
-- **Wer wie viele ansteckt.** Bei fester Schutzdauer steckt jeder genau eine Zeiteinheit lang gleich stark an. Im Vergleichsmodell endet der Schutz bei manchen schon vorher (bei r = 2,3 sind es 22 %). Sie stecken danach niemanden mehr an, also müssen die übrigen im Mittel stärker anstecken. Gleich ist nur der Mittelwert zu jeder Zeit seit der Ansteckung, und nur er kommt in den Gleichungen vor.
-- **Wie viele am Anfang empfänglich sind.** Dieselben früheren Ansteckungen schützen jetzt anders lange, im Beispiel sind am Anfang 56 % statt 40 % empfänglich (gerechnet). Die Ansteckungskraft am Anfang ist gleich. Ansteckungen vor der Zeit −r gibt es in der Vergangenheit nicht. Für die Welle wären sie ohne Wirkung, im Vergleichsmodell würden sie noch etwas schützen.
+- **Wer wie viele ansteckt.** Bei fester Schutzdauer steckt jeder genau eine Zeiteinheit lang gleich stark an. Im Vergleichsmodell endet der Schutz bei manchen schon vorher (im Beispiel bei 21 %, gerechnet). Sie stecken danach niemanden mehr an, also müssen die übrigen im Mittel stärker anstecken. Gleich ist nur der Mittelwert zu jeder Zeit seit der Ansteckung, und nur er kommt in den Gleichungen vor.
+- **Wie viele am Anfang empfänglich sind.** Dieselben früheren Ansteckungen schützen jetzt anders lange, im Beispiel sind am Anfang 57 % statt 41 % empfänglich (gerechnet, Start am Gipfel von S). Die Ansteckungskraft am Anfang ist gleich. Ansteckungen vor der Zeit −r gibt es in der Vergangenheit nicht. Für die Welle wären sie ohne Wirkung, im Vergleichsmodell würden sie noch etwas schützen.
 
 Dazu zwei Kontrollen:
 
