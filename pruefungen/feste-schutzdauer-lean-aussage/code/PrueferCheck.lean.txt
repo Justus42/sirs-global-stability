@@ -1,0 +1,206 @@
+import SIRS.FixedProtection.Statement
+import SIRS.InfectionAge.Main
+
+/-! Checks of `lean/SIRS/FixedProtection/Statement.lean`. None of them proves `WavesExist` or `WaveInNumbers`. -/
+
+open Set Filter Topology MeasureTheory SIRS SIRS.FixedProtection
+
+namespace FixedCheck
+
+theorem stillProtected_bounds {P : InfectionAge.Params} (hP : P.Valid) {a : ℝ} (ha : 0 ≤ a) :
+    Real.exp (-P.c * a) ≤ P.stillProtected a ∧ P.stillProtected a ≤ 1 := by
+  have hc := hP.c_pos
+  have hd := hP.d_pos
+  constructor
+  · exact le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => by positivity)
+  · have h1 : ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s)) ≤ ∫ s in 0..a, P.c * Real.exp (-P.c * s) := by
+      refine intervalIntegral.integral_mono_on ha (by apply Continuous.intervalIntegrable; fun_prop)
+        (by apply Continuous.intervalIntegrable; fun_prop) fun s hs => ?_
+      refine mul_le_of_le_one_right (by positivity) (Real.exp_le_one_iff.2 ?_)
+      have := mul_nonneg hd.le (sub_nonneg.2 hs.2)
+      linarith
+    have h2 : ∫ s in 0..a, P.c * Real.exp (-P.c * s) = 1 - Real.exp (-P.c * a) := by
+      have h3 : ∀ s ∈ uIcc 0 a, HasDerivAt (fun s => -Real.exp (-P.c * s)) (P.c * Real.exp (-P.c * s)) s := fun s _ => by
+        have := ((hasDerivAt_id' s).const_mul (-P.c)).exp.neg
+        exact this.congr_deriv (by ring)
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h3 (by apply Continuous.intervalIntegrable; fun_prop)]
+      simp; ring
+    unfold InfectionAge.Params.stillProtected
+    linarith
+
+/-- Two stages of mean `r / 2`, everybody of the wave model: the infectivity is admissible, `R0` and the mean time agree. -/
+theorem same_numbers {r R : ℝ} (hr : 1 < r) (hR : 1 < R) :
+    let P : InfectionAge.Params := ⟨2 / r, 2 / r, 0, oneUnit R⟩
+    P.Valid ∧ P.R0 = R ∧ P.duration = r ∧ (∫ a in Ioi 0, fixedTime r a) = r := by
+  intro P
+  have hr0 : 0 < r := one_pos.trans hr
+  have hc : 0 < 2 / r := by positivity
+  have box : ∀ {l b : ℝ}, 0 < l → (∫ a in Ioi 0, if a < l then b else 0) = l * b := fun {l b} hl => by
+    have h1 : (fun a : ℝ => if a < l then b else 0) = (Iio l).indicator fun _ => b := by ext a; simp [indicator]
+    rw [h1, setIntegral_indicator measurableSet_Iio, Ioi_inter_Iio, setIntegral_const]
+    simp [hl.le]
+  refine ⟨⟨hc, hc, le_rfl, ?_, fun a _ => ?_, R * Real.exp (2 / r), fun a ha => ?_⟩, ?_, ?_, ?_⟩
+  · exact Measurable.ite measurableSet_Iio measurable_const measurable_const
+  · show 0 ≤ oneUnit R a
+    unfold oneUnit; split_ifs <;> linarith
+  · have h0 : Real.exp (-(2 / r) * a) ≤ P.stillProtected a :=
+      le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => by
+        show 0 ≤ 2 / r * Real.exp (-(2 / r) * s) * Real.exp (-(2 / r) * (a - s))
+        positivity)
+    show oneUnit R a ≤ _
+    unfold oneUnit
+    split_ifs with h
+    · calc R = R * (Real.exp (2 / r) * Real.exp (-(2 / r))) := by rw [← Real.exp_add]; simp
+        _ ≤ R * (Real.exp (2 / r) * P.stillProtected a) := by
+          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (le_trans (Real.exp_le_exp.2 ?_) h0) (Real.exp_pos _).le) (by linarith)
+          nlinarith
+        _ = _ := by ring
+    · have := (Real.exp_pos (-(2 / r) * a)).le.trans h0
+      have h1 := (Real.exp_pos (2 / r)).le
+      positivity
+  · show ∫ a in Ioi 0, Real.exp (-0 * a) * oneUnit R a = R
+    simp only [neg_zero, zero_mul, Real.exp_zero, one_mul]
+    exact (box one_pos).trans (one_mul R)
+  · show (2 / r + 2 / r + 0) / ((2 / r + 0) * (2 / r + 0)) = r
+    field_simp; ring
+  · exact (box hr0).trans (mul_one r)
+
+/-- `OnlyTheDistributionMatters` follows from the two controls and the theorem on the ordinary SIRS model. -/
+theorem only_of_controls (hU : UniqueCourse) (hO : OrdinaryCase) (hQ : ∀ P : InfectionAge.Params, P.Valid → Measurable P.stillProtected) :
+    OnlyTheDistributionMatters := by
+  intro r hr R hR p q J₀ S F W P
+  obtain ⟨hP, h1, h2, h3⟩ := same_numbers hr hR
+  change P.Valid at hP
+  change P.R0 = R at h1
+  change P.duration = r at h2
+  have hr0 : 0 < r := one_pos.trans hr
+  obtain ⟨C, hC⟩ := W.past.bounded
+  have hsupp : ∀ (g : ℝ → ℝ), Measurable g → (∃ D, ∀ u ∈ Ioo (-r) 0, |g u| ≤ D) → IntegrableOn (fun u => g u * J₀ u) (Iio 0) := by
+    rintro g hg ⟨D, hD⟩
+    have h4 : IntegrableOn (fun u => g u * J₀ u) (Ioo (-r) 0) := by
+      refine Measure.integrableOn_of_bounded (M := D * C) (by simp) (hg.mul W.past.measurable).aestronglyMeasurable ?_
+      refine (ae_restrict_iff' measurableSet_Ioo).2 (Eventually.of_forall fun u hu => ?_)
+      rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (W.past.nonneg u hu.2)]
+      exact mul_le_mul (hD u hu) (hC u hu.2) (W.past.nonneg u hu.2) ((abs_nonneg _).trans (hD u hu))
+    refine h4.of_forall_sdiff_eq_zero measurableSet_Iio fun u hu => ?_
+    have : u ≤ -r := by
+      by_contra h
+      exact hu.2 ⟨not_le.1 h, hu.1⟩
+    rw [W.past_eq_zero u this, mul_zero]
+  have hfix : Measurable (fixedTime r) := Measurable.ite measurableSet_Iio measurable_const measurable_const
+  have hpast : IsPast P.stillProtected J₀ := by
+    refine ⟨W.past.measurable, W.past.nonneg, W.past.bounded, le_trans (setIntegral_mono_on ?_ ?_ measurableSet_Iio fun u hu => ?_)
+      W.past.protected_le_one⟩
+    · refine hsupp _ ((hQ P hP).comp measurable_neg) ⟨1, fun u hu => ?_⟩
+      have := stillProtected_bounds hP (neg_nonneg.2 hu.2.le)
+      rw [abs_of_nonneg ((Real.exp_pos _).le.trans this.1)]
+      exact this.2
+    · refine hsupp _ (hfix.comp measurable_neg) ⟨1, fun u _ => ?_⟩
+      show |if -u < r then (1 : ℝ) else 0| ≤ 1
+      split_ifs <;> simp
+    · by_cases h : u ≤ -r
+      · rw [W.past_eq_zero u h]; simp
+      · have : fixedTime r (-u) = 1 := by
+          unfold fixedTime; simp; linarith [not_le.1 h]
+        rw [this]
+        exact mul_le_mul_of_nonneg_right (stillProtected_bounds hP (neg_nonneg.2 (le_of_lt hu))).2 (W.past.nonneg u hu)
+  obtain ⟨hA, hcourse⟩ := hO P hP rfl J₀ hpast
+  obtain ⟨y, z, G, hG, -, -⟩ := InfectionAge.exactlyOneCourse P hP _ hA
+  have hmain := hcourse y z G hG
+  refine ⟨hP, h1, h2, h3, hpast, ⟨_, _, hmain⟩, fun S' F' h' => ?_⟩
+  -- the start contains infection, since the wave has positive force of infection at time 0
+  have hinf : (startOf P J₀).Infected := by
+    intro h0
+    have h5 : ∀ t : ℝ, (startOf P J₀).F₀ t = ∫ u in Iio 0, oneUnit R (t - u) * J₀ u := fun _ => rfl
+    have hF0 : 0 < (startOf P J₀).F₀ 0 := by
+      have h6 := W.F_pos 0 le_rfl
+      rw [W.course.F_eq 0 le_rfl, intervalIntegral.integral_same, add_zero] at h6
+      exact h6
+    -- `F₀` can drop at most by `R * C * t` in the time `t`
+    have h7 : ∀ t ∈ Ioo (0 : ℝ) 1, (startOf P J₀).F₀ 0 - R * C * t ≤ (startOf P J₀).F₀ t := by
+      intro t ht
+      have hm : Measurable (oneUnit R) := hP.lam_measurable
+      have hb : ∀ t, IntegrableOn (fun u => oneUnit R (t - u) * J₀ u) (Iio 0) := fun t =>
+        hsupp _ (hm.comp (measurable_const.sub measurable_id)) ⟨R, fun u _ => by
+          show |if t - u < 1 then R else 0| ≤ R
+          split_ifs
+          · exact (abs_of_pos (by linarith)).le
+          · simp; linarith⟩
+      rw [h5, h5, sub_le_iff_le_add, ← sub_le_iff_le_add', ← integral_sub (hb 0) (hb t)]
+      calc ∫ u in Iio 0, (oneUnit R (0 - u) * J₀ u - oneUnit R (t - u) * J₀ u)
+          ≤ ∫ u in Iio 0, (Ioc (-1) (t - 1)).indicator (fun _ => R * C) u := by
+            refine setIntegral_mono_on ((hb 0).sub (hb t)) ?_ measurableSet_Iio fun u hu => ?_
+            · exact ((integrable_indicator_iff measurableSet_Ioc).2 (integrableOn_const (by simp))).integrableOn
+            · have hu0 := W.past.nonneg u hu
+              have hu1 := hC u hu
+              have hRC : 0 ≤ R * C := mul_nonneg (by linarith) (hu0.trans hu1)
+              simp only [oneUnit, indicator, mem_Ioc]
+              split_ifs <;> first | nlinarith | (exfalso; grind)
+        _ ≤ R * C * t := by
+            rw [setIntegral_indicator measurableSet_Ioc, setIntegral_const, smul_eq_mul, mul_comm]
+            have hRC : 0 ≤ R * C := mul_nonneg (by linarith) ((W.past.nonneg (-1) (by norm_num)).trans (hC (-1) (by norm_num)))
+            refine mul_le_mul_of_nonneg_left ?_ hRC
+            calc volume.real (Iio 0 ∩ Ioc (-1) (t - 1)) ≤ volume.real (Ioc (-1) (t - 1)) :=
+                  measureReal_mono inter_subset_right (by simp)
+              _ = t := by rw [Real.volume_real_Ioc_of_le (by linarith [ht.1])]; ring
+    have hRC : 0 ≤ R * C := mul_nonneg (by linarith) ((W.past.nonneg (-1) (by norm_num)).trans (hC (-1) (by norm_num)))
+    set ε := min 1 ((startOf P J₀).F₀ 0 / (R * C + 1)) with hε
+    have hε0 : 0 < ε := lt_min one_pos (by positivity)
+    have h8 : ∀ᵐ t ∂volume.restrict (Ioo 0 ε), False := by
+      have h9 := ae_mono (Measure.restrict_mono (fun t (ht : t ∈ Ioo 0 ε) => (ht.1 : t ∈ Ioi (0:ℝ))) le_rfl) h0
+      filter_upwards [h9, ae_restrict_mem measurableSet_Ioo] with t ht hI
+      have h10 := h7 t ⟨hI.1, hI.2.trans_le (min_le_left _ _)⟩
+      have h11 : t * (R * C + 1) < (startOf P J₀).F₀ 0 := (lt_div_iff₀ (by linarith)).1 (hI.2.trans_le (min_le_right _ _))
+      rw [ht] at h10
+      nlinarith [hI.1]
+    rw [ae_iff] at h8
+    simp at h8
+    linarith
+  have hR0 : 1 < P.R0 := by rw [h1]; exact hR
+  obtain ⟨-, -, hS, hF⟩ := InfectionAge.settling P hP hR0 _ hA hinf y z G hG
+  rw [h1] at hS
+  have hFe : P.endemicF = (R - 1) / r := by unfold InfectionAge.Params.endemicF; rw [h1, h2]
+  rw [hFe] at hF
+  obtain ⟨e1, e2⟩ := hU P.stillProtected (oneUnit R) (hQ P hP) hP.lam_measurable
+    ⟨1, fun a ha => by
+      have := stillProtected_bounds hP ha
+      rw [abs_of_nonneg ((Real.exp_pos _).le.trans this.1)]; exact this.2⟩
+    ⟨R, fun a _ => by
+      show |if a < 1 then R else 0| ≤ R
+      split_ifs
+      · exact (abs_of_pos (by linarith)).le
+      · simp; linarith⟩ J₀ _ _ S' F' hmain h'
+  exact ⟨hS.congr' ((eventually_ge_atTop 0).mono fun t ht => (e1 ht).symm),
+    hF.congr' ((eventually_ge_atTop 0).mono fun t ht => (e2 ht).symm)⟩
+
+/-- A start of the SIRS theorem need not come from a past: infection from outside, nobody protected. -/
+theorem start_without_past {P : InfectionAge.Params} (_ : P.Valid) (A : InfectionAge.Start) (hy : A.y₀ = 0)
+    (J₀ : ℝ → ℝ) (hJ : IsPast P.stillProtected J₀) (hA : startOf P J₀ = A)
+    (hi : IntegrableOn (fun u => Real.exp (-P.c * -u) * J₀ u) (Iio 0)) : ∀ t, A.F₀ t = 0 := by
+  intro t
+  have h1 : ∫ u in Iio 0, Real.exp (-P.c * -u) * J₀ u = 0 := by
+    rw [← hA] at hy; exact hy
+  have h2 := (setIntegral_eq_zero_iff_of_nonneg_ae ((ae_restrict_iff' measurableSet_Iio).2 (Eventually.of_forall fun u hu =>
+    mul_nonneg (Real.exp_pos _).le (hJ.nonneg u hu))) hi).1 h1
+  rw [← hA]
+  show ∫ u in Iio 0, P.lam (t - u) * J₀ u = 0
+  refine integral_eq_zero_of_ae ?_
+  filter_upwards [h2] with u hu
+  have : J₀ u = 0 := (mul_eq_zero.1 hu).resolve_left (Real.exp_pos _).ne'
+  simp [this]
+
+/-- The wave is not constant, whatever `q` is: this is not hidden in `q`. -/
+theorem wave_not_constant {r R p q : ℝ} {J₀ S F : ℝ → ℝ} (W : IsWave r R p q J₀ S F) :
+    (∃ t₁ ≥ 0, ∃ t₂ ≥ 0, S t₁ ≠ S t₂) ∧ ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, F t₁ ≠ F t₂ := by
+  constructor
+  · by_contra! h
+    exact W.S_no_limit ⟨S 0, tendsto_const_nhds.congr' ((eventually_ge_atTop 0).mono fun t ht => h 0 le_rfl t ht)⟩
+  · by_contra! h
+    exact W.F_no_limit ⟨F 0, tendsto_const_nhds.congr' ((eventually_ge_atTop 0).mono fun t ht => h 0 le_rfl t ht)⟩
+
+end FixedCheck
+
+#print axioms FixedCheck.same_numbers
+#print axioms FixedCheck.only_of_controls
+#print axioms FixedCheck.start_without_past
+#print axioms FixedCheck.wave_not_constant
