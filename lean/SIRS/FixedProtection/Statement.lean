@@ -7,6 +7,8 @@ public import SIRS.InfectionAge.Statement
 /-!
 # SIRS with a fixed time of protection: permanent waves (statement)
 
+The proofs are in `Main.lean` and `Compare.lean`.
+
 One closed population of size 1, without births and deaths. The course of an infection is given by two functions of the
 time `a` since the infection:
 
@@ -26,9 +28,11 @@ of the ordinary SIRS model, two stages of random, exponential duration (`Ordinar
 `1 < R0` every course that contains infection tends to the equilibrium. Here the other choice is `Q = fixedTime r`:
 everybody is protected for exactly the time `r`.
 
-**Infectivity.** Everybody is infectious for exactly one unit of time, at the constant rate `R` (`oneUnit R`), so the unit of
-time is the duration of the infectious period, `R` is the basic reproduction number, and with `Q = fixedTime r` a person is
-immune for the time `r - 1` after the infectious period.
+**Infectivity.** The mean infectivity is `R` during the first unit of time after the infection and `0` afterwards (`oneUnit R`),
+so `R` is the basic reproduction number. With `Q = fixedTime r` and `1 < r` this is the model in which everybody is infectious
+for exactly one unit of time, at the constant rate `R`, and then immune for the time `r - 1`: the unit of time is the duration
+of the infectious period. With `Q = P.stillProtected` the protection of some ends before the time `1`. Nobody infects
+others beyond the own protection, so there the others have to infect more. Only the mean `lam a` enters the equations.
 
 **Statements.**
 
@@ -36,13 +40,17 @@ immune for the time `r - 1` after the infectious period.
   arbitrarily long protection.
 * `WaveInNumbers`: one of them has protection between 2.2 and 2.4 times as long as the infectious period and `R0` between
   3.2 and 3.6; the largest force of infection is at least 1.5 times the smallest one.
-* `OnlyTheDistributionMatters`: the same infectivity, the same past and the same mean time of protection as in any such wave,
-  but with the protection of the ordinary SIRS model: the course tends to the equilibrium.
+* `OnlyTheDistributionMatters`: the same mean infectivity at every time since the infection, the same number of infections at
+  every earlier time and the same mean time of protection as in any such wave, but with the protection of the ordinary SIRS
+  model: the course tends to the equilibrium. Who infects how many necessarily changes with the protection, and so does the
+  susceptible fraction at time `0`.
 * `UniqueCourse`: the past determines the course, so the wave is the only course with its past.
-* `OrdinaryCase`: for `Q = P.stillProtected` every course in the sense of `SIRS.InfectionAge` satisfies the equations above.
+* `OrdinaryCase`: for `Q = P.stillProtected` every course in the sense of `SIRS.InfectionAge` whose start comes from a past `J₀`
+  satisfies the equations above. `SIRS.InfectionAge` also admits starts that come from no past.
 
 It is not stated that waves are stable, that other pasts lead to waves, or for which `r` and `R` there are waves. That there
-are waves in models with a fixed time of protection has long been known.
+are waves in models with a fixed time of protection has long been known, and so has the elliptic function used in the proof,
+as a travelling wave of the Volterra lattice; see `literatur/2026-12-27_feste-schutzdauer-wellen.md`.
 -/
 
 open Set Filter Topology MeasureTheory
@@ -89,6 +97,9 @@ structure IsWave (r R p q : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
   period_pos : 0 < p
   S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
   F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  /-- The past belongs to the same wave: moved by whole periods to times from `0` on, the infections in it are those of the
+  course. Before `-r` there are none, see `past_eq_zero`. -/
+  past_fits : ∀ u ∈ Ioo (-r) 0, ∀ k : ℕ, 0 ≤ u + k * p → J₀ u = S (u + k * p) * F (u + k * p)
   S_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * S t₂ ≤ S t₁
   F_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * F t₂ ≤ F t₁
   /-- The course does not settle, neither at an equilibrium nor anywhere else. -/
@@ -98,7 +109,7 @@ structure IsWave (r R p q : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
 /-! ## The statements -/
 
 /-- **Permanent waves.** For every `n ≥ 1` and every `q` there are a time `r > 2 * n - 1` of protection, an `R > 1` and a wave with
-swing at least `q` that repeats itself exactly `n` times in the time `r + 1`. -/
+swing at least `q` that has the period `(r + 1) / n`. It is not stated that this is the smallest period. -/
 def WavesExist : Prop :=
   ∀ n : ℕ, 1 ≤ n → ∀ q : ℝ, ∃ r > 2 * (n : ℝ) - 1, ∃ R > 1, ∃ J₀ S F : ℝ → ℝ, IsWave r R ((r + 1) / n) q J₀ S F
 
@@ -106,9 +117,13 @@ def WavesExist : Prop :=
 def WaveInNumbers : Prop :=
   ∃ r ∈ Icc (2.2 : ℝ) 2.4, ∃ R ∈ Icc (3.2 : ℝ) 3.6, ∃ J₀ S F : ℝ → ℝ, IsWave r R (r + 1) 1.5 J₀ S F
 
-/-- **Only the distribution of the time of protection matters.** Take the infectivity and the past of any wave, and replace the
-fixed time `r` of protection by the protection of the ordinary SIRS model with the same mean `r`, two exponential stages
-of mean `r / 2`. Then the past is still admissible, there is a course, and it tends to the equilibrium with infection. -/
+/-- **Only the distribution of the time of protection matters.** Take the mean infectivity and the past of any wave, and replace
+the fixed time `r` of protection by the protection of the ordinary SIRS model with the same mean `r`, two exponential stages
+of mean `r / 2`. Then the past is still admissible, there is a course, and it tends to the equilibrium with infection.
+
+"The same past" means: the same number `J₀ u` of infections at every earlier time `u`, none before `-r`. These infections
+protect for other times now, so `S' 0` differs from `S 0`, while `F' 0 = F 0`. "The same infectivity" means: the same mean
+infectivity at every time since the infection. Who infects how many necessarily changes with the protection. -/
 def OnlyTheDistributionMatters : Prop :=
   ∀ r > 1, ∀ R > 1, ∀ p q : ℝ, ∀ J₀ S F : ℝ → ℝ, IsWave r R p q J₀ S F →
     let P : InfectionAge.Params := ⟨2 / r, 2 / r, 0, oneUnit R⟩
