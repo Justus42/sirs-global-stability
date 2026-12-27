@@ -81,6 +81,8 @@ structure IsWave (Q lam : ℝ → ℝ) (p : ℝ) (J₀ S F : ℝ → ℝ) : Prop
   course : FixedProtection.IsCourse Q lam J₀ S F
   period_pos : 0 < p
   past_periodic : ∀ u < 0, J₀ (u - p) = J₀ u
+  /-- The number of infections per unit of time in the last period before time `0` is the one of the wave. -/
+  past_fits : ∀ u ∈ Ico (-p) 0, J₀ u = S (u + p) * F (u + p)
   S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
   F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
   S_pos : ∀ t, 0 ≤ t → 0 < S t
