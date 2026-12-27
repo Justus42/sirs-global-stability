@@ -100,6 +100,41 @@ Die Achse aus Abschnitt 1 als Streifen von 0 bis 100 %, mit den Marken 48 % und 
 
 - [ ] Lean-Beweise zu Teil 2, 3 und 4, je von einer anderen Sitzung geprüft, die Aussagen vorher gelesen.
 - [ ] Pull Requests 383 und 387 auf `main`.
-- [ ] **Literatur zu Teil 3 und 4 als eigener Auftrag.** Bisher nur in der Erkundung genannt: Gonçalves, Abramson und Gomes 2011 (Gammaverteilung, kleine Störungen, gerechnet) und Nevermann und Gros 2024 (numerisch). Eine Suche zur Schwankung der Schutzdauer hat der Sicherheitsfilter gestoppt, sie wird nicht umformuliert und bleibt als Lücke genannt. Zur Sättigung mit beliebigem Ansteckungsverlauf ist bisher nicht eigens gesucht worden, mehrere der genannten Arbeiten haben allgemeinere Ansteckungsgesetze als hier.
+- [x] Literatursuche zu Teil 3 und 4 (Pull Request 389), eingearbeitet in Abschnitt 10.
+- [ ] Gegenlese von 389 fertig und auf `main`, Änderungen in Abschnitt 10 nachgezogen.
 - [ ] Neuheit wird auch für Teil 3 und 4 nirgends behauptet.
 - [ ] Titel und Abstract erst danach an Justus.
+
+## 10. Frühere Arbeiten zu Teil 3 und 4
+
+Grundlage: `literatur/2026-12-27_schwankung-saettigung-neuheit.md` (Pull Request 389, **wird noch gegengelesen**), vor allem Abschnitt 5. „Gelesen“ heißt: die einschlägigen Teile.
+
+| Zu | Arbeit | Was sie schon hat | Gelesen |
+|---|---|---|---|
+| 3 | **Lin und Hu**, arXiv 1809.07460 | Bedingung (b) als Bedingung an Verteilungen. Gammaverteilungen mit Form bis 2 erfüllen sie | ja |
+| 3 | **Gonçalves, Abramson, Gomes 2011**, arXiv 0912.1250 | nächste Arbeit: SIRS, Ansteckungs- und Schutzdauer gammaverteilt, Ansteckungskraft konstant, linearisiert und numerisch. Bei Schutzform 1 keine Wellen, bei jeder Form darüber möglich. Je breiter eine Verteilung, desto enger muss die andere sein | ja |
+| 3 | Hethcote, Stech, van den Driessche 1981 | feste Schutzdauer kann periodische Lösungen erzeugen, exponentielle nicht | nein |
+| 3 | Diekmann, Montijn 1982 | derselbe Weg zu Wellen (Verzweigung) bei fester Schutzdauer und beliebigem Ansteckungsverlauf | Vorabdruck |
+| 3 | Anderson 1993, 10.1007/BF01063737 | Stabilität nach der relativen Varianz einer Verzögerung. Ob die Schranke von 48 % darin steckt, ist offen | nein |
+| 3 | Ehm, Gneiting, Richards 2004, 10.1090/S0002-9947-04-03502-0 | verwandtes Extremalproblem | nein |
+| 4 | **Enatsu, Nakata, Muroya 2012**, 10.1016/j.nonrwa.2012.01.007 | nächste Arbeit: praktisch dieselbe Klasse von Sättigungen, Schutzverlust, Einpendeln **unter einer Bedingung an die Raten**. Eine Bevölkerung, Geburten und Todesfälle | ja |
+| 4 | Dieselben 2012, 10.1016/S0252-9602(12)60066-6 | dasselbe bei kleiner Rate des Schutzverlusts, mit Zusatzbedingung | ja, Autorenfassung |
+| 4 | Bentout, Touaoula, arXiv 1708.05726 | Infektionsalter und Sättigung der gesamten Ansteckungskraft, aber bleibender Schutz | ja |
+| 4 | Peng, Yang 2020; Muroya, Kuniya, Enatsu 2015; Huo, Yang, Xiang 2019 | **können Teile von Teil 4 enthalten** | nur Abstract oder Referat |
+
+**Folgen für den Text:**
+- Bei Teil 3 steht Lin und Hu direkt neben der Grenze bei Form 2, nicht erst in der Literaturliste: Dass (b) bis Form 2 gilt, wird hier nicht zuerst gezeigt.
+- Im Abschnitt zu Teil 3 steht vorn, dass eng verteilte Schutzdauern als Ursache von Wellen seit 1981 untersucht werden und Gonçalves, Abramson und Gomes die Grenze für konstante Ansteckungskraft gerechnet haben.
+- Zwei verschiedene Grenzen auseinanderhalten: Gonçalves u. a. finden Form 1 für den **Schutz nach der ansteckenden Zeit**. Unsere Form 2 gilt für die **ganze Zeit ab der Ansteckung**. Das widerspricht sich nicht: Bei exponentieller ansteckender Zeit liegt auch hier die Grenze für den Schutz danach bei Form 1 (Folgerung 4).
+- Teil 4 unterscheidet sich von Enatsu, Nakata und Muroya im Modell: Dort wirkt die Sättigung unter dem Integral, hier auf die gesamte Ansteckungskraft. Deshalb nicht schreiben, unser Satz enthalte ihren oder hebe ihre Bedingung auf.
+
+**Nicht schreiben:**
+- dass die Ungleichung, die Grenze bei Form 2 oder der Satz zur Vorsicht neu seien,
+- dass enge Schutzdauern als Ursache von Dauerwellen hier entdeckt würden,
+- dass Teil 4 eine offene Frage aus der Literatur beantworte.
+
+**Englischer Baustein** (nach Abschnitt 5 des Berichts, vor Gebrauch gegenlesen lassen):
+
+> Nonnegativity of the sine transform is a known condition in probability theory and is known to hold for gamma distributions with shape at most 2 (Lin and Hu). Sustained oscillations for narrowly distributed immune periods have been studied since Hethcote, Stech and van den Driessche (1981); see also Gonçalves, Abramson and Gomes (2011). For saturated incidence with waning immunity, global stability under conditions on the rates was proved by Enatsu, Nakata and Muroya (2012). Our literature search was limited, and several related papers were available to us only as abstracts.
+
+**Lücken der Suche**, im Eintrag zu nennen: Anderson 1991 bis 1993 ungelesen, die drei Arbeiten zu Teil 4 nur als Abstract oder Referat bekannt, die Suche zur Schwankung der Immunitätsdauer vom Sicherheitsfilter gestoppt, keine vollständige Suche nach zitierenden Arbeiten.
