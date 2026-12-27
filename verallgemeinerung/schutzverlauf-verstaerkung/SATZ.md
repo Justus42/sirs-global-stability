@@ -1,6 +1,6 @@
 # Verstärkungen des SIRS-Satzes: Herleitungen
 
-27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise aus einer Erkundung, kein Lean, von keinem Mathematiker gelesen. Abschnitte 1 bis 3 hat am Stand `40e3ba3` eine andere Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-383.md`). Ihre Befunde sind danach eingearbeitet. Die Abschnitte 4 bis 6 hat niemand gelesen. Neuheit nicht behauptet. Rechnungen in Gleitkomma sind Hinweise, keine Belege. Rangliste und Einordnung: `BERICHT.md`.
+27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise aus einer Erkundung, kein Lean, von keinem Mathematiker gelesen. Abschnitte 1 bis 3 hat am Stand `40e3ba3` eine andere Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-383.md`). Ihre Befunde sind danach eingearbeitet. Den Übertragungsschritt in Satz 7 hat sie beigetragen, eine dritte Sitzung hat ihn gelesen (`../../pruefungen/pr-386.md`). Die Abschnitte 4 bis 6 hat niemand gelesen. Neuheit nicht behauptet. Rechnungen in Gleitkomma sind Hinweise, keine Belege. Rangliste und Einordnung: `BERICHT.md`.
 [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`, [U] = `../schutzverlauf-ungleichung/SATZ.md`.
 
 Modell wie in [Q] 1: ζ ist die Zeit von der Ansteckung bis zur Rückkehr der vollen Empfänglichkeit (die ansteckende Zeit zählt mit), P(t) = P(ζ > t), T = E ζ, S = 1 − P∗J, J = S·F, F = λ̄∗J, R0 = ∫λ̄, zulässig ist λ̄ ≤ c·P. Bedingung **(b)**: Re P̂(iω) = E sin(ωζ)/ω ≥ 0 für alle ω > 0.
@@ -54,14 +54,62 @@ und die Linearisierung hat auf der n-ten Schwingung e^{inωt} den Faktor Λ_n = 
 
 ## 3. Vorsicht oder Sättigung: J = S·g(F)
 
-**Voraussetzungen.** Jedes g_i ist stetig mit g_i(0) = 0, steigt oder bleibt gleich, g_i(x)/x fällt oder bleibt gleich, und 0 < g_i'(0) < ∞. R0 ist der Spektralradius der Matrix (g_i'(0)∫λ̄_ij), bei einer Bevölkerung also g'(0)·∫λ̄. Es sei **R0 > 1** und das Netz **irreduzibel**. **Start** wie in [Q] 4: S_i(0) > 0 überall, F(0) ≠ 0, F bei 0 rechtsstetig, die Anfangsterme sind beschränkt und klingen ab. g_i ist im Gleichgewichtswert F_i* differenzierbar. F* hängt von λ̄ ab: Soll der Satz für jedes λ̄ gelten, muss g_i auf ganz (0, ∞) differenzierbar sein. Bei g(x) = min(x, c) ist der Fall F* = c ausgenommen. Lemma 6 braucht nur die beiden Monotonien. Nicht erfasst ist g(x) = x^p mit p < 1 (g'(0) = ∞).
+**Voraussetzungen**, für jede Stadt i:
 
-**Lemma 6.** Für Q(X) = ln⟨X⟩ − ⟨ln X⟩ gilt Q(g(F)) ≤ Q(F).
+1. **Schutz:** P_i fällt oder bleibt gleich, 0 < T_i < ∞, und P_i erfüllt Bedingung (C) aus [C] oder die Voraussetzung von [Q] Satz 1. Jede Stadt darf ihr eigenes P_i haben.
+2. **Ansteckungskraft:** λ̄_ij ≥ 0 zulässig, integrierbar und von beschränkter Variation, die Matrix (∫λ̄_ij) ist irreduzibel (bei einer Stadt: ∫λ̄ > 0).
+3. **g_i:** stetig, g_i(0) = 0, g_i fällt nie, g_i(x)/x steigt nie, und **0 < g_i'(0) < ∞**.
+4. **R0 > 1**, R0 ist der Spektralradius von (g_i'(0)∫λ̄_ij), bei einer Stadt also g'(0)·∫λ̄.
+5. **g_i ist an der Stelle F_i\* des Gleichgewichts differenzierbar.** F* hängt von λ̄ ab. „Bei jedem λ̄“ gilt der Satz also nur, wenn g_i auf ganz (0, ∞) differenzierbar ist. Bei g(x) = min(x, c) ist der Fall F* = c ausgenommen.
+6. **Start** wie in [Q] 4: S_i(0) > 0 überall, F(0) ≠ 0 und F bei 0 rechtsstetig (oder schwächer: F nicht fast überall null), die Anfangsterme sind beschränkt und klingen ab.
+
+Nicht erfasst ist zum Beispiel g(x) = x^p mit p < 1, denn dort ist g'(0) = ∞. Ob der Satz ohne 5 oder mit g'(0) = ∞ auch gilt, ist offen.
+
+**Lemma 6.** Für Q(X) = ln⟨X⟩ − ⟨ln X⟩ gilt Q(g(F)) ≤ Q(F). (Gebraucht wird nur: g > 0 auf (0, ∞), g fällt nie, g(x)/x steigt nie.)
 *Beweis.* h(x) = ln g(e^x) fällt nie und x − h(x) fällt nie. Sei x = ln F, Y = h(x) − ⟨h(x)⟩, V = (x − ⟨x⟩) − Y. Y und V sind beide nicht fallende Funktionen von x, ⟨V⟩ = 0. Also ⟨e^{Y+V}⟩ ≥ ⟨e^Y⟩ + ⟨e^Y V⟩ ≥ ⟨e^Y⟩ (Tschebyscheff). Links steht e^{Q(F)}, rechts e^{Q(g(F))}. ∎
 
-**Satz 7 (Beweis bis auf die Übertragung der Vorarbeiten).** Erfüllt P Bedingung (C) aus [C] oder die Bedingung von [Q] Satz 1, dann gibt es unter den genannten Voraussetzungen genau ein Gleichgewicht mit Infektion, und jeder solche Verlauf läuft dorthin, bei jedem zulässigen λ̄_ij. (Im Netz erfüllt jedes P_i eine der beiden Bedingungen.)
-*Beweis.* Die Ungleichung (∗) ⟨J/S⟩e^{⟨ln S⟩} ≥ ⟨J⟩ hängt nur an S = 1 − P∗J, sagt jetzt also Q(J_i) ≤ Q(g_i(F_i)). Mit Lemma 6 ist Q(J_i) ≤ Q(F_i), und Q(F_i) ≤ max_j Q(J_j) steht in [Q] 5. Gleichheit gibt S konstant wie dort. Konstante Lösungen erfüllen J_i = g_i(x_i)/(1 + T_i g_i(x_i)) mit x = ∫λ̄·J. Die rechte Seite ist monoton und streng subhomogen, also gibt es genau eine positive. Lokal stabil: In der Linearisierung bekommt ℓ̂ den Faktor e_i = F_i*g_i'(F_i*)/g_i(F_i*) ∈ [0,1], und |e_iℓ̂| ≤ 1 genügt dem alten Argument. ∎
-***Offen:*** dauerhafte Infektion und Kompaktheit ([Q] 4) mit g, und der letzte Schritt, in dem neben σφ ein Rest o(|φ|) bleibt, weil g in F* nur differenzierbar ist. Der Prüfer hat beides in `../../pruefungen/pr-383.md`, Abschnitt 3, ausgeführt. Das hat noch keine dritte Sitzung gelesen, bis dahin gilt Satz 7 hier als unvollständig. Für konstante Raten steht das Entsprechende in `../saettigung/SATZ.md`. Fällt g ab einer Stelle, trägt der Beweis nicht. Steigt g(x)/x, kann es mehrere Gleichgewichte geben.
+**Satz 7.** Unter 1 bis 6 gibt es genau ein Gleichgewicht mit Infektion, und jeder solche Verlauf läuft dorthin.
+
+*Herkunft des Beweises.* Die Schritte „Mittelwerte“ und „Eindeutigkeit“ sind von mir. Die Übertragung der Vorarbeiten („Dauerhafte Infektion“ und „Letzter Schritt“) stammt vom Prüfer dieses Textes (`../../pruefungen/pr-383.md`, Abschnitt 3) und ist hier übernommen. Eine dritte Sitzung hat sie gelesen (`../../pruefungen/pr-386.md`). Ihre drei Hinweise (Wahl von L₀, ρ und κ) sind eingearbeitet.
+
+**Zwei Eigenschaften von g.** Sei G = max(1, max_i g_i'(0)). Weil g(x)/x nie steigt, ist g(x) ≤ g'(0)x, und für 0 < x < y ist 0 ≤ g(y) − g(x) ≤ (g(x)/x)(y − x) ≤ g'(0)(y − x). Also hat g die Lipschitz-Konstante g'(0) ≤ G. Wegen g'(0) > 0 und weil g nie fällt, ist g > 0 auf (0, ∞).
+
+**Dauerhafte Infektion** (wie [Q] 4, mit g).
+- *Beschränkt, kompakt.* Aus P_j∗J_j ≤ 1 folgt eine Schranke für ∫J_j über kurze Zeitstücke, also F ≤ C, und wegen S ≤ 1 auch J ≤ GC. S ist bis auf Anfangsterme Lipschitz-stetig, F gleichgradig stetig, also auch J = S·g(F). Grenzverläufe erfüllen wieder die Gleichungen.
+- *(i) S > 0 auf Ω.* S' = ρ_0 − S·g(F) ≥ −GC·S mit dem Zufluss ρ_0 ≥ 0 in die Empfänglichen. Wäre S(t) = 0, dann S = 0 und J = 0 auf (−∞, t], also S(t) = 1. Widerspruch.
+- *(ii) Aus F_i(t) = 0 für ein t folgt F = 0 überall.* J_j = 0 auf dem Zeitstück davor gibt mit S_j > 0 dort g_j(F_j) = 0, also F_j = 0. Das geht wie in [Q] längs der Wege und Kreise bis zu einer Halbachse (−∞, −m). Danach ist 0 ≤ F_i ≤ G·Σ_j λ̄_ij∗F_j ohne Anfangsterm, also F = 0 (Gronwall).
+- *(iii) Wachstum.* Die Matrizen (g_i'(0)∫λ̄_ij) und (∫λ̄_ij·g_j'(0)) haben denselben Spektralradius R0 > 1. Wähle also ε, A, s > 0 so, dass ((1−ε)²g_j'(0)∫_0^A λ̄_ij e^{−sa}da) irreduzibel ist und Spektralradius 1 hat, mit linkem Eigenvektor c > 0. Wähle δ_g > 0 mit g_j(x) ≥ (1−ε)g_j'(0)x für alle j und x ≤ δ_g. Mit w_ij(u) = (1−ε)²g_j'(0)∫_u^A λ̄_ij(a)e^{−s(a−u)}da und E = Σ_i c_iΣ_j∫_0^A F_j(t−u)w_ij(u)du ist wegen Σ_i c_iw_ij(0) = c_j
+
+```
+E' = Σ_i c_i ( F_i − (1−ε)²Σ_j g_j'(0)∫_0^A λ̄_ij(u)F_j(t−u)du ) + sE ≥ sE ,   sobald alle S_j ≥ 1−ε und alle F_j ≤ δ_g auf [t−A, t] ,
+```
+
+  denn dort ist J_j ≥ (1−ε)·(1−ε)g_j'(0)F_j. *Wahl von L₀ und δ0:* C ist hier die Schranke für F, für J ist sie GC. Sei deshalb L₀ so groß, dass **GC·∫_{L₀}^∞P_j ≤ ε/3** für alle j ist, und δ0 = min(δ_g, ε/(3G·max_j T_j)). Ist M = max_i F_i ≤ δ0 auf [t−L₀−A, t] und sind die Anfangsterme S_{0,j} ≤ ε/3 auf [t−A, t], dann ist dort 1 − S_j ≤ ε/3 + G·δ0·T_j + ε/3 ≤ ε.
+- *(iv) lim inf F_i > 0 in jeder Stadt.* Es ist S_i(t) ≥ S_i(0)e^{−GCt} > 0, und J > 0, wo F > 0 ist. Alles Weitere in [Q] 4 (iv) benutzt nur (i) bis (iii) und die gleichgradige Stetigkeit von F.
+
+Auf Ω sind also F, S und J = S·g(F) nach unten durch positive Konstanten beschränkt.
+
+**Mittelwerte.** Die Beweise von (∗) in [Q] 5 und [C] 4 benutzen nur S = 1 − P∗J und dass J und S beschränkt und nach unten positiv sind. In [C] 4 ist dabei **ρ = ⟨J⟩/⟨J/S⟩** zu lesen, hier also ⟨J⟩/⟨g(F)⟩ und nicht ⟨J⟩/⟨F⟩. (∗) sagt ⟨J/S⟩e^{⟨ln S⟩} ≥ ⟨J⟩, mit J/S = g(F) also Q(J_i) ≤ Q(g_i(F_i)). Zusammen mit Lemma 6 und dem Schritt für F = λ̄∗J in [Q] 5:
+
+```
+Q(J_i) ≤ Q(g_i(F_i)) ≤ Q(F_i) ≤ max_j Q(J_j) .
+```
+
+In der Stadt mit dem Maximum steht überall Gleichheit, dort sind S_i und J_i konstant, das Maximum ist 0, also sind alle J_j konstant. Jedes invariante Maß sitzt auf konstanten Lösungen.
+
+**Eindeutigkeit.** Konstante Lösungen erfüllen J_i = g_i(x_i)/(1 + T_i g_i(x_i)) mit x_i = Σ_j J_j∫λ̄_ij. Die rechte Seite ist monoton und streng subhomogen, das Netz irreduzibel, also gibt es höchstens eine positive. Das invariante Maß liefert eine.
+
+**Letzter Schritt** (in der Nähe bleiben, wie [Q] 5). Sei y = J − J*, σ = S − S*, φ = F − F* ab einer Zeit t_n, zu der der Verlauf nahe am Gleichgewicht ist, mit η_n → 0 wie dort. Dann ist
+
+```
+y_i = S_i*g_i'(F_i*)φ_i + g_i(F_i*)σ_i + Rest_i ,     Rest_i = S_i*( g_i(F_i) − g_i(F_i*) − g_i'(F_i*)φ_i ) + σ_i( g_i(F_i) − g_i(F_i*) ) .
+```
+
+*Paley-Wiener.* Der Faltungskern liegt in L¹. Zu zeigen ist, dass für Re z ≥ 0 aus (1 + g_i(F_i*)P̂_i(z))ĵ_i = S_i*g_i'(F_i*)Σ_j λ̄̂_ij(z)ĵ_j nur ĵ = 0 folgt. In der Stadt mit größtem |ĵ_i|/J_i* ist die rechte Seite höchstens e_i|ĵ_i| mit e_i = F_i*g_i'(F_i*)/g_i(F_i*) ∈ [0,1]. Links ist |1 + g_i(F_i*)P̂_i(z)| > 1, weil g_i(F_i*) > 0, Re P̂_i ≥ 0 und P̂_i ≠ 0 ist ([Q] 6, beides folgt aus Voraussetzung 1). Also ĵ = 0.
+*Klein bleibt klein.* Weil g_i in F_i* differenzierbar ist, gilt |Rest_i| ≤ κ(r)·r mit r = max(|φ|, |σ|) und κ(r) → 0 für r → 0. **κ sei nicht fallend gewählt** (sonst nimm sup_{r' ≤ r} κ(r')). Mit C0, C1, C2 wie in [Q] wähle δ > 0 mit 8C0C1κ(3C1δ) ≤ 1, danach n mit η_n ≤ δ und 4C0C2η_n ≤ δ. Gilt |y| ≤ δ auf [0, τ), dann ist auf [0, τ+θ] für kleines θ r ≤ 3C1δ, also |y| ≤ C0(C2η_n + κ(3C1δ)·3C1δ) ≤ δ/4 + 3δ/8 < δ. Also |y| ≤ δ und r ≤ 3C1δ für alle Zeiten.
+*Konvergenz.* Sei ℓ = lim sup |y|. Es ist lim sup r ≤ C1ℓ und immer κ(r) ≤ κ(3C1δ), also ℓ ≤ C0C1κ(3C1δ)ℓ ≤ ℓ/8. Also ℓ = 0. ∎
+
+*Grenzen.* Für konstante Raten steht das Entsprechende in `../saettigung/SATZ.md`. Fällt g ab einer Stelle, trägt der Beweis nicht. Steigt g(x)/x, kann es mehrere Gleichgewichte geben.
 
 ## 4. Offen: verschieden lange geschützte Menschen und Krankheitstote
 

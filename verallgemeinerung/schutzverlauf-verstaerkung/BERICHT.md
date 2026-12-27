@@ -26,7 +26,7 @@ Ausgangspunkt: Bei gewöhnlicher SIRS-Immunität pendelt sich jede Infektion mit
 ## Empfehlung 3: Menschen werden bei hohen Fallzahlen vorsichtiger
 
 **Aussage (Satz 7).** Das Einpendeln bleibt, wenn der Ansteckungsdruck bei vielen Infizierten weniger als proportional steigt, solange er insgesamt nicht sinkt.
-- **Stand:** kurzer Handbeweis, ein Übertragungsschritt ist offen: Der Prüfer hat ihn ausgeführt, eine dritte Sitzung muss das noch lesen. Für konstante Raten schon in `../saettigung`.
+- **Stand:** Handbeweis vollständig aufgeschrieben. Der Übertragungsschritt stammt vom Prüfer, eine dritte Sitzung hat ihn gelesen (`../../pruefungen/pr-386.md`). „Jeder Ansteckungsverlauf“ verlangt, dass g überall differenzierbar ist. Für konstante Raten schon in `../saettigung`.
 - **Lean:** eher klein, baut auf dem vorhandenen Beweis auf.
 - **Für Ärzte:** Freiwillige Vorsicht dieser Art erzeugt im Modell keine Wellen. Wer Wellen mit Verhalten erklärt, braucht Verzögerung oder Überreaktion.
 
