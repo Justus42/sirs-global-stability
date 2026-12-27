@@ -1,0 +1,22 @@
+planted-sorry: Core ok; Convergence ok; Main ok; Controls ok; Plain ok;
+   'SIRS.InfectionNetwork.settling' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+   'PrueferNetz.settles' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wrong-limit: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:161:10: error: Application type mismatch: The argument
+infection-transposed: Statement ok; Existence FAILS: Existence.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pat
+unchanged: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main ok; Controls ok; Plain ok;
+   'SIRS.InfectionNetwork.settling' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'PrueferNetz.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+force-always-positive: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:29:30: error: Application type mismatch: The argument
+rates-of-the-infected-city: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main ok; Controls FAILS: Controls.lean:152:12: error: Application type mismatch: The argument
+settling-without-irreducible: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:147:58: error: Application type mismatch: The argument
+negative-matrices: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main ok; Controls FAILS: nonzeroness
+zero-state-is-endemic: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:77:59: error: Function expected at
+second-stage-lost: Statement ok; Existence FAILS: Existence.lean:67:13: error: Type mismatch
+R0-at-least-1: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:126:76: error: Type mismatch
+endemic-without-deaths: Statement ok; Existence ok; Spread ok; Core ok; Convergence FAILS: Convergence.lean:85:46: error: Type mismatch
+settling-without-infection: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main FAILS: Main.lean:150:27: error: Application type mismatch: The argument
+one-city-other-R0: Statement ok; Existence ok; Spread ok; Core ok; Convergence ok; Main ok; Controls FAILS: Controls.lean:27:2: error: unsolved goals
+storage-half: Core FAILS: Core.lean:89:2: error: linarith failed to find a contradiction
+infection-ignores-m: Statement ok; Existence FAILS: Existence.lean:54:35: error: Application type mismatch: The argument
+course-without-first-stage-deaths: Statement ok; Existence FAILS: Existence.lean:66:92: error: Type mismatch
+weights-transposed: Core FAILS: Core.lean:347:44: error: unsolved goals
