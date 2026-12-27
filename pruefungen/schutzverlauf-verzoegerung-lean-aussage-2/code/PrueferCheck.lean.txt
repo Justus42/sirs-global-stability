@@ -1,0 +1,144 @@
+module
+
+public import SIRS.InfectionDelay.AnySize
+
+/-! Checks of `SIRS/InfectionDelay/AnySize.lean`. They do not prove `ExactlyOneCourseAnySize` or `StableAnySize`, they compare
+these statements with the paper and with `Statement.lean`. -/
+
+@[expose] public section
+
+open Set Filter Topology SIRS.InfectionDelay
+
+namespace AnySizeCheck
+
+/-! ## The starts of the paper -/
+
+/-- (1.2) in the paper: `I` continuous and not negative on `[-h, 0]`, and `S`, `I`, `R` positive at time `0`. -/
+structure PaperStart (P : Params) (A : Start) : Prop where
+  I_continuous : ContinuousOn A.I₀ (Icc (-P.h) 0)
+  I_nonneg : ∀ θ ∈ Icc (-P.h) 0, 0 ≤ A.I₀ θ
+  S_pos : 0 < A.S₀
+  I_pos : 0 < A.I₀ 0
+  R_pos : 0 < A.R₀
+
+theorem PaperStart.ok {P : Params} (hP : P.Valid) {A : Start} (h : PaperStart P A) : A.Admissible P ∧ A.Infected P :=
+  ⟨⟨h.S_pos.le, h.I_continuous, h.I_nonneg, h.R_pos.le⟩, 0, ⟨by linarith [hP.h_pos], le_rfl⟩, h.I_pos⟩
+
+/-- Version 1 is version 2 with a condition on the size. -/
+theorem valid_iff (P : Params) (A : Start) : A.Valid P ↔ A.Admissible P ∧ A.S₀ + A.I₀ 0 + A.R₀ = P.B / P.μ :=
+  ⟨fun h => ⟨⟨h.S_nonneg, h.I_continuous, h.I_nonneg, h.R_nonneg⟩, h.size⟩,
+    fun h => ⟨h.1.S_nonneg, h.1.I_continuous, h.1.I_nonneg, h.1.R_nonneg, h.2⟩⟩
+
+/-! ## The usual definition -/
+
+/-- **Stability as in textbooks on equations with delay.** The state at time `t` is the piece of the course on `[t - h, t]`, the
+distance is the supremum norm of the paper: `d` bounds the distance of the state to the equilibrium. -/
+def StateNear (P : Params) (S₁ I₁ R₁ : ℝ) (S I R : ℝ → ℝ) (t d : ℝ) : Prop :=
+  |S t - S₁| ≤ d ∧ (∀ θ ∈ Icc (-P.h) 0, |I (t + θ) - I₁| ≤ d) ∧ |R t - R₁| ≤ d
+
+/-- Stable: for every `η` there is `ζ` such that a course that is within `ζ` at time `0` is within `η` at all times. Only for
+starts of the paper. Attracting: the distance tends to `0`. -/
+structure Usual (P : Params) (S₁ I₁ R₁ : ℝ) : Prop where
+  stable : ∀ η > 0, ∃ ζ > 0, ∀ A : Start, PaperStart P A → ∀ S I R : ℝ → ℝ, IsCourse P A S I R →
+    StateNear P S₁ I₁ R₁ S I R 0 ζ → ∀ t, 0 ≤ t → StateNear P S₁ I₁ R₁ S I R t η
+  attracting : ∀ A : Start, PaperStart P A → ∀ S I R : ℝ → ℝ, IsCourse P A S I R →
+    ∀ η > 0, ∃ T, ∀ t, T ≤ t → StateNear P S₁ I₁ R₁ S I R t η
+
+/-- `GloballyAsymptoticallyStable` gives the usual notion. -/
+theorem usual_of {P : Params} (hP : P.Valid) {S₁ I₁ R₁ : ℝ} (h : GloballyAsymptoticallyStable P S₁ I₁ R₁) :
+    Usual P S₁ I₁ R₁ := by
+  constructor
+  · intro η hη
+    obtain ⟨ζ, hζ, H⟩ := h.stays_near η hη
+    refine ⟨min (ζ / 2) η, lt_min (half_pos hζ) hη, fun A hA S I R hC hN t ht => ?_⟩
+    obtain ⟨n1, n2, n3⟩ := hN
+    have hlt : min (ζ / 2) η < ζ := (min_le_left _ _).trans_lt (half_lt_self hζ)
+    simp only [zero_add] at n2
+    have key := H A (hA.ok hP).1 (by rw [← hC.S_start]; exact n1.trans_lt hlt)
+      (fun θ hθ => by rw [← hC.I_start θ hθ]; exact (n2 θ hθ).trans_lt hlt) (by rw [← hC.R_start]; exact n3.trans_lt hlt)
+      S I R hC
+    refine ⟨(key t ht).1.le, fun θ hθ => ?_, (key t ht).2.2.le⟩
+    rcases le_or_gt 0 (t + θ) with h0 | h0
+    · exact (key _ h0).2.1.le
+    · exact (n2 _ ⟨by linarith [hθ.1], h0.le⟩).trans (min_le_right _ _)
+  · intro A hA S I R hC η hη
+    obtain ⟨a, b, c⟩ := h.tends A (hA.ok hP).1 (hA.ok hP).2 S I R hC
+    have near : ∀ {f : ℝ → ℝ} {l : ℝ}, Tendsto f atTop (𝓝 l) → ∃ T, ∀ t, T ≤ t → |f t - l| ≤ η := fun hf => by
+      obtain ⟨T, hT⟩ := eventually_atTop.1 (Metric.tendsto_nhds.1 hf η hη)
+      exact ⟨T, fun t ht => by have := hT t ht; rw [Real.dist_eq] at this; exact this.le⟩
+    obtain ⟨T₁, h1⟩ := near a
+    obtain ⟨T₂, h2⟩ := near b
+    obtain ⟨T₃, h3⟩ := near c
+    refine ⟨max T₁ (max (T₂ + P.h) T₃), fun t ht => ?_⟩
+    obtain ⟨t1, t2, t3⟩ : T₁ ≤ t ∧ T₂ + P.h ≤ t ∧ T₃ ≤ t := by simpa using ht
+    exact ⟨h1 t t1, fun θ hθ => h2 _ (by linarith [hθ.1]), h3 t t3⟩
+
+/-- **The question of the paper**: `StableAnySize` answers it for system (6.1), in the words of the paper. For `0 < δ` and
+`1 < R0`, and for the starts of the paper, the equilibrium with infection is globally asymptotically stable, whether or not (6.2)
+or (6.3) hold. -/
+theorem question (h : StableAnySize) (P : Params) (hP : P.Valid) (hδ : 0 < P.δ) (hR : 1 < P.R0) (S₁ I₁ R₁ : ℝ)
+    (hE : IsEndemic P S₁ I₁ R₁) : Usual P S₁ I₁ R₁ := usual_of hP (h P hP hδ hR S₁ I₁ R₁ hE)
+
+/-- A start closer to the equilibrium than `I₁` has infection. So `stays_near` need not ask for it. -/
+theorem infected_of_near {P : Params} (hP : P.Valid) {A : Start} {I₁ ζ : ℝ} (hζ : ζ ≤ I₁)
+    (h : ∀ θ ∈ Icc (-P.h) 0, |A.I₀ θ - I₁| < ζ) : A.Infected P := by
+  have h0 : (0 : ℝ) ∈ Icc (-P.h) 0 := ⟨by linarith [hP.h_pos], le_rfl⟩
+  exact ⟨0, h0, by linarith [(abs_lt.1 (h 0 h0)).1]⟩
+
+/-! ## Version 2 contains version 1 -/
+
+theorem settling_of (h : StableAnySize) : Settling := fun P hP hδ hR S₁ I₁ R₁ hE A hA =>
+  (h P hP hδ hR S₁ I₁ R₁ hE).tends A ((valid_iff P A).1 hA).1
+
+theorem bothFail_of (h : BothFailAnySize) : BothFail := fun P hP hR S₁ I₁ R₁ hE hF C₁ C₂ hC hS A hA =>
+  (h P hP hR S₁ I₁ R₁ hE hF C₁ C₂ hC hS).tends A ((valid_iff P A).1 hA).1
+
+theorem bothFailAnySize_of (h : StableAnySize) : BothFailAnySize := by
+  intro P hP hR S₁ I₁ R₁ hE _ C₁ C₂ hC hS
+  refine h P hP (hP.δ_nonneg.lt_of_ne fun e => hS ⟨hP.δ_nonneg, ?_⟩) hR S₁ I₁ R₁ hE
+  have := hC.C₁_pos; have := hC.C₂_pos; have := hP.B_pos; have := hP.μ_pos; have := hP.β_pos; have := hP.γ_pos
+  have := hP.α_pos
+  have : 0 < P.G (P.B / P.μ) := by unfold Params.G; positivity
+  rw [← e]
+  unfold lossBound
+  positivity
+
+/-! ## Edge cases -/
+
+/-- **There are starts of the paper of every size** `N > 0`, not only of the size `B / μ`. -/
+theorem every_size (P : Params) {N : ℝ} (hN : 0 < N) : ∃ A : Start, PaperStart P A ∧ A.S₀ + A.I₀ 0 + A.R₀ = N :=
+  ⟨⟨N / 3, fun _ => N / 3, N / 3⟩, ⟨continuousOn_const, fun _ _ => by positivity, by positivity, by positivity, by positivity⟩,
+    by simp only []; ring⟩
+
+/-- **Infection in the start is needed**: without it there is a course that does not tend to the equilibrium. -/
+theorem infected_needed {P : Params} (hP : P.Valid) {S₁ I₁ R₁ : ℝ} (hE : IsEndemic P S₁ I₁ R₁) :
+    ∃ (A : Start) (S I R : ℝ → ℝ), A.Admissible P ∧ IsCourse P A S I R ∧ ¬ Tendsto I atTop (𝓝 I₁) := by
+  have hμ := hP.μ_pos
+  have hB := hP.B_pos
+  refine ⟨⟨P.B / P.μ, fun _ => 0, 0⟩, fun _ => P.B / P.μ, fun _ => 0, fun _ => 0,
+    ⟨by positivity, continuousOn_const, fun _ _ => le_rfl, le_rfl⟩,
+    ⟨rfl, fun _ _ => rfl, rfl, fun t _ => ?_, fun t _ => ?_, fun t _ => ?_⟩, fun h => ?_⟩
+  · refine (hasDerivWithinAt_const t _ _).congr_deriv ?_
+    simp only [Params.G]; field_simp; ring
+  · exact (hasDerivWithinAt_const t _ _).congr_deriv (by simp [Params.G])
+  · exact (hasDerivWithinAt_const t _ _).congr_deriv (by simp)
+  · exact hE.I_pos.ne (tendsto_nhds_unique tendsto_const_nhds h)
+
+/-- **`1 < R0` is needed**: otherwise there is no equilibrium with infection. -/
+theorem R0_needed {P : Params} (hP : P.Valid) {S₁ I₁ R₁ : ℝ} (hE : IsEndemic P S₁ I₁ R₁) : 1 < P.R0 := by
+  have hμ := hP.μ_pos; have hγ := hP.γ_pos; have hα := hP.α_pos; have hβ := hP.β_pos
+  have hS := hE.S_pos; have hI := hE.I_pos; have hR := hE.R_pos
+  have hA : 0 < 1 + P.α * I₁ := by positivity
+  have h1 : P.β * S₁ = (P.μ + P.γ) * (1 + P.α * I₁) := by
+    have e := hE.I_eq
+    unfold Params.G at e
+    have : (P.β * S₁ / (1 + P.α * I₁) - (P.μ + P.γ)) * I₁ = 0 := by rw [← e]; ring
+    have := (mul_eq_zero.1 this).resolve_right hI.ne'
+    rwa [sub_eq_zero, div_eq_iff hA.ne'] at this
+  have h2 : P.μ * S₁ < P.B := by nlinarith [hE.S_eq, hE.I_eq, hE.R_eq, mul_pos hμ hI, mul_pos hμ hR]
+  unfold Params.R0
+  rw [lt_div_iff₀ (by positivity), one_mul]
+  have h3 : P.μ + P.γ < P.β * S₁ := by rw [h1]; nlinarith [mul_pos (add_pos hμ hγ) (mul_pos hα hI)]
+  nlinarith [mul_lt_mul_of_pos_left h3 hμ, mul_lt_mul_of_pos_left h2 hβ]
+
+end AnySizeCheck
