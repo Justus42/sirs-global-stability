@@ -1,6 +1,6 @@
 # Für welche Schutzverläufe pendelt sich jeder Verlauf ein? Herleitungen
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`), deren Befunde sind hier eingearbeitet. Von keinem Mathematiker gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`), deren Befunde sind hier eingearbeitet. Am 27.12.2026 sind nach der Gegenlese durch ein fremdes Modell (`../../pruefungen/gegenlesen-antigravity-sirs-satz.md`) Beweisschritte in Abschnitt 4, im letzten Schritt von Abschnitt 5 und bei „Sichere Schutzphase“ in Abschnitt 6 ausgeschrieben, die Aussagen sind unverändert. Von keinem Mathematiker gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
 [F] = Forien, Pang, Pardoux, Zotsa-Ngoufack, [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Quelltext gelesen. [V] = `../forien-voraussetzungen/` (Pull Request 329, Prüfberichte 330 und 331). [K] = `../schutzkurven-logkonvex/SATZ.md`, [P] = `../schutzkurven-spaet/SATZ.md`, [S] = `../schutzkurven-vermutung/SATZ.md`, [G] = `../forien-gegenbeispiel/` (Pull Request 333).
 
 ## 1. Modell
@@ -58,13 +58,21 @@ Das ist Jensen mit dem Wahrscheinlichkeitsmaß λ̄(u)du/R0. **Der Verlauf der A
 
 ## 4. Dauerhafte Infektion, Kompaktheit
 
-Für eine Stadt, danach das Netz. P sei nicht wachsend und integrierbar, λ̄ von beschränkter Variation und nicht null, also λ̄ > 0 auf einem Intervall (b, b+c). Anfangsterme gehen gegen 0 ([F] nach Conjecture 4.1).
+Für eine Stadt, danach das Netz. P sei nicht wachsend und integrierbar, λ̄ von beschränkter Variation mit ∫λ̄ > 0. Dann ist λ̄ an einer Stetigkeitsstelle positiv, also λ̄ > 0 auf einem Intervall (b, b+c).
+
+**Start.** Mit Anfangstermen heißt das Modell für t ≥ 0
+
+```
+F(t) = F₀(t) + ∫_0^t λ̄(u)J(t−u)du ,      S(t) = 1 − S₀(t) − ∫_0^t P(u)J(t−u)du .
+```
+
+S₀(t) ist der Anteil derer, die am Anfang nicht empfänglich waren und es zur Zeit t immer noch nicht sind, F₀ ihre Ansteckungskraft. Vorausgesetzt ist: S₀ → 0, F₀ ist beschränkt und F₀ → 0, S(0) > 0, F(0) > 0 und F₀ ist bei 0 rechtsstetig. In K2 ist das erfüllt: Jeder wird nach endlicher Zeit wieder empfänglich, also S₀ → 0. Bis dahin ist seine Ansteckungskraft höchstens λ_*, also F₀ ≤ λ_*S₀. Und F₀ ist dort stetig. Sind am Anfang auch schon Genesene und noch Geschützte da, gelten die ersten beiden Punkte aus demselben Grund, die Rechtsstetigkeit bei 0 ist dann eine Voraussetzung. Ohne sie genügt F(0) > 0 nicht: Eine Ansteckungskraft nur im Augenblick 0 steckt niemanden an. Der Beweis benutzt von F(0) > 0 nur, dass F nicht fast überall null ist.
 
 **Kompakt.** J ≤ F ≤ λ_* bei einer Stadt (im Netz siehe unten). S = 1 − P∗J ist Lipschitz-stetig bis auf Anfangsterme, F = λ̄∗J gleichgradig stetig, weil Verschieben in L¹ stetig ist. Also ist Ω nicht leer, kompakt, invariant.
 
-**(i) S > 0 auf ganz Ω.** Es ist S' = ρ − FS mit ρ(t) = ∫J(t−u)P(ζ ∈ du). Aus S(t) = 0 folgte ρ = 0 auf (−∞, t), also J = 0 auf der ganzen Vergangenheit, also S = 1.
+**(i) S > 0 auf ganz Ω.** Es ist S' = ρ − FS mit ρ(t) = ∫J(t−u)P(ζ ∈ du) ≥ 0. Ist F ≤ C, dann ist S' ≥ −CS, also S(t) ≥ S(s)e^{−C(t−s)} für s < t. Wäre S(t) = 0, dann also S = 0 auf (−∞, t]. Dort ist dann J = SF = 0, und (2) gibt S(t) = 1. Widerspruch.
 
-**(ii) Ist F(t) = 0 für einen Grenzverlauf und ein t, dann ist F = 0 überall.** Aus F(t) = 0 folgt J = 0 auf (t−b−c, t−b), nach (i) also F = 0 dort. Wiederholt: J = 0 auf (t−n(b+c), t−nb) für jedes n. Diese Intervalle überlappen sich für große n und decken eine ganze Halbachse (−∞, −M). Von dort aus ist F = λ̄∗(SF) eine lineare Volterra-Gleichung ohne Anfangsterm, also F = 0.
+**(ii) Ist F(t) = 0 für einen Grenzverlauf und ein t, dann ist F = 0 überall.** Aus F(t) = 0 folgt J = 0 auf (t−b−c, t−b), nach (i) also F = 0 dort. Wiederholt: J = 0 auf (t−n(b+c), t−nb) für jedes n. Diese Intervalle überlappen sich für große n und decken eine ganze Halbachse (−∞, −m). Von dort aus ist F = λ̄∗(SF) eine lineare Volterra-Gleichung ohne Anfangsterm, also F = 0.
 
 **(iii) Wachstum bei kleinem F.** Wähle ε, A, s > 0 mit (1−ε)∫_0^A λ̄(a)e^{−sa}da = 1 (möglich wegen R0 > 1). Sei w(u) = (1−ε)∫_u^A λ̄(a)e^{−s(a−u)}da und E(t) = ∫_0^A F(t−u)w(u)du. Mit w(0) = 1, w(A) = 0 und w' = sw − (1−ε)λ̄ folgt
 
@@ -72,14 +80,36 @@ Für eine Stadt, danach das Netz. P sei nicht wachsend und integrierbar, λ̄ vo
 E' = F − (1−ε)∫_0^A λ̄(u)F(t−u)du + sE ≥ sE ,   sobald S ≥ 1−ε auf [t−A, t],
 ```
 
-denn dann ist F ≥ λ̄∗J ≥ (1−ε)∫_0^Aλ̄F(t−u)du. S ≥ 1−ε gilt, wenn F auf einem genügend langen Stück davor kleiner als ein δ0 ist (und die Anfangsterme klein sind).
+denn dann ist F ≥ λ̄∗J ≥ (1−ε)∫_0^Aλ̄F(t−u)du. Wann ist S ≥ 1−ε? Sei J ≤ C, L₀ so groß, dass C∫_{L₀}^∞P ≤ ε/3 ist, und δ0 = ε/(3T). Ist F ≤ δ0 auf [t−L₀−A, t] und S₀ ≤ ε/3 auf [t−A, t], dann ist dort wegen J ≤ F
 
-**(iv) lim inf F > 0.** Es ist lim sup F ≥ δ0: Sonst wüchse E irgendwann exponentiell. Sei δ1 = δ0/2, diesen Wert nimmt F also immer wieder an. E > 0 gilt für große Zeiten, denn aus F(0) > 0, S(0) > 0 und S(t) ≥ S(0)e^{−∫F} (wer anfangs ganz empfänglich ist) folgt wie in (ii), nur vorwärts, F > 0 zu allen großen Zeiten.
-Angenommen F(t_k) → 0. Nach (ii) ist F vor t_k auf immer längeren Stücken klein. Sei s_k < t_k die letzte Zeit mit F(s_k) = δ1. Dann t_k − s_k → ∞, und ein Grenzverlauf um s_k hat F(0) = δ1 und F ≤ δ1 für alle t ≥ 0. Nach (ii) ist dort immer F > 0, also E > 0, und nach (iii) wächst E exponentiell. Widerspruch zu F ≤ λ_*.
+```
+1 − S ≤ S₀ + δ0·∫_0^{L₀}P + C∫_{L₀}^∞P ≤ ε .
+```
 
-Auf Ω sind also F, S und J = SF durch positive Konstanten nach unten beschränkt.
+Auf Ω ist S₀ = 0. Die Netzfassung von (ii) und (iii) steht unten.
 
-**Netz.** *Beschränkt:* Aus P_j∗J_j ≤ 1 folgt ∫J_j ≤ 1/P_j(δ) über jedes Zeitstück der Länge δ, mit δ so klein, dass P_j(δ) > 0. Weil λ̄_ij integrierbar und von beschränkter Variation ist, ist Σ_k sup{λ̄_ij auf [kδ, (k+1)δ]} endlich. Also sind F und J ≤ F beschränkt. (ii): Aus F_i(t) = 0 folgt J_j = 0 auf Intervallen für alle j mit λ̄_ij ≠ 0, und weiter längs aller Wege. Durch Kreise im Netz überdecken sie wieder eine Halbachse. (iii): Nimm c > 0 als linken Eigenvektor von (1−ε)(∫_0^Aλ̄_ij e^{−sa}da) zum Eigenwert 1 und E = Σ_i c_iΣ_j∫F_j(t−u)w_ij(u)du, w_ij wie oben. Startbedingung: S_i(0) > 0 überall und F(0) ≠ 0.
+**(iv) lim inf F_i > 0 in jeder Stadt.** Sei M(t) = max_i F_i(t), bei einer Stadt also M = F.
+
+*F wird und bleibt positiv.* Wer anfangs empfänglich ist, bleibt es bis zur Zeit t mindestens mit Wahrscheinlichkeit e^{−∫F}, also S_i(t) ≥ S_i(0)e^{−Ct} > 0. Ein F_j ist auf einer Menge B mit positivem Maß positiv, dort ist J_j > 0. Ist t₁ ein Dichtepunkt von B und λ̄_ij > 0 auf (b, b+c), dann ist F_i > 0 auf (t₁+b, t₁+b+c). Von da an geht es wie in (ii), nur vorwärts: Längs der Wege im Netz und wiederholter Kreise (bei einer Stadt: durch Wiederholen) überdecken die Intervalle in jeder Stadt eine Halbachse. Also sind alle F_i zu allen großen Zeiten positiv, und damit auch E.
+
+*lim sup M ≥ δ0.* Sonst wäre M ≤ δ0 ab einer Zeit, nach (iii) also E' ≥ sE ab einer Zeit, und E > 0 wüchse exponentiell. F ist aber beschränkt.
+
+*Annahme: F_i(t_k) → 0 für eine Stadt i und t_k → ∞.* Jede Teilfolge der verschobenen Verläufe F(t_k + ·) hat eine weitere, die lokal gleichmäßig gegen einen Grenzverlauf geht. Er hat F_i(0) = 0, ist also nach (ii) in **allen** Städten null. Also geht M(t_k + ·) lokal gleichmäßig gegen 0. Aus einer Stadt mit kleinem F folgt so, dass alle klein sind, und zwar auf immer längeren Stücken vor t_k.
+Sei δ1 = δ0/2 und s_k = sup{r ≤ t_k : M(r) ≥ δ1}. Wegen lim sup M > δ1 gibt es beliebig späte r mit M(r) ≥ δ1, also ist s_k für große k definiert und s_k → ∞. Weil M vor t_k auf immer längeren Stücken klein ist, gilt t_k − s_k → ∞. Auf (s_k, t_k] ist M < δ1, und beliebig nahe links von s_k (oder bei s_k) gibt es Stellen mit M ≥ δ1. Ein Grenzverlauf um s_k (F ist bis auf Anfangsterme, die gegen 0 gehen, gleichgradig stetig) hat deshalb M(0) = δ1 und M ≤ δ1 für alle t ≥ 0.
+Für ihn gilt nach (iii) S_i ≥ 1−ε auf [t−A, t] für alle t ≥ L₀+A und alle i, also E' ≥ sE ab L₀+A. Er ist nicht null, nach (ii) sind also alle F_i überall positiv, und E(L₀+A) > 0. E wächst demnach exponentiell. Widerspruch zu F ≤ C.
+
+Auf Ω sind also F, S und J = SF durch positive Konstanten nach unten beschränkt (S nach (i), weil Ω kompakt ist).
+
+**Netz.** *Beschränkt:* Aus P_j∗J_j ≤ 1 folgt ∫J_j ≤ 1/P_j(δ) über jedes Zeitstück der Länge δ, mit δ so klein, dass P_j(δ) > 0. Weil λ̄_ij integrierbar und von beschränkter Variation ist, ist Σ_k sup{λ̄_ij auf [kδ, (k+1)δ]} endlich. Also sind F und J ≤ F beschränkt. Das benutzt (i) bis (iv) nicht.
+*(ii):* Ist λ̄_ij > 0 auf (b_ij, b_ij+c_ij), dann folgt aus F_i(t) = 0, dass J_j = 0 und nach (i) auch F_j = 0 auf (t−b_ij−c_ij, t−b_ij) ist, und so weiter längs aller Wege. Weil (R_ij) irreduzibel ist, führt von i ein Weg zu jeder Stadt k, und durch k geht ein Kreis. Durchläuft man den Kreis n-mal, ist J_k = 0 auf (t−b'−c'−n(b''+c''), t−b'−nb''), mit den Summen b', c' über den Weg und b'', c'' über den Kreis. Für große n überlappen sich diese Intervalle und decken eine Halbachse (−∞, −m) ab, mit demselben m für alle k. Von da an ist F_i = Σ_jλ̄_ij∗(S_jF_j) eine lineare Volterra-Gleichung ohne Anfangsterm, also ist F = 0 in allen Städten.
+*(iii):* Wähle ε, A, s > 0 so, dass die Matrix ((1−ε)∫_0^Aλ̄_ij e^{−sa}da) irreduzibel ist und Spektralradius 1 hat. Sei c > 0 ihr linker Eigenvektor zum Eigenwert 1 und E = Σ_i c_iΣ_j∫_0^A F_j(t−u)w_ij(u)du, w_ij wie oben mit λ̄_ij. Wegen Σ_i c_iw_ij(0) = c_j ist
+
+```
+E' = Σ_i c_i ( F_i − (1−ε)Σ_j∫_0^A λ̄_ij(u)F_j(t−u)du ) + sE ≥ sE ,   sobald alle S_j ≥ 1−ε auf [t−A, t] ,
+```
+
+und das gilt wie oben, wenn M ≤ δ0 auf [t−L₀−A, t] ist, mit L₀ und δ0 passend für alle Städte zugleich. Sind alle F_j > 0 auf [t−A, t], ist E(t) > 0.
+*Startbedingung:* S_i(0) > 0 überall, F(0) ≠ 0, im Übrigen wie unter „Start“, dort λ̄ und P je Stadt. Dass F₀ beschränkt ist und gegen 0 geht, ist im Netz Teil der Voraussetzung.
 
 ## 5. Beweise von Satz 1 und 2
 
@@ -99,20 +129,44 @@ Mit (3): R0 ≥ ⟨1/S⟩ ≥ exp(−⟨ln S⟩) ≥ R0. Überall steht Gleichhe
 
 **Satz 1, Netz.** Aus (5) und Jensen: ln⟨J_i⟩ − ⟨ln J_i⟩ ≤ ln⟨F_i⟩ − ⟨ln F_i⟩, kurz Q(J_i) ≤ Q(F_i), mit Gleichheit nur bei konstantem S_i. Sei m_j = ⟨J_j⟩, g_j = exp⟨ln J_j⟩, k = max m_j/g_j, angenommen in Stadt i. Dann ⟨F_i⟩ = ΣR_ijm_j ≤ kΣR_ijg_j, und exp⟨ln F_i⟩ ≥ ΣR_ijg_j (Jensen im Faltungsintegral und Superadditivität des geometrischen Mittels). Also Q(F_i) ≤ ln k = Q(J_i). Gleichheit: S_i, J_i konstant, k = 1, alle J_j konstant. Konstante Lösungen erfüllen J_i = (1−T_iJ_i)(RJ)_i, davon gibt es genau eine positive ([S] 5).
 
-**Letzter Schritt** wie [K] 7: Der Verlauf kommt dem Gleichgewicht mit ganzer Vorgeschichte beliebig nahe, und dort trägt die Linearisierung. Für die Störung j von J gilt j_i = S_i*Σ_jλ̄_ij∗j_j − F_i*P_i∗j_i + (Produkt zweier Störungen) + (kleine Anfangsterme). Der Kern liegt in L¹. J kann durch die Schutzkurve der anfangs Infizierten springen, die Sprünge gehen aber gegen 0 und stecken in den Anfangstermen. Nach Paley und Wiener genügt, dass
+**Letzter Schritt** (wie [K] 7). Dass jedes invariante Maß auf dem Gleichgewicht sitzt, genügt allein noch nicht: Ein Verlauf könnte sich immer wieder entfernen und zurückkehren. Es fehlt, dass er in der Nähe des Gleichgewichts bleibt.
+
+*Störung.* Auf Ω gibt es ein invariantes Maß (Krylov, Bogoliubov), also liegt das Gleichgewicht in Ω. Es gibt daher t_n → ∞ und ε_n → 0 mit |J−J*| ≤ ε_n auf [t_n−1/ε_n, t_n]. Setze für t ≥ 0 y = J(t_n+t) − J*, σ = S(t_n+t) − S*, φ = F(t_n+t) − F*. Mit Faltungen über [0, t] ist
+
+```
+σ_i = −P_i∗y_i + g_i ,   φ_i = Σ_j λ̄_ij∗y_j + h_i ,   y_i = S_i*φ_i + F_i*σ_i + σ_iφ_i .
+```
+
+g und h enthalten die Vorgeschichte vor t_n und die Anfangsterme. Weil die Kerne in L¹ liegen und J beschränkt ist, ist |g|, |h| ≤ η_n für alle t ≥ 0 mit η_n → 0, und für festes n gehen g und h gegen 0 für t → ∞. Also
+
+```
+y = K∗y + f ,   K_ij = S_i*λ̄_ij − (F_i*P_i falls i = j) ,   f_i = S_i*h_i + F_i*g_i + σ_iφ_i .
+```
+
+*Paley-Wiener.* Der Kern K liegt in L¹. Hat er eine Resolvente ϱ ∈ L¹, dann ist y = f + ϱ∗f. Dafür genügt nach Paley und Wiener (Matrixfassung, [K] 7), dass
 
 ```
 (1 + F_i*P̂_i(z)) ĵ_i = S_i* Σ_j λ̄̂_ij(z) ĵ_j                                                         (6)
 ```
 
-für Re z ≥ 0 nur ĵ = 0 zulässt. Das ist Satz 4. ∎
+für Re z ≥ 0 nur ĵ = 0 zulässt. Das ist Satz 4.
+
+*Klein bleibt klein.* Sei C0 = 1 + ‖ϱ‖₁, und C1, C2 so, dass |σ|, |φ| ≤ C1(sup|y| + η_n) und |f| ≤ C2η_n + |σ||φ| ist. Wähle δ > 0 mit 16C0C1²δ ≤ 1 und danach n mit η_n ≤ δ und 4C0C2η_n ≤ δ. *Behauptung:* |y| ≤ δ für alle t ≥ 0. Angenommen, das gilt auf [0, τ), aber auf keinem größeren solchen Stück (τ = 0 erlaubt). Auf [0, τ+θ] ist dann |σ|, |φ| ≤ 2C1δ + ω(θ) mit ω(θ) → 0 für θ → 0, denn das neue Stück der Länge θ trägt zu den Faltungen nur ∫_0^θ der Kerne mal eine Schranke für y bei. Also
+
+```
+|y| ≤ C0( C2η_n + (2C1δ + ω(θ))² ) ≤ δ/4 + 8C0C1²δ² + 2C0ω(θ)² ≤ δ     für kleines θ ,
+```
+
+im Widerspruch zur Wahl von τ. Stetigkeit von y wird nicht gebraucht. J kann durch die Schutzkurve der anfangs Infizierten springen, das stört nicht: K und ϱ sind Funktionen in L¹ ohne Punktmasse, und die Sprünge stecken in g und h.
+
+*Konvergenz.* Sei ℓ = lim sup |y| ≤ δ. Weil g und h gegen 0 gehen und die Kerne in L¹ liegen, ist lim sup |σ|, |φ| ≤ C1ℓ, also ℓ ≤ C0C1²ℓ² ≤ ℓ/16. Also ℓ = 0, und J, S, F gehen ins Gleichgewicht. ∎
 
 **Satz 2.** Sei y = e^{−c·}∗J, also y' = J − cy (die Zahl derer im ersten Abschnitt I). „e^{ct}λ̄(t) fällt nie“ heißt λ̄ = κ∗e^{−c·} mit einem Maß κ ≥ 0. Also F = κ∗y und R0 = κ(ℝ)/c. Es ist S = 1 − y − cP_D∗y. Damit ist y' = SF − cy genau die Stadt aus [K] und [P] mit einem anderen Zustrom F. Die Ungleichung Q(y) ≤ Q(F) gilt dort für **jeden** Zustrom ([K] Satz 5.1, [P] (5)). Aus F_i = Σκ_ij∗y_j folgt der Rest wie eben. Lokal: z + c + F*(1+cP̂_D(z)) hat für Re z ≥ 0 Realteil > c, und |S*κ̂(z)| ≤ c. ∎
 Enthalten ist das SIRS-Netz mit einer oder zwei Immunstufen (κ ein Punktmaß bei 0), aber auch jeder Verlauf der Ansteckungskraft, der langsamer als e^{−ct} fällt oder erst steigt.
 
 ## 6. Satz 3 bis 6 und die Lücke
 
-**Sichere Schutzphase.** *Ist P konstant auf (0, τ) mit τ > 0, dann ist Re P̂(iω) < 0 für ein ω.* Sonst wäre die gerade Fortsetzung von P mit dem Wert P(0+) bei 0 positiv definit (Bochner), und eine positiv definite Funktion, die nahe 0 konstant ist, ist überall konstant, im Widerspruch zu 0 < T < ∞. Jede garantierte Schutzphase, auch eine kurze, liegt also jenseits der Grenze (b). ∎
+**Sichere Schutzphase.** *Ist P konstant auf (0, τ) mit τ > 0, dann ist Re P̂(iω) < 0 für ein ω.* Sonst hätte Φ(t) = P(|t|) ∈ L¹ eine Fouriertransformierte 2Re P̂(iω) ≥ 0. Sei χ ≥ 0 stetig, nicht null, mit Träger in (−τ/4, τ/4), χ̃(t) = χ(−t) und Ψ = χ∗χ̃∗Φ. Ψ ist stetig, und seine Transformierte 2|χ̂(iω)|²Re P̂(iω) ist ≥ 0 und integrierbar. Also ist Ψ(t) = ∫cos(ωt)m(ω)dω mit einer integrierbaren Dichte m ≥ 0. (Der Umweg über Ψ erspart die Frage, ob Bochner bei unstetigem P gilt.) Weil χ∗χ̃ Träger in (−τ/2, τ/2) hat und Φ auf (−τ, τ) bis auf den Punkt 0 konstant P(0+) ist, ist Ψ auf (−τ/2, τ/2) konstant P(0+)(∫χ)². Also ∫(1−cos ωt)m(ω)dω = 0 für alle kleinen t, also m = 0 fast überall und Ψ = 0. Dann ist P(0+) = 0, also P = 0, im Widerspruch zu T > 0. Jede garantierte Schutzphase, auch eine kurze, liegt also jenseits der Grenze (b). ∎
 
 **Keine Nullstelle.** *Ist Re P̂(iω) ≥ 0 für alle ω, dann ist P̂(z) ≠ 0 für alle z mit Re z ≥ 0.* Für reelles z ist P̂(z) > 0. Für z = e+iω, ω > 0, ist −Im P̂(z) = ∫P(t)e^{−et}sin(ωt)dt eine Summe über die Perioden [2πk/ω, 2π(k+1)/ω]. Jeder Summand ist ≥ 0, weil P(t)e^{−et} nicht steigt, und 0 nur, wenn P(t)e^{−et} im Innern der Periode konstant ist. Ist e > 0, scheidet das in der ersten Periode aus. Ist e = 0, wäre P auf (0, 2π/ω) konstant, im Widerspruch zur sicheren Schutzphase. ∎
 
