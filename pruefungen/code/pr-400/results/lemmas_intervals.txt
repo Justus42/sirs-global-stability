@@ -1,0 +1,14 @@
+Lemma 5, R0 <= 3, Lambda = 8: proved, 2369 boxes, strip 1-d <= 1/32 by hand
+    Lambda = 17/2: FALSE, negative at (0.64331, 0.99219), strip 1-d <= 1/32 by hand
+    Lambda = 9: FALSE, negative at (0.61523, 0.87500), strip 1-d <= 1/64 by hand
+Lemma 5, R0 <= 2, Lambda = 20: proved, 4797 boxes, strip 1-d <= 1/128 by hand
+    Lambda = 23: proved, 34913 boxes, strip 1-d <= 1/128 by hand
+    Lambda = 26: FALSE, negative at (0.86816, 0.87500), strip 1-d <= 1/128 by hand
+Lemma 5, R0 <= 3/2, Lambda = 80: proved, 241753 boxes, strip 1-d <= 1/512 by hand
+    Lambda = 90: FALSE, negative at (0.96780, 0.46875), strip 1-d <= 1/1024 by hand
+Lemma 5, R0 <= 5/4, Lambda = 300: proved, 66169 boxes, strip 1-d <= 1/4096 by hand
+    Lambda = 350: proved, 213053 boxes, strip 1-d <= 1/4096 by hand
+    Lambda = 400: FALSE, negative at (0.99195, 0.38281), strip 1-d <= 1/4096 by hand
+Lemma 6 (q <= 2): proved, 86 boxes, corner [0,1/4] x [0,1/8] by hand
+    control, 2 replaced by 21/10: FALSE, negative at (0.01221, 0.00024)
+    control, 2 replaced by 4: FALSE, negative at (0.18750, 0.03125)
