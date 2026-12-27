@@ -1,0 +1,110 @@
+import SIRS.InfectionAge.Statement
+
+/-! Checks of `lean/SIRS/InfectionAge/Statement.lean`. None of them proves `Settling` or `ExactlyOneCourse`. -/
+
+open Set Filter Topology MeasureTheory SIRS.InfectionAge
+
+theorem stillProtected_ge (P : Params) (hP : P.Valid) {a : ℝ} (ha : 0 ≤ a) :
+    Real.exp (-P.c * a) ≤ P.stillProtected a := by
+  refine le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => ?_)
+  have := hP.c_pos
+  positivity
+
+theorem stillProtected_pos (P : Params) (hP : P.Valid) {a : ℝ} (ha : 0 ≤ a) : 0 < P.stillProtected a :=
+  (Real.exp_pos _).trans_le (stillProtected_ge P hP ha)
+
+/-- Nobody is protected longer than with certainty: the formula starts at 1. -/
+theorem stillProtected_zero (P : Params) : P.stillProtected 0 = 1 := by simp [Params.stillProtected]
+
+/-- The restriction on `lam` is exactly: a protected person has a bounded infectivity `k a`, all others none. -/
+theorem lam_le_iff (P : Params) (hP : P.Valid) (l : ℝ → ℝ) (hl : ∀ a, 0 ≤ a → 0 ≤ l a) :
+    (∃ C, ∀ a, 0 ≤ a → l a ≤ C * P.stillProtected a) ↔
+      ∃ C, ∃ k : ℝ → ℝ, ∀ a, 0 ≤ a → 0 ≤ k a ∧ k a ≤ C ∧ l a = k a * P.stillProtected a := by
+  constructor
+  · rintro ⟨C, hC⟩
+    refine ⟨C, fun a => l a / P.stillProtected a, fun a ha => ?_⟩
+    have h := stillProtected_pos P hP ha
+    exact ⟨div_nonneg (hl a ha) h.le, (div_le_iff₀ h).2 (hC a ha), (div_mul_cancel₀ _ h.ne').symm⟩
+  · rintro ⟨C, k, hk⟩
+    refine ⟨C, fun a ha => ?_⟩
+    obtain ⟨-, h2, h3⟩ := hk a ha
+    rw [h3]
+    exact mul_le_mul_of_nonneg_right h2 (stillProtected_pos P hP ha).le
+
+/-- The textbook SIRS model is included: everybody in the first stage is infectious with the same strength. -/
+theorem classical_valid (β γ δ m : ℝ) (hβ : 0 ≤ β) (hγ : 0 < γ) (hδ : 0 < δ) (hm : 0 ≤ m) :
+    (⟨γ, δ, m, fun a => β * Real.exp (-γ * a)⟩ : Params).Valid := by
+  refine ⟨hγ, hδ, hm, by fun_prop, fun a _ => by positivity, β, fun a ha => ?_⟩
+  refine mul_le_mul_of_nonneg_left ?_ hβ
+  refine le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => ?_)
+  show 0 ≤ γ * Real.exp (-γ * s) * Real.exp (-δ * (a - s))
+  positivity
+
+/-- `EndemicLevel` is true. -/
+theorem endemicLevel : EndemicLevel := by
+  rintro ⟨c, d, m, l⟩ hP hR
+  have hc : 0 < c := hP.c_pos
+  have hd : 0 < d := hP.d_pos
+  have hm : 0 ≤ m := hP.m_nonneg
+  set P : Params := ⟨c, d, m, l⟩ with hPd
+  have hR0 : 0 < P.R0 := one_pos.trans hR
+  have hT : 0 < P.duration := by
+    show 0 < (c + d + m) / ((c + m) * (d + m))
+    positivity
+  have hr : 0 < P.endemicRate := div_pos (sub_pos.2 ((div_lt_one hR0).2 hR)) hT
+  have hTr : P.endemicRate * P.duration = 1 - 1 / P.R0 := div_mul_cancel₀ _ hT.ne'
+  have hy : P.endemicY = P.endemicRate / (c + m) := rfl
+  have hz : P.endemicZ = c * P.endemicRate / ((c + m) * (d + m)) := rfl
+  have hF : P.endemicF = P.R0 * P.endemicRate := by
+    show (P.R0 - 1) / P.duration = P.R0 * ((1 - 1 / P.R0) / P.duration)
+    field_simp
+  have hyz : P.endemicY + P.endemicZ = P.endemicRate * P.duration := by
+    rw [hy, hz]
+    show _ = P.endemicRate * ((c + d + m) / ((c + m) * (d + m)))
+    field_simp
+    ring
+  have hS : 1 - P.endemicY - P.endemicZ = 1 / P.R0 := by linarith
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_, hS, ?_⟩
+  · rw [hS, hF, hy]; show _ = (c + m) * _; field_simp
+  · rw [hy, hz]; show c * _ = (d + m) * _; field_simp
+  · rw [hS, hF]; field_simp
+  · rw [hy]; positivity
+  · rw [hz]; positivity
+  · rw [hF]; positivity
+  · rintro y z F ⟨h1, h2, h3⟩ hF0
+    change _ = (c + m) * y at h1
+    change c * y = (d + m) * z at h2
+    have hs : 1 - y - z = 1 / P.R0 := by
+      have : F * (P.R0 * (1 - y - z) - 1) = 0 := by linarith
+      rcases mul_eq_zero.1 this with h | h
+      · exact absurd h hF0
+      · field_simp; linarith
+    have h4 : (c + m) * y * P.duration = P.endemicRate * P.duration := by
+      rw [hTr]
+      have hz' : z = c * y / (d + m) := by field_simp; linarith
+      have h5 : (c + m) * y * P.duration = y + z := by
+        rw [hz']
+        show (c + m) * y * ((c + d + m) / ((c + m) * (d + m))) = _
+        field_simp
+        ring
+      linarith
+    have h5 : (c + m) * y = P.endemicRate := mul_right_cancel₀ hT.ne' h4
+    have hy' : y = P.endemicY := by rw [hy, ← h5]; field_simp
+    refine ⟨hy', ?_, ?_⟩
+    · rw [hz, ← h5]; field_simp; linarith
+    · rw [h3, h1, h5, hF]
+
+/-- The start contains more than the model has: nobody was infected before time `0`, and still `F₀` is not zero. -/
+theorem outside_start : ∃ A : Start, A.Valid ∧ A.Infected ∧ A.y₀ = 0 ∧ A.z₀ = 0 := by
+  have hlim : Tendsto (fun t : ℝ => Real.exp (-t)) atTop (𝓝 0) := Real.tendsto_exp_neg_atTop_nhds_zero
+  refine ⟨⟨0, 0, fun t => Real.exp (-t)⟩, ⟨le_rfl, le_rfl, by norm_num, by fun_prop, fun t _ => (Real.exp_pos _).le,
+    ⟨1, fun t ht => Real.exp_le_one_iff.2 (neg_nonpos.2 ht)⟩, integrableOn_exp_neg_Ioi 0, hlim⟩, ?_, rfl, rfl⟩
+  intro h
+  have hne : (ae (volume.restrict (Ioi (0 : ℝ)))).NeBot := ae_neBot.2 (by simp)
+  obtain ⟨t, ht⟩ := h.exists
+  exact (Real.exp_pos _).ne' ht
+
+#print axioms lam_le_iff
+#print axioms classical_valid
+#print axioms endemicLevel
+#print axioms outside_start
