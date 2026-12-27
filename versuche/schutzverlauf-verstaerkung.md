@@ -8,3 +8,4 @@
 - **Suche nach Verletzungen von (∗) auf grobem Gitter oder mit rückwärtigem Euler-Schritt.** Scheinverletzungen, oder die Kontrolle mit Form 3 wird nicht gefunden. Erst das Nachrechnen derselben Funktion auf 4- und 8-fach feinerem Gitter ist brauchbar.
 - **Umkehrung der 48-Prozent-Schranke.** Falsch, Gegenbeispiel Gammaform 3 (58 Prozent).
 - **Allmählich nachlassender Schutz über Momente ∫γⁿ.** Die Kette schließt nicht.
+- **Vermutung 8 für jedes D mit nie steigendem Risiko.** Falsch, Gegenbeispiel des Prüfers (`pruefungen/pr-383-rest.md`): Rate der Ansteckungszeit 1/4, Risiko des Schutzverlusts 1/2 bis zur Zeit 1, danach 1/20. Übersehen war, dass E cos(ωD) dann negativ sein kann. Bei Mischungen aus Exponentialzeiten kann es das nicht.

@@ -113,11 +113,21 @@ y_i = S_i*g_i'(F_i*)φ_i + g_i(F_i*)σ_i + Rest_i ,     Rest_i = S_i*( g_i(F_i) 
 
 ## 4. Offen: verschieden lange geschützte Menschen und Krankheitstote
 
-**Vermutung 8.** ζ = I + D, I exponentiell, D ≥ 0 unabhängig davon mit nie steigendem Risiko, den Schutz zu verlieren (D = 0 und D = ∞ erlaubt). Dann gilt (∗), also Einpendeln für jedes zulässige λ̄, jedes R0 > 1 und jedes Netz.
+**Vermutung 8.** ζ = I + D mit T = E ζ < ∞, I exponentiell mit Rate c, D ≥ 0 unabhängig davon und eine **Mischung aus Exponentialzeiten** (endlich oder unendlich viele Raten, D = 0 mit positiver Wahrscheinlichkeit erlaubt). Dann gilt (∗), also Einpendeln für jedes zulässige λ̄, jedes R0 > 1 und jedes Netz. Mit Sterblichkeit (konstanter Zustrom, siehe unten) ist auch D = ∞ erlaubt, also ein lebenslang geschützter Anteil.
 
-Darin stecken: jede Mischung aus kurz und lang Geschützten, ein lebenslang geschützter Anteil bei Geburten und Todesfällen, und **Krankheitstote** bei konstantem Zustrom und Ansteckung nach Anzahl (S = S° − K∗J, K nicht wachsend; wer stirbt, kehrt nie in S zurück). Mit gammaverteiltem D wäre die Grenze dann genau Form 1 (Folgerung 4).
-*Bekannt:* mit der Zusatzbedingung „e^{ct}λ̄ fällt nie“ ([Q] Satz 2), und für konstante Raten mit drei Sterberaten (`../todesfaelle/SATZ.md`). Dazu käme der beliebige Verlauf der Ansteckungskraft. Bedingung (b) gilt hier immer, das Gleichgewicht ist also stets lokal stabil ([Q] Satz 4).
-*Teilergebnis (Skizze):* Der Beweis in [C] trägt, wenn 1/P̂ = cz + B(z) + Σ a_k/(1+B_k(z)) mit c ∈ ℝ, a_k ≥ 0 und Bernstein-Funktionen B, B_k, die bei 0 verschwinden. Das umfasst [Q] Satz 1 und [C] zugleich, aber nicht die Mischungen.
+**Bedingung (b) gilt hier immer**, das Gleichgewicht ist also stets lokal stabil ([Q] Satz 4). Es ist nämlich
+
+```
+Re P̂(iω) = c·( E cos(ωD) + c·Re P̂_D(iω) ) / (c² + ω²) ,                                               (2)
+```
+
+und für eine Mischung sind E cos(ωD) = E γ²/(γ²+ω²) und Re P̂_D(iω) = E γ/(γ²+ω²) beide ≥ 0 (Mittel über die Rate γ).
+
+**Nie steigendes Risiko genügt nicht.** So stand die Vermutung hier zuerst, und das war falsch. Gegenbeispiel des Prüfers (`../../pruefungen/pr-383-rest.md`), von mir nachgerechnet (`hazard_counterexample.py`, Intervallrechnung und ein zweiter Rechenweg): c = 1/4, D mit Risiko 1/2 bis zur Zeit 1 und danach 1/20. Dann ist E sin(ωζ) = −0,0020798… bei ω = 9/2, nach Satz 2 gibt es also Dauerwellen. Grund: In (2) ist Re P̂_D ≥ 0, aber E cos(ωD) kann negativ sein.
+
+Darin stecken: Gruppen mit kurzem und langem, in jeder Gruppe exponentiell verteiltem Schutz, ein lebenslang geschützter Anteil bei Geburten und Todesfällen, und **Krankheitstote** bei konstantem Zustrom und Ansteckung nach Anzahl (S = S° − K∗J, K nicht wachsend; wer stirbt, kehrt nie in S zurück). Gammaverteilungen mit Form ≤ 1 sind Mischungen aus Exponentialzeiten. Mit gammaverteiltem D wäre die Grenze dann genau Form 1 (Folgerung 4).
+*Bekannt:* mit der Zusatzbedingung „e^{ct}λ̄ fällt nie“ ([Q] Satz 2), und für konstante Raten mit drei Sterberaten (`../todesfaelle/SATZ.md`). Dazu käme der beliebige Verlauf der Ansteckungskraft.
+*Teilergebnis (Skizze):* Der Beweis in [C] trägt, wenn 1/P̂ = cz + B(z) + Σ a_k/(1+B_k(z)) mit c ∈ ℝ, a_k ≥ 0 und Bernstein-Funktionen B, B_k, die bei 0 verschwinden. Das umfasst [Q] Satz 1 und [C] zugleich, aber nicht alle Mischungen ([C] Beispiel 3 enthält einen Teil).
 *Schwierigste Stelle:* Eine Speicherfunktion oder schärfere Fassung von [C] Lemma 1. Ein Zertifikat, das nur vom Anteil der Genesenen abhängt, gibt es für Mischungen nach der Rechnung nicht (`results/lp1.txt`: für ein exponentielles D gefunden, für alle sechs Mischungen nicht). Ansätze mit zwei Veränderlichen blieben ohne klares Ergebnis.
 
 ## 5. Allmählich nachlassender Schutz
@@ -133,7 +143,8 @@ Kein neuer Satz. Für S' entsteht eine Kette von Momenten ohne Abschluss (S' = �
 | `cvlp.py` | kleinstes E ζ²/T² unter (b), lineares Programm auf Gitter | 1,2303 bis 1,2328, Satz 1 sagt 1,2337 (das Gitter prüft (b) nur an endlich vielen ω, liegt also etwas darunter) |
 | `checks.py` | Ungleichung und Schärfe in Satz 1, Lemma 6 mit 100 000 Zufallsproben | keine Verletzung über den Abbruchfehler der Reihe (4·10⁻⁴) hinaus. Kontrolle g = x^1,5 schlägt wie erwartet an |
 | `wave.py` | ausgerechnete Wellen für Form 2,2 / 2,5 / 3 / 4 | gefunden, Restfehler unter 10⁻¹⁵. Form 4, R0 = 1,70: Neuansteckungen schwanken zwischen 81 und 121 Prozent des Mittels. Form 2 und 1,5: keine, wie erwartet |
-| `star6.py` | gezielte Suche nach Verletzungen von (∗), 24 Starts je Fall, F ≤ 100/T | Kontrollen Form 2,5 / 3 / 4: Verletzung gefunden. Kontrolle I = 0,05 mit D Form 1,5: **nicht** gefunden, sie liegt bei kürzeren Perioden, als die Suche abdeckt. Vermutung 8 in 13 Fällen (6 Mischungen, 3 Gammaformen unter 1, 4 mit Krankheitstoten): keine Verletzung. Für kurze Perioden ist das also schwächer |
+| `star6.py` | gezielte Suche nach Verletzungen von (∗), 24 Starts je Fall, F ≤ 100/T | Kontrollen Form 2,5 / 3 / 4: Verletzung gefunden. Kontrolle I = 0,05 mit D Form 1,5: **nicht** gefunden, die deutliche Verletzung liegt bei kürzeren Perioden, als die Suche abdeckt. Vermutung 8 in 13 Fällen (6 Mischungen, 3 Gammaformen unter 1, 4 mit Krankheitstoten): keine Verletzung. Für kurze Perioden ist das also schwächer |
 | `threshold_table.py`, `threshold_check.py` | ab welcher Schwankung wird das Gleichgewicht instabil, wenn die Ansteckungskraft während einer kurzen ansteckenden Zeit konstant ist | siehe `BERICHT.md`. Zwischen Instabilität und Stabilität kann es Fenster geben, die Tabelle nennt die größte Schwankung mit Instabilität. Nur lokal |
+| `hazard_counterexample.py` | nie steigendes Risiko genügt nicht | E sin(ωζ) < 0 mit Intervallrechnung |
 
 Verworfen: Suche mit rückwärtigem Euler-Gitter (`star2.py`, hier nur noch als Fallsammlung, fand die Kontrolle Form 3 nicht) und die erste Suche `star.py` auf grobem Gitter (Scheinverletzungen, die auf dem feinen Gitter verschwinden).

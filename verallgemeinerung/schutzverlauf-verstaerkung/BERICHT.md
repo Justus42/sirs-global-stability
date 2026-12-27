@@ -16,11 +16,11 @@ Ausgangspunkt: Bei gewöhnlicher SIRS-Immunität pendelt sich jede Infektion mit
 
 ## Empfehlung 2: Kurz und lang Geschützte gemischt, mit Krankheitstoten
 
-**Aussage (Vermutung 8).** Das Einpendeln gilt auch, wenn manche kurz, manche lange und manche lebenslang geschützt sind und ein Teil der Infizierten stirbt, bei jedem Ansteckungsverlauf.
+**Aussage (Vermutung 8).** Das Einpendeln gilt auch, wenn manche kurz, manche lange und manche lebenslang geschützt sind und ein Teil der Infizierten stirbt, bei jedem Ansteckungsverlauf. Dabei muss der Schutz in jeder Gruppe zufällig enden (exponentiell verteilt). Bei zwei scharfen Schutzdauern gibt es Wellen, wie Nevermann und Gros im Anhang rechnen.
 - **Stand:** offen. Gezielte Gegenbeispielsuche in 13 Fällen fand nichts, sie ist bei sehr kurzen Perioden schwach. Bei Zusatzbedingungen schon behauptet (`../schutzverlauf-klasse`, `../todesfaelle`).
 - **Schwierigste Stelle:** eine neue Ungleichung. Die einfache Beweisidee reicht nach der Rechnung nicht.
 - **Lean:** erst nach dem Handbeweis. Danach mittel, weil der Rest wiederverwendet werden kann.
-- **Für Ärzte:** die wirklichkeitsnächste Erweiterung. Bei RSV waren nach 2 Monaten etwa die Hälfte, nach 8 Monaten zwei Drittel von 15 absichtlich ausgesetzten Erwachsenen wieder infiziert ([Hall u. a. 1991](https://doi.org/10.1093/infdis/163.4.693), nur Abstract). Das passt zu einem Risiko, das mit der Zeit fällt, wie in der Vermutung verlangt, belegt es bei 15 Personen aber nicht.
+- **Für Ärzte:** die wirklichkeitsnächste Erweiterung. Bei RSV waren nach 2 Monaten etwa die Hälfte, nach 8 Monaten zwei Drittel von 15 absichtlich ausgesetzten Erwachsenen wieder infiziert ([Hall u. a. 1991](https://doi.org/10.1093/infdis/163.4.693), nur Abstract). Das passt zu einem Risiko, das mit der Zeit fällt, belegt es bei 15 Personen aber nicht. Die Vermutung verlangt mehr, nämlich eine Mischung aus Exponentialzeiten. Ein plötzlicher Abfall des Risikos kann Wellen erlauben (Gegenbeispiel in `SATZ.md`, Abschnitt 4).
 - **Risiko:** kann scheitern.
 
 ## Empfehlung 3: Menschen werden bei hohen Fallzahlen vorsichtiger
