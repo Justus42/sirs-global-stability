@@ -1,0 +1,113 @@
+import SIRS.InfectionDelay.Main
+
+/-! Checks written by the reviewer. Not part of the library. -/
+
+open Set Filter Topology MeasureTheory SIRS.InfectionDelay
+
+-- the theorems have the statements of `Statement.lean` as their types
+example : SIRS.InfectionDelay.ExactlyOneCourse := SIRS.InfectionDelay.exactlyOneCourse
+example : SIRS.InfectionDelay.EndemicLevel := SIRS.InfectionDelay.endemicLevel
+example : SIRS.InfectionDelay.Settling := SIRS.InfectionDelay.settling
+example : SIRS.InfectionDelay.BothFail := SIRS.InfectionDelay.bothFail
+example : SIRS.InfectionDelay.BothFailExample := SIRS.InfectionDelay.bothFailExample
+
+/-- `settling` and `exactlyOneCourse`, written out with ordinary numbers and functions and none of the definitions. -/
+theorem written_out (B μ β α γ δ h : ℝ) (hB : 0 < B) (hμ : 0 < μ) (hβ : 0 < β) (hα : 0 < α) (hγ : 0 < γ) (hδ : 0 < δ)
+    (hh : 0 < h) (hR : 1 < B * β / (μ * (μ + γ)))
+    (S I R : ℝ → ℝ) (hI : ContinuousOn I (Icc (-h) 0)) (hI0 : ∀ θ ∈ Icc (-h) 0, 0 ≤ I θ) (hpos : ∃ θ ∈ Icc (-h) 0, 0 < I θ)
+    (hS0 : 0 ≤ S 0) (hR0 : 0 ≤ R 0) (hN : S 0 + I 0 + R 0 = B / μ)
+    (dS : ∀ t, 0 ≤ t → HasDerivWithinAt S
+      (B - μ * S t - β * S t * (I (t - h) / (1 + α * I (t - h))) + δ * R t) (Ici 0) t)
+    (dI : ∀ t, 0 ≤ t → HasDerivWithinAt I (β * S t * (I (t - h) / (1 + α * I (t - h))) - (μ + γ) * I t) (Ici 0) t)
+    (dR : ∀ t, 0 ≤ t → HasDerivWithinAt R (γ * I t - (μ + δ) * R t) (Ici 0) t) :
+    ∃ S₁ I₁ R₁ : ℝ, 0 < S₁ ∧ 0 < I₁ ∧ 0 < R₁ ∧
+      B - μ * S₁ - β * S₁ * (I₁ / (1 + α * I₁)) + δ * R₁ = 0 ∧ β * S₁ * (I₁ / (1 + α * I₁)) = (μ + γ) * I₁ ∧
+      γ * I₁ = (μ + δ) * R₁ ∧
+      Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁) := by
+  let P : Params := ⟨B, μ, β, α, γ, δ, h⟩
+  have hP : P.Valid := ⟨hB, hμ, hβ, hα, hγ, hδ.le, hh⟩
+  let A : Start := ⟨S 0, I, R 0⟩
+  have hE := (endemicLevel P hP hR _ _ _).2 ⟨rfl, rfl, rfl⟩
+  have T := settling P hP hδ hR _ _ _ hE A ⟨hS0, hI, hI0, hR0, hN⟩ hpos S I R ⟨rfl, fun _ _ => rfl, rfl, dS, dI, dR⟩
+  exact ⟨_, _, _, hE.S_pos, hE.I_pos, hE.R_pos, hE.S_eq, sub_eq_zero.1 hE.I_eq, sub_eq_zero.1 hE.R_eq, T⟩
+
+/-- Every course of the delay system, not only the constructed one, is a course of the model with responses, with
+`y = I / N`, `z = R / N` and `F t = I (t - h) / N` for all `0 ≤ t`. -/
+theorem bridge {P : Params} (hP : P.Valid) (hδ : 0 < P.δ) {A : Start} (hA : A.Valid P) {S I R : ℝ → ℝ}
+    (H : IsCourse P A S I R) :
+    ∃ y z F : ℝ → ℝ, SIRS.InfectionResponse.IsCourse P.net (fun _ => A.age P) (fun _ => y) (fun _ => z) (fun _ => F) ∧
+      (∀ t, 0 ≤ t → I t = P.size * y t ∧ R t = P.size * z t ∧ S t = P.size * (1 - y t - z t)) ∧
+      (∀ t, 0 ≤ t → F t = I (t - P.h) / P.size) ∧
+      ∀ t ∈ Icc 0 P.h, F t = A.I₀ (t - P.h) / P.size := by
+  obtain ⟨y, z, F, C, -, hi, hi', hF, H₀⟩ := exists_course hP hδ hA
+  obtain ⟨e1, e2, e3⟩ := H₀.eqOn hP hi H
+  have hh := hP.h_pos
+  have k : ∀ t, 0 ≤ t → F t = I (t - P.h) / P.size := fun t ht => by
+    rw [hF t ht, e2 (show -P.h ≤ t - P.h by linarith)]
+  refine ⟨y, z, F, C, fun t ht => ⟨?_, e3 ht, e1 ht⟩, k, fun t ht => ?_⟩
+  · rw [e2 (show -P.h ≤ t by linarith), hi' t ht]
+  · rw [k t ht.1, H.I_start _ ⟨by linarith [ht.1], by linarith [ht.2]⟩]
+
+/-- The same for the history alone, straight from the equation for `F` and without the course constructed in
+`exists_course`: in ANY course of the model with responses the force of infection on `[0, h)` is the given history. -/
+theorem history {P : Params} {A : Start} {y z F : ℝ → ℝ}
+    (C : SIRS.InfectionResponse.IsCourse P.net (fun _ => A.age P) (fun _ => y) (fun _ => z) (fun _ => F)) :
+    ∀ t ∈ Ico 0 P.h, F t = A.I₀ (t - P.h) / P.size := by
+  intro t ht
+  have h1 := C.F_eq 0 t ht.1
+  have h2 : ∀ s ∈ uIcc 0 t, (P.net.net.link 0 0).kernel (t - s) * ((1 - y s - z s) * P.net.g 0 (F s)) = 0 := by
+    intro s hs
+    rw [uIcc_of_le ht.1] at hs
+    have : (P.net.net.link 0 0).kernel (t - s) = 0 := by
+      change P.age.kernel (t - s) = 0
+      rw [P.kernel_age, ite_eq_right (by linarith [hs.1, ht.2])]
+    rw [this, zero_mul]
+  rw [Fin.sum_univ_one, intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) h2, intervalIntegral.integral_zero,
+    add_zero] at h1
+  rw [h1]
+  change A.past P (t - P.h) / P.size * Real.exp (-(P.μ + P.γ) * max (t - P.h) 0) = _
+  rw [max_eq_right (by linarith [ht.2]), mul_zero, Real.exp_zero, mul_one,
+    Start.past_eq ⟨by linarith [ht.1], by linarith [ht.2]⟩]
+
+/-- `Infected` cannot be dropped in `Settling`: without infection nothing happens. -/
+theorem infection_needed : ¬ ∀ P : Params, P.Valid → 0 < P.δ → 1 < P.R0 → ∀ S₁ I₁ R₁ : ℝ, IsEndemic P S₁ I₁ R₁ →
+    ∀ A : Start, A.Valid P → ∀ S I R : ℝ → ℝ, IsCourse P A S I R → Tendsto I atTop (𝓝 I₁) := by
+  intro H
+  obtain ⟨P, hP, hR, -, ⟨S₁, I₁, R₁, hE, ⟨C₁, C₂, hC⟩, hs⟩, -⟩ := bothFailExample
+  have hδ : 0 < P.δ := by
+    refine (lossBound_pos hP hC.C₁_pos hC.C₂_pos).trans_le ?_
+    by_contra! h
+    exact hs C₁ C₂ hC ⟨hP.δ_nonneg, h⟩
+  have hμ := hP.μ_pos
+  have hB := hP.B_pos
+  have T := H P hP hδ hR S₁ I₁ R₁ hE ⟨P.B / P.μ, fun _ => 0, 0⟩
+    ⟨by positivity, continuousOn_const, fun _ _ => le_rfl, le_rfl, by simp⟩ (fun _ => P.B / P.μ) (fun _ => 0) (fun _ => 0)
+    ⟨rfl, fun _ _ => rfl, rfl, fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv (by simp [Params.G]; field_simp; ring),
+      fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv (by simp [Params.G]),
+      fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv (by simp)⟩
+  exact hE.I_pos.ne (tendsto_nhds_unique tendsto_const_nhds T)
+
+/-- `BothFail` is not empty: there are data for which both conditions fail, a start, a course, and it settles. -/
+theorem not_empty : ∃ P : Params, P.Valid ∧ 1 < P.R0 ∧ ¬ FastLoss P ∧ ∃ S₁ I₁ R₁ : ℝ, IsEndemic P S₁ I₁ R₁ ∧
+    (∃ C₁ C₂, Constants P I₁ C₁ C₂) ∧ (∀ C₁ C₂ : ℝ, Constants P I₁ C₁ C₂ → ¬ SlowLoss P C₁ C₂) ∧
+    ∃ A : Start, A.Valid P ∧ A.Infected P ∧ ∃ S I R : ℝ → ℝ, IsCourse P A S I R ∧
+      Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁) := by
+  obtain ⟨P, hP, hR, hf, ⟨S₁, I₁, R₁, hE, ⟨C₁, C₂, hC⟩, hs⟩, A, hA, hI, -⟩ := bothFailExample
+  have hδ : 0 < P.δ := by
+    refine (lossBound_pos hP hC.C₁_pos hC.C₂_pos).trans_le ?_
+    by_contra! h
+    exact hs C₁ C₂ hC ⟨hP.δ_nonneg, h⟩
+  obtain ⟨S, I, R, H, -⟩ := exactlyOneCourse P hP hδ A hA
+  exact ⟨P, hP, hR, hf, S₁, I₁, R₁, hE, ⟨C₁, C₂, hC⟩, hs, A, hA, hI, S, I, R, H,
+    bothFail P hP hR S₁ I₁ R₁ hE hf C₁ C₂ hC (hs C₁ C₂ hC) A hA hI S I R H⟩
+
+#print axioms SIRS.InfectionDelay.exactlyOneCourse
+#print axioms SIRS.InfectionDelay.endemicLevel
+#print axioms SIRS.InfectionDelay.settling
+#print axioms SIRS.InfectionDelay.bothFail
+#print axioms SIRS.InfectionDelay.bothFailExample
+#print axioms written_out
+#print axioms bridge
+#print axioms history
+#print axioms infection_needed
+#print axioms not_empty
