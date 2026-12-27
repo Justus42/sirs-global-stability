@@ -12,7 +12,9 @@
     "WaningSIRS.wave_in_numbers",
     "WaningSIRS.past_determines_course",
     "WaningSIRS.ordinary_case",
-    "WaningSIRS.settles_with_ordinary_protection"
+    "WaningSIRS.settles_with_ordinary_protection",
+    "WaningSIRS.little_variation_gives_waves",
+    "WaningSIRS.gamma_waves"
   ],
   "definition_names": [],
   "permitted_axioms": [

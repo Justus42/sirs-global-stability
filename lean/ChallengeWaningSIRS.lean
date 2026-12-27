@@ -8,7 +8,8 @@ public import Mathlib
 **The question.** People catch an infection, recover, are protected for a while, and can catch it again. Does such an
 infection always settle at a fixed level, or can it go on in waves? With the protection of the ordinary SIRS model it always
 settles, however the infectivity of a person changes with the time since the infection. If protection lasts exactly the same
-time for everybody, there are waves that never end.
+time for everybody, there are waves that never end. The same happens for some infectivity and `R0` close to `1` if the time of
+protection varies little from person to person.
 
 **The model for one population.** After an infection a person passes through two stages of exponential duration, with rates
 `c` and `d`, and cannot be infected in either of them; then the person is fully susceptible again. This is the immunity of
@@ -43,6 +44,9 @@ before the start, `S` is the susceptible fraction:
 Here everybody is protected for exactly the time `r`, `Q = fixedTime r`, and infectious for exactly one unit of time, at the
 constant rate `R`, `lam = oneUnit R`. The two stages above are the case `Q = stillProtected`.
 
+**Protection with an arbitrary distribution.** The same equations, with `Q a` the probability that the time of protection is
+longer than `a`. This time counts from the infection. Its variation is the standard deviation divided by the mean.
+
 **The results.**
 
 * `exactly_one_course`, `network_exactly_one_course`: every start has exactly one course.
@@ -53,12 +57,15 @@ constant rate `R`, `lam = oneUnit R`. The two stages above are the case `Q = sti
 * `waves_exist`, `wave_in_numbers`: for protection of fixed length there are waves that repeat themselves forever.
 * `settles_with_ordinary_protection`: replace the fixed time of protection in such a wave by the two stages with the same
   mean, and the infection settles.
+* `little_variation_gives_waves`: if the time of protection varies by at most 48.34 percent, there are waves that never end, for
+  an infectivity that is constructed to fit and for `R0` close to `1`.
+* `gamma_waves`: the same for every gamma distribution of shape above 2, that is, with a variation below 71 percent.
 * `past_determines_course`, `ordinary_case`: the wave is the only course with its past, and both parts are about the same
   model.
 
 **What is not said.** Nothing is said about `R0 ≤ 1`, about the speed of convergence, about waves on the way to the
 equilibrium, about stability as a statement of its own, about models in which recovery begins only after the latent period
-(SEIRS), about other distributions of the time of protection, gradual loss of immunity or lifelong immunity, about
+(SEIRS), about which other distributions of the time of protection make every infection settle, gradual loss of immunity or lifelong immunity, about
 the stability of the waves, their smallest period, other pasts, or for which `r` and `R` there are waves, about deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
 
 It is not claimed that these results were unknown. Special cases and related theorems are known, and there are papers of
@@ -68,7 +75,7 @@ the elliptic function used for the proof, as a travelling wave of the Volterra l
 
 @[expose] public section
 
-open Set Filter Topology MeasureTheory
+open Set Filter Topology MeasureTheory ProbabilityTheory
 
 namespace WaningSIRS
 
@@ -302,6 +309,58 @@ noncomputable def Params.startOf (P : Params) (J₀ : ℝ → ℝ) : Start where
   z₀ := ∫ u in Iio 0, (P.stillProtected (-u) - Real.exp (-P.c * -u)) * J₀ u
   F₀ t := ∫ u in Iio 0, P.lam (t - u) * J₀ u
 
+/-! ## Protection with an arbitrary distribution -/
+
+/-- The admissible distributions of the time of protection: the time is never negative, and its mean is finite and
+positive. -/
+structure IsDuration (μ : Measure ℝ) : Prop where
+  isProbabilityMeasure : IsProbabilityMeasure μ
+  nonneg : ∀ᵐ x ∂μ, 0 ≤ x
+  integrable : Integrable (fun x => x) μ
+  mean_pos : 0 < ∫ x, x ∂μ
+
+/-- The probability of being still protected at time `a` after the infection. -/
+noncomputable def protectedBy (μ : Measure ℝ) (a : ℝ) : ℝ := μ.real (Ioi a)
+
+/-- The mean time of protection. -/
+noncomputable def mean (μ : Measure ℝ) : ℝ := ∫ x, x ∂μ
+
+/-- The variation of the time of protection: standard deviation divided by mean. It is only used if the variance is
+finite. -/
+noncomputable def variation (μ : Measure ℝ) : ℝ := √(∫ x, (x - mean μ) ^ 2 ∂μ) / mean μ
+
+/-- The admissible infectivities if `Q` describes the protection, as in `Params.Valid`. Only the values at times
+`0 ≤ a` matter. -/
+structure IsInfectivity (Q lam : ℝ → ℝ) : Prop where
+  measurable : Measurable lam
+  nonneg : ∀ a, 0 ≤ a → 0 ≤ lam a
+  /-- Infectivity is bounded and ends with the protection at the latest. -/
+  le : ∃ C, ∀ a, 0 ≤ a → lam a ≤ C * Q a
+
+/-- After the past `J₀` the infection goes through the same wave again and again, with period `p`, and the past is part of the
+same wave. -/
+structure IsPeriodicWave (Q lam : ℝ → ℝ) (p : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
+  past : IsPast Q J₀
+  course : IsCourseAfter Q lam J₀ S F
+  period_pos : 0 < p
+  past_periodic : ∀ u < 0, J₀ (u - p) = J₀ u
+  /-- The number of infections per unit of time in the last period before time `0` is the one of the wave. -/
+  past_fits : ∀ u ∈ Ico (-p) 0, J₀ u = S (u + p) * F (u + p)
+  S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
+  F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  S_pos : ∀ t, 0 ≤ t → 0 < S t
+  S_lt_one : ∀ t, 0 ≤ t → S t < 1
+  F_pos : ∀ t, 0 ≤ t → 0 < F t
+  /-- The course does not settle, neither at an equilibrium nor anywhere else. -/
+  S_no_limit : ¬ ∃ s, Tendsto S atTop (𝓝 s)
+  F_no_limit : ¬ ∃ f, Tendsto F atTop (𝓝 f)
+
+/-- With the time of protection distributed as `μ`, there are an admissible infectivity with basic reproduction number `R` and a
+past after which there is a permanent wave of period `p`. -/
+def HasWave (μ : Measure ℝ) (R p : ℝ) : Prop :=
+  ∃ lam J₀ S F : ℝ → ℝ, IsInfectivity (protectedBy μ) lam ∧ ∫ a in Ioi 0, lam a = R ∧
+    IsPeriodicWave (protectedBy μ) lam p J₀ S F
+
 
 /-! ## The statements for one population -/
 
@@ -405,6 +464,26 @@ theorem settles_with_ordinary_protection (r R p q : ℝ) (one_lt_r : 1 < r) (one
     (∃ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F') ∧
     ∀ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F' →
       Tendsto S' atTop (𝓝 (1 / R)) ∧ Tendsto F' atTop (𝓝 ((R - 1) / r)) := by
+  sorry
+
+/-! ## The statements for protection with an arbitrary distribution -/
+
+/-- **Little variation gives permanent waves.** If the time of protection varies by at most 48.34 percent of its mean, whatever the
+form of its distribution, there are a period `p` and an `R₁ > 1` such that for every `R` between `1` and `R₁` there are an
+infectivity with basic reproduction number `R` and a wave of period `p` that never ends.
+
+The infectivity is constructed for the given distribution and `R`, so nothing is said about a given disease. `R₁` depends on
+the distribution and may be close to `1`. Nothing is said about `R₁ ≤ R`. The converse is false: see `gamma_waves`. -/
+theorem little_variation_gives_waves (μ : Measure ℝ) (duration : IsDuration μ) (finite : Integrable (fun x => x ^ 2) μ)
+    (little : variation μ ≤ 0.4834) : ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave μ R p := by
+  sorry
+
+/-- **Gamma distributions of shape `k > 2`** and any rate `r`, so with any mean `k / r`: the time of protection varies by `1 / √k`
+of its mean, less than `1 / √2`, about 71 percent, and there are waves that never end, in the same sense. The two stages of
+the ordinary SIRS model with equal rates are the case `k = 2`; there the infection always settles. -/
+theorem gamma_waves (k : ℝ) (two_lt : 2 < k) (r : ℝ) (r_pos : 0 < r) :
+    IsDuration (gammaMeasure k r) ∧ mean (gammaMeasure k r) = k / r ∧ variation (gammaMeasure k r) = 1 / √k ∧
+      ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave (gammaMeasure k r) R p := by
   sorry
 
 end WaningSIRS

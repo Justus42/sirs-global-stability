@@ -4,20 +4,22 @@ public import SIRS.InfectionNetwork.Main
 public import SIRS.InfectionAge.Main
 public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
+public import SIRS.ProtectionSpread.Main
 
 /-!
 # The proofs for `ChallengeWaningSIRS.lean`
 
-The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks)
-and `SIRS/FixedProtection/` (protection of fixed length) of this project. This file repeats the definitions of `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`,
+The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks),
+`SIRS/FixedProtection/` (protection of fixed length) and `SIRS/ProtectionSpread/` (arbitrary distributions) of this project. This file repeats the definitions of `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`,
 `Start.lib` and `Net.lib` turn the data of this file into the data of the library, and every notion here is the notion
 there. The theorems then are `exactlyOneCourse`, `endemicLevel` and `settling` of the first
-two folders, and `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and `onlyTheDistributionMatters` of the third.
+two folders, and `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and `onlyTheDistributionMatters` of the third,
+and `littleVariationGivesWaves` and `gammaWaves` of the last one.
 -/
 
 @[expose] public section
 
-open Set Filter Topology MeasureTheory
+open Set Filter Topology MeasureTheory ProbabilityTheory
 
 namespace WaningSIRS
 
@@ -251,6 +253,58 @@ noncomputable def Params.startOf (P : Params) (J₀ : ℝ → ℝ) : Start where
   z₀ := ∫ u in Iio 0, (P.stillProtected (-u) - Real.exp (-P.c * -u)) * J₀ u
   F₀ t := ∫ u in Iio 0, P.lam (t - u) * J₀ u
 
+/-! ## Protection with an arbitrary distribution -/
+
+/-- The admissible distributions of the time of protection: the time is never negative, and its mean is finite and
+positive. -/
+structure IsDuration (μ : Measure ℝ) : Prop where
+  isProbabilityMeasure : IsProbabilityMeasure μ
+  nonneg : ∀ᵐ x ∂μ, 0 ≤ x
+  integrable : Integrable (fun x => x) μ
+  mean_pos : 0 < ∫ x, x ∂μ
+
+/-- The probability of being still protected at time `a` after the infection. -/
+noncomputable def protectedBy (μ : Measure ℝ) (a : ℝ) : ℝ := μ.real (Ioi a)
+
+/-- The mean time of protection. -/
+noncomputable def mean (μ : Measure ℝ) : ℝ := ∫ x, x ∂μ
+
+/-- The variation of the time of protection: standard deviation divided by mean. It is only used if the variance is
+finite. -/
+noncomputable def variation (μ : Measure ℝ) : ℝ := √(∫ x, (x - mean μ) ^ 2 ∂μ) / mean μ
+
+/-- The admissible infectivities if `Q` describes the protection, as in `Params.Valid`. Only the values at times
+`0 ≤ a` matter. -/
+structure IsInfectivity (Q lam : ℝ → ℝ) : Prop where
+  measurable : Measurable lam
+  nonneg : ∀ a, 0 ≤ a → 0 ≤ lam a
+  /-- Infectivity is bounded and ends with the protection at the latest. -/
+  le : ∃ C, ∀ a, 0 ≤ a → lam a ≤ C * Q a
+
+/-- After the past `J₀` the infection goes through the same wave again and again, with period `p`, and the past is part of the
+same wave. -/
+structure IsPeriodicWave (Q lam : ℝ → ℝ) (p : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
+  past : IsPast Q J₀
+  course : IsCourseAfter Q lam J₀ S F
+  period_pos : 0 < p
+  past_periodic : ∀ u < 0, J₀ (u - p) = J₀ u
+  /-- The number of infections per unit of time in the last period before time `0` is the one of the wave. -/
+  past_fits : ∀ u ∈ Ico (-p) 0, J₀ u = S (u + p) * F (u + p)
+  S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
+  F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  S_pos : ∀ t, 0 ≤ t → 0 < S t
+  S_lt_one : ∀ t, 0 ≤ t → S t < 1
+  F_pos : ∀ t, 0 ≤ t → 0 < F t
+  /-- The course does not settle, neither at an equilibrium nor anywhere else. -/
+  S_no_limit : ¬ ∃ s, Tendsto S atTop (𝓝 s)
+  F_no_limit : ¬ ∃ f, Tendsto F atTop (𝓝 f)
+
+/-- With the time of protection distributed as `μ`, there are an admissible infectivity with basic reproduction number `R` and a
+past after which there is a permanent wave of period `p`. -/
+def HasWave (μ : Measure ℝ) (R p : ℝ) : Prop :=
+  ∃ lam J₀ S F : ℝ → ℝ, IsInfectivity (protectedBy μ) lam ∧ ∫ a in Ioi 0, lam a = R ∧
+    IsPeriodicWave (protectedBy μ) lam p J₀ S F
+
 
 /-! ## Translation to the library -/
 
@@ -326,6 +380,16 @@ theorem isWave_iff {r R p q : ℝ} {J₀ S F : ℝ → ℝ} :
       h.S_periodic, h.F_periodic, h.past_fits, h.S_swing, h.F_swing, h.S_no_limit, h.F_no_limit⟩,
     fun h => ⟨isPast_iff.2 h.past, h.past_eq_zero, isCourseAfter_iff.2 h.course, h.S_pos, h.S_lt_one, h.F_pos, h.period_pos,
       h.S_periodic, h.F_periodic, h.past_fits, h.S_swing, h.F_swing, h.S_no_limit, h.F_no_limit⟩⟩
+
+theorem isDuration_iff {μ : Measure ℝ} : IsDuration μ ↔ SIRS.ProtectionSpread.IsDuration μ :=
+  ⟨fun h => ⟨h.isProbabilityMeasure, h.nonneg, h.integrable, h.mean_pos⟩,
+    fun h => ⟨h.isProbabilityMeasure, h.nonneg, h.integrable, h.mean_pos⟩⟩
+
+theorem hasWave_of {μ : Measure ℝ} {R p : ℝ} (h : SIRS.ProtectionSpread.HasWave μ R p) : HasWave μ R p := by
+  obtain ⟨lam, J₀, S, F, h₁, h₂, h₃⟩ := h
+  exact ⟨lam, J₀, S, F, ⟨h₁.measurable, h₁.nonneg, h₁.le⟩, h₂, isPast_iff.2 h₃.past, isCourseAfter_iff.2 h₃.course,
+    h₃.period_pos, h₃.past_periodic, h₃.past_fits, h₃.S_periodic, h₃.F_periodic, h₃.S_pos, h₃.S_lt_one, h₃.F_pos,
+    h₃.S_no_limit, h₃.F_no_limit⟩
 
 /-! ## The statements for one population -/
 
@@ -444,5 +508,28 @@ theorem settles_with_ordinary_protection (r R p q : ℝ) (one_lt_r : 1 < r) (one
     SIRS.FixedProtection.onlyTheDistributionMatters r one_lt_r R one_lt_R p q J₀ S F (isWave_iff.1 wave)
   exact ⟨Params.valid_iff.2 h₁, h₂, h₃, h₄, isPast_iff.2 h₅, ⟨S₁, F₁, isCourseAfter_iff.2 h₆⟩,
     fun S' F' h => h₇ S' F' (isCourseAfter_iff.1 h)⟩
+
+/-! ## The statements for protection with an arbitrary distribution -/
+
+/-- **Little variation gives permanent waves.** If the time of protection varies by at most 48.34 percent of its mean, whatever the
+form of its distribution, there are a period `p` and an `R₁ > 1` such that for every `R` between `1` and `R₁` there are an
+infectivity with basic reproduction number `R` and a wave of period `p` that never ends.
+
+The infectivity is constructed for the given distribution and `R`, so nothing is said about a given disease. `R₁` depends on
+the distribution and may be close to `1`. Nothing is said about `R₁ ≤ R`. The converse is false: see `gamma_waves`. -/
+theorem little_variation_gives_waves (μ : Measure ℝ) (duration : IsDuration μ) (finite : Integrable (fun x => x ^ 2) μ)
+    (little : variation μ ≤ 0.4834) : ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave μ R p := by
+  obtain ⟨ω, hω, R₁, h₁, h₂⟩ :=
+    SIRS.ProtectionSpread.littleVariationGivesWaves μ (isDuration_iff.1 duration) finite little
+  exact ⟨2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_of (h₂ R h h')⟩
+
+/-- **Gamma distributions of shape `k > 2`** and any rate `r`, so with any mean `k / r`: the time of protection varies by `1 / √k`
+of its mean, less than `1 / √2`, about 71 percent, and there are waves that never end, in the same sense. The two stages of
+the ordinary SIRS model with equal rates are the case `k = 2`; there the infection always settles. -/
+theorem gamma_waves (k : ℝ) (two_lt : 2 < k) (r : ℝ) (r_pos : 0 < r) :
+    IsDuration (gammaMeasure k r) ∧ mean (gammaMeasure k r) = k / r ∧ variation (gammaMeasure k r) = 1 / √k ∧
+      ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave (gammaMeasure k r) R p := by
+  obtain ⟨h₀, hm, hv, ω, hω, R₁, h₁, h₂⟩ := SIRS.ProtectionSpread.gammaWaves k two_lt r r_pos
+  exact ⟨isDuration_iff.2 h₀, hm, hv, 2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_of (h₂ R h h')⟩
 
 end WaningSIRS
