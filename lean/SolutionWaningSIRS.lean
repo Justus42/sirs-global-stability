@@ -2,14 +2,17 @@ module
 
 public import SIRS.InfectionNetwork.Main
 public import SIRS.InfectionAge.Main
+public import SIRS.FixedProtection.Main
+public import SIRS.FixedProtection.Compare
 
 /-!
 # The proofs for `ChallengeWaningSIRS.lean`
 
-The proof development is in the folders `SIRS/InfectionAge/` (one population) and `SIRS/InfectionNetwork/` (networks) of
-this project. This file repeats the definitions of `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`,
+The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks)
+and `SIRS/FixedProtection/` (protection of fixed length) of this project. This file repeats the definitions of `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`,
 `Start.lib` and `Net.lib` turn the data of this file into the data of the library, and every notion here is the notion
-there. The theorems then are `exactlyOneCourse`, `endemicLevel` and `settling` of the two folders.
+there. The theorems then are `exactlyOneCourse`, `endemicLevel` and `settling` of the first
+two folders, and `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and `onlyTheDistributionMatters` of the third.
 -/
 
 @[expose] public section
@@ -190,6 +193,64 @@ structure IsEndemic (N : Net ι) (y z F : ι → ℝ) : Prop where
   F_ne_zero : F ≠ 0
 
 end Net
+/-! ## Protection of fixed length -/
+
+/-- The admissible pasts for the protection `Q`. Only the values of `J₀` at times `u < 0` matter. -/
+structure IsPast (Q J₀ : ℝ → ℝ) : Prop where
+  measurable : Measurable J₀
+  nonneg : ∀ u < 0, 0 ≤ J₀ u
+  bounded : ∃ C, ∀ u < 0, J₀ u ≤ C
+  /-- At time `0` at most everybody is protected. -/
+  protected_le_one : ∫ u in Iio 0, Q (-u) * J₀ u ≤ 1
+
+/-- The model with a general protection, for one closed population without births and deaths. `Q a` is the probability of being
+still protected at time `a` after the infection, `lam a` is the mean infectivity, and `J₀ u` is the number of infections per
+unit of time at the time `u < 0`. `S` and `F` are the susceptible fraction and the force of infection from time `0` on, after the past `J₀`. -/
+structure IsCourseAfter (Q lam J₀ S F : ℝ → ℝ) : Prop where
+  S_continuous : ContinuousOn S (Ici 0)
+  F_measurable : Measurable F
+  /-- `F` is bounded in every bounded period of time. -/
+  F_bounded : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, |F t| ≤ C
+  /-- Everybody is susceptible who is not protected by an earlier infection. -/
+  S_eq : ∀ t, 0 ≤ t → S t = 1 - (∫ u in Iio 0, Q (t - u) * J₀ u) - ∫ s in 0..t, Q (t - s) * (S s * F s)
+  /-- Those infected at time `s` contribute `lam (t - s)` at time `t`. -/
+  F_eq : ∀ t, 0 ≤ t → F t = (∫ u in Iio 0, lam (t - u) * J₀ u) + ∫ s in 0..t, lam (t - s) * (S s * F s)
+
+/-- Everybody is protected for exactly the time `r`. -/
+noncomputable def fixedTime (r a : ℝ) : ℝ := if a < r then 1 else 0
+
+/-- The mean infectivity if everybody is infectious for exactly one unit of time, at the constant rate `R`. -/
+noncomputable def oneUnit (R a : ℝ) : ℝ := if a < 1 then R else 0
+
+/-- After the past `J₀`, in which there were infections only during the last time `r`, the infection with a fixed time `r` of
+protection and basic reproduction number `R` goes through the same wave again and again, with period `p`. The largest
+values of `S` and `F` are at least `q` times the smallest ones. -/
+structure IsWave (r R p q : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
+  past : IsPast (fixedTime r) J₀
+  past_eq_zero : ∀ u ≤ -r, J₀ u = 0
+  course : IsCourseAfter (fixedTime r) (oneUnit R) J₀ S F
+  S_pos : ∀ t, 0 ≤ t → 0 < S t
+  S_lt_one : ∀ t, 0 ≤ t → S t < 1
+  F_pos : ∀ t, 0 ≤ t → 0 < F t
+  period_pos : 0 < p
+  S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
+  F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  /-- The past belongs to the same wave: moved by whole periods to times from `0` on, the infections in it are those of the
+  course. Before `-r` there are none, see `past_eq_zero`. -/
+  past_fits : ∀ u ∈ Ioo (-r) 0, ∀ k : ℕ, 0 ≤ u + k * p → J₀ u = S (u + k * p) * F (u + k * p)
+  S_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * S t₂ ≤ S t₁
+  F_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * F t₂ ≤ F t₁
+  /-- The course does not settle, neither at an equilibrium nor anywhere else. -/
+  S_no_limit : ¬ ∃ s, Tendsto S atTop (𝓝 s)
+  F_no_limit : ¬ ∃ f, Tendsto F atTop (𝓝 f)
+
+/-- The start `y₀`, `z₀`, `F₀` that belongs to the past `J₀`: those still in the first stage, those still in
+the second stage, and the force of infection that they exert. -/
+noncomputable def Params.startOf (P : Params) (J₀ : ℝ → ℝ) : Start where
+  y₀ := ∫ u in Iio 0, Real.exp (-P.c * -u) * J₀ u
+  z₀ := ∫ u in Iio 0, (P.stillProtected (-u) - Real.exp (-P.c * -u)) * J₀ u
+  F₀ t := ∫ u in Iio 0, P.lam (t - u) * J₀ u
+
 
 /-! ## Translation to the library -/
 
@@ -249,6 +310,22 @@ theorem isEndemic_iff {N : Net ι} {y z F : ι → ℝ} :
     fun h => ⟨h.y_nonneg, h.z_nonneg, h.sum_le_one, h.y_eq, h.z_eq, h.F_eq, h.F_ne_zero⟩⟩
 
 end Net
+
+theorem isPast_iff {Q J₀ : ℝ → ℝ} : IsPast Q J₀ ↔ SIRS.FixedProtection.IsPast Q J₀ :=
+  ⟨fun h => ⟨h.measurable, h.nonneg, h.bounded, h.protected_le_one⟩,
+    fun h => ⟨h.measurable, h.nonneg, h.bounded, h.protected_le_one⟩⟩
+
+theorem isCourseAfter_iff {Q lam J₀ S F : ℝ → ℝ} :
+    IsCourseAfter Q lam J₀ S F ↔ SIRS.FixedProtection.IsCourse Q lam J₀ S F :=
+  ⟨fun h => ⟨h.S_continuous, h.F_measurable, h.F_bounded, h.S_eq, h.F_eq⟩,
+    fun h => ⟨h.S_continuous, h.F_measurable, h.F_bounded, h.S_eq, h.F_eq⟩⟩
+
+theorem isWave_iff {r R p q : ℝ} {J₀ S F : ℝ → ℝ} :
+    IsWave r R p q J₀ S F ↔ SIRS.FixedProtection.IsWave r R p q J₀ S F :=
+  ⟨fun h => ⟨isPast_iff.1 h.past, h.past_eq_zero, isCourseAfter_iff.1 h.course, h.S_pos, h.S_lt_one, h.F_pos, h.period_pos,
+      h.S_periodic, h.F_periodic, h.past_fits, h.S_swing, h.F_swing, h.S_no_limit, h.F_no_limit⟩,
+    fun h => ⟨isPast_iff.2 h.past, h.past_eq_zero, isCourseAfter_iff.2 h.course, h.S_pos, h.S_lt_one, h.F_pos, h.period_pos,
+      h.S_periodic, h.F_periodic, h.past_fits, h.S_swing, h.F_swing, h.S_no_limit, h.F_no_limit⟩⟩
 
 /-! ## The statements for one population -/
 
@@ -314,5 +391,58 @@ theorem network_always_settles (n : ℕ) (N : Net (Fin n)) (valid : N.Valid) (ir
     Tendsto (y i) atTop (𝓝 (y₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) ∧ Tendsto (F i) atTop (𝓝 (F₁ i)) := by
   exact SIRS.InfectionNetwork.settling n N.lib (Net.valid_iff.1 valid) irreducible above y₁ z₁ F₁
     (Net.isEndemic_iff.1 level) _ (fun i => Start.valid_iff.1 (start i)) infected y z F (Net.isCourse_iff.1 course) i
+
+/-! ## The statements for protection of fixed length -/
+
+/-- **Permanent waves.** If protection lasts for exactly the time `r`, there are waves that never end. For every `n ≥ 1` and every
+`q` there are a time `r > 2 * n - 1` of protection, an `R > 1` and a wave with swing at least `q` that has the period
+`(r + 1) / n`. It is not stated that this is the smallest period, that the wave is stable, or that other pasts lead to it. -/
+theorem waves_exist (n : ℕ) (one_le : 1 ≤ n) (q : ℝ) :
+    ∃ r > 2 * (n : ℝ) - 1, ∃ R > 1, ∃ J₀ S F : ℝ → ℝ, IsWave r R ((r + 1) / n) q J₀ S F := by
+  simp only [isWave_iff]
+  exact SIRS.FixedProtection.wavesExist n one_le q
+
+/-- **A wave in numbers**, all in units of the infectious period: protection lasts between 2.2 and 2.4 times as long as it, `R0` is
+between 3.2 and 3.6, and the largest values of `S` and `F` are at least 1.5 times the smallest ones. -/
+theorem wave_in_numbers :
+    ∃ r ∈ Icc (2.2 : ℝ) 2.4, ∃ R ∈ Icc (3.2 : ℝ) 3.6, ∃ J₀ S F : ℝ → ℝ, IsWave r R (r + 1) 1.5 J₀ S F := by
+  simp only [isWave_iff]
+  exact SIRS.FixedProtection.waveInNumbers
+
+/-- **The past determines the course**, for all bounded measurable `Q` and `lam`. So a wave is the only course with its past. -/
+theorem past_determines_course (Q lam : ℝ → ℝ) (Q_measurable : Measurable Q) (lam_measurable : Measurable lam)
+    (Q_bounded : ∃ C, ∀ a, 0 ≤ a → |Q a| ≤ C) (lam_bounded : ∃ C, ∀ a, 0 ≤ a → |lam a| ≤ C) (J₀ S F S' F' : ℝ → ℝ)
+    (course : IsCourseAfter Q lam J₀ S F) (course' : IsCourseAfter Q lam J₀ S' F') :
+    EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  exact SIRS.FixedProtection.uniqueCourse Q lam Q_measurable lam_measurable Q_bounded lam_bounded J₀ S F S' F'
+    (isCourseAfter_iff.1 course) (isCourseAfter_iff.1 course')
+
+/-- **Both parts are about the same model.** Without births and deaths, every admissible past gives an admissible start of the
+model with two stages, and every course there satisfies the equations with the protection `P.stillProtected`. Not every start
+of the model with two stages comes from a past. -/
+theorem ordinary_case (P : Params) (valid : P.Valid) (closed : P.m = 0) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) :
+    (P.startOf J₀).Valid ∧ ∀ y z F : ℝ → ℝ, P.IsCourse (P.startOf J₀) y z F →
+      IsCourseAfter P.stillProtected P.lam J₀ (fun t => 1 - y t - z t) F := by
+  obtain ⟨h₁, h₂⟩ := SIRS.FixedProtection.ordinaryCase P.lib (Params.valid_iff.1 valid) closed J₀ (isPast_iff.1 past)
+  exact ⟨Start.valid_iff.2 h₁, fun y z F h => isCourseAfter_iff.2 (h₂ y z F (Params.isCourse_iff.1 h))⟩
+
+/-- **The kind of protection makes the difference.** Take any wave, and replace the fixed time `r` of protection by the protection
+of the ordinary SIRS model with the same mean `r`, two stages of mean `r / 2`. Keep `R0`, the mean infectivity at every time
+since the infection, and the number `J₀ u` of infections at every earlier time `u`. Then the past is still admissible, there
+is a course, and every course tends to the equilibrium with infection.
+
+Who infects how many necessarily changes with the protection, since nobody infects others beyond the own protection. The
+susceptible fraction at time `0` changes as well, because the past infections protect for other times. -/
+theorem settles_with_ordinary_protection (r R p q : ℝ) (one_lt_r : 1 < r) (one_lt_R : 1 < R) (J₀ S F : ℝ → ℝ)
+    (wave : IsWave r R p q J₀ S F) (P : Params) (same : P = ⟨2 / r, 2 / r, 0, oneUnit R⟩) :
+    P.Valid ∧ P.R0 = R ∧ P.duration = r ∧ (∫ a in Ioi 0, fixedTime r a) = r ∧ IsPast P.stillProtected J₀ ∧
+    (∃ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F') ∧
+    ∀ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F' →
+      Tendsto S' atTop (𝓝 (1 / R)) ∧ Tendsto F' atTop (𝓝 ((R - 1) / r)) := by
+  subst same
+  obtain ⟨h₁, h₂, h₃, h₄, h₅, ⟨S₁, F₁, h₆⟩, h₇⟩ :=
+    SIRS.FixedProtection.onlyTheDistributionMatters r one_lt_r R one_lt_R p q J₀ S F (isWave_iff.1 wave)
+  exact ⟨Params.valid_iff.2 h₁, h₂, h₃, h₄, isPast_iff.2 h₅, ⟨S₁, F₁, isCourseAfter_iff.2 h₆⟩,
+    fun S' F' h => h₇ S' F' (isCourseAfter_iff.1 h)⟩
 
 end WaningSIRS

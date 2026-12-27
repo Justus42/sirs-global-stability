@@ -6,8 +6,9 @@ public import Mathlib
 # When does an infection with waning immunity settle?
 
 **The question.** People catch an infection, recover, are protected for a while, and can catch it again. Does such an
-infection always settle at a fixed level, or can it go on in waves? In the SIRS models here it always settles, however the
-infectivity of a person changes with the time since the infection.
+infection always settle at a fixed level, or can it go on in waves? With the protection of the ordinary SIRS model it always
+settles, however the infectivity of a person changes with the time since the infection. If protection lasts exactly the same
+time for everybody, there are waves that never end.
 
 **The model for one population.** After an infection a person passes through two stages of exponential duration, with rates
 `c` and `d`, and cannot be infected in either of them; then the person is fully susceptible again. This is the immunity of
@@ -32,6 +33,16 @@ infected before time `0` exert at time `t`. It only has to be bounded, integrabl
 `i` of a person of city `j`; the courses for different pairs of cities need not be related. Nobody moves. `R0` is the
 spectral radius of the next-generation matrix.
 
+**Protection of fixed length.** The same model without births and deaths, for one population and for any probability `Q a` of
+being still protected at time `a` after the infection. `J₀ u` is the number of infections per unit of time at the time `u`
+before the start, `S` is the susceptible fraction:
+
+`S t = 1 - ∫ u in Iio 0, Q (t - u) * J₀ u - ∫ s in 0..t, Q (t - s) * (S s * F s)`,
+`F t = ∫ u in Iio 0, lam (t - u) * J₀ u + ∫ s in 0..t, lam (t - s) * (S s * F s)`.
+
+Here everybody is protected for exactly the time `r`, `Q = fixedTime r`, and infectious for exactly one unit of time, at the
+constant rate `R`, `lam = oneUnit R`. The two stages above are the case `Q = stillProtected`.
+
 **The results.**
 
 * `exactly_one_course`, `network_exactly_one_course`: every start has exactly one course.
@@ -39,14 +50,20 @@ spectral radius of the next-generation matrix.
   network has to be irreducible.
 * `always_settles`, `network_always_settles`: under the same assumptions every course that starts with infection tends to
   this equilibrium. There is no condition on how long the infection and the protection last.
+* `waves_exist`, `wave_in_numbers`: for protection of fixed length there are waves that repeat themselves forever.
+* `settles_with_ordinary_protection`: replace the fixed time of protection in such a wave by the two stages with the same
+  mean, and the infection settles.
+* `past_determines_course`, `ordinary_case`: the wave is the only course with its past, and both parts are about the same
+  model.
 
 **What is not said.** Nothing is said about `R0 ≤ 1`, about the speed of convergence, about waves on the way to the
 equilibrium, about stability as a statement of its own, about models in which recovery begins only after the latent period
 (SEIRS), about other distributions of the time of protection, gradual loss of immunity or lifelong immunity, about
-deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
+the stability of the waves, their smallest period, other pasts, or for which `r` and `R` there are waves, about deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
 
 It is not claimed that these results were unknown. Special cases and related theorems are known, and there are papers of
-which only the abstracts were available; see `palomar-sirs-einpendeln/EXPLAINER.md`.
+which only the abstracts were available. That there are waves with protection of fixed length has long been known, and so has
+the elliptic function used for the proof, as a travelling wave of the Volterra lattice; see `palomar-sirs-einpendeln/EXPLAINER.md`.
 -/
 
 @[expose] public section
@@ -227,6 +244,64 @@ structure IsEndemic (N : Net ι) (y z F : ι → ℝ) : Prop where
   F_ne_zero : F ≠ 0
 
 end Net
+/-! ## Protection of fixed length -/
+
+/-- The admissible pasts for the protection `Q`. Only the values of `J₀` at times `u < 0` matter. -/
+structure IsPast (Q J₀ : ℝ → ℝ) : Prop where
+  measurable : Measurable J₀
+  nonneg : ∀ u < 0, 0 ≤ J₀ u
+  bounded : ∃ C, ∀ u < 0, J₀ u ≤ C
+  /-- At time `0` at most everybody is protected. -/
+  protected_le_one : ∫ u in Iio 0, Q (-u) * J₀ u ≤ 1
+
+/-- The model with a general protection, for one closed population without births and deaths. `Q a` is the probability of being
+still protected at time `a` after the infection, `lam a` is the mean infectivity, and `J₀ u` is the number of infections per
+unit of time at the time `u < 0`. `S` and `F` are the susceptible fraction and the force of infection from time `0` on, after the past `J₀`. -/
+structure IsCourseAfter (Q lam J₀ S F : ℝ → ℝ) : Prop where
+  S_continuous : ContinuousOn S (Ici 0)
+  F_measurable : Measurable F
+  /-- `F` is bounded in every bounded period of time. -/
+  F_bounded : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, |F t| ≤ C
+  /-- Everybody is susceptible who is not protected by an earlier infection. -/
+  S_eq : ∀ t, 0 ≤ t → S t = 1 - (∫ u in Iio 0, Q (t - u) * J₀ u) - ∫ s in 0..t, Q (t - s) * (S s * F s)
+  /-- Those infected at time `s` contribute `lam (t - s)` at time `t`. -/
+  F_eq : ∀ t, 0 ≤ t → F t = (∫ u in Iio 0, lam (t - u) * J₀ u) + ∫ s in 0..t, lam (t - s) * (S s * F s)
+
+/-- Everybody is protected for exactly the time `r`. -/
+noncomputable def fixedTime (r a : ℝ) : ℝ := if a < r then 1 else 0
+
+/-- The mean infectivity if everybody is infectious for exactly one unit of time, at the constant rate `R`. -/
+noncomputable def oneUnit (R a : ℝ) : ℝ := if a < 1 then R else 0
+
+/-- After the past `J₀`, in which there were infections only during the last time `r`, the infection with a fixed time `r` of
+protection and basic reproduction number `R` goes through the same wave again and again, with period `p`. The largest
+values of `S` and `F` are at least `q` times the smallest ones. -/
+structure IsWave (r R p q : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
+  past : IsPast (fixedTime r) J₀
+  past_eq_zero : ∀ u ≤ -r, J₀ u = 0
+  course : IsCourseAfter (fixedTime r) (oneUnit R) J₀ S F
+  S_pos : ∀ t, 0 ≤ t → 0 < S t
+  S_lt_one : ∀ t, 0 ≤ t → S t < 1
+  F_pos : ∀ t, 0 ≤ t → 0 < F t
+  period_pos : 0 < p
+  S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
+  F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  /-- The past belongs to the same wave: moved by whole periods to times from `0` on, the infections in it are those of the
+  course. Before `-r` there are none, see `past_eq_zero`. -/
+  past_fits : ∀ u ∈ Ioo (-r) 0, ∀ k : ℕ, 0 ≤ u + k * p → J₀ u = S (u + k * p) * F (u + k * p)
+  S_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * S t₂ ≤ S t₁
+  F_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * F t₂ ≤ F t₁
+  /-- The course does not settle, neither at an equilibrium nor anywhere else. -/
+  S_no_limit : ¬ ∃ s, Tendsto S atTop (𝓝 s)
+  F_no_limit : ¬ ∃ f, Tendsto F atTop (𝓝 f)
+
+/-- The start `y₀`, `z₀`, `F₀` that belongs to the past `J₀`: those still in the first stage, those still in
+the second stage, and the force of infection that they exert. -/
+noncomputable def Params.startOf (P : Params) (J₀ : ℝ → ℝ) : Start where
+  y₀ := ∫ u in Iio 0, Real.exp (-P.c * -u) * J₀ u
+  z₀ := ∫ u in Iio 0, (P.stillProtected (-u) - Real.exp (-P.c * -u)) * J₀ u
+  F₀ t := ∫ u in Iio 0, P.lam (t - u) * J₀ u
+
 
 /-! ## The statements for one population -/
 
@@ -285,6 +360,51 @@ theorem network_always_settles (n : ℕ) (N : Net (Fin n)) (valid : N.Valid) (ir
     (start : ∀ i, (A i).Valid) (infected : ∃ i, (A i).Infected) (y z F : Fin n → ℝ → ℝ) (course : N.IsCourse A y z F)
     (i : Fin n) :
     Tendsto (y i) atTop (𝓝 (y₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) ∧ Tendsto (F i) atTop (𝓝 (F₁ i)) := by
+  sorry
+
+/-! ## The statements for protection of fixed length -/
+
+/-- **Permanent waves.** If protection lasts for exactly the time `r`, there are waves that never end. For every `n ≥ 1` and every
+`q` there are a time `r > 2 * n - 1` of protection, an `R > 1` and a wave with swing at least `q` that has the period
+`(r + 1) / n`. It is not stated that this is the smallest period, that the wave is stable, or that other pasts lead to it. -/
+theorem waves_exist (n : ℕ) (one_le : 1 ≤ n) (q : ℝ) :
+    ∃ r > 2 * (n : ℝ) - 1, ∃ R > 1, ∃ J₀ S F : ℝ → ℝ, IsWave r R ((r + 1) / n) q J₀ S F := by
+  sorry
+
+/-- **A wave in numbers**, all in units of the infectious period: protection lasts between 2.2 and 2.4 times as long as it, `R0` is
+between 3.2 and 3.6, and the largest values of `S` and `F` are at least 1.5 times the smallest ones. -/
+theorem wave_in_numbers :
+    ∃ r ∈ Icc (2.2 : ℝ) 2.4, ∃ R ∈ Icc (3.2 : ℝ) 3.6, ∃ J₀ S F : ℝ → ℝ, IsWave r R (r + 1) 1.5 J₀ S F := by
+  sorry
+
+/-- **The past determines the course**, for all bounded measurable `Q` and `lam`. So a wave is the only course with its past. -/
+theorem past_determines_course (Q lam : ℝ → ℝ) (Q_measurable : Measurable Q) (lam_measurable : Measurable lam)
+    (Q_bounded : ∃ C, ∀ a, 0 ≤ a → |Q a| ≤ C) (lam_bounded : ∃ C, ∀ a, 0 ≤ a → |lam a| ≤ C) (J₀ S F S' F' : ℝ → ℝ)
+    (course : IsCourseAfter Q lam J₀ S F) (course' : IsCourseAfter Q lam J₀ S' F') :
+    EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  sorry
+
+/-- **Both parts are about the same model.** Without births and deaths, every admissible past gives an admissible start of the
+model with two stages, and every course there satisfies the equations with the protection `P.stillProtected`. Not every start
+of the model with two stages comes from a past. -/
+theorem ordinary_case (P : Params) (valid : P.Valid) (closed : P.m = 0) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) :
+    (P.startOf J₀).Valid ∧ ∀ y z F : ℝ → ℝ, P.IsCourse (P.startOf J₀) y z F →
+      IsCourseAfter P.stillProtected P.lam J₀ (fun t => 1 - y t - z t) F := by
+  sorry
+
+/-- **The kind of protection makes the difference.** Take any wave, and replace the fixed time `r` of protection by the protection
+of the ordinary SIRS model with the same mean `r`, two stages of mean `r / 2`. Keep `R0`, the mean infectivity at every time
+since the infection, and the number `J₀ u` of infections at every earlier time `u`. Then the past is still admissible, there
+is a course, and every course tends to the equilibrium with infection.
+
+Who infects how many necessarily changes with the protection, since nobody infects others beyond the own protection. The
+susceptible fraction at time `0` changes as well, because the past infections protect for other times. -/
+theorem settles_with_ordinary_protection (r R p q : ℝ) (one_lt_r : 1 < r) (one_lt_R : 1 < R) (J₀ S F : ℝ → ℝ)
+    (wave : IsWave r R p q J₀ S F) (P : Params) (same : P = ⟨2 / r, 2 / r, 0, oneUnit R⟩) :
+    P.Valid ∧ P.R0 = R ∧ P.duration = r ∧ (∫ a in Ioi 0, fixedTime r a) = r ∧ IsPast P.stillProtected J₀ ∧
+    (∃ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F') ∧
+    ∀ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected (oneUnit R) J₀ S' F' →
+      Tendsto S' atTop (𝓝 (1 / R)) ∧ Tendsto F' atTop (𝓝 ((R - 1) / r)) := by
   sorry
 
 end WaningSIRS

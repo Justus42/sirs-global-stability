@@ -7,7 +7,12 @@
     "WaningSIRS.always_settles",
     "WaningSIRS.network_exactly_one_course",
     "WaningSIRS.network_exactly_one_level",
-    "WaningSIRS.network_always_settles"
+    "WaningSIRS.network_always_settles",
+    "WaningSIRS.waves_exist",
+    "WaningSIRS.wave_in_numbers",
+    "WaningSIRS.past_determines_course",
+    "WaningSIRS.ordinary_case",
+    "WaningSIRS.settles_with_ordinary_protection"
   ],
   "definition_names": [],
   "permitted_axioms": [
