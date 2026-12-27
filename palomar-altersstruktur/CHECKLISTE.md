@@ -1,6 +1,6 @@
 # Checkliste für den Palomar-Eintrag zur Altersstruktur
 
-Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen tut nur Justus, und nur nach seiner Freigabe des Wortlauts.
+Stand 27.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen tut nur Justus, und nur nach seiner Freigabe des Wortlauts.
 
 ## Angaben im Formular
 
@@ -22,6 +22,11 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 | `two_stable_levels` | `two_levels` | `pruefungen/pr-289.md` |
 | `level_between` | `middle_level` | `pruefungen/pr-289.md` |
 | `starts_near_the_levels` | `level_starts` | `pruefungen/pr-300.md` |
+| `at_most_one_low_level` | `low_level` | `pruefungen/pr-350.md` |
+| `low_level_in_numbers` | `low_level_numbers` | `pruefungen/pr-350.md` |
+| `exactly_one_if_transmission_is_weak` | `low_transmission_numbers` | `pruefungen/pr-350.md` |
+
+**Die drei letzten Sätze** kamen am 27.12.2026 dazu (Ja von Justus zu diesem einen Inhalt, 26.12.2026). Auswahl: die allgemeine Fassung für „höchstens ein niedriges Niveau“, weil sie der eigentliche Satz ist, dieselbe in Zahlen, weil der Abstract die Zahlen nennt, und „genau eines“ nur in Zahlen. Nicht aufgenommen sind `low_transmission` (allgemeine Schranke, folgt im Beweis fast sofort aus dem ersten Satz und ist ohne Zahlen schwer zu lesen) und `short_example` (zeigt nur, dass die Voraussetzungen erfüllbar sind, in den Metadaten genannt).
 
 **Bewusst weggelassen:** `counterexample` (mehrere Gleichgewichte bei R0 ≈ 10, der Sache nach in `sharp` und in `two_levels` mit `middle_level` enthalten), `convergence` (eng verwandt mit `settling`, dort vom Start aus formuliert) sowie `existence`, `start` und `almostEqual` (bekannt, Proposition 2.2 der Arbeit).
 
@@ -30,7 +35,7 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 ## Erledigt
 
 - [x] Aussagen- und Lösungsdatei bauen, nur die drei üblichen Axiome, `leanchecker` für die Lösungsdatei bestanden (im Container, 26.12.2026).
-- [x] Eigener Abgleich beider Dateien im Container: alle in den sieben Aussagen benutzten Definitionen gleich.
+- [x] Eigener Abgleich beider Dateien im Container: alle in den Aussagen benutzten Definitionen gleich, seit dem 27.12.2026 für alle zehn Aussagen (am gebauten Stand verglichen von der Gegenlese, 83 Deklarationen).
 - [x] Prüfskripte um das vierte Paar erweitert, mit eigenen Negativkontrollen. Vorhandene Prüfungen unverändert. Quelltextprüfung samt allen Kontrollen im Container bestanden.
 - [x] Metadaten gegen das Schema v0.4 geprüft. Einzige Abweichung: Autor und Verantwortlicher als Objekt mit ORCID statt als Text, genau wie im registrierten Netzsatz.
 - [x] Titel von Khan und Zaman 2018 und von Gupur und Li 2004 auf den Verlagsseiten oder bei Crossref nachgesehen. Gupur und Li (Reihenfolge laut Verlag, El-Doma zitiert umgekehrt): Seiten 643–652 laut Crossref, El-Doma druckt 645–654.
@@ -40,13 +45,19 @@ Stand 26.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 
 ## Offen
 
+Rückfallfassung mit sieben Sätzen und freigegebenem Abstract: Commit 98e6970d3548e0ce3e80abd725b8f2b9204afabe.
+
 - [x] `lake comparator` und voller Lauf auf GitHub am Commit 838f0a9 bestanden (Lauf 51927774701, Build 47 Minuten bei einer Grenze von 75).
 - [x] Bericht der Gegenlese (`pruefungen/pr-324.md`, Pull Request 325) ist auf `main`.
 - [x] Runde 14 steht in `LOG.md` (Pull Request 327), auch Faktor 2, Bild und Erklärung und dieser Eintrag.
 - [x] Gegenlese durch ein Modell einer anderen Familie (Protokoll, Abschnitt 8): Gemini 4 Helium (high) über Antigravity, 26.12.2026 (`pruefungen/gegenlesen-antigravity-eintrag-alter.md`). Kein Fehler in den sieben Sätzen, kleine Textbefunde, geprüft und eingearbeitet. Grenzen: kein Lean-Lauf, Beweise nur in Teilen, die zu Eindeutigkeit, Einpendeln und Existenz gar nicht.
 - [x] Welches Modell hinter Antigravity stand: Gemini 4 Helium, Stufe high, laut Justus (26.12.2026). Der Bericht selbst nennt keines, beides steht so im Eintrag.
-- [x] Wortlaut von Titel und Abstract von Justus freigegeben (26.12.2026, mit „from every start with a positive total number of infected people“). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
+- [x] Wortlaut von Titel und Abstract **ohne Punkt 4** von Justus freigegeben (26.12.2026, mit „from every start with a positive total number of infected people“). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
+- [x] Punkt 4 im Abstract: Justus hat Fassung A gewählt (nur „höchstens ein niedriges Niveau“) und den Abstract damit freigegeben (27.12.2026). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
+- [x] Gegenlese der drei neuen Sätze im Eintrag und der geänderten Texte durch eine andere Sitzung am Stand ffbe872 (`pruefungen/eintrag-alter-punkt-4.md`): Lean ohne Befund, ein Zahlenfehler und kleine Ungenauigkeiten im Text, eingearbeitet.
+- [ ] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie, bisher keine, vorgesehen, sobald der Text fest ist.
+- [ ] Voller Lauf auf GitHub samt `lake comparator` mit zehn Sätzen.
 - [ ] Wird nicht am 26.12.2026 eingereicht: Suche in fremden Lean-Repos kurz vorher wiederholen, atlas-lean wächst täglich.
 - [ ] Beide Prüfungen auf GitHub grün am Commit nach dem Merge.
 
@@ -64,6 +75,8 @@ Keine Suche wurde vom Sicherheitsfilter gestoppt.
 
 ## Wortlaut, der leicht falsch wird
 
+- **„R0 höchstens 1,5“ ist falsch** als Bedingung für genau ein Niveau, sobald Raten vom Alter abhängen. Begrenzt wird die Ansteckungskraft, wenn alle infiziert wären. Immer dazu: Infektion höchstens 14 Tage, Schutz mindestens ein halbes Jahr, trennbare Kontakte (`verallgemeinerung/altersstruktur-kurze-infektion-lean/AUSSAGE.md`).
+- **„Höchstens ein Niveau“ nie ohne „niedriges“ oder die Grenze von 13 pro Jahr.** Über Niveaus darüber und über das Einpendeln sagt der Satz nichts.
 - **Grenze 2:** Entscheidend ist ω·δ, also wie oft die mittlere Dauer der Immunität in die Lebensspanne passt. „Bei fester Lebensspanne kann die Grenze höher liegen“ allein ist falsch (`pruefungen/altersstruktur-grenze-2-lean-aussage/BERICHT.md`, Abschnitt 4).
 - **`sharp` sagt nichts über Stabilität.** Stabil sind nur die beiden Niveaus im Beispiel `levelRates`.
 - **4 und 74 von 100** und der Umschlag bei knapp 3 von 100 sind gerechnet, nicht bewiesen.

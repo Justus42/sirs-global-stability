@@ -8,7 +8,10 @@
     "AgeSIRS.unique_iff_factor_le_two",
     "AgeSIRS.two_stable_levels",
     "AgeSIRS.level_between",
-    "AgeSIRS.starts_near_the_levels"
+    "AgeSIRS.starts_near_the_levels",
+    "AgeSIRS.at_most_one_low_level",
+    "AgeSIRS.low_level_in_numbers",
+    "AgeSIRS.exactly_one_if_transmission_is_weak"
   ],
   "definition_names": [],
   "permitted_axioms": [

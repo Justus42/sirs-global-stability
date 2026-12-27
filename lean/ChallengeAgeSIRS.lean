@@ -41,13 +41,21 @@ the paper at almost every age. `R0` is the spectral radius of the next generatio
 * `two_stable_levels`: an example with two equilibria with infection that are both stable and both attract every solution
   that is near them at some time. `level_between`: a third equilibrium lies between them. `starts_near_the_levels`: every
   start near one of the two has exactly one solution, and it tends to that equilibrium.
+* `at_most_one_low_level`: for long immunity, if at almost every age `γ ≥ γ₀` and `δ ≤ δ₀` with `δ₀ ≤ γ₀`, there is at most
+  one equilibrium with infection whose force of infection is at most `(√γ₀ - √δ₀) ^ 2` at almost every age.
+  `low_level_in_numbers`: if the infection lasts on average at most 14 days and immunity at least half a year, this holds
+  for a force of infection of at most 13 per year. `exactly_one_if_transmission_is_weak`: in this case there is exactly one
+  equilibrium with infection if `1 < R0` and the force of infection could never exceed 1.5 times a lower bound of the
+  recovery rate, not even if everybody were infected.
 
 **What is not said.** The rates of the examples are artificial, and nothing follows for real diseases. Nothing is said
 about how large `ω * δ` has to be, about the exact number of equilibria in the examples, about the stability of the
-equilibria in `factor_two_is_sharp`, about the speed of convergence, and about starts far from both levels. That there is
-an equilibrium with infection for `1 < R0` and none for `R0 ≤ 1` is Theorem 3.7 of the paper, and that every start has
-exactly one solution is Proposition 2.2. Whether the other results were known is not claimed either way; see
-`palomar-altersstruktur/EXPLAINER.md`.
+equilibria in `factor_two_is_sharp`, about the speed of convergence, and about starts far from both levels. For long
+immunity nothing is said about equilibria with a larger force of infection, about stability and about solutions that
+depend on time; 14 days and half a year are assumptions for every age, not measured values, and a bound for `R0` alone
+is not claimed to suffice. That there is an equilibrium with infection for `1 < R0` and none for `R0 ≤ 1` is Theorem 3.7
+of the paper, and that every start has exactly one solution is Proposition 2.2. Whether the other results were known is
+not claimed either way; see `palomar-altersstruktur/EXPLAINER.md`.
 
 Two notions of equilibrium occur. In `IsEquilibrium` finitely many ages are exempt from the equations, in
 `IsEquilibriumAE` a null set of ages. For parameters that satisfy the assumptions every equilibrium of the first kind is
@@ -176,6 +184,15 @@ def ThreeEndemic (P : Params) : Prop :=
 
 /-- At almost every age the recovery rate is at most twice the rate at which immunity is lost. -/
 def SlowRecovery (P : Params) : Prop := ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.γ a ≤ 2 * P.δ a
+
+/-- At almost every age the recovery rate is at least `γ₀`, and the rate at which immunity is lost at most `δ₀`. -/
+def RateBounds (P : Params) (γ₀ δ₀ : ℝ) : Prop :=
+  ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), γ₀ ≤ P.γ a ∧ P.δ a ≤ δ₀
+
+/-- `I σ` is the density of infected people of age `σ`. The force of infection that they exert is at most `x` at almost
+every age. -/
+def ForceAtMost (P : Params) (I : ℝ → ℝ) (x : ℝ) : Prop :=
+  ∀ᵐ a ∂volume.restrict (Ioo 0 P.ω), P.force I a ≤ x
 
 /-- `(S, I, R)` is an equilibrium of the model, with the equations at almost every age. The functions are
 absolutely continuous up to every age below `ω`, so that they are the integrals of their derivatives. All
@@ -416,6 +433,36 @@ theorem starts_near_the_levels (B : ℝ) (hB : 0 < B) :
       ((levelRates B).IsEndemicAE S₂ I₂ R₂ ∧ level B I₂ ∈ Ioo 3 5 ∧
         ∀ ε > 0, ε < 1 / 7 →
           (levelRates B).AttractsStarts ε S₂ I₂ R₂ ∧ (levelRates B).HasOtherStart ε S₂ I₂ R₂) := by
+  sorry
+
+/-- **Long immunity: at most one low level.** Under the assumptions of the paper, with separable mixing, let recovery be at
+least as fast as `γ₀` and loss of immunity at most as fast as `δ₀ ≤ γ₀` at almost every age. Two equilibria with infection
+agree at all ages if at both the force of infection is at most `(√γ₀ - √δ₀) ^ 2` at almost every age. Nothing is said about
+equilibria above this bound. -/
+theorem at_most_one_low_level (P : Params) (valid : P.Valid) (separable : P.Separable) (γ₀ δ₀ : ℝ) (order : δ₀ ≤ γ₀)
+    (rates : P.RateBounds γ₀ δ₀) (S I R S' I' R' : ℝ → ℝ) (level : P.IsEndemicAE S I R) (level' : P.IsEndemicAE S' I' R')
+    (low : P.ForceAtMost I ((√γ₀ - √δ₀) ^ 2)) (low' : P.ForceAtMost I' ((√γ₀ - √δ₀) ^ 2)) :
+    EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) := by
+  sorry
+
+/-- **The same in numbers**, for rates per year: if at almost every age the infection lasts on average at most 14 days,
+`γ ≥ 365 / 14`, and immunity at least half a year, `δ ≤ 2`, there is at most one equilibrium with infection whose force of
+infection is at most 13 per year at almost every age. -/
+theorem low_level_in_numbers (P : Params) (valid : P.Valid) (separable : P.Separable) (rates : P.RateBounds (365 / 14) 2)
+    (S I R S' I' R' : ℝ → ℝ) (level : P.IsEndemicAE S I R) (level' : P.IsEndemicAE S' I' R')
+    (low : P.ForceAtMost I 13) (low' : P.ForceAtMost I' 13) :
+    EqOn S S' (Icc 0 P.ω) ∧ EqOn I I' (Icc 0 P.ω) ∧ EqOn R R' (Icc 0 P.ω) := by
+  sorry
+
+/-- **Exactly one level if transmission is weak**, for rates per year. At almost every age let the recovery rate be at least
+`γ₀`, where `γ₀ ≥ 365 / 14`, and `δ ≤ 2`. `P.force P.pop a` is the force of infection on people of age `a` if the whole
+population were infected. If it is at most `1.5 * γ₀` at almost every age and `1 < R0`, there is an equilibrium with
+infection, and every equilibrium with infection agrees with it at all ages. -/
+theorem exactly_one_if_transmission_is_weak (P : Params) (valid : P.Valid) (separable : P.Separable) (γ₀ : ℝ)
+    (fast : 365 / 14 ≤ γ₀) (rates : P.RateBounds γ₀ 2) (weak : P.ForceAtMost P.pop (3 / 2 * γ₀))
+    (above : ∃ r, P.HasR0 r ∧ 1 < r) :
+    ∃ S I R : ℝ → ℝ, P.IsEndemicAE S I R ∧ ∀ S' I' R' : ℝ → ℝ, P.IsEndemicAE S' I' R' →
+      EqOn S' S (Icc 0 P.ω) ∧ EqOn I' I (Icc 0 P.ω) ∧ EqOn R' R (Icc 0 P.ω) := by
   sorry
 
 end AgeSIRS
