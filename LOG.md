@@ -308,3 +308,11 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6, Prüfer high. Die Stufen der Verfasser sind hier nicht belegt.
 - **Eingriffe von Justus, 5:** Auftrag zu (∗); Ja zum Zusatz in Eintrag 3; PDF von Banasiak und M'pika Massoukou 2014 beschafft; Hochladen von 364 freigegeben; Fassung A gewählt. Zusammen sind es 88.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 46. **Verweigert:** das Hochladen von 364, automatisch blockiert, nach einer Karte an Justus erledigt. Bei Merges nichts.
+
+## 27.12.2026, Zwischenstand zu Runde 17 (SIRS-Satz in Lean, Eintrag 3 eingereicht)
+
+- **Eintrag 3:** Justus hat ihn gegen 10 Uhr Berliner Zeit bei Palomar eingereicht, laut ihm mit dem Commit `dcd99fe8c4ce425f7c98b6308a7e54262e7a1cd1`. Noch nicht registriert. Die Dateien des Eintrags bleiben bis dahin gesperrt, auch `CHECKLISTE.md`.
+- **Davor:** Aufnahme der drei Sätze zu kurzen Infektionen (366). Fremde Gegenlese durch Gemini 4 Helium (high, laut Justus) über Antigravity. Sie fand, dass die Umschreibung von „schwach“ weniger verlangte als Lean. Unsere eigene Gegenlese hatte das übersehen. Justus öffnete die Texte dafür noch einmal, berichtigt in 369 (`pr-369` aus 370) und 372.
+- **Hauptziel ist jetzt der SIRS-Satz in Lean**, zuerst für eine Bevölkerung: Aussage vorab geprüft (368), Beweis in Prüfung (371, noch nicht gemergt). Netz: Aussage vorab geprüft (375), Beweis begonnen. Tudor ruht.
+- **Neuheit des SIRS-Satzes ungeklärt** (373), für Netze und eine Bevölkerung, wegen Huo, Yang und Xiang 2019, nur aus dem Abstract und Auszügen bekannt. Eintrag 4 (SIRS-Satz) wird erst formuliert, wenn der Volltext gelesen ist oder Justus anders entscheidet.
+- **Aufträge:** Opus 5.6, Verfasser und Prüfer zum SIRS-Satz in Lean high. Eingriffe und Prüfläufe werden am Ende der Runde gezählt.
