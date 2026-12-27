@@ -204,11 +204,21 @@ sources:
     location: "https://arxiv.org/abs/1708.05726"
     relationship: background
     note: "Infection age and saturation of the whole force of infection, with lasting protection. Relevant parts read."
+  - title: "Genuine and spurious bistability in a simple epidemic model with waning immunity"
+    authors: ["Francesca Scarabel", "Harry Coldwell", "Tyler Cassidy"]
+    id: "doi:10.1016/j.mbs.2026.109671"
+    type: paper
+    location: "Mathematical Biosciences 396 (2026), 109671; arXiv:2511.09196"
+    relationship: background
+    note: "The same class of models, numerically: for gamma distributed durations the shape decides on stability, and a stable equilibrium can coexist with a stable wave. Relevant parts of the arXiv version read, not compared with the printed one."
 
 related_formalizations:
   - id: "PALOMAR-2026-12-25-000226"
     relationship: independent
-    note: "By the same author, in the same repository: networks in which infectiousness is constant during the infection. Together with PALOMAR-2026-12-24-000328 on such networks. Not used in the proofs here. Public Lean repositories of others have not been searched for the theorems of this entry yet."
+    note: "By the same author, in the same repository: networks in which infectiousness is constant during the infection. Together with PALOMAR-2026-12-24-000328 on such networks. Not used in the proofs here."
+  - id: "https://github.com/facebookresearch/atlas-lean/tree/59c1512"
+    relationship: independent
+    note: "In a limited search of public Lean repositories and of the Palomar registry on 27 December 2026 we found no Lean proof of these theorems by others. The closest work we found is in facebookresearch/atlas-lean, main branch at commit 59c1512: WaningImmunityRecurrentVaccination.lean proves that a model with arbitrary infectivity, waning immunity and recurrent vaccination (Foutel-Rodier, Charpentier and Guérin 2025, arXiv:2306.13633) has at most one equilibrium with infection for protection of SIRS type, without a statement on convergence; other files prove convergence for models with constant rates. We have read these statements or their documentation but not checked the proofs. Gaps of the search: the GitHub search for repositories was only partly available, forks were not fully covered, and general tools such as Volterra equations and elliptic functions were looked at by file name only. Report: literatur/2026-12-27_sirs-lean-repos.md (in German)."
 
 status:
   scope: >-
