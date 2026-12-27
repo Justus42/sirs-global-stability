@@ -1,8 +1,8 @@
 # Prüfliste: Enthält Huo, Yang, Xiang 2019 schon unseren SIRS-Satz?
 
-27.12.2026, Claude Opus 5.6 (KI). Der Volltext lag noch nicht vor. Die vier Kernfragen stammen von Justus, die Ergänzungen von mir. [E] = eigene Überlegung, ungeprüft.
+27.12.2026, Claude Opus 5.6 (KI). Der Volltext lag noch nicht vor. Die vier Kernfragen stammen von Justus, die Fragen 13 bis 17 gehen auf einen schriftlichen Nachtrag von Dot (KI) zurück, die übrigen Ergänzungen sind von mir. [E] = eigene Überlegung, ungeprüft.
 
-**Arbeit:** Huo, Yang, Xiang, „Dynamics for an SIRS epidemic model with infection age and relapse on a scale-free network“, J. Franklin Inst. 356 (2019), 7411–7443, <https://doi.org/10.1016/j.jfranklin.2019.03.034>.
+**Arbeit:** Huo, Yang, Xiang, „Dynamics for an SIRS epidemic model with infection age and relapse on a scale-free network“, J. Franklin Inst. 356(13) (2019), 7411–7443, <https://doi.org/10.1016/j.jfranklin.2019.03.034>.
 **Schlüsselstellen:** Modellgleichungen, Voraussetzungen, Theoreme 3.2.2 und 3.4.6. Die Nummern nennt Dot, wir haben sie nicht nachgesehen. Laut Abstract ist das endemische Gleichgewicht für R0 > 1 global asymptotisch stabil, ohne genannte Zusatzbedingung (Wortlaut in `2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitt 8).
 **Unsere Aussage zum Vergleich:** `lean/SIRS/InfectionAge/Statement.lean` in Pull Request 371 (Stand `9d7c0cc`), vor allem `Settling`, dort noch ohne Merge.
 
@@ -38,7 +38,31 @@ Eine Bevölkerung, geschlossen (m = 0) oder mit gemeinsamer Sterberate m > 0 und
 
 **Bemerkung zu 9 [E].** Auch wenn dort nur in der ersten Stufe angesteckt wird, kann fast unser ganzer Fall enthalten sein. Für die Ansteckungen zählt nur die gesamte Schutzdauer, und die ändert sich nicht, wenn man die beiden Stufen vertauscht. Nimmt man die langsamere Stufe als erste, so ist bei c ≠ d jeder unserer Ansteckungsverläufe von der Form β(a)·e^{−min(c,d)·a} mit beschränktem β. Eine Ansteckung nur in der ersten Stufe ist also allein kein Grund, Entwarnung zu geben. Auch die Starts passen, vom Gegenleser nachgerechnet: Für c > d wird aus (y₀, z₀) nach dem Tausch (y₀ + z₀(c−d)/c, z₀·d/c), die Summe und S bleiben gleich. Nur F₀ ist bei uns freier als bei einem Start aus Infizierten nach Infektionsalter.
 
-## Wie das Ergebnis zu lesen ist
+## Zweiter Vergleich: die registrierten Einträge
+
+Dot vergleicht Huo u. a. nicht mit dem Satz oben, sondern mit dem **Netz mit konstanten Raten**: endlich viele Gruppen, beliebige nichtnegative irreduzible Kontaktmatrix W, eigene Raten γᵢ, δᵢ > 0 je Gruppe, keine Geburten und Todesfälle, R0 > 1. Der Volltext ist deshalb auch gegen zwei schon registrierte Einträge zu prüfen:
+
+| Eintrag | Was zu vergleichen ist |
+|---|---|
+| **Eintrag 1**, PALOMAR-2026-12-24-000328 | `SIRS.threshold_basic` in `lean/Challenge.lean` ist genau Dots Modell, `threshold` dasselbe mit Geburten und Todesfällen |
+| **Netzsatz**, PALOMAR-2026-12-25-000226 | `NetworkSAIRS.convergence` in `lean/ChallengeNetworkSAIRS.lean` enthält Dots Modell als Sonderfall: keine Geburten, Todesfälle und Impfung, in beiden Stadien gleiche Ansteckung und gleiche Genesungsrate [E] |
+
+Keiner der beiden Einträge nennt Huo u. a. Im Repo stand die Arbeit seit dem 22.12.2026 nur in `2026-12-22_kernergebnisse.md` (Abschnitt 2.2, Immunstufen), nicht beim Vergleich mit dem Hauptsatz.
+
+| Nr. | Frage | Warum sie zählt |
+|---|---|---|
+| 13 | Welche Mischungsmatrix steht im Modell? Nur unkorrelierte Mischung nach Knotengrad, oder auch Korrelationen oder beliebige Matrizen? Benutzt der Beweis Symmetrie oder Rang eins? | Bei unkorrelierter Mischung hat W Rang eins. Beliebige irreduzible Matrizen wären dann nicht enthalten [E] |
+| 14 | Dürfen Genesung und Schutzverlust vom Knotengrad abhängen? | Bei uns hat jede Gruppe eigene Raten. Für Rang eins mit gleicher Genesungsrate in allen Gruppen ist das Einpendeln ohnehin bekannt (Gatti, Como 2026, in Eintrag 1 genannt) |
+| 15 | Sind konstante Raten und Rückfall null erlaubt, und folgt daraus **exakt** unser Gleichungssystem, nicht nur ein ähnliches? Stören Geburten, Todesfälle, Glattheitsannahmen oder eine feste Gradverteilung? | Erst dann ist es ein Sonderfall |
+| 16 | Gilt der Satz für alle Starts mit Infektion, auch wenn einzelne Gruppen am Anfang keine Infizierten oder keine Empfänglichen haben? Wird die Persistenz für alle diese Starts bewiesen? | Unsere Sätze verlangen nur Infektion in irgendeiner Gruppe |
+| 17 | Was sagt die Arbeit bei R0 = 1? | Laut Abstract gilt der Teil ohne Infektion nur für R0 < 1. Unsere Einträge schließen R0 = 1 ein |
+| 18 | Ändern die beiden Impfstrategien das Modell, für das Theorem 3.4.6 gilt, oder nur R0? | Der Netzsatz enthält Impfung und Schutzverlust auf Netzen |
+
+**Bemerkung zum Netzsatz [E].** Zwei ansteckende Stadien mit konstanten Raten lassen sich für frisch Angesteckte auch als **ein** Stadium schreiben, in dem Ansteckung und Genesung vom Infektionsalter abhängen. Erlauben Huo u. a. eine altersabhängige Genesung (Frage 1), könnte ihr Satz also auch Fälle mit zwei Stadien und verschiedenen Genesungsraten berühren, aber nur für ihre Art der Mischung.
+
+**Einstufung je Eintrag, nach Dot:** (a) unser Satz folgt als Sonderfall, (b) nur ein echter Sonderfall unseres Satzes ist bekannt, (c) keine direkte Folgerung in eine der Richtungen, (d) offen. Bis zum Volltext gilt überall (d). Ist nur Mischung nach Knotengrad erlaubt, kommt (a) für beide Einträge nicht in Frage [E]. Die Texte der registrierten Einträge ändert nur Justus, falls er das will.
+
+## Wie das Ergebnis zu lesen ist (Satz für eine Bevölkerung)
 
 - **Unser Satz für eine Bevölkerung wäre im Wesentlichen bekannt**, wenn alles zugleich zutrifft: Ansteckung beliebig nach Infektionsalter, Genesung und Schutzverlust mit beliebigen konstanten Raten, Rückfall null und Krankheitstote null erlaubt, Ansteckung proportional zu S mal Ansteckungskraft, eine Gradklasse oder vom Grad unabhängige Ansteckung erlaubt, keine Ungleichung zwischen den Raten, und der Beweis trägt. Verlangt der Satz m > 0, gilt das nur für den Fall mit Geburten und Todesfällen.
 - **Teilweise bekannt**, wenn eine Bedingung an die Raten, die Verläufe oder die Starts bleibt. Dann den gemeinsamen Bereich genau benennen.
