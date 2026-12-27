@@ -64,4 +64,4 @@ In keinem Schritt kommt vor, ob m_i null ist oder nicht. Deshalb kostet die Misc
 
 SEIRS, also Modelle, in denen die Genesung erst nach der Latenz beginnt (hier läuft sie ab der Ansteckung, auch wenn `lam` eine Latenz hat). Außerdem: R0 ≤ 1, nicht irreduzible Netze, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, Umzüge, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit.
 
-**Literatur:** Neuheit wird nicht behauptet. Die nächsten bekannten Sätze stehen in `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, die nur aus Abstracts bekannten Arbeiten dort in Abschnitt 8.
+**Literatur:** Neuheit wird nicht behauptet. Die nächsten bekannten Sätze stehen in `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitt 4, die nur aus Abstracts bekannten Arbeiten dort in Abschnitt 8.

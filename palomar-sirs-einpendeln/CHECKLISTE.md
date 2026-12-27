@@ -60,8 +60,8 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 
 ## Offen
 
-- [ ] **Feste Verzögerung:** Der Pull Request des Verfassers (Commit `e08f851`) muss auf `main`, erst danach wird der Pull Request dieses Eintrags geöffnet. Dann die Prüfsummen der acht Dateien in `lean/SIRS/InfectionDelay/` mit der Tabelle im Prüfbericht vergleichen. Beweis geprüft, Textstellen und Aussagen gelesen (`pruefungen/eintrag-sirs-einpendeln.md`, Abschnitt 9), Befunde eingearbeitet.
-- [ ] Pull Requests 392, 393, 395, 403 und der Sammel-PR zu Vorsicht und Gammaverteilungen (Commit `0bb3d00`) auf `main`. Dieser Zweig enthält sie schon, `GammaProtection` hat den geprüften Git-Baum `62548d95`.
+- [ ] Pull Request 416 (feste Verzögerung) auf `main`. Dieser Zweig enthält seinen Kopf `b4954e2`. Die Prüfsummen der acht Dateien in `lean/SIRS/InfectionDelay/` stimmen mit der Tabelle im Prüfbericht überein. Textstellen und Aussagen gelesen (`pruefungen/eintrag-sirs-einpendeln.md`, Abschnitt 9), Befunde eingearbeitet.
+- [x] Die übrigen Beweise sind auf `main` (Pull Requests 392 und 410), die Bibliotheksordner sind hier dieselben.
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
 - [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachgelesen am Stand `96e6578` (Abschnitt 8 des Berichts), danach nur noch zwei Wortänderungen nach Vorschlag des Lesers.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
