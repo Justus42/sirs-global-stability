@@ -1,6 +1,6 @@
 # Gemischte Schutzdauern und Krankheitstote: was herauskam
 
-27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**, Handbeweis. Die erste Fassung (R0 bis 2) hat eine andere Sitzung gelesen und ihren Rechenschritt mit einem eigenen Programm bestätigt (`../../pruefungen/pr-396.md`). Die stärkere Fassung hier (R0 bis 3) hat noch niemand gelesen. Herleitung: `SATZ.md`. Auftrag: Vermutung 8 aus `../schutzverlauf-verstaerkung/SATZ.md` beweisen oder widerlegen.
+27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**, Handbeweis. Eine andere Sitzung desselben KI-Modells hat ihn gelesen und die Rechenschritte mit einem eigenen Programm bestätigt (`../../pruefungen/pr-400.md`, die erste Fassung bis R0 = 2: `../../pruefungen/pr-396.md`). Ein Mathematiker hat ihn nicht gelesen. Herleitung: `SATZ.md`. Auftrag: Vermutung 8 aus `../schutzverlauf-verstaerkung/SATZ.md` beweisen oder widerlegen.
 
 **Ergebnis: ein Teilsatz, kein Gegenbeispiel.** Die volle Vermutung bleibt offen.
 
@@ -37,4 +37,4 @@ Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
 ## Wie weiter
 
-R0 bis 4 scheint mit derselben Größe noch zu gehen (Faktor etwa 5), ab R0 = 5 nicht mehr. Für alles darüber und für sehr seltene lange Dauern fehlt eine neue Idee. Zuerst sollte eine andere Sitzung die neue Fassung lesen und Lemma 5 und 6 mit einem eigenen Programm prüfen.
+R0 bis 4 scheint mit derselben Größe noch zu gehen (Faktor etwa 5), ab R0 = 5 nicht mehr. Für alles darüber und für sehr seltene lange Dauern fehlt eine neue Idee. Ob der Teilsatz in Lean und in einen Eintrag kommt, entscheidet Justus.

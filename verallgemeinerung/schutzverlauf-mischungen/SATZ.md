@@ -2,7 +2,7 @@
 
 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Teilergebnis zu Vermutung 8 in [V] = `../schutzverlauf-verstaerkung/SATZ.md`, die offen bleibt. Neuheit nicht behauptet, Suche: `../../literatur/2026-12-27_schutzmischungen-neuheit.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`. Kurzfassung: `BERICHT.md`.
 
-**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. **Das Neue hat noch niemand gelesen.** Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert.
+**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. Auch sie hat eine andere Sitzung desselben KI-Modells gelesen, Stand `f56e645` (`../../pruefungen/pr-400.md`: trägt), aber kein Mathematiker. Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert.
 
 ## 1. Modell und Aussage
 
@@ -178,7 +178,7 @@ Nur `lemma_check.py` gehört zum Beweis, es rechnet exakt. Alles andere ist Glei
 
 ## 7. Schwache Stellen
 
-1. Lemma 5 und 6 hängen an einem Programm des Verfassers. Für die Fassung hier fehlt ein zweites, unabhängiges (das des Prüfers gehört zur ersten Fassung).
+1. Lemma 5 und 6 hängen an Rechnungen mit dem Computer. Der Prüfer hat beide mit einem eigenen, anders gebauten Programm streng bestätigt (`../../pruefungen/pr-400.md`, Abschnitt 3).
 2. Fall A: die Schranke u ≥ (1 + x/X')/Λ und das Ersetzen von X' durch X.
 3. Fall B: die Aufteilung nach β und das Vorzeichen −βG = q − β + c.
 4. Satz 1 stützt sich ganz auf [Q] 4 und 5, Folgerung 3 zusätzlich auf [C] Folgerung 3.
