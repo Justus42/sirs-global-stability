@@ -1,0 +1,41 @@
+$ sim 2 150 11 0.01 4000
+  not yet: n=3 R0=1.32 deviation in the middle 0.0585, at the end 0.001
+stages=2 runs=150 dt=0.01 T=4000: settled 149, others 1 (largest end/middle 0.0172)
+  births in some cities only: 109, no city infects itself: 97, nobody susceptible at the start: 70
+  function of the proof, 150 runs: largest single rise / total fall = 0.00079
+$ sim 2 150 12 0.01 4000
+  not yet: n=4 R0=1.56 deviation in the middle 0.0986, at the end 0.0114
+stages=2 runs=150 dt=0.01 T=4000: settled 149, others 1 (largest end/middle 0.115)
+  births in some cities only: 98, no city infects itself: 102, nobody susceptible at the start: 74
+  function of the proof, 150 runs: largest single rise / total fall = 0.0014
+$ sim 2 60 14 0.005 1000
+  not yet: n=3 R0=1.24 deviation in the middle 0.0277, at the end 0.00162
+  not yet: n=2 R0=1.14 deviation in the middle 2.75, at the end 0.532
+  not yet: n=2 R0=2.87 deviation in the middle 0.16, at the end 0.00365
+  not yet: n=2 R0=1.78 deviation in the middle 1.25, at the end 0.0799
+stages=2 runs=60 dt=0.005 T=1000: settled 56, others 4 (largest end/middle 0.194)
+  births in some cities only: 42, no city infects itself: 42, nobody susceptible at the start: 33
+  function of the proof, 60 runs: largest single rise / total fall = 0.0011
+$ sim 2 60 14 0.01 1000
+  not yet: n=3 R0=1.24 deviation in the middle 0.0255, at the end 0.00149
+  not yet: n=2 R0=1.14 deviation in the middle 2.49, at the end 0.472
+  not yet: n=2 R0=2.87 deviation in the middle 0.152, at the end 0.00336
+  not yet: n=2 R0=1.78 deviation in the middle 1.27, at the end 0.0794
+stages=2 runs=60 dt=0.01 T=1000: settled 56, others 4 (largest end/middle 0.189)
+  births in some cities only: 42, no city infects itself: 42, nobody susceptible at the start: 33
+  function of the proof, 60 runs: largest single rise / total fall = 0.005
+$ sim 20 100 13 0.01 4000
+  not yet: n=3 R0=3.81 deviation in the middle 5.1, at the end 5.1
+  not yet: n=2 R0=3.09 deviation in the middle 3.55, at the end 3.55
+  not yet: n=3 R0=5.11 deviation in the middle 16.1, at the end 16.1
+  not yet: n=2 R0=3.76 deviation in the middle 32.5, at the end 32.5
+  not yet: n=2 R0=3.41 deviation in the middle 6.12, at the end 6.12
+  not yet: n=3 R0=2.27 deviation in the middle 13.4, at the end 13.4
+  not yet: n=2 R0=5.86 deviation in the middle 6.61, at the end 6.61
+  not yet: n=4 R0=3.71 deviation in the middle 3.41, at the end 3.41
+  not yet: n=2 R0=5.25 deviation in the middle 3.94, at the end 3.94
+  not yet: n=4 R0=3.76 deviation in the middle 10.9, at the end 10.9
+  not yet: n=4 R0=4.96 deviation in the middle 3.41, at the end 3.41
+  not yet: n=2 R0=2.73 deviation in the middle 0.232, at the end 0.339
+stages=20 runs=100 dt=0.01 T=4000: settled 81, others 19 (largest end/middle 1.46)
+  births in some cities only: 80, no city infects itself: 63, nobody susceptible at the start: 54
