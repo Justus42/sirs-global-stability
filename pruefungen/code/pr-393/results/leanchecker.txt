@@ -1,0 +1,8 @@
+SIRS.FixedProtection.Compare exit 0 0 bytes
+SIRS.FixedProtection.Elliptic exit 0 0 bytes
+SIRS.FixedProtection.Main exit 0 0 bytes
+SIRS.FixedProtection.Numbers exit 0 0 bytes
+SIRS.FixedProtection.Profile exit 0 0 bytes
+SIRS.FixedProtection.Root exit 0 0 bytes
+SIRS.FixedProtection.Statement exit 0 0 bytes
+SIRS.FixedProtection.WaveFacts exit 0 0 bytes

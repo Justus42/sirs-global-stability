@@ -1,0 +1,152 @@
+module
+
+public import SIRS.FixedProtection.Main
+public import SIRS.FixedProtection.Compare
+
+/-!
+Checks for the review of `SIRS.FixedProtection` at commit 9fca545. Everything here is derived from the statements in
+`Statement.lean` and from the proved theorems, not from the inside of their proofs.
+-/
+
+open Set Filter Topology MeasureTheory SIRS SIRS.FixedProtection
+
+/-! ### The proved theorems are literally the statements -/
+
+example : WavesExist := wavesExist
+example : WaveInNumbers := waveInNumbers
+example : OnlyTheDistributionMatters := onlyTheDistributionMatters
+example : UniqueCourse := uniqueCourse
+example : OrdinaryCase := ordinaryCase
+
+variable {r R p q : ℝ} {J₀ S F : ℝ → ℝ}
+
+/-! ### The equations without `Q`, `lam` and the past -/
+
+theorem infections_integrable (W : IsWave r R p q J₀ S F) {t : ℝ} (ht : 0 ≤ t) :
+    IntervalIntegrable (fun s => S s * F s) volume 0 t := by
+  obtain ⟨C, hC⟩ := W.course.F_bounded t
+  rw [intervalIntegrable_iff_integrableOn_Icc_of_le ht]
+  have hF : IntegrableOn F (Icc 0 t) :=
+    Measure.integrableOn_of_bounded (M := C) (by simp) W.course.F_measurable.aestronglyMeasurable
+      ((ae_restrict_mem measurableSet_Icc).mono fun s hs => hC s hs)
+  exact hF.continuousOn_mul (W.course.S_continuous.mono Icc_subset_Ici_self) isCompact_Icc
+
+theorem last_window {g : ℝ → ℝ} {ℓ k t : ℝ} (hℓ : 0 ≤ ℓ) (hℓt : ℓ ≤ t) (hg : IntervalIntegrable g volume 0 t) :
+    (∫ s in 0..t, (if t - s < ℓ then k else 0) * g s) = k * ∫ s in t - ℓ..t, g s := by
+  have h0 : 0 ≤ t - ℓ := by linarith
+  have sub1 : uIcc 0 (t - ℓ) ⊆ uIcc 0 t := by
+    rw [uIcc_of_le h0, uIcc_of_le (hℓ.trans hℓt)]; exact Icc_subset_Icc le_rfl (by linarith)
+  have sub2 : uIcc (t - ℓ) t ⊆ uIcc 0 t := by
+    rw [uIcc_of_le (by linarith : t - ℓ ≤ t), uIcc_of_le (hℓ.trans hℓt)]; exact Icc_subset_Icc h0 le_rfl
+  have e1 : EqOn (fun _ => (0 : ℝ)) (fun s => (if t - s < ℓ then k else 0) * g s) (uIoc 0 (t - ℓ)) := fun s hs => by
+    rw [uIoc_of_le h0] at hs
+    simp [show ¬ t - s < ℓ by linarith [hs.2]]
+  have e2 : EqOn (fun s => k * g s) (fun s => (if t - s < ℓ then k else 0) * g s) (uIoc (t - ℓ) t) := fun s hs => by
+    rw [uIoc_of_le (by linarith : t - ℓ ≤ t)] at hs
+    simp [show t - s < ℓ by linarith [hs.1]]
+  have i1 : IntervalIntegrable (fun s => (if t - s < ℓ then k else 0) * g s) volume 0 (t - ℓ) :=
+    (intervalIntegrable_const (c := (0 : ℝ))).congr e1
+  have i2 : IntervalIntegrable (fun s => (if t - s < ℓ then k else 0) * g s) volume (t - ℓ) t :=
+    ((hg.mono_set sub2).const_mul k).congr e2
+  rw [← intervalIntegral.integral_add_adjacent_intervals i1 i2, ← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_congr_ae (ae_of_all _ e1), ← intervalIntegral.integral_congr_ae (ae_of_all _ e2)]
+  simp
+
+/-- From time `r` on: susceptible is who was not infected during the last time `r`, and the force of infection is `R` times
+the number of those infected during the last unit of time. No past, no `Q`, no `lam`. -/
+theorem textbook (hr : 1 < r) (W : IsWave r R p q J₀ S F) {t : ℝ} (ht : r ≤ t) :
+    S t = 1 - (∫ s in t - r..t, S s * F s) ∧ F t = R * ∫ s in t - 1..t, S s * F s := by
+  have ht0 : 0 ≤ t := by linarith
+  have hi := infections_integrable W ht0
+  have z : ∀ {k ℓ : ℝ}, ℓ ≤ r → ∫ u in Iio 0, (if t - u < ℓ then k else 0) * J₀ u = 0 := fun {k ℓ} hℓ => by
+    refine setIntegral_eq_zero_of_forall_eq_zero fun u hu => ?_
+    have hu' : u < 0 := hu
+    simp [show ¬ t - u < ℓ by linarith]
+  have h1 := W.course.S_eq t ht0
+  have h2 := W.course.F_eq t ht0
+  simp only [fixedTime, oneUnit] at h1 h2
+  rw [z le_rfl, last_window (by linarith) ht hi] at h1
+  rw [z hr.le, last_window zero_le_one (by linarith) hi] at h2
+  exact ⟨by linarith, by linarith⟩
+
+/-- `WavesExist` in plain terms, without any definition of the project. -/
+theorem plain (n : ℕ) (hn : 1 ≤ n) (q : ℝ) : ∃ r R : ℝ, 2 * (n : ℝ) - 1 < r ∧ 1 < R ∧ ∃ S F : ℝ → ℝ,
+    (∀ t, r ≤ t → S t = 1 - (∫ s in t - r..t, S s * F s) ∧ F t = R * ∫ s in t - 1..t, S s * F s) ∧
+    (∀ t, 0 ≤ t → 0 < S t ∧ S t < 1 ∧ 0 < F t ∧ S (t + (r + 1) / n) = S t ∧ F (t + (r + 1) / n) = F t) ∧
+    (∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * S t₂ ≤ S t₁) ∧ (∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * F t₂ ≤ F t₁) ∧
+    (¬ ∃ s, Tendsto S atTop (𝓝 s)) ∧ ¬ ∃ f, Tendsto F atTop (𝓝 f) := by
+  obtain ⟨r, hr, R, hR, J₀, S, F, W⟩ := wavesExist n hn q
+  have hr' : 2 * (n : ℝ) - 1 < r := hr
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  exact ⟨r, R, hr', hR, S, F, fun t ht => textbook (by linarith) W ht,
+    fun t ht => ⟨W.S_pos t ht, W.S_lt_one t ht, W.F_pos t ht, W.S_periodic t ht, W.F_periodic t ht⟩,
+    W.S_swing, W.F_swing, W.S_no_limit, W.F_no_limit⟩
+
+/-! ### `past_fits` -/
+
+/-- It fixes the past at every time between `-r` and `0`: there always is a whole number of periods that leads to the course. -/
+theorem past_everywhere (W : IsWave r R p q J₀ S F) {u : ℝ} (hu : u ∈ Ioo (-r) 0) :
+    ∃ k : ℕ, 0 ≤ u + k * p ∧ J₀ u = S (u + k * p) * F (u + k * p) := by
+  obtain ⟨k, hk⟩ := exists_nat_ge (-u / p)
+  have h : 0 ≤ u + k * p := by
+    have := (div_le_iff₀ W.period_pos).1 hk
+    linarith
+  exact ⟨k, h, W.past_fits u hu k h⟩
+
+/-- The past is positive during the whole last time `r`, so it is not empty. -/
+theorem past_pos (W : IsWave r R p q J₀ S F) {u : ℝ} (hu : u ∈ Ioo (-r) 0) : 0 < J₀ u := by
+  obtain ⟨k, hk, e⟩ := past_everywhere W hu
+  rw [e]; exact mul_pos (W.S_pos _ hk) (W.F_pos _ hk)
+
+/-- The course and its period determine the past at every earlier time. -/
+theorem past_unique {q' : ℝ} {J₁ : ℝ → ℝ} (W : IsWave r R p q J₀ S F) (W' : IsWave r R p q' J₁ S F) :
+    EqOn J₀ J₁ (Iio 0) := fun u hu => by
+  by_cases h : u ≤ -r
+  · rw [W.past_eq_zero u h, W'.past_eq_zero u h]
+  · obtain ⟨k, hk, e⟩ := past_everywhere W ⟨not_le.1 h, hu⟩
+    rw [e, W'.past_fits u ⟨not_le.1 h, hu⟩ k hk]
+
+/-- An otherwise free past is excluded: doubling the past of a wave never gives a wave with the same course. -/
+theorem past_not_free (hr : 1 < r) (W : IsWave r R p q J₀ S F) : ¬ IsWave r R p q (fun u => 2 * J₀ u) S F := fun W' => by
+  have hu : (-1 : ℝ) ∈ Ioo (-r) 0 := ⟨by linarith, by norm_num⟩
+  have h := past_unique W W' (show (-1 : ℝ) ∈ Iio 0 by norm_num)
+  have := past_pos W hu
+  linarith [show J₀ (-1) = 2 * J₀ (-1) from h]
+
+/-! ### The comparison is about something that exists -/
+
+/-- One past, one mean infectivity, one mean time of protection: with the fixed time `S` has no limit, with the two stages
+every course tends to the equilibrium. In both models the course exists and is the only one. -/
+theorem both : ∃ r ∈ Icc (2.2 : ℝ) 2.4, ∃ R ∈ Icc (3.2 : ℝ) 3.6, ∃ J₀ : ℝ → ℝ, ∃ P : InfectionAge.Params,
+    P.c = 2 / r ∧ P.d = 2 / r ∧ P.m = 0 ∧ P.lam = oneUnit R ∧ P.duration = r ∧
+    (∃ S F, IsCourse (fixedTime r) (oneUnit R) J₀ S F) ∧
+    (∀ S F, IsCourse (fixedTime r) (oneUnit R) J₀ S F → ¬ ∃ s, Tendsto S atTop (𝓝 s)) ∧
+    (∃ S F, IsCourse P.stillProtected (oneUnit R) J₀ S F) ∧
+    ∀ S F, IsCourse P.stillProtected (oneUnit R) J₀ S F → Tendsto S atTop (𝓝 (1 / R)) := by
+  obtain ⟨r, hr, R, hR, J₀, S, F, W⟩ := waveInNumbers
+  have h1 : 1 < r := by linarith [hr.1]
+  have h2 : 1 < R := by linarith [hR.1]
+  obtain ⟨-, -, hd, -, -, he, hl⟩ := onlyTheDistributionMatters r h1 R h2 _ _ J₀ S F W
+  refine ⟨r, hr, R, hR, J₀, ⟨2 / r, 2 / r, 0, oneUnit R⟩, rfl, rfl, rfl, rfl, hd, ⟨S, F, W.course⟩, ?_, he,
+    fun S' F' h => (hl S' F' h).1⟩
+  rintro S' F' h ⟨s, hs⟩
+  obtain ⟨e, -⟩ := uniqueCourse (fixedTime r) (oneUnit R) (fixedTime_measurable r) (oneUnit_measurable R)
+    ⟨1, fun a _ => by unfold fixedTime; split_ifs <;> simp⟩
+    ⟨R, fun a _ => by unfold oneUnit; split_ifs <;> simp [abs_of_pos (by linarith : 0 < R)]; linarith⟩ J₀ S F S' F' W.course h
+  exact W.S_no_limit ⟨s, hs.congr' ((eventually_ge_atTop 0).mono fun t ht => e ht)⟩
+
+/-- `1 / R` and `(R - 1) / r` is also the equilibrium for the fixed time of protection. -/
+theorem same_equilibrium (hr : 0 < r) (hR : 0 < R) :
+    1 / R = 1 - r * (1 / R * ((R - 1) / r)) ∧ (R - 1) / r = R * (1 / R * ((R - 1) / r)) := by
+  constructor <;> field_simp
+  ring
+
+/-- The swing in `WaveInNumbers` is a real one: the condition with `q = 1.5` already excludes constant functions. -/
+theorem swing_real (W : IsWave r R p 1.5 J₀ S F) : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, F t₂ < F t₁ := by
+  obtain ⟨t₁, h₁, t₂, h₂, h⟩ := W.F_swing
+  exact ⟨t₁, h₁, t₂, h₂, by linarith [W.F_pos t₂ h₂]⟩
+
+#print axioms plain
+#print axioms both
+#print axioms past_unique
+#print axioms past_not_free
