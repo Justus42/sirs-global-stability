@@ -1,6 +1,6 @@
 # Aussage: Das gewöhnliche SIRS mit beliebigem Ansteckungsverlauf pendelt sich auch im Netz ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. Die Aussage hat eine andere Sitzung gelesen (Bericht: `../../pruefungen/schutzverlauf-sirs-netz-lean-aussage/`), danach wurden nur zwei Erklärungen berichtigt (`nextGen` und Start mit Infektion). Der Beweis steht in Lean in `lean/SIRS/InfectionNetwork/`, der Weg in `BEWEIS.md`. Eine dritte Sitzung hat Beweis und Beweisweg geprüft und nichts zu ändern gefunden (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status weiter **behauptet**, bis der volle GitHub-Lauf grün ist. Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. Die Aussage hat eine andere Sitzung gelesen (Bericht: `../../pruefungen/schutzverlauf-sirs-netz-lean-aussage/`), danach wurden nur zwei Erklärungen berichtigt (`nextGen` und Start mit Infektion). Der Beweis steht in Lean in `lean/SIRS/InfectionNetwork/`, der Weg in `BEWEIS.md`. Eine dritte Sitzung hat Beweis und Beweisweg geprüft und am Lean-Code nichts zu ändern gefunden (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status weiter **behauptet**, bis der volle GitHub-Lauf grün ist. Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
 
 ## Modell
 
@@ -64,4 +64,4 @@ In keinem Schritt kommt vor, ob m_i null ist oder nicht. Deshalb kostet die Misc
 
 SEIRS, also Modelle, in denen die Genesung erst nach der Latenz beginnt (hier läuft sie ab der Ansteckung, auch wenn `lam` eine Latenz hat). Außerdem: R0 ≤ 1, nicht irreduzible Netze, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, Umzüge, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit.
 
-**Literatur:** Neuheit wird nicht behauptet. Die nächsten bekannten Sätze stehen in `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, die nur aus Abstracts bekannten Arbeiten dort in Abschnitt 8.
+**Literatur:** Neuheit wird nicht behauptet. Die nächsten bekannten Sätze stehen in `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitt 4, die nur aus Abstracts bekannten Arbeiten dort in Abschnitt 8.
