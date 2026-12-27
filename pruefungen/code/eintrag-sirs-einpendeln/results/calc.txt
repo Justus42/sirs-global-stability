@@ -1,0 +1,14 @@
+variation of shape 2, 3, 2.2: 0.7071067811865476 0.5773502691896257 0.674199862463242  sqrt(pi^2/8 - 1): 0.483425847608679
+level per 1000 and day, R0 = 3, T = 375 days: 1.777777777777778
+shape 3: the proof reaches R0 = 1.309
+shape 2.2: the proof reaches R0 = 1.029
+two phases with rates 1, 1: variation 0.7071
+two phases with rates 1, 10: variation 0.9136
+two phases with rates 1, 1000: variation 0.9990
+two values 1 and 9: variation 1.3333333333333335  mean of the sine -1.0
+shape 2, infectivity like Q: S between 0.3333 and 0.3333 in the last 100 of 600 time units
+shape 2, infectivity first unit: S between 0.3333 and 0.3333 in the last 100 of 600 time units
+shape 3, infectivity like Q: S between 0.3333 and 0.3333 in the last 100 of 600 time units
+shape 3, infectivity first unit: S between 0.3333 and 0.3333 in the last 100 of 600 time units
+shape 30, infectivity like Q: S between 0.3333 and 0.3333 in the last 100 of 600 time units
+shape 30, infectivity first unit: S between 0.0574 and 0.9928 in the last 100 of 600 time units
