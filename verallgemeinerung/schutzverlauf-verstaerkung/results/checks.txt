@@ -1,0 +1,3 @@
+A: min of left minus right away from the jumps -0.0004100358745200705  max |diff| on (0.01,.99) 0.0004889309203722492
+A: extremal mass,mean,second [1.0, 0.40528473456935105, 0.20264236728467552]  CV 0.48342584760867924  min E sin 3.1621918298609213e-15
+C: max Q(g(F))-Q(F) = 0.0  control x^1.5: 1.1507827911793018
