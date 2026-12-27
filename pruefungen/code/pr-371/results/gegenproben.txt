@@ -1,0 +1,30 @@
+unchanged: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main ok; Controls ok;
+unchanged: audit exit 0
+gap: Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main ok; Controls ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.InfectionAge.Regular.state depends on sorryAx
+FORBIDDEN AXIOM: SIRS.InfectionAge.state_tendsto depends on sorryAx
+FORBIDDEN AXIOM: SIRS.InfectionAge.loss_nonneg depends on sorryAx
+FORBIDDEN AXIOM: SIRS.InfectionAge.gap_nonneg depends on sorryAx
+FORBIDDEN AXIOM: SIRS.InfectionAge.eq_of_loss_eq_zero depends on sorryAx
+FORBIDDEN AXIOM: SIRS.InfectionAge.settling depends on sorryAx
+axiom: Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main ok; Controls ok;
+axiom: audit exit 1
+FORBIDDEN AXIOM: SIRS.InfectionAge.Regular.state depends on SIRS.InfectionAge.gap_nonneg
+FORBIDDEN AXIOM: SIRS.InfectionAge.state_tendsto depends on SIRS.InfectionAge.gap_nonneg
+FORBIDDEN AXIOM: SIRS.InfectionAge.loss_nonneg depends on SIRS.InfectionAge.gap_nonneg
+FORBIDDEN AXIOM: SIRS.InfectionAge.gap_nonneg depends on SIRS.InfectionAge.gap_nonneg
+FORBIDDEN AXIOM: SIRS.InfectionAge.eq_of_loss_eq_zero depends on SIRS.InfectionAge.gap_nonneg
+FORBIDDEN AXIOM: SIRS.InfectionAge.settling depends on SIRS.InfectionAge.gap_nonneg
+start-without-infection: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main FAILS: Main.lean:82:33: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal 
+lemma-A-other-constant: Inequality FAILS: Inequality.lean:31:106: error: unsolved goals
+R0-equal-1-allowed: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main FAILS: Main.lean:33:39: error: Application type mismatch: The argument
+other-susceptible-limit: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main FAILS: Main.lean:110:38: error: Application type mismatch: The argument
+second-equilibrium-without-F-nonzero: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main FAILS: Main.lean:57:30: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal 
+duration-wrong: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence ok; Main FAILS: Main.lean:35:4: error: `show` tactic failed, pattern
+lifelong-protection-allowed: Statement ok; Inequality ok; Energy ok; Core ok; Kernel FAILS: Kernel.lean:28:32: error: Application type mismatch: The argument
+deaths-missing-in-kernel: Statement ok; Inequality ok; Energy ok; Core ok; Kernel FAILS: Kernel.lean:69:39: error: Type mismatch
+deaths-missing-in-first-stage: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence FAILS: Existence.lean:239:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+infected-means-first-stage: Statement ok; Inequality ok; Energy ok; Core ok; Kernel ok; Existence ok; Convergence FAILS: Convergence.lean:214:9: error: Function expected at
+second-stage-missing-in-stillProtected: Statement ok; Inequality ok; Energy ok; Core ok; Kernel FAILS: Kernel.lean:45:2: error: linarith failed to find a contradiction
+infectivity-unbounded: Statement ok; Inequality ok; Energy ok; Core ok; Kernel FAILS: Kernel.lean:75:48: error: Type mismatch

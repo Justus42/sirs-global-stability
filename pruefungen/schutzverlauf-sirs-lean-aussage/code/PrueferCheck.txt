@@ -1,0 +1,4 @@
+'lam_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'classical_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'endemicLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'outside_start' depends on axioms: [propext, Classical.choice, Quot.sound]

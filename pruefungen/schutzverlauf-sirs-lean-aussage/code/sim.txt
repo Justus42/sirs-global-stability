@@ -1,0 +1,16 @@
+classical-like, broad                      F*=1.0000 deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.3350..0.3350 (1/R0=0.3333) min S 3.3e-01
+one narrow pulse after latency             F*=1.0000 deviation 7.7e-03 2.5e-03 2.5e-03  S late 0.3350..0.3350 (1/R0=0.3333) min S 2.5e-01
+narrow pulse, large R0                     F*=7.0000 deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.0690..0.0690 (1/R0=0.0667) min S 1.9e-02
+two pulses, long protection                F*=0.2727 deviation 1.4e-03 4.5e-04 4.5e-04  S late 0.2503..0.2503 (1/R0=0.2500) min S 0.0e+00
+all protected, tiny late F0                F*=0.5000 deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.5012..0.5012 (1/R0=0.5000) min S 0.0e+00
+nobody infected before, F0 from outside    F*=0.3333 deviation 1.3e-03 1.6e-03 1.7e-03  S late 0.5008..0.5008 (1/R0=0.5000) min S 8.0e-02
+births and deaths                          F*=0.2538 deviation 6.3e-04 6.3e-04 6.3e-04  S late 0.3338..0.3338 (1/R0=0.3333) min S 2.0e-01
+R0 near 1                                  F*=0.0175 deviation 8.8e-04 8.8e-04 8.8e-04  S late 0.9092..0.9092 (1/R0=0.9091) min S 7.0e-01
+control, protection in 20 equal stages of total mean 2 (outside the theorem), must not settle:
+  w=2.81 pulse at 0.33 R0=7.64: deviation 3.7e+00 3.7e+00 3.7e+00  S late 0.0025..0.8679
+  the same pulse and R0 with two stages (inside the theorem): deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.1330..0.1330
+  w=2.81 pulse at 0.33 R0=10.97: deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.0935..0.0935
+  the same pulse and R0 with two stages (inside the theorem): deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.0935..0.0935
+  w=2.81 pulse at 0.33 R0=20.93: deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.0502..0.0502
+  the same pulse and R0 with two stages (inside the theorem): deviation 2.5e-03 2.5e-03 2.5e-03  S late 0.0502..0.0502
+smallest (CD - m(D+c))/(cd) = 1.0 (must be 1, then the function is increasing and concave)

@@ -1,0 +1,13 @@
+'Check371.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check371.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check371.endemicLevel_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check371.stillProtected_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check371.infected_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check371.R0_gt_one_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exactlyOneCourse : ExactlyOneCourse
+endemicLevel : EndemicLevel
+settling : Settling
+meanDuration : MeanDuration
+protectedFraction : ProtectedFraction
+constantCourse : ConstantCourse
+exampleTheorem : ExampleTheorem
