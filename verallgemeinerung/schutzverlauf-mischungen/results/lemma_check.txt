@@ -1,6 +1,9 @@
-R0 <= 2: Lambda = 8: proved = True, boxes = 1, zero corners (d,f): [(1.0, 0.0)]
-   control Lambda = 9: proved = False, undecided near d=0.6953 f=0.9922
-R0 <= 3/2: Lambda = 20: proved = True, boxes = 4, zero corners (d,f): [(1.0, 0.0)]
-   control Lambda = 24: proved = False, bound negative at d=0.8750 f=0.8750
-R0 <= 5/4: Lambda = 50: proved = True, boxes = 4, zero corners (d,f): [(1.0, 0.0)]
-   control Lambda = 75: proved = False, bound negative at d=0.8750 f=0.8750
+Lemma 5, R0 <= 3, Lambda = 8: proved = True, boxes = 4, corners with value 0: [(1.0, 0.0)]
+   control Lambda = 9: proved = False, negative at (0.7812, 0.9688)
+Lemma 5, R0 <= 2, Lambda = 20: proved = True, boxes = 7, corners with value 0: [(1.0, 0.0)]
+   control Lambda = 26: proved = False, negative at (0.8750, 0.8750)
+Lemma 5, R0 <= 3/2, Lambda = 80: proved = True, boxes = 19, corners with value 0: [(1.0, 0.0)]
+   control Lambda = 90: proved = False, negative at (0.9688, 0.7188)
+Lemma 5, R0 <= 5/4, Lambda = 300: proved = True, boxes = 10, corners with value 0: [(1.0, 0.0)]
+Lemma 6, q <= 2: proved = True, boxes = 1, corners with value 0: [(0.0, 0.0), (1.0, 1.0)]
+   control q <= 4: proved = False, undecided near (0.5664, 0.9961)
