@@ -1,11 +1,11 @@
 # Eintrag 4: gemeinsamer Aufbau
 
-> **NUR EIN PLAN.** Stand 27.12.2026, Claude Opus 5.6 (KI). Teil 1 ist in Lean bewiesen und geprüft, aber noch nicht auf `main`.
-> Zu den Teilen 2 bis 4 **fehlen die Lean-Beweise**. Nichts davon steht als Ergebnis im Eintrag. Fertige Texte erst nach den Beweisprüfungen.
+> **PLAN.** Stand 27.12.2026, Claude Opus 5.6 (KI). Teil 1, Teil 2 und die Wellen aus Teil 3 sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus.
+> **Es fehlen** das Einpendeln bei Gammaform bis 2 (Teil 3) und Teil 4. Davon steht nichts als Ergebnis im Eintrag. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
 
 Justus hat am 27.12.2026 entschieden: Die Schwankung der Schutzdauer (Punkt 1 der Rangliste) und die Vorsicht bei hohen Fallzahlen (Punkt 3) kommen in den Eintrag. Kurz und lang Geschützte gemischt, mit Krankheitstoten (Punkt 2), wird getrennt versucht und kommt vorerst nicht hinein.
 
-Grundlagen: `verallgemeinerung/schutzverlauf-verstaerkung/SATZ.md` und `BERICHT.md` (Pull Request 383), `pruefungen/pr-383.md`, `pruefungen/pr-386.md` (Pull Request 387), für die Dauerwelle `ZWEITER_TEIL_ENTWURF.md`.
+Grundlagen: `verallgemeinerung/schutzverlauf-verstaerkung/SATZ.md` und `BERICHT.md` (Pull Request 383), `pruefungen/pr-383.md`, `pruefungen/pr-386.md` (Pull Request 387), für die Dauerwelle `pruefungen/pr-393.md`, für die Wellen bei wenig Schwankung `pruefungen/pr-395.md`.
 
 ## 1. Die Geschichte in einem Satz
 
@@ -15,9 +15,9 @@ Alle Teile liegen auf derselben Achse. Sie zeigt, wie stark die Schutzdauer von 
 
 | Schwankung | Was gilt | Teil | Stand |
 |---|---|---|---|
-| 0 %, alle gleich lang | Dauerwellen, sogar bei der einfachsten Ansteckungskurve | 2 | Aussage gelesen, Lean-Beweis läuft |
-| unter etwa 48 %, jede Verteilung | es gibt immer einen Ansteckungsverlauf mit Dauerwellen | 3 | Handbeweis gelesen |
-| Gammaverteilung, unter 71 % | es gibt einen Ansteckungsverlauf mit Dauerwellen | 3 | Handbeweis gelesen |
+| 0 %, alle gleich lang | Dauerwellen, sogar bei der einfachsten Ansteckungskurve | 2 | in Lean bewiesen und geprüft |
+| unter etwa 48 %, jede Verteilung | es gibt immer einen Ansteckungsverlauf mit Dauerwellen, für R0 knapp über 1 | 3 | in Lean bewiesen und geprüft |
+| Gammaverteilung, unter 71 % | es gibt einen Ansteckungsverlauf mit Dauerwellen, für R0 knapp über 1 | 3 | in Lean bewiesen und geprüft |
 | Gammaverteilung, ab 71 % | jeder Verlauf pendelt sich ein | 3 | Handbeweis gelesen |
 | gewöhnliches SIRS, zwei Phasen: 71 % bis unter 100 % | jeder Verlauf pendelt sich ein, auch in Netzen | 1 | in Lean bewiesen und geprüft |
 
@@ -62,13 +62,13 @@ Vorläufige Namen. Die sechs vorhandenen Sätze bleiben unverändert.
 | Teil | Satz | Inhalt |
 |---|---|---|
 | 1 | die sechs vorhandenen | |
-| 2 | `wave_in_numbers`, `waves_exist`, `only_the_distribution_matters`, `past_determines_course`, `ordinary_case` | siehe `ZWEITER_TEIL_ENTWURF.md` |
-| 3 | `variation_at_least` | Satz 1: Gilt Bedingung (b), schwankt die Schutzdauer um mindestens √(π²/8 − 1) ≈ 48,3 % |
-| 3 | `waves_if_variation_is_small` | Folgerung 5: unter 48,3 % gibt es einen zulässigen Ansteckungsverlauf mit Dauerwelle |
+| 2 | `wave_in_numbers`, `waves_exist`, `only_the_distribution_matters`, `past_determines_course`, `ordinary_case` | im Eintrag |
+| 3 | (nicht im Eintrag) | Satz 1: Gilt Bedingung (b), schwankt die Schutzdauer um mindestens √(π²/8 − 1) ≈ 48,3 % |
+| 3 | `little_variation_gives_waves`, `gamma_waves` | Folgerung 5: unter 48,3 % gibt es einen zulässigen Ansteckungsverlauf mit Dauerwelle |
 | 3 | `gamma_settles_iff` | Folgerung 3: bei Gammaverteilung pendelt sich genau dann alles ein, wenn die Form höchstens 2 ist |
 | 4 | `caution_settles` | Satz 7 |
 
-- `variation_at_least` allein sagt Nichtmathematikern nichts. In den Eintrag gehört vor allem Folgerung 5, der Satz 1 kann in der Bibliothek bleiben.
+- Satz 1 allein sagt Nichtmathematikern nichts. In den Eintrag gehört Folgerung 5, der Satz 1 bleibt in der Bibliothek.
 - **Ein gemeinsames Modell.** Teil 1 rechnet mit den Anteilen y und z, Teil 2 mit einem Schutzverlauf Q und einer Vergangenheit. Teile 3 und 4 sollten das Modell aus Teil 2 benutzen (`IsCourse Q lam J₀ S F`), sonst braucht der Eintrag drei Modelle und Brücken dazwischen. `ordinary_case` verbindet dann alles mit Teil 1. Bitte an die Lean-Verfasser.
 - **Umfang:** Die Challenge-Datei darf 1000 Zeilen haben, jetzt sind es 290. Das sollte reichen. Die Bauzeit auf GitHub ist die engere Grenze.
 

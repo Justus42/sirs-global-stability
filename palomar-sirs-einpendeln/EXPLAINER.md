@@ -20,15 +20,27 @@ One might suspect the timing. If people become infectious only after two weeks, 
 
 "Ordinary" refers to protection. After an infection a person passes through two phases and cannot be infected in either of them. Each phase ends at a constant rate, so that its length is random. After the second one the person is fully susceptible again. In the textbook model people are infectious in the first phase and immune in the second. Here they may be infectious at any time, as long as they are still protected themselves.
 
-**This depends on the kind of protection.** If everybody becomes susceptible again after exactly the same time, the equilibrium can be unstable. Diekmann and Montijn (1982) determined when this happens; that fixed times can cause oscillations was known since Hethcote, Stech and van den Driessche (1981).
+**With another kind of protection waves can go on forever.** This, too, is proved in Lean, for an example: everybody is infectious for exactly one unit of time, always equally strongly, then immune for a fixed time, and then fully susceptible at one stroke. For suitable values the same wave repeats itself forever. In one example protection, counted from the infection, lasts between 2.2 and 2.4 times as long as the infectious period, and *R₀* lies between 3.2 and 3.6. Others have arbitrarily large swings or arbitrarily long protection.
 
-<!-- LÜCKE, ZWEITER TEIL: Hier kommt ein Gegenbeispiel bei fester Schutzdauer hinein, sobald es in Lean bewiesen und geprüft ist. Vorher nicht einreichen oder diesen Kommentar samt den Hinweisen in CHECKLISTE.md entfernen. -->
+![Left: the susceptible fraction over 250 days. With protection of exactly the same length it swings between 21 and 41 percent, about every 33 days, without end. With the random time of the ordinary SIRS model it starts at 57 percent and settles at 30 percent within about 100 days. Right: a bar chart of what is proved, by the standard deviation of the time of protection in percent of its mean. Same time for everybody, 0 percent: examples with waves. Any distribution up to 48 percent, and gamma distributions below 71 percent: waves for some infectivity and R0 near 1. Ordinary SIRS model, from 71 to below 100 percent: always settles.](figure/fixed-protection.png)
+
+*a: computed, not proved. Protection lasts 2.314 times as long as the infectious period and R₀ = 3.371, that is, about 10 days infectious and then 13 days immune. b: what the theorems say. The range of the ordinary SIRS model, for a closed population, is a calculation by hand.*
+
+**Only the kind of protection makes the difference in this example.** Take such a wave and replace the fixed time of protection by the random one of the ordinary SIRS model. Keep *R₀*, the mean time of protection, the mean infectivity at every time since the infection, and the number of infections at every time in the past. Then the infection settles. Who infects how much necessarily changes: for some people protection now ends earlier, and the others are more infectious on average. The susceptible fraction at the start differs as well (57% instead of 41% in the figure), since the same past infections protect for different times.
+
+**What counts is how much the time of protection varies from person to person,** measured as standard deviation divided by mean. If it varies by at most 48.34%, whatever its distribution, there is for every *R₀* close enough to 1 some course of infectivity with a wave that never ends. For gamma distributions, a usual family, this holds for every variation below 71%. The ordinary SIRS model with two phases of equal mean length lies exactly at these 71%, and there the infection always settles.
+
+Two warnings belong to this. The course of infectivity is constructed to fit and is artificial. And *R₀* may have to be very close to 1: according to a calculation, the proof reaches *R₀* of about 1.31 for a gamma distribution with a variation of 58%, and only about 1.03 at 67%. Larger *R₀* are not covered. A variation above 48% does not mean that the infection settles.
+
+<!-- ENTWURF, NOCH OFFEN: Einpendeln bei Gammaform bis 2 und Vorsicht bei hohen Fallzahlen. Lean-Beweise noch nicht geprüft, siehe AUFBAU.md. Vor dem Einreichen einfügen oder diesen Kommentar entfernen. -->
 
 ## What it means, and what it does not
 
-- **Within the model:** if waves of an infection never die out, the timing of infectiousness is not a sufficient explanation. Something must be at work that this model leaves out, such as seasons, new variants, or another kind of protection.
+- **Within the model:** with ordinary protection, waves that never die out cannot be explained by the timing of infectiousness alone. Something else must be at work, such as seasons, new variants, or a time of protection that varies little between people.
+- **The mean time of protection is not enough** to tell whether an infection settles.
+- **The examples with waves are artificial.** The theorems do not say for which values there are waves, whether a wave survives a disturbance, or that other starts lead to one. In our simulations the wave in the figure attracts nearby courses, while two waves with longer protection are unstable. At other values the infection can settle: with protection 2.2 times as long as the infectious period and *R₀ = 3* it did so in a simulation.
 - **For real diseases nothing follows.** The time that people are protected is not known to follow this simple rule, and real protection usually fades gradually instead of ending at one moment.
-- **"Settles" says nothing about time.** In the figure it takes several years, and the waves on the way are far higher than the final level. The theorems do not say how long it takes.
+- **"Settles" says nothing about time.** In the figure at the top it takes several years, and the waves on the way are far higher than the final level. The theorems do not say how long it takes.
 - **The level itself need not be low.** For one population it is *(1 − 1/R₀)/T* new infections per person and unit of time, where *T* is the mean time from the infection to the end of protection or death.
 
 ## The model and the theorems
@@ -52,15 +64,31 @@ In a network every city *i* has its own *cᵢ, dᵢ, mᵢ*, and *λᵢⱼ(a)* is
 | `network_exactly_one_level` | For an irreducible network with *R₀ > 1* there is exactly one equilibrium with infection, and the infection is present in every city |
 | `network_always_settles` | Under the same assumptions every solution tends to this equilibrium in every city, if at the start infection acts on at least one city |
 
+**Protection of other kinds.** The same equations for one closed population, with a general protection: *Q(a)* is the probability of being still protected at time *a* after the infection, *J(t) = S(t)F(t)* the number of new infections, given for *t < 0*:
+
+    S(t) = 1 − ∫₀^∞ Q(a) J(t−a) da
+    F(t) = ∫₀^∞ λ(a) J(t−a) da
+
+| Theorem | What it says |
+|---|---|
+| `waves_exist` | Protection of fixed length: for every *n ≥ 1* and every *q* there is a wave that never ends, with protection more than *2n − 1* times as long as the infectious period and swings of at least the factor *q* |
+| `wave_in_numbers` | One of them has protection between 2.2 and 2.4 times as long as the infectious period, *R₀* between 3.2 and 3.6, and swings of at least the factor 1.5 |
+| `settles_with_ordinary_protection` | Any such wave with the fixed time replaced by the protection of the ordinary SIRS model with the same mean: every solution tends to the equilibrium |
+| `past_determines_course` | The past determines the solution, so the wave is the only solution with its past |
+| `ordinary_case` | Without births and deaths, the model with two phases satisfies the equations above if its start comes from a past. So both parts are about the same model |
+| `little_variation_gives_waves` | Any distribution of the time of protection with finite variance and a variation of at most 0.4834: there is an *R₁ > 1* such that for every *R₀* between 1 and *R₁* some admissible infectivity has a wave that never ends |
+| `gamma_waves` | The same for every gamma distribution of shape *k > 2*, whose variation is *1/√k* |
+
 The library also contains checks of the definitions, which are not part of the comparison: a network with one city is the model for one population, the equilibrium is a constant solution, and the assumptions can be met for all rates and every *R₀ > 1*, also with an arbitrarily long latent period.
 
-The idea of the proof: one measures the distance from the equilibrium by a quantity that contains the present state and a store for the infections that are still to come. Each city loses some of this quantity as long as it is not at rest. What the cities hand to each other cancels if they are weighted in the right way. The steps are written down in German, for [one population](../verallgemeinerung/schutzverlauf-sirs-lean/BEWEIS.md) and for [networks](../verallgemeinerung/schutzverlauf-sirs-netz-lean/BEWEIS.md).
+The idea of the proof: one measures the distance from the equilibrium by a quantity that contains the present state and a store for the infections that are still to come. Each city loses some of this quantity as long as it is not at rest. What the cities hand to each other cancels if they are weighted in the right way. The steps are written down in German, for [one population](../verallgemeinerung/schutzverlauf-sirs-lean/BEWEIS.md) and for [networks](../verallgemeinerung/schutzverlauf-sirs-netz-lean/BEWEIS.md). The waves for [protection of fixed length](../verallgemeinerung/feste-schutzdauer-lean/BEWEIS.md) come from an explicit formula with elliptic functions, those for [little variation](../verallgemeinerung/schutzschwankung-lean/BEWEIS.md) from the implicit function theorem.
 
 ## What is not covered
 
 - *R₀ ≤ 1*, the speed of settling, and stability as a statement of its own.
 - **SEIRS models**, in which recovery begins only after the latent period. Here a latent period is allowed, but the first phase of protection begins with the infection.
-- Protection of fixed length or with other distributions, lifelong protection, and gradual loss of protection.
+- For protection of fixed length: stability of the waves, their smallest period, other starts, for which values there are waves, births and deaths, networks.
+- Which other distributions of the time of protection make every infection settle, lifelong protection, and gradual loss of protection.
 - Deaths from the disease, different death rates within a city, seasons, chance, and people who move between cities.
 - Infection rates that are not proportional to the susceptible fraction.
 
@@ -73,6 +101,10 @@ We do not claim that these results were unknown. Our search was limited, and som
 - **Gripenberg (1981)** has a model for one population with general protection and infectiousness and proves convergence under a condition that links the two.
 - **Thieme and van den Driessche (1999)** treat protection with general distributions, for constant infectiousness in a phase that ends at a constant rate.
 - **Networks with constant infectiousness.** Gatti and Como (2026) conjectured that such a model always settles. Two earlier entries from this project (PALOMAR-2026-12-24-000328 and PALOMAR-2026-12-25-000226) prove this in Lean.
+
+- **Waves with protection of fixed length.** Sustained oscillations in this class of models have been known since the early 1980s (Hethcote, Stech and van den Driessche 1981; Diekmann and Montijn 1982). The case of fixed infectious and fixed immune periods was studied numerically by Gonçalves, Abramson and Gomes (2011). Gripenberg (1980) is about periodic solutions of an epidemic model; we have not read this paper and do not know whether it covers a fixed time of protection.
+- **The formula for the wave** is known in another field. It solves the equation for travelling waves of the Volterra lattice (Kac and van Moerbeke 1975), whose elliptic solutions are known (Veselov 1987, as cited by Petrera, Pfadler and Suris; Berntson 2017). A related equation has an explicit elliptic solution by Nakata (2020).
+- **Variation of the time of protection.** Gonçalves, Abramson and Gomes (2011) calculate for gamma distributions and constant infectiousness when small disturbances grow. For the immune period after the infectious one they find waves possible for every shape above 1; our limit, shape 2, is about the whole time from the infection. The proof uses the condition that the mean of *sin(ωζ)*, *ζ* the time of protection, is never negative. It is known in probability theory, also that gamma distributions of shape at most 2 satisfy it (Lin and Hu). Anderson (1993) judges the stability of delay systems by the relative variance of the delay, and Ehm, Gneiting and Richards (2004) solve a related extremal problem; we have not read these two papers and cannot say whether they contain our bound of 48.34%.
 
 **Three papers that matter most here are known to us only through abstracts or reviews:**
 
@@ -87,7 +119,7 @@ We cannot say whether these results cover the theorems here or special cases of 
 The main work was done by an AI model.
 
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the proofs on paper and in Lean, the literature search, the reviews, the figure and the texts.
-- **Further sessions of Claude Opus 5.6** read the statements before the proofs ([one population](../pruefungen/schutzverlauf-sirs-lean-aussage/BERICHT.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean-aussage/BERICHT.md)) and the proofs afterwards ([one population](../pruefungen/pr-371.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean.md)). The proofs that there is exactly one equilibrium came from the sessions that had read the statements, so other sessions reviewed them. All reports are in German. No session has reviewed this entry yet.
+- **Further sessions of Claude Opus 5.6** read the statements before the proofs ([one population](../pruefungen/schutzverlauf-sirs-lean-aussage/BERICHT.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean-aussage/BERICHT.md), [fixed length](../pruefungen/feste-schutzdauer-lean-aussage/BERICHT.md), [little variation](../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md)) and the proofs afterwards ([one population](../pruefungen/pr-371.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean.md), [fixed length](../pruefungen/pr-393.md), [little variation](../pruefungen/pr-395.md)). The proofs that there is exactly one equilibrium came from the sessions that had read the statements, so other sessions reviewed them. All reports are in German. No session has reviewed this entry yet.
 - **ChatGPT (Dot)** looked for the three papers that we could not read, and reported their abstracts.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came from him.
 
@@ -107,3 +139,13 @@ No model of another family has read the statements or the proofs in Lean of this
 - O. Diekmann, R. Montijn. *Prelude to Hopf bifurcation in an epidemic model: analysis of a characteristic equation associated with a nonlinear Volterra integral equation.* [J. Math. Biol. 14(1) (1982), 117–127](https://doi.org/10.1007/BF02154757). Read as a [preprint](https://ir.cwi.nl/pub/7639/7639D.pdf), not compared with the printed version.
 - G. Gatti, G. Como. *On the dynamic behavior of the network SIRS epidemic model.* [arXiv:2604.21065](https://arxiv.org/abs/2604.21065) (2026). Read.
 - H. W. Hethcote, H. W. Stech, P. van den Driessche. *Nonlinear oscillations in epidemic models.* [SIAM J. Appl. Math. 40(1) (1981), 1–9](https://doi.org/10.1137/0140001). Known to us only through other papers.
+- S. Gonçalves, G. Abramson, M. F. C. Gomes. *Oscillations in SIRS model with distributed delays.* [Eur. Phys. J. B 81(3) (2011), 363–371](https://doi.org/10.1140/epjb/e2011-20054-9), [arXiv:0912.1250](https://arxiv.org/abs/0912.1250). Relevant parts read.
+- G. Gripenberg. *Periodic solutions of an epidemic model.* [J. Math. Biol. 10(3) (1980), 271–280](https://doi.org/10.1007/BF00276986). Not read.
+- Y. Nakata. *An explicit periodic solution of a delay differential equation.* [J. Dyn. Diff. Equ. 32(1) (2020), 163–179](https://doi.org/10.1007/s10884-018-9681-z). Read in the [arXiv version](https://arxiv.org/abs/1801.09244).
+- M. Kac, P. van Moerbeke. *On an explicitly soluble system of nonlinear differential equations related to certain Toda lattices.* [Adv. Math. 16(2) (1975), 160–169](https://doi.org/10.1016/0001-8708(75)90148-6). Not read.
+- A. P. Veselov. *Integration of the stationary problem for a classical spin chain.* [Theor. Math. Phys. 71(1) (1987), 446–450](https://doi.org/10.1007/BF01029106). Not read, cited after Petrera, Pfadler and Suris.
+- M. Petrera, A. Pfadler, Yu. B. Suris. *On the construction of elliptic solutions of integrable birational maps.* [arXiv:1409.1741](https://arxiv.org/abs/1409.1741). Relevant part read.
+- B. Berntson. *Integrable delay-differential equations.* [PhD thesis, University College London (2017)](https://discovery.ucl.ac.uk/id/eprint/1566618/1/Main.pdf). Relevant part read.
+- G. D. Lin, C.-Y. Hu. *Absolute moments in terms of characteristic functions.* [arXiv:1809.07460](https://arxiv.org/abs/1809.07460). Relevant parts read.
+- R. F. V. Anderson. *The relative variance criterion for stability of delay systems.* [J. Dyn. Diff. Equ. 5(1) (1993), 105–128](https://doi.org/10.1007/BF01063737). Not read.
+- W. Ehm, T. Gneiting, D. Richards. *Convolution roots of radial positive definite functions with compact support.* [Trans. Amer. Math. Soc. 356(11) (2004), 4655–4685](https://doi.org/10.1090/S0002-9947-04-03502-0). Not read.
