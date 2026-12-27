@@ -222,3 +222,24 @@ Offen bleibt, was in Abschnitt 6 steht.
 Die Prüfung des Beweises zu `delay_*`. Bis dahin bleiben die Stellen „OFFEN“ und „OPEN“ stehen, und die Sätze gelten als behauptet. Dazu der volle Lauf auf GitHub samt Comparator und die Wiederholung der Suche in fremden Lean-Repos.
 
 **Nachrechnen:** `DelayEquiv.lean.txt` als `.lean` in `lean/` mit `lake env lean`, Ausgabe `results/delay_equiv.txt`. `delay_bounds.py` und `delay_renewal.py` ohne Argumente, Ausgabe `results/delay.txt`. `delay_renewal.py` rechnet mit Gleitkommazahlen und ist nur ein Hinweis.
+
+## 10. Nachlese der Änderungen, Stand `eff5058` (PR 417)
+
+27.12.2026, dieselbe Sitzung. Gelesen ist jede Änderung gegenüber `9f0454e` im Ordner des Eintrags, dazu der Vergleich des PRs mit `main`.
+
+**Titel und Abstract sind vorlagereif. Alle Befunde aus Abschnitt 9 sind richtig umgesetzt.** Es bleiben zwei Kleinigkeiten außerhalb des Abstracts:
+
+1. **`formalization.yaml`, Kommentar in Zeile 2:** „and no session has reviewed this entry“ stimmt nicht mehr und widerspricht dem Teil `review`. Den Halbsatz streichen.
+2. **EXPLAINER, Scarabel u. a.:** „the same mean durations“ muss „the same mean **duration**“ heißen, es geht um eine einzige Dauer.
+
+| Geprüft | Ergebnis |
+|---|---|
+| A1 bis A3 im Abstract, englisch und deutsch | **wörtlich übernommen** |
+| Neue Sätze zu Scarabel, Coldwell und Cassidy, EXPLAINER und Kurzfassung | **richtig** gegen die arXiv-Fassung, bis auf Punkt 2 |
+| Abstract in `formalization.yaml`, `KURZFASSUNG.md` und Lesefassung | **wortgleich**, 3855 Zeichen. Die Lesefassung weicht nur in einem Link ab |
+| `review`: Prüfberichte zur festen Verzögerung | **stimmen.** Der Beweis ist laut `schutzverlauf-verzoegerung-lean/BERICHT.md` bestanden, von einer Sitzung, die weder Verfasser noch Leser der Aussage war |
+| CHECKLISTE | **stimmt.** Alle genannten Berichte gibt es, die Prüfsummen der acht Lean-Dateien passen zum Prüfbericht, soweit sie dort stehen |
+| Lean-Dateien des Eintrags, `lean/SIRS/`, Prüfskripte | gleich dem Stand `9f0454e`, Abschnitt 9 gilt also weiter |
+| Eintrag zur Altersstruktur | **unberührt**, gleich dem eingereichten Commit `dcd99fe` und `main`: Texte, Lean-Dateien, Comparator, `lean/SIRS/AgeStructure/`, Lean- und Mathlib-Version. In den gemeinsamen Dateien (`lakefile.toml`, `SIRS.lean`, Skripte, `lean/README.md`) kommt nur das fünfte Paar dazu, keine Prüfung fällt weg |
+
+Offen: der volle Lauf samt Comparator lief beim Lesen noch.
