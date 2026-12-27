@@ -1,6 +1,6 @@
 # Für welche Schutzverläufe pendelt sich jeder Verlauf ein? Herleitungen
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`), deren Befunde sind hier eingearbeitet. Am 27.12.2026 sind nach der Gegenlese durch ein fremdes Modell (`../../pruefungen/gegenlesen-antigravity-sirs-satz.md`) Beweisschritte in Abschnitt 4, im letzten Schritt von Abschnitt 5 und bei „Sichere Schutzphase“ in Abschnitt 6 ausgeschrieben, die Aussagen sind unverändert. Von keinem Mathematiker gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweise, kein Lean. Von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-332.md`), deren Befunde sind hier eingearbeitet. Am 27.12.2026 sind nach der Gegenlese durch ein fremdes Modell (`../../pruefungen/gegenlesen-antigravity-sirs-satz.md`) Beweisschritte in Abschnitt 4, im letzten Schritt von Abschnitt 5 und bei „Sichere Schutzphase“ in Abschnitt 6 ausgeschrieben (gelesen in `../../pruefungen/pr-378.md`). Die Aussagen sind nicht erweitert, die Startbedingungen stehen jetzt ausdrücklich da (Abschnitt 4, „Start“). Von keinem Mathematiker gelesen. Kurzfassung und Empfehlung: `BERICHT.md`.
 [F] = Forien, Pang, Pardoux, Zotsa-Ngoufack, [arXiv 2210.04667v2](https://arxiv.org/abs/2210.04667v2), Quelltext gelesen. [V] = `../forien-voraussetzungen/` (Pull Request 329, Prüfberichte 330 und 331). [K] = `../schutzkurven-logkonvex/SATZ.md`, [P] = `../schutzkurven-spaet/SATZ.md`, [S] = `../schutzkurven-vermutung/SATZ.md`, [G] = `../forien-gegenbeispiel/` (Pull Request 333).
 
 ## 1. Modell
@@ -29,7 +29,7 @@ Zulässig ist λ̄ genau dann, wenn λ̄ ≤ c·P für ein c (setze λ(t) = 1_{�
 
 | | Aussage | Status |
 |---|---|---|
-| **Satz 1** | Ganz-oder-gar-nicht, und das Risiko, den Schutz zu verlieren, steigt nie mit der Zeit seit der Ansteckung (P log-konvex; allgemeiner: 1/P̂ ist eine Bernstein-Funktion). Dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jedes Netz jeder Start mit Infektion ins Gleichgewicht | behauptet |
+| **Satz 1** | Ganz-oder-gar-nicht, und das Risiko, den Schutz zu verlieren, steigt nie mit der Zeit seit der Ansteckung (P log-konvex; allgemeiner: 1/P̂ ist eine Bernstein-Funktion). Dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jedes Netz jeder Start mit Infektion (genau: Abschnitt 4, „Start“) ins Gleichgewicht | behauptet |
 | **Satz 2** | ζ = I + D, I exponentiell mit Rate c, D unabhängig davon mit nie steigendem Risiko oder aus zwei Schutzzuständen ([P]), und e^{ct}λ̄(t) fällt nie. Dann dasselbe | behauptet, folgt aus [K] und [P] |
 | **Satz 3** | **Notwendig:** Ist Re P̂(iω) < 0 für ein ω, gibt es ein zulässiges λ̄ und ein R0 > 1, bei denen das Gleichgewicht instabil ist. Zulässig im Sinn von K2, λ̄ hat dort beschränkten Träger | behauptet |
 | **Satz 4** | Ist Re P̂(iω) ≥ 0 für alle ω, ist das Gleichgewicht für **jedes** zulässige λ̄ und jedes R0 > 1 lokal stabil, auch im Netz | behauptet |
@@ -100,7 +100,7 @@ Für ihn gilt nach (iii) S_i ≥ 1−ε auf [t−A, t] für alle t ≥ L₀+A un
 
 Auf Ω sind also F, S und J = SF durch positive Konstanten nach unten beschränkt (S nach (i), weil Ω kompakt ist).
 
-**Netz.** *Beschränkt:* Aus P_j∗J_j ≤ 1 folgt ∫J_j ≤ 1/P_j(δ) über jedes Zeitstück der Länge δ, mit δ so klein, dass P_j(δ) > 0. Weil λ̄_ij integrierbar und von beschränkter Variation ist, ist Σ_k sup{λ̄_ij auf [kδ, (k+1)δ]} endlich. Also sind F und J ≤ F beschränkt. Das benutzt (i) bis (iv) nicht.
+**Netz.** *Beschränkt:* Aus P_j∗J_j ≤ 1 folgt ∫J_j ≤ 1/P_j(δ) über jedes Zeitstück der Länge δ, mit δ so klein, dass P_j(δ) > 0. Weil λ̄_ij integrierbar und von beschränkter Variation ist, ist Σ_k sup{λ̄_ij auf [kδ, (k+1)δ]} endlich. Also sind F und J ≤ F beschränkt. Dafür werden (i) bis (iv) nicht gebraucht.
 *(ii):* Ist λ̄_ij > 0 auf (b_ij, b_ij+c_ij), dann folgt aus F_i(t) = 0, dass J_j = 0 und nach (i) auch F_j = 0 auf (t−b_ij−c_ij, t−b_ij) ist, und so weiter längs aller Wege. Weil (R_ij) irreduzibel ist, führt von i ein Weg zu jeder Stadt k, und durch k geht ein Kreis. Durchläuft man den Kreis n-mal, ist J_k = 0 auf (t−b'−c'−n(b''+c''), t−b'−nb''), mit den Summen b', c' über den Weg und b'', c'' über den Kreis. Für große n überlappen sich diese Intervalle und decken eine Halbachse (−∞, −m) ab, mit demselben m für alle k. Von da an ist F_i = Σ_jλ̄_ij∗(S_jF_j) eine lineare Volterra-Gleichung ohne Anfangsterm, also ist F = 0 in allen Städten.
 *(iii):* Wähle ε, A, s > 0 so, dass die Matrix ((1−ε)∫_0^Aλ̄_ij e^{−sa}da) irreduzibel ist und Spektralradius 1 hat. Sei c > 0 ihr linker Eigenvektor zum Eigenwert 1 und E = Σ_i c_iΣ_j∫_0^A F_j(t−u)w_ij(u)du, w_ij wie oben mit λ̄_ij. Wegen Σ_i c_iw_ij(0) = c_j ist
 
