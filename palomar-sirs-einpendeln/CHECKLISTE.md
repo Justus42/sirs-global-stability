@@ -36,19 +36,19 @@ Stand 27.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 | `gamma_exactly_one_course` | `SIRS.GammaProtection.exactlyOneCourse` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
 | `gamma_settles` | `SIRS.GammaProtection.settling` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
 | `gamma_exact_limit` | `SIRS.GammaProtection.exactBorder` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
-| `delay_exactly_one_course` | `SIRS.InfectionDelay.exactlyOneCourseAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md` (Aussage), Beweis steht aus |
-| `delay_exactly_one_level` | `SIRS.InfectionDelay.endemicLevel` | `pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md` (Aussage), Beweis steht aus |
-| `delay_globally_stable` | `SIRS.InfectionDelay.stableAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md` (Aussage), Beweis steht aus |
-| `delay_both_conditions_fail` | `SIRS.InfectionDelay.bothFailAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md` (Aussage), Beweis steht aus |
-| `delay_both_fail_example` | `SIRS.InfectionDelay.bothFailExample` | `pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md` (Aussage), Beweis steht aus |
+| `delay_exactly_one_course` | `SIRS.InfectionDelay.exactlyOneCourseAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md` |
+| `delay_exactly_one_level` | `SIRS.InfectionDelay.endemicLevel` | `pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md` |
+| `delay_globally_stable` | `SIRS.InfectionDelay.stableAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md` |
+| `delay_both_conditions_fail` | `SIRS.InfectionDelay.bothFailAnySize` | `pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md` |
+| `delay_both_fail_example` | `SIRS.InfectionDelay.bothFailExample` | `pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md` |
 
 Nicht aufgenommen: aus `InfectionDelay` `exactlyOneCourse`, `settling`, `bothFail` (Fassung mit fester Anfangsgröße, in der anderen enthalten), aus `GammaProtection` `noWave` (steckt in `gamma_exact_limit`), `oneEquilibrium`, `meanAndVariation`, `specialShapes`, `exampleTheorem`, dann `noResponse` (ohne Vorsicht ist es das bisherige Netzmodell), `leastVariation`, `leastVariationSharp` (Bedingung an Sinusmittel, für Leser schwer verständlich), `ProtectionSpread.wavesExist` (allgemeine Fassung mit Schranke für R0), `meanDuration`, `fixedTimeCase`, `exampleTheorem` (die Voraussetzungen sind erfüllbar), `onePopulation` (ein Netz mit einer Stadt ist das Modell für eine Bevölkerung) und `MeanDuration` (Bedeutung von `duration`). Sie bleiben in der Bibliothek.
 
 ## Inhalt
 
-**In Prüfung:** Feste Verzögerung mit Sättigung, System (6.1) von Enatsu, Nakata und Muroya (Ja von Justus am 27.12.2026). Lean, Texte und Metadaten sind in **einem** Commit eingebaut, damit er sich mit `git revert` zurücknehmen lässt. Die Aussage ist gelesen, der Beweis noch nicht.
+**Feste Verzögerung** mit Sättigung, System (6.1) von Enatsu, Nakata und Muroya: Ja von Justus am 27.12.2026, eingebaut. Der Beweis hat die Prüfung bestanden (Pull Request 414).
 
-Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Noch markiert sind der ausstehende GitHub-Lauf und die Prüfung des Teils zur festen Verzögerung: Kommentare „OFFEN“ in `EXPLAINER.md`, Zeilen „OPEN“ in `formalization.yaml`, Kopf der `KURZFASSUNG.md`.
+Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Noch markiert ist nur der ausstehende GitHub-Lauf: Kommentar „OFFEN“ in `EXPLAINER.md`, Zeile „OPEN“ in `formalization.yaml`, Kopf der `KURZFASSUNG.md`.
 
 ## Erledigt (im Container, 27.12.2026)
 
@@ -60,13 +60,13 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 
 ## Offen
 
-- [ ] **Feste Verzögerung:** Prüfung des Lean-Beweises, dann Bericht in `EXPLAINER.md`, `review` und Tabelle oben eintragen. Die neuen Textstellen und die fünf Aussagen im Eintrag sind gelesen (`pruefungen/eintrag-sirs-einpendeln.md`, Abschnitt 9), die Befunde eingearbeitet. Die Lean-Dateien stammen unverändert aus dem Bündel des Verfassers (Commit `e08f851`), sein Pull Request muss vorher auf `main`.
+- [ ] **Feste Verzögerung:** Der Pull Request des Verfassers (Commit `e08f851`) muss auf `main`, erst danach wird der Pull Request dieses Eintrags geöffnet. Dann die Prüfsummen der acht Dateien in `lean/SIRS/InfectionDelay/` mit der Tabelle im Prüfbericht vergleichen. Beweis geprüft, Textstellen und Aussagen gelesen (`pruefungen/eintrag-sirs-einpendeln.md`, Abschnitt 9), Befunde eingearbeitet.
 - [ ] Pull Requests 392, 393, 395, 403 und der Sammel-PR zu Vorsicht und Gammaverteilungen (Commit `0bb3d00`) auf `main`. Dieser Zweig enthält sie schon, `GammaProtection` hat den geprüften Git-Baum `62548d95`.
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
 - [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachgelesen am Stand `96e6578` (Abschnitt 8 des Berichts), danach nur noch zwei Wortänderungen nach Vorschlag des Lesers.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
 - [ ] Suche in fremden Lean-Repos **kurz vor dem Einreichen wiederholen** und das Datum in `related_formalizations` und `EXPLAINER.md` anpassen. Erste Suche am 27.12.2026, nichts gefunden (`literatur/2026-12-27_sirs-lean-repos.md`, Pull Request 407, gegengelesen, Stand `6727d7c`).
-- [ ] Freigabe von Titel und Abstract durch Justus. Erst, wenn der Beweis zur festen Verzögerung geprüft ist.
+- [ ] Freigabe von Titel und Abstract durch Justus. Der Koordinator legt sie ihm am 27.12.2026 vor, Wortlaut wie in Commit `ace2d03`. Ohne sein Ja nichts mehr daran ändern.
 - [ ] Von Justus bestätigen lassen: Frage und Aufbau des Eintrags kamen aus dem Begleitchat (Claude Opus 5.6), so steht es in `automation`. Und: Dot suchte alle drei nicht gelesenen Arbeiten.
 - [ ] Namen von Peng und Yang (2020) vollständig, falls auffindbar.
 
