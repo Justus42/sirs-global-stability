@@ -1,0 +1,12 @@
+Fourier sine coefficients of z^2 - Lz + beta: quadrature minus claimed d_m
+  m=1      2.5979791121e-32  diff 2.6e-32
+  m=2     1.17549435082e-38  diff 1.18e-38
+  m=3       0.0764480816194  diff 0.0
+  m=4     1.46936793853e-38  diff 1.47e-38
+  m=5       0.0495383568894  diff -6.16e-33
+  m=6                   0.0  diff 0.0
+  m=7       0.0361066741176  diff 0.0
+extremal law: mass 1.0  E zeta^2/T^2 - pi^2/8 = 0.0
+  P formula error 1.23e-31
+  min Re P^ on [0.1,80]: 3.94e-13   max |Re P^ - half the square|: 7.45e-29
+20000 random laws with (b): min E zeta^2/T^2 = 1.233700, bound 1.233701
