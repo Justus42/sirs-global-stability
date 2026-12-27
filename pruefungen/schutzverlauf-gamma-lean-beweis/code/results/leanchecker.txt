@@ -1,0 +1,12 @@
+SIRS.GammaProtection.Border exit 0 
+SIRS.GammaProtection.Bridge exit 0 
+SIRS.GammaProtection.Convergence exit 0 
+SIRS.GammaProtection.Core exit 0 
+SIRS.GammaProtection.Existence exit 0 
+SIRS.GammaProtection.GammaLaw exit 0 
+SIRS.GammaProtection.Kaluza exit 0 
+SIRS.GammaProtection.Law exit 0 
+SIRS.GammaProtection.Main exit 0 
+SIRS.GammaProtection.MiddleShape exit 0 
+SIRS.GammaProtection.SmallShape exit 0 
+SIRS.GammaProtection.Statement exit 0 
