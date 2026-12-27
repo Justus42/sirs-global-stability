@@ -1,0 +1,19 @@
+c=0.25 h=0.5 eta=0.05 w=4.5
+  E zeta = [16.9175518748 +/- 2.75e-11]   E cos(wD) = [-0.0447490857284 +/- 6.26e-16]
+  proved: E sin(w zeta) = [-0.00207987009052420 +/- 2.74e-18] < 0: True
+  by integration:          [-0.00207987009052420 +/- 2.74e-18]
+  bound for R0 in Satz 2: [1.312095039 +/- 2.43e-10]
+  J = m(1+0.500 cos wt), m = [0.0079789118 +/- 4.61e-11]  S in [0.86412332 +/- 4.64e-9] [0.86590937 +/- 4.52e-9]
+  proved: <J/S>exp<ln S>/<J> - 1 = [-2.66454575338e-7 +/- 2.89e-20] < 0: True
+c=1.945 h=0.3445 eta=0.01 w=5.1
+  E zeta = [72.2175314754 +/- 1.05e-11]   E cos(wD) = [-0.0394985118452 +/- 5.69e-15]
+  proved: E sin(w zeta) = [-0.00645474470694877 +/- 2.77e-18] < 0: True
+  by integration:          [-0.00645474470694877 +/- 2.77e-18]
+  bound for R0 in Satz 2: [5.546901347 +/- 1.25e-10]
+  J = m(1+0.500 cos wt), m = [0.0096169442 +/- 1.69e-11]  S in [0.30452389 +/- 7.61e-10] [0.30645217 +/- 7.49e-10]
+  proved: <J/S>exp<ln S>/<J> - 1 = [-2.49019231930e-6 +/- 2.80e-18] < 0: True
+control, constant risk (eta = h, ordinary SIRS): sign must be > 0
+  E sin(w zeta) = [0.00101313320826 +/- 4.85e-15]
+C. Equilibrium unstable for lambda(t) = R0 rho exp(-rho t): zero of (1 + F* P^(z))(rho + z) - rho, interval Newton
+  rho=2000.0 R0=2.0000: zero z = [0.00834180523815 +/- 1.50e-15] + [5.30890017522 +/- 1.92e-12]j  proved, Re z > 0: True
+  rho=1.0000e+4 R0=[1.0500 +/- 3e-9]: zero z = [0.00212126098728 +/- 3.46e-15] + [5.44432453286 +/- 3.51e-12]j  proved, Re z > 0: True

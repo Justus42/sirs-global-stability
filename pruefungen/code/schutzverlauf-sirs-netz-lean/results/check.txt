@@ -1,0 +1,63 @@
+'SIRS.InfectionNetwork.exactlyOneCourse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.InfectionNetwork.endemicLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.InfectionNetwork.settling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.InfectionNetwork.onePopulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.InfectionNetwork.constantCourse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIRS.InfectionNetwork.exampleTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.one_course' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.supercritical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.rest_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrueferNetz.two_cities' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIRS.AgeStructure.AEDeriv: 63 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Demography.Reduction: 41 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Demography.Statement: 41 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Dynamics.ClassicalV: 7 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Dynamics.Convergence: 8 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Dynamics.Equilibrium: 11 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Dynamics.Existence: 38 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Dynamics.Positivity: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.FastWaning.Barrier: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Global.EntropyV: 27 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Global.Main: 25 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Global.Weights: 1 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Controls: 24 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Convergence: 24 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Convolution: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Core: 21 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Energy: 13 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Existence: 45 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Inequality: 23 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Kernel: 32 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Main: 17 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Settle: 9 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Spread: 4 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Statement: 102 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionAge.Volterra: 12 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Controls: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Convergence: 2 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Core: 12 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Existence: 17 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Main: 20 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Spread: 16 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionNetwork.Statement: 57 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Latency.Statement: 51 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Lyapunov: 36 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Model: 71 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Threshold.Extinction: 15 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Threshold.Statement: 4 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.Threshold.Subinvariant: 17 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.TwoStage.Reduction: 47 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.TwoStage.Statement: 51 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+leanchecker Statement: ok
+leanchecker Existence: ok
+leanchecker Spread: ok
+leanchecker Core: ok
+leanchecker Convergence: ok
+leanchecker Main: ok
+leanchecker Controls: ok
+
+real	0m43.529s
+user	0m27.140s
+sys	0m16.990s

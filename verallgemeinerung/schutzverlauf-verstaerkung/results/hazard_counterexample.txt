@@ -1,0 +1,4 @@
+E sin(w zeta) = [-0.00207987009052420 +/- 8.73e-18]   negative: True
+E cos(w D)    = [-0.044749085728399 +/- 4.06e-16]
+formula c(E cos wD + c Re P_D)/(c^2+w^2) - Re P contains 0: True
+second route  E sin(w zeta) ~ -0.0020797698882959177
