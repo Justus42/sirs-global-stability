@@ -4,7 +4,7 @@ Stand 27.12.2026, Claude Opus 5.6 (KI), Literaturwache. Auftrag des Koordinators
 Verglichen mit `AUSSAGE.md` und `BEWEIS.md` zu `lean/SIRS/FixedProtection/Statement.lean` (Projektablage,
 Fassung vom 27.12., 10:02 Uhr UTC; dort Status **behauptet**).
 
-Lesestand je Quelle: **[V]** die einschlägigen Teile im Volltext gelesen, **[A]** nur Abstract, **[S]** nur
+Lesestand je Quelle: **[V]** die einschlägigen Teile im Volltext gelesen, **[S]** nur
 Suchauszug, **[T]** nur Titel, **[Z]** nur über andere Arbeiten, **[E]** eigene Überlegung oder Rechnung dieser
 Sitzung, von niemandem geprüft.
 
@@ -66,7 +66,7 @@ elliptische Wellen und ohne Schutzverlust.
 | Quelle | Gleichung und Lösung | Abstand zu uns | Stand |
 |---|---|---|---|
 | **Nakata 2020**, „An explicit periodic solution of a delay differential equation“, J. Dyn. Diff. Equ. 32, 163–179, [10.1007/s10884-018-9681-z](https://doi.org/10.1007/s10884-018-9681-z), [arXiv 1801.09244](https://arxiv.org/abs/1801.09244) (28.1.2018) | x′(t) = r x(t)(1 − ∫_0^1 x(t−s) ds); für r > π²/2 eine Lösung mit Periode 2 in Jacobischen Funktionen | **nächste Arbeit.** Der Anhang gewinnt die Gleichung als formalen Grenzfall eines SIRS-Modells mit exponentiell verteilter Ansteckungsdauer und fester Schutzdauer. Andere Gleichung, anderes Modell, keine exakte Lösung des SIRS-Modells selbst | [V], arXiv-Fassung |
-| Nakata 2021, „Existence of a period two solution of a delay differential equation“, DCDS-S 14, 1103–1110 | verwandte Gleichung, Rückführung auf die Pendelgleichung | weiter weg | [A] |
+| Nakata 2021, „Existence of a period two solution of a delay differential equation“, DCDS-S 14, 1103–1110 | verwandte Gleichung, Rückführung auf die Pendelgleichung | weiter weg | [S] |
 | Nakata, „Period-two solution for a class of distributed delay differential equations“, [arXiv 2207.13615](https://arxiv.org/abs/2207.13615) | Klasse mit verteilter Verzögerung, Beispiele mit elliptischen Funktionen | feste Periode 2, bei uns ist die Periode größer als 2 und veränderlich | [V] |
 | Breda, Diekmann, Liessi, Scarabel 2016, EJQTDE 65, 1–24, [10.14232/ejqtde.2016.1.65](https://doi.org/10.14232/ejqtde.2016.1.65), Anhang A | z(t) = (γ/2)∫_{t−3}^{t−1} z(1−z) dτ, exakte Lösung als Konstante plus Sinus mit Periode 4 | Erneuerungsgleichung aus der Populationsdynamik, keine elliptischen Funktionen | [V] |
 | Dormayer 1986, „Exact formulae for periodic solutions of x′(t+1) = α(−x(t) + bx³(t))“, ZAMP 37, 765–775 | exakte Formeln für eine kubische Gleichung | anderes Problem, gleiche Art von Ergebnis | [T] |
@@ -86,11 +86,11 @@ Unsere Wellen haben keine feste Periode und fallen deshalb nicht unter die Metho
 | **Diekmann, Montijn 1982**, „Prelude to Hopf bifurcation in an epidemic model“, J. Math. Biol. 14, 117–127, [10.1007/BF02154757](https://doi.org/10.1007/BF02154757), frei als [Bericht TW 215/81](https://ir.cwi.nl/pub/7639/7639D.pdf) | **genau unsere Modellklasse**, siehe unten | [V], Vorabdruck |
 | Diekmann, van Gils 1984, J. Diff. Equ., [10.1016/0022-0396(84)90156-6](https://doi.org/10.1016/0022-0396%2884%2990156-6) | allgemeiner Verzweigungssatz für solche Integralgleichungen | [S] |
 | Hethcote, Levin 1989, „Periodicity in epidemiological models“, [10.1007/978-3-642-61317-3_8](https://doi.org/10.1007/978-3-642-61317-3_8) | Übersicht; große Verzögerung in der geschützten Gruppe kann periodische Lösungen geben | [S] |
-| Taylor, Carr 2009, J. Math. Biol. 59, 841–880, [10.1007/s00285-009-0256-9](https://doi.org/10.1007/s00285-009-0256-9) | SIR mit zeitweiligem Schutz, Näherungsrechnung für Wellen | [A] |
-| Blyuss, Kyrychko 2010, Bull. Math. Biol. 72, 490–505 | feste Schutzdauer, Stabilität und Verzweigung | [A] |
+| Taylor, Carr 2009, J. Math. Biol. 59, 841–880, [10.1007/s00285-009-0256-9](https://doi.org/10.1007/s00285-009-0256-9) | SIR mit zeitweiligem Schutz, Näherungsrechnung für Wellen | [S] |
+| Blyuss, Kyrychko 2010, Bull. Math. Biol. 72, 490–505 | feste Schutzdauer, Stabilität und Verzweigung | [S] |
 | **Gonçalves, Abramson, Gomes 2011**, Eur. Phys. J. B 81, 363–371, [10.1140/epjb/e2011-20054-9](https://doi.org/10.1140/epjb/e2011-20054-9), [arXiv 0912.1250](https://arxiv.org/abs/0912.1250) | Abschnitt 2.1 ist **genau unser Modell**: feste Ansteckungsdauer und feste Schutzdauer. Linearisierung und Numerik, stabile Zyklen oberhalb eines R0, das von τr/τi abhängt. Keine exakte Lösung, kein Existenzbeweis | [V] |
-| Nevermann, Gros 2024, [arXiv 2411.02146](https://arxiv.org/abs/2411.02146) | Numerik, verschiedene Schutzverläufe bis zur festen Dauer | [A] |
-| Scarabel, Coldwell, Cassidy, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196) | baut auf Diekmann und Montijn auf, numerische Verzweigungsrechnung | [A] |
+| Nevermann, Gros 2024, [arXiv 2411.02146](https://arxiv.org/abs/2411.02146) | Numerik, verschiedene Schutzverläufe bis zur festen Dauer | [S] |
+| Scarabel, Coldwell, Cassidy, [arXiv 2511.09196](https://arxiv.org/abs/2511.09196) | baut auf Diekmann und Montijn auf, numerische Verzweigungsrechnung | [S] |
 
 **Diekmann und Montijn genauer.** Schutz genau τ₂ Zeiteinheiten nach der Ansteckung, beliebiger Verlauf der
 Ansteckungsfähigkeit bis τ₁ ≤ τ₂, geschlossene Bevölkerung. Gezeigt wird: Unter einer Bedingung an den Verlauf
@@ -144,7 +144,7 @@ nichts.
   Diekmann/Montijn (38 Titel) und Gripenberg (33 Titel): kein Titel deutet auf eine exakte Lösung.
 - Vom Sicherheitsfilter wurde keine Suche gestoppt.
 - **Nicht im Original gelesen:** Veselov, Vereshchagin, Kitaev, Kac/van Moerbeke, Gripenberg,
-  Hethcote/Stech/van den Driessche (beide), Hethcote/Levin, Dormayer, Kaplan/Yorke. Die Zuschreibung der Formel an
+  Hethcote/Stech/van den Driessche (beide), Hethcote/Levin, Dormayer, Kaplan/Yorke und alle Quellen mit [S] oder [T]. Die Zuschreibung der Formel an
   Veselov beruht nur auf Petrera, Pfadler und Suris.
 - Die Zitierliste zu Nakata 2020 kam leer oder mit Fehler zurück. Eine Folgearbeit, die sein Ergebnis auf feste
   Ansteckungsdauer überträgt, könnte deshalb fehlen. zbMATH war gesperrt, Crossref nicht erreichbar; die DOIs
