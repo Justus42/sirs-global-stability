@@ -90,10 +90,12 @@ def main(path):
     left.set_title("a  The same past infections, $R_0$ and mean\n    time of protection", loc="left", fontsize=11)
 
     rows = [("Same time\nfor everybody", 0, 0, WAVE, "examples with waves"),
-            ("Any distribution", 0, 48.34, WAVE, "waves for some infectivity, $R_0$ near 1"),
-            ("Gamma\ndistribution", 0, 100 / np.sqrt(2), WAVE, "waves for some infectivity, $R_0$ near 1"),
+            ("Any distribution", 0, 48.34, WAVE, "waves possible, $R_0$ near 1"),
+            ("Gamma\ndistribution", 0, 100 / np.sqrt(2), WAVE, "waves possible, $R_0$ near 1"),
+            ("Gamma\ndistribution", 100 / np.sqrt(2), 140, SETTLE, "always settles"),
             ("Ordinary\nSIRS model", 100 / np.sqrt(2), 100, SETTLE, "always settles")]
-    for k, (_, a, b, colour, text) in enumerate(rows):
+    levels = [0, 1, 2, 2, 3]  # the gamma distributions share a line
+    for k, (_, a, b, colour, text) in zip(levels, rows):
         if a == b:
             right.plot([a], [-k], "o", color=colour, ms=9, clip_on=False, zorder=3)
         else:
@@ -101,10 +103,10 @@ def main(path):
                        edgecolor="white", lw=0)
         right.text(4 if a == b else a + 1, -k if a == b else -k + 0.22, text, color=GREY,
                    va="center" if a == b else "bottom", ha="left", fontsize=9)
-    right.set_yticks([-k for k in range(4)], [row[0] for row in rows])
+    right.set_yticks([0, -1, -2, -3], [rows[k][0] for k in (0, 1, 2, 4)])
     right.tick_params(axis="y", length=0, pad=9)
     right.set_xticks([0, 25, 48.34, 70.71, 100], ["0", "25", "48", "71", "100"])
-    right.set(xlim=(0, 102), ylim=(-3.5, 0.7), xlabel="standard deviation of the time of protection\n(% of its mean)")
+    right.set(xlim=(0, 140), ylim=(-3.5, 0.7), xlabel="standard deviation of the time of protection\n(% of its mean)")
     right.set_title("b  What is proved, by how much the time\n    of protection varies between people", loc="left", fontsize=11)
     fig.savefig(path)
     return fig

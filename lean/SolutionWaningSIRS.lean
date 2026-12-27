@@ -6,18 +6,19 @@ public import SIRS.InfectionResponse.Controls
 public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
 public import SIRS.ProtectionSpread.Main
+public import SIRS.GammaProtection.Border
 
 /-!
 # The proofs for `ChallengeWaningSIRS.lean`
 
 The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks),
-`SIRS/InfectionResponse/` (caution at high case numbers), `SIRS/FixedProtection/` (protection of fixed length) and
-`SIRS/ProtectionSpread/` (arbitrary distributions) of this project. This file repeats the definitions of
+`SIRS/InfectionResponse/` (caution at high case numbers), `SIRS/FixedProtection/` (protection of fixed length),
+`SIRS/ProtectionSpread/` (arbitrary distributions) and `SIRS/GammaProtection/` (gamma distributions) of this project. This file repeats the definitions of
 `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`, `Start.lib`, `Net.lib` and `CautiousNet.lib` turn the
 data of this file into the data of the library, and every notion here is the notion there. The theorems then are
 `exactlyOneCourse`, `endemicLevel` and `settling` of the first three folders, `onePopulation` and `exampleResponses` of the
 third, `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and `onlyTheDistributionMatters` of the fourth, and
-`littleVariationGivesWaves` and `gammaWaves` of the last one.
+`littleVariationGivesWaves` and `gammaWaves` of the fifth, and `exactlyOneCourse`, `settling` and `exactBorder` of the last one.
 -/
 
 @[expose] public section
@@ -496,11 +497,27 @@ theorem isDuration_iff {μ : Measure ℝ} : IsDuration μ ↔ SIRS.ProtectionSpr
   ⟨fun h => ⟨h.isProbabilityMeasure, h.nonneg, h.integrable, h.mean_pos⟩,
     fun h => ⟨h.isProbabilityMeasure, h.nonneg, h.integrable, h.mean_pos⟩⟩
 
-theorem hasWave_of {μ : Measure ℝ} {R p : ℝ} (h : SIRS.ProtectionSpread.HasWave μ R p) : HasWave μ R p := by
-  obtain ⟨lam, J₀, S, F, h₁, h₂, h₃⟩ := h
-  exact ⟨lam, J₀, S, F, ⟨h₁.measurable, h₁.nonneg, h₁.le⟩, h₂, isPast_iff.2 h₃.past, isCourseAfter_iff.2 h₃.course,
-    h₃.period_pos, h₃.past_periodic, h₃.past_fits, h₃.S_periodic, h₃.F_periodic, h₃.S_pos, h₃.S_lt_one, h₃.F_pos,
-    h₃.S_no_limit, h₃.F_no_limit⟩
+theorem isInfectivity_iff {Q lam : ℝ → ℝ} : IsInfectivity Q lam ↔ SIRS.ProtectionSpread.IsInfectivity Q lam :=
+  ⟨fun h => ⟨h.measurable, h.nonneg, h.le⟩, fun h => ⟨h.measurable, h.nonneg, h.le⟩⟩
+
+theorem hasWave_iff {μ : Measure ℝ} {R p : ℝ} : HasWave μ R p ↔ SIRS.ProtectionSpread.HasWave μ R p := by
+  constructor
+  · rintro ⟨lam, J₀, S, F, h₁, h₂, h₃⟩
+    exact ⟨lam, J₀, S, F, isInfectivity_iff.1 h₁, h₂, isPast_iff.1 h₃.past, isCourseAfter_iff.1 h₃.course,
+      h₃.period_pos, h₃.past_periodic, h₃.past_fits, h₃.S_periodic, h₃.F_periodic, h₃.S_pos, h₃.S_lt_one, h₃.F_pos,
+      h₃.S_no_limit, h₃.F_no_limit⟩
+  · rintro ⟨lam, J₀, S, F, h₁, h₂, h₃⟩
+    exact ⟨lam, J₀, S, F, isInfectivity_iff.2 h₁, h₂, isPast_iff.2 h₃.past, isCourseAfter_iff.2 h₃.course,
+      h₃.period_pos, h₃.past_periodic, h₃.past_fits, h₃.S_periodic, h₃.F_periodic, h₃.S_pos, h₃.S_lt_one, h₃.F_pos,
+      h₃.S_no_limit, h₃.F_no_limit⟩
+
+/-- The basic reproduction number without births and deaths: the number of people that one person infects if everybody else is
+susceptible. -/
+noncomputable def basicNumber (lam : ℝ → ℝ) : ℝ := ∫ a in Ioi 0, lam a
+
+/-- The past contains infection: the force of infection that those infected before time `0` exert is not zero at almost every
+later time. If it is, there are no infections from time `0` on. -/
+def PastInfected (lam J₀ : ℝ → ℝ) : Prop := ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J₀ u = 0
 
 /-! ## The statements for one population -/
 
@@ -693,7 +710,7 @@ theorem little_variation_gives_waves (μ : Measure ℝ) (duration : IsDuration �
     (little : variation μ ≤ 0.4834) : ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave μ R p := by
   obtain ⟨ω, hω, R₁, h₁, h₂⟩ :=
     SIRS.ProtectionSpread.littleVariationGivesWaves μ (isDuration_iff.1 duration) finite little
-  exact ⟨2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_of (h₂ R h h')⟩
+  exact ⟨2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_iff.2 (h₂ R h h')⟩
 
 /-- **Gamma distributions of shape `k > 2`** and any rate `r`, so with any mean `k / r`: the time of protection varies by `1 / √k`
 of its mean, less than `1 / √2`, about 71 percent, and there are waves that never end, in the same sense. The two stages of
@@ -702,6 +719,50 @@ theorem gamma_waves (k : ℝ) (two_lt : 2 < k) (r : ℝ) (r_pos : 0 < r) :
     IsDuration (gammaMeasure k r) ∧ mean (gammaMeasure k r) = k / r ∧ variation (gammaMeasure k r) = 1 / √k ∧
       ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave (gammaMeasure k r) R p := by
   obtain ⟨h₀, hm, hv, ω, hω, R₁, h₁, h₂⟩ := SIRS.ProtectionSpread.gammaWaves k two_lt r r_pos
-  exact ⟨isDuration_iff.2 h₀, hm, hv, 2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_of (h₂ R h h')⟩
+  exact ⟨isDuration_iff.2 h₀, hm, hv, 2 * Real.pi / ω, by positivity, R₁, h₁, fun R h h' => hasWave_iff.2 (h₂ R h h')⟩
+
+/-- **Gamma distributions: every admissible past has exactly one course**, for every shape `k`, and in it `S` and `F` are never
+negative. -/
+theorem gamma_exactly_one_course (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity (protectedBy (gammaMeasure k r)) lam) (J₀ : ℝ → ℝ)
+    (past : IsPast (protectedBy (gammaMeasure k r)) J₀) :
+    ∃ S F : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F ∧
+      (∀ t, 0 ≤ t → 0 ≤ S t ∧ S t ≤ 1 ∧ 0 ≤ F t) ∧
+      ∀ S' F' : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S' F' →
+        EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  simp only [isCourseAfter_iff]
+  exact SIRS.GammaProtection.exactlyOneCourse k k_pos r r_pos lam (isInfectivity_iff.1 infectivity) J₀ (isPast_iff.1 past)
+
+/-- **Gamma distributions of shape at most `2`: the infection always settles**, whatever the infectivity and for every `R0` above
+`1`. Shape at most `2` means that the time of protection varies by at least `1 / √2` of its mean, about 71 percent. Every
+course whose past contains infection tends to `S = 1 / R0`, `F = (R0 - 1) / (k / r)`; `k / r` is the mean time of protection.
+
+This is about one closed population. It is not stated for other distributions with the same variation. -/
+theorem gamma_settles (k : ℝ) (k_pos : 0 < k) (k_le : k ≤ 2) (r : ℝ) (r_pos : 0 < r) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity (protectedBy (gammaMeasure k r)) lam) (above : 1 < basicNumber lam) (J₀ : ℝ → ℝ)
+    (past : IsPast (protectedBy (gammaMeasure k r)) J₀) (infected : PastInfected lam J₀) (S F : ℝ → ℝ)
+    (course : IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / (k / r))) := by
+  exact SIRS.GammaProtection.settling k k_pos k_le r r_pos lam (isInfectivity_iff.1 infectivity) above J₀
+    (isPast_iff.1 past) infected S F (isCourseAfter_iff.1 course)
+
+/-- **Shape `2` is the exact limit for gamma distributions.** For every shape `k` and rate `r` the following are equivalent to
+`k ≤ 2`:
+
+* the time of protection varies by at least `1 / √2` of its mean, about 71 percent;
+* whatever the infectivity with `1 < R0`, every course whose past contains infection tends to the equilibrium;
+* there is no permanent wave, for any infectivity with `1 < R0` and any period.
+
+The last two conditions are about all infectivities. So for `2 < k` this says that there are waves for some infectivity, by
+`gamma_waves` for `R0` close to `1`. It does not say that a given disease has waves. -/
+theorem gamma_exact_limit (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) :
+    (k ≤ 2 ↔ 1 / √2 ≤ variation (gammaMeasure k r)) ∧
+    (k ≤ 2 ↔ ∀ lam : ℝ → ℝ, IsInfectivity (protectedBy (gammaMeasure k r)) lam → 1 < basicNumber lam →
+      ∀ J₀ : ℝ → ℝ, IsPast (protectedBy (gammaMeasure k r)) J₀ → PastInfected lam J₀ →
+        ∀ S F : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F →
+          Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / (k / r)))) ∧
+    (k ≤ 2 ↔ ∀ R > 1, ∀ p, ¬ HasWave (gammaMeasure k r) R p) := by
+  simp only [isInfectivity_iff, isPast_iff, isCourseAfter_iff, hasWave_iff]
+  exact SIRS.GammaProtection.exactBorder k k_pos r r_pos
 
 end WaningSIRS

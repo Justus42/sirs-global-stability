@@ -8,8 +8,8 @@ public import Mathlib
 **The question.** People catch an infection, recover, are protected for a while, and can catch it again. Does such an
 infection always settle at a fixed level, or can it go on in waves? With the protection of the ordinary SIRS model it always
 settles, however the infectivity of a person changes with the time since the infection. If protection lasts exactly the same
-time for everybody, there are waves that never end. The same happens for some infectivity and `R0` close to `1` if the time of
-protection varies little from person to person.
+time for everybody, there are waves that never end. In between, much depends on how much the time of protection varies from
+person to person; for gamma distributions the exact limit is given.
 
 **The model for one population.** After an infection a person passes through two stages of exponential duration, with rates
 `c` and `d`, and cannot be infected in either of them; then the person is fully susceptible again. This is the immunity of
@@ -67,6 +67,9 @@ longer than `a`. This time counts from the infection. Its variation is the stand
 * `little_variation_gives_waves`: if the time of protection varies by at most 48.34 percent, there are waves that never end, for
   an infectivity that is constructed to fit and for `R0` close to `1`.
 * `gamma_waves`: the same for every gamma distribution of shape above 2, that is, with a variation below 71 percent.
+* `gamma_exactly_one_course`, `gamma_settles`: for gamma distributions of shape at most 2, that is, with a variation of at least
+  71 percent, every infection with `1 < R0` settles, whatever the infectivity.
+* `gamma_exact_limit`: so for gamma distributions shape 2 is the exact limit.
 * `past_determines_course`, `ordinary_case`: the wave is the only course with its past, and both parts are about the same
   model.
 
@@ -450,6 +453,14 @@ def HasWave (μ : Measure ℝ) (R p : ℝ) : Prop :=
     IsPeriodicWave (protectedBy μ) lam p J₀ S F
 
 
+/-- The basic reproduction number without births and deaths: the number of people that one person infects if everybody else is
+susceptible. -/
+noncomputable def basicNumber (lam : ℝ → ℝ) : ℝ := ∫ a in Ioi 0, lam a
+
+/-- The past contains infection: the force of infection that those infected before time `0` exert is not zero at almost every
+later time. If it is, there are no infections from time `0` on. -/
+def PastInfected (lam J₀ : ℝ → ℝ) : Prop := ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J₀ u = 0
+
 /-! ## The statements for one population -/
 
 /-- **Every start has exactly one course**, for all times `0 ≤ t`. In it the three fractions and the force of infection are
@@ -624,6 +635,47 @@ the ordinary SIRS model with equal rates are the case `k = 2`; there the infecti
 theorem gamma_waves (k : ℝ) (two_lt : 2 < k) (r : ℝ) (r_pos : 0 < r) :
     IsDuration (gammaMeasure k r) ∧ mean (gammaMeasure k r) = k / r ∧ variation (gammaMeasure k r) = 1 / √k ∧
       ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → HasWave (gammaMeasure k r) R p := by
+  sorry
+
+/-- **Gamma distributions: every admissible past has exactly one course**, for every shape `k`, and in it `S` and `F` are never
+negative. -/
+theorem gamma_exactly_one_course (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity (protectedBy (gammaMeasure k r)) lam) (J₀ : ℝ → ℝ)
+    (past : IsPast (protectedBy (gammaMeasure k r)) J₀) :
+    ∃ S F : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F ∧
+      (∀ t, 0 ≤ t → 0 ≤ S t ∧ S t ≤ 1 ∧ 0 ≤ F t) ∧
+      ∀ S' F' : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S' F' →
+        EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  sorry
+
+/-- **Gamma distributions of shape at most `2`: the infection always settles**, whatever the infectivity and for every `R0` above
+`1`. Shape at most `2` means that the time of protection varies by at least `1 / √2` of its mean, about 71 percent. Every
+course whose past contains infection tends to `S = 1 / R0`, `F = (R0 - 1) / (k / r)`; `k / r` is the mean time of protection.
+
+This is about one closed population. It is not stated for other distributions with the same variation. -/
+theorem gamma_settles (k : ℝ) (k_pos : 0 < k) (k_le : k ≤ 2) (r : ℝ) (r_pos : 0 < r) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity (protectedBy (gammaMeasure k r)) lam) (above : 1 < basicNumber lam) (J₀ : ℝ → ℝ)
+    (past : IsPast (protectedBy (gammaMeasure k r)) J₀) (infected : PastInfected lam J₀) (S F : ℝ → ℝ)
+    (course : IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / (k / r))) := by
+  sorry
+
+/-- **Shape `2` is the exact limit for gamma distributions.** For every shape `k` and rate `r` the following are equivalent to
+`k ≤ 2`:
+
+* the time of protection varies by at least `1 / √2` of its mean, about 71 percent;
+* whatever the infectivity with `1 < R0`, every course whose past contains infection tends to the equilibrium;
+* there is no permanent wave, for any infectivity with `1 < R0` and any period.
+
+The last two conditions are about all infectivities. So for `2 < k` this says that there are waves for some infectivity, by
+`gamma_waves` for `R0` close to `1`. It does not say that a given disease has waves. -/
+theorem gamma_exact_limit (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) :
+    (k ≤ 2 ↔ 1 / √2 ≤ variation (gammaMeasure k r)) ∧
+    (k ≤ 2 ↔ ∀ lam : ℝ → ℝ, IsInfectivity (protectedBy (gammaMeasure k r)) lam → 1 < basicNumber lam →
+      ∀ J₀ : ℝ → ℝ, IsPast (protectedBy (gammaMeasure k r)) J₀ → PastInfected lam J₀ →
+        ∀ S F : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F →
+          Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / (k / r)))) ∧
+    (k ≤ 2 ↔ ∀ R > 1, ∀ p, ¬ HasWave (gammaMeasure k r) R p) := by
   sorry
 
 end WaningSIRS

@@ -1,7 +1,6 @@
 # Eintrag 4: gemeinsamer Aufbau
 
-> **PLAN.** Stand 27.12.2026, Claude Opus 5.6 (KI). Teil 1, Teil 2, Teil 4 und die Wellen aus Teil 3 sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus.
-> **Es fehlt** das Einpendeln bei Gammaform bis 2 (Teil 3), der Lean-Beweis ist in Prüfung. Davon steht nichts als Ergebnis im Eintrag. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
+> **PLAN, umgesetzt.** Stand 27.12.2026, Claude Opus 5.6 (KI). Alle vier Teile sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus. Teil 4 steht im Abstract und in der Lesefassung bei Punkt 1. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
 
 Justus hat am 27.12.2026 entschieden: Die Schwankung der Schutzdauer (Punkt 1 der Rangliste) und die Vorsicht bei hohen Fallzahlen (Punkt 3) kommen in den Eintrag. Kurz und lang Geschützte gemischt, mit Krankheitstoten (Punkt 2), wird getrennt versucht und kommt vorerst nicht hinein.
 
@@ -18,7 +17,7 @@ Alle Teile liegen auf derselben Achse. Sie zeigt, wie stark die Schutzdauer von 
 | 0 %, alle gleich lang | Dauerwellen, sogar bei der einfachsten Ansteckungskurve | 2 | in Lean bewiesen und geprüft |
 | unter etwa 48 %, jede Verteilung | es gibt immer einen Ansteckungsverlauf mit Dauerwellen, für R0 knapp über 1 | 3 | in Lean bewiesen und geprüft |
 | Gammaverteilung, unter 71 % | es gibt einen Ansteckungsverlauf mit Dauerwellen, für R0 knapp über 1 | 3 | in Lean bewiesen und geprüft |
-| Gammaverteilung, ab 71 % | jeder Verlauf pendelt sich ein | 3 | Handbeweis gelesen |
+| Gammaverteilung, ab 71 % | jeder Verlauf pendelt sich ein | 3 | in Lean bewiesen und geprüft |
 | gewöhnliches SIRS, zwei Phasen: 71 % bis unter 100 % | jeder Verlauf pendelt sich ein, auch in Netzen | 1 | in Lean bewiesen und geprüft |
 
 **Das Bindeglied:** Sind die beiden Phasen des gewöhnlichen SIRS-Modells gleich lang (im Mittel), ist die Schutzdauer gammaverteilt mit Form 2, und die Schwankung ist genau 1/√2, also 71 %. Der SIRS-Satz reicht also genau bis an die Grenze, und die Grenze zeigt, dass man ihn innerhalb der Gammaverteilungen nicht weiter ausdehnen kann. Die feste Schutzdauer ist das andere Ende der Achse.
@@ -65,7 +64,7 @@ Vorläufige Namen. Die sechs vorhandenen Sätze bleiben unverändert.
 | 2 | `wave_in_numbers`, `waves_exist`, `only_the_distribution_matters`, `past_determines_course`, `ordinary_case` | im Eintrag |
 | 3 | (nicht im Eintrag) | Satz 1: Gilt Bedingung (b), schwankt die Schutzdauer um mindestens √(π²/8 − 1) ≈ 48,3 % |
 | 3 | `little_variation_gives_waves`, `gamma_waves` | Folgerung 5: unter 48,3 % gibt es einen zulässigen Ansteckungsverlauf mit Dauerwelle |
-| 3 | `gamma_settles_iff` | Folgerung 3: bei Gammaverteilung pendelt sich genau dann alles ein, wenn die Form höchstens 2 ist |
+| 3 | `gamma_settles`, `gamma_exact_limit` | Folgerung 3: bei Gammaverteilung pendelt sich genau dann alles ein, wenn die Form höchstens 2 ist |
 | 4 | `caution_always_settles` und vier weitere mit `caution_` | Satz 7, im Eintrag |
 
 - Satz 1 allein sagt Nichtmathematikern nichts. In den Eintrag gehört Folgerung 5, der Satz 1 bleibt in der Bibliothek.

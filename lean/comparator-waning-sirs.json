@@ -19,7 +19,10 @@
     "WaningSIRS.ordinary_case",
     "WaningSIRS.settles_with_ordinary_protection",
     "WaningSIRS.little_variation_gives_waves",
-    "WaningSIRS.gamma_waves"
+    "WaningSIRS.gamma_waves",
+    "WaningSIRS.gamma_exactly_one_course",
+    "WaningSIRS.gamma_settles",
+    "WaningSIRS.gamma_exact_limit"
   ],
   "definition_names": [],
   "permitted_axioms": [

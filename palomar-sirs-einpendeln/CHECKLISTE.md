@@ -33,31 +33,31 @@ Stand 27.12.2026, Claude Opus 5.6. **Entwurf, nichts eingereicht.** Einreichen t
 | `caution_always_settles` | `SIRS.InfectionResponse.settling` | `pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md` |
 | `caution_one_population` | `SIRS.InfectionResponse.onePopulation` | `pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md` |
 | `caution_examples` | `SIRS.InfectionResponse.exampleResponses` | `pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md` |
+| `gamma_exactly_one_course` | `SIRS.GammaProtection.exactlyOneCourse` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
+| `gamma_settles` | `SIRS.GammaProtection.settling` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
+| `gamma_exact_limit` | `SIRS.GammaProtection.exactBorder` | `pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md` |
 
-Nicht aufgenommen: `noResponse` (ohne Vorsicht ist es das bisherige Netzmodell), `leastVariation`, `leastVariationSharp` (Bedingung an Sinusmittel, für Leser schwer verständlich), `ProtectionSpread.wavesExist` (allgemeine Fassung mit Schranke für R0), `meanDuration`, `fixedTimeCase`, `exampleTheorem` (die Voraussetzungen sind erfüllbar), `onePopulation` (ein Netz mit einer Stadt ist das Modell für eine Bevölkerung) und `MeanDuration` (Bedeutung von `duration`). Sie bleiben in der Bibliothek.
+Nicht aufgenommen: aus `GammaProtection` `noWave` (steckt in `gamma_exact_limit`), `oneEquilibrium`, `meanAndVariation`, `specialShapes`, `exampleTheorem`, dann `noResponse` (ohne Vorsicht ist es das bisherige Netzmodell), `leastVariation`, `leastVariationSharp` (Bedingung an Sinusmittel, für Leser schwer verständlich), `ProtectionSpread.wavesExist` (allgemeine Fassung mit Schranke für R0), `meanDuration`, `fixedTimeCase`, `exampleTheorem` (die Voraussetzungen sind erfüllbar), `onePopulation` (ein Netz mit einer Stadt ist das Modell für eine Bevölkerung) und `MeanDuration` (Bedeutung von `duration`). Sie bleiben in der Bibliothek.
 
-## Platz für weitere Sätze
+## Inhalt vollständig
 
-Justus hat am 27.12.2026 entschieden, dass auch die Grenze der Schwankung und die Vorsicht bei hohen Fallzahlen hineinkommen. Aufbau: `AUFBAU.md`. Drin sind seit dem 27.12.2026 das Gegenbeispiel (393), die Wellen bei wenig Schwankung (395) und die Vorsicht bei hohen Fallzahlen (Prüfbericht 401). **Es fehlt** nur das Einpendeln bei Gammaform bis 2 samt der genauen Grenze (Lean-Beweis fertig, in Prüfung).
-
-Je Satz zu ergänzen: `ChallengeWaningSIRS.lean` und `SolutionWaningSIRS.lean`, der Name in `comparator-waning-sirs.json`, Abstract, `EXPLAINER.md`, `KURZFASSUNG.md`, `scope` und `alignment`, Bild 2 rechts. Offene Stellen sind markiert: Kommentar „ENTWURF, NOCH OFFEN“ in `EXPLAINER.md`, Kasten „Noch offen“ in `KURZFASSUNG.md`, Zeile „OPEN“ in `formalization.yaml`.
+Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Noch markiert ist nur der ausstehende GitHub-Lauf: Kommentar „OFFEN“ in `EXPLAINER.md`, Zeile „OPEN“ in `formalization.yaml`, Kopf der `KURZFASSUNG.md`.
 
 ## Erledigt (im Container, 27.12.2026)
 
 - [x] Beide Dateien gebaut, nur die drei üblichen Axiome, `leanchecker` für die Lösungsdatei bestanden.
-- [x] Eigener Abgleich beider Dateien am gebauten Stand: mit achtzehn Sätzen 315 Deklarationen, kein Unterschied. Das ersetzt `lake comparator` nicht.
+- [x] Eigener Abgleich beider Dateien am gebauten Stand: mit einundzwanzig Sätzen 320 Deklarationen, kein Unterschied. Das ersetzt `lake comparator` nicht.
 - [x] Prüfskripte um das fünfte Paar erweitert, mit eigenen Negativkontrollen. Vorhandene Prüfungen unverändert. Quelltextprüfung samt Kontrollen bestanden.
 - [x] Metadaten gegen das Schema v0.4 geprüft. Einzige Abweichung: Autor und Verantwortlicher als Objekt mit ORCID, wie im registrierten Netzsatz.
 - [x] Abstract in `formalization.yaml` und `KURZFASSUNG.md` gleich.
 
 ## Offen
 
-- [ ] Pull Requests 392, 393, 395 und 401 auf `main`, dazu der noch fehlende zum Lean-Beweis für die Vorsicht. `lean/SIRS/InfectionResponse/` auf diesem Zweig ist eine unveränderte Kopie der geprüften Dateien (`SHA256SUMS` stimmt). `BEWEIS.md` dazu fehlt hier noch, `EXPLAINER.md` verweist schon auf `verallgemeinerung/schutzverlauf-vorsicht-lean/BEWEIS.md`. Pfad nach dem Merge prüfen. Vorher gelten die Sätze als „behauptet“, die Prüfberichte liegen vor.
+- [ ] Pull Requests 392, 393, 395, 403 und der Sammel-PR zu Vorsicht und Gammaverteilungen (Commit `0bb3d00`) auf `main`. Dieser Zweig enthält sie schon, `GammaProtection` hat den geprüften Git-Baum `62548d95`.
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
 - [ ] Gegenlese des Eintrags durch eine andere Sitzung, danach `review` ergänzen.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
 - [ ] **Fremde Lean-Repos sind für diese Sätze noch nicht durchsucht.** Vor dem Einreichen nachholen und `related_formalizations` anpassen.
-- [ ] Den fehlenden Satz einfügen oder die offenen Stellen entfernen. Titel und Abstract gehen erst danach zur Freigabe an Justus (Koordinator, 27.12.2026).
 - [ ] Freigabe von Titel und Abstract durch Justus.
 - [ ] Von Justus bestätigen lassen: Frage und Aufbau des Eintrags kamen aus dem Begleitchat (Claude Opus 5.6), so steht es in `automation`. Und: Dot suchte alle drei nicht gelesenen Arbeiten.
 - [ ] Namen von Peng und Yang (2020) vollständig, falls auffindbar.
@@ -69,8 +69,9 @@ Je Satz zu ergänzen: `ChallengeWaningSIRS.lean` und `SolutionWaningSIRS.lean`, 
 - **Nichts über Tempo und Wellen.** Die Sätze schließen nur Wellen aus, die nie abklingen.
 - **Bild und 1,78** sind gerechnet. Bewiesen ist die Formel (1 − 1/R0)/T für das Niveau.
 - **Nichts als neu darstellen.** Huo, Yang und Xiang (2019) können den Satz für eine Bevölkerung enthalten.
-- **Teil 4 nie ohne „R0 knapp über 1“ und „passend gebauter Ansteckungsverlauf“.** Die Zahlen 1,31 (Form 3) und 1,03 (Form 2,2) sind gerechnet.
-- **„Ab 71 % pendelt sich alles ein“** ist bisher nur für den Schutz des gewöhnlichen SIRS-Modells bewiesen, für andere Gammaformen bis 2 noch nicht.
+- **Wellen bei wenig Schwankung nie ohne „R0 knapp über 1“ und „passend gebauter Ansteckungsverlauf“.** Die Zahlen 1,31 (Form 3) und 1,03 (Form 2,2) sind gerechnet.
+- **„Ab 71 % pendelt sich alles ein“** nur für Gammaverteilungen und den Schutz des gewöhnlichen SIRS-Modells, und für Gammaverteilungen nur in einer Bevölkerung ohne Geburten und Todesfälle. Form bis 2: jeder zulässige Ansteckungsverlauf, jedes R0 über 1. Form über 2: nur passend gebaute Verläufe, nur R0 knapp über 1.
+- **Thieme und van den Driessche (1999):** nur die Autorenfassung gelesen, keine Sätze daraus zitieren.
 - **Feste Schutzdauer:** nicht „immer Wellen“. Bei r = 2,2 und R0 = 3 pendelt sich die Simulation ein. (r + 1)/n ist eine Periode, nicht unbedingt die kleinste.
 - **„Alles gleich“** nie ohne „mittlerer Ansteckungsverlauf“. Gleiche Vergangenheit heißt gleich viele frühere Ansteckungen, am Start sind 57 statt 41 % empfänglich (bei r = 2,3139, Start am Gipfel, gerechnet).
 - **Zahlen nicht auf r = 2,3 runden,** die Ausschläge hängen empfindlich davon ab.
