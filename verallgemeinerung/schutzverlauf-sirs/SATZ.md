@@ -168,7 +168,7 @@ Bei einer Stadt ist das Gleichgewicht S* = 1/R0, F* = (R0−1)/∫P_μ.
   ψ_μ = 1/μ − (e₃/μ²) / (y² + e₁y + e₂ + e₃/μ) .
   ```
   Das ist genau dann eine Bernstein-Funktion, wenn der Nenner reelle Nullstellen hat, also **e₁² − 4e₂ ≥ 4e₃/μ** (sonst ist die Umkehrtransformierte des Bruchs eine gedämpfte Schwingung mit Vorzeichenwechseln). Bei den Raten 3, 1 und 1/10 heißt das μ ≥ 0,374. Bei festen c₁, c₂, c₃ gilt es für genügend kleines μ nie. SEIRS ist damit im Allgemeinen **nicht** erfasst.
-- *Die 2014 offene Frage zu (5.1) bei Nakata u. a.* (behauptet). Ob sie seither jemand beantwortet hat, ist nicht geklärt: Eine gesicherte Antwort wurde nicht gefunden, aber Peng, Yang 2020 (laut Abstract global stabil für jedes R0 > 1) und Nakata 2017 sind ungelesen (`../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitt 7). Nach Angabe des Prüfers, der die Arbeit gelesen hat (S. 236/237), beginnt die Genesung dort mit der Ansteckung, und fest verzögert ist nur die Ansteckungsfähigkeit:
+- *Die 2014 offene Frage zu (5.1) bei Nakata u. a.* (behauptet). Ob sie seither jemand beantwortet hat, ist nicht geklärt: Eine gesicherte Antwort wurde nicht gefunden, aber Peng, Yang 2020 ist ungelesen (laut Abstract global stabil für jedes R0 > 1, unter Annahmen an das Ansteckungsgesetz, für ein SEIRS-Modell mit verteilter Verzögerung; ob es (5.1) enthält, ist unbekannt; `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitt 7). Nach Angabe des Prüfers, der die Arbeit gelesen hat (S. 236/237), beginnt die Genesung dort mit der Ansteckung, und fest verzögert ist nur die Ansteckungsfähigkeit:
   ```
   (5.1b)  dÊ/dt = βS(t)Î(t) − βS(t−τ̂)Î(t−τ̂)F(τ̂) − (1+η+γ)Ê(t)
   (5.1d)  dR/dt = γ(Î(t)+Ê(t)) − (1+δ)R(t)

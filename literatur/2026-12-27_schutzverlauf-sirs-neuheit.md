@@ -15,7 +15,7 @@ Geprüft wird `verallgemeinerung/schutzverlauf-sirs/SATZ.md` (Status dort: behau
 | Frage | Ergebnis | Wie sicher |
 |---|---|---|
 | (1) Ungleichung (∗) | **Nicht gefunden**, auch keine verwandte Ungleichung mit Bernstein-Funktionen bei Epidemiemodellen | dünn: Eine Ungleichung ohne festen Namen lässt sich schlecht suchen |
-| (2) eine Bevölkerung | **In dieser Allgemeinheit nicht gefunden. Teile sind bekannt**, siehe Abschnitt 2. Für SIRS mit exponentiellem Schutz, **mit Geburten und Todesfällen**, gibt es Sätze zur globalen Stabilität. Keiner der gelesenen greift für jeden Ansteckungsverlauf **und** jedes R0 > 1 **und** alle Raten | mittel: Die Übersicht von Nakata u. a. 2014 ist gelesen und enthält ihn nicht. Was seither erschien, ist nach Abstracts gesichtet (Abschnitt 7). **Peng, Yang 2020 ist ungelesen und könnte einen Teil vorwegnehmen** |
+| (2) eine Bevölkerung | **In dieser Allgemeinheit nicht gefunden. Teile sind bekannt**, siehe Abschnitt 2. Für SIRS mit exponentiellem Schutz, **mit Geburten und Todesfällen**, gibt es Sätze zur globalen Stabilität. Keiner der gelesenen greift für jeden Ansteckungsverlauf **und** jedes R0 > 1 **und** alle Raten | mittel: Die Übersicht von Nakata u. a. 2014 ist gelesen und enthält ihn nicht. Von den späteren Arbeiten sind die zitierenden und die Suchtreffer nach Abstract gesichtet (Abschnitt 7), eine vollständige Übersicht ist das nicht. **Peng, Yang 2020 ist ungelesen und könnte einen Teil vorwegnehmen** |
 | (3) Netze | **Nicht gefunden.** Am nächsten sind Gruppenmodelle mit Verzögerung, deren Stabilität laut Abstract nur unter Zusatzbedingungen gezeigt ist | mittel: Muroya, Kuniya, Enatsu 2015 und Huo u. a. 2019 sind ungelesen |
 
 **Der wesentliche Unterschied zu den gelesenen Sätzen:** Für gewöhnliches SIRS verlangt unser Satz keine Bedingung an die beiden Raten, an die Höhe von R0 > 1 oder an den zulässigen Ansteckungsverlauf. Damit deckt er auch den medizinisch wichtigen Bereich ab, in dem der Schutz viel länger dauert als die Infektion, aber viel kürzer als das Leben.
@@ -92,7 +92,7 @@ Fassung des Prüfers (`pruefungen/pr-362.md`, Abschnitt 4), mit Geburten und Tod
 
 ## 7. Nachtrag: Ist die Frage aus Nakata u. a. 2014 seither beantwortet?
 
-Suche am 27.12.2026 deutscher Zeit, Claude Opus 5.6 (KI). Gemeint ist die Frage in Abschnitt 5 der Übersicht, ob das endemische Gleichgewicht von Modell (5.1) immer global stabil ist. (5.1) ist SIRS mit Geburten und Todesfällen und fester Verzögerung der Ansteckungsfähigkeit.
+Suche am 27.12.2026 deutscher Zeit, Claude Opus 5.6 (KI), nach den Befunden aus `pruefungen/pr-364.md` überarbeitet. Gemeint ist die Frage in Abschnitt 5 der Übersicht, ob das endemische Gleichgewicht von Modell (5.1) immer global stabil ist. (5.1) ist SIRS mit Geburten und Todesfällen und fester Verzögerung der Ansteckungsfähigkeit.
 
 **Ergebnis: Eine gesicherte Antwort wurde nicht gefunden. Eine Arbeit, von der nur das Abstract lesbar war, könnte die Antwort enthalten.**
 
@@ -103,8 +103,8 @@ Suche am 27.12.2026 deutscher Zeit, Claude Opus 5.6 (KI). Gemeint ist die Frage 
 - Die Seite der Zeitschrift war von hier gesperrt.
 
 **Die 19 Arbeiten, die Nakata u. a. 2014 zitieren (Semantic Scholar), nach Abstract.** 15 haben eines, keine davon beantwortet die Frage. Es geht dort um andere Modelle (SIR, SIS, Cholera), um Rechnungen, Verzweigungen, lokale Stabilität oder Existenz von Gleichgewichten. Ohne Abstract blieben vier:
-- **Nakata 2017, „Note on stability of an SIRS epidemic model“** [T]: dem Titel nach einschlägig, im Netz nicht gefunden.
-- Enatsu 2014, „Dynamical behavior of integral equations in epidemiology“ [T].
+- **Nakata, „Note on stability of an SIRS epidemic model“**, RIMS Kôkyûroku 1994 (2016), S. 6–11, bei Semantic Scholar unter 2017, frei: <https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1994-02.pdf>. Gefunden und gelesen vom Prüfer, nicht von mir (`pruefungen/pr-364.md`, Befund 1). **Keine Antwort:** SIRS ohne Geburten und Todesfälle, ohne Latenz, mit fester Schutzdauer τ, global stabil nur für γτ < 1.
+- Enatsu, „Dynamical behavior of integral equations in epidemiology“ [V], frei: <https://www.rs.tus.ac.jp/k-seminar/data-2015/enatsu1.pdf>, gefunden vom Prüfer. **Keine Antwort:** eine Seite Vortragszusammenfassung, die auf die Übersicht von 2014 verweist und offene Fragen für δ > 0 und R0 > 1 ankündigt. Dass Semantic Scholar genau diesen Text meint, ist wahrscheinlich, nicht gesichert.
 - Zwei Doppeleinträge von Arbeiten zu anderen Fragen.
 
 **Spätere Arbeiten der Autoren.** Durchgesehen wurden die Publikationslisten von Enatsu und Nakata, nicht die von Inaba, Kuniya, Muroya und Takeuchi. Eine Arbeit mit vollständiger globaler Stabilität für SIRS mit Verzögerung steht dort nicht. Am nächsten:
@@ -123,15 +123,17 @@ Suche am 27.12.2026 deutscher Zeit, Claude Opus 5.6 (KI). Gemeint ist die Frage 
 | Wei, Liu 2019, SEIRS mit fester Latenz, zbMATH 7112609 | [A] | endemisches Gleichgewicht nur lokal stabil, sonst Fortbestehen |
 | Yuan, Yan, Fu 2023, SEIRS mit Alter und Verzögerung, 10.3934/cpaa.2023093 | [S] | ebenso |
 | Yin 2020, SEIRS mit Altersstruktur und Verzögerung, 10.3390/math8030455 | [A] | nur lokal |
-| Chen, Hu, Liao 2016, SEIRS, zbMATH 6634405 | [A] | die Verzögerung kann destabilisieren, anderes Ansteckungsgesetz und feste Schutzdauer |
+| Chen, Hu, Liao 2016, SEIRS, zbMATH 6634405 | [A] | die Verzögerung kann destabilisieren, anderes Ansteckungsgesetz, vermutlich feste Schutzdauer [E] |
 | Barbarossa, Polner, Röst 2017, 10.1137/16M1077234 | [A] | Auffrischung der Immunität, Gleichgewicht kann instabil werden |
 | Liu, Li, Sun 2017, 10.1155/2017/6376502, und Liu, Sun, Li 2017, 10.1186/s13662-017-1367-z | [A] | SIRS auf Netzen nach Kontaktzahl, nur hinreichende Bedingungen |
+| Yuan, Bélair 2014, SEIRS mit Latenz und befristetem Schutz, 10.1007/s00285-013-0720-4 | [S], vom Prüfer | bei exponentiellem Schutz nur lokale Stabilität behauptet, bei fester Schutzdauer Schwingungen möglich |
+| Wanduku 2017, 10.1016/j.amc.2016.09.001 | [S], vom Prüfer | Modell mit zufälligen Störungen für Krankheiten mit Überträgern |
 | Elazzouzi u. a. 2019, arXiv 1812.09626 | [V] | globale Stabilität für jedes R0 > 1, aber **SIRI**: Genesene werden wieder ansteckend, nicht wieder empfänglich |
 
-Nur dem Titel nach bekannt und nicht ausgeschlossen: Yuan, Bélair 2014 (SEIRS mit Latenz und befristetem Schutz, 10.1007/s00285-013-0720-4), Teng, Wang, Nie 2015 (zeitdiskret, 10.1002/mma.3389), Wanduku 2017 (10.1016/j.amc.2016.09.001), Chauhan u. a. 2017 (10.1007/978-981-10-3758-0_24).
+Nur dem Titel nach bekannt und nicht ausgeschlossen: Teng, Wang, Nie 2015 (zeitdiskret, 10.1002/mma.3389) und Chauhan u. a. 2017 (10.1007/978-981-10-3758-0_24).
 
-**Lücken.** Die Abfragen nach Autorennamen bei zbMATH scheiterten. Viele Abstracts sind dort aus Lizenzgründen gesperrt. Chinesische und japanische Zeitschriften sind kaum erfasst, und gerade dort liegt der Treffer. Keine Suche wurde vom Sicherheitsfilter gestoppt.
+**Lücken.** Die Abfragen nach Autorennamen bei zbMATH scheiterten. Viele Abstracts sind dort aus Lizenzgründen gesperrt. Chinesische und japanische Zeitschriften sind kaum erfasst, und gerade dort liegt der mögliche Treffer. Keine Suche wurde vom Sicherheitsfilter gestoppt.
 
 **Folge für die Texte.** Solange Peng, Yang 2020 ungelesen ist, sollte nirgends stehen, unser Satz beantworte eine offene Frage. Zusatz zur Formulierung in Abschnitt 6, vor dem Satz „In a limited search“:
 
-> The abstract of Peng and Yang (2020, in Chinese) states global stability of the endemic equilibrium for every R0 > 1 for an SEIRS model with distributed delay; we could not access the paper and do not know how its model and assumptions relate to ours.
+> The abstract of Peng and Yang (2020, in Chinese) states, under assumptions on the incidence function, global stability of the endemic equilibrium whenever R0 > 1 for an SEIRS model with distributed delay and vertical transmission; we could not access the paper and do not know how its model and assumptions relate to ours.
