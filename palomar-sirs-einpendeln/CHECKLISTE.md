@@ -55,7 +55,7 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 
 - [ ] Pull Requests 392, 393, 395, 403 und der Sammel-PR zu Vorsicht und Gammaverteilungen (Commit `0bb3d00`) auf `main`. Dieser Zweig enthält sie schon, `GammaProtection` hat den geprüften Git-Baum `62548d95`.
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
-- [ ] Gegenlese des Eintrags durch eine andere Sitzung, danach `review` ergänzen.
+- [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachlesen des neuen Stands steht aus.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
 - [ ] **Fremde Lean-Repos sind für diese Sätze noch nicht durchsucht.** Vor dem Einreichen nachholen und `related_formalizations` anpassen.
 - [ ] Freigabe von Titel und Abstract durch Justus.
@@ -76,3 +76,6 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 - **„Alles gleich“** nie ohne „mittlerer Ansteckungsverlauf“. Gleiche Vergangenheit heißt gleich viele frühere Ansteckungen, am Start sind 57 statt 41 % empfänglich (bei r = 2,3139, Start am Gipfel, gerechnet).
 - **Zahlen nicht auf r = 2,3 runden,** die Ausschläge hängen empfindlich davon ab.
 - **Vorsicht** nie ohne „sofort“ und „nicht so stark, dass mehr Ansteckende weniger anstecken“, und nur beim Schutz des gewöhnlichen SIRS-Modells. Nicht schreiben, der Satz enthalte den von Enatsu, Nakata und Muroya: Die Sättigung sitzt dort an anderer Stelle. Auch nicht, er beantworte eine offene Frage.
+- **Vorsicht richtet sich nach der augenblicklichen Ansteckungskraft,** nicht nach gemeldeten Fällen, neuen Ansteckungen oder Todesfällen.
+- **Netze** nie ohne die Bedingung, dass die Infektion von jeder Stadt in jede gelangen kann.
+- **Die Schwankung allein entscheidet nur bei Gammaverteilungen.** Gegenbeispiel in `EXPLAINER.md`: 133 % und trotzdem Wellen.

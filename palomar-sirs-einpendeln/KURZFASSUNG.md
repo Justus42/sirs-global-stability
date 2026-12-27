@@ -1,6 +1,6 @@
 # Eintrag 4: Lesefassung für Justus
 
-27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Vorher liest eine andere Sitzung den ganzen Eintrag. Der volle Lauf auf GitHub steht noch aus. Kein Mathematiker hat Beweise oder Text gelesen.
+27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Eine andere Sitzung hat den ganzen Eintrag gelesen: Lean ohne Befund, zehn Textbefunde, alle eingearbeitet (`pruefungen/eintrag-sirs-einpendeln.md`). Der volle Lauf auf GitHub steht noch aus. Kein Mathematiker hat Beweise oder Text gelesen.
 
 ## Worum es geht
 
@@ -14,26 +14,29 @@ Alle drei Punkte sind in Lean bewiesen, einem Programm, das Beweise Schritt für
 
 **1. Gewöhnlicher Schutz: Die Infektion pendelt sich immer ein.** Gewöhnlich heißt: wie im üblichen SIRS-Modell. Nach der Ansteckung kommen zwei Phasen, die bei jedem verschieden lange dauern, danach ist man wieder voll empfänglich.
 - Wann jemand ansteckend ist, spielt keine Rolle, solange er selbst noch geschützt ist.
-- Es gilt auch in Netzen aus Städten und mit Geburten und Todesfällen.
-- Es gilt auch, wenn Menschen bei vielen Fällen vorsichtiger werden. Bedingung: Sie reagieren sofort und nie so stark, dass mehr Ansteckende weniger Menschen anstecken.
+- Es gilt auch mit Geburten und Todesfällen und in Netzen aus Städten, wenn die Infektion von jeder Stadt in jede gelangen kann.
+- Es gilt auch, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr gerade ist. Bedingung: Sie reagieren sofort auf die augenblickliche Gefahr und nie so stark, dass mehr Ansteckende weniger Menschen anstecken.
 
 **2. Alle genau gleich lang geschützt: Es kann für immer Wellen geben.** Es gibt Beispiele, in denen dieselbe Welle immer wiederkommt. Tauscht man dort nur die Art des Schutzes gegen den gewöhnlichen aus, pendelt sich die Infektion ein. R0, mittlere Schutzdauer, mittlerer Ansteckungsverlauf und die Zahl der früheren Ansteckungen bleiben gleich.
 
 **3. Wo die Grenze liegt.** Gemessen wird, um wie viel Prozent ihres Mittelwerts die Schutzdauer von Mensch zu Mensch schwankt (Standardabweichung durch Mittelwert). Bei Gammaverteilungen, einer üblichen Familie, liegt die genaue Grenze bei rund 71 %:
 - **Ab 71 % pendelt sich jede Infektion ein,** egal wann Menschen ansteckend sind.
-- **Unter 71 % sind Dauerwellen möglich.** Bewiesen ist das nur für einen passend gebauten, künstlichen Ansteckungsverlauf und nur für R0 knapp über 1. Bei anderen Verläufen kann sich die Infektion auch dort einpendeln.
+- **Unter 71 % sind Dauerwellen möglich.** Bewiesen ist das nur für einen passend gebauten, künstlichen Ansteckungsverlauf und nur für R0 knapp über 1. Bei anderen Verläufen pendelt sich die Infektion in Rechnungen auch dort ein.
+
+Ein Beispiel: Hält der Schutz im Mittel 12 Monate, bedeuten 71 % eine Standardabweichung von rund 8,5 Monaten.
 
 Bei anderen Verteilungen gilt diese Grenze nicht. Dort ist nur bewiesen: Schwankt der Schutz um höchstens 48 %, sind solche Wellen möglich. Punkt 3 gilt für eine Bevölkerung ohne Geburten und Todesfälle.
 
 ## Was man daraus schließen darf
 
 - Die mittlere Schutzdauer sagt nicht, ob sich eine Infektion einpendelt.
-- Bei gewöhnlichem Schutz erklären weder der Zeitpunkt der Ansteckung noch sofortige, maßvolle Vorsicht Wellen, die nie abklingen. Etwas anderes muss dazukommen. Infrage kommen Jahreszeiten, neue Varianten, verspätete Reaktionen oder ein Schutz, der bei allen fast gleich lang hält.
+- Bei gewöhnlichem Schutz erklären weder der Zeitpunkt der Ansteckung noch Vorsicht, die sofort und maßvoll auf die augenblickliche Gefahr reagiert, Wellen, die nie abklingen. Etwas anderes muss dazukommen. Infrage kommen Jahreszeiten, neue Varianten, verspätete Reaktionen oder ein Schutz, der bei allen fast gleich lang hält.
 
 ## Was man nicht daraus schließen darf
 
 - **Für echte Krankheiten folgt nichts.** Dort lässt der Schutz meist allmählich nach, im Modell endet er auf einen Schlag.
 - Eine Krankheit mit wenig schwankendem Schutz muss keine Wellen haben.
+- Für Vorsicht, die sich nach gemeldeten Fällen, neuen Ansteckungen oder Todesfällen richtet, ist nichts bewiesen.
 - Wie lange das Einpendeln dauert und ob die Dauerwellen eine Störung überstehen, sagen die Sätze nicht.
 - Nicht enthalten sind Tod durch die Krankheit, Zufall, Reisen zwischen Städten und Modelle, in denen die Genesung erst nach der Latenzzeit beginnt (SEIRS).
 
@@ -74,9 +77,9 @@ People catch an infection, recover, are protected for a while and can catch it a
 
 We prove in Lean 4, for a basic reproduction number R0 above 1:
 
-1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths and in networks of cities. It remains true if people become more careful when there are many cases, provided that they react without delay and that more infectious people never infect fewer.
+1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer.
 
-2. Everybody protected for exactly the same time: the infection need not settle. There are examples in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, with the same mean, and the infection settles.
+2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness, the past infections and the mean time of protection, and the infection settles.
 
 3. Where the limit lies. We measure variation as the standard deviation of the time of protection divided by its mean, in one closed population. For gamma distributions, a common family, the exact limit is about 71% (shape 2). From there on every infection settles, whenever people are infectious. Below it, waves that never end are possible: we prove them for infectiousness constructed to fit and for R0 slightly above 1. For any other distribution there are such waves if the variation is at most 48.34%.
 
@@ -92,9 +95,9 @@ Menschen stecken sich an, werden gesund, sind eine Weile geschützt und können 
 
 Wir beweisen in Lean 4, für eine Basisreproduktionszahl R0 über 1:
 
-1. Gewöhnlicher Schutz: Die Infektion pendelt sich immer ein. Wie im gewöhnlichen SIRS-Modell durchläuft ein Mensch nach der Ansteckung zwei Phasen, die jeweils mit konstanter Rate enden, und ist danach wieder voll empfänglich. Wann jemand ansteckend ist, spielt keine Rolle, solange die Ansteckungsfähigkeit beschränkt ist und spätestens mit dem Schutz endet. Das gilt auch mit Geburten und Todesfällen und in Netzen von Städten. Es gilt weiter, wenn Menschen bei vielen Fällen vorsichtiger werden, sofern sie ohne Verzögerung reagieren und mehr Ansteckende nie weniger Menschen anstecken.
+1. Gewöhnlicher Schutz: Die Infektion pendelt sich immer ein. Wie im gewöhnlichen SIRS-Modell durchläuft ein Mensch nach der Ansteckung zwei Phasen, die jeweils mit konstanter Rate enden, also zufällig lang sind, und ist danach wieder voll empfänglich. Wann jemand ansteckend ist, spielt keine Rolle, solange die Ansteckungsfähigkeit beschränkt ist und spätestens mit dem Schutz endet. Das gilt auch mit Geburten und Todesfällen und in Netzen von Städten, wenn die Infektion von jeder Stadt in jede gelangen kann, auch über andere. Es gilt weiter, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr um sie herum ist, sofern sie auf die augenblickliche Gefahr ohne Verzögerung reagieren und mehr Ansteckende nie weniger Menschen anstecken.
 
-2. Alle genau gleich lang geschützt: Die Infektion muss sich nicht einpendeln. Es gibt Beispiele, in denen sich dieselbe Welle für immer wiederholt. Ersetzt man nur die Art des Schutzes durch die aus 1, mit demselben Mittel, pendelt sich die Infektion ein.
+2. Alle genau gleich lang geschützt: Die Infektion muss sich nicht einpendeln. Es gibt Beispiele, in einer geschlossenen Bevölkerung, in denen sich dieselbe Welle für immer wiederholt. Ersetzt man nur die Art des Schutzes durch die aus 1 und behält R0, den mittleren Ansteckungsverlauf, die früheren Ansteckungen und die mittlere Schutzdauer bei, pendelt sich die Infektion ein.
 
 3. Wo die Grenze liegt. Als Schwankung nehmen wir die Standardabweichung der Schutzdauer geteilt durch ihren Mittelwert, in einer geschlossenen Bevölkerung. Bei Gammaverteilungen, einer üblichen Familie, liegt die genaue Grenze bei etwa 71 % (Form 2). Ab dort pendelt sich jede Infektion ein, egal wann Menschen ansteckend sind. Darunter sind Wellen möglich, die nie enden: Wir beweisen sie für einen passend gebauten Verlauf der Ansteckungsfähigkeit und für R0 knapp über 1. Bei jeder anderen Verteilung gibt es solche Wellen, wenn die Schwankung höchstens 48,34 % beträgt.
 

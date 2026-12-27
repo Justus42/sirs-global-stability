@@ -90,8 +90,8 @@ def main(path):
     left.set_title("a  The same past infections, $R_0$ and mean\n    time of protection", loc="left", fontsize=11)
 
     rows = [("Same time\nfor everybody", 0, 0, WAVE, "examples with waves"),
-            ("Any distribution", 0, 48.34, WAVE, "waves possible, $R_0$ near 1"),
-            ("Gamma\ndistribution", 0, 100 / np.sqrt(2), WAVE, "waves possible, $R_0$ near 1"),
+            ("Any distribution", 0, 48.34, WAVE, "waves for a constructed\ncourse, $R_0$ near 1"),
+            ("Gamma\ndistribution", 0, 100 / np.sqrt(2), WAVE, "waves for a constructed\ncourse, $R_0$ near 1"),
             ("Gamma\ndistribution", 100 / np.sqrt(2), 140, SETTLE, "always settles"),
             ("Ordinary\nSIRS model", 100 / np.sqrt(2), 100, SETTLE, "always settles")]
     levels = [0, 1, 2, 2, 3]  # the gamma distributions share a line

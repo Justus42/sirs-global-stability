@@ -67,18 +67,20 @@ longer than `a`. This time counts from the infection. Its variation is the stand
 * `little_variation_gives_waves`: if the time of protection varies by at most 48.34 percent, there are waves that never end, for
   an infectivity that is constructed to fit and for `R0` close to `1`.
 * `gamma_waves`: the same for every gamma distribution of shape above 2, that is, with a variation below 71 percent.
-* `gamma_exactly_one_course`, `gamma_settles`: for gamma distributions of shape at most 2, that is, with a variation of at least
-  71 percent, every infection with `1 < R0` settles, whatever the infectivity.
+* `gamma_exactly_one_course`: for gamma distributions of every shape, every admissible past has exactly one course.
+* `gamma_settles`: for gamma distributions of shape at most 2, that is, with a variation of at least 71 percent, every infection
+  with `1 < R0` settles, whatever the infectivity.
 * `gamma_exact_limit`: so for gamma distributions shape 2 is the exact limit.
 * `past_determines_course`, `ordinary_case`: the wave is the only course with its past, and both parts are about the same
   model.
 
 **What is not said.** Nothing is said about `R0 ≤ 1`, about the speed of convergence, about waves on the way to the
 equilibrium, about stability as a statement of its own, about models in which recovery begins only after the latent period
-(SEIRS), about caution that comes with a delay, follows the number of deaths, or is so strong that more infectious people
-infect fewer, about which other distributions of the time of protection make every infection settle, gradual loss of immunity
-or lifelong immunity, about the stability of the waves, their smallest period, other pasts, or for which `r` and `R` there
-are waves, about deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
+(SEIRS), about caution that comes with a delay, follows the number of cases or deaths instead of the present force of
+infection, or is so strong that more infectious people infect fewer, about which other distributions of the time of
+protection make every infection settle, gradual loss of immunity or lifelong immunity, about the stability of the waves,
+their smallest period, other pasts, or for which `r` and `R` there are waves, about deaths caused by the disease, seasons,
+chance, or people who move. Nothing follows for real diseases.
 
 It is not claimed that these results were unknown. Special cases and related theorems are known, and there are papers of
 which only the abstracts were available. That there are waves with protection of fixed length has long been known, and so has
@@ -267,7 +269,7 @@ end Net
 /-! ## Caution at high case numbers -/
 
 /-- `g` describes how a susceptible person is infected if the force of infection is `x`: at the rate `g x` instead of `x`, because
-people become more careful when there are many cases, or because infection saturates. Its slope at `0` is `r`. Only the values
+people become more careful as the risk of infection grows, or because infection saturates. Its slope at `0` is `r`. Only the values
 at `0 ≤ x` matter. -/
 structure IsResponse (g : ℝ → ℝ) (r : ℝ) : Prop where
   zero : g 0 = 0

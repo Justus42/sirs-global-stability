@@ -11,9 +11,9 @@ project:
 
     We prove in Lean 4, for a basic reproduction number R0 above 1:
 
-    1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths and in networks of cities. It remains true if people become more careful when there are many cases, provided that they react without delay and that more infectious people never infect fewer.
+    1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer.
 
-    2. Everybody protected for exactly the same time: the infection need not settle. There are examples in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, with the same mean, and the infection settles.
+    2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness, the past infections and the mean time of protection, and the infection settles.
 
     3. Where the limit lies. We measure variation as the standard deviation of the time of protection divided by its mean, in one closed population. For gamma distributions, a common family, the exact limit is about 71% (shape 2). From there on every infection settles, whenever people are infectious. Below it, waves that never end are possible: we prove them for infectiousness constructed to fit and for R0 slightly above 1. For any other distribution there are such waves if the variation is at most 48.34%.
 
@@ -51,6 +51,13 @@ sources:
     location: "Nonlinear Analysis: Real World Applications 13(5) (2012), 2120-2133"
     relationship: background
     note: "One population, distributed delay, a more general law of infection than here. Global stability for R0 > 1 under a condition on the rates. Relevant parts read, proofs not checked."
+  - title: "Global stability of SIRS epidemic models with a class of nonlinear incidence rates and distributed delays"
+    authors: ["Yoichi Enatsu", "Yukihiko Nakata", "Yoshiaki Muroya"]
+    id: "doi:10.1016/S0252-9602(12)60066-6"
+    type: paper
+    location: "Acta Mathematica Scientia 32(3) (2012), 851-865"
+    relationship: background
+    note: "The same class of saturating functions, slow loss of protection, global stability under a further condition. Read in the authors' version."
   - title: "Monotone iterative techniques to SIRS epidemic models with nonlinear incidence rates and distributed delays"
     authors: ["Yoshiaki Muroya", "Yoichi Enatsu", "Yukihiko Nakata"]
     id: "doi:10.1016/j.nonrwa.2010.12.002"
@@ -208,7 +215,7 @@ status:
     The twenty-one theorems of ChallengeWaningSIRS.lean. The six on ordinary protection and the five with caution need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
     a death rate that is the same for all in a city, and susceptible newborns. The theorems on equilibria and on convergence need R0 > 1, for networks also irreducibility. With caution, a function g of the force of infection takes its place; g is zero at 0 with a finite positive slope there, g does not decrease, and g(x)/x does not increase.
     waves_exist, wave_in_numbers and settles_with_ordinary_protection are about one closed population in which the mean infectivity is constant during one unit of time and zero afterwards. little_variation_gives_waves and gamma_waves are about one closed population and an infectivity constructed for the given distribution and R0, for R0 between 1 and a bound that depends on the distribution and may be close to 1. gamma_settles is about one closed population, every admissible infectivity and every R0 > 1. gamma_exact_limit combines it with gamma_waves; the limit is for gamma distributions, not for every distribution with the same variation.
-    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which distributions other than gamma and that of the ordinary SIRS model make every infection settle, gamma distributed protection with births and deaths, in networks or with caution, lifelong protection, gradual loss of protection, caution with a delay or so strong that more infectious people infect fewer,
+    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which distributions other than gamma and that of the ordinary SIRS model make every infection settle, gamma distributed protection with births and deaths, in networks or with caution, lifelong protection, gradual loss of protection, caution that follows reported cases, the number of new infections or the number of deaths instead of the present force of infection, caution with a delay or so strong that more infectious people infect fewer,
     deaths from the disease, seasons, chance, movement between cities, networks that are not irreducible. The numbers behind the figures in EXPLAINER.md are computed, not proved.
     The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains twenty-one deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
   sorry_count: 0
@@ -222,7 +229,7 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments and web search. The statements, the paper proofs, the Lean proofs, the literature search, the reviews of
-        statements and proofs, the figure and all texts of this entry were produced by the model. The question and the plan of this entry were proposed by the same model in a separate chat.
+        statements and proofs, the figures and all texts of this entry were produced by the model. The question and the plan of this entry were proposed by the same model in a separate chat.
         ChatGPT (Dot) looked for the papers that could not be read and reported abstracts.
       cost:
         wall_time: "26 and 27 December 2026, alongside other work in the same project. Computing time was not recorded."
@@ -249,10 +256,10 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all twenty-one theorems as they stand in the library, not this entry"
+    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all twenty-one theorems as they stand in the library; another session of the same model: this entry"
   notes: >-
-    No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions. All reports are in German. This entry itself has not been reviewed yet.
-    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation and gamma distributions, pruefungen/schutzverlauf-vorsicht-lean-aussage for caution). For networks two explanations were corrected, for protection of fixed length four.
+    No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions. All reports are in German. Another session read this whole entry (pruefungen/eintrag-sirs-einpendeln.md): no finding in the Lean files, ten remarks on the texts, which were taken up.
+    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation and gamma distributions, pruefungen/schutzverlauf-vorsicht-lean-aussage for caution). For networks two explanations were corrected, for protection of fixed length four. The statement on the exact limit for gamma distributions and one line in the definition of a wave of fixed length were read only together with the proofs.
     After the proofs, further sessions built them, checked the axioms, ran leanchecker, wrote the theorems out in plain terms and derived them in Lean: pruefungen/pr-371.md (one population), pruefungen/schutzverlauf-sirs-netz-lean.md (networks), pruefungen/pr-393.md (protection of fixed length), pruefungen/pr-395.md (little variation), pruefungen/schutzverlauf-vorsicht-lean (caution) and pruefungen/schutzverlauf-gamma-lean-beweis (gamma distributions). They found no error in the statements or the proofs.
     With caution and for gamma distributions, the session that read the statement also supplied parts of the proof; a third session reviewed all of it.
     The proofs of exactly one equilibrium and the checks that the assumptions can be met came from the sessions that had read the statements, so other sessions reviewed them.

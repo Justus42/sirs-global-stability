@@ -203,7 +203,7 @@ end Net
 /-! ## Caution at high case numbers -/
 
 /-- `g` describes how a susceptible person is infected if the force of infection is `x`: at the rate `g x` instead of `x`, because
-people become more careful when there are many cases, or because infection saturates. Its slope at `0` is `r`. Only the values
+people become more careful as the risk of infection grows, or because infection saturates. Its slope at `0` is `r`. Only the values
 at `0 ≤ x` matter. -/
 structure IsResponse (g : ℝ → ℝ) (r : ℝ) : Prop where
   zero : g 0 = 0
