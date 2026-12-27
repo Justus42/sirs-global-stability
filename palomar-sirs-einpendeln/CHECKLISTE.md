@@ -47,7 +47,7 @@ Nicht aufgenommen: `exampleTheorem` (die Voraussetzungen sind erfüllbar), `oneP
 - [ ] Gegenlese des Eintrags durch eine andere Sitzung, danach `review` ergänzen.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
 - [ ] **Fremde Lean-Repos sind für diese Sätze noch nicht durchsucht.** Vor dem Einreichen nachholen und `related_formalizations` anpassen.
-- [ ] Zweiter Teil: füllen oder Lücke entfernen.
+- [ ] Zweiter Teil: füllen oder Lücke entfernen. Vorbereitete Texte in `ZWEITER_TEIL_ENTWURF.md`, **noch nicht bewiesen**. Titel und Abstract gehen erst danach zur Freigabe an Justus (Koordinator, 27.12.2026).
 - [ ] Freigabe von Titel und Abstract durch Justus.
 - [ ] Von Justus bestätigen lassen: Frage und Aufbau des Eintrags kamen aus dem Begleitchat (Claude Opus 5.6), so steht es in `automation`. Und: Dot suchte alle drei nicht gelesenen Arbeiten.
 - [ ] Namen von Peng und Yang (2020) vollständig, falls auffindbar.
