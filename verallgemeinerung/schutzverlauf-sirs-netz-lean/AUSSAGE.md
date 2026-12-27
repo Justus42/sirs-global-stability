@@ -1,6 +1,6 @@
 # Aussage: Das gewöhnliche SIRS mit beliebigem Ansteckungsverlauf pendelt sich auch im Netz ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. Die Aussage hat eine andere Sitzung gelesen (Bericht: `../../pruefungen/schutzverlauf-sirs-netz-lean-aussage/`), danach wurden nur zwei Erklärungen berichtigt (`nextGen` und Start mit Infektion). Der Beweis steht in Lean in `lean/SIRS/InfectionNetwork/`, der Weg in `BEWEIS.md`. **Den Beweis hat noch niemand geprüft.** Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. Die Aussage hat eine andere Sitzung gelesen (Bericht: `../../pruefungen/schutzverlauf-sirs-netz-lean-aussage/`), danach wurden nur zwei Erklärungen berichtigt (`nextGen` und Start mit Infektion). Der Beweis steht in Lean in `lean/SIRS/InfectionNetwork/`, der Weg in `BEWEIS.md`. Eine dritte Sitzung hat Beweis und Beweisweg geprüft und nichts zu ändern gefunden (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status weiter **behauptet**, bis der volle GitHub-Lauf grün ist. Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
 
 ## Modell
 
