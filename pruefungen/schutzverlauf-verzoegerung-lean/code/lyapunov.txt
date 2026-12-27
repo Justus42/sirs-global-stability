@@ -1,0 +1,36 @@
+R0 = 257.7, h = 2, equilibrium 37.2815 182.1726 280.5459
+   S = R = 0, I = 1, step h/40: end 37.2815 182.1726 280.5459; from t = 165.4 on V plus the rest of the error grows by at most 0.0e+00, V alone by 6.7e-17
+   all 0 at time 0, infection before, step h/40: end 37.2815 182.1726 280.5459; from t = 165.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 6.8e-17
+   ten times the size, step h/40: end 37.2815 182.1726 280.5459; from t = 274.4 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.1e-16
+   a tenth of the size, step h/40: end 37.2815 182.1726 280.5459; from t = 160.2 on V plus the rest of the error grows by at most 0.0e+00, V alone by 6.7e-17
+   start at distance 30: largest distance later 42.4936
+   start at distance 3: largest distance later 4.2463
+   start at distance 0.3: largest distance later 0.4246
+   start at distance 0.03: largest distance later 0.0425
+R0 = 257.7, h = 20, equilibrium 37.2815 182.1726 280.5459
+   S = R = 0, I = 1, step h/40: end 37.2815 182.1726 280.5459; from t = 165.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 6.8e-17
+   all 0 at time 0, infection before, step h/40: end 37.2815 182.1726 280.5459; from t = 165.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 7.5e-17
+   ten times the size, step h/40: end 37.2815 182.1726 280.5459; from t = 274.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.3e-16
+   a tenth of the size, step h/40: end 37.2815 182.1726 280.5459; from t = 160.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 7.4e-17
+   start at distance 30: largest distance later 42.3349
+   start at distance 3: largest distance later 4.2305
+   start at distance 0.3: largest distance later 0.4230
+   start at distance 0.03: largest distance later 0.0423
+R0 = 2.0, h = 2, equilibrium 272.4014 89.6057 137.9928
+   S = R = 0, I = 1, step h/40: end 272.4014 89.6057 137.9928; from t = 66.1 on V plus the rest of the error grows by at most 0.0e+00, V alone by 4.0e-05
+   all 0 at time 0, infection before, step h/40: end 272.4014 89.6057 137.9928; from t = 66.6 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.4e-06
+   ten times the size, step h/40: end 272.4014 89.6057 137.9928; from t = 176.8 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.2e-16
+   a tenth of the size, step h/40: end 272.4014 89.6057 137.9928; from t = 60.3 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.5e-16
+   start at distance 30: largest distance later 43.2749
+   start at distance 3: largest distance later 4.1659
+   start at distance 0.3: largest distance later 0.4165
+   start at distance 0.03: largest distance later 0.0416
+R0 = 2.0, h = 20, equilibrium 272.4014 89.6057 137.9928
+   S = R = 0, I = 1, step h/40: end 272.4014 89.6057 137.9928; from t = 65.0 on V plus the rest of the error grows by at most 0.0e+00, V alone by 4.1e-11
+   all 0 at time 0, infection before, step h/40: end 272.4014 89.6057 137.9928; from t = 65.5 on V plus the rest of the error grows by at most 0.0e+00, V alone by 7.4e-10
+   ten times the size, step h/40: end 272.4014 89.6057 137.9928; from t = 182.0 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.0e-16
+   a tenth of the size, step h/40: end 272.4014 89.6057 137.9928; from t = 60.0 on V plus the rest of the error grows by at most 0.0e+00, V alone by 1.5e-16
+   start at distance 30: largest distance later 51.2984
+   start at distance 3: largest distance later 4.5425
+   start at distance 0.3: largest distance later 0.4491
+   start at distance 0.03: largest distance later 0.0449

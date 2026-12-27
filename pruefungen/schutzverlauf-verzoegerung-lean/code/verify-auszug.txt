@@ -1,0 +1,19 @@
+# scripts/check.sh verify at e08f851, 27.12.2026, excerpt
+SIRS.InfectionDelay.AnySize: 21 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Convergence: 31 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Core: 8 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Existence: 55 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Main: 25 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Reduction: 33 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Stability: 46 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionDelay.Statement: 111 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+kernel accepts SIRS.InfectionDelay.AnySize
+kernel accepts SIRS.InfectionDelay.Convergence
+kernel accepts SIRS.InfectionDelay.Core
+kernel accepts SIRS.InfectionDelay.Existence
+kernel accepts SIRS.InfectionDelay.Main
+kernel accepts SIRS.InfectionDelay.Reduction
+kernel accepts SIRS.InfectionDelay.Stability
+kernel accepts SIRS.InfectionDelay.Statement
+kernel accepts: 451 modules
+ALL CHECKS PASSED

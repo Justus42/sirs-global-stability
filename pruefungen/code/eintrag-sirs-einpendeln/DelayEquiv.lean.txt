@@ -1,0 +1,82 @@
+module
+public import SolutionWaningSIRS
+/-! Reviewer check: the five theorems `delay_*` of the entry and the library statements say the same, in both directions.
+The direction library → entry is `SolutionWaningSIRS.lean`. Here is entry → library: only the statements of the entry are used. -/
+open Set Filter Topology
+namespace Check
+open WaningSIRS
+def bk (P : SIRS.InfectionDelay.Params) : DelayParams := ⟨P.B, P.μ, P.β, P.α, P.γ, P.δ, P.h⟩
+def bkS (A : SIRS.InfectionDelay.Start) : DelayStart := ⟨A.S₀, A.I₀, A.R₀⟩
+theorem R0_same (P : DelayParams) : P.R0 = P.lib.R0 := rfl
+theorem G_same (P : DelayParams) (x : ℝ) : P.G x = P.lib.G x := rfl
+theorem fast_same (P : DelayParams) : P.FastLoss ↔ SIRS.InfectionDelay.FastLoss P.lib := Iff.rfl
+theorem slow_same (P : DelayParams) (a b : ℝ) : P.SlowLoss a b ↔ SIRS.InfectionDelay.SlowLoss P.lib a b := Iff.rfl
+theorem bound_same (P : DelayParams) (a b : ℝ) : P.lossBound a b = SIRS.InfectionDelay.lossBound P.lib a b := rfl
+theorem infected_same (P : DelayParams) (A : DelayStart) : P.Infected A ↔ A.lib.Infected P.lib := Iff.rfl
+theorem gs_iff {P : DelayParams} {S I R : ℝ} :
+    P.GloballyStable S I R ↔ SIRS.InfectionDelay.GloballyAsymptoticallyStable P.lib S I R := by
+  refine ⟨fun h => ⟨fun η hη => ?_, fun A hA hI s i r hc =>
+    h.tends (bkS A) (DelayParams.isStart_iff.2 hA) hI s i r (DelayParams.isCourse_iff.2 hc)⟩, DelayParams.globallyStable_of⟩
+  obtain ⟨ζ, hζ, h'⟩ := h.stays_near η hη
+  exact ⟨ζ, hζ, fun A hA a b c s i r hc =>
+    h' (bkS A) (DelayParams.isStart_iff.2 hA) a b c s i r (DelayParams.isCourse_iff.2 hc)⟩
+def E1 : Prop := ∀ (P : DelayParams), P.Valid → 0 < P.δ → ∀ (A : DelayStart), P.IsStart A →
+    ∃ S I R : ℝ → ℝ, P.IsCourse A S I R ∧ (∀ t, 0 ≤ t → 0 ≤ S t ∧ 0 ≤ I t ∧ 0 ≤ R t) ∧
+      Tendsto (fun t => S t + I t + R t) atTop (𝓝 (P.B / P.μ)) ∧
+      ∀ S' I' R' : ℝ → ℝ, P.IsCourse A S' I' R' → EqOn S' S (Ici 0) ∧ EqOn I' I (Ici (-P.h)) ∧ EqOn R' R (Ici 0)
+def E2 : Prop := ∀ (P : DelayParams), P.Valid → 1 < P.R0 → ∀ (S₁ I₁ R₁ : ℝ), P.IsEndemic S₁ I₁ R₁ ↔
+      I₁ = (P.B / P.μ - (P.μ + P.γ) / P.β) / (1 + P.α * (P.μ + P.γ) / P.β + P.γ / (P.μ + P.δ)) ∧
+        S₁ = (P.μ + P.γ) / P.β * (1 + P.α * I₁) ∧ R₁ = P.γ / (P.μ + P.δ) * I₁
+def E3 : Prop := ∀ (P : DelayParams), P.Valid → 0 < P.δ → 1 < P.R0 → ∀ (S₁ I₁ R₁ : ℝ), P.IsEndemic S₁ I₁ R₁ → P.GloballyStable S₁ I₁ R₁
+def E4 : Prop := ∀ (P : DelayParams), P.Valid → 1 < P.R0 → ∀ (S₁ I₁ R₁ : ℝ), P.IsEndemic S₁ I₁ R₁ → ¬ P.FastLoss →
+    ∀ (C₁ C₂ : ℝ), P.Constants I₁ C₁ C₂ → ¬ P.SlowLoss C₁ C₂ → P.GloballyStable S₁ I₁ R₁
+def E5 : Prop := ∃ P : DelayParams, P.Valid ∧ 1 < P.R0 ∧ ¬ P.FastLoss ∧ ∃ S₁ I₁ R₁ : ℝ, P.IsEndemic S₁ I₁ R₁ ∧
+      (∃ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂) ∧ ∀ C₁ C₂ : ℝ, P.Constants I₁ C₁ C₂ → ¬ P.SlowLoss C₁ C₂
+/- These are literally the statements of the entry. -/
+example : E1 := delay_exactly_one_course
+example : E2 := delay_exactly_one_level
+example : E3 := delay_globally_stable
+example : E4 := delay_both_conditions_fail
+example : E5 := delay_both_fail_example
+theorem one (h : E1) : SIRS.InfectionDelay.ExactlyOneCourseAnySize := by
+  intro P hP hd A hA
+  have := h (bk P) (DelayParams.valid_iff.2 hP) hd (bkS A) (DelayParams.isStart_iff.2 hA)
+  simp only [DelayParams.isCourse_iff] at this
+  exact this
+theorem two (h : E2) : SIRS.InfectionDelay.EndemicLevel := fun P hP hR a b c =>
+  DelayParams.isEndemic_iff.symm.trans (h (bk P) (DelayParams.valid_iff.2 hP) hR a b c)
+theorem three (h : E3) : SIRS.InfectionDelay.StableAnySize := fun P hP hd hR a b c hE =>
+  gs_iff.1 (h (bk P) (DelayParams.valid_iff.2 hP) hd hR a b c (DelayParams.isEndemic_iff.2 hE))
+theorem four (h : E4) : SIRS.InfectionDelay.BothFailAnySize := fun P hP hR a b c hE hF x y hC hS =>
+  gs_iff.1 (h (bk P) (DelayParams.valid_iff.2 hP) hR a b c (DelayParams.isEndemic_iff.2 hE) hF x y
+    (DelayParams.constants_iff.2 hC) hS)
+/- The library adds a start with all three groups present; it exists for all admissible data. -/
+theorem five (h : E5) : SIRS.InfectionDelay.BothFailExample := by
+  obtain ⟨P, hP, hR, hF, a, b, c, hE, ⟨x, y, hC⟩, hS⟩ := h
+  have hv := DelayParams.valid_iff.1 hP
+  have hs : 0 < P.B / P.μ := div_pos hP.B_pos hP.μ_pos
+  refine ⟨P.lib, hv, hR, hF, ⟨a, b, c, DelayParams.isEndemic_iff.1 hE, ⟨x, y, DelayParams.constants_iff.1 hC⟩,
+    fun u v huv => hS u v (DelayParams.constants_iff.2 huv)⟩,
+    ⟨P.B / P.μ / 3, fun _ => P.B / P.μ / 3, P.B / P.μ / 3⟩, ⟨by positivity, continuousOn_const, fun _ _ => by positivity,
+      by positivity, ?_⟩, ⟨0, ⟨by have := hP.h_pos; simp [DelayParams.lib]; linarith, le_rfl⟩, by positivity⟩, by positivity, by positivity, by positivity⟩
+  simp [DelayParams.lib]; ring
+/-- `delay_both_conditions_fail` is contained in `delay_globally_stable`; `0 < δ` follows. -/
+theorem four_of_three (h : E3) : E4 := by
+  intro P hP hR a b c hE _ x y hC hS
+  refine h P hP ?_ hR a b c hE
+  rcases hP.δ_nonneg.lt_or_eq with hd | hd
+  · exact hd
+  · refine absurd ⟨hP.δ_nonneg, ?_⟩ hS
+    rw [← hd]
+    have h1 := hC.C₁_pos; have h2 := hC.C₂_pos; have h3 := hP.B_pos; have h4 := hP.μ_pos
+    have h5 := hP.β_pos; have h6 := hP.α_pos; have h7 := hP.γ_pos
+    have hG : 0 < P.G (P.B / P.μ) := by unfold DelayParams.G; positivity
+    unfold DelayParams.lossBound
+    positivity
+end Check
+#print axioms Check.one
+#print axioms Check.two
+#print axioms Check.three
+#print axioms Check.four
+#print axioms Check.five
+#print axioms Check.four_of_three

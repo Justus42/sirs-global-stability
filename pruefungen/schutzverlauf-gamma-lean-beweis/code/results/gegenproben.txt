@@ -1,0 +1,37 @@
+unchanged: Kaluza ok; Law ok; Existence ok; Core ok; Convergence ok; SmallShape ok; MiddleShape ok; GammaLaw ok; Statement ok; Bridge ok; Main ok; Border ok;
+unchanged: audit exit 0
+gap: GammaLaw ok; Statement ok; Bridge ok; Main ok; Border ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.GammaProtection.exactBorder depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.memory_falling depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.gamma_memory depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.settling depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.border depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.border_settling depends on sorryAx
+FORBIDDEN AXIOM: SIRS.GammaProtection.noWave depends on sorryAx
+axiom: GammaLaw ok; Statement ok; Bridge ok; Main ok; Border ok;
+axiom: audit exit 1
+FORBIDDEN AXIOM: SIRS.GammaProtection.exactBorder depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.memory_falling depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.gamma_memory depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.settling depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.border depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.border_settling depends on SIRS.GammaProtection.memory_falling
+FORBIDDEN AXIOM: SIRS.GammaProtection.noWave depends on SIRS.GammaProtection.memory_falling
+settling-up-to-shape-3: Statement ok; Bridge ok; Main FAILS: Main.lean:101:39: error: Application type mismatch: The argument;
+no-wave-up-to-shape-3: Statement ok; Bridge ok; Main FAILS: Main.lean:207:40: error: Application type mismatch: The argument;
+settling-without-infection: Statement ok; Bridge ok; Main FAILS: Main.lean:79:45: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal ;
+settling-for-small-R0: Statement ok; Bridge ok; Main FAILS: Main.lean:80:41: error: Application type mismatch: The argument;
+other-limit-of-F: Statement ok; Bridge ok; Main FAILS: Main.lean:86:4: error: Type mismatch;
+other-limit-of-S: Statement ok; Bridge ok; Main FAILS: Main.lean:86:4: error: Type mismatch;
+other-variation: Statement ok; Bridge ok; Main FAILS: Main.lean:291:68: error: Application type mismatch: The argument;
+other-border-of-variation: Statement ok; Bridge ok; Main FAILS: Main.lean:294:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern;
+equilibrium-without-F-nonzero: Statement ok; Bridge ok; Main FAILS: Main.lean:263:28: error: Type mismatch;
+always-S-below-1: Statement ok; Bridge ok; Main FAILS: Main.lean:31:49: error: Application type mismatch: The argument;
+shape-2-with-half-rate: Statement ok; Bridge ok; Main FAILS: Main.lean:298:64: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern;
+example-more-protected: Statement ok; Bridge ok; Main FAILS: Main.lean:327:2: error: unsolved goals;
+other-memory: GammaLaw FAILS: GammaLaw.lean:272:49: error: Type mismatch;
+quotients-up-to-shape-2: GammaLaw FAILS: GammaLaw.lean:144:69: error: linarith failed to find a contradiction;
+weights-without-error: Kaluza FAILS: Kaluza.lean:115:96: error: unsolved goals;
+border-below-2: Border FAILS: Border.lean:40:82: error: Application type mismatch: The argument;
+border-other-variation: Border FAILS: Border.lean:40:3: error: Application type mismatch: The argument;

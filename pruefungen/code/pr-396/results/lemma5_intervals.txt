@@ -1,0 +1,12 @@
+R0 <= 2, Lambda = 8: proved, 1175 boxes, smallest side 1/128, strip 1-d <= 1/32 by hand estimate
+    larger Lambda = 17/2: proved, 2847 boxes, smallest side 31/8192, strip 1-d <= 1/32 by hand estimate
+    larger Lambda = 9: FALSE: P < 0 at d = 0.61523, x/d = 0.93750
+    larger Lambda = 10: FALSE: P < 0 at d = 0.73828, x/d = 0.87500
+R0 <= 3/2, Lambda = 20: proved, 3657 boxes, smallest side 1/256, strip 1-d <= 1/128 by hand estimate
+    larger Lambda = 22: proved, 22253 boxes, smallest side 127/131072, strip 1-d <= 1/128 by hand estimate
+    larger Lambda = 25: FALSE: P < 0 at d = 0.74414, x/d = 0.87500
+    larger Lambda = 30: FALSE: P < 0 at d = 0.74707, x/d = 0.75000
+R0 <= 5/4, Lambda = 50: proved, 5097 boxes, smallest side 511/262144, strip 1-d <= 1/512 by hand estimate
+    larger Lambda = 60: proved, 24913 boxes, smallest side 511/524288, strip 1-d <= 1/512 by hand estimate
+    larger Lambda = 75: FALSE: P < 0 at d = 0.87329, x/d = 0.87500
+    larger Lambda = 100: FALSE: P < 0 at d = 0.87415, x/d = 0.87500

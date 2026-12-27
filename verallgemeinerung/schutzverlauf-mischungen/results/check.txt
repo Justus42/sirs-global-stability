@@ -1,0 +1,7 @@
+A identity (4), largest relative error: 7.5e-15
+B R0 <= 3.00, Lambda = 8: points 1588955, negative 0, smallest scaled value +4.1e-04
+B R0 <= 2.00, Lambda = 20: points 1868280, negative 0, smallest scaled value +2.6e-04
+B R0 <= 1.50, Lambda = 80: points 2060230, negative 0, smallest scaled value +1.6e-04
+B R0 <= 1.25, Lambda = 300: points 2183688, negative 0, smallest scaled value +1.2e-04
+B control R0 <= 2, Lambda = 500 (one rare very long class): points 4685830, negative 10821, smallest -5.6e-01
+C periodic J: largest relative error of <ln s> = <rhs>: 3.6e-13; rho >= 1/3 in 1953 cases, smallest <ln s>/Var(s) = 0.491

@@ -1,0 +1,10 @@
+rates of the paper, B = 10:
+  alpha  delta   d1(6.2)   d2(6.3, best constants)
+  1.1    0.0030  0.00457   0.00600  covered by the paper
+  1.1    0.0045  0.00457   0.00590  covered by the paper
+  1.4    0.0007  0.00072   0.00620  covered by the paper
+  0.1    0.0300  0.04449   0.00435  both fail
+  0.1    0.0100  0.04449   0.00513  both fail
+  largest alpha on a grid for which some delta makes both fail: 1.022
+size B/mu at the start: 400 random cases in which both conditions fail, 400 within 1% of the equilibrium, largest distance 2.6e-06
+another size at the start: 400 random cases in which both conditions fail, 400 within 1% of the equilibrium, largest distance 4.1e-07

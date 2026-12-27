@@ -1,0 +1,6 @@
+'_private._stdin.0.Check.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Check.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Check.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Check.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Check.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Check.four_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]

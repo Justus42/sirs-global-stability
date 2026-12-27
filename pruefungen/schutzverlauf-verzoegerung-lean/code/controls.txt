@@ -1,0 +1,18 @@
+ok, accepted: Statement: control of the controls: only a comment changed | 
+ok, rejected: Statement: the population may start with any size | error: SIRS/InfectionDelay/Reduction.lean:163:47: Type mismatch
+ok, rejected: Statement: Settling without 0 < δ | error: SIRS/InfectionDelay/Main.lean:100:62: Application type mismatch: The argument
+ok, rejected: Statement: EndemicLevel without 1 < R0 | error: SIRS/InfectionDelay/Main.lean:67:13: Tactic `unfold` failed to unfold `Params.R0` in
+ok, rejected: Statement: Settling without 1 < R0 | error: SIRS/InfectionDelay/Main.lean:103:14: Invalid field `trans_eq`: The environment does not contain `True.trans_eq`, so it is not possible to proj
+ok, rejected: Statement: infection in the start need not be positive | error: SIRS/InfectionDelay/Reduction.lean:183:4: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+ok, rejected: Statement: I without delay in the equation of I | error: SIRS/InfectionDelay/Reduction.lean:338:2: unsolved goals
+ok, rejected: Statement: I without delay in the equation of S | error: SIRS/InfectionDelay/Reduction.lean:336:2: unsolved goals
+ok, rejected: Statement: S with delay in the equation of I | error: SIRS/InfectionDelay/Reduction.lean:338:2: unsolved goals
+ok, rejected: Statement: history given at time 0 only | error: SIRS/InfectionDelay/Reduction.lean:329:26: Application type mismatch: The argument
+ok, rejected: Statement: history need not be continuous | error: SIRS/InfectionDelay/Reduction.lean:134:18: Invalid field `comp_continuous`: The environment does not contain `True.comp_continuous`, so it is n
+ok, rejected: Statement: history may be negative | error: SIRS/InfectionDelay/Reduction.lean:136:86: Function expected at
+ok, rejected: Statement: wrong value of the equilibrium | error: SIRS/InfectionDelay/Main.lean:63:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ok, rejected: Statement: example claims (6.2) instead of its failure | error: SIRS/InfectionDelay/Main.lean:211:21: unsolved goals
+ok, rejected: Reduction: infectivity from age 0 on, without the delay | error: SIRS/InfectionDelay/Reduction.lean:45:2: unsolved goals
+ok, rejected: Reduction: history replaced by its value at time 0 | error: SIRS/InfectionDelay/Reduction.lean:147:27: Application type mismatch: The argument
+ok, rejected: Reduction: the infected of the start never recover | error: SIRS/InfectionDelay/Reduction.lean:155:4: linarith failed to find a contradiction
+ok, rejected: Reduction: recovery counted from time 0, not from h | error: SIRS/InfectionDelay/Reduction.lean:155:4: linarith failed to find a contradiction
