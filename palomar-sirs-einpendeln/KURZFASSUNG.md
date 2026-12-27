@@ -1,6 +1,6 @@
 # Eintrag 4: Lesefassung für Justus
 
-27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Andere Sitzungen haben alle Beweise geprüft und bestanden gemeldet, auch den zur festen Verzögerung. Eine andere Sitzung hat den ganzen Eintrag gelesen: Lean ohne Befund, alle Textbefunde eingearbeitet (`pruefungen/eintrag-sirs-einpendeln.md`). Der volle Lauf auf GitHub steht noch aus. Kein Mathematiker hat Beweise oder Text gelesen.
+27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Titel und Abstract warten auf deine Freigabe. Andere Sitzungen haben alle Beweise geprüft und bestanden gemeldet, auch den zur festen Verzögerung. Eine andere Sitzung hat den ganzen Eintrag gelesen: Lean ohne Befund, alle Textbefunde eingearbeitet (`pruefungen/eintrag-sirs-einpendeln.md`). Der volle Lauf auf GitHub gehört zu Pull Request 417. Gemergt wird nur, wenn er grün ist. Kein Mathematiker hat Beweise oder Text gelesen.
 
 ## Worum es geht
 

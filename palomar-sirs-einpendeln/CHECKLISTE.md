@@ -48,7 +48,7 @@ Nicht aufgenommen: aus `InfectionDelay` `exactlyOneCourse`, `settling`, `bothFai
 
 **Feste Verzögerung** mit Sättigung, System (6.1) von Enatsu, Nakata und Muroya: Ja von Justus am 27.12.2026, eingebaut. Der Beweis hat die Prüfung bestanden (Pull Request 414).
 
-Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Noch markiert ist nur der ausstehende GitHub-Lauf: Kommentar „OFFEN“ in `EXPLAINER.md`, Zeile „OPEN“ in `formalization.yaml`, Kopf der `KURZFASSUNG.md`.
+Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Schutzdauer, Vorsicht bei hohen Fallzahlen). Gemischter Schutz (Punkt 2) bleibt draußen, bis er etwas anderes sagt. Aufbau: `AUFBAU.md`. Der volle GitHub-Lauf samt Comparator gehört zu Pull Request 417. Gemergt wird nur, wenn er grün ist und Justus Titel und Abstract freigegeben hat. Markierungen stehen deshalb keine mehr in den Texten.
 
 ## Erledigt (im Container, 27.12.2026)
 

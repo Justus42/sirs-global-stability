@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT, not submitted. Title and abstract are not approved, and no session has reviewed this entry.
-# OPEN: the full run on GitHub, including the comparator, is still missing. Remove this line before submission.
+# DRAFT, not submitted. Title and abstract need the approval of Justus Jeserigk before the merge.
 # Comparator configuration: lean/comparator-waning-sirs.json. The repository contains four further sets of such files, which do not belong to this entry.
 version: "v0.4"
 
