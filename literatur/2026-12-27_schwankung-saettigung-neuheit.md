@@ -18,7 +18,7 @@ T = E ζ, **(b)** heißt E sin(ωζ) ≥ 0 für alle ω > 0.
 | **Satz 1**: aus (b) folgt E ζ² ≥ π²T²/8, Schwankung mindestens 48,3 % | Bedingung (b) selbst ist in der Wahrscheinlichkeitstheorie untersucht (Lin, Hu). Die Extremalfunktion ist nach Formelvergleich [E] das Bohman-Fenster, das ein verwandtes Extremalproblem löst [S] | die Ungleichung |
 | **Folgerung 3**, Rechenteil: (b) gilt für Gammaform k genau bei k ≤ 2 | k ≤ 2 genügt: steht bei Lin und Hu. Vorzeichenwechsel bei k = 3: an der Tabelle von Campbell und Jessop ablesbar | die Aussage für alle k > 2 (sie folgt in einer Zeile aus der bekannten Formel [E]) |
 | **Satz 2, Folgerungen 3 bis 5**: Dauerwellen, wenn (b) verletzt ist | Enge Verteilungen der Dauern begünstigen Dauerwellen: bekannt. Für konstante Ansteckungsfähigkeit rechnen Gonçalves u. a. 2011 die Grenze numerisch aus | (b) als Grenze für ζ bei beliebigem Verlauf der Ansteckungskraft, eine Mindestschwankung als Zahl |
-| **Satz 7**: Einpendeln bei Sättigung, beliebigem Infektionsalter, Schutzverlust | Dieselbe Klasse von Sättigungen mit Schutzverlust unter Bedingungen an die Raten (Enatsu, Nakata, Muroya 2012). Infektionsalter mit Sättigung ohne Schutzverlust (Bentout, Touaoula) | alles zusammen ohne Bedingung an die Raten |
+| **Satz 7**: Einpendeln bei Sättigung, beliebigem Verlauf der Ansteckungskraft und nachlassendem Schutz, **sofern der Schutzverlauf (C) oder [Q] Satz 1 erfüllt** (nicht für jeden Verlauf) | Dieselbe Klasse von Sättigungen mit Schutzverlust unter Bedingungen an die Raten (Enatsu, Nakata, Muroya 2012). Infektionsalter mit Sättigung ohne Schutzverlust (Bentout, Touaoula) | alles zusammen ohne Bedingung an die Raten |
 
 „Nicht gefunden“ heißt nicht „neu“. Mehrere Arbeiten, die Teile enthalten können, sind ungelesen: Anderson 1991,
 1992 und 1993 zur Schwankung von Verzögerungen, Peng und Yang 2020, Muroya, Kuniya und Enatsu 2015 sowie Huo, Yang und
@@ -88,22 +88,30 @@ Dieser Abschnitt ruht deshalb auf Quellen, die schon vorlagen oder über andere 
 | Chen, Yang, Zhang 2014, [10.3934/mbe.2014.11.449](https://doi.org/10.3934/mbe.2014.11.449) | SIRS mit Infektionsalter, Ansteckung ohne Sättigung, Bedingungen | keine Sättigung | [V] |
 | Cervantes-Pérez, Ávila-Vales, [arXiv 1707.06601](https://arxiv.org/abs/1707.06601) | SIRS mit allgemeiner Funktion f(S, I), gewöhnliche Differentialgleichungen, Bedingungen an f | kein Infektionsalter | [V] |
 
-**Zur offengelassenen Frage in 2012b.** Satz 7 beantwortet sie so, wie er dasteht, **nicht**: Dort gibt es Geburten
-und Todesfälle, in Satz 7 nicht. Ohne sie bleibt von den Bedingungen in 2012a und 2012b nichts
-Brauchbares übrig [E]. Bei fester Verzögerung hätte die Ansteckung sonst die Form S·g(F) von Satz 7 [E], bei
-verteilter Verzögerung im Allgemeinen nicht. Der Eintrag soll keinen Bezug zu dieser Frage behaupten.
+**Zur offengelassenen Frage in 2012b.** Wörtlich ist dieses Modell in Satz 7 nicht enthalten, denn dort gibt es
+Geburten und Todesfälle. Vermutlich folgt die Antwort aber aus Satz 7: Alle sterben mit derselben Rate μ, und nach
+`verallgemeinerung/schutzverlauf-sirs/SATZ.md`, Abschnitt 6 (i) und (ii), ist das unser Modell mit
+P_μ(a) = e^{−μa}P(a), wobei Bedingung (C) erhalten bleibt. Bei fester Verzögerung h hat die Ansteckung die Form
+S·g(F) [E], bei verteilter Verzögerung im Allgemeinen nicht. Diese Überlegung stammt vom Gegenleser dieses
+Berichts. Sie ist **nicht ausgearbeitet**, stützt sich auf den nur behaupteten Satz 7, und spätere Antworten in der
+Literatur wurden nicht gesucht. Der Eintrag soll keinen Bezug zu dieser Frage behaupten.
+
+**Ohne Geburten und Todesfälle (μ = 0) [E].** Die Bedingung μ1·S* ≥ δ·R* aus 2012a und die für kleine Raten aus
+2012b sind dann bei δ > 0 nicht erfüllbar. Die Bedingung für große Raten, in 2012b als Theorem A angegeben, wird formal zu
+δ > βγ/(αγ+β).
 
 ### Ohne Schutzverlust
 
 | Quelle | Was dort steht | Stand |
 |---|---|---|
-| **Bentout, Touaoula**, [arXiv 1708.05726](https://arxiv.org/abs/1708.05726) | Infektionsalter und allgemeine Ansteckung f(S, J), J ist die gesamte Ansteckungskraft, **also Sättigung an derselben Stelle wie in Satz 7**. Einpendeln für R0 > 1. Bleibender Schutz, Geburten und Todesfälle | [V] |
+| **Bentout, Touaoula**, [arXiv 1708.05726](https://arxiv.org/abs/1708.05726) | Infektionsalter und allgemeine Ansteckung f(S, J), J ist die gesamte Ansteckungskraft, **also Sättigung an derselben Stelle wie in Satz 7**. Einpendeln für R0 > 1, wenn f die Bedingungen (4.3) und (4.4) erfüllt (es genügt: differenzierbar und konkav in J). Vor der Ansteckungsfähigkeit liegt eine exponentiell verteilte Latenz. Bleibender Schutz, Geburten und Todesfälle | [V] |
 | Chen, Zou, Yang 2016, Nonlinear Anal. RWA 30, 16–31 | SIR mit Infektionsalter und gesättigter Ansteckung, Schwelle entscheidet global | [S] |
 | Meehan, Cocks, Müller, McBryde, [arXiv 1707.03489](https://arxiv.org/abs/1707.03489) | Erneuerungsgleichung mit beliebiger Ansteckungsfähigkeit und Geburten, ohne Sättigung, bleibender Schutz | [V] |
 
-Die Bausteine von Satz 7 sind also einzeln bekannt. Eine Arbeit, die beliebiges Infektionsalter, nachlassenden
-Schutz und Sättigung für alle Raten und alle R0 > 1 verbindet, wurde nicht gefunden. Die konstanten Raten behandelt
-im Repo schon `verallgemeinerung/saettigung/SATZ.md`.
+Die Bausteine von Satz 7 sind also einzeln bekannt. Satz 7 verlangt, dass der Schutzverlauf Bedingung (C) oder die
+Voraussetzung von [Q] Satz 1 erfüllt (Bezeichnungen aus SATZ.md), er gilt also nicht für jeden nachlassenden Schutz.
+Eine Arbeit, die beliebiges Infektionsalter, solche Schutzverläufe und Sättigung für alle Raten und alle R0 > 1
+verbindet, wurde nicht gefunden. Die konstanten Raten behandelt im Repo schon `verallgemeinerung/saettigung/SATZ.md`.
 
 ## 5. Vorschlag für den Eintrag
 
@@ -120,6 +128,7 @@ im Repo schon `verallgemeinerung/saettigung/SATZ.md`.
 - dass enge Schutzdauern als Ursache von Dauerwellen hier entdeckt würden;
 - „unter 48,3 % Schwankung gibt es Dauerwellen“ ohne den Zusatz, dass es dann **eine** passende Ansteckungskurve
   gibt, die von der Amplitude abhängt und künstlich sein kann;
+- dass Satz 7 für jeden nachlassenden Schutz gelte;
 - dass Satz 7 eine offene Frage aus der Literatur beantworte.
 
 **Vorsichtige Fassung auf Englisch:**
