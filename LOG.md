@@ -296,3 +296,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6. Verfasser von 339 und alle Prüfer (340, 341, 342) high, die dritte Sitzung (342) ist dieselbe wie der Prüfer von 333. Für den Verfasser von 328 ist die Stufe nicht belegt.
 - **Eingriffe von Justus, 2:** Gegenlese durch Antigravity veranlasst und Titel und Abstract mit einer Änderung freigegeben, nicht die Einreichung; PDF von Gripenberg 1981 beschafft. Zusammen sind es 83. Kein eigener Beweisschritt von ihm.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 46. **Verweigert:** nichts.
+
+## 27.12.2026, Runde 16 (Ungleichung (∗), gewöhnliches SIRS, kurze Infektionen)
+
+- **Geprüfte Bausteine, 1:** Altersstruktur bei kurzer Infektion und langem Schutz, höchstens ein niedriges Niveau (350, `pr-350` aus 357, Aussage vorab 344 und 351).
+- **Behauptet, widerlegend:** (∗) aus Runde 15 ist im Allgemeinen falsch (346, `pr-346` aus 349; 348, `pr-348` aus 352). Vermutung A fällt damit nur für beliebige Anfangszustände, für die dort gemeinten Starts bleibt sie offen.
+- **Behauptet, bejahend:** (∗) gilt unter Bedingung (C), darum pendelt sich das gewöhnliche SIRS in jedem Netz ein (355, `pr-355` aus 356), auch mit Geburten und Todesfällen (362, `pr-362` aus 363). Die Idee dazu kam vom Prüfer von 358, eine dritte Sitzung las sie (`pr-360` aus 361).
+- **Literatur:** kurze Infektionen (345, `pr-345` aus 347; 353, 354) und SIRS-Satz (358, `pr-358` aus 360; 364, `pr-364` aus 365). Beides so nicht gefunden, Neuheit nicht belegt, mehrere Arbeiten ungelesen.
+- **Eintrag 3:** Der Satz zu kurzen Infektionen kommt dazu, Texte gegengelesen (359), Aufnahme in 366. 98e6970 ist nur noch Rückfallfassung, Fassung A des Abstracts ist von Justus gewählt. Nicht eingereicht.
+- **Vom Prüfer gefundene Fehler:** im Lean-Beweis keiner. 344: Eine Zahlenfassung war bei Infektionen unter 9,4 Tagen leer. 346, 348 und 358 sagten an einzelnen Stellen mehr als belegt. 345 schrieb Okuwa u. a. zu viel zu und zählte zu wenige ungelesene Arbeiten. 350: Beispiel zu schwach formuliert. 362: Startbedingung zu schwach. Eintrag 3: eine Zahl falsch. In 355 und 364 kleinere Textfehler. Berichtigt und nachgelesen.
+- **Aufträge:** Opus 5.6, Prüfer high. Die Stufen der Verfasser sind hier nicht belegt.
+- **Eingriffe von Justus, 5:** Auftrag zu (∗); Ja zum Zusatz in Eintrag 3; PDF von Banasiak und M'pika Massoukou 2014 beschafft; Hochladen von 364 freigegeben; Fassung A gewählt. Zusammen sind es 88.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 46. **Verweigert:** das Hochladen von 364, automatisch blockiert, nach einer Karte an Justus erledigt. Bei Merges nichts.

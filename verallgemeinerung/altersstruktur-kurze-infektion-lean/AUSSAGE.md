@@ -1,6 +1,6 @@
 # Aussage: SIRS mit Altersstruktur, kurze Infektion und langer Schutz
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/ShortStatement.lean`. Status: **behauptet**. Lean nimmt die Beweise an (`ShortMain.lean`), geprüft hat sie noch keine andere Sitzung. Beweisweg: `BEWEIS.md`. Die Aussage hat eine andere Sitzung vorab gelesen (Pull Request 344), danach wurden `LowTransmissionNumbers` und `ShortExampleTheorem` geändert. Ob es den Satz schon gibt, ist nicht geprüft.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/AgeStructure/ShortStatement.lean`. Status: **geprüft** (`pruefungen/pr-350.md`, beide Prüfungen auf GitHub grün). Lean nimmt die Beweise an (`ShortMain.lean`), nur mit den drei üblichen Axiomen. Kein Mathematiker hat das gelesen. Beweisweg: `BEWEIS.md`. Die Aussage hat eine andere Sitzung vorab gelesen (Pull Request 344), danach wurden `LowTransmissionNumbers` und `ShortExampleTheorem` geändert. Die Neuheit ist nicht belegt (`literatur/2026-12-26_kurze-infektion-neuheit.md`).
 
 Modell, Voraussetzungen (`Valid`), trennbare Kontakte (`Separable`), R0 (`HasR0`) und Gleichgewicht mit Infektion (`IsEndemicAE`, Gleichungen in fast jedem Alter) sind die vorhandenen Definitionen, dieselben wie in `ChallengeAgeSIRS.lean`. Alle Raten sind nur messbar. Neu sind zwei Abkürzungen:
 

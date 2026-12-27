@@ -1,6 +1,6 @@
 # Kurze Infektion, langer Schutz: Beweis
 
-Stand 26.12.2026, Claude Opus 5.6 (KI). Status: **behauptet**. Aussagen: `AUSSAGE.md`. Den Handbeweis hat eine andere Sitzung gelesen und keinen Fehler gefunden (Pull Request 344). Die Abschnitte 1 bis 3 sind in Lean bewiesen, dort steht die Prüfung durch eine andere Sitzung noch aus. **Abschnitt 4 ist nur Handrechnung.** Grundlage ist der Hilfssatz in `../altersstruktur-realismus/BERICHT.md`, Abschnitt 3.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Status: Abschnitte 1 bis 3 **geprüft** (`pruefungen/pr-350.md`, beide Prüfungen auf GitHub grün), Abschnitt 4 **behauptet**. Aussagen: `AUSSAGE.md`. Den Handbeweis hat eine andere Sitzung gelesen und keinen Fehler gefunden (Pull Request 344). Die Abschnitte 1 bis 3 sind in Lean bewiesen, geprüft von einer dritten Sitzung. **Abschnitt 4 ist nur Handrechnung.** Kein Mathematiker hat das gelesen. Die Neuheit ist nicht belegt (`literatur/2026-12-26_kurze-infektion-neuheit.md`). Grundlage ist der Hilfssatz in `../altersstruktur-realismus/BERICHT.md`, Abschnitt 3.
 
 **Ergebnis der Durchsicht:** Der Hilfssatz gilt auch für messbare Raten. Der Beweis wird sogar kürzer, wenn man zwei Niveaus direkt vergleicht, statt nach dem Druck abzuleiten. Alle Gleichungen und Ungleichungen für Raten gelten in fast jedem Alter, die Anteile sind stetig und haben fast überall die angegebene Ableitung.
 
@@ -106,4 +106,4 @@ In diesen Raten ist die Empfänglichkeit in einem kurzen Altersabschnitt sehr ho
 | `ShortCohort` | Abschnitt 1: `pos_of_cooperative` (Schritte 1 und 2), `Cohort.lt_of_fast` (δ₀ > 0), `Cohort.lt_of_lifelong` (δ₀ = 0) |
 | `ShortMain` | Abschnitt 2 (`Setting.unique_low`), Abschnitt 3 (`Setting.low_of_weak`), die Sätze `low_level`, `low_transmission`, `low_level_numbers`, `low_transmission_numbers`, `short_example` |
 
-N und Z sind dort nicht durch k − 1 geteilt, sonst ist der Weg derselbe. Die Zahlenfassung mit 1,5·γ₀ und ihre Herleitung aus dem Hauptsatz stammen vom Leser der Aussage (Pull Request 344), `RateBounds.nonneg` folgt seinem `bounds_nonneg`. Den Beweis muss deshalb eine dritte Sitzung prüfen.
+N und Z sind dort nicht durch k − 1 geteilt, sonst ist der Weg derselbe. Die Zahlenfassung mit 1,5·γ₀ und ihre Herleitung aus dem Hauptsatz stammen vom Leser der Aussage (Pull Request 344), `RateBounds.nonneg` folgt seinem `bounds_nonneg`. Den Beweis hat deshalb eine dritte Sitzung geprüft (`pruefungen/pr-350.md`).
