@@ -140,3 +140,25 @@ So steht es auch in `CHECKLISTE.md`: der volle Lauf auf GitHub samt Comparator, 
 ## 7. Nachrechnen
 
 `code/eintrag-sirs-einpendeln/`: `statements.py LEAN_ORDNER` (Vergleich der Definitionen), `calc.py` (Zahlen, zwei Werte 1 und 9, Simulation, braucht numpy und scipy). Vergleich beider Lean-Dateien: `code/pr-324/Compare.lean.txt` als `.lean`, Aufruf `lake env lean --run Compare.lean ChallengeWaningSIRS SolutionWaningSIRS NAMEN`.
+
+## 8. Nachlese der Änderungen, Stand `96e6578`
+
+27.12.2026, dieselbe Sitzung. Gelesen ist jede Änderung gegenüber `c0108e9` im Ordner des Eintrags und in den beiden Lean-Dateien, englisch und deutsch.
+
+**Alle zehn Befunde sind eingearbeitet. Titel und Abstract können Justus vorgelegt werden, am besten nach der ersten Änderung unten.** Beide Punkte sind reine Wortwahl.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Lean-Dateien | nur Kommentare geändert, der Code ist gleich. Neu gebaut ohne Fehler, 101 Deklarationen ohne Unterschied, nur die drei üblichen Axiome |
+| Abstract, Punkt 1 und 2 | **richtig**, keine Bedingung fehlt mehr |
+| `description` in den Metadaten | gleich dem englischen Abstract, 3147 Zeichen |
+| Deutsche Fassung und Lesefassung | sagen dasselbe wie die englische. Die Lesefassung in der Ablage weicht nur in einem Link ab |
+| Neue Angaben zu den Prüfungen, auch zu dieser Gegenlese | **stimmen** |
+| Beispiel mit 133 %, 8,5 und 5,8 Monaten, Bild 2 | **richtig** |
+
+**Zwei Vorschläge:**
+
+1. **Abstract, Punkt 2, englisch:** „keep … the mean infectiousness“ klingt nach einer einzigen Zahl. Gemeint ist der Verlauf, so steht es auch auf Deutsch. Besser: „keep R0, **the mean infectiousness at every time after the infection**, the past infections and the mean time of protection“.
+2. **Unter 71 %, EXPLAINER und Kurzfassung:** „with other courses of infectivity“ und „Bei anderen Verläufen“ lesen sich, als pendle es sich dann immer ein. Das geht auf meinen Vorschlag in Befund 5 zurück und war dort ungenau: In `results/calc.txt` gibt es bei Form 30 und einem einfachen, nicht eigens gebauten Verlauf anhaltende Schwingungen. Besser: „with **some** other courses of infectivity“ und „Bei **manchen** anderen Verläufen“.
+
+Offen bleibt, was in Abschnitt 6 steht.
