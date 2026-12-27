@@ -1,0 +1,21 @@
+ok, accepted: AnySize: control of the controls: only a comment changed | 
+ok, rejected: AnySize: stays_near: one distance ζ for all η | error: SIRS/InfectionDelay/Stability.lean:428:10: Application type mismatch: The argument
+ok, rejected: AnySize: stays_near: I near at time 0 only | error: SIRS/InfectionDelay/Stability.lean:437:57: Function expected at
+ok, rejected: AnySize: stays_near: S need not be near | error: SIRS/InfectionDelay/Stability.lean:437:36: Application type mismatch: The argument
+ok, rejected: AnySize: stays_near: R need not be near | error: SIRS/InfectionDelay/Stability.lean:437:71: Application type mismatch: The argument
+ok, rejected: AnySize: stays_near: distance at most ζ itself | error: SIRS/InfectionDelay/Stability.lean:443:9: Application type mismatch: The argument
+ok, rejected: AnySize: tends: without infection in the start | error: SIRS/InfectionDelay/Stability.lean:428:69: Application type mismatch: The argument
+ok, rejected: AnySize: StableAnySize without 0 < δ | error: SIRS/InfectionDelay/Stability.lean:428:60: Application type mismatch: The argument
+ok, rejected: AnySize: start: S may be negative | error: SIRS/InfectionDelay/Existence.lean:189:25: Application type mismatch: The argument
+ok, rejected: AnySize: start: R may be negative | error: SIRS/InfectionDelay/Existence.lean:174:32: Application type mismatch: The argument
+ok, rejected: AnySize: the size tends to B | error: SIRS/InfectionDelay/Convergence.lean:395:2: Type mismatch
+ok, rejected: AnySize: the size stays B / μ from time 0 on | error: SIRS/InfectionDelay/Convergence.lean:395:2: Type mismatch
+ok, rejected: Core: core: the error need not be integrable | error: SIRS/InfectionDelay/Core.lean:151:69: Application type mismatch: The argument
+ok, rejected: Core: core: the error is left out of the bound | error: SIRS/InfectionDelay/Core.lean:151:58: Type mismatch
+ok, rejected: Core: core: the error may be negative | error: SIRS/InfectionDelay/Core.lean:153:57: Application type mismatch: The argument
+ok, rejected: Convergence: rate_compare without the error | error: SIRS/InfectionDelay/Convergence.lean:59:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ok, rejected: Convergence: rate_compare without the part of the logarithm | error: SIRS/InfectionDelay/Convergence.lean:59:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ok, rejected: Convergence: rate_compare without the lower bound of S | error: SIRS/InfectionDelay/Convergence.lean:33:35: Application type mismatch: The argument
+ok, rejected: Convergence: the error does not decay | error: SIRS/InfectionDelay/Convergence.lean:300:14: Type mismatch
+ok, rejected: Stability: balance without the error | error: SIRS/InfectionDelay/Stability.lean:232:4: linarith failed to find a contradiction
+ok, rejected: Stability: balance without the past | error: SIRS/InfectionDelay/Stability.lean:232:4: linarith failed to find a contradiction

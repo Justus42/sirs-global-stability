@@ -1,0 +1,19 @@
+example of the file, h = 0.1: R0 = 257.732
+   step h/2: largest difference in S, I, R 2.45e-04, of N*F(t) and I(t-h) 2.90e-02
+   step h/4: largest difference in S, I, R 6.09e-05, of N*F(t) and I(t-h) 7.21e-03
+   end of a long run:  37.2815 182.1726 280.5459  equilibrium: 37.2815 182.1726 280.5459
+the same rates, h = 20, history a wave: R0 = 257.732
+   step h/20: largest difference in S, I, R 5.59e-02, of N*F(t) and I(t-h) 1.76e+01
+   step h/40: largest difference in S, I, R 1.32e-02, of N*F(t) and I(t-h) 3.94e+00
+   step h/80: largest difference in S, I, R 3.16e-03, of N*F(t) and I(t-h) 9.40e-01
+   end of a long run:  37.2815 182.1726 280.5459  equilibrium: 37.2815 182.1726 280.5459
+h = 20, nobody infected at time 0: R0 = 257.732
+   step h/20: largest difference in S, I, R 1.49e-01, of N*F(t) and I(t-h) 8.45e+00
+   step h/40: largest difference in S, I, R 4.26e-02, of N*F(t) and I(t-h) 1.92e+00
+   step h/80: largest difference in S, I, R 1.20e-02, of N*F(t) and I(t-h) 4.58e-01
+   end of a long run:  37.2815 182.1726 280.5459  equilibrium: 37.2815 182.1726 280.5459
+R0 = 2.0, h = 40, history above N: R0 = 2.000
+   step h/20: largest difference in S, I, R 2.39e+00, of N*F(t) and I(t-h) 1.15e+01
+   step h/40: largest difference in S, I, R 4.99e-01, of N*F(t) and I(t-h) 2.43e+00
+   step h/80: largest difference in S, I, R 1.15e-01, of N*F(t) and I(t-h) 5.57e-01
+   end of a long run:  262.7119 50.8475 186.4407  equilibrium: 262.7119 50.8475 186.4407

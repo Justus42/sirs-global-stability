@@ -1,0 +1,104 @@
+import SIRS.InfectionDelay.Stability
+
+/-! Checks written by the reviewer for the extension to populations of any size. Not part of the library. -/
+
+open Set Filter Topology MeasureTheory SIRS.InfectionDelay
+
+-- the theorems have the statements of `AnySize.lean` as their types
+example : SIRS.InfectionDelay.ExactlyOneCourseAnySize := SIRS.InfectionDelay.exactlyOneCourseAnySize
+example : SIRS.InfectionDelay.StableAnySize := SIRS.InfectionDelay.stableAnySize
+example : SIRS.InfectionDelay.BothFailAnySize := SIRS.InfectionDelay.bothFailAnySize
+
+/-- The system (6.1), in ordinary symbols. -/
+def Sys (B μ β α γ δ h : ℝ) (S I R : ℝ → ℝ) : Prop :=
+  (∀ t, 0 ≤ t → HasDerivWithinAt S (B - μ * S t - β * S t * (I (t - h) / (1 + α * I (t - h))) + δ * R t) (Ici 0) t) ∧
+  (∀ t, 0 ≤ t → HasDerivWithinAt I (β * S t * (I (t - h) / (1 + α * I (t - h))) - (μ + γ) * I t) (Ici 0) t) ∧
+  ∀ t, 0 ≤ t → HasDerivWithinAt R (γ * I t - (μ + δ) * R t) (Ici 0) t
+
+/-- Existence, for every start with values that are not negative, zero included, and with any size of the population. -/
+theorem existence_written_out (B μ β α γ δ h : ℝ) (hB : 0 < B) (hμ : 0 < μ) (hβ : 0 < β) (hα : 0 < α) (hγ : 0 < γ)
+    (hδ : 0 < δ) (hh : 0 < h) (s r : ℝ) (φ : ℝ → ℝ) (hs : 0 ≤ s) (hr : 0 ≤ r) (hφ : ContinuousOn φ (Icc (-h) 0))
+    (hφ0 : ∀ θ ∈ Icc (-h) 0, 0 ≤ φ θ) :
+    ∃ S I R : ℝ → ℝ, Sys B μ β α γ δ h S I R ∧ S 0 = s ∧ R 0 = r ∧ (∀ θ ∈ Icc (-h) 0, I θ = φ θ) ∧
+      ∀ t, 0 ≤ t → 0 ≤ S t ∧ 0 ≤ I t ∧ 0 ≤ R t := by
+  obtain ⟨S, I, R, H, h1, -⟩ := exactlyOneCourseAnySize ⟨B, μ, β, α, γ, δ, h⟩ ⟨hB, hμ, hβ, hα, hγ, hδ.le, hh⟩ hδ
+    ⟨s, φ, r⟩ ⟨hs, hφ, hφ0, hr⟩
+  exact ⟨S, I, R, ⟨H.S_deriv, H.I_deriv, H.R_deriv⟩, H.S_start, H.R_start, H.I_start, h1⟩
+
+/-- Convergence and staying near, written out. The order is: the rates, `η`, then `ζ`, and only then the start, the course and
+the time. So `ζ` depends on neither of the last three. The conclusion holds on all of `[-h, ∞)` for `I`. -/
+theorem stable_written_out (B μ β α γ δ h : ℝ) (hB : 0 < B) (hμ : 0 < μ) (hβ : 0 < β) (hα : 0 < α) (hγ : 0 < γ)
+    (hδ : 0 < δ) (hh : 0 < h) (hR : 1 < B * β / (μ * (μ + γ))) :
+    ∃ S₁ I₁ R₁ : ℝ, 0 < S₁ ∧ 0 < I₁ ∧ 0 < R₁ ∧ Sys B μ β α γ δ h (fun _ => S₁) (fun _ => I₁) (fun _ => R₁) ∧
+      (∀ S I R : ℝ → ℝ, Sys B μ β α γ δ h S I R → ContinuousOn I (Icc (-h) 0) → (∀ θ ∈ Icc (-h) 0, 0 ≤ I θ) →
+        0 ≤ S 0 → 0 ≤ R 0 → (∃ θ ∈ Icc (-h) 0, 0 < I θ) →
+          Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁)) ∧
+      ∀ η > 0, ∃ ζ > 0, ∀ S I R : ℝ → ℝ, Sys B μ β α γ δ h S I R → ContinuousOn I (Icc (-h) 0) →
+        |S 0 - S₁| < ζ → |R 0 - R₁| < ζ → (∀ θ ∈ Icc (-h) 0, |I θ - I₁| < ζ) →
+          (∀ t, 0 ≤ t → |S t - S₁| < η ∧ |R t - R₁| < η) ∧ ∀ t, -h ≤ t → |I t - I₁| < η := by
+  let P : Params := ⟨B, μ, β, α, γ, δ, h⟩
+  have hP : P.Valid := ⟨hB, hμ, hβ, hα, hγ, hδ.le, hh⟩
+  obtain ⟨S₁, I₁, R₁, hE⟩ : ∃ S₁ I₁ R₁, IsEndemic P S₁ I₁ R₁ := ⟨_, _, _, (endemicLevel P hP hR _ _ _).2 ⟨rfl, rfl, rfl⟩⟩
+  have hG := stableAnySize P hP hδ hR _ _ _ hE
+  have hS₁ := hE.S_pos
+  have hI₁ := hE.I_pos
+  have hR₁ := hE.R_pos
+  refine ⟨S₁, I₁, R₁, hS₁, hI₁, hR₁, ⟨fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv hE.S_eq.symm,
+    fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv hE.I_eq.symm,
+    fun t _ => (hasDerivWithinAt_const t _ _).congr_deriv hE.R_eq.symm⟩,
+    fun S I R H hc h0 hS hR0 hpos => hG.tends ⟨S 0, I, R 0⟩ ⟨hS, hc, h0, hR0⟩ hpos S I R
+      ⟨rfl, fun _ _ => rfl, rfl, H.1, H.2.1, H.2.2⟩, fun η hη => ?_⟩
+  obtain ⟨ζ, hζ, hn⟩ := hG.stays_near η hη
+  refine ⟨min (min ζ η) (min S₁ (min I₁ R₁)), by positivity, fun S I R H hc dS dR dI => ?_⟩
+  simp only [lt_min_iff] at dS dR dI
+  have k := hn ⟨S 0, I, R 0⟩ ⟨by linarith [(abs_lt.1 dS.2.1).1], hc, fun θ hθ => by linarith [(abs_lt.1 (dI θ hθ).2.2.1).1],
+    by linarith [(abs_lt.1 dR.2.2.2).1]⟩ dS.1.1 (fun θ hθ => (dI θ hθ).1.1) dR.1.1 S I R
+    ⟨rfl, fun _ _ => rfl, rfl, H.1, H.2.1, H.2.2⟩
+  refine ⟨fun t ht => ⟨(k t ht).1, (k t ht).2.2⟩, fun t ht => ?_⟩
+  rcases le_total t 0 with h | h
+  · exact (dI t ⟨ht, h⟩).1.2
+  · exact (k t h).2.1
+
+/-- `stays_near` is not empty: for every `ζ` there is an admissible start nearer than `ζ`, with a size of the population that is
+not the one of the equilibrium, and it has a course. -/
+theorem near_starts_exist {P : Params} (hP : P.Valid) (hδ : 0 < P.δ) {S₁ I₁ R₁ : ℝ} (hE : IsEndemic P S₁ I₁ R₁) {ζ : ℝ}
+    (hζ : 0 < ζ) : ∃ A : Start, A.Admissible P ∧ |A.S₀ - S₁| < ζ ∧ (∀ θ ∈ Icc (-P.h) 0, |A.I₀ θ - I₁| < ζ) ∧
+      |A.R₀ - R₁| < ζ ∧ A.S₀ + A.I₀ 0 + A.R₀ ≠ P.B / P.μ ∧ ∃ S I R : ℝ → ℝ, IsCourse P A S I R := by
+  have h1 := hE.S_pos
+  have h2 := hE.I_pos
+  have h3 := hE.R_pos
+  have hμ := hP.μ_pos
+  have hA : Start.Admissible P ⟨S₁ + ζ / 2, fun _ => I₁, R₁⟩ :=
+    ⟨by change 0 ≤ S₁ + ζ / 2; positivity, continuousOn_const, fun _ _ => h2.le, h3.le⟩
+  have hsum : S₁ + I₁ + R₁ = P.B / P.μ := by
+    rw [eq_div_iff hμ.ne']
+    linear_combination -hE.S_eq - hE.I_eq - hE.R_eq
+  obtain ⟨S, I, R, H, -⟩ := exactlyOneCourseAnySize P hP hδ _ hA
+  refine ⟨_, hA, ?_, fun _ _ => by simpa using hζ, by simpa using hζ, ?_, S, I, R, H⟩
+  · simp only [add_sub_cancel_left]; rw [abs_of_pos (by positivity)]; linarith
+  · simp only [ne_eq, ← hsum]; intro h; linarith
+
+/-- Nobody is there at time `0`, `S 0 = I 0 = R 0 = 0`, and there was infection only before: also this start has a course, and it
+settles. -/
+theorem empty_start {P : Params} (hP : P.Valid) (hδ : 0 < P.δ) {S₁ I₁ R₁ : ℝ} (hE : IsEndemic P S₁ I₁ R₁) :
+    ∃ S I R : ℝ → ℝ, IsCourse P ⟨0, fun θ => -θ, 0⟩ S I R ∧ S 0 = 0 ∧ I 0 = 0 ∧ R 0 = 0 ∧
+      Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁) := by
+  have hh := hP.h_pos
+  have hA : Start.Admissible P ⟨0, fun θ => -θ, 0⟩ :=
+    ⟨le_rfl, by fun_prop, fun θ hθ => by linarith [hθ.2], le_rfl⟩
+  obtain ⟨S, I, R, H, -⟩ := exactlyOneCourseAnySize P hP hδ _ hA
+  exact ⟨S, I, R, H, H.S_start, (H.I_start 0 ⟨by linarith, le_rfl⟩).trans (by simp), H.R_start,
+    tends hP hδ hE hA ⟨-P.h, ⟨le_rfl, by linarith⟩, by simpa using hh⟩ H⟩
+
+/-- The first version is contained in the second one. -/
+theorem settling_again : Settling := fun P hP hδ hR S₁ I₁ R₁ hE A hA hI S I R H =>
+  (stableAnySize P hP hδ hR S₁ I₁ R₁ hE).tends A ⟨hA.S_nonneg, hA.I_continuous, hA.I_nonneg, hA.R_nonneg⟩ hI S I R H
+
+#print axioms SIRS.InfectionDelay.exactlyOneCourseAnySize
+#print axioms SIRS.InfectionDelay.stableAnySize
+#print axioms SIRS.InfectionDelay.bothFailAnySize
+#print axioms existence_written_out
+#print axioms stable_written_out
+#print axioms near_starts_exist
+#print axioms empty_start
+#print axioms settling_again
