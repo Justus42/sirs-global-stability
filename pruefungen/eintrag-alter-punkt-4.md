@@ -66,3 +66,7 @@ Prüfer und Verfasser sind dasselbe KI-Modell. Kein Mathematiker hat das gelesen
 Geprüfter Stand: `4b545b616ed21d702a8f2ce3b79d95ed939a1026`. Gegenüber `ffbe872` sind nur vier Textdateien in `palomar-altersstruktur/` geändert, kein Lean.
 
 **Alle vier Befunde sind erledigt.** „About 8“ stimmt, „on average“ und „im Durchschnitt“ stehen da, Checkliste und `review` beschreiben diese Gegenlese richtig. Der Abstract ist unverändert, in den Metadaten steht Fassung A wortgleich. Der neue Kopf der Lesefassung stimmt: Punkt 4 hat im Eintrag bisher nur diese Sitzung gelesen, kein Modell einer anderen Familie.
+
+## 7. Berichtigung, 27.12.2026
+
+**Befund 2 war unvollständig, und das Urteil in Abschnitt 6 dazu zu gut.** Die Umschreibung von „schwach“ über eine gedachte Bevölkerung verlangt auch mit „im Durchschnitt“ weniger als Lean: Ihr fehlt, dass in den ersten Lebenswochen noch kaum jemand infiziert sein kann. Der Satz in Befund 2, mit der strengeren Lesart bliebe die Aussage richtig, ist deshalb nicht belegt. Gefunden hat das die fremde Gegenlese (`gegenlesen-antigravity-eintrag-alter-punkt-4.md`), berichtigt ist es in Pull Request 369 (`pr-369.md`). Lean, Abstract und Fassung B sind nicht betroffen, dort steht die Bedingung aus Lean.
