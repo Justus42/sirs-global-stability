@@ -1,6 +1,6 @@
 # Beweisweg: die Ljapunow-Funktion im Netz
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Von einer Sitzung hergeleitet und in Lean ausgeführt (`lean/SIRS/InfectionNetwork/`), von einer anderen von Hand nachgerechnet und mit Lean verglichen (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Aussage: `AUSSAGE.md`. Grundlage ist der Beweis für eine Bevölkerung, `../schutzverlauf-sirs-lean/BEWEIS.md`, dessen Abschnitte hier mit „E1“ bis „E5“ zitiert werden. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Von einer Sitzung hergeleitet und in Lean ausgeführt (`lean/SIRS/InfectionNetwork/`), von einer anderen von Hand nachgerechnet und mit Lean verglichen (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status **geprüft**: Der Kopf `dc20ed1` von PR 392 stimmt mit den Prüfsummen des Prüfers überein, der volle GitHub-Lauf dort ist grün. Aussage: `AUSSAGE.md`. Grundlage ist der Beweis für eine Bevölkerung, `../schutzverlauf-sirs-lean/BEWEIS.md`, dessen Abschnitte hier mit „E1“ bis „E5“ zitiert werden. Neuheit wird nicht behauptet.
 
 ## 1. Bezeichnungen
 
