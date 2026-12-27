@@ -1,0 +1,44 @@
+Largest R0 bound over omega:
+  gamma 2.05  cv 0.698  R0 < 1.0025  period/T 0.060
+  gamma 2.2   cv 0.674  R0 < 1.0289  period/T 0.222
+  gamma 2.5   cv 0.632  R0 < 1.1197  period/T 0.470
+  gamma 3     cv 0.577  R0 < 1.3094  period/T 0.732
+  gamma 4     cv 0.500  R0 < 1.7211  period/T 0.980
+  gamma 6     cv 0.408  R0 < 2.5409  period/T 1.126
+  gamma 10    cv 0.316  R0 < 4.0883  period/T 1.157
+  gamma 1.0: bound 1.0000 (1 = condition (b) not violated)
+  gamma 1.5: bound 1.0000 (1 = condition (b) not violated)
+  gamma 2.0: bound 1.0000 (1 = condition (b) not violated)
+Waves, 5% first harmonic:
+  gamma 2.2                    w= 28.3604 bound 1.0289 R0=1.0029 eps0-d0 vs bumps 4e-02 1e-05 min other |Lam| 1.5e-04 residual 2e-16 J/J* 0.951..1.051 S 0.997..0.997 eps=0.0589 d*w/pi=0.0004 shift of (eps,d) 6e-06 8e-09 admissible True
+  gamma 2.2                    w= 28.3604 bound 1.0289 R0=1.0145 eps0-d0 vs bumps 3e-02 4e-08 min other |Lam| 7.7e-04 residual 2e-16 J/J* 0.951..1.051 S 0.986..0.986 eps=0.4745 d*w/pi=0.0003 shift of (eps,d) 4e-06 8e-09 admissible True
+  gamma 2.2                    w= 28.3604 bound 1.0289 R0=1.0281 eps0-d0 vs bumps 1e-03 9e-07 min other |Lam| 1.5e-03 residual 2e-16 J/J* 0.951..1.051 S 0.973..0.973 eps=0.9685 d*w/pi=0.0003 shift of (eps,d) 2e-05 8e-09 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.0309 eps0-d0 vs bumps 4e-02 1e-03 min other |Lam| 5.6e-03 residual 2e-16 J/J* 0.951..1.051 S 0.970..0.970 eps=0.0589 d*w/pi=0.0151 shift of (eps,d) 6e-06 1e-06 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.1547 eps0-d0 vs bumps 3e-02 5e-06 min other |Lam| 2.8e-02 residual 4e-16 J/J* 0.951..1.051 S 0.865..0.867 eps=0.4745 d*w/pi=0.0118 shift of (eps,d) 5e-06 1e-06 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.3001 eps0-d0 vs bumps 1e-03 1e-04 min other |Lam| 5.5e-02 residual 2e-16 J/J* 0.951..1.051 S 0.768..0.771 eps=0.9685 d*w/pi=0.0115 shift of (eps,d) 8e-06 1e-06 admissible True
+  gamma 4                      w=  6.4129 bound 1.7211 R0=1.0721 eps0-d0 vs bumps 4e-02 5e-03 min other |Lam| 1.8e-02 residual 2e-16 J/J* 0.951..1.051 S 0.932..0.933 eps=0.0589 d*w/pi=0.0479 shift of (eps,d) 4e-06 5e-06 admissible True
+  gamma 4                      w=  6.4129 bound 1.7211 R0=1.3605 eps0-d0 vs bumps 3e-02 2e-05 min other |Lam| 9.0e-02 residual 2e-16 J/J* 0.951..1.051 S 0.733..0.737 eps=0.4745 d*w/pi=0.0376 shift of (eps,d) 6e-06 4e-06 admissible True
+  gamma 4                      w=  6.4129 bound 1.7211 R0=1.6994 eps0-d0 vs bumps 1e-03 4e-04 min other |Lam| 1.7e-01 residual 2e-16 J/J* 0.951..1.051 S 0.585..0.592 eps=0.9685 d*w/pi=0.0367 shift of (eps,d) 1e-05 4e-06 admissible True
+  fixed                        w=  4.2000 bound 3.4564 R0=1.2456 eps0-d0 vs bumps 4e-02 7e-02 min other |Lam| 3.3e-02 residual 2e-16 J/J* 0.951..1.051 S 0.799..0.807 eps=0.0638 d*w/pi=0.4252 shift of (eps,d) 2e-05 2e-04 admissible True
+  fixed                        w=  4.2000 bound 3.4564 R0=2.2282 eps0-d0 vs bumps 2e-02 3e-04 min other |Lam| 1.1e-01 residual 2e-16 J/J* 0.951..1.051 S 0.438..0.460 eps=0.4769 d*w/pi=0.3372 shift of (eps,d) 3e-05 4e-05 admissible True
+  fixed                        w=  4.2000 bound 3.4564 R0=3.3827 eps0-d0 vs bumps 1e-03 6e-03 min other |Lam| 7.5e-02 residual 4e-16 J/J* 0.950..1.050 S 0.281..0.310 eps=0.9679 d*w/pi=0.3288 shift of (eps,d) 8e-04 2e-05 admissible True
+  lattice {1,2}                w=  2.5000 bound 1.8360 R0=1.0836 eps0-d0 vs bumps 4e-02 3e-02 min other |Lam| 4.0e-02 residual 2e-16 J/J* 0.951..1.051 S 0.922..0.924 eps=0.0592 d*w/pi=0.1153 shift of (eps,d) 4e-05 6e-05 admissible True
+  lattice {1,2}                w=  2.5000 bound 1.8360 R0=1.4180 eps0-d0 vs bumps 3e-02 1e-04 min other |Lam| 1.3e-02 residual 2e-16 J/J* 0.951..1.051 S 0.700..0.710 eps=0.4744 d*w/pi=0.0907 shift of (eps,d) 2e-04 4e-05 admissible True
+  lattice {1,2}                w=  2.5000 bound 1.8360 R0=1.8109 eps0-d0 vs bumps 1e-03 3e-03 min other |Lam| 3.1e-02 residual 2e-16 J/J* 0.951..1.051 S 0.545..0.560 eps=0.9680 d*w/pi=0.0884 shift of (eps,d) 5e-04 3e-05 admissible True
+  atom at 0 (30%), rest fixed  w=  4.2000 bound 3.4564 R0=1.2456 eps0-d0 vs bumps 4e-02 7e-02 min other |Lam| 3.3e-02 residual 2e-16 J/J* 0.951..1.051 S 0.799..0.807 eps=0.0638 d*w/pi=0.4252 shift of (eps,d) 2e-05 2e-04 admissible True
+  atom at 0 (30%), rest fixed  w=  4.2000 bound 3.4564 R0=2.2282 eps0-d0 vs bumps 2e-02 3e-04 min other |Lam| 1.1e-01 residual 2e-16 J/J* 0.951..1.051 S 0.438..0.460 eps=0.4769 d*w/pi=0.3372 shift of (eps,d) 3e-05 4e-05 admissible True
+  atom at 0 (30%), rest fixed  w=  4.2000 bound 3.4564 R0=3.3827 eps0-d0 vs bumps 1e-03 6e-03 min other |Lam| 7.5e-02 residual 4e-16 J/J* 0.950..1.050 S 0.281..0.310 eps=0.9679 d*w/pi=0.3288 shift of (eps,d) 8e-04 2e-05 admissible True
+  uniform [0.5,1]              w=  7.4257 bound 8.7586 R0=1.7759 eps0-d0 vs bumps 4e-02 4e-02 min other |Lam| 3.6e-02 residual 2e-16 J/J* 0.951..1.051 S 0.560..0.566 eps=0.0634 d*w/pi=0.4075 shift of (eps,d) 3e-05 1e-04 admissible True
+  uniform [0.5,1]              w=  7.4257 bound 8.7586 R0=4.8793 eps0-d0 vs bumps 2e-02 1e-04 min other |Lam| 5.2e-02 residual 2e-16 J/J* 0.951..1.051 S 0.200..0.210 eps=0.4768 d*w/pi=0.3230 shift of (eps,d) 4e-05 4e-05 admissible True
+  uniform [0.5,1]              w=  7.4257 bound 8.7586 R0=8.5259 eps0-d0 vs bumps 1e-03 3e-03 min other |Lam| 5.1e-02 residual 4e-16 J/J* 0.951..1.051 S 0.112..0.123 eps=0.9683 d*w/pi=0.3149 shift of (eps,d) 4e-04 3e-05 admissible True
+  Exp(5)+gamma 1.5             w= 15.1817 bound 1.1084 R0=1.0108 eps0-d0 vs bumps 4e-02 1e-04 min other |Lam| 9.0e-04 residual 2e-16 J/J* 0.951..1.051 S 0.989..0.989 eps=0.0589 d*w/pi=0.0024 shift of (eps,d) 6e-06 9e-08 admissible True
+  Exp(5)+gamma 1.5             w= 15.1817 bound 1.1084 R0=1.0542 eps0-d0 vs bumps 3e-02 5e-07 min other |Lam| 4.5e-03 residual 2e-16 J/J* 0.951..1.051 S 0.948..0.949 eps=0.4745 d*w/pi=0.0019 shift of (eps,d) 6e-06 9e-08 admissible True
+  Exp(5)+gamma 1.5             w= 15.1817 bound 1.1084 R0=1.1051 eps0-d0 vs bumps 1e-03 1e-05 min other |Lam| 8.8e-03 residual 4e-16 J/J* 0.951..1.051 S 0.905..0.905 eps=0.9685 d*w/pi=0.0019 shift of (eps,d) 2e-05 9e-08 admissible True
+  Exp(1)+gamma 1.2             w= 14.2959 bound 1.0289 R0=1.0029 eps0-d0 vs bumps 4e-02 2e-05 min other |Lam| 1.5e-04 residual 4e-16 J/J* 0.951..1.051 S 0.997..0.997 eps=0.0589 d*w/pi=0.0004 shift of (eps,d) 6e-06 2e-08 admissible True
+  Exp(1)+gamma 1.2             w= 14.2959 bound 1.0289 R0=1.0145 eps0-d0 vs bumps 3e-02 8e-08 min other |Lam| 7.6e-04 residual 4e-16 J/J* 0.951..1.051 S 0.986..0.986 eps=0.4745 d*w/pi=0.0003 shift of (eps,d) 4e-06 2e-08 admissible True
+  Exp(1)+gamma 1.2             w= 14.2959 bound 1.0289 R0=1.0281 eps0-d0 vs bumps 1e-03 2e-06 min other |Lam| 1.5e-03 residual 2e-16 J/J* 0.951..1.051 S 0.973..0.973 eps=0.9685 d*w/pi=0.0003 shift of (eps,d) 2e-05 2e-08 admissible True
+Dependence of lambda on the amplitude (gamma 3, half of the bound): the curve moves with a
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.1547 eps0-d0 vs bumps 3e-02 5e-06 min other |Lam| 2.8e-02 residual 2e-16 J/J* 0.990..1.010 S 0.866..0.866 eps=0.4745 d*w/pi=0.0118 shift of (eps,d) 2e-07 4e-08 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.1547 eps0-d0 vs bumps 3e-02 5e-06 min other |Lam| 2.8e-02 residual 4e-16 J/J* 0.951..1.051 S 0.865..0.867 eps=0.4745 d*w/pi=0.0118 shift of (eps,d) 5e-06 1e-06 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.1547 eps0-d0 vs bumps 3e-02 5e-06 min other |Lam| 2.8e-02 residual 2e-16 J/J* 0.903..1.103 S 0.864..0.868 eps=0.4745 d*w/pi=0.0118 shift of (eps,d) 2e-05 4e-06 admissible True
+  gamma 3                      w=  8.5889 bound 1.3094 R0=1.1547 eps0-d0 vs bumps 3e-02 5e-06 min other |Lam| 2.8e-02 residual 2e-16 J/J* 0.813..1.214 S 0.863..0.869 eps=0.4745 d*w/pi=0.0118 shift of (eps,d) 9e-05 2e-05 admissible True
