@@ -1,0 +1,44 @@
+Largest R0 bound of Satz 2 (1 = condition (b) not violated)
+  c=0.25  H=0.1  eta=0.001  T=  909.789 w=4.6169  bound 8.9161
+  c=0.25  H=0.1  eta=0.01   T=   95.435 w=4.6224  bound 1.7476
+  c=0.25  H=0.5  eta=0.005  T=  126.093 w=4.7823  bound 3.8639
+  c=0.25  H=0.5  eta=0.05   T=   16.918 w=4.8008  bound 1.3367
+  c=0.25  H=1.0  eta=0.01   T=   41.420 w=5.0268  bound 1.4748
+  c=0.25  H=1.0  eta=0.1    T=    8.311 w=11.0897  bound 1.0813
+  c=0.25  H=2.0  eta=0.02   T=   11.199 w=36.1890  bound 1.0222
+  c=0.25  H=2.0  eta=0.2    T=    5.109 w=36.1965  bound 1.0084
+  c=1.0   H=0.1  eta=0.001  T=  906.789 w=4.8498  bound 25.3312
+  c=1.0   H=0.1  eta=0.01   T=   92.435 w=4.8598  bound 3.1798
+  c=1.0   H=0.5  eta=0.005  T=  123.093 w=5.0223  bound 8.1253
+  c=1.0   H=0.5  eta=0.05   T=   13.918 w=5.0438  bound 1.6636
+  c=1.0   H=1.0  eta=0.01   T=   38.420 w=11.1772  bound 2.2536
+  c=1.0   H=1.0  eta=0.1    T=    5.311 w=11.1927  bound 1.1426
+  c=1.0   H=2.0  eta=0.02   T=    8.199 w=42.4839  bound 1.0488
+  c=1.0   H=2.0  eta=0.2    T=    2.109 w=48.7608  bound 1.0104
+  c=4.0   H=0.1  eta=0.001  T=  906.039 w=11.3297  bound 34.2618
+  c=4.0   H=0.1  eta=0.01   T=   91.685 w=11.3352  bound 3.8716
+  c=4.0   H=0.5  eta=0.005  T=  122.343 w=17.5281  bound 10.4139
+  c=4.0   H=0.5  eta=0.05   T=   13.168 w=17.5341  bound 1.8553
+  c=4.0   H=1.0  eta=0.01   T=   37.670 w=30.0105  bound 2.9641
+  c=4.0   H=1.0  eta=0.1    T=    4.561 w=30.0160  bound 1.1983
+  c=4.0   H=2.0  eta=0.02   T=    7.449 w=92.7418  bound 1.0889
+  c=4.0   H=2.0  eta=0.2    T=    1.359 w=99.0228  bound 1.0134
+  c=20.0  H=0.1  eta=0.001  T=  905.839 w=42.8503  bound 37.0047
+  c=20.0  H=0.1  eta=0.01   T=   91.485 w=42.8523  bound 4.0072
+  c=20.0  H=0.5  eta=0.005  T=  122.143 w=67.8390  bound 11.6859
+  c=20.0  H=0.5  eta=0.05   T=   12.968 w=74.0990  bound 1.9388
+  c=20.0  H=1.0  eta=0.01   T=   37.470 w=111.7136  bound 3.3588
+  c=20.0  H=1.0  eta=0.1    T=    4.361 w=124.2619  bound 1.2271
+  c=20.0  H=2.0  eta=0.02   T=    7.249 w=199.6041  bound 1.0702
+  c=20.0  H=2.0  eta=0.2    T=    1.159 w=199.6061  bound 1.0056
+One example with intervals (rigorous): c=1/4, H=1/2, eta=1/20
+  E sin(w zeta) = -Im f^ in [-0.0020798700905241972613253758183191052366730788, -0.00207987009052419726132537581831910523667249586] at w = 9/2
+  closed form -0.002080, Monte Carlo -0.002104 +- 0.000158
+Waves for this law (construction of Satz 2):
+  falling risk                 w=  4.8008 bound 1.3367 R0=1.0337 eps0-d0 vs bumps 4e-02 2e-04 min other |Lam| 6.3e-04 residual 2e-16 J/J* 0.951..1.051 S 0.967..0.967 eps=0.0589 d*w/pi=0.0017 shift of (eps,d) 3e-06 2e-07 admissible True
+  falling risk                 w=  4.8008 bound 1.3367 R0=1.1683 eps0-d0 vs bumps 3e-02 1e-06 min other |Lam| 3.1e-03 residual 2e-16 J/J* 0.951..1.051 S 0.856..0.856 eps=0.4745 d*w/pi=0.0013 shift of (eps,d) 3e-05 2e-07 admissible True
+  falling risk                 w=  4.8008 bound 1.3367 R0=1.3266 eps0-d0 vs bumps 1e-03 2e-05 min other |Lam| 6.1e-03 residual 4e-16 J/J* 0.951..1.051 S 0.754..0.754 eps=0.9686 d*w/pi=0.0013 shift of (eps,d) 7e-05 2e-07 admissible True
+Control, mixtures of exponentials (D = 0 with 20%): bound stays 1
+  c=0.25: 1.0000
+  c=1.0: 1.0000
+  c=20.0: 1.0000
