@@ -1,6 +1,6 @@
 # Aussage: Das gewöhnliche SIRS mit beliebigem Ansteckungsverlauf pendelt sich auch im Netz ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. **Nur die Aussage**, kein Beweis in Lean, von niemandem gelesen. Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionNetwork/Statement.lean`. Die Aussage hat eine andere Sitzung gelesen (Bericht: `../../pruefungen/schutzverlauf-sirs-netz-lean-aussage/`), danach wurden nur zwei Erklärungen berichtigt (`nextGen` und Start mit Infektion). Der Beweis steht in Lean in `lean/SIRS/InfectionNetwork/`, der Weg in `BEWEIS.md`. **Den Beweis hat noch niemand geprüft.** Die Fassung für eine Bevölkerung: `../schutzverlauf-sirs-lean/AUSSAGE.md`. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Folgerungen 2 und 3 (Status behauptet). Neuheit wird nicht behauptet.
 
 ## Modell
 
@@ -11,11 +11,11 @@ Endlich viele Städte. In jeder Stadt gilt genau das Modell für eine Bevölkeru
 - **Ansteckungskraft** in Stadt `i`: `F i t` = Beitrag `F₀ i t` der vor der Zeit 0 Angesteckten, plus die Summe über alle Städte `j` der dort später Angesteckten.
 - Niemand zieht um. Gerechnet wird mit Anteilen je Stadt, verschiedene Einwohnerzahlen stecken in `lam`.
 
-**R0** ist der Spektralradius der Matrix `nextGen`. Ihr Eintrag `(i, j)` sagt, wie viele Menschen in Stadt `i` ein Mensch aus Stadt `j` ansteckt, wenn sonst alle empfänglich sind.
+**R0** ist der Spektralradius der Matrix `nextGen`. Bei gleich großen Städten sagt ihr Eintrag `(i, j)`, wie viele Menschen in Stadt `i` ein Mensch aus Stadt `j` ansteckt, wenn sonst alle empfänglich sind. Sonst ist es diese Zahl mal Größe von `j` durch Größe von `i`. Auf R0 hat das keinen Einfluss.
 
 **Irreduzibel** heißt: Von jeder Stadt kann die Infektion auf Umwegen in jede andere gelangen.
 
-**Start:** in jeder Stadt ein Start wie bei einer Bevölkerung. **Start mit Infektion:** In mindestens einer Stadt ist `F₀` nicht fast überall 0.
+**Start:** in jeder Stadt ein Start wie bei einer Bevölkerung. **Start mit Infektion:** In mindestens einer Stadt ist `F₀` nicht fast überall 0, es kommt dort also Ansteckung an. Wo die Angesteckten selbst wohnen, spielt keine Rolle. Nur wenn `F₀` in allen Städten fast überall 0 ist, wird nie jemand angesteckt.
 
 ## Aussagen
 
@@ -40,11 +40,11 @@ Dazu drei Kontrollen:
 
 ## Unterschiede zum Handbeweis
 
-- **Geburten und Todesfälle** sind mit `m i ≥ 0` enthalten. Der Handbeweis deckt „in keiner Stadt“ (Folgerung 2) und „in jeder Stadt“ (Folgerung 3), aber **nicht ausdrücklich eine Mischung** beider. Der geplante Beweis braucht dafür nichts Zusätzliches (unten).
+- **Geburten und Todesfälle** sind mit `m i ≥ 0` enthalten. Der Handbeweis deckt „in keiner Stadt“ (Folgerung 2) und „in jeder Stadt“ (Folgerung 3), aber **nicht ausdrücklich eine Mischung** beider. Der Beweis braucht dafür nichts Zusätzliches (unten).
 - Wie bei einer Bevölkerung: `lam` ist nur messbar, und es dürfen anfangs alle geschützt sein, auch bei `m i = 0`. `F₀` darf auch von außen kommen. Die Bevölkerung jeder Stadt ist von Anfang an konstant.
 - Lebenslanger Schutz mit Geburten (`d i = 0`), Gammaverteilungen und Bedingung (C) sind nicht enthalten.
 
-## Warum die Aussage stimmen sollte (von Hand, ungelesen)
+## Warum die Aussage stimmen sollte (von Hand, vor dem Lean-Beweis geschrieben)
 
 Abschnitte und Lemmas aus `../schutzverlauf-sirs-lean/BEWEIS.md`. Sei * das Gleichgewicht, ρ_i = S_i*, K = `nextGen` und a_ij = ρ_i K_ij J_j*. Dann ist Σ_j a_ij = J_i*.
 
@@ -58,7 +58,7 @@ In keinem Schritt kommt vor, ob m_i null ist oder nicht. Deshalb kostet die Misc
 
 ## Selbst nachgesehen
 
-`Statement.lean` übersetzt ohne Fehler, `source_check.py` meldet nichts. `OnePopulation` habe ich zur Kontrolle der Definitionen schon probeweise in Lean gezeigt (nicht abgelegt). Sonst ist nichts bewiesen und nichts gerechnet.
+`Statement.lean` übersetzt ohne Fehler, `source_check.py` meldet nichts. Alle sechs Aussagen sind in Lean ausgeführt (`Main.lean`, `Controls.lean`), Einzelheiten zu den Prüfläufen in `BEWEIS.md`.
 
 ## Nicht enthalten
 
