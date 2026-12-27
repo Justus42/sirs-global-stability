@@ -54,7 +54,7 @@ Rückfallfassung mit sieben Sätzen und freigegebenem Abstract: Commit 98e6970d3
 - [x] Welches Modell hinter Antigravity stand: Gemini 4 Helium, Stufe high, laut Justus (26.12.2026). Der Bericht selbst nennt keines, beides steht so im Eintrag.
 - [x] Wortlaut von Titel und Abstract **ohne Punkt 4** von Justus freigegeben (26.12.2026, mit „from every start with a positive total number of infected people“). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Bericht zur Suche im Quelltext (`literatur/2026-12-26_alter-lean-repos.md`, Pull Request 326) ist auf `main`, gelesen in `pruefungen/pr-326.md`.
-- [ ] Punkt 4 im Abstract: Fassung A oder B, Entscheidung und Freigabe durch Justus (`KURZFASSUNG.md`, am Ende). In den Metadaten steht vorläufig A.
+- [x] Punkt 4 im Abstract: Justus hat Fassung A gewählt (nur „höchstens ein niedriges Niveau“) und den Abstract damit freigegeben (27.12.2026). Danach keine Änderung ohne neue Freigabe. Die Freigabe gilt nicht für die Einreichung.
 - [x] Gegenlese der drei neuen Sätze im Eintrag und der geänderten Texte durch eine andere Sitzung am Stand ffbe872 (`pruefungen/eintrag-alter-punkt-4.md`): Lean ohne Befund, ein Zahlenfehler und kleine Ungenauigkeiten im Text, eingearbeitet.
 - [ ] Gegenlese der drei neuen Sätze durch ein Modell einer anderen Familie, bisher keine, vorgesehen, sobald der Text fest ist.
 - [ ] Voller Lauf auf GitHub samt `lake comparator` mit zehn Sätzen.

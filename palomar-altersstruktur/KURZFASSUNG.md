@@ -1,6 +1,6 @@
 # Eintrag zur Altersstruktur: Lesefassung für Justus
 
-Entwurf, 27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Kein Mathematiker hat Beweise oder Text gelesen. Den Stand vom 26.12. haben eine andere Sitzung desselben KI-Modells und Gemini 4 Helium über Antigravity gegengelesen, dort ohne Lean und die Beweise nur in Teilen. **Neu ist Punkt 4** (lange Immunität). Ihn hat bisher nur dieselbe andere Sitzung gelesen, kein Modell einer anderen Familie, und im Abstract ist er noch nicht freigegeben. Sonst ist der Abstract Wort für Wort der freigegebene.
+Entwurf, 27.12.2026, Claude Opus 5.6 (KI). Nichts eingereicht. Kein Mathematiker hat Beweise oder Text gelesen. Den Stand vom 26.12. haben eine andere Sitzung desselben KI-Modells und Gemini 4 Helium über Antigravity gegengelesen, dort ohne Lean und die Beweise nur in Teilen. **Neu ist Punkt 4** (lange Immunität). Ihn hat bisher nur dieselbe andere Sitzung gelesen, kein Modell einer anderen Familie. Titel und Abstract hat Justus in diesem Wortlaut freigegeben (Punkt 4 am 27.12.2026), das Einreichen noch nicht.
 
 **Die Frage.** Manche Infektionen kann man immer wieder bekommen, weil der Schutz nachlässt. Pendelt sich so eine Infektion immer auf demselben Niveau ein, egal wie sie angefangen hat, auch wenn Empfänglichkeit, Ansteckungskraft, Krankheitsdauer und Schutz vom Alter abhängen? Eine Arbeit von 2019 (Okuwa, Inaba, Kuniya) ließ offen, ob es nur ein Niveau gibt.
 
@@ -68,19 +68,3 @@ Die Raten in 2 und 3 sind künstlich. Für echte Krankheiten oder Maßnahmen dag
 Vorher bekannt: dass es bei R0 > 1 ein Gleichgewicht mit Infektion gibt und bei R0 <= 1 keines, und dass es zu jedem Start genau eine Lösung gibt (Okuwa u. a.). Mehrere Gleichgewichte kannte man aus verwandten Modellen, und Hethcote (2000) bemerkte ohne Beispiel, dass das Gleichgewicht mit Altersgruppen bei ungewöhnlichen Kontaktraten instabil sein könnte. Khan und Zaman (2018) melden ein eindeutiges Gleichgewicht mit Infektion für ein SIRS-Modell mit Altersstruktur. Von dieser Arbeit und von Gupur und Li (2004), zu einem solchen Modell mit Impfung, kennen wir nur die Zusammenfassungen und können nicht sagen, wie sie sich zu unseren Ergebnissen verhalten. Beweise anderer haben wir nicht geprüft. Unsere begrenzten Suchen bis zum 26. Dezember 2026 zeigen nicht, ob die Ergebnisse oben bekannt waren.
 
 Ein KI-Modell hat Aussagen, Beweise und Texte geschrieben. Lean nimmt die Beweise ohne sorry an (also ohne Lücke), nur mit den üblichen Axiomen. Kein Mathematiker hat sie geprüft, auch nicht diesen Text oder ob beides übereinstimmt.
-
----
-
-## Zur Wahl: Punkt 4 im Abstract
-
-Oben steht **Fassung A**, nur „höchstens ein Niveau“. **Fassung B** nennt zusätzlich „genau eines bei schwacher Übertragung“. Alles andere ist in beiden gleich. Es entscheidet Justus.
-
-**Fassung B, englisch:**
-
-4. Long immunity, at most one low level. Suppose that at almost every age, if a person kept the rates of that age, the infection would last on average at most 14 days and immunity at least half a year. Then there is at most one equilibrium with infection at which, at almost every age, susceptible people are infected at a rate of at most 13 per year. If moreover R0 > 1 and transmission is so weak that this rate would be at most 1.5 times the lowest recovery rate even if everyone were infected, there is exactly one equilibrium with infection. Without this condition, equilibria above the bound of 13 per year are not excluded. In both cases, nothing is stated about whether the infection settles at such a level.
-
-**Fassung B, deutsch:**
-
-4. Lange Immunität, höchstens ein niedriges Niveau. In fast jedem Alter gelte: Behielte ein Mensch die Raten dieses Alters, dauerte die Infektion im Mittel höchstens 14 Tage und die Immunität mindestens ein halbes Jahr. Dann gibt es höchstens ein Gleichgewicht mit Infektion, bei dem sich Empfängliche in fast jedem Alter mit einer Rate von höchstens 13 pro Jahr anstecken. Ist außerdem R0 > 1 und die Übertragung so schwach, dass diese Rate selbst dann höchstens das 1,5-Fache der kleinsten Genesungsrate wäre, wenn alle infiziert wären, gibt es genau ein Gleichgewicht mit Infektion. Ohne diese Bedingung sind Gleichgewichte über der Grenze von 13 pro Jahr nicht ausgeschlossen. In beiden Fällen wird nicht gesagt, ob sich die Infektion auf ein solches Niveau einpendelt.
-
-**Vorschlag: A.** Sie ist kürzer, und die Bedingung in B versteht man nur mit Mühe. In Lean, in den Metadaten und in `EXPLAINER.md` steht der Zusatz bei beiden Fassungen.
