@@ -1,0 +1,163 @@
+module
+
+public import SIRS.ProtectionSpread.Main
+
+/-!
+Checks for the review of `SIRS.ProtectionSpread` at commit 4c8b486. Everything here is derived from the statements in
+`Statement.lean` and from the proved theorems, not from the inside of their proofs.
+-/
+
+open Set Filter Topology MeasureTheory ProbabilityTheory SIRS SIRS.ProtectionSpread
+
+/-! ### The proved theorems are literally the statements -/
+
+example : LeastVariation := leastVariation
+example : LeastVariationSharp := leastVariationSharp
+example : WavesExist := wavesExist
+example : LittleVariationGivesWaves := littleVariationGivesWaves
+example : GammaWaves := gammaWaves
+example : MeanDuration := meanDuration
+example : FixedTimeCase := fixedTimeCase
+
+/-! ### A wave without any definition of the project -/
+
+/-- `J` is the number of infections per unit of time at **every** time, before and after the start. Everybody is susceptible whose
+last infection is no longer protecting; `μ.real (Ioi a)` is the probability that the time of protection is longer than `a`. -/
+def PlainWave (μ : Measure ℝ) (R p : ℝ) : Prop :=
+  ∃ lam J S F : ℝ → ℝ, Measurable lam ∧ (∀ a, 0 ≤ a → 0 ≤ lam a) ∧ (∃ C, ∀ a, 0 ≤ a → lam a ≤ C * μ.real (Ioi a)) ∧
+    ∫ a in Ioi 0, lam a = R ∧ 0 < p ∧ (∀ t, J (t + p) = J t) ∧ (∀ t, 0 < J t) ∧
+    (∀ t, 0 ≤ t → J t = S t * F t ∧ S t = 1 - (∫ a in Ioi 0, μ.real (Ioi a) * J (t - a)) ∧ F t = ∫ a in Ioi 0, lam a * J (t - a)) ∧
+    (∀ t, 0 ≤ t → 0 < S t ∧ S t < 1 ∧ 0 < F t ∧ S (t + p) = S t ∧ F (t + p) = F t) ∧
+    (¬ ∃ s, Tendsto S atTop (𝓝 s)) ∧ ¬ ∃ f, Tendsto F atTop (𝓝 f)
+
+theorem split {k J : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (hi : IntegrableOn (fun a => k a * J (t - a)) (Ioi 0)) :
+    ∫ a in Ioi 0, k a * J (t - a) = (∫ u in Iio 0, k (t - u) * J u) + ∫ s in 0..t, k (t - s) * J s := by
+  have e : ∀ u, (Ioi 0).indicator (fun a => k a * J (t - a)) (t - u) = (Iio t).indicator (fun u => k (t - u) * J u) u := fun u => by
+    by_cases h : u < t <;> simp [indicator, h]
+  have h1 : IntegrableOn (fun u => k (t - u) * J u) (Iio t) := by
+    rw [← integrable_indicator_iff measurableSet_Iio, ← funext e]
+    exact ((integrable_indicator_iff measurableSet_Ioi).2 hi).comp_sub_left t
+  rw [← integral_indicator measurableSet_Ioi, ← integral_sub_left_eq_self _ _ t, funext e, integral_indicator measurableSet_Iio,
+    intervalIntegral.integral_of_le ht, integral_Ioc_eq_integral_Ioo, ← integral_Ico_eq_integral_Ioo,
+    ← setIntegral_union (disjoint_left.2 fun x (h : x < 0) (h' : x ∈ Ico 0 t) => not_lt.2 h'.1 h) measurableSet_Ico
+      (h1.mono_set (Iio_subset_Iio ht)) (h1.mono_set fun x hx => hx.2), Iio_union_Ico_eq_Iio ht]
+
+/-- `HasWave` says exactly what one expects. -/
+theorem plain_of_hasWave {μ : Measure ℝ} (hμ : IsDuration μ) {R p : ℝ} (h : HasWave μ R p) (hR : 0 < R) : PlainWave μ R p := by
+  obtain ⟨lam, J₀, S, F, hl, hm, W⟩ := h
+  set J : ℝ → ℝ := fun t => if t < 0 then J₀ t else S (max 0 t) * F t with hJ
+  have hneg : ∀ {t}, t < 0 → J t = J₀ t := fun h => ite_eq_left h
+  have hpos : ∀ {t}, 0 ≤ t → J t = S t * F t := fun {t} h => by simp only [hJ]; rw [ite_eq_right (not_lt.2 h), max_eq_right h]
+  have hSm : Measurable fun t => S (max 0 t) :=
+    (W.course.S_continuous.comp_continuous (by fun_prop) fun t => le_max_left _ _).measurable
+  have hJm : Measurable J := Measurable.ite measurableSet_Iio W.past.measurable (hSm.mul W.course.F_measurable)
+  have hJp : ∀ t, J (t + p) = J t := fun t => by
+    have hp := W.period_pos
+    rcases lt_or_ge t 0 with h | h
+    · rcases lt_or_ge (t + p) 0 with h' | h'
+      · rw [hneg h, hneg h', ← W.past_periodic _ h', add_sub_cancel_right]
+      · rw [hneg h, hpos h', W.past_fits t ⟨by linarith, h⟩]
+    · rw [hpos h, hpos (by linarith), W.S_periodic t h, W.F_periodic t h]
+  have hJ0 : ∀ t, 0 < J t := fun t => by
+    obtain ⟨n, hn⟩ := exists_nat_ge (-t / p)
+    have h1 : 0 ≤ t + n * p := by have := (div_le_iff₀ W.period_pos).1 hn; linarith
+    have h2 : J (t + n * p) = J t := by simpa using (Function.Periodic.nat_mul (f := J) hJp n) t
+    rw [← h2, hpos h1]
+    exact mul_pos (W.S_pos _ h1) (W.F_pos _ h1)
+  have hint : ∀ {k : ℝ → ℝ}, IntegrableOn k (Ioi 0) → ∀ t, 0 ≤ t → IntegrableOn (fun a => k a * J (t - a)) (Ioi 0) := by
+    intro k hk t ht
+    obtain ⟨C, hC⟩ := W.past.bounded
+    obtain ⟨B, hB⟩ := W.course.F_bounded t
+    refine hk.mul_bdd (c := max C B) (hJm.comp (measurable_const.sub measurable_id)).aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with a ha
+    have ha' : 0 < a := ha
+    change ‖J (t - a)‖ ≤ _
+    rw [Real.norm_of_nonneg (hJ0 _).le]
+    rcases lt_or_ge (t - a) 0 with h | h
+    · rw [hneg h]; exact (hC _ h).trans (le_max_left _ _)
+    · rw [hpos h]
+      have h1 := (le_abs_self _).trans (hB (t - a) ⟨h, by linarith⟩)
+      exact ((mul_le_of_le_one_left (W.F_pos _ h).le (W.S_lt_one _ h).le).trans h1).trans (le_max_right _ _)
+  have hli : IntegrableOn lam (Ioi 0) := Integrable.of_integral_ne_zero (by rw [hm]; exact hR.ne')
+  have both : ∀ {k : ℝ → ℝ}, IntegrableOn k (Ioi 0) → ∀ t, 0 ≤ t →
+      ∫ a in Ioi 0, k a * J (t - a) = (∫ u in Iio 0, k (t - u) * J₀ u) + ∫ s in 0..t, k (t - s) * (S s * F s) := by
+    intro k hk t ht
+    rw [split ht (hint hk t ht)]
+    congr 1
+    · exact setIntegral_congr_fun measurableSet_Iio fun u hu => by simp only [hneg hu]
+    · refine intervalIntegral.integral_congr fun s hs => ?_
+      rw [uIcc_of_le ht] at hs
+      simp only [hpos hs.1]
+  refine ⟨lam, J, S, F, hl.measurable, hl.nonneg, hl.le, hm, W.period_pos, hJp, hJ0, fun t ht => ⟨hpos ht, ?_, ?_⟩,
+    fun t ht => ⟨W.S_pos t ht, W.S_lt_one t ht, W.F_pos t ht, W.S_periodic t ht, W.F_periodic t ht⟩, W.S_no_limit, W.F_no_limit⟩
+  · have h1 := W.course.S_eq t ht
+    have h2 := both (meanDuration μ hμ).1 t ht
+    simp only [stillProtected] at h1 h2
+    rw [h2]; linarith
+  · rw [W.course.F_eq t ht]; exact (both hli t ht).symm
+
+/-- **The main statement in plain terms**: `m` is the mean, and the variance is at most `(0.4834 m)²`. -/
+theorem little_plain (μ : Measure ℝ) [IsProbabilityMeasure μ] (h0 : ∀ᵐ x ∂μ, 0 ≤ x) (h2 : Integrable (fun x => x ^ 2) μ) {m : ℝ}
+    (hm : ∫ x, x ∂μ = m) (hm0 : 0 < m) (hv : ∫ x, (x - m) ^ 2 ∂μ ≤ (0.4834 * m) ^ 2) :
+    ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → PlainWave μ R p := by
+  have h : IsDuration μ := ⟨inferInstance, h0, Integrable.of_integral_ne_zero (by rw [hm]; exact hm0.ne'), by rw [hm]; exact hm0⟩
+  have hv' : variation μ ≤ 0.4834 := by
+    have e : mean μ = m := hm
+    rw [variation, e, div_le_iff₀ hm0]
+    exact Real.sqrt_le_iff.2 ⟨by positivity, hv⟩
+  obtain ⟨ω, hω, R₁, hR₁, H⟩ := littleVariationGivesWaves μ h h2 hv'
+  have hω' : 0 < ω := hω
+  exact ⟨2 * Real.pi / ω, by have := Real.pi_pos; positivity, R₁, hR₁, fun R h1 h2 => plain_of_hasWave h (H R h1 h2) (by linarith)⟩
+
+/-- Gamma distributions in plain terms. -/
+theorem gamma_plain {k r : ℝ} (hk : 2 < k) (hr : 0 < r) :
+    ∃ p > 0, ∃ R₁ > 1, ∀ R, 1 < R → R < R₁ → PlainWave (gammaMeasure k r) R p := by
+  obtain ⟨h, -, -, ω, hω, R₁, hR₁, H⟩ := gammaWaves k hk r hr
+  have hω' : 0 < ω := hω
+  exact ⟨2 * Real.pi / ω, by have := Real.pi_pos; positivity, R₁, hR₁, fun R h1 h2 => plain_of_hasWave h (H R h1 h2) (by linarith)⟩
+
+/-! ### The bound on the variation -/
+
+/-- `√(π² / 8 - 1)` is the least variation of all distributions with the sine condition and finite variance. -/
+theorem exact_bound : IsLeast {v | ∃ μ : Measure ℝ, IsDuration μ ∧ Integrable (fun x => x ^ 2) μ ∧ SineCondition μ ∧ variation μ = v}
+    √(Real.pi ^ 2 / 8 - 1) := by
+  refine ⟨leastVariationSharp, ?_⟩
+  rintro v ⟨μ, h1, h2, h3, rfl⟩
+  exact leastVariation.2 μ h1 h2 h3
+
+/-- The rounding to `0.4834` loses little: `0.4835` would be too much. -/
+theorem rounding : √(Real.pi ^ 2 / 8 - 1) < 0.4835 :=
+  (Real.sqrt_lt' (by norm_num)).2 (by nlinarith [Real.pi_lt_d6, Real.pi_pos])
+
+/-- No converse: there is a distribution with a larger variation than the bound that has waves (gamma, shape 3). -/
+theorem no_converse : ∃ μ : Measure ℝ, IsDuration μ ∧ √(Real.pi ^ 2 / 8 - 1) < variation μ ∧ ∃ p, ∃ R > 1, HasWave μ R p := by
+  obtain ⟨h, -, hv, ω, -, R₁, hR₁, H⟩ := gammaWaves 3 (show (3 : ℝ) > 2 by norm_num) 1 (show (1 : ℝ) > 0 by norm_num)
+  have hR : (1 : ℝ) < R₁ := hR₁
+  refine ⟨_, h, ?_, _, (1 + R₁) / 2, by change _ < _; linarith, H _ (by linarith) (by linarith)⟩
+  rw [hv]
+  refine rounding.trans ?_
+  rw [lt_div_iff₀ (by positivity), ← lt_div_iff₀' (by norm_num)]
+  exact (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+
+/-! ### An example with numbers: everybody is protected for the time `1` -/
+
+/-- For every `R0` between `1` and `1 + 3 π / 2 = 5.71…` there is a wave of period `4 / 3`. -/
+theorem fixed_example {R : ℝ} (h1 : 1 < R) (h2 : R < 1 + 3 * Real.pi / 2) : PlainWave (Measure.dirac 1) R (4 / 3) := by
+  have hp := Real.pi_pos
+  obtain ⟨h, -, -⟩ := fixedTimeCase 1 one_pos
+  have hs : Real.sin (3 * Real.pi / 2) = -1 := by
+    rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.sin_add_pi, Real.sin_pi_div_two]
+  have hc : Real.cos (3 * Real.pi / 2) = 0 := by
+    rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi, Real.cos_pi_div_two, neg_zero]
+  obtain ⟨-, H⟩ := wavesExist _ h (3 * Real.pi / 2) (by positivity) (by rw [integral_dirac, mul_one, hs]; norm_num)
+  have hb : waveBound (Measure.dirac 1) (3 * Real.pi / 2) = 1 + 3 * Real.pi / 2 := by
+    simp only [waveBound, mean, integral_dirac, mul_one, hs, hc]; ring
+  have e : 2 * Real.pi / (3 * Real.pi / 2) = 4 / 3 := by field_simp; norm_num
+  rw [hb, e] at H
+  exact plain_of_hasWave h (H R h1 h2) (by linarith)
+
+#print axioms little_plain
+#print axioms gamma_plain
+#print axioms exact_bound
+#print axioms no_converse
+#print axioms fixed_example
