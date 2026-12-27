@@ -13,15 +13,15 @@ Sitzung, von niemandem geprüft.
 1. **Die Formel selbst ist bekannt, nur in einem anderen Fach.** Die Gleichung
    U′(t) = U(t)(U(t+1) − U(t−1)) aus `BEWEIS.md` ist die Gleichung für wandernde Wellen des
    Volterra-Gitters (auch Kac–van-Moerbeke-Gitter). Dessen Lösung mit elliptischen Funktionen steht in der
-   Literatur und wird dort auf Veselov 1987 zurückgeführt. Unser U stimmt numerisch auf rund 30 Stellen damit
-   überein (Abschnitt 2).
+   Literatur und wird dort auf Veselov 1987 zurückgeführt. Unser U stimmt damit überein, numerisch auf rund
+   30 Stellen und mit einer kurzen Begründung des Gegenlesers (Abschnitt 2).
 2. **Die Verbindung zum SIRS-Modell mit fester Ansteckungsdauer und fester Schutzdauer wurde nicht gefunden.**
    Gemeint ist: aus dieser Familie die Wellen mit C = 0 auswählen und daraus r, R0 und den Verlauf im Modell
    ablesen. Am nächsten kommt Nakata 2018/2020, mit einer anderen Gleichung und nur als Grenzfall eines anderen
    SIRS-Modells (Abschnitt 3).
 3. **Dass in genau dieser Modellklasse Dauerwellen vorkommen, ist seit 1982 bekannt.** Diekmann und Montijn
-   zeigen es für feste Schutzdauer und beliebigen Verlauf der Ansteckungsfähigkeit durch Verzweigung aus dem
-   Gleichgewicht. Unsere Wellen gehen für kleine Ausschläge genau in ihre Verzweigungspunkte über [E].
+   leiten es, gestützt auf einen Satz von Gripenberg, her für feste Schutzdauer und beliebigen Verlauf der Ansteckungsfähigkeit durch Verzweigung aus dem
+   Gleichgewicht. Unsere Wellen gehen für kleine Ausschläge zu jedem n in einen ihrer Verzweigungspunkte über [E].
    Gonçalves, Abramson und Gomes 2011 rechnen genau unser Modell numerisch.
 4. „Nicht gefunden“ heißt nicht „neu“. Lücken stehen in Abschnitt 6. Der Eintrag soll nichts als neu bezeichnen
    und nicht sagen, er beantworte eine offene Frage.
@@ -49,7 +49,12 @@ U(t) = ζ(w) − ζ(w−1) + ζ(1) − ζ(2),   w = t + ½ + iK′/β.
 
 Größte Abweichung an zwölf Stellen t, gerechnet mit 30 Stellen: 3,2·10⁻³¹ für (φ, m) = (π/3; 0,57603045),
 8,0·10⁻³¹ für (1,2; 0,90314201), 2,0·10⁻³¹ für (0,7; 0,3). Im dritten Fall ist C ≠ 0. Die Übereinstimmung betrifft
-also die ganze Familie, nicht nur die Fälle, die zum SIRS-Modell passen. Das ist eine Rechnung, kein Beweis.
+also die ganze Familie, nicht nur die Fälle, die zum SIRS-Modell passen.
+
+**Begründung, vom Gegenleser dieses Berichts, von keiner dritten Sitzung gelesen:** Beide Seiten haben dieselben
+Perioden, einfache Pole genau bei w = 0 und w = 1 mit den Residuen +1 und −1 und die gemeinsame Nullstelle w = 2.
+Ihre Differenz ist also elliptisch ohne Pole, damit konstant, und sie verschwindet bei w = 2. Das gilt für alle
+zulässigen φ und m.
 
 Auch in Berntsons Form muss U enthalten sein [E]: U ist elliptisch von der Ordnung zwei, und solche Funktionen
 sind nach seiner Seite 10 alle von der Form (α sn + β)/(γ sn + δ). Nachgerechnet ist das nicht.
@@ -65,12 +70,12 @@ elliptische Wellen und ohne Schutzverlust.
 
 | Quelle | Gleichung und Lösung | Abstand zu uns | Stand |
 |---|---|---|---|
-| **Nakata 2020**, „An explicit periodic solution of a delay differential equation“, J. Dyn. Diff. Equ. 32, 163–179, [10.1007/s10884-018-9681-z](https://doi.org/10.1007/s10884-018-9681-z), [arXiv 1801.09244](https://arxiv.org/abs/1801.09244) (28.1.2018) | x′(t) = r x(t)(1 − ∫_0^1 x(t−s) ds); für r > π²/2 eine Lösung mit Periode 2 in Jacobischen Funktionen | **nächste Arbeit.** Der Anhang gewinnt die Gleichung als formalen Grenzfall eines SIRS-Modells mit exponentiell verteilter Ansteckungsdauer und fester Schutzdauer. Andere Gleichung, anderes Modell, keine exakte Lösung des SIRS-Modells selbst | [V], arXiv-Fassung |
+| **Nakata 2020**, „An explicit periodic solution of a delay differential equation“, J. Dyn. Diff. Equ. 32, 163–179, [10.1007/s10884-018-9681-z](https://doi.org/10.1007/s10884-018-9681-z), [arXiv 1801.09244](https://arxiv.org/abs/1801.09244) (28.1.2018, dort unter dem Titel „A periodic solution of period two of a delay differential equation“) | x′(t) = r x(t)(1 − ∫_0^1 x(t−s) ds); für r > π²/2 eine Lösung mit Periode 2 in Jacobischen Funktionen | **nächste Arbeit.** Der Anhang gewinnt die Gleichung als formalen Grenzfall eines SIRS-Modells mit exponentiell verteilter Ansteckungsdauer und fester Schutzdauer. Andere Gleichung, anderes Modell, keine exakte Lösung des SIRS-Modells selbst | [V], arXiv-Fassung |
 | Nakata 2021, „Existence of a period two solution of a delay differential equation“, DCDS-S 14, 1103–1110 | verwandte Gleichung, Rückführung auf die Pendelgleichung | weiter weg | [S] |
 | Nakata, „Period-two solution for a class of distributed delay differential equations“, [arXiv 2207.13615](https://arxiv.org/abs/2207.13615) | Klasse mit verteilter Verzögerung, Beispiele mit elliptischen Funktionen | feste Periode 2, bei uns ist die Periode größer als 2 und veränderlich | [V] |
 | Breda, Diekmann, Liessi, Scarabel 2016, EJQTDE 65, 1–24, [10.14232/ejqtde.2016.1.65](https://doi.org/10.14232/ejqtde.2016.1.65), Anhang A | z(t) = (γ/2)∫_{t−3}^{t−1} z(1−z) dτ, exakte Lösung als Konstante plus Sinus mit Periode 4 | Erneuerungsgleichung aus der Populationsdynamik, keine elliptischen Funktionen | [V] |
 | Dormayer 1986, „Exact formulae for periodic solutions of x′(t+1) = α(−x(t) + bx³(t))“, ZAMP 37, 765–775 | exakte Formeln für eine kubische Gleichung | anderes Problem, gleiche Art von Ergebnis | [T] |
-| Kaplan, Yorke 1974, J. Math. Anal. Appl. 48, 317–324 | Rückführung periodischer Lösungen auf ein ebenes System | gemeinsame Wurzel der vier vorigen Arbeiten | [Z] |
+| Kaplan, Yorke 1974, J. Math. Anal. Appl. 48, 317–324 | Rückführung periodischer Lösungen auf ein ebenes System | Grundlage bei Nakata 2020 und bei Breda u. a.; für die übrigen nicht geprüft | [Z] |
 
 Unsere Wellen haben keine feste Periode und fallen deshalb nicht unter die Methode von Kaplan und Yorke [E].
 
@@ -80,7 +85,7 @@ Unsere Wellen haben keine feste Periode und fallen deshalb nicht unter die Metho
 |---|---|---|
 | Hoppensteadt, Waltman 1970/71, Math. Biosci. 9, 71–91 und 12, 133–145 | feste Dauern und Schwelle; ein Hinweis auf Dauerwellen wurde nicht gefunden | [S] |
 | **Gripenberg 1980**, „Periodic solutions of an epidemic model“, J. Math. Biol. 10, 271–280, [10.1007/BF00276986](https://doi.org/10.1007/BF00276986) | Existenz periodischer Lösungen einer Gleichung für Infektionen ohne bleibenden Schutz. Ob feste Schutzdauer darunter fällt, ist ungelesen; Diekmann und Montijn passen seinen Beweis an ihr Modell an | [S] und [Z] |
-| **Hethcote, Stech, van den Driessche 1981**, „Nonlinear oscillations in epidemic models“, SIAM J. Appl. Math. 40, 1–9, [10.1137/0140001](https://doi.org/10.1137/0140001) | feste Verzögerung beim Schutzverlust erzeugt für bestimmte Werte periodische Lösungen, feste Ansteckungsdauer allein nicht | [Z], vor allem über Gonçalves u. a. |
+| **Hethcote, Stech, van den Driessche 1981**, „Nonlinear oscillations in epidemic models“, SIAM J. Appl. Math. 40, 1–9, [10.1137/0140001](https://doi.org/10.1137/0140001) | feste Verzögerung beim Schutzverlust erzeugt für bestimmte Werte periodische Lösungen, feste Ansteckungsdauer allein nicht. Laut Diekmann und Montijn ein verwandtes, anderes Modell | [Z], vor allem über Gonçalves u. a. |
 | Dieselben 1981, „Periodicity and stability in epidemic models: a survey“, in Busenberg/Cooke (Hrsg.), Academic Press, 65–82 | Übersicht | [T] |
 | Stech, Williams 1981, J. Math. Biol. 11, 95–103 | Stabilität in einem Modell mit Verzögerung | [S] |
 | **Diekmann, Montijn 1982**, „Prelude to Hopf bifurcation in an epidemic model“, J. Math. Biol. 14, 117–127, [10.1007/BF02154757](https://doi.org/10.1007/BF02154757), frei als [Bericht TW 215/81](https://ir.cwi.nl/pub/7639/7639D.pdf) | **genau unsere Modellklasse**, siehe unten | [V], Vorabdruck |
@@ -96,11 +101,14 @@ Unsere Wellen haben keine feste Periode und fallen deshalb nicht unter die Metho
 Ansteckungsfähigkeit bis τ₁ ≤ τ₂, geschlossene Bevölkerung. Gezeigt wird: Unter einer Bedingung an den Verlauf
 wird das Gleichgewicht bei großer Bevölkerung instabil, und es zweigt mindestens eine periodische Lösung ab. Die
 Bedingung ist erfüllt, wenn die Schutzzeit lang genug gegenüber der Ansteckungszeit ist, und immer bei abnehmender
-Ansteckungsfähigkeit, also auch in unserem Fall mit konstanter Stärke [E]. Für große Bevölkerung werden viele
-periodische Lösungen vermutet. Eine Formel für die Wellen steht dort nicht.
+Ansteckungsfähigkeit, also auch in unserem Fall mit konstanter Stärke [E]. Erfüllen abzählbar viele n die
+Bedingung b_n > 0, so folgern sie abzählbar viele Abzweigungen. Vermutet werden viele periodische Lösungen auch ohne
+diese Bedingung sowie chaotisches Verhalten. Die Existenz stützt sich auf einen Satz von Gripenberg, dessen Beweis
+sich leicht anpassen lasse; ausgeführt ist die Anpassung dort nicht. Eine Formel für die Wellen steht dort nicht.
 
 **Vergleich mit unseren Wellen [E].** Für m → 0 mit 2φ/sin 2φ = 2 verschwindet der Ausschlag unserer Welle. Die
-Werte liegen dann bis auf rund 10⁻²⁵ auf den Verzweigungspunkten von Diekmann und Montijn:
+Werte liegen dann bis auf rund 10⁻²⁵ auf Verzweigungspunkten von Diekmann und Montijn. Zu jedem n trifft unsere
+Familie dabei nur einen Punkt, immer mit R0 = r + 1. Bei Diekmann und Montijn gibt es ihn zu jedem r > 1:
 
 | n | r | R0 |
 |---|---|---|
@@ -110,9 +118,9 @@ Werte liegen dann bis auf rund 10⁻²⁵ auf den Verzweigungspunkten von Diekma
 
 Unsere Bedingung r > 2n − 1 ist gleichbedeutend mit ihrer Schranke T < r/(n − ½) für die Periode T.
 
-**Was gegenüber diesen Arbeiten bleibt.** Kleine Wellen nahe der Verzweigung sind im Wesentlichen seit 1982
-bekannt. In den gelesenen Arbeiten nicht gefunden wurden: eine geschlossene Formel für die Welle, beliebig große
-Ausschläge für jedes n und r > 2n − 1 und ein durchgerechnetes Zahlenbeispiel mit Beweis.
+**In den gelesenen Arbeiten nicht gefunden:** eine geschlossene Formel für die Welle in diesem Modell, zu jedem n
+Wellen mit beliebig großem Ausschlag bei einem passenden r > 2n − 1 (nicht bei jedem solchen r) und ein
+durchgerechnetes Zahlenbeispiel mit Beweis. Kleine Wellen nahe der Verzweigung sind im Wesentlichen seit 1982 bekannt.
 
 ## 5. Vorschlag für den Eintrag
 
@@ -125,7 +133,7 @@ würden, oder dass eine offene Frage beantwortet sei.
 
 **Möglicher englischer Wortlaut** (Vorschlag, vor Gebrauch lesen lassen):
 
-> Sustained oscillations in this model class have been known since the early 1980s (Hethcote, Stech and van den
+> Sustained oscillations in models with a fixed immune period have been known since the early 1980s (Hethcote, Stech and van den
 > Driessche 1981; Diekmann and Montijn 1982), and the case of fixed infectious and fixed immune periods was studied
 > numerically by Gonçalves, Abramson and Gomes (2011). The wave profile used here solves the travelling-wave equation
 > of the Volterra lattice, whose elliptic solutions are known (Veselov 1987, as cited by Petrera, Pfadler and Suris;
@@ -142,6 +150,8 @@ nichts.
   Verzögerungsgleichungen, exakte Lösungen von SIRS mit festen Dauern, Erneuerungsgleichungen mit exakten
   Lösungen, Nakata und Folgearbeiten, frühe Arbeiten 1970 bis 1990. Zitierlisten bei Semantic Scholar zu
   Diekmann/Montijn (38 Titel) und Gripenberg (33 Titel): kein Titel deutet auf eine exakte Lösung.
+- Berntsons Dissertation war für den Gegenleser nicht erreichbar, ebenso der Text von Breda u. a. Was hier über beide
+  steht, hat nur diese Sitzung gelesen.
 - Vom Sicherheitsfilter wurde keine Suche gestoppt.
 - **Nicht im Original gelesen:** Veselov, Vereshchagin, Kitaev, Kac/van Moerbeke, Gripenberg,
   Hethcote/Stech/van den Driessche (beide), Hethcote/Levin, Dormayer, Kaplan/Yorke und alle Quellen mit [S] oder [T]. Die Zuschreibung der Formel an
