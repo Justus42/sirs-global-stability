@@ -50,5 +50,6 @@ public import SIRS.AgeStructure.ShortMain
 public import SIRS.AgeGroups.Main
 public import SIRS.AgeGroups.Miss
 public import SIRS.InfectionAge.Controls
+public import SIRS.InfectionNetwork.Controls
 public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
