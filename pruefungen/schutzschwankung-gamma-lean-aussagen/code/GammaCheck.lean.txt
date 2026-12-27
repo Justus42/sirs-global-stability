@@ -1,0 +1,120 @@
+import SIRS.GammaProtection.Statement
+
+/-! Checks of `lean/SIRS/GammaProtection/Statement.lean`, and of the way it fits to `ProtectionSpread`. None of them proves
+`Settling` or `GammaWaves`. -/
+
+open Set Filter Topology MeasureTheory ProbabilityTheory SIRS SIRS.ProtectionSpread SIRS.GammaProtection
+
+namespace GammaCheck
+
+/-- The past of a permanent wave always contains infection, for every distribution of the time of protection. -/
+theorem wave_infected {μ : Measure ℝ} [IsProbabilityMeasure μ] {lam J₀ S F : ℝ → ℝ} {p : ℝ}
+    (hl : IsInfectivity (stillProtected μ) lam) (W : IsWave (stillProtected μ) lam p J₀ S F) : Infected lam J₀ := by
+  intro h0
+  obtain ⟨C₀, hC₀⟩ := hl.le
+  set C := max C₀ 0 + 1 with hC
+  have hCpos : 0 < C := by positivity
+  have hlam : ∀ a, 0 ≤ a → lam a ≤ C := fun a ha => by
+    have h1 : stillProtected μ a ≤ 1 := measureReal_le_one
+    have h2 : 0 ≤ stillProtected μ a := measureReal_nonneg
+    calc lam a ≤ C₀ * stillProtected μ a := hC₀ a ha
+      _ ≤ max C₀ 0 * 1 := mul_le_mul (le_max_left _ _) h1 h2 (le_max_right _ _)
+      _ ≤ C := by linarith
+  set δ := 1 / (2 * C) with hδ
+  have hδ0 : 0 < δ := by positivity
+  obtain ⟨B, hB⟩ := W.course.F_bounded δ
+  have hFi : IntervalIntegrable F volume 0 δ := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hδ0.le]
+    refine Measure.integrableOn_of_bounded (M := B) (by simp) W.course.F_measurable.aestronglyMeasurable ?_
+    exact (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun t ht => hB t ⟨ht.1.le, ht.2⟩)
+  set I := ∫ t in 0..δ, F t with hI
+  have hIpos : 0 < I := intervalIntegral.intervalIntegral_pos_of_pos_on hFi (fun t ht => W.F_pos t ht.1.le) hδ0
+  -- for almost every `t` up to `δ`, only infections after time `0` count
+  have h1 : ∀ᵐ t ∂volume.restrict (Ioc 0 δ), F t ≤ C * I := by
+    have h2 := ae_mono (Measure.restrict_mono (fun t (ht : t ∈ Ioc 0 δ) => (ht.1 : t ∈ Ioi (0:ℝ))) le_rfl) h0
+    filter_upwards [h2, ae_restrict_mem measurableSet_Ioc] with t ht hm
+    rw [W.course.F_eq t hm.1.le, ht, zero_add]
+    have hsub : IntervalIntegrable F volume 0 t := hFi.mono_set (by
+      rw [uIcc_of_le hm.1.le, uIcc_of_le hδ0.le]; exact Icc_subset_Icc_right hm.2)
+    calc ∫ s in 0..t, lam (t - s) * (S s * F s) ≤ ∫ s in 0..t, C * F s := by
+          rw [intervalIntegral.integral_of_le hm.1.le, intervalIntegral.integral_of_le hm.1.le]
+          refine integral_mono_of_nonneg ?_ (hsub.1.const_mul C) ?_
+          · refine (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun s hs => ?_)
+            exact mul_nonneg (hl.nonneg _ (sub_nonneg.2 hs.2)) (mul_nonneg (W.S_pos s hs.1.le).le (W.F_pos s hs.1.le).le)
+          · refine (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun s hs => ?_)
+            have hF := (W.F_pos s hs.1.le).le
+            exact mul_le_mul (hlam _ (sub_nonneg.2 hs.2)) (mul_le_of_le_one_left hF (W.S_lt_one s hs.1.le).le)
+              (mul_nonneg (W.S_pos s hs.1.le).le hF) hCpos.le
+      _ = C * ∫ s in 0..t, F s := intervalIntegral.integral_const_mul _ _
+      _ ≤ C * I := by
+          refine mul_le_mul_of_nonneg_left ?_ hCpos.le
+          rw [hI, intervalIntegral.integral_of_le hm.1.le, intervalIntegral.integral_of_le hδ0.le]
+          refine setIntegral_mono_set hFi.1 ?_ (Eventually.of_forall (Ioc_subset_Ioc_right hm.2))
+          exact (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun s hs => (W.F_pos s hs.1.le).le)
+  have h3 : I ≤ ∫ t in 0..δ, C * I := by
+    have h2 := integral_mono_ae hFi.1 (integrableOn_const (C := C * I) (by simp)) h1
+    rwa [← intervalIntegral.integral_of_le hδ0.le, ← intervalIntegral.integral_of_le hδ0.le] at h2
+  rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at h3
+  have h4 : δ * (C * I) = I / 2 := by rw [hδ]; field_simp
+  linarith
+
+theorem gamma_prob {k r : ℝ} (hk : 0 < k) (hr : 0 < r) : IsProbabilityMeasure (gammaMeasure k r) :=
+  isProbabilityMeasure_gammaMeasure hk hr
+
+/-- `NoWave` follows from `Settling` alone. -/
+theorem noWave_of (h : Settling) : NoWave := by
+  rintro k hk hk2 r hr R hR p ⟨lam, J₀, S, F, hl, hlR, W⟩
+  have := gamma_prob hk hr
+  have hlR' : R0 lam = R := hlR
+  exact W.S_no_limit ⟨_, (h k hk hk2 r hr lam hl (hlR' ▸ hR) J₀ W.past (wave_infected hl W) S F W.course).1⟩
+
+/-- **The exact border.** With both files proved: there is no permanent wave for any `R > 1` if and only if `k ≤ 2`. -/
+theorem border (h1 : Settling) (h2 : GammaWaves) {k r : ℝ} (hk : 0 < k) (hr : 0 < r) :
+    (∀ R > 1, ∀ p, ¬ HasWave (gammaMeasure k r) R p) ↔ k ≤ 2 := by
+  refine ⟨fun h => ?_, fun h => noWave_of h1 k hk h r hr⟩
+  by_contra hk2
+  obtain ⟨-, -, -, ω, -, R₁, hR₁, hW⟩ := h2 k (not_le.1 hk2) r hr
+  obtain ⟨R, hR, hR'⟩ := exists_between hR₁
+  exact h R hR _ (hW R hR hR')
+
+/-- The same border for the main statement itself: every course with infection settles, for every infectivity, iff `k ≤ 2`. -/
+theorem border_settling (h1 : Settling) (h2 : GammaWaves) {k r : ℝ} (hk : 0 < k) (hr : 0 < r) :
+    (∀ lam : ℝ → ℝ, IsInfectivity (stillProtected (gammaMeasure k r)) lam → 1 < R0 lam →
+      ∀ J₀ : ℝ → ℝ, FixedProtection.IsPast (stillProtected (gammaMeasure k r)) J₀ → Infected lam J₀ →
+        ∀ S F : ℝ → ℝ, FixedProtection.IsCourse (stillProtected (gammaMeasure k r)) lam J₀ S F →
+          Tendsto S atTop (𝓝 (1 / R0 lam)) ∧ Tendsto F atTop (𝓝 ((R0 lam - 1) / (k / r)))) ↔ k ≤ 2 := by
+  refine ⟨fun h => ?_, fun h => h1 k hk h r hr⟩
+  by_contra hk2
+  have := gamma_prob hk hr
+  obtain ⟨-, -, -, ω, -, R₁, hR₁, hW⟩ := h2 k (not_le.1 hk2) r hr
+  obtain ⟨R, hR, hR'⟩ := exists_between hR₁
+  obtain ⟨lam, J₀, S, F, hl, hlR, W⟩ := hW R hR hR'
+  have hlR' : R0 lam = R := hlR
+  exact W.S_no_limit ⟨_, (h lam hl (hlR' ▸ hR) J₀ W.past (wave_infected hl W) S F W.course).1⟩
+
+/-- The constant state in `OneEquilibrium`. -/
+theorem constant_state {T R S F : ℝ} (hT : 0 < T) (hR : 1 < R) :
+    (S = 1 - T * (S * F) ∧ F = R * (S * F) ∧ F ≠ 0) ↔ S = 1 / R ∧ F = (R - 1) / T := by
+  have hR0 : 0 < R := one_pos.trans hR
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    have h4 : S = 1 / R := by
+      have : F * (R * S - 1) = 0 := by linear_combination -h2
+      have := (mul_eq_zero.1 this).resolve_left h3
+      field_simp; linarith
+    refine ⟨h4, ?_⟩
+    rw [h4] at h1
+    field_simp at h1 ⊢
+    linarith
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨by field_simp; ring, by field_simp, ?_⟩
+    have : 0 < (R - 1) / T := div_pos (by linarith) hT
+    exact this.ne'
+
+end GammaCheck
+
+#print axioms GammaCheck.wave_infected
+#print axioms GammaCheck.noWave_of
+#print axioms GammaCheck.border
+#print axioms GammaCheck.border_settling
+#print axioms GammaCheck.constant_state

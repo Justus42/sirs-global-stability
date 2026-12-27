@@ -1,0 +1,74 @@
+import SIRS.ProtectionSpread.Statement
+
+/-! Check of `lean/SIRS/ProtectionSpread/Statement.lean` in commit 904cbdb (sha256 7c92cae5), before `past_fits` was added.
+It does not compile with the final version, and it should not. -/
+
+open Set Filter Topology MeasureTheory ProbabilityTheory SIRS SIRS.ProtectionSpread
+
+namespace SpreadCheck
+
+/-- `IsWave` does not say that the past belongs to the wave: infections that nobody can notice any more after time `0` can be
+removed, periodically, and it is still a wave. Here nobody is protected longer than `r`, and the period is longer than `r`. -/
+theorem past_need_not_fit {r p : ℝ} {lam J₀ S F : ℝ → ℝ} (hr : 0 < r) (hrp : r < p) (hlam : ∀ a, r ≤ a → lam a = 0)
+    (W : IsWave (FixedProtection.fixedTime r) lam p J₀ S F) :
+    ∃ J₁ : ℝ → ℝ, IsWave (FixedProtection.fixedTime r) lam p J₁ S F ∧ ∀ u ∈ Ioo (-p) (-r), J₁ u ≠ S (u + p) * F (u + p) := by
+  have hp : 0 < p := W.period_pos
+  set A : Set ℝ := {u | 1 - r / p ≤ Int.fract (u / p)} with hA
+  have hAm : MeasurableSet A := measurableSet_le measurable_const (measurable_fract.comp (measurable_id.div_const p))
+  set J₁ : ℝ → ℝ := A.indicator J₀ with hJ
+  have hfr : ∀ u ∈ Ico (-p) 0, Int.fract (u / p) = u / p + 1 := fun u hu => by
+    rw [Int.fract_eq_iff]
+    refine ⟨?_, ?_, -1, by push_cast; ring⟩
+    · have := (le_div_iff₀ hp).2 (by linarith [hu.1] : -1 * p ≤ u); linarith
+    · have := div_neg_of_neg_of_pos hu.2 hp; linarith
+  have hin : ∀ u, -r ≤ u → u < 0 → J₁ u = J₀ u := fun u h1 h2 => by
+    refine indicator_of_mem ?_ _
+    show 1 - r / p ≤ Int.fract (u / p)
+    rw [hfr u ⟨by linarith, h2⟩]
+    have := (div_le_div_iff_of_pos_right hp).2 h1
+    rw [neg_div] at this
+    linarith
+  -- the integrals over the past do not change
+  have hsame : ∀ (g : ℝ → ℝ), (∀ a, r ≤ a → g a = 0) → ∀ t, 0 ≤ t →
+      ∫ u in Iio 0, g (t - u) * J₁ u = ∫ u in Iio 0, g (t - u) * J₀ u := fun g hg t ht => by
+    refine setIntegral_congr_fun measurableSet_Iio fun u hu => ?_
+    show g (t - u) * J₁ u = g (t - u) * J₀ u
+    by_cases h : -r ≤ u
+    · rw [hin u h hu]
+    · rw [hg _ (by linarith [not_le.1 h]), zero_mul, zero_mul]
+  have hQ : ∀ a, r ≤ a → FixedProtection.fixedTime r a = 0 := fun a ha => by simp [FixedProtection.fixedTime, ha]
+  refine ⟨J₁, ⟨⟨W.past.measurable.indicator hAm, fun u hu => by
+      show 0 ≤ A.indicator J₀ u
+      by_cases h : u ∈ A
+      · rw [indicator_of_mem h]; exact W.past.nonneg u hu
+      · rw [indicator_of_notMem h], ?_, ?_⟩, ⟨W.course.S_continuous,
+    W.course.F_measurable, W.course.F_bounded, fun t ht => ?_, fun t ht => ?_⟩, hp, fun u hu => ?_, W.S_periodic, W.F_periodic, W.S_pos, W.S_lt_one,
+    W.F_pos, W.S_no_limit, W.F_no_limit⟩, fun u hu => ?_⟩
+  · obtain ⟨C, hC⟩ := W.past.bounded
+    refine ⟨C, fun u hu => ?_⟩
+    show A.indicator J₀ u ≤ C
+    by_cases h : u ∈ A
+    · rw [indicator_of_mem h]; exact hC u hu
+    · rw [indicator_of_notMem h]; exact (W.past.nonneg u hu).trans (hC u hu)
+  · have := hsame _ hQ 0 le_rfl
+    simp only [zero_sub] at this
+    rw [this]; exact W.past.protected_le_one
+  · rw [hsame _ hQ t ht]; exact W.course.S_eq t ht
+  · rw [hsame _ hlam t ht]; exact W.course.F_eq t ht
+  · have h1 : Int.fract ((u - p) / p) = Int.fract (u / p) := by
+      rw [sub_div, div_self hp.ne', Int.fract_sub_one]
+    show A.indicator J₀ (u - p) = A.indicator J₀ u
+    simp only [indicator, hA, mem_setOf_eq, h1, W.past_periodic u hu]
+  · have h0 : J₁ u = 0 := by
+      refine indicator_of_notMem ?_ _
+      show ¬ 1 - r / p ≤ Int.fract (u / p)
+      rw [hfr u ⟨hu.1.le, by linarith [hu.2]⟩, not_le]
+      have := (div_lt_div_iff_of_pos_right hp).2 hu.2
+      rw [neg_div] at this
+      linarith
+    rw [h0]
+    exact (mul_pos (W.S_pos _ (by linarith [hu.1])) (W.F_pos _ (by linarith [hu.1]))).ne
+
+end SpreadCheck
+
+#print axioms SpreadCheck.past_need_not_fit

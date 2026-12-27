@@ -1,0 +1,87 @@
+import SIRS.ProtectionSpread.Statement
+
+/-! Checks of `lean/SIRS/ProtectionSpread/Statement.lean`. None of them proves `LeastVariation` or `WavesExist`. -/
+
+open Set Filter Topology MeasureTheory ProbabilityTheory SIRS SIRS.ProtectionSpread
+
+namespace SpreadCheck
+
+theorem bound_value : 0.4834 < √(Real.pi ^ 2 / 8 - 1) ∧ √(Real.pi ^ 2 / 8 - 1) < 0.4835 := by
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  constructor
+  · apply Real.lt_sqrt_of_sq_lt; nlinarith
+  · rw [Real.sqrt_lt' (by norm_num)]; nlinarith
+
+/-- The main statement follows from the two theorems, and nothing else is needed. -/
+theorem little_of (h1 : LeastVariation) (h2 : WavesExist) : LittleVariationGivesWaves := by
+  intro μ hμ hsq hv
+  have h : ¬ SineCondition μ := fun hs => by linarith [h1.1, h1.2 μ hμ hsq hs]
+  unfold SineCondition at h
+  push Not at h
+  obtain ⟨ω, hω, hs⟩ := h
+  obtain ⟨h3, h4⟩ := h2 μ hμ ω hω hs
+  exact ⟨ω, hω, _, h3, h4⟩
+
+theorem fixedTimeCase : FixedTimeCase := by
+  intro r hr
+  refine ⟨⟨inferInstance, ?_, integrable_dirac (by simp), by simpa using hr⟩, by simp [variation, mean], ?_⟩
+  · rw [ae_dirac_iff measurableSet_Ici]; exact hr.le
+  · ext a
+    unfold stillProtected FixedProtection.fixedTime
+    by_cases h : a < r
+    · simp [measureReal_def, h]
+    · simp [measureReal_def, h]
+
+theorem meanDuration : MeanDuration := by
+  intro μ hμ
+  have := hμ.isProbabilityMeasure
+  have h := hμ.integrable.integral_eq_integral_meas_lt hμ.nonneg
+  refine ⟨?_, h.symm⟩
+  by_contra hn
+  have h0 : ∫ a in Ioi 0, stillProtected μ a = 0 := integral_undef hn
+  have h1 : ∫ x, x ∂μ = ∫ a in Ioi 0, stillProtected μ a := h
+  linarith [hμ.mean_pos]
+
+/-- Point masses at `0` are allowed: a share `1 - q` of the infected gets no protection at all. -/
+theorem mass_at_zero {q : ℝ} (h0 : 0 < q) (h1 : q ≤ 1) :
+    let μ := ENNReal.ofReal (1 - q) • Measure.dirac (0 : ℝ) + ENNReal.ofReal q • Measure.dirac (1 : ℝ)
+    IsDuration μ ∧ stillProtected μ 0 = q := by
+  intro μ
+  have hi : ∀ x : ℝ, Integrable (fun x => x) (Measure.dirac x) := fun x => integrable_dirac (by simp)
+  have hint : Integrable (fun x : ℝ => x) μ := ((hi 0).smul_measure (by simp)).add_measure ((hi 1).smul_measure (by simp))
+  refine ⟨⟨⟨?_⟩, ?_, hint, ?_⟩, ?_⟩
+  · simp only [μ, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+    rw [← ENNReal.ofReal_add (by linarith) h0.le]; simp
+  · rw [ae_add_measure_iff]
+    constructor <;> refine Measure.ae_smul_measure ?_ _ <;> rw [ae_dirac_iff measurableSet_Ici] <;> simp
+  · rw [integral_add_measure ((hi 0).smul_measure (by simp)) ((hi 1).smul_measure (by simp)), integral_smul_measure, integral_smul_measure]
+    simp [h0.le, h0]
+  · simp [stillProtected, μ, measureReal_def, h0.le]
+
+/-- With the line `past_fits` the whole past is the wave, continued backwards, not only its last period. -/
+theorem past_is_wave {Q lam J₀ S F : ℝ → ℝ} {p : ℝ} (W : IsWave Q lam p J₀ S F) (n : ℕ) :
+    ∀ u, -((n + 1 : ℕ) * p) ≤ u → u < -(n * p) → J₀ u = S (u + (n + 1 : ℕ) * p) * F (u + (n + 1 : ℕ) * p) := by
+  have hp := W.period_pos
+  induction n with
+  | zero =>
+    intro u h1 h2
+    have := W.past_fits u ⟨by simpa using h1, by simpa using h2⟩
+    simpa using this
+  | succ n ih =>
+    intro u h1 h2
+    push_cast at h1 h2 ih ⊢
+    have h3 : u + p < 0 := by nlinarith [mul_nonneg n.cast_nonneg hp.le]
+    have h4 := W.past_periodic (u + p) h3
+    rw [add_sub_cancel_right] at h4
+    rw [h4, ih (u + p) (by linarith) (by linarith)]
+    ring_nf
+
+end SpreadCheck
+
+#print axioms SpreadCheck.bound_value
+#print axioms SpreadCheck.little_of
+#print axioms SpreadCheck.fixedTimeCase
+#print axioms SpreadCheck.meanDuration
+#print axioms SpreadCheck.mass_at_zero
+#print axioms SpreadCheck.past_is_wave
