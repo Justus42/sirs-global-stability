@@ -1,6 +1,6 @@
 # Beweisweg: eine Ljapunow-Funktion für das gewöhnliche SIRS mit beliebigem Ansteckungsverlauf
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet, ungelesen**: von einer Sitzung hergeleitet, von niemandem gelesen, noch nicht in Lean. Aussage: `AUSSAGE.md`. Neuheit wird nicht behauptet und wurde nicht geprüft.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet, ungelesen**: von einer Sitzung hergeleitet, von niemandem gelesen. In Lean ausgeführt in `lean/SIRS/InfectionAge/` (Zuordnung am Ende), diese Übertragung ist ebenfalls noch ungeprüft. Aussage: `AUSSAGE.md`. Neuheit wird nicht behauptet und wurde nicht geprüft.
 
 Der Handbeweis (`../schutzverlauf-sirs/SATZ.md`) braucht Mittelwerte unter invarianten Maßen, eine nur abstrakt gewählte Funktion Q und am Ende einen Satz von Paley und Wiener. Für das gewöhnliche SIRS geht es ohne das. Q lässt sich hinschreiben, und aus den Ungleichungen wird eine Funktion, die entlang jedes Verlaufs bis auf abklingende Störungen fällt. Dauerhaftigkeit der Infektion und Einpendeln folgen beide daraus.
 
@@ -109,3 +109,20 @@ Probe in Gleitkomma, nicht abgelegt, Hinweis und kein Beleg: (2) an 4 Millionen 
 ## 7. Ausblick, nicht ausgeführt
 
 Lemma B gilt für jeden Zustrom F, auch in einem Netz mit eigenen Raten je Stadt. Dort sollte die mit den üblichen Gewichten gebildete Summe dasselbe leisten (behauptet, nicht nachgerechnet).
+
+## 8. Zuordnung zu den Lean-Dateien
+
+| Abschnitt | Datei | Sätze |
+| --- | --- | --- |
+| 2, 3 (D) | `Inequality.lean` | `gap_nonneg` (Lemma A), `loss_nonneg`, `eq_of_loss_eq_zero` |
+| 3 (U) | `Energy.lean` | `energy_deriv` (Lemma B), `exists_lower_bound` |
+| 4 | `Core.lean`, `Settle.lean` | `state_tendsto`, `tendsto_of_integral_bounded` |
+| 4, letzter Absatz | `Convolution.lean`, `Convergence.lean` | `uniformContinuous_conv`, `Regular.force` |
+| 5 (i) | `Kernel.lean` | `Params.Valid.exists_decay` |
+| 5 (ii) | `Existence.lean` | `force_bound` |
+| 5 (iii) | `Convergence.lean` | `Regular.exists_S_lower` |
+| 5 (iv) | `Spread.lean`, `Convergence.lean` | `spread`, `Regular.exists_pos` |
+| 5 (v) | `Convergence.lean` | `Regular.state` |
+| 5 (vi) | `Volterra.lean`, `Existence.lean` | `exists_volterra`, `exists_regular`, `IsCourse.eqOn` |
+
+Kleine Abweichungen: In Lean wird z*, K und J* nicht mit `endemicZ` und `endemicRate` bezeichnet, sondern ausgeschrieben, `settling` rechnet am Ende um. Der Grenzwert von F wird über ρA statt SA geführt.

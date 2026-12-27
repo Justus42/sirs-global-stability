@@ -1,6 +1,6 @@
 # Aussage: Das gewöhnliche SIRS pendelt sich bei jedem Ansteckungsverlauf ein (eine Bevölkerung)
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionAge/Statement.lean`. Bisher **nur die Aussage**, kein Beweis in Lean. Handbeweis: `../schutzverlauf-sirs/SATZ.md` (Status behauptet). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionAge/Statement.lean`. Die Aussage ist von einer anderen Sitzung gelesen (`pruefungen/schutzverlauf-sirs-lean-aussage/`, PR 368). Der Beweis liegt in Lean vor, siehe „Stand des Beweises“ unten. Status **behauptet**, bis ihn eine andere Sitzung geprüft hat. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Beweisweg in Lean: `BEWEIS.md`. Neuheit wird nicht behauptet.
 
 ## Modell
 
@@ -13,7 +13,7 @@ Eine Bevölkerung der Größe 1. Entweder ohne Geburten und Todesfälle (`m = 0`
 - **Ansteckungskraft** `F t` = Beitrag `F₀ t` derer, die vor der Zeit 0 angesteckt wurden, plus die Beiträge aller später Angesteckten.
 - **Gleichungen:** y' = (1−y−z)·F − (c+m)·y und z' = c·y − (d+m)·z, als Integralgleichungen geschrieben, weil `F` springen darf.
 
-**Start** (`Start.Valid`): Anteile `y₀, z₀ ≥ 0` mit `y₀ + z₀ ≤ 1`, dazu `F₀ ≥ 0`, messbar, beschränkt, integrierbar und mit Grenzwert 0. Schon Genesene und noch Geschützte sind also erlaubt, auch ein Start ganz ohne Empfängliche. Stecken die anfangs Infizierten höchstens bis zum Ende ihres Schutzes an, sind die Bedingungen an `F₀` von selbst erfüllt (es klingt exponentiell ab).
+**Start** (`Start.Valid`): Anteile `y₀, z₀ ≥ 0` mit `y₀ + z₀ ≤ 1`, dazu `F₀ ≥ 0`, messbar, beschränkt, integrierbar und mit Grenzwert 0. Schon Genesene und noch Geschützte sind also erlaubt, auch ein Start ganz ohne Empfängliche. Stecken die anfangs Infizierten höchstens bis zum Ende ihres Schutzes an, sind die Bedingungen an `F₀` von selbst erfüllt (es klingt exponentiell ab). Umgekehrt lässt `Start.Valid` mehr zu als echte Starts: `F₀` muss nicht zu `y₀` und `z₀` passen. Auch `y₀ = z₀ = 0` mit `F₀ > 0` ist erlaubt, das ist eine abklingende Ansteckung von außen. Der Satz wird dadurch stärker, nicht schwächer.
 
 **Start mit Infektion** (`Start.Infected`): `F₀` ist nicht fast überall 0. Sonst steckt sich nie jemand an.
 
@@ -37,10 +37,24 @@ Dazu vier Kontrollen, die zeigen, dass die Definitionen meinen, was sie sollen:
 ## Unterschiede zum Handbeweis
 
 - **Geburten und Todesfälle** (Folgerung 3) sind über `m` gleich enthalten, aber mit einer Bevölkerung, die von Anfang an genau 1 ist. Der Handbeweis erlaubt auch eine, die sich erst einem festen Wert nähert.
-- `lam` muss nur messbar sein. Beschränkte Variation (Fassung K2) wird nicht verlangt.
-- Der Start ist etwas allgemeiner: S(0) = 0 und F(0) = 0 sind erlaubt.
+- `lam` muss nur messbar sein. Beschränkte Variation (Fassung K2) wird nicht verlangt, und auch nicht, dass `lam` auf einem Intervall positiv ist. `BEWEIS.md`, Abschnitt 5 (iv), schließt diese Lücke über k∗k (in Lean `exists_double` in `Spread.lean`).
+- Der Start ist etwas allgemeiner: S(0) = 0 und F(0) = 0 sind erlaubt, auch ohne Geburten (`m = 0`). `BEWEIS.md`, Abschnitt 5 (iii), schließt diesen Fall (in Lean `Regular.exists_S_lower` in `Convergence.lean`).
+- Der Beweis in Lean ist ein anderer als der Handbeweis. Er stützt sich nicht auf ihn und belegt ihn auch nicht über diese Aussage hinaus.
 - Nur das gewöhnliche SIRS. Gammaverteilungen und Bedingung (C) sind nicht enthalten, Netze auch nicht.
 
 ## Nicht enthalten
 
-R0 ≤ 1, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit, mehrere Bevölkerungen.
+Lebenslanger Schutz mit Geburten (`d = 0`), R0 ≤ 1, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit, mehrere Bevölkerungen.
+
+## Stand des Beweises
+
+Alle sieben Aussagen haben in `lean/SIRS/InfectionAge/` einen Beweis, den Lean 4.37.1 annimmt. `Statement.lean` ist gegenüber der gelesenen Fassung unverändert (sha256 `989d6fd5…`).
+
+| Aussage | Beweis |
+| --- | --- |
+| `ExactlyOneCourse` | `exactlyOneCourse` in `Main.lean`, Hauptarbeit in `Existence.lean` |
+| `EndemicLevel` | `endemicLevel` in `Main.lean`. **Herkunft:** unverändert übernommen von der Sitzung, die die Aussage gelesen hat (`pruefungen/schutzverlauf-sirs-lean-aussage/code/PrueferCheck.lean.txt`). Deshalb muss ihn eine dritte Sitzung prüfen |
+| `Settling` | `settling` in `Main.lean`, Hauptarbeit in `Core.lean` und `Convergence.lean` |
+| `MeanDuration`, `ProtectedFraction`, `ConstantCourse`, `ExampleTheorem` | gleichnamig in `Controls.lean` |
+
+Selbst nachgesehen: Die neuen Dateien bauen ohne Fehler, `source_check.py` meldet nichts, alle Sätze benutzen nur die drei üblichen Axiome (`propext`, `Classical.choice`, `Quot.sound`), und `leanchecker` nimmt jede der 13 Dateien an. Die ganze Bibliothek baut GitHub.
