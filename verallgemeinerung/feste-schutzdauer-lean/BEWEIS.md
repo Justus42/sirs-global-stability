@@ -1,6 +1,6 @@
 # Beweis: Dauerwellen bei fester Schutzdauer
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean vollständig ausgeführt (`lean/SIRS/FixedProtection/`). Eine andere Sitzung hat den Beweis geprüft, bestanden (`pruefungen/pr-393.md`). Status **geprüft**, sobald auch der GitHub-Lauf zu PR 393 grün ist, vorher kommt er nicht auf `main`. Die Formeln sind zusätzlich numerisch geprüft (`code/check_formula.py`, Abweichung höchstens rund 10⁻¹⁴).
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean vollständig ausgeführt (`lean/SIRS/FixedProtection/`). Eine andere Sitzung hat den Beweis geprüft, bestanden (`pruefungen/pr-393.md`). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Die Formeln sind zusätzlich numerisch geprüft (`code/check_formula.py`, Abweichung höchstens rund 10⁻¹⁴).
 
 ## 1. Worauf es hinausläuft
 

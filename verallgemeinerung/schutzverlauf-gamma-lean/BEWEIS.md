@@ -1,6 +1,6 @@
 # Beweis: Bei gammaverteilter Schutzdauer mit Form höchstens 2 pendelt sich die Infektion immer ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/GammaProtection/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft (`../../pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md`, bestanden). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Aussage: `AUSSAGE.md`. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitte 4 und 8, und `../../literatur/2026-12-27_schwankung-saettigung-neuheit.md`. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/GammaProtection/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft (`../../pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md`, bestanden). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Aussage: `AUSSAGE.md`. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitte 4 und 8, und `../../literatur/2026-12-27_schwankung-saettigung-neuheit.md`. Neuheit wird nicht behauptet.
 
 **Bezeichnungen.** f Dichte der Schutzdauer, P(t) Wahrscheinlichkeit, nach der Zeit t noch geschützt zu sein (P = 0 für t < 0), T = k/r Mittelwert, g Ansteckungsverlauf (g = 0 für t < 0), J Ansteckungen je Zeit zu allen Zeiten, auch vor 0. ∗ ist die Faltung über alle Zeiten. Dann ist S = 1 − P∗J, F = g∗J und J = S·F ab der Zeit 0. ρ = 1/R0 < 1, c = (1 − ρ)/T.
 

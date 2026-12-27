@@ -1,6 +1,6 @@
 # Aussage: Schwankt die Schutzdauer wenig, gibt es Dauerwellen
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/ProtectionSpread/Statement.lean`. Alle sieben Aussagen sind in Lean bewiesen (`Main.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat den Beweis geprüft, bestanden (`../../pruefungen/pr-395.md`). Status **geprüft**, sobald auch der GitHub-Lauf zu PR 395 grün ist, vorher kommt er nicht auf `main`. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen und bestätigt (`../../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md`, PR 391). Seitdem ist die Datei unverändert. Beweis: `BEWEIS.md`. Handbeweise: `../schutzverlauf-verstaerkung/SATZ.md`, Abschnitte 1 und 2. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/ProtectionSpread/Statement.lean`. Alle sieben Aussagen sind in Lean bewiesen (`Main.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat den Beweis geprüft, bestanden (`../../pruefungen/pr-395.md`). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen und bestätigt (`../../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md`, PR 391). Seitdem ist die Datei unverändert. Beweis: `BEWEIS.md`. Handbeweise: `../schutzverlauf-verstaerkung/SATZ.md`, Abschnitte 1 und 2. Neuheit wird nicht behauptet.
 
 ## In einfachen Worten
 
