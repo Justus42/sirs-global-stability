@@ -4,6 +4,8 @@
 > Nichts aus dieser Datei steht bisher als Ergebnis im Eintrag. Die Texte unten sind so geschrieben, wie sie **nach** Beweis
 > und Prüfung lauten könnten. Vorher nicht übernehmen, nicht zitieren und nicht einreichen.
 
+Wie dieser Teil in den ganzen Eintrag passt, steht in `AUFBAU.md`. Der Titelvorschlag in Abschnitt 4 hier ist damit überholt.
+
 Grundlage: die Aussage zu `lean/SIRS/FixedProtection/Statement.lean` (Fassung vom 27.12.2026, noch in der Projektablage) und der Literaturbericht `literatur/2026-12-27_feste-schutzdauer-wellen.md` (Pull Request 384). Die Hinweise der Gegenlese (`pruefungen/feste-schutzdauer-lean-aussage/BERICHT.md`, Pull Request 385) sind eingearbeitet.
 
 ## 1. Lesefassung, deutsch (ersetzt den Kasten „Lücke, zweiter Teil“)

@@ -26,6 +26,8 @@ Nicht aufgenommen: `exampleTheorem` (die Voraussetzungen sind erfüllbar), `oneP
 
 ## Platz für weitere Sätze
 
+**Seit dem 27.12.2026 entschieden (Justus):** Dazu kommen die Grenze für die Schwankung der Schutzdauer und die Vorsicht bei hohen Fallzahlen. Gemeinsamer Aufbau in `AUFBAU.md`, **Lean-Beweise fehlen noch**.
+
 - **Gegenbeispiel bei fester Schutzdauer** (geplant, Lean-Beweis in Arbeit) oder eine Verstärkung (nur nach Entscheidung von Justus): je ein eigener Abschnitt am Ende von `ChallengeWaningSIRS.lean` und `SolutionWaningSIRS.lean`, der Name in `comparator-waning-sirs.json` und in den Prüfskripten, ein Punkt 3 im Abstract, eine Zeile in den Tabellen, `scope` und `alignment`.
 - Die Lücke ist markiert in `EXPLAINER.md` (Kommentar „LÜCKE“), `KURZFASSUNG.md` und im Kopf von `formalization.yaml`. Vor dem Einreichen füllen oder entfernen.
 - Der Titel fragt „wann“. Ohne den zweiten Teil ist das nur halb beantwortet. Kommt er nicht, den Titel überdenken.
