@@ -1,0 +1,8 @@
+shape  2.05  cv 70%  waves for 1 < R0 < 1.003  period/T 0.06
+shape   2.2  cv 67%  waves for 1 < R0 < 1.029  period/T 0.22
+shape   2.5  cv 63%  waves for 1 < R0 < 1.120  period/T 0.47
+shape     3  cv 58%  waves for 1 < R0 < 1.309  period/T 0.73
+shape     4  cv 50%  waves for 1 < R0 < 1.721  period/T 0.98
+shape  4.28  cv 48%  waves for 1 < R0 < 1.837  period/T 1.02
+shape     6  cv 41%  waves for 1 < R0 < 2.541  period/T 1.13
+shape    10  cv 32%  waves for 1 < R0 < 4.088  period/T 1.16
