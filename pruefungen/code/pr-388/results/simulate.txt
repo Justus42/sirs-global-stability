@@ -1,0 +1,81 @@
+c=1.945 H=0.3445 eta=0.01 T=72.218 rho=2000 R0=2 off=0.01 start=0 control=0 dt=1/1000
+  t<=300    ln(F/F*) in [  -0.1170,   0.1132]  period 1.1837  ln<F>+<ln S>-ln<J> over whole periods -4.651e-09
+  t<=600    ln(F/F*) in [  -1.7634,   1.1146]  period 1.2023  ln<F>+<ln S>-ln<J> over whole periods -6.922e-07
+  t<=900    ln(F/F*) in [  -2.6660,   1.4167]  period 1.3369  ln<F>+<ln S>-ln<J> over whole periods -5.395e-06
+  t<=1200   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=1500   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=1800   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=2100   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=2400   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+c=1.945 H=0.3445 eta=0.01 T=72.218 rho=2000 R0=2 off=0.01 start=0 control=0 dt=1/4000
+  t<=300    ln(F/F*) in [  -0.1170,   0.1132]  period 1.1837  ln<F>+<ln S>-ln<J> over whole periods -4.651e-09
+  t<=600    ln(F/F*) in [  -1.7634,   1.1146]  period 1.2023  ln<F>+<ln S>-ln<J> over whole periods -6.922e-07
+  t<=900    ln(F/F*) in [  -2.6660,   1.4167]  period 1.3369  ln<F>+<ln S>-ln<J> over whole periods -5.395e-06
+  t<=1200   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=1500   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=1800   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=2100   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=2400   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+c=1.945 H=0.3445 eta=0.01 T=71.618 rho=2000 R0=2 off=0.01 start=0 control=1 dt=1/1000
+  t<=300    ln(F/F*) in [  -0.0097,   0.0100]  period 1.1779  ln<F>+<ln S>-ln<J> over whole periods -7.286e-12
+  t<=600    ln(F/F*) in [  -0.0000,   0.0000]
+  t<=900    ln(F/F*) in [  -0.0000,   0.0000]
+  t<=1200   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=1500   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=1800   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=2100   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=2400   ln(F/F*) in [  -0.0000,   0.0000]
+c=1.945 H=0.3445 eta=0.01 T=72.218 rho=2000 R0=2 off=0.001 start=1 control=0 dt=1/1000
+  t<=1000   ln(F/F*) in [-2848.3928,  10.5985]  period 1.3894  ln<F>+<ln S>-ln<J> over whole periods -2.704e-05
+  t<=2000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=3000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=4000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=5000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=6000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=7000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+  t<=8000   ln(F/F*) in [  -2.6661,   1.4167]  period 1.3481  ln<F>+<ln S>-ln<J> over whole periods -5.768e-06
+c=1.945 H=0.3445 eta=0.01 T=71.618 rho=2000 R0=2 off=0.001 start=1 control=1 dt=1/1000
+  t<=1000   ln(F/F*) in [-2936.8933,  10.5902]  period 1.2238  ln<F>+<ln S>-ln<J> over whole periods -2.650e-05
+  t<=2000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=3000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=4000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=5000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=6000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=7000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=8000   ln(F/F*) in [  -0.0000,   0.0000]
+c=0.25 H=0.5 eta=0.05 T=16.918 rho=10000 R0=1.05 off=0.1 start=0 control=0 dt=1/1000
+  t<=800    ln(F/F*) in [  -0.6442,   0.5297]  period 1.1585  ln<F>+<ln S>-ln<J> over whole periods -6.723e-09
+  t<=1600   ln(F/F*) in [  -5.1111,   1.9510]  period 1.3201  ln<F>+<ln S>-ln<J> over whole periods -2.503e-07
+  t<=2400   ln(F/F*) in [  -5.2308,   1.9703]  period 1.5566  ln<F>+<ln S>-ln<J> over whole periods -5.468e-07
+  t<=3200   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=4000   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=4800   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=5600   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=6400   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+c=0.25 H=0.5 eta=0.05 T=16.440 rho=10000 R0=1.05 off=0.1 start=0 control=1 dt=1/1000
+  t<=800    ln(F/F*) in [  -0.1026,   0.1000]  period 1.1371  ln<F>+<ln S>-ln<J> over whole periods -1.085e-10
+  t<=1600   ln(F/F*) in [  -0.0028,   0.0028]  period 1.1370  ln<F>+<ln S>-ln<J> over whole periods -7.550e-14
+  t<=2400   ln(F/F*) in [  -0.0001,   0.0001]
+  t<=3200   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=4000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=4800   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=5600   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=6400   ln(F/F*) in [  -0.0000,   0.0000]
+c=0.25 H=0.5 eta=0.05 T=16.918 rho=10000 R0=1.05 off=0.001 start=1 control=0 dt=1/1000
+  t<=800    ln(F/F*) in [-3334.4801,   8.9119]  period 1.8099  ln<F>+<ln S>-ln<J> over whole periods -4.604e-06
+  t<=1600   ln(F/F*) in [  -5.2348,   1.9710]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.485e-07
+  t<=2400   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=3200   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=4000   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=4800   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=5600   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+  t<=6400   ln(F/F*) in [  -5.2309,   1.9703]  period 1.5579  ln<F>+<ln S>-ln<J> over whole periods -5.484e-07
+c=0.25 H=0.5 eta=0.05 T=16.440 rho=10000 R0=1.05 off=0.001 start=1 control=1 dt=1/1000
+  t<=800    ln(F/F*) in [-3250.3243,   8.8833]  period 1.4911  ln<F>+<ln S>-ln<J> over whole periods -4.708e-06
+  t<=1600   ln(F/F*) in [  -0.2851,   0.2597]  period 1.1375  ln<F>+<ln S>-ln<J> over whole periods -7.855e-10
+  t<=2400   ln(F/F*) in [  -0.0075,   0.0075]  period 1.1370  ln<F>+<ln S>-ln<J> over whole periods -5.800e-13
+  t<=3200   ln(F/F*) in [  -0.0002,   0.0002]
+  t<=4000   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=4800   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=5600   ln(F/F*) in [  -0.0000,   0.0000]
+  t<=6400   ln(F/F*) in [  -0.0000,   0.0000]
