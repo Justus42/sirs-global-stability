@@ -1,7 +1,7 @@
 # Eintrag 4: gemeinsamer Aufbau
 
-> **PLAN.** Stand 27.12.2026, Claude Opus 5.6 (KI). Teil 1, Teil 2 und die Wellen aus Teil 3 sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus.
-> **Es fehlen** das Einpendeln bei Gammaform bis 2 (Teil 3) und Teil 4. Davon steht nichts als Ergebnis im Eintrag. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
+> **PLAN.** Stand 27.12.2026, Claude Opus 5.6 (KI). Teil 1, Teil 2, Teil 4 und die Wellen aus Teil 3 sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus.
+> **Es fehlt** das Einpendeln bei Gammaform bis 2 (Teil 3), der Lean-Beweis ist in Prüfung. Davon steht nichts als Ergebnis im Eintrag. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
 
 Justus hat am 27.12.2026 entschieden: Die Schwankung der Schutzdauer (Punkt 1 der Rangliste) und die Vorsicht bei hohen Fallzahlen (Punkt 3) kommen in den Eintrag. Kurz und lang Geschützte gemischt, mit Krankheitstoten (Punkt 2), wird getrennt versucht und kommt vorerst nicht hinein.
 
@@ -66,7 +66,7 @@ Vorläufige Namen. Die sechs vorhandenen Sätze bleiben unverändert.
 | 3 | (nicht im Eintrag) | Satz 1: Gilt Bedingung (b), schwankt die Schutzdauer um mindestens √(π²/8 − 1) ≈ 48,3 % |
 | 3 | `little_variation_gives_waves`, `gamma_waves` | Folgerung 5: unter 48,3 % gibt es einen zulässigen Ansteckungsverlauf mit Dauerwelle |
 | 3 | `gamma_settles_iff` | Folgerung 3: bei Gammaverteilung pendelt sich genau dann alles ein, wenn die Form höchstens 2 ist |
-| 4 | `caution_settles` | Satz 7 |
+| 4 | `caution_always_settles` und vier weitere mit `caution_` | Satz 7, im Eintrag |
 
 - Satz 1 allein sagt Nichtmathematikern nichts. In den Eintrag gehört Folgerung 5, der Satz 1 bleibt in der Bibliothek.
 - **Ein gemeinsames Modell.** Teil 1 rechnet mit den Anteilen y und z, Teil 2 mit einem Schutzverlauf Q und einer Vergangenheit. Teile 3 und 4 sollten das Modell aus Teil 2 benutzen (`IsCourse Q lam J₀ S F`), sonst braucht der Eintrag drei Modelle und Brücken dazwischen. `ordinary_case` verbindet dann alles mit Teil 1. Bitte an die Lean-Verfasser.
@@ -89,7 +89,7 @@ Vorläufige Namen. Die sechs vorhandenen Sätze bleiben unverändert.
 - **Was schwankt:** die Zeit von der Ansteckung bis zur vollen Empfänglichkeit, die ansteckende Zeit eingeschlossen, und nicht die Zeit bis zur Wiederansteckung, die man misst.
 - **Schwankung heißt Unterschied zwischen Menschen,** nicht allmähliches Nachlassen beim Einzelnen. Das ist im Modell nicht enthalten.
 - **Wellen in Teil 3** hängen in ihrem Ansteckungsverlauf von der Größe der Welle ab, sind klein, und ihre Stabilität ist nicht bewiesen.
-- **Vorsicht:** nur ohne Verzögerung und nur, solange der Ansteckungsdruck mit mehr Infizierten nicht sinkt. Außerdem muss die Kurve bei null eine endliche, positive Steigung haben und überall glatt genug sein. Für konstante Raten steht das Entsprechende schon in `verallgemeinerung/saettigung`.
+- **Vorsicht:** nur ohne Verzögerung und nur, solange der Ansteckungsdruck mit mehr Infizierten nicht sinkt. Außerdem muss die Kurve bei null eine endliche, positive Steigung haben. Glatt sein muss sie in der Lean-Fassung nicht. Für konstante Raten steht das Entsprechende schon in `verallgemeinerung/saettigung`.
 - **Gemessene Krankheiten nicht einordnen.** Die gemessenen Kurven sind Mittelwerte und unterscheiden nicht, ob alle halb oder die Hälfte ganz geschützt ist (`BERICHT.md`, „Gemessene Schutzverläufe“).
 
 ## 8. Bild

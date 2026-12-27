@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # DRAFT, not submitted. Title and abstract are not approved, and no session has reviewed this entry.
-# OPEN: the exact limit for gamma distributions (shape at most 2 settles) and caution at high case numbers may follow once they are proved in Lean and reviewed. Nothing here claims them. The full run on GitHub is still missing.
+# OPEN: that every infection settles for gamma distributions of shape at most 2 may follow once the proof in Lean has been reviewed. Nothing here claims it. The full run on GitHub is still missing.
 # Comparator configuration: lean/comparator-waning-sirs.json. The repository contains four further sets of such files, which do not belong to this entry.
 version: "v0.4"
 
@@ -19,9 +19,11 @@ project:
 
     4. Little variation. If the standard deviation of the time of protection is at most 48.34% of its mean, whatever the distribution, then for every R0 close enough to 1 there is some course of infectiousness, constructed to fit, with a wave that never ends. For gamma distributions this holds below 71% (shape above 2). Nothing is said about larger R0.
 
-    What this means: with ordinary protection the timing of infectiousness alone cannot keep waves going forever in these models. The mean time of protection is not enough to tell whether an infection settles. What does not follow: anything about a real disease. We do not say how long settling takes, whether the waves are stable or for which values they occur. Seasons, chance, new variants, deaths from the disease, gradual loss of protection and movement between cities are left out, as are models in which recovery begins only after the latent period (SEIRS).
+    5. Caution at high case numbers. 1 and 2 remain true if people become more careful when there are many cases, or if infection saturates: the rate of infection may grow more slowly than the number of infectious people. This caution acts without delay and is never so strong that more infectious people infect fewer.
 
-    Known before: waves with protection of fixed length since the early 1980s (Hethcote, Stech and van den Driessche 1981; Diekmann and Montijn 1982), the formula used for the wave in 3 from the Volterra lattice, and numerical results on gamma distributions (Gonçalves, Abramson and Gomes 2011). Convergence as in 1 was proved under conditions on the rates (Chen, Yang and Zhang 2014; Enatsu, Nakata and Muroya 2012). Three papers are known to us only through abstracts or reviews. According to its abstract, Huo, Yang and Xiang (2019) prove global stability for R0 > 1 in an SIRS model with infection age and relapse on a scale-free network; this may contain 1, wholly or in part. Peng and Yang (2020) and Muroya, Kuniya and Enatsu (2015) treat related models with delay. We do not claim that our results were unknown.
+    What this means: with ordinary protection neither the timing of infectiousness nor such caution can keep waves going forever in these models. The mean time of protection is not enough to tell whether an infection settles. What does not follow: anything about a real disease. We do not say how long settling takes, whether the waves are stable or for which values they occur. Seasons, chance, new variants, deaths from the disease, gradual loss of protection, caution with a delay and movement between cities are left out, as are models in which recovery begins only after the latent period (SEIRS).
+
+    Known before: waves with protection of fixed length since the early 1980s (Hethcote, Stech and van den Driessche 1981; Diekmann and Montijn 1982), the formula used for the wave in 3 from the Volterra lattice, and numerical results on gamma distributions (Gonçalves, Abramson and Gomes 2011). Convergence as in 1 was proved under conditions on the rates (Chen, Yang and Zhang 2014; Enatsu, Nakata and Muroya 2012, also with saturation). Three papers are known to us only through abstracts or reviews. According to its abstract, Huo, Yang and Xiang (2019) prove global stability for R0 > 1 in an SIRS model with infection age and relapse on a scale-free network; this may contain 1, wholly or in part. Peng and Yang (2020) and Muroya, Kuniya and Enatsu (2015) treat related models with delay and more general laws of infection, and may contain parts of 1, 2 or 5. We do not claim that our results were unknown.
 
     An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. Other sessions of the same AI model reviewed them. No mathematician has checked them, this text, or whether both agree.
   authors:
@@ -192,6 +194,13 @@ sources:
     location: "Transactions of the American Mathematical Society 356(11) (2004), 4655-4685"
     relationship: background
     note: "A related extremal problem. Not read."
+  - title: "Global analysis of an infection age SEI model with a large class of nonlinear incidence rates"
+    authors: ["Sofiane Bentout", "Tarik Mohamed Touaoula"]
+    id: "arXiv:1708.05726"
+    type: paper
+    location: "https://arxiv.org/abs/1708.05726"
+    relationship: background
+    note: "Infection age and saturation of the whole force of infection, with lasting protection. Relevant parts read."
 
 related_formalizations:
   - id: "PALOMAR-2026-12-25-000226"
@@ -200,12 +209,12 @@ related_formalizations:
 
 status:
   scope: >-
-    The thirteen theorems of ChallengeWaningSIRS.lean. The six on ordinary protection need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
-    a death rate that is the same for all in a city, and susceptible newborns. The two theorems on equilibria and the two on convergence need R0 > 1, for networks also irreducibility.
+    The eighteen theorems of ChallengeWaningSIRS.lean. The six on ordinary protection and the five with caution need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
+    a death rate that is the same for all in a city, and susceptible newborns. The theorems on equilibria and on convergence need R0 > 1, for networks also irreducibility. With caution, a function g of the force of infection takes its place; g is zero at 0 with a finite positive slope there, g does not decrease, and g(x)/x does not increase.
     waves_exist, wave_in_numbers and settles_with_ordinary_protection are about one closed population in which the mean infectivity is constant during one unit of time and zero afterwards. little_variation_gives_waves and gamma_waves are about one closed population and an infectivity constructed for the given distribution and R0, for R0 between 1 and a bound that depends on the distribution and may be close to 1.
-    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which other distributions make every infection settle, lifelong protection, gradual loss of protection,
+    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), stability, size and smallest period of the waves, other starts, for which values there are waves of fixed protection, which other distributions make every infection settle, lifelong protection, gradual loss of protection, caution with a delay or so strong that more infectious people infect fewer,
     deaths from the disease, seasons, chance, movement between cities, networks that are not irreducible. The numbers behind the figures in EXPLAINER.md are computed, not proved.
-    The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains thirteen deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
+    The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains eighteen deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -236,6 +245,7 @@ fidelity:
     A latent period is allowed, but the initial phase of protection begins with the infection, so SEIRS models are not covered.
     For protection of fixed length and with an arbitrary distribution, the past is the number of infections per unit of time before time 0. ordinary_case connects this with the model of two phases, for m = 0 and for starts that come from a past; the two-phase model also admits other starts.
     In settles_with_ordinary_protection "the same infectivity" means the same mean infectivity at every time since the infection. Nobody infects others beyond the own protection, so who infects how many changes with the protection. "The same past" means the same number of infections at every earlier time; the susceptible fraction at time 0 differs.
+    In the theorems with caution, the response acts on the whole force of infection in a city at the present moment. In several earlier papers saturation acts on the number of infectious people inside the delay integral, which is a different model. R0 is taken while there are few infections. Solutions are required to have a force of infection that is not negative, since the response is given only there; for g(x) = x the library shows that the model and its solutions are the same as without caution (SIRS.InfectionResponse.noResponse).
     "Variation" is the standard deviation of the time of protection divided by its mean. This time counts from the infection and includes the infectious period. It is a difference between people, not a gradual loss of protection.
     In waves_exist, (r + 1)/n is a period, not necessarily the smallest one.
     In networks, the entries of the next-generation matrix are numbers of infected people only for cities of equal size; otherwise they are rescaled, which does not change R0. R0 is the spectral radius over the complex numbers.
@@ -243,11 +253,12 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all thirteen theorems as they stand in the library, not this entry"
+    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all eighteen theorems as they stand in the library, not this entry"
   notes: >-
     No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions. All reports are in German. This entry itself has not been reviewed yet.
-    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation). For networks two explanations were corrected, for protection of fixed length four.
-    After the proofs, further sessions built them, checked the axioms, ran leanchecker, wrote the theorems out in plain terms and derived them in Lean: pruefungen/pr-371.md (one population), pruefungen/schutzverlauf-sirs-netz-lean.md (networks), pruefungen/pr-393.md (protection of fixed length) and pruefungen/pr-395.md (little variation). They found no error in the statements or the proofs.
+    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks, pruefungen/feste-schutzdauer-lean-aussage for protection of fixed length, pruefungen/schutzschwankung-gamma-lean-aussagen for little variation, pruefungen/schutzverlauf-vorsicht-lean-aussage for caution). For networks two explanations were corrected, for protection of fixed length four.
+    After the proofs, further sessions built them, checked the axioms, ran leanchecker, wrote the theorems out in plain terms and derived them in Lean: pruefungen/pr-371.md (one population), pruefungen/schutzverlauf-sirs-netz-lean.md (networks), pruefungen/pr-393.md (protection of fixed length), pruefungen/pr-395.md (little variation) and pruefungen/schutzverlauf-vorsicht-lean (caution). They found no error in the statements or the proofs.
+    With caution, the session that read the statement also supplied parts of the proof; a third session reviewed all of it.
     The proofs of exactly one equilibrium and the checks that the assumptions can be met came from the sessions that had read the statements, so other sessions reviewed them.
     An earlier written proof of convergence, which differs from the one in Lean, was also read by a model run by Antigravity (Google; Gemini 4 Helium, high, according to Justus Jeserigk): pruefungen/gegenlesen-antigravity-sirs-satz.md. It found gaps, which were closed.
     No model of another family has read the statements or proofs in Lean of this entry.
@@ -320,5 +331,30 @@ alignment:
       module: ChallengeWaningSIRS
       status: proved
       note: "Library: SIRS.ProtectionSpread.gammaWaves."
+    - source: "Caution at high case numbers: exactly one solution for every start"
+      lean: WaningSIRS.caution_exactly_one_course
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionResponse.exactlyOneCourse."
+    - source: "Caution: exactly one equilibrium with infection for R0 > 1"
+      lean: WaningSIRS.caution_exactly_one_level
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionResponse.endemicLevel."
+    - source: "Caution: convergence for R0 > 1, in networks"
+      lean: WaningSIRS.caution_always_settles
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionResponse.settling."
+    - source: "Caution: the equilibrium and convergence for one population"
+      lean: WaningSIRS.caution_one_population
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionResponse.onePopulation."
+    - source: "Examples of caution or saturation"
+      lean: WaningSIRS.caution_examples
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionResponse.exampleResponses."
 
 acknowledgements: "Lean 4, Mathlib and their contributors."

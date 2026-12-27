@@ -32,11 +32,13 @@ One might suspect the timing. If people become infectious only after two weeks, 
 
 Two warnings belong to this. The course of infectivity is constructed to fit and is artificial. And *R₀* may have to be very close to 1: according to a calculation, the proof reaches *R₀* of about 1.31 for a gamma distribution with a variation of 58%, and only about 1.03 at 67%. Larger *R₀* are not covered. A variation above 48% does not mean that the infection settles.
 
-<!-- ENTWURF, NOCH OFFEN: Einpendeln bei Gammaform bis 2 und Vorsicht bei hohen Fallzahlen. Lean-Beweise noch nicht geprüft, siehe AUFBAU.md. Vor dem Einreichen einfügen oder diesen Kommentar entfernen. -->
+**Caution at high case numbers does not change the answer for ordinary protection.** People may avoid contacts when there are many cases, or contacts with several infectious people may count only once. Then the rate of infection grows more slowly than the number of infectious people. Even so every infection with *R₀ > 1* settles, in one population and in networks, also with births and deaths. Two conditions belong to this: the caution follows the present situation without delay, and it is never so strong that more infectious people infect fewer. This, too, is proved in Lean.
+
+<!-- ENTWURF, NOCH OFFEN: Einpendeln bei Gammaform bis 2. Der Lean-Beweis ist noch nicht geprüft, siehe AUFBAU.md. Der volle GitHub-Lauf steht für alle Sätze noch aus. Vor dem Einreichen einfügen oder diesen Kommentar entfernen. -->
 
 ## What it means, and what it does not
 
-- **Within the model:** with ordinary protection, waves that never die out cannot be explained by the timing of infectiousness alone. Something else must be at work, such as seasons, new variants, or a time of protection that varies little between people.
+- **Within the model:** with ordinary protection, waves that never die out cannot be explained by the timing of infectiousness, nor by caution of the kind described above. Something else must be at work, such as seasons, new variants, people who react late or overreact, or a time of protection that varies little between people. The theorems do not say that any of these causes waves in a given case.
 - **The mean time of protection is not enough** to tell whether an infection settles.
 - **The examples with waves are artificial.** The theorems do not say for which values there are waves, whether a wave survives a disturbance, or that other starts lead to one. In our simulations the wave in the figure attracts nearby courses, while two waves with longer protection are unstable. At other values the infection can settle: with protection 2.2 times as long as the infectious period and *R₀ = 3* it did so in a simulation.
 - **For real diseases nothing follows.** The time that people are protected is not known to follow this simple rule, and real protection usually fades gradually instead of ending at one moment.
@@ -64,6 +66,16 @@ In a network every city *i* has its own *cᵢ, dᵢ, mᵢ*, and *λᵢⱼ(a)* is
 | `network_exactly_one_level` | For an irreducible network with *R₀ > 1* there is exactly one equilibrium with infection, and the infection is present in every city |
 | `network_always_settles` | Under the same assumptions every solution tends to this equilibrium in every city, if at the start infection acts on at least one city |
 
+**Caution.** In every city *Fᵢ* is replaced by *gᵢ(Fᵢ)* wherever new infections are counted. Here *gᵢ(0) = 0*, *gᵢ* does not decrease, *gᵢ(x)/x* does not increase, and at 0 it has a finite positive slope *rᵢ*. Examples are *min(x, b)*, *x/(1 + bx)* and *(1 − e^(−bx))/b*. *R₀* is taken while there are few infections: the entries of the matrix are multiplied by *rᵢ*.
+
+| Theorem | What it says |
+|---|---|
+| `caution_exactly_one_course` | Every start has exactly one solution, and nothing in it is negative |
+| `caution_exactly_one_level` | For an irreducible network with *R₀ > 1* there is exactly one equilibrium with infection, and the infection is present in every city |
+| `caution_always_settles` | Under the same assumptions every solution tends to it in every city, if at the start infection acts on at least one city |
+| `caution_one_population` | One population: the equilibrium is the only positive solution of an explicit equation |
+| `caution_examples` | The three examples above and *g(x) = x* satisfy the conditions |
+
 **Protection of other kinds.** The same equations for one closed population, with a general protection: *Q(a)* is the probability of being still protected at time *a* after the infection, *J(t) = S(t)F(t)* the number of new infections, given for *t < 0*:
 
     S(t) = 1 − ∫₀^∞ Q(a) J(t−a) da
@@ -79,9 +91,9 @@ In a network every city *i* has its own *cᵢ, dᵢ, mᵢ*, and *λᵢⱼ(a)* is
 | `little_variation_gives_waves` | Any distribution of the time of protection with finite variance and a variation of at most 0.4834: there is an *R₁ > 1* such that for every *R₀* between 1 and *R₁* some admissible infectivity has a wave that never ends |
 | `gamma_waves` | The same for every gamma distribution of shape *k > 2*, whose variation is *1/√k* |
 
-The library also contains checks of the definitions, which are not part of the comparison: a network with one city is the model for one population, the equilibrium is a constant solution, and the assumptions can be met for all rates and every *R₀ > 1*, also with an arbitrarily long latent period.
+The library also contains checks of the definitions, which are not part of the comparison: a network with one city is the model for one population, without caution the model with caution is the one above, the equilibrium is a constant solution, and the assumptions can be met for all rates and every *R₀ > 1*, also with an arbitrarily long latent period.
 
-The idea of the proof: one measures the distance from the equilibrium by a quantity that contains the present state and a store for the infections that are still to come. Each city loses some of this quantity as long as it is not at rest. What the cities hand to each other cancels if they are weighted in the right way. The steps are written down in German, for [one population](../verallgemeinerung/schutzverlauf-sirs-lean/BEWEIS.md) and for [networks](../verallgemeinerung/schutzverlauf-sirs-netz-lean/BEWEIS.md). The waves for [protection of fixed length](../verallgemeinerung/feste-schutzdauer-lean/BEWEIS.md) come from an explicit formula with elliptic functions, those for [little variation](../verallgemeinerung/schutzschwankung-lean/BEWEIS.md) from the implicit function theorem.
+The idea of the proof: one measures the distance from the equilibrium by a quantity that contains the present state and a store for the infections that are still to come. Each city loses some of this quantity as long as it is not at rest. What the cities hand to each other cancels if they are weighted in the right way. The steps are written down in German, for [one population](../verallgemeinerung/schutzverlauf-sirs-lean/BEWEIS.md) and for [networks](../verallgemeinerung/schutzverlauf-sirs-netz-lean/BEWEIS.md). The waves for [protection of fixed length](../verallgemeinerung/feste-schutzdauer-lean/BEWEIS.md) come from an explicit formula with elliptic functions, those for [little variation](../verallgemeinerung/schutzschwankung-lean/BEWEIS.md) from the implicit function theorem. For [caution](../verallgemeinerung/schutzverlauf-vorsicht-lean/BEWEIS.md) one more inequality is needed, which compares the response with a proportional one.
 
 ## What is not covered
 
@@ -90,6 +102,7 @@ The idea of the proof: one measures the distance from the equilibrium by a quant
 - For protection of fixed length: stability of the waves, their smallest period, other starts, for which values there are waves, births and deaths, networks.
 - Which other distributions of the time of protection make every infection settle, lifelong protection, and gradual loss of protection.
 - Deaths from the disease, different death rates within a city, seasons, chance, and people who move between cities.
+- Caution that comes with a delay, follows the number of deaths, or is so strong that more infectious people infect fewer. Caution together with protection of fixed length or little variation.
 - Infection rates that are not proportional to the susceptible fraction.
 
 ## What others have proved
@@ -105,6 +118,7 @@ We do not claim that these results were unknown. Our search was limited, and som
 - **Waves with protection of fixed length.** Sustained oscillations in this class of models have been known since the early 1980s (Hethcote, Stech and van den Driessche 1981; Diekmann and Montijn 1982). The case of fixed infectious and fixed immune periods was studied numerically by Gonçalves, Abramson and Gomes (2011). Gripenberg (1980) is about periodic solutions of an epidemic model; we have not read this paper and do not know whether it covers a fixed time of protection.
 - **The formula for the wave** is known in another field. It solves the equation for travelling waves of the Volterra lattice (Kac and van Moerbeke 1975), whose elliptic solutions are known (Veselov 1987, as cited by Petrera, Pfadler and Suris; Berntson 2017). A related equation has an explicit elliptic solution by Nakata (2020).
 - **Variation of the time of protection.** Gonçalves, Abramson and Gomes (2011) calculate for gamma distributions and constant infectiousness when small disturbances grow. For the immune period after the infectious one they find waves possible for every shape above 1; our limit, shape 2, is about the whole time from the infection. The proof uses the condition that the mean of *sin(ωζ)*, *ζ* the time of protection, is never negative. It is known in probability theory, also that gamma distributions of shape at most 2 satisfy it (Lin and Hu). Anderson (1993) judges the stability of delay systems by the relative variance of the delay, and Ehm, Gneiting and Richards (2004) solve a related extremal problem; we have not read these two papers and cannot say whether they contain our bound of 48.34%.
+- **Saturation.** Enatsu, Nakata and Muroya (2012) allow practically the same class of saturating functions, for one population with births and deaths, and prove global stability under a condition on the rates. There the function acts on the infectious people inside the delay integral, here on the whole force of infection, so neither result contains the other as it stands. Bentout and Touaoula treat saturation of the whole force of infection with infection age, but with lasting protection.
 
 **Three papers that matter most here are known to us only through abstracts or reviews:**
 
@@ -119,7 +133,7 @@ We cannot say whether these results cover the theorems here or special cases of 
 The main work was done by an AI model.
 
 - **Claude Opus 5.6** (Anthropic), in several sessions of Claude Code: the proofs on paper and in Lean, the literature search, the reviews, the figure and the texts.
-- **Further sessions of Claude Opus 5.6** read the statements before the proofs ([one population](../pruefungen/schutzverlauf-sirs-lean-aussage/BERICHT.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean-aussage/BERICHT.md), [fixed length](../pruefungen/feste-schutzdauer-lean-aussage/BERICHT.md), [little variation](../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md)) and the proofs afterwards ([one population](../pruefungen/pr-371.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean.md), [fixed length](../pruefungen/pr-393.md), [little variation](../pruefungen/pr-395.md)). The proofs that there is exactly one equilibrium came from the sessions that had read the statements, so other sessions reviewed them. All reports are in German. No session has reviewed this entry yet.
+- **Further sessions of Claude Opus 5.6** read the statements before the proofs ([one population](../pruefungen/schutzverlauf-sirs-lean-aussage/BERICHT.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean-aussage/BERICHT.md), [fixed length](../pruefungen/feste-schutzdauer-lean-aussage/BERICHT.md), [little variation](../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md), [caution](../pruefungen/schutzverlauf-vorsicht-lean-aussage/BERICHT.md)) and the proofs afterwards ([one population](../pruefungen/pr-371.md), [networks](../pruefungen/schutzverlauf-sirs-netz-lean.md), [fixed length](../pruefungen/pr-393.md), [little variation](../pruefungen/pr-395.md), [caution](../pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md)). For caution, the session that read the statement supplied parts of the proof. The proofs that there is exactly one equilibrium came from the sessions that had read the statements, so other sessions reviewed them. All reports are in German. No session has reviewed this entry yet.
 - **ChatGPT (Dot)** looked for the three papers that we could not read, and reported their abstracts.
 - **Justus Jeserigk**, a physician and not a mathematician, started the project, decided on goals and decides on publication. No idea for a proof came from him.
 
@@ -149,3 +163,4 @@ No model of another family has read the statements or the proofs in Lean of this
 - G. D. Lin, C.-Y. Hu. *Absolute moments in terms of characteristic functions.* [arXiv:1809.07460](https://arxiv.org/abs/1809.07460). Relevant parts read.
 - R. F. V. Anderson. *The relative variance criterion for stability of delay systems.* [J. Dyn. Diff. Equ. 5(1) (1993), 105–128](https://doi.org/10.1007/BF01063737). Not read.
 - W. Ehm, T. Gneiting, D. Richards. *Convolution roots of radial positive definite functions with compact support.* [Trans. Amer. Math. Soc. 356(11) (2004), 4655–4685](https://doi.org/10.1090/S0002-9947-04-03502-0). Not read.
+- S. Bentout, T. M. Touaoula. *Global analysis of an infection age SEI model with a large class of nonlinear incidence rates.* [arXiv:1708.05726](https://arxiv.org/abs/1708.05726). Relevant parts read.

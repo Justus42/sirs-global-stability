@@ -34,6 +34,10 @@ infected before time `0` exert at time `t`. It only has to be bounded, integrabl
 `i` of a person of city `j`; the courses for different pairs of cities need not be related. Nobody moves. `R0` is the
 spectral radius of the next-generation matrix.
 
+**Caution at high case numbers.** The network model with one change: a susceptible person of city `i` is infected at the rate
+`g i (F i)` instead of `F i`. More infectious people never infect fewer, but the effect per infectious person may become
+smaller. For few infections `g i x` is about `r i * x`, and `R0` is taken there. The protection is given by the two stages.
+
 **Protection of fixed length.** The same model without births and deaths, for one population and for any probability `Q a` of
 being still protected at time `a` after the infection. `J₀ u` is the number of infections per unit of time at the time `u`
 before the start, `S` is the susceptible fraction:
@@ -54,6 +58,9 @@ longer than `a`. This time counts from the infection. Its variation is the stand
   network has to be irreducible.
 * `always_settles`, `network_always_settles`: under the same assumptions every course that starts with infection tends to
   this equilibrium. There is no condition on how long the infection and the protection last.
+* `caution_exactly_one_course`, `caution_exactly_one_level`, `caution_always_settles`: the same three statements for networks in
+  which people become more careful at high case numbers, or infection saturates. `caution_one_population` gives the
+  equilibrium for one population, `caution_examples` four kinds of caution.
 * `waves_exist`, `wave_in_numbers`: for protection of fixed length there are waves that repeat themselves forever.
 * `settles_with_ordinary_protection`: replace the fixed time of protection in such a wave by the two stages with the same
   mean, and the infection settles.
@@ -65,8 +72,10 @@ longer than `a`. This time counts from the infection. Its variation is the stand
 
 **What is not said.** Nothing is said about `R0 ≤ 1`, about the speed of convergence, about waves on the way to the
 equilibrium, about stability as a statement of its own, about models in which recovery begins only after the latent period
-(SEIRS), about which other distributions of the time of protection make every infection settle, gradual loss of immunity or lifelong immunity, about
-the stability of the waves, their smallest period, other pasts, or for which `r` and `R` there are waves, about deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
+(SEIRS), about caution that comes with a delay, follows the number of deaths, or is so strong that more infectious people
+infect fewer, about which other distributions of the time of protection make every infection settle, gradual loss of immunity
+or lifelong immunity, about the stability of the waves, their smallest period, other pasts, or for which `r` and `R` there
+are waves, about deaths caused by the disease, seasons, chance, or people who move. Nothing follows for real diseases.
 
 It is not claimed that these results were unknown. Special cases and related theorems are known, and there are papers of
 which only the abstracts were available. That there are waves with protection of fixed length has long been known, and so has
@@ -251,6 +260,84 @@ structure IsEndemic (N : Net ι) (y z F : ι → ℝ) : Prop where
   F_ne_zero : F ≠ 0
 
 end Net
+
+/-! ## Caution at high case numbers -/
+
+/-- `g` describes how a susceptible person is infected if the force of infection is `x`: at the rate `g x` instead of `x`, because
+people become more careful when there are many cases, or because infection saturates. Its slope at `0` is `r`. Only the values
+at `0 ≤ x` matter. -/
+structure IsResponse (g : ℝ → ℝ) (r : ℝ) : Prop where
+  zero : g 0 = 0
+  /-- More infectious people never infect fewer. -/
+  mono : MonotoneOn g (Ici 0)
+  /-- The effect per infectious person never grows: `g y / y ≤ g x / x` for `0 < x ≤ y`. -/
+  per_person : ∀ x y, 0 < x → x ≤ y → g y * x ≤ g x * y
+  slope_pos : 0 < r
+  slope : HasDerivWithinAt g r (Ici 0) 0
+
+/-- A network in which every city has its own response `g i`, with slope `r i` at `0`. -/
+structure CautiousNet (ι : Type*) where
+  /-- The rates and the courses of infectivity, with the meaning they have without a response. -/
+  net : Net ι
+  /-- The rate at which a susceptible person of city `i` is infected, as a function of the force of infection. -/
+  g : ι → ℝ → ℝ
+  /-- The slopes of the responses at `0`. -/
+  r : ι → ℝ
+
+namespace CautiousNet
+
+variable {ι : Type*}
+
+/-- The assumptions on the data. -/
+structure Valid (N : CautiousNet ι) : Prop where
+  net : N.net.Valid
+  response : ∀ i, IsResponse (N.g i) (N.r i)
+
+/-- The next-generation matrix while there are few infections and nobody is more careful yet. -/
+noncomputable def nextGen (N : CautiousNet ι) : Matrix ι ι ℝ := Matrix.of fun i j => N.r i * N.net.nextGen i j
+
+/-- The basic reproduction number while there are few infections: the spectral radius of `nextGen`. -/
+noncomputable def R0 [Fintype ι] [DecidableEq ι] (N : CautiousNet ι) : ENNReal :=
+  spectralRadius ℂ (N.nextGen.map (algebraMap ℝ ℂ))
+
+variable [Fintype ι]
+
+/-- As `Net.IsCourse`, with `g i (F i)` in the place of `F i` wherever new infections are counted. -/
+structure IsCourse (N : CautiousNet ι) (A : ι → Start) (y z F : ι → ℝ → ℝ) : Prop where
+  y_continuous : ∀ i, ContinuousOn (y i) (Ici 0)
+  z_continuous : ∀ i, ContinuousOn (z i) (Ici 0)
+  F_measurable : ∀ i, Measurable (F i)
+  /-- The responses are given for `0 ≤ F` only. -/
+  F_nonneg : ∀ i t, 0 ≤ t → 0 ≤ F i t
+  /-- `F` is bounded in every bounded period of time. -/
+  F_bounded : ∀ i T, ∃ C, ∀ t ∈ Icc 0 T, F i t ≤ C
+  /-- `(y i)' = (1 - y i - z i) * g i (F i) - (c i + m i) * y i` -/
+  y_eq : ∀ i t, 0 ≤ t →
+    y i t = (A i).y₀ + ∫ s in 0..t, ((1 - y i s - z i s) * N.g i (F i s) - (N.net.c i + N.net.m i) * y i s)
+  /-- `(z i)' = c i * y i - (d i + m i) * z i` -/
+  z_eq : ∀ i t, 0 ≤ t →
+    z i t = (A i).z₀ + ∫ s in 0..t, (N.net.c i * y i s - (N.net.d i + N.net.m i) * z i s)
+  /-- Those infected in city `j` at time `s` contribute `(N.net.link i j).kernel (t - s)` in city `i` at time `t`. -/
+  F_eq : ∀ i t, 0 ≤ t →
+    F i t = (A i).F₀ t + ∑ j, ∫ s in 0..t, (N.net.link i j).kernel (t - s) * ((1 - y j s - z j s) * N.g j (F j s))
+
+/-- A constant state of the network with infection, as in `Net.IsEndemic`. -/
+structure IsEndemic (N : CautiousNet ι) (y z F : ι → ℝ) : Prop where
+  y_nonneg : ∀ i, 0 ≤ y i
+  z_nonneg : ∀ i, 0 ≤ z i
+  sum_le_one : ∀ i, y i + z i ≤ 1
+  F_nonneg : ∀ i, 0 ≤ F i
+  y_eq : ∀ i, (1 - y i - z i) * N.g i (F i) = (N.net.c i + N.net.m i) * y i
+  z_eq : ∀ i, N.net.c i * y i = (N.net.d i + N.net.m i) * z i
+  F_eq : ∀ i, F i = ∑ j, N.net.nextGen i j * ((1 - y j - z j) * N.g j (F j))
+  F_ne_zero : F ≠ 0
+
+end CautiousNet
+
+/-- One population with the response `g`, as a network with a single city. -/
+def Params.cautious (P : Params) (g : ℝ → ℝ) (r : ℝ) : CautiousNet (Fin 1) :=
+  ⟨⟨fun _ => P.c, fun _ => P.d, fun _ => P.m, fun _ _ => P.lam⟩, fun _ => g, fun _ => r⟩
+
 /-! ## Protection of fixed length -/
 
 /-- The admissible pasts for the protection `Q`. Only the values of `J₀` at times `u < 0` matter. -/
@@ -263,7 +350,8 @@ structure IsPast (Q J₀ : ℝ → ℝ) : Prop where
 
 /-- The model with a general protection, for one closed population without births and deaths. `Q a` is the probability of being
 still protected at time `a` after the infection, `lam a` is the mean infectivity, and `J₀ u` is the number of infections per
-unit of time at the time `u < 0`. `S` and `F` are the susceptible fraction and the force of infection from time `0` on, after the past `J₀`. -/
+unit of time at the time `u < 0`. `S` and `F` are the susceptible fraction and the force of infection from time `0` on, after
+the past `J₀`. -/
 structure IsCourseAfter (Q lam J₀ S F : ℝ → ℝ) : Prop where
   S_continuous : ContinuousOn S (Ici 0)
   F_measurable : Measurable F
@@ -419,6 +507,58 @@ theorem network_always_settles (n : ℕ) (N : Net (Fin n)) (valid : N.Valid) (ir
     (start : ∀ i, (A i).Valid) (infected : ∃ i, (A i).Infected) (y z F : Fin n → ℝ → ℝ) (course : N.IsCourse A y z F)
     (i : Fin n) :
     Tendsto (y i) atTop (𝓝 (y₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) ∧ Tendsto (F i) atTop (𝓝 (F₁ i)) := by
+  sorry
+
+/-! ## The statements for caution at high case numbers -/
+
+/-- **Every start has exactly one course**, also with caution, and in it nothing is negative. The network need not be
+irreducible, and `R0` may have any value. -/
+theorem caution_exactly_one_course (n : ℕ) (N : CautiousNet (Fin n)) (valid : N.Valid) (A : Fin n → Start)
+    (start : ∀ i, (A i).Valid) :
+    ∃ y z F : Fin n → ℝ → ℝ, N.IsCourse A y z F ∧
+      (∀ i t, 0 ≤ t → 0 ≤ y i t ∧ 0 ≤ z i t ∧ 0 ≤ 1 - y i t - z i t ∧ 0 ≤ F i t) ∧
+      ∀ y' z' F' : Fin n → ℝ → ℝ, N.IsCourse A y' z' F' →
+        ∀ i, EqOn (y' i) (y i) (Ici 0) ∧ EqOn (z' i) (z i) (Ici 0) ∧ EqOn (F' i) (F i) (Ici 0) := by
+  sorry
+
+/-- **Exactly one equilibrium with infection**, also with caution, for an irreducible network with `1 < R0`. The infection, the
+immune and the susceptible are present there in every city. -/
+theorem caution_exactly_one_level (n : ℕ) (N : CautiousNet (Fin n)) (valid : N.Valid)
+    (irreducible : N.net.nextGen.IsIrreducible) (above : 1 < N.R0) :
+    ∃ y z F : Fin n → ℝ, N.IsEndemic y z F ∧ (∀ i, 0 < y i ∧ 0 < z i ∧ 0 < 1 - y i - z i ∧ 0 < F i) ∧
+      ∀ y' z' F' : Fin n → ℝ, N.IsEndemic y' z' F' → y' = y ∧ z' = z ∧ F' = F := by
+  sorry
+
+/-- **The infection still settles, in every city, if people become more careful at high case numbers**, whatever the courses of
+infectivity and the responses. Let the network be irreducible and `1 < R0`. Every course whose start contains infection that
+reaches at least one city tends to the equilibrium with infection. By `caution_exactly_one_level` there is exactly one.
+
+The response follows the present force of infection without delay, and it never makes more infectious people infect fewer.
+Nothing is said about other kinds of caution. The protection is that of the ordinary SIRS model. -/
+theorem caution_always_settles (n : ℕ) (N : CautiousNet (Fin n)) (valid : N.Valid)
+    (irreducible : N.net.nextGen.IsIrreducible) (above : 1 < N.R0) (y₁ z₁ F₁ : Fin n → ℝ) (level : N.IsEndemic y₁ z₁ F₁)
+    (A : Fin n → Start) (start : ∀ i, (A i).Valid) (infected : ∃ i, (A i).Infected) (y z F : Fin n → ℝ → ℝ)
+    (course : N.IsCourse A y z F) (i : Fin n) :
+    Tendsto (y i) atTop (𝓝 (y₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) ∧ Tendsto (F i) atTop (𝓝 (F₁ i)) := by
+  sorry
+
+/-- **One population.** `P.R0` is the basic reproduction number without the response, `r * P.R0` the one while there are few
+infections. If the latter is above `1`, the equation `F₁ = P.R0 * g F₁ / (1 + P.duration * g F₁)` has exactly one positive
+solution. In every course that starts with infection the force of infection tends to `F₁`, and the susceptible fraction to
+`1 / (1 + P.duration * g F₁)`. -/
+theorem caution_one_population (P : Params) (valid : P.Valid) (g : ℝ → ℝ) (r : ℝ) (response : IsResponse g r)
+    (above : 1 < r * P.R0) :
+    ∃ F₁ > 0, F₁ = P.R0 * g F₁ / (1 + P.duration * g F₁) ∧
+      (∀ F' > 0, F' = P.R0 * g F' / (1 + P.duration * g F') → F' = F₁) ∧
+      ∀ A : Start, A.Valid → A.Infected → ∀ y z F : ℝ → ℝ,
+        (P.cautious g r).IsCourse (fun _ => A) (fun _ => y) (fun _ => z) (fun _ => F) →
+          Tendsto F atTop (𝓝 F₁) ∧ Tendsto (fun t => 1 - y t - z t) atTop (𝓝 (1 / (1 + P.duration * g F₁))) := by
+  sorry
+
+/-- **Examples of responses**, all with slope `1`: no caution, a highest possible rate `b`, and two kinds of gradual saturation. -/
+theorem caution_examples :
+    IsResponse (fun x => x) 1 ∧ ∀ b > 0, IsResponse (fun x => min x b) 1 ∧ IsResponse (fun x => x / (1 + b * x)) 1 ∧
+      IsResponse (fun x => (1 - Real.exp (-b * x)) / b) 1 := by
   sorry
 
 /-! ## The statements for protection of fixed length -/
