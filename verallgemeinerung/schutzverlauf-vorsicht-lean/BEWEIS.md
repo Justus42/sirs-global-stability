@@ -1,6 +1,6 @@
 # Beweis: Einpendeln auch bei Vorsicht oder Sättigung, im Netz
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionResponse/` (Zuordnung am Ende). Status **behauptet**: Beweis und Text hat noch keine andere Sitzung geprüft. Aussage: `AUSSAGE.md`. Grundlage ist der Netzbeweis ohne Reaktion, `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Hier steht nur, was anders ist. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionResponse/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft und nichts zu ändern gefunden (`../../pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md`). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Aussage: `AUSSAGE.md`. Grundlage ist der Netzbeweis ohne Reaktion, `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Hier steht nur, was anders ist. Neuheit wird nicht behauptet.
 
 **Bezeichnungen.** S_i = 1 − y_i − z_i, J_i = S_i·g_i(F_i), K = `nextGen` ohne Reaktion, k_ij der Kern, T_i die mittlere Schutzdauer. Ein Stern bezeichnet das Gleichgewicht, ρ_i = S_i*, q_i = J_i* = ρ_i g_i(F_i*), **σ_i = q_i/F_i***. σ_i ist nicht die Steigung r_i.
 
@@ -51,7 +51,7 @@ Ein Gleichgewicht ist dasselbe wie eine Lösung von F_i = Φ_i(F) = Σ_j K_ijφ_
 | 6 | `Main.lean` | `endemic_unique`, `exists_small`, `endemicLevel` |
 | Kontrollen | `Controls.lean` | `exampleResponses`, `noResponse`, `onePopulation` |
 
-**Von der lesenden Sitzung übernommen** (aus `pruefungen/schutzverlauf-vorsicht-lean-aussage/code/`): die ersten sechs Sätze in `Response.lean`, in `Main.lean` der Teil von `T` bis `endemic_unique`, und die drei Kontrollen. Diese und den Schluss in Abschnitt 5 muss eine dritte Sitzung prüfen.
+**Von der lesenden Sitzung übernommen** (aus `pruefungen/schutzverlauf-vorsicht-lean-aussage/code/`): die ersten sechs Sätze in `Response.lean`, in `Main.lean` der Teil von `T` bis `endemic_unique`, und die drei Kontrollen. Diese und den Schluss in Abschnitt 5 hat die dritte Sitzung geprüft.
 
 `Existence.lean`, `Spread.lean`, `Core.lean` und der Satz `Regular.state` sind Abwandlungen der gleichnamigen Teile in `lean/SIRS/InfectionNetwork/`. Ein Vergleich mit `diff` zeigt die Änderungen.
 
