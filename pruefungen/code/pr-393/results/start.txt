@@ -1,0 +1,6 @@
+m 0.5760304464273516271169908 r 2.313863581353522413357791 R0 3.371108844090173413739421 protection over before time 1: 0.2145040209096475857155939
+peak of S t0=0 ['0.4058467', '0.4058467', '0.5676289', '0.8957573', '0.8957573'] = S fixed (formula, integral), S two stages, F(0) (formula, integral)
+S at 40 %, rising t0=-0.16371 ['0.4', '0.4', '0.5746701', '0.815614', '0.815614'] = S fixed (formula, integral), S two stages, F(0) (formula, integral)
+S at 40 %, falling t0=0.16371 ['0.4', '0.4', '0.5519971', '0.9918542', '0.9918542'] = S fixed (formula, integral), S two stages, F(0) (formula, integral)
+lowest S t0=1.6569 ['0.2098265', '0.2098265', '0.4225642', '1.106122', '1.106122'] = S fixed (formula, integral), S two stages, F(0) (formula, integral)
+over all starting times: two stages 0.41083 .. 0.57432
