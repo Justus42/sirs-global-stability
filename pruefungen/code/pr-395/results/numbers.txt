@@ -1,0 +1,7 @@
+bound 0.48342584760867909901
+sharp: mass 1.0 variation 0.48342584760867909901
+sharp: smallest sine mean for w = 0.25 .. 60: 7.5675e-8
+gamma 2.2 variation 0.6742 w 12.706 sine mean -0.000521351 = -0.000521351 largest wave bound 1.02893 period/mean 0.22477
+gamma 3.0 variation 0.57735 w 2.8239 sine mean -0.0194344 = -0.0194344 largest wave bound 1.30924 period/mean 0.74166
+gamma 5.0 variation 0.44721 w 1.1708 sine mean -0.106743 = -0.106743 largest wave bound 2.13434 period/mean 1.0733
+fixed time 1, w = 3 pi/2: bound 5.7123889803846898577 period 1.3333333333333333333

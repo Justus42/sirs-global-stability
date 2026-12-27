@@ -1,0 +1,5 @@
+'_private.Check.0.little_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Check.0.gamma_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Check.0.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Check.0.no_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Check.0.fixed_example' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+gam15 violations: 80 of 2500  runs without valid S: 16
+  smallest value where S varies by more than 1 percent:
+   -1.3519 period=3.17 T=20 S 0.94..0.95  I=1 D gamma1.5 mean19 (must fail)
+   -0.0510 period=6.14 T=20 S 0.91..0.93  I=1 D gamma1.5 mean19 (must fail)
+   +0.1160 period=40.9 T=20 S 0.00013..0.11  I=1 D gamma1.5 mean19 (must fail)
+   violation -2.6618 period=4.02 T=20 S 0.99346..0.994653  I=1 D gamma1.5 mean19 (must fail)
+   violation -2.5935 period=3.55 T=20 S 0.993439..0.994504  I=1 D gamma1.5 mean19 (must fail)
+   violation -2.5623 period=3.48 T=20 S 0.993339..0.99439  I=1 D gamma1.5 mean19 (must fail)
+sirs violations: 0 of 2500  runs without valid S: 5
+  smallest value where S varies by more than 1 percent:
+   +0.1304 period=264 T=186 S 2.4e-05..0.098  sirs d=0.00539
+   +0.1315 period=55.5 T=171 S 4.4e-05..0.016  sirs d=0.00589
+   +0.1352 period=747 T=229 S 3.2e-05..0.22  sirs d=0.00438
+mix violations: 0 of 2500  runs without valid S: 11
+  smallest value where S varies by more than 1 percent:
+   +0.0037 period=264 T=81.7 S 4.5e-05..0.018  mix mu=0 q=0.00 w=[0.193 0.807] g=[2.396e-03 3.802e+01]
+   +0.0526 period=234 T=95.5 S 4.7e-05..0.043  mix mu=0 q=0.00 w=[0.704 0.212 0.084] g=[1.000e+06 2.517e-03 8.189e-03]
+   +0.0741 period=249 T=722 S 1.1e-05..0.0043  mix mu=0 q=0.00 w=[0.346 0.654] g=[0.005 0.001]
+death violations: 0 of 2500  runs without valid S: 15
+  smallest value where S varies by more than 1 percent:
+   +0.0609 period=227 T=63.1 S 9.1e-05..0.018  death mu=0.0018 q=0.11 w=[1.] g=[21.761]
+   +0.0666 period=211 T=57.3 S 4.3e-05..0.029  death mu=0.00146 q=0.08 w=[0.36 0.64] g=[1.000e+06 4.862e+01]
+   +0.0782 period=189 T=46.6 S 7.7e-05..0.048  death mu=0.00317 q=0.14 w=[1.] g=[47.887]

@@ -1,0 +1,9 @@
+R0 = 1.25   Lambda=1.2: [0.99, 1.01]  Lambda=1.5: [0.99, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: [0.99, 1.01]  Lambda=4: [0.99, 1.01]  Lambda=5: [0.99, 1.01]  Lambda=8: [0.99, 1.01]  Lambda=20: [0.99, 1.01]
+R0 = 1.5    Lambda=1.2: [0.99, 1.01]  Lambda=1.5: [0.99, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: [0.99, 1.01]  Lambda=4: [0.99, 1.01]  Lambda=5: [0.99, 1.01]  Lambda=8: [0.99, 1.01]  Lambda=20: [0.99, 1.01]
+R0 = 2      Lambda=1.2: [0.99, 1.01]  Lambda=1.5: [0.99, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: [0.99, 1.01]  Lambda=4: [0.99, 1.01]  Lambda=5: [0.99, 1.01]  Lambda=8: [0.99, 1.01]  Lambda=20: --          
+R0 = 2.5    Lambda=1.2: [0.98, 1.01]  Lambda=1.5: [0.99, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: [0.99, 1.01]  Lambda=4: [0.99, 1.01]  Lambda=5: [1.00, 1.00]  Lambda=8: --            Lambda=20: --          
+R0 = 3      Lambda=1.2: [0.98, 1.02]  Lambda=1.5: [0.99, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: [0.99, 1.01]  Lambda=4: [1.00, 1.00]  Lambda=5: --            Lambda=8: --            Lambda=20: --          
+R0 = 4      Lambda=1.2: [0.98, 1.02]  Lambda=1.5: [0.98, 1.01]  Lambda=2: [0.99, 1.01]  Lambda=3: --            Lambda=4: --            Lambda=5: --            Lambda=8: --            Lambda=20: --          
+R0 = 5      Lambda=1.2: --            Lambda=1.5: --            Lambda=2: --            Lambda=3: --            Lambda=4: --            Lambda=5: --            Lambda=8: --            Lambda=20: --          
+R0 = 6      Lambda=1.2: --            Lambda=1.5: --            Lambda=2: --            Lambda=3: --            Lambda=4: --            Lambda=5: --            Lambda=8: --            Lambda=20: --          
+R0 = 11     Lambda=1.2: --            Lambda=1.5: --            Lambda=2: --            Lambda=3: --            Lambda=4: --            Lambda=5: --            Lambda=8: --            Lambda=20: --          
