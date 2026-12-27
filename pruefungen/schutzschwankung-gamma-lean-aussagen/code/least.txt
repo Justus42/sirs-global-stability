@@ -1,0 +1,7 @@
+pi^2/8 = 1.2337005501361697  least variation 0.483425847608679
+grid x to 4 (801), w to 40 (400): least E x^2 = 1.230219, largest x used 2.305 (pi^2/4 = 2.467)
+grid x to 4 (1601), w to 80 (1200): least E x^2 = 1.232735, largest x used 2.390 (pi^2/4 = 2.467)
+grid x to 10 (2001), w to 60 (1200): least E x^2 = 1.232070, largest x used 2.355 (pi^2/4 = 2.467)
+control, condition loosened by 0.05: 1.178902
+extremal density: mass 1.000000, mean*pi^2/4 1.000000, E z^2*pi^2/2 1.000000
+  formula for s(w), largest error: 4.440892098500626e-15
