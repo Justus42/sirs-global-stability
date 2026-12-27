@@ -31,7 +31,8 @@ start for one population in every city.
 
 * `ExactlyOneCourse`: every start has exactly one course, and in it no fraction is negative.
 * `EndemicLevel`: for `1 < R0` there is exactly one equilibrium with infection, and it has infection in every city.
-* `Settling`: for `1 < R0` every course with infection at the start in at least one city tends to it in every city.
+* `Settling`: for `1 < R0` every course whose start contains infection that reaches at least one city tends to it in
+  every city.
 * `OnePopulation`: a single city is the model of `SIRS/InfectionAge/Statement.lean`.
 * `ConstantCourse`: the equilibrium is a constant course, if the past was at the equilibrium as well.
 * `ExampleTheorem`: the assumptions can be satisfied for every next-generation matrix, also with latency.
@@ -73,8 +74,9 @@ def link (N : Net ι) (i j : ι) : InfectionAge.Params := ⟨N.c j, N.d j, N.m j
 `lam i j` is measurable, not negative and at most `C * stillProtected`. -/
 def Valid (N : Net ι) : Prop := ∀ i j, (N.link i j).Valid
 
-/-- The next-generation matrix: the number of people in city `i` that one person of city `j` infects if everybody else
-is susceptible, the integral of `exp (-m j * a) * lam i j a`. -/
+/-- The next-generation matrix, the integral of `exp (-m j * a) * lam i j a`. In cities of equal size this is the number
+of people in city `i` that one person of city `j` infects if everybody else is susceptible. Otherwise it is that number
+times the size of `j` divided by the size of `i`, which does not change `R0`. -/
 noncomputable def nextGen (N : Net ι) : Matrix ι ι ℝ := Matrix.of fun i j => (N.link i j).R0
 
 /-- The basic reproduction number: the spectral radius of the next-generation matrix. It is taken over `ℂ`, so that all
@@ -134,8 +136,9 @@ def EndemicLevel : Prop :=
       ∀ y' z' F' : Fin n → ℝ, IsEndemic N y' z' F' → y' = y ∧ z' = z ∧ F' = F
 
 /-- **The infection always settles.** Let the network be irreducible and `1 < R0`. Whatever the courses of infectivity,
-every course whose start contains infection in at least one city tends to the equilibrium with infection in every city.
-By `EndemicLevel` there is exactly one `y₁`, `z₁`, `F₁`. -/
+every course whose start contains infection that reaches at least one city tends to the equilibrium with infection in
+every city. By `EndemicLevel` there is exactly one `y₁`, `z₁`, `F₁`. Infection at the start is a property of the forces of
+infection `F₀`: only if they are zero at almost every time in all cities, nobody is ever infected. -/
 def Settling : Prop :=
   ∀ (n : ℕ) (N : Net (Fin n)), N.Valid → N.nextGen.IsIrreducible → 1 < N.R0 →
     ∀ y₁ z₁ F₁ : Fin n → ℝ, IsEndemic N y₁ z₁ F₁ →
