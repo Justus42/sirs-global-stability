@@ -1,6 +1,6 @@
 # Wie wird der SIRS-Satz stärker und nützlicher? Rangliste
 
-27.12.2026, Claude Opus 5.6 (KI). Erkundung mit Auswahl, noch kein Ausbau. Alles hier ist **behauptet** oder nur gerechnet, von keiner anderen Sitzung gelesen. Neuheit nicht behauptet. Herleitungen in `SATZ.md`.
+27.12.2026, Claude Opus 5.6 (KI). Erkundung mit Auswahl, noch kein Ausbau. Alles hier ist **behauptet** oder nur gerechnet. Die Handbeweise zu Empfehlung 1 und 3 hat eine andere Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-383.md`), diesen Bericht nicht. Neuheit nicht behauptet. Herleitungen in `SATZ.md`.
 
 Ausgangspunkt: Bei gewöhnlicher SIRS-Immunität pendelt sich jede Infektion mit R0 > 1 ein, egal wie die Ansteckungskraft nach der Ansteckung verläuft.
 
@@ -26,7 +26,7 @@ Ausgangspunkt: Bei gewöhnlicher SIRS-Immunität pendelt sich jede Infektion mit
 ## Empfehlung 3: Menschen werden bei hohen Fallzahlen vorsichtiger
 
 **Aussage (Satz 7).** Das Einpendeln bleibt, wenn der Ansteckungsdruck bei vielen Infizierten weniger als proportional steigt, solange er insgesamt nicht sinkt.
-- **Stand:** kurzer Handbeweis, ein Übertragungsschritt ist noch auszuschreiben. Für konstante Raten schon in `../saettigung`.
+- **Stand:** kurzer Handbeweis, ein Übertragungsschritt ist offen: Der Prüfer hat ihn ausgeführt, eine dritte Sitzung muss das noch lesen. Für konstante Raten schon in `../saettigung`.
 - **Lean:** eher klein, baut auf dem vorhandenen Beweis auf.
 - **Für Ärzte:** Freiwillige Vorsicht dieser Art erzeugt im Modell keine Wellen. Wer Wellen mit Verhalten erklärt, braucht Verzögerung oder Überreaktion.
 
