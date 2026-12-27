@@ -1,6 +1,6 @@
 # Aussage: Hält der Schutz bei allen gleich lang, gibt es Dauerwellen
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/FixedProtection/Statement.lean`. Alle fünf Aussagen sind in Lean bewiesen (`Main.lean`, `Compare.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Den Beweis hat noch keine andere Sitzung geprüft, deshalb Status **behauptet**. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen (PR 385). Ihre vier Hinweise zu den Erklärungstexten sind hier und in den Kommentaren der Lean-Datei eingearbeitet, der Lean-Code der Aussage ist unverändert. Beweis: `BEWEIS.md`.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/FixedProtection/Statement.lean`. Alle fünf Aussagen sind in Lean bewiesen (`Main.lean`, `Compare.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Den Beweis hat noch keine andere Sitzung geprüft, deshalb Status **behauptet**. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen (PR 385). Ihre vier Hinweise zu den Erklärungstexten sind hier und in den Kommentaren der Lean-Datei eingearbeitet, der Lean-Code der gelesenen Aussage ist bis auf eine Zeile unverändert: `past_fits` in `IsWave` kam nach dem Lesen dazu. Beweis: `BEWEIS.md`.
 
 **Neuheit wird nicht behauptet** (Belege und Lesestand in `../../literatur/2026-12-27_feste-schutzdauer-wellen.md`):
 
@@ -26,7 +26,7 @@ Die Vergangenheit ist zulässig, wenn sie messbar, nicht negativ und beschränkt
 
 ## Aussagen
 
-> **`WavesExist`.** Zu jeder ganzen Zahl n ≥ 1 und jedem q gibt es ein r > 2n − 1, ein R0 > 1 und eine zulässige Vergangenheit, nach der sich dieselbe Welle für immer wiederholt, mit der Periode (r + 1)/n. Ob das die kleinste Periode ist, sagt der Satz nicht. Der höchste Wert von S und der von F ist mindestens q-mal so groß wie der niedrigste. S und F bleiben immer positiv und haben keinen Grenzwert, laufen also in kein Gleichgewicht.
+> **`WavesExist`.** Zu jeder ganzen Zahl n ≥ 1 und jedem q gibt es ein r > 2n − 1, ein R0 > 1 und eine zulässige Vergangenheit, nach der sich dieselbe Welle für immer wiederholt, mit der Periode (r + 1)/n. Ob das die kleinste Periode ist, sagt der Satz nicht. Auch die Ansteckungen in der Vergangenheit, in der letzten Zeit r vor dem Start, sind die derselben Welle (`past_fits`). Der höchste Wert von S und der von F ist mindestens q-mal so groß wie der niedrigste. S und F bleiben immer positiv und haben keinen Grenzwert, laufen also in kein Gleichgewicht.
 
 > **`WaveInNumbers`.** Eine solche Welle gibt es mit r zwischen 2,2 und 2,4, R0 zwischen 3,2 und 3,6 und mindestens 1,5-fachem Unterschied.
 

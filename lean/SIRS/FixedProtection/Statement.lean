@@ -97,6 +97,9 @@ structure IsWave (r R p q : ℝ) (J₀ S F : ℝ → ℝ) : Prop where
   period_pos : 0 < p
   S_periodic : ∀ t, 0 ≤ t → S (t + p) = S t
   F_periodic : ∀ t, 0 ≤ t → F (t + p) = F t
+  /-- The past belongs to the same wave: moved by whole periods to times from `0` on, the infections in it are those of the
+  course. Before `-r` there are none, see `past_eq_zero`. -/
+  past_fits : ∀ u ∈ Ioo (-r) 0, ∀ k : ℕ, 0 ≤ u + k * p → J₀ u = S (u + k * p) * F (u + k * p)
   S_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * S t₂ ≤ S t₁
   F_swing : ∃ t₁ ≥ 0, ∃ t₂ ≥ 0, q * F t₂ ≤ F t₁
   /-- The course does not settle, neither at an equilibrium nor anywhere else. -/

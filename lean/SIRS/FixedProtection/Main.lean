@@ -123,6 +123,12 @@ theorem WaveEq.isWave (H : WaveEq U p) {n : ℕ} (hn : 1 ≤ n) {q t₁ t₂ : �
     period_pos := hp
     S_periodic := fun t _ => by simp only [H.periodic]
     F_periodic := fun t _ => by simp only [show t + p - 1 = t - 1 + p by ring, H.periodic]
+    past_fits := fun u hu k _ => by
+      have h1 : U (u + k * p) = U u := Function.Periodic.nat_mul H.periodic k u
+      have h2 : U (u + k * p - 1) = U (u - 1) := by
+        rw [show u + k * p - 1 = u - 1 + k * p by ring]
+        exact Function.Periodic.nat_mul H.periodic k (u - 1)
+      rw [hJ u hu.1 hu.2, h1, h2, hJF]
     S_swing := ⟨t₁, h₁, t₂, h₂, by rw [← mul_div_assoc]; gcongr⟩
     F_swing := ⟨t₁ + 1, ht0 h₁, t₂ + 1, ht0 h₂, by simpa using hq⟩
     S_no_limit := no_limit hp (fun t _ => by simp only [H.periodic]) h₁ h₂ fun h => hne ((div_left_inj₀ hR0.ne').1 h)
