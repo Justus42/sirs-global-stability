@@ -1,0 +1,26 @@
+unchanged: Elliptic ok; Profile ok; Root ok; Numbers ok; WaveFacts ok; Statement ok; Main ok; Compare ok;
+unchanged: audit exit 0
+gap: Root ok; Numbers ok; WaveFacts ok; Statement ok; Main ok; Compare ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.FixedProtection.wavesExist depends on sorryAx
+FORBIDDEN AXIOM: SIRS.FixedProtection.exists_large_swing depends on sorryAx
+FORBIDDEN AXIOM: SIRS.FixedProtection.exists_gap_eq_zero depends on sorryAx
+axiom: Root ok; Numbers ok; WaveFacts ok; Statement ok; Main ok; Compare ok;
+axiom: audit exit 1
+FORBIDDEN AXIOM: SIRS.FixedProtection.wavesExist depends on SIRS.FixedProtection.exists_gap_eq_zero
+FORBIDDEN AXIOM: SIRS.FixedProtection.exists_large_swing depends on SIRS.FixedProtection.exists_gap_eq_zero
+FORBIDDEN AXIOM: SIRS.FixedProtection.exists_gap_eq_zero depends on SIRS.FixedProtection.exists_gap_eq_zero
+past-fits-before-minus-r: Statement ok; Main FAILS: Main.lean:131:15: error: Invalid projection: Projection operates on types of the form `C ...` where C is a con; Compare ok;
+past-fits-half-period: Statement ok; Main FAILS: Main.lean:131:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern; Compare ok;
+n-zero-allowed: Statement ok; Main FAILS: Main.lean:140:13: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal; Compare ok;
+other-period: Statement ok; Main FAILS: Main.lean:152:74: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern; Compare ok;
+R0-smaller: Statement ok; Main FAILS: Main.lean:170:68: error: Application type mismatch: The argument; Compare ok;
+other-susceptible-limit: Statement ok; Main ok; Compare FAILS: Compare.lean:411:9: error: Application type mismatch: The argument;
+comparison-with-fixed-time: Statement ok; Main ok; Compare FAILS: Compare.lean:406:53: error: Application type mismatch: The argument;
+comparison-with-other-mean: Statement ok; Main ok; Compare FAILS: Compare.lean:282:26: error: 'change' tactic failed, pattern;
+protection-one-longer: Statement ok; Main FAILS: Main.lean:92:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern; Compare FAILS: Compare.lean:320:4: error: Type mismatch: The rewritten hypothesis;
+infectious-two-units: Statement ok; Main FAILS: Main.lean:118:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern; Compare FAILS: Compare.lean:303:57: error: linarith failed to find a contradiction;
+past-missing-in-S: Statement ok; Main FAILS: Main.lean:115:29: error: linarith failed to find a contradiction; Compare FAILS: Compare.lean:244:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern;
+unbounded-infectivity: Statement ok; Main ok; Compare FAILS: Compare.lean:24:17: error(lean.unknownIdentifier): Unknown identifier `C₂`;
+ordinary-case-with-deaths: Statement ok; Main ok; Compare FAILS: Compare.lean:173:39: error: Application type mismatch: The argument;
+start-without-second-stage: Statement ok; Main ok; Compare FAILS: Compare.lean:189:111: error: unsolved goals;
