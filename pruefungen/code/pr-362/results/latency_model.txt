@@ -1,0 +1,17 @@
+1. model (5.1), eta = 0
+   gamma delta  R0   tau  start             delta_hat  S at end  1/R0    gap to s = 1 - Pmu*j
+      20     1   5   0.1  F(0)=0               0.266    0.2000  0.2000  3.8e-04
+      20     1   5   0.1  F(0)=0, S(0)=0       0.266    0.2000  0.2000  4.1e-04
+      20     2   3   0.3  F(0)=0               0.538    0.3333  0.3333  1.4e-03
+      20     2   3   0.3  F(0)=0, S(0)=0       0.538    0.3333  0.3333  1.3e-03
+      50     5   8  0.05  F(0)=0               0.146    0.1250  0.1250  1.2e-03
+      50     5   8  0.05  F(0)=0, S(0)=0       0.146    0.1250  0.1250  1.2e-03
+       5     1   4   1.0  F(0)=0               0.429    0.2500  0.2500  1.2e-03
+       5     1   4   1.0  F(0)=0, S(0)=0       0.429    0.2500  0.2500  1.2e-03
+2. SEIRS 3, 1, 1/10: smallest value of the inverse transform of 1/(y^2+e1 y+e2+e3/mu), scaled
+   threshold mu = 0.3738
+   mu = 0.02: negative somewhere
+   mu = 0.3: negative somewhere
+   mu = 0.37: negative somewhere
+   mu = 0.38: never negative
+   mu = 0.5: never negative

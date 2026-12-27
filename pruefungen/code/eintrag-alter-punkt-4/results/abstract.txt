@@ -1,0 +1,5 @@
+Titel: same as approved, new paragraphs: 0
+Abstract, englisch (dieser Wortlaut wird eingereicht): same as approved, new paragraphs: 1
+Abstract, deutsche Übersetzung: same as approved, new paragraphs: 1
+force of infection 13.00 per year without age: R0 = 8.00
+force of infection 13.63 per year without age: R0 = 8.34
