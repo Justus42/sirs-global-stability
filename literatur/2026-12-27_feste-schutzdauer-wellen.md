@@ -108,7 +108,7 @@ sich leicht anpassen lasse; ausgeführt ist die Anpassung dort nicht. Eine Forme
 
 **Vergleich mit unseren Wellen [E].** Für m → 0 mit 2φ/sin 2φ = 2 verschwindet der Ausschlag unserer Welle. Die
 Werte liegen dann bis auf rund 10⁻²⁵ auf Verzweigungspunkten von Diekmann und Montijn. Zu jedem n trifft unsere
-Familie dabei nur einen Punkt, immer mit R0 = r + 1. Bei Diekmann und Montijn gibt es ihn zu jedem r > 1:
+Familie dabei nur einen Punkt, immer mit R0 = r + 1. Bei Diekmann und Montijn gibt es solche Punkte zu jedem r > 1:
 
 | n | r | R0 |
 |---|---|---|
