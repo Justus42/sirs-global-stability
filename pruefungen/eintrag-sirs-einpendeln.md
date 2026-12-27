@@ -162,3 +162,63 @@ So steht es auch in `CHECKLISTE.md`: der volle Lauf auf GitHub samt Comparator, 
 2. **Unter 71 %, EXPLAINER und Kurzfassung:** „with other courses of infectivity“ und „Bei anderen Verläufen“ lesen sich, als pendle es sich dann immer ein. Das geht auf meinen Vorschlag in Befund 5 zurück und war dort ungenau: In `results/calc.txt` gibt es bei Form 30 und einem einfachen, nicht eigens gebauten Verlauf anhaltende Schwingungen. Besser: „with **some** other courses of infectivity“ und „Bei **manchen** anderen Verläufen“.
 
 Offen bleibt, was in Abschnitt 6 steht.
+
+## 9. Nachlese zur festen Verzögerung und zu den neuen Literaturangaben, Stand `9f0454e`
+
+27.12.2026, dieselbe Sitzung. Gelesen ist jede Änderung gegenüber `96e6578` im Ordner des Eintrags, in den beiden Lean-Dateien und im Comparator. Verglichen mit `Statement.lean` und `AnySize.lean` (`lean/SIRS/InfectionDelay/`), beiden Prüfberichten zur Aussage und den beiden Literaturberichten vom 27.12.
+**Nicht geprüft:** der Beweis zu `delay_*` (dafür läuft eine eigene Prüfung) und das Original von Enatsu, Nakata und Muroya, das kenne ich nur aus den Berichten.
+
+**Der Titel ist vorlagereif. Der Abstract ist es nach drei Änderungen (A1 bis A3).** Die fünf Lean-Sätze sind ohne Befund. Keine Aussage im Text geht über Lean hinaus.
+
+### Lean
+
+| Geprüft | Ergebnis |
+|---|---|
+| Sagen die fünf Sätze dasselbe wie die Bibliothek? | **ja, in beide Richtungen in Lean bewiesen.** Von der Bibliothek zum Eintrag: `SolutionWaningSIRS.lean`. Zurück: `code/eintrag-sirs-einpendeln/DelayEquiv.lean.txt`, dabei folgt jede Aussage der Bibliothek allein aus der des Eintrags |
+| Unterschied bei `delay_both_fail_example` | Die Bibliothek nennt zusätzlich einen Start mit S, I, R > 0. Den gibt es immer, es fehlt also nichts |
+| `delay_both_conditions_fail` steckt in `delay_globally_stable`, δ > 0 folgt | **stimmt**, in Lean bewiesen (`four_of_three`) |
+| Kommentare, Kopftext, „What is not said“ | **stimmen** |
+| Bau, Vergleich, Axiome | gebaut ohne Fehler, 140 Deklarationen ohne Unterschied, nur die drei üblichen Axiome, `leanchecker` und `source_check` ohne Meldung |
+| Namen | dieselben 26 in Challenge, Comparator, Metadaten und EXPLAINER |
+
+### Vor der Vorlage im Abstract zu ändern
+
+**A1. „says nothing about distributed delays“ passt nicht zum Rest von Punkt 1.** Dort steht, dass der Zeitpunkt der Ansteckungsfähigkeit keine Rolle spielt. Für Leser vom Fach ist das eine verteilte Verzögerung. Auch „other laws of infection“ ist zu weit: Der Satz zur Vorsicht umfasst schon andere G bei fester Verzögerung, solange die Bevölkerung die Größe B/μ hat (von Hand umgerechnet, dazu `delay_renewal.py`). Gemeint ist: **Dieser Satz** deckt das allgemeine Modell **der Arbeit** nicht ab.
+
+**A2. Die Arbeit ist nicht eindeutig, und der Satz ist für sich kaum verständlich.** Dieselben drei Autoren haben 2012 zwei Arbeiten dazu, beide stehen in den Quellen. Außerdem sind „saturation“ und „globally asymptotically stable“ nirgends erklärt, anders als alles andere im Abstract. Vorschlag für A1 und A2 zusammen, statt des Satzes „The equilibrium with infection is also …“:
+
+> We also treat a known model with a fixed delay and saturation (many infectious people have less than a proportional effect), system (6.1) of Enatsu, Nakata and Muroya (Acta Math. Sci. 2012). For every delay and every positive rate of losing protection its equilibrium with infection is globally asymptotically stable: every start with infection leads to it, and courses that start near it stay near it. This includes the case left open there for this system, but not the paper's general model with distributed delays and other laws of infection.
+
+> Wir behandeln auch ein bekanntes Modell mit fester Verzögerung und Sättigung (viele Ansteckende wirken weniger als proportional), System (6.1) von Enatsu, Nakata und Muroya (Acta Math. Sci. 2012). Für jede Verzögerung und jede positive Rate des Schutzverlusts ist sein Gleichgewicht mit Infektion global asymptotisch stabil: Jeder Start mit Infektion führt dorthin, und Verläufe, die nahe daran starten, bleiben nahe. Das schließt den dort für dieses System offengelassenen Fall ein, nicht aber das allgemeine Modell der Arbeit mit verteilten Verzögerungen und anderen Ansteckungsgesetzen.
+
+**A3. „Known before“ ist unvollständig.** Zwei Ergänzungen:
+
+- Scarabel, Coldwell und Cassidy (2026) kommen unserer Hauptaussage nahe. Ihr Abstract sagt, dass die Form der Verteilung stark über die Stabilität entscheidet, auch bei gleichem R0 und gleicher mittlerer Dauer (arXiv-Fassung, von mir nachgelesen). Also: „numerical results for gamma distributions (Gonçalves, Abramson and Gomes 2011**; Scarabel, Coldwell and Cassidy 2026**)“, deutsch entsprechend.
+- „Three related papers …“ zählt die ungelesenen Arbeiten zur festen Verzögerung nicht mit, die im EXPLAINER und in der Kurzfassung stehen. Danach einfügen: „**Some papers that may be relevant to the model with a fixed delay we have not read in full.**“ / „**Einige Arbeiten, die für das Modell mit fester Verzögerung wichtig sein könnten, haben wir nicht im Volltext gelesen.**“
+
+### In den übrigen Texten zu ändern
+
+1. **EXPLAINER, „Nothing follows for distributed delays or for other laws of infection.“** Wie A1: „This theorem does not cover the paper's general model with distributed delays and other laws of infection.“ **Kurzfassung**, Punkt unter „nicht schließen“, „… ist nichts bewiesen“: „Der Satz zur festen Verzögerung gilt nicht für das allgemeine Modell von Enatsu, Nakata und Muroya mit verteilten Verzögerungen (von Mensch zu Mensch verschieden) und anderen Ansteckungsgesetzen.“
+2. **EXPLAINER und `formalization.yaml`, Enatsu und Nakata 2014, „local stability for all rates“.** Laut Literaturbericht gilt das nur, solange mehr Ansteckende nie weniger anstecken. Die Arbeit behandelt auch den anderen Fall, das sagt schon ihr Titel. Ergänzen: „as long as more infectious people never infect fewer“.
+3. **EXPLAINER, Scarabel u. a.:** Auch hier die Aussage zur Form der Verteilung nennen, nicht nur das Nebeneinander von Gleichgewicht und Welle. In `formalization.yaml` steht sie schon.
+4. **EXPLAINER, Überschrift „settles, for all rates“:** besser „for every positive rate of losing protection“. δ = 0 ist nicht enthalten (Kleinigkeit).
+
+### Ohne Befund
+
+| Geprüft | Ergebnis |
+|---|---|
+| Enatsu, Nakata und Muroya gegen Abschnitt 5 des zweiten Prüfberichts | **alles Erlaubte eingehalten.** R0 > 1, δ > 0, jeder Start mit Infektion und „für dieses System“ stehen da. Nichts von erster Antwort, nichts vom Zahlenbeispiel des Originals als offenem Fall, nichts zu den beiden allgemeineren Arbeiten |
+| Zahlen im EXPLAINER | **richtig nachgerechnet:** R0 = 257,7, Grenzen 0,0445 und 0,0044, δ = 0,03 dazwischen |
+| „With one fixed delay the two places coincide“ | **richtig** |
+| „In Lean“, `related_formalizations` | gleich dem Vorschlag im Literaturbericht, die Lücken sind genannt |
+| Scarabel u. a.: stabiles Gleichgewicht neben stabiler Welle, numerisch | **richtig** |
+| Neue Quellen | Titel, Autoren, Band und Seiten der acht DOIs stimmen mit Crossref überein |
+| `description` | gleich dem englischen Abstract, 3550 Zeichen |
+| Übersetzung | sagt dasselbe wie die englische Fassung |
+| Kurzfassung für einen Arzt ohne Mathematik | **verständlich**, Sättigung und „global asymptotisch stabil“ sind dort erklärt. Der deutsche Abstract wird es an dieser Stelle erst mit A2 |
+
+### Offen vor dem Einreichen
+
+Die Prüfung des Beweises zu `delay_*`. Bis dahin bleiben die Stellen „OFFEN“ und „OPEN“ stehen, und die Sätze gelten als behauptet. Dazu der volle Lauf auf GitHub samt Comparator und die Wiederholung der Suche in fremden Lean-Repos.
+
+**Nachrechnen:** `DelayEquiv.lean.txt` als `.lean` in `lean/` mit `lake env lean`, Ausgabe `results/delay_equiv.txt`. `delay_bounds.py` und `delay_renewal.py` ohne Argumente, Ausgabe `results/delay.txt`. `delay_renewal.py` rechnet mit Gleitkommazahlen und ist nur ein Hinweis.
