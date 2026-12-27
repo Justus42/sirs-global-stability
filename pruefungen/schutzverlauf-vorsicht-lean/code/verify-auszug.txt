@@ -1,0 +1,32 @@
+== source check
+== controls of the source check
+== controls of the source check: module header, Challenge.lean, Solution.lean, comparator.json
+== the same controls for the second entry
+== the same controls for the third entry
+== the same controls for the fourth entry
+== axiom and import audit
+SIRS.InfectionResponse.Controls: 5 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Convergence: 11 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Core: 8 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Existence: 15 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Main: 27 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Response: 21 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Spread: 2 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+SIRS.InfectionResponse.Statement: 74 declarations, axioms used: [Quot.sound, Classical.choice, propext]
+== statements in Challenge.lean: gaps only in the compared theorems
+== statements in ChallengeSAIRS.lean: gaps only in the compared theorems
+== statements in ChallengeNetworkSAIRS.lean: gaps only in the compared theorems
+== statements in ChallengeAgeSIRS.lean: gaps only in the compared theorems
+== kernel replay
+kernel accepts SIRS.InfectionResponse.Controls
+kernel accepts SIRS.InfectionResponse.Convergence
+kernel accepts SIRS.InfectionResponse.Core
+kernel accepts SIRS.InfectionResponse.Existence
+kernel accepts SIRS.InfectionResponse.Main
+kernel accepts SIRS.InfectionResponse.Response
+kernel accepts SIRS.InfectionResponse.Spread
+kernel accepts SIRS.InfectionResponse.Statement
+== inadmissible proofs
+== inadmissible proofs that use the module system
+== inadmissible statements
+ALL CHECKS PASSED

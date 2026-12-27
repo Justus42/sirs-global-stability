@@ -1,0 +1,145 @@
+import SIRS.InfectionResponse.Controls
+
+/-! Checks of `SIRS/InfectionResponse/`, written by the reviewing session. -/
+
+open Set Filter Topology MeasureTheory SIRS SIRS.InfectionResponse
+
+namespace IRCheck
+
+/-! ## The six theorems are the six statements, and nothing else -/
+
+theorem s1 : SIRS.InfectionResponse.ExactlyOneCourse := @SIRS.InfectionResponse.exactlyOneCourse
+theorem s2 : SIRS.InfectionResponse.EndemicLevel := @SIRS.InfectionResponse.endemicLevel
+theorem s3 : SIRS.InfectionResponse.Settling := @SIRS.InfectionResponse.settling
+theorem s4 : SIRS.InfectionResponse.OnePopulation := @SIRS.InfectionResponse.onePopulation
+theorem s5 : SIRS.InfectionResponse.NoResponse := @SIRS.InfectionResponse.noResponse
+theorem s6 : SIRS.InfectionResponse.ExampleResponses := @SIRS.InfectionResponse.exampleResponses
+
+/-- One population, written out without any definition of the repository. `Q` is the probability of being still protected, `R` the
+basic reproduction number without a response, `T` the mean time of protection. -/
+theorem written_out {c d m r C B y₀ z₀ : ℝ} {lam g F₀ y z F : ℝ → ℝ} (hc : 0 < c) (hd : 0 < d) (hm : 0 ≤ m)
+    (hlm : Measurable lam) (hl0 : ∀ a, 0 ≤ a → 0 ≤ lam a)
+    (hlC : ∀ a, 0 ≤ a → lam a ≤ C * (Real.exp (-c * a) + ∫ s in 0..a, c * Real.exp (-c * s) * Real.exp (-d * (a - s))))
+    (g0 : g 0 = 0) (gmono : ∀ x y, 0 ≤ x → x ≤ y → g x ≤ g y) (gper : ∀ x y, 0 < x → x ≤ y → g y / y ≤ g x / x)
+    (hr : 0 < r) (gslope : Tendsto (fun x => g x / x) (𝓝[>] 0) (𝓝 r))
+    (hR : 1 < r * ∫ a in Ioi 0, Real.exp (-m * a) * lam a)
+    (hy₀ : 0 ≤ y₀) (hz₀ : 0 ≤ z₀) (hsum : y₀ + z₀ ≤ 1) (hFm : Measurable F₀) (hF0 : ∀ t, 0 ≤ t → 0 ≤ F₀ t)
+    (hFB : ∀ t, 0 ≤ t → F₀ t ≤ B) (hFi : IntegrableOn F₀ (Ioi 0)) (hFt : Tendsto F₀ atTop (𝓝 0))
+    (hinf : ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), F₀ t = 0)
+    (yc : ContinuousOn y (Ici 0)) (zc : ContinuousOn z (Ici 0)) (Fm : Measurable F) (Fn : ∀ t, 0 ≤ t → 0 ≤ F t)
+    (Fb : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, F t ≤ C)
+    (ey : ∀ t, 0 ≤ t → y t = y₀ + ∫ s in 0..t, ((1 - y s - z s) * g (F s) - (c + m) * y s))
+    (ez : ∀ t, 0 ≤ t → z t = z₀ + ∫ s in 0..t, (c * y s - (d + m) * z s))
+    (eF : ∀ t, 0 ≤ t → F t = F₀ t + ∫ s in 0..t, Real.exp (-m * (t - s)) * lam (t - s) * ((1 - y s - z s) * g (F s))) :
+    ∃ F₁ > 0, F₁ = (∫ a in Ioi 0, Real.exp (-m * a) * lam a) * g F₁ / (1 + (c + d + m) / ((c + m) * (d + m)) * g F₁) ∧
+      Tendsto F atTop (𝓝 F₁) ∧
+      Tendsto (fun t => 1 - y t - z t) atTop (𝓝 (1 / (1 + (c + d + m) / ((c + m) * (d + m)) * g F₁))) := by
+  have hg : IsResponse g r := by
+    refine ⟨g0, fun x hx y _ h => gmono x y hx h, fun x y hx hxy => ?_, hr, ?_⟩
+    · exact (div_le_div_iff₀ (hx.trans_le hxy) hx).1 (gper x y hx hxy)
+    · rw [hasDerivWithinAt_iff_tendsto_slope]
+      have e : (Ici (0 : ℝ)) \ {0} = Ioi 0 := by ext x; simp [lt_iff_le_and_ne, eq_comm]
+      rw [e]
+      exact gslope.congr fun x => by rw [slope_def_field, g0, sub_zero, sub_zero]
+  obtain ⟨F₁, h1, h2, -, h3⟩ := onePopulation ⟨c, d, m, lam⟩ ⟨hc, hd, hm, hlm, hl0, C, hlC⟩ g r hg hR
+  obtain ⟨h4, h5⟩ := h3 ⟨y₀, z₀, F₀⟩ ⟨hy₀, hz₀, hsum, hFm, hF0, ⟨B, hFB⟩, hFi, hFt⟩ hinf y z F
+    ⟨fun _ => yc, fun _ => zc, fun _ => Fm, fun _ => Fn, fun _ => Fb, fun _ => ey, fun _ => ez, fun _ t ht => by
+      rw [Fin.sum_univ_one]; exact eF t ht⟩
+  exact ⟨F₁, h1, h2, h4, h5⟩
+
+/-! ## The new conclusion for `F`, where the response is constant -/
+
+/-- With a highest possible rate `b` and `1 + T b < R`, the equilibrium is where `min x b` is constant. The limit of `F` is still
+the exact value `R b / (1 + T b) > b`. The old conclusion, from the limit of `g (F t)`, could not give it. -/
+theorem plateau (P : InfectionAge.Params) (hP : P.Valid) {b : ℝ} (hb : 0 < b) (h : 1 + P.duration * b < P.R0)
+    (A : InfectionAge.Start) (hA : A.Valid) (hI : A.Infected) (y z F : ℝ → ℝ)
+    (hC : IsCourse (single P (fun x => min x b) 1) (fun _ => A) (fun _ => y) (fun _ => z) (fun _ => F)) :
+    b < P.R0 * b / (1 + P.duration * b) ∧ Tendsto F atTop (𝓝 (P.R0 * b / (1 + P.duration * b))) := by
+  have hT : 0 < P.duration := by
+    have := hP.c_pos; have := hP.d_pos; have := hP.m_nonneg; unfold InfectionAge.Params.duration; positivity
+  have hD : 0 < 1 + P.duration * b := by positivity
+  have hlt : b < P.R0 * b / (1 + P.duration * b) := by
+    rw [lt_div_iff₀ hD]; have := mul_lt_mul_of_pos_right h hb; linarith
+  have hpos := hb.trans hlt
+  obtain ⟨F₁, -, -, h3, h4⟩ := onePopulation P hP _ 1 (exampleResponses.2 b hb).1 (by
+    have := mul_pos hT hb; linarith)
+  have e := h3 _ hpos (by simp only [min_eq_right hlt.le])
+  rw [e]
+  exact ⟨e ▸ hlt, (h4 A hA hI y z F hC).1⟩
+
+/-- The assumptions of `plateau` can be satisfied, and there is a course. -/
+theorem plateau_exists : ∃ P : InfectionAge.Params, P.Valid ∧ ∃ b > 0, 1 + P.duration * b < P.R0 ∧
+    ∃ A : InfectionAge.Start, A.Valid ∧ A.Infected ∧ ∃ y z F : Fin 1 → ℝ → ℝ,
+      IsCourse (single P (fun x => min x b) 1) (fun _ => A) y z F := by
+  obtain ⟨P, hP, hc, hd, hm, hR, -, A, hA, hI, -, -⟩ :=
+    InfectionAge.exampleTheorem 1 one_pos 1 one_pos 0 le_rfl 4 (by norm_num) 0 le_rfl
+  have hT : P.duration = 2 := by unfold InfectionAge.Params.duration; rw [hc, hd, hm]; norm_num
+  obtain ⟨y, z, F, h, -⟩ := exactlyOneCourse 1 (single P (fun x => min x 1) 1)
+    ⟨fun _ _ => hP, fun _ => (exampleResponses.2 1 one_pos).1⟩ (fun _ => A) (fun _ => hA)
+  exact ⟨P, hP, 1, one_pos, by rw [hT, hR]; norm_num, A, hA, hI, y, z, F, h⟩
+
+/-! ## The network statements are not empty -/
+
+/-- Two coupled cities with births and deaths in one of them, and different highest rates. Every assumption of `Settling` holds,
+there is a course with infection, and it tends to an equilibrium with infection in both cities. -/
+theorem two_cities : ∃ (N : Net (Fin 2)) (A : InfectionNetwork.Start (Fin 2)) (y z F : Fin 2 → ℝ → ℝ) (y₁ z₁ F₁ : Fin 2 → ℝ),
+    N.Valid ∧ N.net.nextGen.IsIrreducible ∧ 1 < N.R0 ∧ (∀ i, (A i).Valid) ∧ (∃ i, (A i).Infected) ∧ IsCourse N A y z F ∧
+      IsEndemic N y₁ z₁ F₁ ∧ ∀ i, 0 < F₁ i ∧ Tendsto (F i) atTop (𝓝 (F₁ i)) := by
+  obtain ⟨⟨N₀, hN₀, -, -, -, hK, -⟩, hA⟩ := InfectionNetwork.exampleTheorem 2 (fun _ => 1) (fun _ => 1) (fun i => if i = 0 then 1 else 0)
+    (fun _ => one_pos) (fun _ => one_pos) (fun i => by positivity) (Matrix.of fun _ _ => 2) (fun _ _ => zero_le_two)
+    (fun _ _ => 0) (fun _ _ => le_rfl)
+  obtain ⟨A, hA, hI⟩ := hA two_pos
+  let N : Net (Fin 2) := ⟨N₀, fun i x => min x (if i = 0 then 1 else 1 / 10), fun _ => 1⟩
+  have hN : N.Valid := ⟨hN₀, fun i => (exampleResponses.2 (if i = 0 then 1 else 1 / 10) (by positivity)).1⟩
+  have hK' : N.net.nextGen = Matrix.of fun _ _ => 2 := hK
+  have hirr : N.net.nextGen.IsIrreducible := by
+    rw [hK']
+    refine ⟨fun _ _ => zero_le_two, fun i j => ?_⟩
+    let _ := Matrix.toQuiver (Matrix.of fun (_ _ : Fin 2) => (2 : ℝ))
+    exact ⟨Quiver.Hom.toPath (show i ⟶ j from ⟨two_pos⟩), Nat.one_pos⟩
+  have hR : 1 < N.R0 := by
+    have h1 : (4 : ℂ) ∈ spectrum ℂ (N.nextGen.map (algebraMap ℝ ℂ)) := by
+      rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not, Matrix.det_fin_two]
+      have h2 : ∀ i j, N.nextGen i j = 2 := fun i j => by
+        change 1 * N.net.nextGen i j = 2
+        rw [hK', one_mul]; rfl
+      simp only [Matrix.sub_apply, Matrix.map_apply, h2, Matrix.algebraMap_matrix_apply]
+      norm_num
+    rw [Net.R0, spectralRadius_eq_of_unital]
+    refine lt_of_lt_of_le ?_ (le_iSup₂ (4 : ℂ) h1)
+    rw [← ofReal_norm]
+    exact ENNReal.one_lt_ofReal.2 (by norm_num)
+  obtain ⟨y₁, z₁, F₁, hE, hp, -⟩ := endemicLevel 2 N hN hirr hR
+  obtain ⟨y, z, F, hC, -⟩ := exactlyOneCourse 2 N hN A fun i => (hA i).1
+  exact ⟨N, A, y, z, F, y₁, z₁, F₁, hN, hirr, hR, fun i => (hA i).1, hI, hC, hE, fun i =>
+    ⟨(hp i).2.2.2, (settling 2 N hN hirr hR y₁ z₁ F₁ hE A (fun i => (hA i).1) hI y z F hC i).2.2⟩⟩
+
+/-! ## Changed statements that are false -/
+
+/-- Without infection at the start `Settling` is false: nobody is ever infected. -/
+theorem infection_needed : ¬ ∀ (n : ℕ) (N : Net (Fin n)), N.Valid → N.net.nextGen.IsIrreducible → 1 < N.R0 →
+    ∀ y₁ z₁ F₁ : Fin n → ℝ, IsEndemic N y₁ z₁ F₁ → ∀ A : InfectionNetwork.Start (Fin n), (∀ i, (A i).Valid) →
+      ∀ y z F : Fin n → ℝ → ℝ, IsCourse N A y z F → ∀ i, Tendsto (F i) atTop (𝓝 (F₁ i)) := by
+  intro h
+  obtain ⟨N, _, _, _, _, y₁, z₁, F₁, hN, hK, hR, -, -, -, hE, hp⟩ := two_cities
+  have h1 := h 2 N hN hK hR y₁ z₁ F₁ hE (fun _ => ⟨0, 0, fun _ => 0⟩)
+    (fun _ => ⟨le_rfl, le_rfl, by norm_num, measurable_const, fun _ _ => le_rfl, ⟨0, fun _ _ => le_rfl⟩, integrableOn_zero,
+      tendsto_const_nhds⟩) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0)
+    ⟨fun _ => continuousOn_const, fun _ => continuousOn_const, fun _ => measurable_const, fun _ _ _ => le_rfl,
+      fun _ _ => ⟨0, fun _ _ => le_rfl⟩, fun i t _ => by simp [(hN.response i).zero], fun i t _ => by simp,
+      fun i t _ => by simp [(hN.response _).zero]⟩ 0
+  exact (hp 0).1.ne (tendsto_nhds_unique tendsto_const_nhds h1)
+
+end IRCheck
+
+#print axioms SIRS.InfectionResponse.exactlyOneCourse
+#print axioms SIRS.InfectionResponse.endemicLevel
+#print axioms SIRS.InfectionResponse.settling
+#print axioms SIRS.InfectionResponse.onePopulation
+#print axioms SIRS.InfectionResponse.noResponse
+#print axioms SIRS.InfectionResponse.exampleResponses
+#print axioms IRCheck.written_out
+#print axioms IRCheck.plateau
+#print axioms IRCheck.plateau_exists
+#print axioms IRCheck.two_cities
+#print axioms IRCheck.infection_needed
