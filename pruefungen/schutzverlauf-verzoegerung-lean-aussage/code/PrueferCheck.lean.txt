@@ -1,0 +1,262 @@
+module
+
+public import SIRS.InfectionDelay.Statement
+
+/-! Checks of `SIRS/InfectionDelay/Statement.lean`. They prove `EndemicLevel` and `BothFailExample`, and `BothFail` from
+`Settling`. They do not prove `ExactlyOneCourse` or `Settling`. -/
+
+@[expose] public section
+
+open Set Filter Topology SIRS.InfectionDelay
+
+namespace DelayCheck
+
+/-! ## The equilibrium -/
+
+theorem endemicLevel : EndemicLevel := by
+  intro P hP hR S₁ I₁ R₁
+  obtain ⟨hB, hμ, hβ, hα, hγ, hδ, -⟩ := hP
+  have hR' : (P.μ + P.γ) / P.β < P.B / P.μ := by
+    unfold Params.R0 at hR
+    rw [lt_div_iff₀ (by positivity)] at hR
+    rw [div_lt_div_iff₀ hβ hμ]; linarith
+  have hD : 0 < 1 + P.α * (P.μ + P.γ) / P.β + P.γ / (P.μ + P.δ) := by positivity
+  constructor
+  · rintro ⟨hS, hI, hR₁, e1, e2, e3⟩
+    have hA : 0 < 1 + P.α * I₁ := by positivity
+    have s : S₁ = (P.μ + P.γ) / P.β * (1 + P.α * I₁) := by
+      unfold Params.G at e2
+      have : (P.β * S₁ / (1 + P.α * I₁) - (P.μ + P.γ)) * I₁ = 0 := by rw [← e2]; ring
+      have := (mul_eq_zero.1 this).resolve_right hI.ne'
+      rw [sub_eq_zero, div_eq_iff hA.ne'] at this
+      field_simp; linarith
+    have r : R₁ = P.γ / (P.μ + P.δ) * I₁ := by field_simp; linarith
+    have n : S₁ + I₁ + R₁ = P.B / P.μ := by rw [eq_div_iff hμ.ne']; linarith
+    refine ⟨?_, s, r⟩
+    rw [eq_div_iff hD.ne', ← n, s, r]; ring
+  · rintro ⟨i, s, r⟩
+    have hI : 0 < I₁ := by rw [i]; exact div_pos (by linarith) hD
+    have hA : 0 < 1 + P.α * I₁ := by positivity
+    have n : S₁ + I₁ + R₁ = P.B / P.μ := by
+      rw [eq_div_iff hD.ne'] at i
+      rw [s, r]; linear_combination i
+    rw [eq_div_iff hμ.ne'] at n
+    have e2 : P.β * S₁ * P.G I₁ - (P.μ + P.γ) * I₁ = 0 := by rw [s]; unfold Params.G; field_simp; ring
+    have e3 : P.γ * I₁ - (P.μ + P.δ) * R₁ = 0 := by rw [r]; field_simp; ring
+    exact ⟨by rw [s]; positivity, hI, by rw [r]; positivity, by linarith, e2, e3⟩
+
+theorem endemic_lt {P : Params} (hP : P.Valid) {S₁ I₁ R₁ : ℝ} (h : IsEndemic P S₁ I₁ R₁) : I₁ < P.B / P.μ := by
+  rw [lt_div_iff₀ hP.μ_pos]
+  have := mul_pos hP.μ_pos h.S_pos
+  have := mul_pos hP.μ_pos h.R_pos
+  linarith [h.S_eq, h.I_eq, h.R_eq]
+
+/-- The value of `I` in the equilibrium. -/
+noncomputable def level (P : Params) : ℝ :=
+  (P.B / P.μ - (P.μ + P.γ) / P.β) / (1 + P.α * (P.μ + P.γ) / P.β + P.γ / (P.μ + P.δ))
+
+theorem endemic_level {P : Params} (hP : P.Valid) (hR : 1 < P.R0) :
+    IsEndemic P ((P.μ + P.γ) / P.β * (1 + P.α * level P)) (level P) (P.γ / (P.μ + P.δ) * level P) :=
+  (endemicLevel P hP hR _ _ _).2 ⟨rfl, rfl, rfl⟩
+
+/-! ## The constants in (6.3) -/
+
+/-- The best `C₁`. -/
+noncomputable def best (P : Params) (I₁ : ℝ) : ℝ := 1 / ((1 + P.α * (P.B / P.μ)) * (1 + P.α * I₁))
+
+/-- **Exactly these constants are admissible.** Both conditions can be met with equality at the same time. -/
+theorem constants_iff {P : Params} (hP : P.Valid) {I₁ : ℝ} (hI : 0 < I₁) (hN : I₁ < P.B / P.μ) (C₁ C₂ : ℝ) :
+    Constants P I₁ C₁ C₂ ↔ (0 < C₁ ∧ C₁ ≤ best P I₁) ∧ 0 < C₂ ∧ C₂ ≤ P.α := by
+  have hα := hP.α_pos
+  set N := P.B / P.μ
+  have hN0 : 0 < N := hI.trans hN
+  have q1 : ∀ x, 0 ≤ x → x ≠ I₁ → (P.G x - P.G I₁) / (x - I₁) = 1 / ((1 + P.α * x) * (1 + P.α * I₁)) := by
+    intro x hx hne
+    have := sub_ne_zero.2 hne
+    have : 0 < 1 + P.α * x := by positivity
+    have : 0 < 1 + P.α * I₁ := by positivity
+    unfold Params.G
+    rw [div_sub_div _ _ (by positivity) (by positivity), div_div, div_eq_div_iff (by positivity) (by positivity)]
+    ring
+  have q2 : ∀ x, 0 < x → x ≠ I₁ → (x / P.G x - I₁ / P.G I₁) / (x - I₁) = P.α := by
+    intro x hx hne
+    have := sub_ne_zero.2 hne
+    have e : ∀ y, 0 < y → y / P.G y = 1 + P.α * y := fun y hy => by
+      have : 0 < 1 + P.α * y := by positivity
+      unfold Params.G; field_simp
+    rw [e x hx, e I₁ hI, div_eq_iff this]; ring
+  constructor
+  · rintro ⟨a, b, c, d⟩
+    refine ⟨⟨a, ?_⟩, b, ?_⟩
+    · have := c N hN0.le le_rfl hN.ne'; rwa [q1 N hN0.le hN.ne'] at this
+    · have := d N hN0 le_rfl hN.ne'; rwa [q2 N hN0 hN.ne'] at this
+  · rintro ⟨⟨a, c⟩, b, d⟩
+    refine ⟨a, b, fun x hx hxN hne => ?_, fun x hx _ hne => by rw [q2 x hx hne]; exact d⟩
+    rw [q1 x hx hne]
+    refine c.trans ?_
+    unfold best
+    have : 0 < 1 + P.α * x := by positivity
+    have : 0 < 1 + P.α * I₁ := by positivity
+    gcongr
+
+/-- `K` such that condition (II) of Theorem 1.2 reads `δ ^ 2 < 4 * K * (μ + δ)`. -/
+noncomputable def K (P : Params) (C₁ C₂ : ℝ) : ℝ := C₁ * C₂ * (P.μ + P.γ) * (P.B / (P.μ + P.β * P.G (P.B / P.μ)))
+
+theorem G_pos {P : Params} (hP : P.Valid) : 0 < P.G (P.B / P.μ) := by
+  have := hP.B_pos; have := hP.μ_pos; have := hP.α_pos
+  unfold Params.G; positivity
+
+theorem K_pos {P : Params} (hP : P.Valid) {C₁ C₂ : ℝ} (h1 : 0 < C₁) (h2 : 0 < C₂) : 0 < K P C₁ C₂ := by
+  have := G_pos hP; have := hP.B_pos; have := hP.μ_pos; have := hP.β_pos; have := hP.γ_pos
+  unfold K; positivity
+
+/-- **(6.3) is condition (II) of Theorem 1.2 of the paper**, solved for `δ`. So `lossBound` is copied without a slip. -/
+theorem slowLoss_iff {P : Params} (hP : P.Valid) {C₁ C₂ : ℝ} (h1 : 0 < C₁) (h2 : 0 < C₂) :
+    SlowLoss P C₁ C₂ ↔ P.δ ^ 2 - 4 * C₁ * C₂ * (P.μ + P.γ) * (P.μ + P.δ) * (P.B / (P.μ + P.β * P.G (P.B / P.μ))) < 0 := by
+  have hK := K_pos hP h1 h2
+  have hμ := hP.μ_pos
+  have hδ := hP.δ_nonneg
+  have e : lossBound P C₁ C₂ = 2 * K P C₁ C₂ + √((2 * K P C₁ C₂) ^ 2 + 4 * P.μ * K P C₁ C₂) := by
+    unfold lossBound K; congr 1
+    · ring
+    · congr 1; ring
+  have e' : 4 * C₁ * C₂ * (P.μ + P.γ) * (P.μ + P.δ) * (P.B / (P.μ + P.β * P.G (P.B / P.μ))) =
+      4 * K P C₁ C₂ * (P.μ + P.δ) := by unfold K; ring
+  rw [e']
+  unfold SlowLoss
+  rw [e]
+  set k := K P C₁ C₂
+  constructor
+  · rintro ⟨-, h⟩
+    rcases le_or_gt P.δ (2 * k) with h3 | h3
+    · nlinarith
+    · have h4 : P.δ - 2 * k < √((2 * k) ^ 2 + 4 * P.μ * k) := by linarith
+      rw [Real.lt_sqrt (by linarith)] at h4
+      nlinarith
+  · intro h
+    refine ⟨hδ, ?_⟩
+    have h4 : P.δ - 2 * k < √((2 * k) ^ 2 + 4 * P.μ * k) := Real.lt_sqrt_of_sq_lt (by nlinarith)
+    linarith
+
+/-- If (6.3) fails for the best constants, it fails for all. -/
+theorem slowLoss_best {P : Params} (hP : P.Valid) {I₁ : ℝ} (hI : 0 < I₁) (hN : I₁ < P.B / P.μ) {C₁ C₂ : ℝ}
+    (h : Constants P I₁ C₁ C₂) (hs : SlowLoss P C₁ C₂) :
+    SlowLoss P (best P I₁) P.α := by
+  obtain ⟨⟨a, b⟩, c, d⟩ := (constants_iff hP hI hN C₁ C₂).1 h
+  rw [slowLoss_iff hP a c] at hs
+  rw [slowLoss_iff hP (a.trans_le b) hP.α_pos]
+  have := G_pos hP; have := hP.B_pos; have := hP.μ_pos; have := hP.β_pos; have := hP.γ_pos; have := hP.δ_nonneg
+  have hb := a.trans_le b
+  have : 4 * C₁ * C₂ * (P.μ + P.γ) * (P.μ + P.δ) * (P.B / (P.μ + P.β * P.G (P.B / P.μ))) ≤
+      4 * best P I₁ * P.α * (P.μ + P.γ) * (P.μ + P.δ) * (P.B / (P.μ + P.β * P.G (P.B / P.μ))) := by gcongr
+  linarith
+
+/-- Without loss of immunity (6.3) holds. So `0 < δ` follows in `BothFail`. -/
+theorem slowLoss_of_zero {P : Params} (hP : P.Valid) (h : P.δ = 0) {C₁ C₂ : ℝ} (h1 : 0 < C₁) (h2 : 0 < C₂) :
+    SlowLoss P C₁ C₂ := by
+  rw [slowLoss_iff hP h1 h2, h]
+  have := G_pos hP; have := hP.B_pos; have := hP.μ_pos; have := hP.β_pos; have := hP.γ_pos
+  have : 0 < 4 * C₁ * C₂ * (P.μ + P.γ) * (P.μ + 0) * (P.B / (P.μ + P.β * P.G (P.B / P.μ))) := by positivity
+  linarith
+
+theorem bothFail_of (h : Settling) : BothFail := fun P hP hR S₁ I₁ R₁ hE _ _ _ hC hS =>
+  h P hP (hP.δ_nonneg.lt_of_ne fun e => hS (slowLoss_of_zero hP e.symm hC.C₁_pos hC.C₂_pos)) hR S₁ I₁ R₁ hE
+
+/-! ## Numbers -/
+
+/-- The rates of the paper, with `B`, `α`, `δ` free. -/
+noncomputable def paper (B α δ : ℝ) : Params := ⟨B, 1 / 50, 1 / 20, α, 77 / 1000, δ, 1 / 10⟩
+
+theorem paper_valid {B α δ : ℝ} (hB : 0 < B) (hα : 0 < α) (hδ : 0 ≤ δ) : (paper B α δ).Valid :=
+  ⟨hB, by norm_num [paper], by norm_num [paper], hα, by norm_num [paper], hδ, by norm_num [paper]⟩
+
+/-- The example of the author: `B = 10`, `α = 0.1`, `δ = 0.03`. -/
+theorem bothFailExample : BothFailExample := by
+  have hP : (paper 10 (1 / 10) (3 / 100)).Valid := paper_valid (by norm_num) (by norm_num) (by norm_num)
+  set P := paper 10 (1 / 10) (3 / 100) with hPd
+  have hR : 1 < P.R0 := by norm_num [hPd, paper, Params.R0]
+  have hE := endemic_level hP hR
+  have hI := hE.I_pos
+  have hN := endemic_lt hP hE
+  have i : level P = 249030 / 1367 := by norm_num [hPd, paper, level]
+  refine ⟨P, hP, hR, by norm_num [hPd, paper, FastLoss], ⟨_, _, _, hE, ⟨best P (level P), P.α, ?_⟩, fun C₁ C₂ hC hs => ?_⟩,
+    ⟨498, fun _ => 1, 1⟩, ⟨by norm_num, continuousOn_const, fun _ _ => zero_le_one, zero_le_one, by norm_num [hPd, paper]⟩,
+    ⟨0, ⟨by norm_num [hPd, paper], le_rfl⟩, one_pos⟩, by norm_num, one_pos, one_pos⟩
+  · refine (constants_iff hP hI hN _ _).2 ⟨⟨?_, le_rfl⟩, hP.α_pos, le_rfl⟩
+    rw [i]; norm_num [hPd, paper, best]
+  · have h1 := slowLoss_best hP hI hN hC hs
+    have h2 : 0 < best P (249030 / 1367) := by norm_num [hPd, paper, best]
+    rw [i, slowLoss_iff hP h2 hP.α_pos] at h1
+    norm_num [hPd, paper, best, Params.G] at h1
+
+/-- The example does not depend on which value of `B` the paper means: for `B = 30`, too, both conditions fail at `α = 0.1`,
+`δ = 0.03`, for every choice of constants. -/
+theorem also_for_30 : ¬ FastLoss (paper 30 (1 / 10) (3 / 100)) ∧ ∀ C₁ C₂ : ℝ,
+    Constants (paper 30 (1 / 10) (3 / 100)) (level (paper 30 (1 / 10) (3 / 100))) C₁ C₂ →
+      ¬ SlowLoss (paper 30 (1 / 10) (3 / 100)) C₁ C₂ := by
+  have hP : (paper 30 (1 / 10) (3 / 100)).Valid := paper_valid (by norm_num) (by norm_num) (by norm_num)
+  set P := paper 30 (1 / 10) (3 / 100) with hPd
+  have hE := endemic_level hP (by norm_num [hPd, paper, Params.R0])
+  refine ⟨by norm_num [hPd, paper, FastLoss], fun C₁ C₂ hC hs => ?_⟩
+  have h1 := slowLoss_best hP hE.I_pos (endemic_lt hP hE) hC hs
+  have h2 : 0 < best P (level P) := by norm_num [hPd, paper, best, level]
+  rw [slowLoss_iff hP h2 hP.α_pos] at h1
+  norm_num [hPd, paper, best, level, Params.G] at h1
+
+/-- **The point `α = 1.1`, `δ = 0.003` of the paper is no example**: (6.2) fails there, but (6.3) holds with the best constants,
+both for `B = 10` and for `B = 30`. -/
+theorem paper_point {B : ℝ} (hB : B = 10 ∨ B = 30) : ¬ FastLoss (paper B (11 / 10) (3 / 1000)) ∧
+    ∃ S₁ I₁ R₁ : ℝ, IsEndemic (paper B (11 / 10) (3 / 1000)) S₁ I₁ R₁ ∧
+      ∃ C₁ C₂ : ℝ, Constants (paper B (11 / 10) (3 / 1000)) I₁ C₁ C₂ ∧ SlowLoss (paper B (11 / 10) (3 / 1000)) C₁ C₂ := by
+  have hP : (paper B (11 / 10) (3 / 1000)).Valid := paper_valid (by rcases hB with rfl | rfl <;> norm_num) (by norm_num) (by norm_num)
+  set P := paper B (11 / 10) (3 / 1000) with hPd
+  have hR : 1 < P.R0 := by rcases hB with rfl | rfl <;> norm_num [hPd, paper, Params.R0]
+  have hE := endemic_level hP hR
+  have hI := hE.I_pos
+  have hα := hP.α_pos
+  have hN := endemic_lt hP hE
+  have hNp : 0 < P.B / P.μ := hI.trans hN
+  have hb : 0 < best P (level P) := by unfold best; exact one_div_pos.2 (mul_pos (by positivity) (by have := mul_pos hα hI; linarith))
+  refine ⟨by norm_num [hPd, paper, FastLoss], _, _, _, hE, best P (level P), P.α,
+    (constants_iff hP hI hN _ _).2 ⟨⟨hb, le_rfl⟩, hα, le_rfl⟩, ?_⟩
+  rw [slowLoss_iff hP hb hα]
+  rcases hB with rfl | rfl <;> norm_num [hPd, paper, best, level, Params.G]
+
+/-- With the smaller constant `C₁ = 1 / (1 + α B / μ) ^ 2` (6.3) fails at this point for `B = 10`, as the paper says. -/
+theorem paper_point_small : ¬ SlowLoss (paper 10 (11 / 10) (3 / 1000)) (1 / (1 + 11 / 10 * 500) ^ 2) (11 / 10) := by
+  rw [slowLoss_iff (paper_valid (by norm_num) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)]
+  norm_num [paper, Params.G]
+
+/-! ## Edge cases -/
+
+/-- Without saturation no constant `C₂` exists, so (6.3) says nothing for `α = 0`. `Valid` excludes this case, as the paper
+does. -/
+theorem no_constants {P : Params} (hα : P.α = 0) {I₁ : ℝ} (hI : 0 < I₁) (hN : I₁ < P.B / P.μ) (C₁ C₂ : ℝ) :
+    ¬ Constants P I₁ C₁ C₂ := fun h => by
+  have := h.C₂_le _ (hI.trans hN) le_rfl hN.ne'
+  have e : ∀ y : ℝ, 0 < y → y / P.G y = 1 := fun y hy => by simp [Params.G, hα, hy.ne']
+  rw [e _ (hI.trans hN), e _ hI, sub_self, zero_div] at this
+  exact this.not_gt h.C₂_pos
+
+/-- The condition `size` is kept by every course, so it is a condition on the start only. -/
+theorem size_kept {P : Params} (hP : P.Valid) {A : Start} (hA : A.Valid P) {S I R : ℝ → ℝ} (h : IsCourse P A S I R) :
+    ∀ t, 0 ≤ t → S t + I t + R t = P.B / P.μ := by
+  have hμ := hP.μ_pos
+  -- the difference to `B / μ`, multiplied by `exp (μ t)`, is constant
+  have hd : ∀ t, 0 ≤ t → HasDerivWithinAt (fun t => (S t + I t + R t - P.B / P.μ) * Real.exp (P.μ * t)) 0 (Ici 0) t := by
+    intro t ht
+    have h1 := (((h.S_deriv t ht).add (h.I_deriv t ht)).add (h.R_deriv t ht)).sub_const (P.B / P.μ)
+    have h2 := (((hasDerivAt_id t).const_mul P.μ).exp).hasDerivWithinAt (s := Ici 0)
+    refine (h1.mul h2).congr_deriv ?_
+    simp only [id, Pi.add_apply]
+    field_simp; ring
+  intro t ht
+  have hc := constant_of_has_deriv_right_zero (a := 0) (b := t)
+    (fun x hx => ((hd x hx.1).continuousWithinAt).mono Icc_subset_Ici_self)
+    (fun x hx => (hd x hx.1).mono (Ici_subset_Ici.2 hx.1)) t ⟨ht, le_rfl⟩
+  have h0 : S 0 + I 0 + R 0 = P.B / P.μ := by
+    rw [h.S_start, h.R_start, h.I_start 0 ⟨by linarith [hP.h_pos], le_rfl⟩]; exact hA.size
+  simp only [h0, sub_self, zero_mul] at hc
+  linarith [(mul_eq_zero.1 hc).resolve_right (Real.exp_pos _).ne']
+
+end DelayCheck
