@@ -1,15 +1,17 @@
 # Aussage: Schwankt die Schutzdauer wenig, gibt es Dauerwellen
 
-27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/ProtectionSpread/Statement.lean`. Nur die Aussage, **noch ohne Lean-Beweis**, Status **behauptet**. Beweisweg: `BEWEIS.md`. Handbeweise: `../schutzverlauf-verstaerkung/SATZ.md`, Abschnitte 1 und 2 (PR 383, gelesen in `../../pruefungen/pr-383.md`). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/ProtectionSpread/Statement.lean`. Alle sieben Aussagen sind in Lean bewiesen (`Main.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Den Beweis hat noch keine andere Sitzung geprüft, deshalb Status **behauptet**. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen und bestätigt (`../../pruefungen/schutzschwankung-gamma-lean-aussagen/BERICHT.md`, PR 391). Seitdem ist die Datei unverändert. Beweis: `BEWEIS.md`. Handbeweise: `../schutzverlauf-verstaerkung/SATZ.md`, Abschnitte 1 und 2. Neuheit wird nicht behauptet.
 
 ## In einfachen Worten
 
 Nach einer Infektion ist man eine Zeit lang geschützt, bei manchen kürzer, bei anderen länger. Entscheidend ist, wie stark diese Dauer von Mensch zu Mensch schwankt, gemessen als Standardabweichung geteilt durch Mittelwert („Schwankung“).
 
-- **Schwankt sie um höchstens 48,34 Prozent**, egal in welcher Form, dann gibt es einen denkbaren Ansteckungsverlauf, bei dem die Infektion für immer in Wellen wiederkehrt.
+- **Schwankt sie um höchstens 48,34 Prozent**, egal in welcher Form, dann gibt es für jedes R0 knapp über 1 einen denkbaren Ansteckungsverlauf, bei dem die Infektion für immer in Wellen wiederkehrt.
 - **Bei der Gammaverteilung** mit Form k gilt das für jedes k > 2, also bei jeder Schwankung unter 1/√2, rund 71 Prozent.
 
 „Denkbarer Ansteckungsverlauf“ heißt: wie ansteckend man zu welcher Zeit nach der Infektion im Mittel ist. Er wird passend zur Schutzdauer gebaut. **Über eine bestimmte Krankheit sagt der Satz nichts.**
+
+**Es geht nur um R0 knapp über 1.** Wie weit „knapp“ reicht, hängt von der Verteilung der Schutzdauer ab (Formel `waveBound`). Für größere R0 sagt der Satz nichts, weder dass es Wellen gibt noch dass es keine gibt.
 
 ## Modell
 
@@ -30,7 +32,7 @@ Der Ansteckungsverlauf ist zulässig, wenn er messbar und beschränkt ist und ni
 | `GammaWaves` | Dasselbe für jede Gammaverteilung mit Form k > 2, dazu ihr Mittel k/r und ihre Schwankung 1/√k | Folgerung 3, eine Richtung |
 | `MeanDuration`, `FixedTimeCase` | Kontrollen: Das Mittel ist das Integral von `Q`, und eine immer gleiche Dauer gibt genau das `fixedTime` von `FixedProtection` | |
 
-**Dauerwelle** (`IsWave`) heißt: Vergangenheit zulässig, S und F erfüllen die Gleichungen, bleiben positiv, S unter 1, beide wiederholen sich mit der genannten Periode, und **keine von beiden hat einen Grenzwert**. Die Vergangenheit gehört zur selben Welle.
+**Dauerwelle** (`IsWave`) heißt: Vergangenheit zulässig, S und F erfüllen die Gleichungen, bleiben positiv, S unter 1, beide wiederholen sich mit der genannten Periode, und **keine von beiden hat einen Grenzwert**. Die Vergangenheit gehört zur selben Welle: Sie ist periodisch, und ihre letzte Periode vor dem Start stimmt mit der ersten danach überein (`past_periodic`, `past_fits`).
 
 ## Unterschiede zum Handbeweis
 

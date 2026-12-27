@@ -52,3 +52,4 @@ public import SIRS.AgeGroups.Miss
 public import SIRS.InfectionAge.Controls
 public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
+public import SIRS.ProtectionSpread.Main
