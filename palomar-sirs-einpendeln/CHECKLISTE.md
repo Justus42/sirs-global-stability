@@ -59,7 +59,7 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
 - [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachgelesen am Stand `96e6578` (Abschnitt 8 des Berichts), danach nur noch zwei Wortänderungen nach Vorschlag des Lesers.
 - [ ] Möglichst ein Modell einer anderen Familie für die Lean-Aussagen (macht Justus). Antigravity las nur den Handbeweis, der ein anderer ist als der in Lean.
-- [ ] Suche in fremden Lean-Repos **kurz vor dem Einreichen wiederholen** und das Datum in `related_formalizations` und `EXPLAINER.md` anpassen. Erste Suche am 27.12.2026, nichts gefunden (`literatur/2026-12-27_sirs-lean-repos.md`, Pull Request 407, wird noch gegengelesen).
+- [ ] Suche in fremden Lean-Repos **kurz vor dem Einreichen wiederholen** und das Datum in `related_formalizations` und `EXPLAINER.md` anpassen. Erste Suche am 27.12.2026, nichts gefunden (`literatur/2026-12-27_sirs-lean-repos.md`, Pull Request 407, gegengelesen, Stand `6727d7c`).
 - [ ] Freigabe von Titel und Abstract durch Justus. Erst, wenn die Folgerung feststeht.
 - [ ] Von Justus bestätigen lassen: Frage und Aufbau des Eintrags kamen aus dem Begleitchat (Claude Opus 5.6), so steht es in `automation`. Und: Dot suchte alle drei nicht gelesenen Arbeiten.
 - [ ] Namen von Peng und Yang (2020) vollständig, falls auffindbar.
