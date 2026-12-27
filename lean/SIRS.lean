@@ -46,5 +46,6 @@ public import SIRS.AgeStructure.ExistenceMain
 public import SIRS.AgeStructure.LevelsMain
 public import SIRS.AgeStructure.LevelStartsMain
 public import SIRS.AgeStructure.SharpMain
+public import SIRS.AgeStructure.ShortMain
 public import SIRS.AgeGroups.Main
 public import SIRS.AgeGroups.Miss
