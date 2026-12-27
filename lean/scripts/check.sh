@@ -3,8 +3,9 @@
 #
 #   check.sh compare  source check, then `lake comparator` and its controls: do the theorems in
 #                     Solution.lean prove the statements in Challenge.lean? The same for the third
-#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, and the fourth,
-#                     SolutionAgeSIRS.lean and ChallengeAgeSIRS.lean, but not for the
+#                     entry, SolutionNetworkSAIRS.lean and ChallengeNetworkSAIRS.lean, the fourth,
+#                     SolutionAgeSIRS.lean and ChallengeAgeSIRS.lean, and the fifth,
+#                     SolutionWaningSIRS.lean and ChallengeWaningSIRS.lean, but not for the
 #                     second, SolutionSAIRS.lean and ChallengeSAIRS.lean, which was withdrawn. Needs
 #                     `bwrap`, and a machine on which no proof file was built before. Between two
 #                     entries it deletes lean/.lake and downloads Mathlib's files again
@@ -83,12 +84,24 @@ else
   echo "NOT RUN: $text"
   [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the fourth entry was not checked::$text"
 fi
+waning=()
+if [ -e ChallengeWaningSIRS.lean ]; then
+  modules+=(SolutionWaningSIRS)
+  names=$(python3 -I scripts/source_check.py --targets . comparator-waning-sirs.json)
+  mapfile -t waning <<<"$names"
+  echo "Compared theorems, fifth entry: ${waning[*]}"
+else
+  text="lean/ has no ChallengeWaningSIRS.lean, so the fifth entry was not checked"
+  echo "NOT RUN: $text"
+  [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=the fifth entry was not checked::$text"
+fi
 echo "Modules: ${modules[*]}"
 
 if [ "$mode" = build ] || [ "$mode" = all ]; then
   echo "== build"
   lake build SIRS Controls ${targets:+Challenge Solution} ${sairs:+ChallengeSAIRS SolutionSAIRS} \
-    ${network:+ChallengeNetworkSAIRS SolutionNetworkSAIRS} ${age:+ChallengeAgeSIRS SolutionAgeSIRS}
+    ${network:+ChallengeNetworkSAIRS SolutionNetworkSAIRS} ${age:+ChallengeAgeSIRS SolutionAgeSIRS} \
+    ${waning:+ChallengeWaningSIRS SolutionWaningSIRS}
   [ "$mode" = all ] || exit 0
   [ -z "${targets:-}" ] || echo "NOT RUN: lake comparator, this takes a separate call: check.sh compare"
 fi
@@ -111,7 +124,7 @@ if [ "$mode" = compare ]; then
 fi
 
 # The compiled files may only hold our own modules. A forged `Mathlib/Extra.olean` would be trusted.
-own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}${network:+|(Challenge|Solution)NetworkSAIRS\\.[a-z.]+\$}${age:+|(Challenge|Solution)AgeSIRS\\.[a-z.]+\$}"
+own="(SIRS|Controls)([./]|\$)${targets:+|(Challenge|Solution)\\.[a-z.]+\$}${sairs:+|(Challenge|Solution)SAIRS\\.[a-z.]+\$}${network:+|(Challenge|Solution)NetworkSAIRS\\.[a-z.]+\$}${age:+|(Challenge|Solution)AgeSIRS\\.[a-z.]+\$}${waning:+|(Challenge|Solution)WaningSIRS\\.[a-z.]+\$}"
 alien=$(find .lake/build/lib/lean -mindepth 1 | { grep -vE "^\.lake/build/lib/lean/($own)" || true; })
 [ -z "$alien" ] || fail "unexpected compiled files: $alien"
 
@@ -314,6 +327,36 @@ broken_age 'without other settings' comparator-age-sirs.json 's/"SolutionAgeSIRS
 small_age; rm "$tmp/t/SolutionAgeSIRS.lean"
 expect_rejection 'ChallengeAgeSIRS.lean, comparator-age-sirs.json: only complete with' source_check "$tmp/t"
 
+echo "== the same controls for the fifth entry"
+small_waning() {
+  small
+  local statement='theorem WaningSIRS.main : 1 + 1 = 2 := by'
+  sed "s/^theorem.*/$statement/" "$tmp/t/Challenge.lean" > "$tmp/t/ChallengeWaningSIRS.lean"
+  sed "s/^theorem.*/$statement/" "$tmp/t/Solution.lean" > "$tmp/t/SolutionWaningSIRS.lean"
+  sed 's/"Challenge"/"ChallengeWaningSIRS"/; s/"Solution"/"SolutionWaningSIRS"/; s/SIRS\.main/WaningSIRS.main/' \
+    "$tmp/t/comparator.json" > "$tmp/t/comparator-waning-sirs.json"
+}
+# broken_waning <text that must appear> <file> <sed script that breaks the file>
+broken_waning() {
+  small_waning
+  cp "$tmp/t/$2" "$tmp/before"
+  sed -i "$3" "$tmp/t/$2"
+  if cmp -s "$tmp/before" "$tmp/t/$2"; then fail "control changes nothing: $2: $3"; fi
+  expect_rejection "$1" small_check "$2: $3"
+}
+small_waning; source_check "$tmp/t" || fail "the small project with the fifth entry is rejected"
+broken_waning 'not an admissible import' ChallengeWaningSIRS.lean '3a public import SIRS.Model'
+broken_waning 'not an admissible import' SolutionWaningSIRS.lean '3a public import ChallengeWaningSIRS'
+broken_waning 'not an admissible import' SolutionWaningSIRS.lean '3a public import Solution'
+broken_waning 'not an admissible import' SIRS/Model.lean '3a public import ChallengeWaningSIRS'
+broken_waning 'needs the module header' ChallengeWaningSIRS.lean '1,2d; s/^public import/import/; /^@/d'
+broken_waning 'SolutionWaningSIRS.lean:8: `sorry`: gap in a proof' SolutionWaningSIRS.lean 's/^  rfl/  sorry/'
+broken_waning 'ChallengeWaningSIRS.lean:9: `sorry`: gap in a proof' ChallengeWaningSIRS.lean '$a def WaningSIRS.gap : Nat := sorry'
+broken_waning 'without other settings' comparator-waning-sirs.json 's/"propext"/"propext", "sorryAx"/'
+broken_waning 'without other settings' comparator-waning-sirs.json 's/"SolutionWaningSIRS"/"Solution"/'
+small_waning; rm "$tmp/t/SolutionWaningSIRS.lean"
+expect_rejection 'ChallengeWaningSIRS.lean, comparator-waning-sirs.json: only complete with' source_check "$tmp/t"
+
 echo "== axiom and import audit"
 audit "${modules[@]}"
 if [ -n "${targets:-}" ]; then
@@ -331,6 +374,10 @@ fi
 if [ -n "${age:-}" ]; then
   echo "== statements in ChallengeAgeSIRS.lean: gaps only in the compared theorems"
   audit --challenge ChallengeAgeSIRS "${age[@]}"
+fi
+if [ -n "${waning:-}" ]; then
+  echo "== statements in ChallengeWaningSIRS.lean: gaps only in the compared theorems"
+  audit --challenge ChallengeWaningSIRS "${waning[@]}"
 fi
 
 echo "== kernel replay"

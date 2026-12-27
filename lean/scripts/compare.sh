@@ -101,3 +101,11 @@ if [ -n "${age:-}" ]; then
 else
   echo "NOT RUN: lake comparator on the fourth entry (see above)."
 fi
+if [ -n "${waning:-}" ]; then
+  [ -z "${targets:-}${network:-}${age:-}" ] || new_lake fifth
+  echo "== lake comparator: SolutionWaningSIRS.lean proves the statements in ChallengeWaningSIRS.lean"
+  compare comparator-waning-sirs.json || fail "lake comparator rejects SolutionWaningSIRS.lean"
+  echo "COMPARISON OF THE FIFTH ENTRY PASSED"
+else
+  echo "NOT RUN: lake comparator on the fifth entry (see above)."
+fi

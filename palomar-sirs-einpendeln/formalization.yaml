@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT, not submitted. Title and abstract are not approved, and no session has reviewed this entry.
+# GAP: a second part on protection of fixed length may follow once it is proved in Lean and reviewed. Nothing here claims it.
+# Comparator configuration: lean/comparator-waning-sirs.json. The repository contains four further sets of such files, which do not belong to this entry.
+version: "v0.4"
+
+project:
+  name: "When does an infection with waning immunity settle? SIRS models with arbitrary infectivity, for one population and for networks"
+  description: |-
+    People catch an infection, recover, are protected for a while and can catch it again. Does such an infection settle at a fixed level, or can it come back in waves forever? In the SIRS models of this entry it always settles if R0 > 1, whatever the timing of infectiousness.
+
+    Protection is that of the ordinary SIRS model: after an infection a person passes through two phases, each ending at a constant rate, and is then fully susceptible again. In the ordinary model these are the infectious and the immune phase. Here infectiousness may depend on the time since infection in any way, with a latent period, peaks or jumps. It only has to be bounded and to end with the person's protection at the latest. The population is closed, or everybody dies at the same rate and is replaced by a susceptible newborn.
+
+    We prove in Lean 4:
+
+    1. One population. Every start has exactly one solution. If R0 > 1, there is exactly one equilibrium with infection, and every solution tends to it if those infected at the start can still infect others.
+
+    2. Networks. The same holds for finitely many cities if the infection can get from every city to every other, perhaps through others. Every city has its own rates, and every pair of cities its own timing of infectiousness. R0 is the spectral radius of the next-generation matrix.
+
+    There is no further condition on how long infection and protection last.
+
+    What this means: in these models the timing of infectiousness alone cannot keep waves going forever. Waves on the way are possible, and we do not say how long they last. What does not follow: anything about a real disease. Seasons, chance, new variants, deaths from the disease, gradual loss of protection and movement between cities are left out, as are models in which recovery begins only after the latent period (SEIRS). The kind of protection matters: if everybody becomes susceptible again after exactly the same time, the equilibrium can be unstable (Diekmann and Montijn 1982).
+
+    Known before: that the ordinary model settles, for one population. With births and deaths, convergence was also proved, under conditions on the rates, by Chen, Yang and Zhang (2014) for infectiousness depending on the time since infection, and by Enatsu, Nakata and Muroya (2012) and Muroya, Enatsu and Nakata (2011) for distributed delays. Three papers are known to us only through abstracts or reviews. According to its abstract, Huo, Yang and Xiang (2019) prove global stability for R0 > 1 in an SIRS model with infection age and relapse on a scale-free network; this may contain our theorem for one population, wholly or in part. Peng and Yang (2020) and Muroya, Kuniya and Enatsu (2015) treat related models with delay. We cannot say whether they cover our results or special cases, and we do not claim that our results were unknown.
+
+    An AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. Other sessions of the same AI model reviewed them. No mathematician has checked them, this text, or whether both agree.
+  authors:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Justus Jeserigk"
+      github: "Justus42"
+      orcid: "0000-0002-4796-075X"
+
+classification:
+  arxiv: [math.DS, q-bio.PE]
+  msc2020: [92D30, 34K20, 45D05]
+
+sources:
+  - title: "The global stability of an SIRS model with infection age"
+    authors: ["Yuming Chen", "Junyuan Yang", "Fengqin Zhang"]
+    id: "doi:10.3934/mbe.2014.11.449"
+    type: paper
+    location: "Mathematical Biosciences and Engineering 11(3) (2014), 449-469"
+    relationship: background
+    note: "One population with births and deaths, infectiousness depending on the time since infection. Theorem 4.12: global stability for R0 > 1 and a constant recovery rate, under conditions on the rates. Relevant parts read, proofs not checked."
+  - title: "Lyapunov functional techniques for the global stability analysis of a delayed SIRS epidemic model"
+    authors: ["Yoichi Enatsu", "Yukihiko Nakata", "Yoshiaki Muroya"]
+    id: "doi:10.1016/j.nonrwa.2012.01.007"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 13(5) (2012), 2120-2133"
+    relationship: background
+    note: "One population, distributed delay, a more general law of infection than here. Global stability for R0 > 1 under a condition on the rates. Relevant parts read, proofs not checked."
+  - title: "Monotone iterative techniques to SIRS epidemic models with nonlinear incidence rates and distributed delays"
+    authors: ["Yoshiaki Muroya", "Yoichi Enatsu", "Yukihiko Nakata"]
+    id: "doi:10.1016/j.nonrwa.2010.12.002"
+    type: paper
+    location: "Nonlinear Analysis: Real World Applications 12(4) (2011), 1897-1910"
+    relationship: background
+    note: "The same question under another condition on the rates. Relevant parts read, proofs not checked."
+  - title: "Stability of epidemic models with waning immunity"
+    authors: ["Yukihiko Nakata", "Yoichi Enatsu", "Hisashi Inaba", "Toshikazu Kuniya", "Yoshiaki Muroya", "Yasuhiro Takeuchi"]
+    id: "doi:10.55937/sut/1424972727"
+    type: paper
+    location: "SUT Journal of Mathematics 50(2) (2014), 205-245"
+    relationship: background
+    note: "Survey. The conditions known then do not cover all parameters. Relevant parts read."
+  - title: "On some epidemic models"
+    authors: ["Gustaf Gripenberg"]
+    id: "doi:10.1090/qam/636238"
+    type: paper
+    location: "Quarterly of Applied Mathematics 39(3) (1981), 317-327"
+    relationship: background
+    note: "One population, general protection and infectiousness, convergence under a condition that links the two. Read, proofs not checked."
+  - title: "Global stability in cyclic epidemic models with disease fatalities"
+    authors: ["Horst R. Thieme", "P. van den Driessche"]
+    id: "doi:10.1090/fic/021/38"
+    type: paper
+    location: "Fields Institute Communications 21 (1999), 459-472"
+    relationship: background
+    note: "One population, general distributions of protection, constant infectiousness in a phase that ends at a constant rate. Relevant parts of the authors' version read."
+  - title: "Dynamics for an SIRS epidemic model with infection age and relapse on a scale-free network"
+    authors: ["Hai-Feng Huo", "Peng Yang", "Hong Xiang"]
+    id: "doi:10.1016/j.jfranklin.2019.03.034"
+    type: paper
+    location: "Journal of the Franklin Institute 356(13) (2019), 7411-7443"
+    relationship: background
+    note: "Not read in full. According to the abstract, as passed on by Justus Jeserigk, the endemic equilibrium is globally asymptotically stable if R0 > 1. If the setting admits a single degree class and no relapse, this result may contain always_settles and exactly_one_level, wholly or in part. We do not know the assumptions."
+  - title: "Global stability of a delayed multi-group SIRS epidemic model with nonlinear incidence rates and relapse of infection"
+    authors: ["Yoshiaki Muroya", "Toshikazu Kuniya", "Yoichi Enatsu"]
+    id: "doi:10.3934/dcdsb.2015.20.3057"
+    type: paper
+    location: "Discrete and Continuous Dynamical Systems - Series B 20(9) (2015), 3057-3091"
+    relationship: background
+    note: "Not read in full, only the abstract and a review. Several groups, delays and relapse, sufficient conditions for global stability. We cannot say whether it covers special cases of the theorems here."
+  - title: "Threshold dynamical behaviors for an SEIRS epidemic model with distributed delay"
+    authors: ["Peng", "Yang"]
+    id: "doi:10.11721/cqnuj20200604"
+    type: paper
+    location: "Journal of Chongqing Normal University (Natural Science) (2020), no. 6, in Chinese"
+    relationship: background
+    note: "Not read in full, only a summary. Global stability for R0 > 1 under assumptions on the law of infection, with infection at birth. We cannot say whether it covers special cases of the theorems here."
+  - title: "Prelude to Hopf bifurcation in an epidemic model: analysis of a characteristic equation associated with a nonlinear Volterra integral equation"
+    authors: ["O. Diekmann", "R. Montijn"]
+    id: "doi:10.1007/BF02154757"
+    type: paper
+    location: "Journal of Mathematical Biology 14(1) (1982), 117-127; preprint https://ir.cwi.nl/pub/7639/7639D.pdf"
+    relationship: background
+    note: "Everybody is susceptible again after exactly the same time: the equilibrium can be unstable. A different model, not part of this entry. Read as a preprint."
+  - title: "Nonlinear Oscillations in Epidemic Models"
+    authors: ["Herbert W. Hethcote", "Harlan W. Stech", "P. van den Driessche"]
+    id: "doi:10.1137/0140001"
+    type: paper
+    location: "SIAM Journal on Applied Mathematics 40(1) (1981), 1-9"
+    relationship: background
+    note: "Oscillations with fixed times. Known to us only through other papers."
+  - title: "On the dynamic behavior of the network SIRS epidemic model"
+    authors: ["Giulia Gatti", "Giacomo Como"]
+    id: "arXiv:2604.21065v2"
+    type: paper
+    location: "https://arxiv.org/abs/2604.21065v2"
+    relationship: background
+    note: "Networks with constant infectiousness during the infection. Convergence is conjectured there in general and proved in special cases."
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-25-000226"
+    relationship: independent
+    note: "By the same author, in the same repository: networks in which infectiousness is constant during the infection. Together with PALOMAR-2026-12-24-000328 on such networks. Not used in the proofs here. Public Lean repositories of others have not been searched for the theorems of this entry yet."
+
+status:
+  scope: >-
+    The six theorems of ChallengeWaningSIRS.lean. They need two phases of protection that end at constant positive rates, infectivity that is measurable, bounded and ends with the protection at the latest,
+    a death rate that is the same for all in a city, and susceptible newborns. The two theorems on equilibria and the two on convergence need R0 > 1, for networks also irreducibility.
+    Not included: R0 <= 1, the speed of convergence, waves on the way, stability as a statement of its own, models in which recovery begins only after the latent period (SEIRS), protection of fixed length or with other distributions, lifelong protection, gradual loss of protection,
+    deaths from the disease, seasons, chance, movement between cities, networks that are not irreducible. The numbers behind the figure in EXPLAINER.md are computed, not proved.
+    The count of 0 below refers to the proofs, that is, to SolutionWaningSIRS.lean and the modules of the library SIRS that it imports. ChallengeWaningSIRS.lean contains six deliberate gaps, one for each statement, as the format requires. The empty list of axioms means: none besides the three standard ones, propext, Classical.choice and Quot.sound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinating session and several parallel sessions with a Lean toolchain, numerical experiments and web search. The statements, the paper proofs, the Lean proofs, the literature search, the reviews of
+        statements and proofs, the figure and all texts of this entry were produced by the model. The question and the plan of this entry were proposed by the same model in a separate chat.
+        ChatGPT (Dot) looked for the papers that could not be read and reported abstracts.
+      cost:
+        wall_time: "26 and 27 December 2026, alongside other work in the same project. Computing time was not recorded."
+        spend_usd: "not recorded"
+        hardware: "Cloud containers and GitHub Actions"
+      prompting_notes: "Rules, tasks and log are in PROTOKOLL.md, ZIEL.md and LOG.md of the repository (in German)."
+  notes: >-
+    The main work was done by the AI model listed above. The human maintainer, a physician and not a mathematician, started the project,
+    decided on goals and decides on publication. No idea for a proof came from the maintainer.
+
+fidelity:
+  divergences: >-
+    The model is stated directly and not copied from one source. Solutions satisfy the equations in integrated form, for all times t >= 0; the force of infection is measurable and bounded in every bounded period of time.
+    The influence of those infected before time 0 is given by any function F0 that is measurable, not negative, bounded, integrable and tends to 0. It is not required that F0 comes from a past of the same model.
+    "Infection at the start" means that F0 is not zero at almost every time. People who are in a phase of protection at time 0 but can no longer infect anybody do not count.
+    A latent period is allowed, but the initial phase of protection begins with the infection, so SEIRS models are not covered.
+    In networks, the entries of the next-generation matrix are numbers of infected people only for cities of equal size; otherwise they are rescaled, which does not change R0. R0 is the spectral radius over the complex numbers.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (Anthropic), sessions that took no part in writing the statement or the proof in question: all six theorems as they stand in the library, not this entry"
+  notes: >-
+    No human mathematician has read the proofs or the statements. Authors and reviewers are the same AI model in separate sessions. All reports are in German. This entry itself has not been reviewed yet.
+    Before the proofs, other sessions read the statements (pruefungen/schutzverlauf-sirs-lean-aussage for one population, pruefungen/schutzverlauf-sirs-netz-lean-aussage for networks). For networks two explanations were corrected.
+    After the proofs, further sessions built them, checked the axioms, ran leanchecker, wrote the theorems out in plain terms, including the ordinary SIRS model, and derived them in Lean: pruefungen/pr-371.md (one population) and pruefungen/schutzverlauf-sirs-netz-lean.md (networks). They found no error in the statements or the proofs.
+    The proofs of exactly one equilibrium and the checks that the assumptions can be met came from the sessions that had read the statements, so other sessions reviewed them.
+    An earlier written proof of convergence, which differs from the one in Lean, was also read by a model run by Antigravity (Google; Gemini 4 Helium, high, according to Justus Jeserigk): pruefungen/gegenlesen-antigravity-sirs-satz.md. It found gaps, which were closed.
+    No model of another family has read the statements or proofs in Lean of this entry.
+
+alignment:
+  namespace: WaningSIRS
+  statements:
+    - source: "Exactly one solution for every start"
+      lean: WaningSIRS.exactly_one_course
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionAge.exactlyOneCourse."
+    - source: "Exactly one equilibrium with infection for R0 > 1"
+      lean: WaningSIRS.exactly_one_level
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionAge.endemicLevel."
+    - source: "Convergence for R0 > 1, whatever the infectivity"
+      lean: WaningSIRS.always_settles
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionAge.settling."
+    - source: "Networks: exactly one solution for every start"
+      lean: WaningSIRS.network_exactly_one_course
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionNetwork.exactlyOneCourse."
+    - source: "Networks: exactly one equilibrium with infection for R0 > 1"
+      lean: WaningSIRS.network_exactly_one_level
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionNetwork.endemicLevel."
+    - source: "Networks: convergence for R0 > 1"
+      lean: WaningSIRS.network_always_settles
+      module: ChallengeWaningSIRS
+      status: proved
+      note: "Library: SIRS.InfectionNetwork.settling."
+
+acknowledgements: "Lean 4, Mathlib and their contributors."

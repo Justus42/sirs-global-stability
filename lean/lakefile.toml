@@ -46,3 +46,10 @@ name = "ChallengeAgeSIRS"
 
 [[lean_lib]]
 name = "SolutionAgeSIRS"
+
+# The same for a fifth, separate entry: SIRS with an arbitrary course of infectivity, one population and networks.
+[[lean_lib]]
+name = "ChallengeWaningSIRS"
+
+[[lean_lib]]
+name = "SolutionWaningSIRS"
