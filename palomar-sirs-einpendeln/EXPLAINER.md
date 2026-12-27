@@ -31,7 +31,7 @@ One might suspect the timing. If people become infectious only after two weeks, 
 **Much depends on how much the time of protection varies from person to person,** measured as standard deviation divided by mean. If protection lasts 12 months on average, 71% means a standard deviation of about 8.5 months, and 48% one of about 5.8 months. For gamma distributions, a common family, there is an exact limit at about 71% (shape 2), in one closed population:
 
 - **From 71% on, every infection with *R₀ > 1* settles,** whenever people are infectious.
-- **Below 71% there are waves that never end, for some course of infectivity.** This course is constructed to fit and is artificial, and the theorem covers only *R₀* close to 1. According to a calculation, the proof reaches *R₀* of about 1.31 at a variation of 58%, and only about 1.03 at 67%. In our simulations the infection also settles below 71% with other courses of infectivity.
+- **Below 71% there are waves that never end, for some course of infectivity.** This course is constructed to fit and is artificial, and the theorem covers only *R₀* close to 1. According to a calculation, the proof reaches *R₀* of about 1.31 at a variation of 58%, and only about 1.03 at 67%. In our simulations the infection also settles below 71% with some other courses of infectivity.
 
 The ordinary SIRS model with two phases of equal mean length is a gamma distribution of shape 2 and lies exactly at this limit.
 

@@ -21,7 +21,7 @@ Alle drei Punkte sind in Lean bewiesen, einem Programm, das Beweise Schritt für
 
 **3. Wo die Grenze liegt.** Gemessen wird, um wie viel Prozent ihres Mittelwerts die Schutzdauer von Mensch zu Mensch schwankt (Standardabweichung durch Mittelwert). Bei Gammaverteilungen, einer üblichen Familie, liegt die genaue Grenze bei rund 71 %:
 - **Ab 71 % pendelt sich jede Infektion ein,** egal wann Menschen ansteckend sind.
-- **Unter 71 % sind Dauerwellen möglich.** Bewiesen ist das nur für einen passend gebauten, künstlichen Ansteckungsverlauf und nur für R0 knapp über 1. Bei anderen Verläufen pendelt sich die Infektion in Rechnungen auch dort ein.
+- **Unter 71 % sind Dauerwellen möglich.** Bewiesen ist das nur für einen passend gebauten, künstlichen Ansteckungsverlauf und nur für R0 knapp über 1. Bei manchen anderen Verläufen pendelt sich die Infektion in Rechnungen auch dort ein.
 
 Ein Beispiel: Hält der Schutz im Mittel 12 Monate, bedeuten 71 % eine Standardabweichung von rund 8,5 Monaten.
 
@@ -79,7 +79,7 @@ We prove in Lean 4, for a basic reproduction number R0 above 1:
 
 1. Ordinary protection: the infection always settles. As in the ordinary SIRS model, a person passes through two phases after an infection, each ending at a constant rate, so that its length is random, and is then fully susceptible again. It does not matter when people are infectious, as long as infectiousness is bounded and ends with their protection at the latest. This also holds with births and deaths, and in networks of cities if the infection can get from every city to every city, perhaps through others. It remains true if people become more careful as the risk of infection around them grows, provided that they react to the present risk without delay and that more infectious people never infect fewer.
 
-2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness, the past infections and the mean time of protection, and the infection settles.
+2. Everybody protected for exactly the same time: the infection need not settle. There are examples, in one closed population, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, keep R0, the mean infectiousness at every time after the infection, the past infections and the mean time of protection, and the infection settles.
 
 3. Where the limit lies. We measure variation as the standard deviation of the time of protection divided by its mean, in one closed population. For gamma distributions, a common family, the exact limit is about 71% (shape 2). From there on every infection settles, whenever people are infectious. Below it, waves that never end are possible: we prove them for infectiousness constructed to fit and for R0 slightly above 1. For any other distribution there are such waves if the variation is at most 48.34%.
 
