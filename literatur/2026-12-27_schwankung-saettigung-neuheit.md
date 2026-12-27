@@ -117,8 +117,17 @@ sowohl (6.2) als auch (6.3) verletzt sind.
   G(I) = I/(1+αI), α > 0 und fester Verzögerung h. E∗ ist das Gleichgewicht mit Infektion, R0 > 1.
 - *(6.2), großer Schutzverlust:* δ > βγ/(α(μ+γ)+β) − μ. Dort Muroya, Enatsu, Nakata 2011 zugeschrieben.
 - *(6.3), kleiner Schutzverlust:* 0 ≤ δ < δ₂(α), eine ausdrückliche Schranke aus Theorem 1.2 dort.
-- Offen ist also ein mittlerer Bereich von δ. Ein Zahlenbeispiel dort (α = 1,1, δ = 0,003) liegt darin, und die
-  Simulation läuft ins Gleichgewicht.
+- Offen ist also ein mittlerer Bereich von δ. Die Schranke δ₂(α) hängt von zwei Konstanten ab, die man in gewissen
+  Grenzen wählen darf.
+- *Berichtigt am 27.12.2026:* Das Zahlenbeispiel der Arbeit (α = 1,1, δ = 0,003, die Simulation läuft ins
+  Gleichgewicht) liegt nur mit den Konstanten des Originals im offenen Bereich (δ₂ = 0,0022 bei B = 10). Welche das
+  sind, ist aus den Zahlen erschlossen. Mit den besten zulässigen Konstanten ist δ₂ = 0,0060 bei B = 10 und 0,0033 bei
+  B = 30. Dann gilt (6.3), und Folgerung 6.1 der Arbeit deckt den Punkt ab.
+- *Sicheres Beispiel für den offenen Bereich:* B = 10, μ = 0,02, β = 0,05, γ = 0,077, α = 0,1, δ = 0,03, h beliebig.
+  (6.2) verlangt δ über 0,0445, (6.3) δ unter höchstens 0,0044. Beide sind für jede zulässige Wahl der Konstanten
+  verletzt, auch bei B = 30. Quelle für diesen und den vorigen Punkt: Prüfbericht in PR 408,
+  `pruefungen/schutzverlauf-verzoegerung-lean-aussage/BERICHT.md`, Abschnitt 4. Hier nachgerechnet wurden nur die
+  Grenzen aus (6.2), nicht δ₂.
 
 **Dieselbe Lücke in einer zweiten Arbeit [V, Autorenfassung].** Enatsu, Messina, Nakata, Muroya, Russo, Vecchio 2012,
 „Global dynamics of a delayed SIRS epidemic model with a wide class of nonlinear incidence rates“, J. Appl. Math.
