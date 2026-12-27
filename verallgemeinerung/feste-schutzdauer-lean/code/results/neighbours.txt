@@ -1,0 +1,4 @@
+r=2.2 R0=3.0 disturbance .3, last sixth of 3000 time units:   t=2500 F 0.9091..0.9091
+r=2.1 R0=6 disturbance .1, last sixth of 3000 time units:   t=2500 F 0.0967..5.3184
+r=2.6 R0=4 disturbance .1, last sixth of 3000 time units:   t=2500 F 0.0644..2.8641
+r=5 R0=3 disturbance .1, last sixth of 3000 time units:   t=2500 F 0.0002..1.7141
