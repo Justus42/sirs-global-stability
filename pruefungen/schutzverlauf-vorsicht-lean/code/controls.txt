@@ -1,0 +1,13 @@
+ok, accepted: control of the controls: only a comment changed | 
+ok, rejected: EndemicLevel and Settling with 1 ≤ R0 | error: SIRS/InfectionResponse/Main.lean:256:61: Type mismatch
+ok, rejected: EndemicLevel and Settling without irreducibility | error: SIRS/InfectionResponse/Main.lean:253:45: Application type mismatch: The argument
+ok, rejected: Settling without infection at the start | error: SIRS/InfectionResponse/Main.lean:336:27: Application type mismatch: The argument
+ok, rejected: R0 without the slopes r i | error: SIRS/InfectionResponse/Main.lean:237:2: 'change' tactic failed, pattern
+ok, rejected: OnePopulation: susceptible fraction with F₁ in the place of g F₁ | error: SIRS/InfectionResponse/Controls.lean:142:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ok, rejected: OnePopulation: F tends to g F₁ | error: SIRS/InfectionResponse/Controls.lean:141:12: Application type mismatch: The argument
+ok, rejected: course: infections with F in the place of g F in the equation of F | error: SIRS/InfectionResponse/Existence.lean:43:2: unsolved goals
+ok, rejected: course: F may be negative | error: SIRS/InfectionResponse/Existence.lean:37:102: Application type mismatch: The argument
+ok, rejected: response may decrease | error: SIRS/InfectionResponse/Response.lean:24:23: Function expected at
+ok, rejected: effect per infectious person may grow | error: SIRS/InfectionResponse/Response.lean:36:23: Application type mismatch: The argument
+ok, rejected: slope 0 allowed | error: SIRS/InfectionResponse/Response.lean:42:55: Application type mismatch: The argument
+ok, rejected: slope not tied to g | error: SIRS/InfectionResponse/Response.lean:30:51: Application type mismatch: The argument

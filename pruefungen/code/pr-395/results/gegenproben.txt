@@ -1,0 +1,29 @@
+unchanged: Sequence ok; Transform ok; Infectivity ok; Solve ok; Variation ok; Sharp ok; Gamma ok; Statement ok; Protection ok; Wave ok; Main ok;
+unchanged: audit exit 0
+gap: Solve ok; Variation ok; Sharp ok; Gamma ok; Statement ok; Protection ok; Wave ok; Main ok;
+gap: audit exit 1
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.littleVariationGivesWaves depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.gammaWaves depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.wavesExist depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.Coeffs.exists_wave depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.hasWave depends on sorryAx
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.exists_profile depends on sorryAx
+axiom: Variation ok; Sharp ok; Gamma ok; Statement ok; Protection ok; Wave ok; Main ok;
+axiom: audit exit 1
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.littleVariationGivesWaves depends on SIRS.ProtectionSpread.second_moment
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.leastVariation depends on SIRS.ProtectionSpread.second_moment
+FORBIDDEN AXIOM: SIRS.ProtectionSpread.second_moment depends on SIRS.ProtectionSpread.second_moment
+bound-0.4835: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:35:4: error: linarith failed to find a contradiction;
+variation-up-to-0.49: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:95:78: error: Application type mismatch: The argument;
+gamma-shape-2: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:120:41: error: Application type mismatch: The argument;
+gamma-other-variation: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:119:4: error: Type mismatch;
+larger-wave-bound: Statement ok; Protection ok; Wave FAILS: Wave.lean:173:67: error: Type mismatch;
+half-period: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:83:30: error: Type mismatch;
+bound-without-sine-condition: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:33:14: error: Application type mismatch: The argument;
+infinite-variance-allowed: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:93:15: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal ;
+R0-equal-1: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:83:46: error: Application type mismatch: The argument;
+infectivity-below-protection: Statement ok; Protection ok; Wave FAILS: Wave.lean:510:11: error: Invalid `⟨...⟩` notation: The expected type;
+past-of-other-phase: Statement ok; Protection ok; Wave FAILS: Wave.lean:619:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern;
+protection-reversed: Statement ok; Protection FAILS: Protection.lean:27:40: error: Application type mismatch: The argument;
+sharp-below-bound: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:72:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern;
+waves-without-negative-sine: Statement ok; Protection ok; Wave ok; Main FAILS: Main.lean:82:17: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal ;

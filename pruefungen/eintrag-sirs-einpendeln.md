@@ -1,0 +1,164 @@
+# Gegenlese des Eintrags „When does an infection with waning immunity settle?“
+
+27.12.2026, Prüfer: Claude Opus 5.6 (KI), dieselbe Sitzung wie bei der Gegenlese von Eintrag 3 (`eintrag-alter-punkt-4.md`). An Aussagen, Beweisen und Texten dieses Eintrags nicht beteiligt.
+**Geprüfter Stand:** Commit `c0108e9f7c94ce17c4b85352dd71867203a90354` (Zweig `claude/project-thread-wk6k3o`). Zuerst nur `lean/ChallengeWaningSIRS.lean` gelesen, danach die Texte, die Bilder, die Metadaten, die Prüfberichte und die Literaturberichte. Am Eintrag habe ich nichts geändert.
+**Nicht geprüft:** die Beweise in der Bibliothek (dafür die Berichte in Abschnitt 3), die Originalarbeiten und der Lauf auf GitHub mit `lake comparator`.
+
+## 1. Urteil
+
+**Die Lean-Dateien sind ohne Befund. Die Texte sind im Ganzen richtig und vorsichtig, aber vier Stellen sollten vor der Freigabe des Abstracts geändert werden (Befunde 1 bis 4).** Zwei davon stehen im Abstract. Kein Befund betrifft einen Satz oder Beweis. Neuheit wird nirgends behauptet.
+
+| Frage | Ergebnis |
+|---|---|
+| 21 Sätze für sich verständlich und vollständig | **ja**, Abschnitt 2 |
+| Gleich den geprüften Aussagen | **ja**, Abschnitt 3 |
+| Versprechen die Texte zu viel | **an vier Stellen**, Befunde 1 bis 3 und 5 |
+| „Nur R0 knapp über 1“, „passend gebauter Verlauf“, „nur Gammaverteilungen“ | **stehen überall**, wo sie hingehören, nur im Bild fehlt ein Zusatz (Befund 7) |
+| Literatur und Lesestand | **stimmen** mit den Berichten überein, eine empfohlene Arbeit fehlt (Befund 8) |
+| Verständlich, Abstract kurz genug | **ja**, mit zwei Vorschlägen (Befund 9). 2906 Zeichen, 491 Wörter, kürzer als bei Eintrag 3 (3248 Zeichen) |
+| Metadaten | **wie bei den bisherigen Einträgen**, Angaben zu den Prüfungen an zwei Stellen ungenau (Befund 4) |
+
+## 2. Was die 21 Sätze sagen, in eigenen Worten
+
+Nur aus der Challenge-Datei, vor dem Lesen der Texte.
+
+**Gewöhnlicher Schutz, eine Bevölkerung.** Nach der Ansteckung zwei Phasen, die mit den Raten c, d > 0 enden. Alle sterben mit derselben Rate m ≥ 0 und werden durch Empfängliche ersetzt. Die Ansteckungsfähigkeit darf beliebig von der Zeit seit der Ansteckung abhängen, sie ist messbar und höchstens ein festes Vielfaches der Wahrscheinlichkeit, noch geschützt zu sein.
+
+1. `exactly_one_course`: Jeder zulässige Start hat genau einen Verlauf, nichts darin ist negativ. R0 beliebig.
+2. `exactly_one_level`: Bei R0 > 1 gibt es genau ein Gleichgewicht mit Infektion, mit ausdrücklicher Formel. Empfänglich ist dort der Anteil 1/R0.
+3. `always_settles`: Bei R0 > 1 läuft jeder Verlauf dorthin, wenn die anfangs Infizierten noch jemanden anstecken können.
+
+**Dasselbe in Netzen** aus endlich vielen Städten mit eigenen Raten und eigenem Ansteckungsverlauf je Städtepaar.
+
+4. `network_exactly_one_course`: Genau ein Verlauf zu jedem Start, ohne Bedingung an das Netz.
+5. `network_exactly_one_level`: Kann die Infektion **von jeder Stadt in jede** gelangen und ist R0 > 1, gibt es genau ein Gleichgewicht mit Infektion, und in jeder Stadt ist sie vorhanden.
+6. `network_always_settles`: Unter denselben Bedingungen läuft jeder Verlauf in jeder Stadt dorthin, wenn am Start in mindestens einer Stadt Ansteckung wirkt.
+
+**Vorsicht.** Statt mit der Ansteckungskraft F steckt man sich mit der Rate g(F) an. g(0) = 0, g fällt nie, g(x)/x wächst nie, die Steigung bei 0 ist endlich und positiv. R0 zählt bei wenigen Fällen.
+
+7. bis 9. `caution_exactly_one_course`, `caution_exactly_one_level`, `caution_always_settles`: die Sätze 4 bis 6 mit Vorsicht.
+10. `caution_one_population`: Für eine Bevölkerung ist die Ansteckungskraft im Gleichgewicht die einzige positive Lösung einer ausdrücklichen Gleichung, **und** jeder Verlauf mit Infektion läuft dorthin.
+11. `caution_examples`: Keine Vorsicht, eine Obergrenze und zwei Arten allmählicher Sättigung erfüllen die Bedingungen.
+
+**Schutz von genau gleicher Dauer.** Eine geschlossene Bevölkerung, alle genau eine Zeiteinheit gleich stark ansteckend, alle genau die Zeit r geschützt.
+
+12. `waves_exist`: Zu jedem n ≥ 1 und jedem q gibt es ein r > 2n − 1, ein R0 > 1 und eine Welle, die nie endet, mit Periode (r + 1)/n und Ausschlägen mindestens um den Faktor q. Ob das die kleinste Periode ist, bleibt offen.
+13. `wave_in_numbers`: Eine davon hat r zwischen 2,2 und 2,4, R0 zwischen 3,2 und 3,6 und Ausschläge mindestens um den Faktor 1,5.
+14. `past_determines_course`: Die Vergangenheit legt den Verlauf fest.
+15. `ordinary_case`: Das Modell mit zwei Phasen ist ohne Geburten und Todesfälle ein Sonderfall der allgemeinen Gleichungen, wenn sein Start aus einer Vergangenheit kommt.
+16. `settles_with_ordinary_protection`: Ersetzt man in einer solchen Welle den festen Schutz durch zwei gleich lange Phasen mit demselben Mittel und behält R0, mittleren Ansteckungsverlauf und frühere Ansteckungen, läuft alles ins Gleichgewicht.
+
+**Beliebig verteilte Schutzdauer**, eine geschlossene Bevölkerung. Schwankung heißt Standardabweichung durch Mittel.
+
+17. `little_variation_gives_waves`: Ist sie höchstens 48,34 %, gibt es zu jedem R0 zwischen 1 und einer Schranke R₁ > 1 **einen** zulässigen Ansteckungsverlauf mit einer Welle, die nie endet. R₁ hängt von der Verteilung ab.
+18. `gamma_waves`: Dasselbe für jede Gammaverteilung mit Form über 2.
+19. `gamma_exactly_one_course`: Bei jeder Form hat jede zulässige Vergangenheit genau einen Verlauf.
+20. `gamma_settles`: Bei Form höchstens 2 läuft für **jeden** zulässigen Ansteckungsverlauf und **jedes** R0 > 1 jeder Verlauf mit Infektion ins Gleichgewicht.
+21. `gamma_exact_limit`: Gleichbedeutend sind Form höchstens 2, Schwankung mindestens 1/√2, „alles pendelt sich ein“ und „es gibt keine Dauerwelle“, die beiden letzten über alle Ansteckungsverläufe hinweg.
+
+Die Erklärungen in der Datei nennen dieselben Voraussetzungen und Grenzen. Sie versprechen nicht mehr, als die Sätze sagen. Eine Kleinigkeit: Im Kopf steht `gamma_exactly_one_course` in einem Punkt „of shape at most 2“, der Satz gilt aber für jede Form.
+
+## 3. Lean-Dateien
+
+| Prüfung | Ergebnis |
+|---|---|
+| `lake build ChallengeWaningSIRS SolutionWaningSIRS` | ohne Fehler |
+| Jede Deklaration der Challenge gegen die gleichnamige der Solution | 101 verglichen, **kein Unterschied** (`results/compare.txt`) |
+| Axiome der Lösungsdatei | nur `propext`, `Classical.choice`, `Quot.sound` |
+| Lücken in der Challenge | genau 21, eine je Satz |
+| `leanchecker SolutionWaningSIRS`, `source_check.py` | ohne Beanstandung |
+| Kopfzeile `module` | in allen `.lean`-Dateien |
+| Namen in Vergleichsdatei, Challenge, `alignment` und den Tabellen im EXPLAINER | überall dieselben 21 |
+
+**Vergleich mit den geprüften Aussagen.** `statements.py` stellt die Definitionen nebeneinander, ohne Kommentare. Wo der Text nicht gleich ist, habe ich ihn Zeile für Zeile gelesen. Es sind nur andere Namen (`protectedBy` statt `stillProtected`, `IsPeriodicWave` statt `IsWave`, `basicNumber` statt `R0`) und eine andere Schreibweise der Voraussetzungen. **Einzige inhaltliche Abweichung:** Bei `little_variation_gives_waves` und `gamma_waves` steht „es gibt eine Periode p > 0“, in der Bibliothek p = 2π/ω für ein ω > 0. Das sagt dasselbe.
+
+**Die geprüften Stände sind die eingebauten:** `Statement.lean` für eine Bevölkerung (`989d6fd5`), alle sieben Dateien zum Netz und `Statement.lean` zur Vorsicht (`2979254a`) haben die Prüfsummen aus den Prüfberichten. Die Ordner `FixedProtection` (`011d28ff`), `ProtectionSpread` (`89eab765`) und `GammaProtection` (`62548d95`) haben die dort genannten Git-Bäume.
+
+**Prüfskripte** (`check.sh`, `compare.sh`, `source_check.py`): Der fünfte Eintrag kommt mit eigenen Gegenproben dazu, keine alte Prüfung ist abgeschwächt.
+
+## 4. Befunde, nach Wichtigkeit
+
+### Vor der Freigabe ändern
+
+**1. Netze: Es fehlt die Bedingung, dass die Städte verbunden sind.** Betrifft Abstract (Punkt 1), EXPLAINER („The answer“) und Kurzfassung (Punkt 1). „This also holds … in networks of cities“ gilt so nicht: Bei zwei Städten ohne Verbindung gibt es mehrere Gleichgewichte mit Infektion, und in einer Stadt ohne Infizierte passiert nichts. Lean verlangt, dass die Infektion von jeder Stadt in jede gelangen kann. Das steht im EXPLAINER erst im technischen Teil. Der Abstract des Netzsatzes nennt es.
+
+- Abstract: „This also holds with births and deaths, and in networks of cities **if the infection can get from every city to every city, perhaps through others**.“
+- Deutsch: „Das gilt auch mit Geburten und Todesfällen und in Netzen von Städten, **wenn die Infektion von jeder Stadt in jede gelangen kann, auch über andere**.“
+- EXPLAINER: „It also holds in a network of cities with different rates, **if the infection can get from every city to every city, perhaps through others**.“
+- Kurzfassung: „Es gilt auch mit Geburten und Todesfällen und in Netzen aus Städten, wenn die Infektion von jeder Stadt in jede gelangen kann.“
+
+**2. Vorsicht: Der Satz handelt vom Ansteckungsdruck, nicht von Fallzahlen.** Betrifft dieselben drei Texte. In Lean hängt die Ansteckungsrate einer Stadt nur davon ab, wie stark der Ansteckungsdruck dort gerade ist (die Ansteckungskraft F). „If people become more careful when there are many cases“ lesen viele als Reaktion auf gemeldete neue Fälle oder auf die Zahl der Infizierten. Das sind hier andere Größen: Neue Fälle hängen auch davon ab, wie viele empfänglich sind, und Infizierte sind je nach Zeit seit der Ansteckung verschieden ansteckend. Dafür ist nichts bewiesen, auch nicht ohne Verzögerung.
+
+- Abstract: „It remains true if people become more careful **as the risk of infection around them grows**, provided that they react **to the present risk** without delay and that more infectious people never infect fewer.“
+- Deutsch: „Es gilt weiter, wenn Menschen vorsichtiger werden, **je größer die Ansteckungsgefahr um sie herum ist**, sofern sie **auf die augenblickliche Gefahr** ohne Verzögerung reagieren und mehr Ansteckende nie weniger Menschen anstecken.“
+- EXPLAINER, „What is not covered“, im Punkt zur Vorsicht ergänzen: „Caution that follows **reported cases, the number of new infections or** the number of deaths **instead of the present force of infection**“.
+- Kurzfassung: „Es gilt auch, wenn Menschen vorsichtiger werden, je größer die Ansteckungsgefahr gerade ist.“ Die Überschriften „Caution at high case numbers“ können bleiben, wenn der Text darunter es genau sagt.
+
+**3. EXPLAINER, fett: „What counts is how much the time of protection varies from person to person“ ist zu stark.** Die Schwankung allein entscheidet nur innerhalb der Gammaverteilungen. Gegenbeispiel: Neun von zehn Menschen sind eine Zeiteinheit geschützt, der zehnte neun. Die Schwankung ist 133 %, trotzdem ist das Sinusmittel bei ω = 3π/2 negativ (−1), und nach `ProtectionSpread.wavesExist` gibt es Dauerwellen. Der EXPLAINER sagt das drei Absätze später selbst, der Abstract schreibt richtig „much depends on“.
+
+- Vorschlag: „**Much depends on how much the time of protection varies from person to person,** measured as standard deviation divided by mean.“
+- Beim Satz „The limit does not carry over to other distributions with the same variation“ kann das Beispiel als Beleg stehen: „For example, if nine in ten people are protected for one unit of time and the tenth for nine, the variation is 133%, and there are such waves for some course of infectivity (from a theorem in the library and a short calculation by hand).“
+
+**4. Angaben dazu, wer was geprüft hat.** `formalization.yaml` (`review`) und EXPLAINER („Who did what“).
+
+- *Aussagen vor dem Beweis gelesen* stimmt nicht ganz. Die Aussage hinter `gamma_exact_limit` (`ExactBorder`) hatte laut `schutzverlauf-gamma-lean-beweis/BERICHT.md`, Abschnitt 2, vorher niemand gelesen, der Prüfer hat sie zusammen mit dem Beweis gelesen. In der Aussage zur festen Schutzdauer kam nach dem Lesen eine Zeile dazu (`past_fits`), die ebenfalls erst der Prüfer des Beweises gelesen hat (`pr-393.md`, Abschnitt 1). Vorschlag: „The statement on the exact limit for gamma distributions and one line in the definition of a wave of fixed length were read only together with the proofs.“
+- *Antigravity fehlt im EXPLAINER.* In den Metadaten steht die Gegenlese des älteren Handbeweises, im EXPLAINER nicht. Vorschlag für „Who did what“: „A model run by **Antigravity** (Google; Gemini 4 Helium, high, according to Justus Jeserigk) read an earlier written proof of convergence, which differs from the one in Lean. It found gaps, which were closed.“
+- *Nach dieser Gegenlese zu ändern:* „No session has reviewed this entry yet“ (EXPLAINER), „not this entry“ und „This entry itself has not been reviewed yet“ (Metadaten).
+
+### Kleiner
+
+**5. „With other courses of infectivity the infection can settle below 71% as well“** (EXPLAINER, ebenso in der Kurzfassung unter Punkt 3) ist gerechnet, nicht in Lean bewiesen, und steht zwischen bewiesenen Sätzen. Eigene Rechnung: Bei Form 3 (58 %) und R0 = 3 pendelt es sich mit zwei verschiedenen Verläufen ein (`results/calc.txt`). Vorschlag: „**In our simulations** the infection also settles below 71% with other courses of infectivity.“ Deutsch: „Bei anderen Verläufen pendelt sich die Infektion **in Rechnungen** auch dort ein.“
+
+**6. Abstract, Punkt 2: Was bleibt gleich?** „Replace only the kind of protection … with the same mean“ lässt offen, was mit R0 ist, und dass es um eine geschlossene Bevölkerung geht. Vorschlag: „There are examples, **in one closed population**, in which the same wave repeats itself forever. Replace only the kind of protection by that of 1, **keep R0, the past infections and the mean time of protection**, and the infection settles.“
+
+**7. Bilder.** Die Zahlen stimmen, beide Skripte liefern sie. (a) Bild 2, rechts: „waves possible, R₀ near 1“ sagt nicht, dass der Ansteckungsverlauf gebaut ist. Das steht nur in der Bildunterschrift, und Bilder werden einzeln weitergegeben. Vorschlag für die Beschriftung: „waves for a constructed course, R₀ near 1“. (b) Bild 1, Unterschrift: „the infection phase lasts 10 days on average“ passt schlecht zu einer Kurve, die von Tag 14 bis 28 ansteckend ist. Besser „the first phase of protection lasts 10 days on average and the second one year“.
+
+**8. Literatur.** Alle Aussagen und Lesestände stimmen mit den vier Berichten vom 27.12.2026 überein, auch die Vorbehalte zu Huo, Yang und Xiang, zu Peng und Yang, zu Muroya, Kuniya und Enatsu und zu Anderson. Autoren, Band, Heft und Seiten zu 17 der 18 DOIs stimmen mit Crossref überein, soweit es sie dort gibt (bei Thieme und van den Driessche fehlt der Band, und als Jahr steht 1998 statt 1999). Peng und Yang führt Crossref nicht.
+- Der Literaturbericht zur Sättigung empfiehlt **beide** Arbeiten von Enatsu, Nakata und Muroya aus 2012. Die zweite fehlt: „Global stability of SIRS epidemic models with a class of nonlinear incidence rates and distributed delays“, Acta Math. Sci. 32(3) (2012), 851–865, 10.1016/S0252-9602(12)60066-6 (Angaben nach Crossref, Autorenfassung laut Literaturbericht gelesen). Vorschlag für „Saturation“: „In a second paper of 2012 the same authors treat slow loss of protection under a further condition.“ Nicht dazuschreiben, dass wir ihre offene Frage beantworten.
+- Bei Peng und Yang steht im Text „The abstract states“, in der Literaturliste „Summary in zbMATH only“. Besser an beiden Stellen „summary in zbMATH“.
+
+**9. Verständlichkeit.** Der Text ist für Leser ohne Mathematikstudium gut lesbar, der technische Teil ist klar abgetrennt. Zwei Stellen im Abstract tragen für sie wenig: „each ending at a constant rate“ (Vorschlag: „each ending at a constant rate, **so that its length is random**“) und „71%“. Dafür im EXPLAINER und in der Kurzfassung ein Beispiel: „If protection lasts 12 months on average, 71% means a standard deviation of about 8.5 months, and 48% one of about 5.8 months.“ Die Länge des Abstracts ist in Ordnung.
+
+**10. Einzelnes**
+- Tabelle im EXPLAINER, `caution_one_population`: Es fehlt, dass auch jeder Verlauf mit Infektion dorthin läuft. Ergänzen: „and every solution with infection at the start tends to it“.
+- `formalization.yaml`, `automation`: „the figure“, es sind zwei. Im EXPLAINER ebenso.
+- EXPLAINER, „What others have proved“: Eine Leerzeile teilt die Liste in zwei.
+
+## 5. Metadaten
+
+- Personen, ORCID, Lizenz und Rolle von Justus Jeserigk („started the project, decided on goals and decides on publication. No idea for a proof came from the maintainer“) wie bei den bisherigen Einträgen. KI-Modelle stehen nur in `automation` und `review`, nicht als Autor.
+- Modelle: Claude Opus 5.6, ChatGPT (Dot) ohne Versionsangabe, Antigravity mit „according to Justus Jeserigk“, alles wie bisher.
+- `description` ist Zeichen für Zeichen der englische Abstract der Kurzfassung, der deutsche sagt dasselbe. Der Titel ist überall gleich.
+- `status.scope` nennt die Grenzen vollständig. Dort fehlt nur, was Befund 2 sagt: „caution … that follows reported cases“.
+- Alle Verweise auf Dateien im Repo haben ein Ziel.
+- Die Lesefassung in der Projektablage unterscheidet sich von `KURZFASSUNG.md` nur in einem Link.
+
+## 6. Offen vor dem Einreichen
+
+So steht es auch in `CHECKLISTE.md`: der volle Lauf auf GitHub samt Comparator, die Zeilen „OFFEN“ und „OPEN“, die Suche in fremden Lean-Repos zu diesen Sätzen, die Freigabe von Titel und Abstract durch Justus. Kein Mathematiker hat Beweise oder Texte gelesen. Verfasser und Prüfer sind dasselbe KI-Modell.
+
+## 7. Nachrechnen
+
+`code/eintrag-sirs-einpendeln/`: `statements.py LEAN_ORDNER` (Vergleich der Definitionen), `calc.py` (Zahlen, zwei Werte 1 und 9, Simulation, braucht numpy und scipy). Vergleich beider Lean-Dateien: `code/pr-324/Compare.lean.txt` als `.lean`, Aufruf `lake env lean --run Compare.lean ChallengeWaningSIRS SolutionWaningSIRS NAMEN`.
+
+## 8. Nachlese der Änderungen, Stand `96e6578`
+
+27.12.2026, dieselbe Sitzung. Gelesen ist jede Änderung gegenüber `c0108e9` im Ordner des Eintrags und in den beiden Lean-Dateien, englisch und deutsch.
+
+**Alle zehn Befunde sind eingearbeitet. Titel und Abstract können Justus vorgelegt werden, am besten nach der ersten Änderung unten.** Beide Punkte sind reine Wortwahl.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Lean-Dateien | nur Kommentare geändert, der Code ist gleich. Neu gebaut ohne Fehler, 101 Deklarationen ohne Unterschied, nur die drei üblichen Axiome |
+| Abstract, Punkt 1 und 2 | **richtig**, keine Bedingung fehlt mehr |
+| `description` in den Metadaten | gleich dem englischen Abstract, 3147 Zeichen |
+| Deutsche Fassung und Lesefassung | sagen dasselbe wie die englische. Die Lesefassung in der Ablage weicht nur in einem Link ab |
+| Neue Angaben zu den Prüfungen, auch zu dieser Gegenlese | **stimmen** |
+| Beispiel mit 133 %, 8,5 und 5,8 Monaten, Bild 2 | **richtig** |
+
+**Zwei Vorschläge:**
+
+1. **Abstract, Punkt 2, englisch:** „keep … the mean infectiousness“ klingt nach einer einzigen Zahl. Gemeint ist der Verlauf, so steht es auch auf Deutsch. Besser: „keep R0, **the mean infectiousness at every time after the infection**, the past infections and the mean time of protection“.
+2. **Unter 71 %, EXPLAINER und Kurzfassung:** „with other courses of infectivity“ und „Bei anderen Verläufen“ lesen sich, als pendle es sich dann immer ein. Das geht auf meinen Vorschlag in Befund 5 zurück und war dort ungenau: In `results/calc.txt` gibt es bei Form 30 und einem einfachen, nicht eigens gebauten Verlauf anhaltende Schwingungen. Besser: „with **some** other courses of infectivity“ und „Bei **manchen** anderen Verläufen“.
+
+Offen bleibt, was in Abschnitt 6 steht.

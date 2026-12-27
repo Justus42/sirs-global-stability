@@ -1,0 +1,14 @@
+1. Memory N for 1 < k < 2: falling, nonnegative, and (N*f)(t) = int_0^t (P - T f)
+   k=1.1 r=2.0: falling True, min 7.11e-16, largest error 1.1e-19
+   k=1.5 r=0.3: falling True, min 5.23e-15, largest error 1.8e-16
+   k=1.9 r=1.0: falling True, min 1.79e-16, largest error 1.3e-34
+2. Kaluza weights for k <= 1: c >= 0, beta falling, beta >= 1/sigma
+   k=0.3 h=0.1: min c 1.3e-31, last beta 0.272962, 1/sigma 0.272962
+   k=0.7 h=0.05: min c 1.5e-19, last beta 0.068872, 1/sigma 0.068872
+   k=1.0 h=0.1: min c -3.3e-16, last beta 0.095163, 1/sigma 0.095163
+   k=1.5 (must fail): c_1 = -0.0154
+3. Courses, mean protection 10, infectious during the first unit of time, R0 = 3; equilibrium S = 0.3333, F = 0.2
+   k=0.5: S in the last tenth 0.3333 to 0.3333, F 0.2000 to 0.2000
+   k=1.5: S in the last tenth 0.3333 to 0.3333, F 0.2000 to 0.2000
+   k=2.0: S in the last tenth 0.3333 to 0.3333, F 0.2000 to 0.2000
+   k=30.0: S in the last tenth 0.0538 to 0.9942, F 0.0000 to 1.6922
