@@ -22,7 +22,7 @@ T = E ζ, **(b)** heißt E sin(ωζ) ≥ 0 für alle ω > 0.
 
 „Nicht gefunden“ heißt nicht „neu“. Mehrere Arbeiten, die Teile enthalten können, sind ungelesen: Anderson 1991,
 1992 und 1993 zur Schwankung von Verzögerungen, Peng und Yang 2020, Muroya, Kuniya und Enatsu 2015 sowie Huo, Yang und
-Xiang 2019 zu Satz 7 (Abschnitt 6).
+Xiang 2019 zu Satz 7 (Abschnitt 7).
 
 ## 2. Satz 1 und Bedingung (b)
 
@@ -79,7 +79,7 @@ Dieser Abschnitt ruht deshalb auf Quellen, die schon vorlagen oder über andere 
 | Quelle | Was dort steht | Abstand zu Satz 7 | Stand |
 |---|---|---|---|
 | **Enatsu, Nakata, Muroya 2012a**, Nonlinear Anal. RWA 13, 2120–2133, [10.1016/j.nonrwa.2012.01.007](https://doi.org/10.1016/j.nonrwa.2012.01.007) | Verteilte Verzögerung. G stetig, wachsend, G(0) = 0, I/G(I) wachsend mit Grenzwert 1 bei 0, also **praktisch dieselbe Klasse** wie in Satz 7, Differenzierbarkeit wird nicht verlangt. Einpendeln für R0 > 1, wenn μ1·S* ≥ δ·R*. Für 1 < R0 ≤ 1 + μ2/γ ist das immer erfüllt | **nächste Arbeit.** Exponentieller Schutz, konstante Genesungsrate, Geburten und Todesfälle, eine Bevölkerung, Bedingung an die Raten. G wirkt auf I(t−τ) unter dem Integral, bei uns wirkt g auf die gesamte Ansteckungskraft | [V] |
-| **Dieselben 2012b**, Acta Math. Sci. 32, 851–865, [10.1016/S0252-9602(12)60066-6](https://doi.org/10.1016/S0252-9602%2812%2960066-6) | Dieselbe Klasse, Einpendeln bei **kleiner** Rate des Schutzverlusts, unter einer zusätzlichen Bedingung an G. Der Fall, dass weder diese noch die Bedingung für große Raten greift, wird für G = I/(1+αI) mit fester Verzögerung ausdrücklich offengelassen | wie oben | [V], Autorenfassung |
+| **Dieselben 2012b**, Acta Math. Sci. 32, 851–865, [10.1016/S0252-9602(12)60066-6](https://doi.org/10.1016/S0252-9602%2812%2960066-6) | Dieselbe Klasse, Einpendeln bei **kleiner** Rate des Schutzverlusts, unter einer zusätzlichen Bedingung an G. Der Fall, dass weder diese noch die Bedingung für große Raten greift, wird für G = I/(1+αI) mit fester Verzögerung ausdrücklich offengelassen, siehe Abschnitt 5 | wie oben | [V], Autorenfassung |
 | Muroya, Enatsu, Nakata 2011, Nonlinear Anal. RWA 12, 1897–1910 | Einpendeln bei **großer** Rate des Schutzverlusts | Bedingung an die Raten | [Z] |
 | Xu, Ma 2009, Chaos Solitons Fractals 41, 2319–2325 | SIRS mit Verzögerung und gesättigter Ansteckung, hinreichende Bedingung | Bedingung an die Raten | [Z] |
 | **Peng, Yang 2020** | SEIRS mit allgemeiner Ansteckung und verteilter Verzögerung, Einpendeln für R0 > 1 laut Kurzfassung ohne genannte Ratenbedingung | **kann einen Teil von Satz 7 enthalten** | [A] |
@@ -88,13 +88,7 @@ Dieser Abschnitt ruht deshalb auf Quellen, die schon vorlagen oder über andere 
 | Chen, Yang, Zhang 2014, [10.3934/mbe.2014.11.449](https://doi.org/10.3934/mbe.2014.11.449) | SIRS mit Infektionsalter, Ansteckung ohne Sättigung, Bedingungen | keine Sättigung | [V] |
 | Cervantes-Pérez, Ávila-Vales, [arXiv 1707.06601](https://arxiv.org/abs/1707.06601) | SIRS mit allgemeiner Funktion f(S, I), gewöhnliche Differentialgleichungen, Bedingungen an f | kein Infektionsalter | [V] |
 
-**Zur offengelassenen Frage in 2012b.** Wörtlich ist dieses Modell in Satz 7 nicht enthalten, denn dort gibt es
-Geburten und Todesfälle. Vermutlich folgt die Antwort aber aus Satz 7: Alle sterben mit derselben Rate μ, und nach
-`verallgemeinerung/schutzverlauf-sirs/SATZ.md`, Abschnitt 6 (i) und (ii), ist das unser Modell mit
-P_μ(a) = e^{−μa}P(a), wobei Bedingung (C) erhalten bleibt. Bei fester Verzögerung h hat die Ansteckung die Form
-S·g(F) [E], bei verteilter Verzögerung im Allgemeinen nicht. Diese Überlegung stammt vom Gegenleser dieses
-Berichts. Sie ist **nicht ausgearbeitet**, stützt sich auf den nur behaupteten Satz 7, und spätere Antworten in der
-Literatur wurden nicht gesucht. Der Eintrag soll keinen Bezug zu dieser Frage behaupten.
+**Zur offengelassenen Frage in 2012b** siehe Abschnitt 5.
 
 **Ohne Geburten und Todesfälle (μ = 0) [E].** Die Bedingung μ1·S* ≥ δ·R* aus 2012a und die für kleine Raten aus
 2012b sind dann bei δ > 0 nicht erfüllbar. Die Bedingung für große Raten, in 2012b als Theorem A angegeben, wird formal zu
@@ -113,7 +107,45 @@ Voraussetzung von [Q] Satz 1 erfüllt (Bezeichnungen aus SATZ.md), er gilt also 
 Eine Arbeit, die beliebiges Infektionsalter, solche Schutzverläufe und Sättigung für alle Raten und alle R0 > 1
 verbindet, wurde nicht gefunden. Die konstanten Raten behandelt im Repo schon `verallgemeinerung/saettigung/SATZ.md`.
 
-## 5. Vorschlag für den Eintrag
+## 5. Die offene Frage bei Enatsu, Nakata und Muroya 2012
+
+**Wo und wie sie dort steht [V, Autorenfassung].** Ende von Abschnitt 6, Seite 10. Wörtlich: „There is still an open
+problem to determine the global asymptotic stability of E∗“. Der Satz geht sinngemäß weiter: für System (6.1), wenn
+sowohl (6.2) als auch (6.3) verletzt sind.
+
+- *System (6.1):* S′ = B − μS − βS·G(I(t−h)) + δR, I′ = βS·G(I(t−h)) − (μ+γ)I, R′ = γI − (μ+δ)R, mit
+  G(I) = I/(1+αI), α > 0 und fester Verzögerung h. E∗ ist das Gleichgewicht mit Infektion, R0 > 1.
+- *(6.2), großer Schutzverlust:* δ > βγ/(α(μ+γ)+β) − μ. Dort Muroya, Enatsu, Nakata 2011 zugeschrieben.
+- *(6.3), kleiner Schutzverlust:* 0 ≤ δ < δ₂(α), eine ausdrückliche Schranke aus Theorem 1.2 dort.
+- Offen ist also ein mittlerer Bereich von δ. Ein Zahlenbeispiel dort (α = 1,1, δ = 0,003) liegt darin, und die
+  Simulation läuft ins Gleichgewicht.
+
+**Was seither dazu gefunden wurde.**
+
+| Quelle | Inhalt | Stand |
+|---|---|---|
+| **Enatsu, Nakata 2014**, Math. Biosci. Eng. 11, 785–805, [10.3934/mbe.2014.11.785](https://doi.org/10.3934/mbe.2014.11.785) | **Lokale** Stabilität für jede nie fallende gesättigte Ansteckung aus ihrer Klasse, jede (auch verteilte) Verzögerung und alle Raten (Satz 3.6 und Bemerkung 3.7). Lokal ist der offene Fall damit erledigt. Am Schluss nennen die Autoren die globale Frage weiter ungeklärt, **sogar für die Ansteckung ohne Sättigung**, und halten eine Vermutung zur globalen Stabilität für denkbar | [V] |
+| Muroya, Enatsu, Li 2013, Int. J. Comput. Math., [10.1080/00207160.2013.790534](https://doi.org/10.1080/00207160.2013.790534) | verwandtes Modell mit zwei Verzögerungen und ohne Sättigung, nur hinreichende Bedingungen | [V], Autorenfassung |
+| Muroya, Kuniya, Enatsu 2015 | mehrere Gruppen, zwei hinreichende Bedingungen, siehe Abschnitt 4 | [A] |
+| Elazzouzi u. a. 2019, [arXiv 1812.09626](https://arxiv.org/abs/1812.09626) | global für jedes R0 > 1 mit verteilter Verzögerung und Sättigung, aber für **Rückfall** (R nach I), nicht für Schutzverlust | [V] |
+| Bai, Mu 2018, [10.11948/2018.402](https://doi.org/10.11948/2018.402) | SIRS mit konkaver Ansteckung, global für Raten des Schutzverlusts in einem bestimmten Bereich. Ob mit Verzögerung, ist ungelesen | [A] |
+| Tang, Teng, Abdurahman 2016, [10.1007/s40840-016-0315-5](https://doi.org/10.1007/s40840-016-0315-5); Kaddar u. a. 2016, [10.1007/s12591-016-0313-y](https://doi.org/10.1007/s12591-016-0313-y); Peng, Yang 2020 | könnten nach dem Titel oder der Kurzfassung einschlägig sein | [T], [T], [A] |
+
+**Ergebnis:** Eine Arbeit, die den offenen Fall global beantwortet, wurde **nicht gefunden**. Das ist kein Nachweis, dass
+er noch offen ist. Durchgesehen wurden nur die Titel der bei Semantic Scholar verzeichneten zitierenden Arbeiten zu
+2012b (54 Einträge), 2012a (88), Muroya u. a. 2011 (39), Nakata, Enatsu, Muroya 2011 (27), Enatsu, Nakata 2014 (10) und
+der Übersicht Nakata u. a. 2014 (19), mit Doppelungen, dazu Websuchen. Die drei Arbeiten der letzten Tabellenzeile sind
+die wichtigsten Lücken.
+
+**Bezug zu Satz 7.** Wörtlich ist das Modell in Satz 7 nicht enthalten, denn dort gibt es Geburten und Todesfälle.
+Vermutlich folgt die Antwort aber aus Satz 7: Alle sterben mit derselben Rate μ, und nach
+`verallgemeinerung/schutzverlauf-sirs/SATZ.md`, Abschnitt 6 (i) und (ii), ist das unser Modell mit
+P_μ(a) = e^{−μa}P(a), wobei Bedingung (C) erhalten bleibt. Bei fester Verzögerung h hat die Ansteckung die Form
+S·g(F) [E], bei verteilter Verzögerung im Allgemeinen nicht. Diese Überlegung stammt vom Gegenleser dieses
+Berichts. Sie ist **nicht ausgearbeitet** und stützt sich auf den nur behaupteten Satz 7. Der Eintrag soll keinen
+Bezug zu dieser Frage behaupten, solange das so ist.
+
+## 6. Vorschlag für den Eintrag
 
 **Nennen, falls die Verstärkungen aufgenommen werden:**
 - zu Satz 1 und Folgerung 3: Lin und Hu (Bedingung (b), Gammaform bis 2), Ehm, Gneiting und Richards (verwandtes
@@ -140,7 +172,7 @@ verbindet, wurde nicht gefunden. Die konstanten Raten behandelt im Repo schon `v
 > by Enatsu, Nakata and Muroya (2012). Our literature search was limited, and several related papers were available
 > to us only as abstracts.
 
-## 6. Suchwege und Lücken
+## 7. Suchwege und Lücken
 
 Gesucht am 27.12.2026 mit Websuche und alphaXiv: Ungleichungen für Verteilungen mit nichtnegativer
 Sinustransformierter, Extremalprobleme für positiv definite Funktionen (Bohman, Turán, Delsarte), relative Varianz
@@ -156,5 +188,5 @@ Nicht erreicht oder nicht gelesen:
 - Die vom Sicherheitsfilter gestoppte Suche zur Schwankung der Immunitätsdauer (Abschnitt 3).
 - Lehrbücher, etwa Lukacs 1970 und die Bücher von MacDonald 1978 und 1989 zu Verzögerungen in der Biologie. Die Grenze bei Gammaform 2
   könnte dort stehen.
-- zbMATH und Crossref waren diesmal nicht abfragbar, eine vollständige Suche nach zitierenden
-  Arbeiten fehlt deshalb.
+- zbMATH und Crossref waren diesmal nicht abfragbar. Zitierende Arbeiten wurden nur zu Abschnitt 5 durchgesehen,
+  nach Titel.
