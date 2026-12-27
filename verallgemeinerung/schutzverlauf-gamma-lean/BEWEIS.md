@@ -1,6 +1,6 @@
 # Beweis: Bei gammaverteilter Schutzdauer mit Form höchstens 2 pendelt sich die Infektion immer ein
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/GammaProtection/` (Zuordnung am Ende). Status **behauptet**: Beweis und Text hat noch keine andere Sitzung geprüft. Aussage: `AUSSAGE.md`. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitte 4 und 8, und `../../literatur/2026-12-27_schwankung-saettigung-neuheit.md`. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/GammaProtection/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft (`../../pruefungen/schutzverlauf-gamma-lean-beweis/BERICHT.md`, bestanden). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Aussage: `AUSSAGE.md`. Einordnung in die Literatur: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, Abschnitte 4 und 8, und `../../literatur/2026-12-27_schwankung-saettigung-neuheit.md`. Neuheit wird nicht behauptet.
 
 **Bezeichnungen.** f Dichte der Schutzdauer, P(t) Wahrscheinlichkeit, nach der Zeit t noch geschützt zu sein (P = 0 für t < 0), T = k/r Mittelwert, g Ansteckungsverlauf (g = 0 für t < 0), J Ansteckungen je Zeit zu allen Zeiten, auch vor 0. ∗ ist die Faltung über alle Zeiten. Dann ist S = 1 − P∗J, F = g∗J und J = S·F ab der Zeit 0. ρ = 1/R0 < 1, c = (1 − ρ)/T.
 
@@ -44,7 +44,7 @@ Hier ist j₀ = 0, Z = P∗v = 1 − X und D(X) = (X − ρ)²/(T·X).
 
 Φ(Z) ist beschränkt. Es bleibt zu zeigen: **∫φ(Z)(J − Z/T) ist nach unten beschränkt.**
 
-**Gitter statt Erneuerungsdichte.** Im Handbeweis hilft hier die Erneuerungsdichte. In Lean geht es über ein Zeitgitter der Weite h: p_n = P(nh) hat nicht fallende Quotienten. Nach Kaluza sind die Zahlen c_i in p_{n+1} = Σ c_i p_{n−i} nicht negativ. β_n = 1 − Σ_{i<n} c_i fällt also, erfüllt Σ β_i p_{n−i} = 1 und ist ≥ 1/σ mit σ = Σp. Aus der Konvexität von Φ folgt durch Umordnen für die Gitterfaltung z
+**Gitter statt Erneuerungsdichte.** Im Handbeweis hilft hier die Erneuerungsdichte. In Lean geht es über ein Zeitgitter der Weite h: p_n = P(nh) hat nicht fallende Quotienten. Nach Kaluza sind die Zahlen c_i in p_{n+1} = Σ c_i p_{n−i} nicht negativ. β_n = 1 − Σ_{i<n} c_i fällt also, erfüllt Σ β_i p_{n−i} = 1 und ist ≥ 1/σ mit σ = Σp. (In Lean steht für σ die obere Schranke (T + h)/h, das genügt.) Aus der Konvexität von Φ folgt durch Umordnen für die Gitterfaltung z
 
 Σ φ(z_n)(x_n − z_n/σ) ≥ −3A·Σ(β_n − 1/σ).
 
@@ -86,7 +86,7 @@ Zwei gleiche Abschnitte, P(t) = (1 + rt)e^{−rt}. Das ist der SIRS-Satz `Infect
 ## 9. Folgerungen und Kontrollen
 
 - **Keine Dauerwelle für k ≤ 2:** Eine Dauerwelle hat F > 0, also enthält ihre Vergangenheit Infektion (`wave_infected`), und S müsste konvergieren.
-- **Grenze:** `border` und `border_settling` sagen, dass k = 2 die genaue Grenze ist, **unter der Voraussetzung `GammaWaves`** (Dauerwellen für k > 2). Diese beweist ein anderer Thread, hier ist sie nur angenommen.
+- **Grenze:** `exactBorder` in `Border.lean` sagt ohne Annahme, dass k = 2 die genaue Grenze ist. Der Satz setzt `settling` und `ProtectionSpread.gammaWaves` (Dauerwellen für k > 2, PR 395) zusammen, über `border` und `border_settling` in `Main.lean`. Diese beiden haben `GammaWaves` noch als Voraussetzung. Für k > 2 geht es nur um manche Ansteckungsverläufe und R0 knapp über 1.
 - Gleichgewicht, Mittelwert, Schwankung, k = 1 und 2 in Formeln und die Beispiele sind direkte Rechnungen.
 
 ## 10. Unterschiede zum Handbeweis
@@ -106,9 +106,9 @@ Für k ≤ 1 das Gitter statt der Erneuerungsdichte, für k > 1 Differenzenquoti
 | 7 | `Convergence.lean` | `renewal`, `Regular.F_tendsto` |
 | Gammaverteilung | `GammaLaw.lean` | `gamma_law`, `gamma_quotients`, `memory_falling`, `gamma_memory` |
 | Übersetzung zur Aussage | `Bridge.lean` | `Regular.isCourse`, `course_unique`, `Regular.exists_F_pos` |
-| 8, 9 | `Main.lean` | `settling` und die übrigen Sätze |
+| 8, 9 | `Main.lean`, `Border.lean` | `settling` und die übrigen Sätze, `exactBorder` |
 
-**Von der Sitzung übernommen, die die Aussage gelesen hat** (aus `pruefungen/schutzschwankung-gamma-lean-aussagen/code/GammaCheck.lean.txt`): `wave_infected`, `noWave`, `border`, `border_settling`, `constant_state`. Diese muss eine dritte Sitzung prüfen.
+**Von der Sitzung übernommen, die die Aussage gelesen hat** (aus `pruefungen/schutzschwankung-gamma-lean-aussagen/code/GammaCheck.lean.txt`): `wave_infected`, `noWave`, `border`, `border_settling`, `constant_state`. Die dritte Sitzung hat sie geprüft.
 
 `storage_bound` in `Core.lean` ist eine Abwandlung des entsprechenden Teils von `InfectionAge.state_tendsto`. Aus `lean/SIRS/ProtectionSpread/Gamma.lean` (anderer Thread) werden Mittelwert, zweites Moment und Integrierbarkeit der Gammaverteilung benutzt.
 
@@ -118,9 +118,10 @@ Selbst ausgeführt am 27.12.2026, Lean und Mathlib 4.37.1:
 
 - `lake build SIRS.GammaProtection.Main`: ohne Fehler und ohne Warnung in den neuen Dateien.
 - `python3 -I scripts/source_check.py .`: keine Beanstandung.
-- `#print axioms` für alle sieben Sätze und die beiden Folgerungen: nur `propext`, `Classical.choice`, `Quot.sound`.
-- `scripts/AxiomAudit.lean` für alle 29 beteiligten eigenen Module: keine Beanstandung.
-- `leanchecker` nimmt alle elf neuen Module an.
+- `#print axioms` für alle sieben Sätze, die beiden Folgerungen und `exactBorder`: nur `propext`, `Classical.choice`, `Quot.sound`.
+- `scripts/AxiomAudit.lean` für alle beteiligten eigenen Module, auch mit `Border.lean`: keine Beanstandung.
+- `leanchecker` nimmt alle zwölf neuen Module an.
 - `Statement.lean` ist unverändert gegenüber der gegengelesenen Fassung.
+- `lake build SIRS` (ganze Bibliothek): ohne Fehler.
 
-Die ganze Bibliothek und `check.sh compare` habe ich nicht vollständig laufen lassen.
+`check.sh compare` läuft nur auf GitHub.

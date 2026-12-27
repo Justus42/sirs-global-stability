@@ -1,6 +1,6 @@
 # Beweis: Einpendeln auch bei Vorsicht oder Sättigung, im Netz
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionResponse/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft und nichts zu ändern gefunden (`../../pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md`). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Aussage: `AUSSAGE.md`. Grundlage ist der Netzbeweis ohne Reaktion, `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Hier steht nur, was anders ist. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionResponse/` (Zuordnung am Ende). Eine dritte Sitzung hat Beweis und Text geprüft und nichts zu ändern gefunden (`../../pruefungen/schutzverlauf-vorsicht-lean/BERICHT.md`). Status **geprüft**: Der volle GitHub-Lauf zu PR 410, der diesen Beweis enthält, ist grün, gemergt als `0082185`. Aussage: `AUSSAGE.md`. Grundlage ist der Netzbeweis ohne Reaktion, `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Hier steht nur, was anders ist. Neuheit wird nicht behauptet.
 
 **Bezeichnungen.** S_i = 1 − y_i − z_i, J_i = S_i·g_i(F_i), K = `nextGen` ohne Reaktion, k_ij der Kern, T_i die mittlere Schutzdauer. Ein Stern bezeichnet das Gleichgewicht, ρ_i = S_i*, q_i = J_i* = ρ_i g_i(F_i*), **σ_i = q_i/F_i***. σ_i ist nicht die Steigung r_i.
 
