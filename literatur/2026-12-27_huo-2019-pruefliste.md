@@ -44,23 +44,23 @@ Dot vergleicht Huo u. a. nicht mit dem Satz oben, sondern mit dem **Netz mit kon
 
 | Eintrag | Was zu vergleichen ist |
 |---|---|
-| **Eintrag 1**, PALOMAR-2026-12-24-000328 | `SIRS.threshold_basic` in `lean/Challenge.lean` ist genau Dots Modell, `threshold` dasselbe mit Geburten und Todesfällen |
-| **Netzsatz**, PALOMAR-2026-12-25-000226 | `NetworkSAIRS.convergence` in `lean/ChallengeNetworkSAIRS.lean` enthält Dots Modell als Sonderfall: keine Geburten, Todesfälle und Impfung, in beiden Stadien gleiche Ansteckung und gleiche Genesungsrate [E] |
+| **Eintrag 1**, PALOMAR-2026-12-24-000328 | `SIRS.threshold_basic` in `lean/Challenge.lean` ist genau Dots Modell, `threshold` erweitert es um Geburten, Todesfälle, Impfung und Sättigung. Dazu `threshold_stages` und `threshold_two_stages`, siehe die Bemerkung zu den zwei Stadien |
+| **Netzsatz**, PALOMAR-2026-12-25-000226 | `NetworkSAIRS.convergence` in `lean/ChallengeNetworkSAIRS.lean` enthält Dots Modell als Sonderfall: keine Geburten, Todesfälle und Impfung, in beiden Stadien gleiche Ansteckung und gleiche Genesungsrate, mit y = A + I (vom Gegenleser nachgerechnet) |
 
-Keiner der beiden Einträge nennt Huo u. a. Im Repo stand die Arbeit seit dem 22.12.2026 nur in `2026-12-22_kernergebnisse.md` (Abschnitt 2.2, Immunstufen), nicht beim Vergleich mit dem Hauptsatz.
+Keiner der beiden Einträge nennt Huo u. a. Im Repo stand die Arbeit vom 22.12. bis zum 27.12.2026 nur in `2026-12-22_kernergebnisse.md` (Abschnitt 2.2, Immunstufen), nicht beim Vergleich mit dem Hauptsatz.
 
 | Nr. | Frage | Warum sie zählt |
 |---|---|---|
-| 13 | Welche Mischungsmatrix steht im Modell? Nur unkorrelierte Mischung nach Knotengrad, oder auch Korrelationen oder beliebige Matrizen? Benutzt der Beweis Symmetrie oder Rang eins? | Bei unkorrelierter Mischung hat W Rang eins. Beliebige irreduzible Matrizen wären dann nicht enthalten [E] |
-| 14 | Dürfen Genesung und Schutzverlust vom Knotengrad abhängen? | Bei uns hat jede Gruppe eigene Raten. Für Rang eins mit gleicher Genesungsrate in allen Gruppen ist das Einpendeln ohnehin bekannt (Gatti, Como 2026, in Eintrag 1 genannt) |
+| 13 | Welche Mischungsmatrix steht im Modell? Nur unkorrelierte Mischung nach Knotengrad, oder auch Korrelationen oder beliebige Matrizen? Benutzt der Beweis Symmetrie oder Rang eins? Wird bei Korrelationen die übliche Kantenbilanz verlangt (gleich viele Kontakte von Grad i zu j wie von j zu i)? | Bei unkorrelierter Mischung hat W Rang eins. Bei korrelierter ist W = β·kᵢ·P(j\|i), und mit Kantenbilanz lässt sich W symmetrisch machen. In beiden Fällen sind beliebige irreduzible Matrizen nicht enthalten. Ohne Kantenbilanz ist das nicht von selbst klar [E] |
+| 14 | Dürfen Genesung und Schutzverlust vom Knotengrad abhängen? | Bei uns hat jede Gruppe eigene Raten. Für Rang eins mit gleicher Genesungsrate in allen Gruppen ist das Einpendeln ohnehin bekannt (Gatti, Como 2026, in Eintrag 1 genannt). Enthält die Arbeit von 2019 diesen Fall, wäre sie dafür die ältere Quelle |
 | 15 | Sind konstante Raten und Rückfall null erlaubt, und folgt daraus **exakt** unser Gleichungssystem, nicht nur ein ähnliches? Stören Geburten, Todesfälle, Glattheitsannahmen oder eine feste Gradverteilung? | Erst dann ist es ein Sonderfall |
 | 16 | Gilt der Satz für alle Starts mit Infektion, auch wenn einzelne Gruppen am Anfang keine Infizierten oder keine Empfänglichen haben? Wird die Persistenz für alle diese Starts bewiesen? | Unsere Sätze verlangen nur Infektion in irgendeiner Gruppe |
 | 17 | Was sagt die Arbeit bei R0 = 1? | Laut Abstract gilt der Teil ohne Infektion nur für R0 < 1. Unsere Einträge schließen R0 = 1 ein |
-| 18 | Ändern die beiden Impfstrategien das Modell, für das Theorem 3.4.6 gilt, oder nur R0? | Der Netzsatz enthält Impfung und Schutzverlust auf Netzen |
+| 18 | Ändern die beiden Impfstrategien das Modell, für das Theorem 3.4.6 gilt, oder nur R0? | Der Netzsatz und `threshold` in Eintrag 1 enthalten Impfung und Schutzverlust auf Netzen |
 
-**Bemerkung zum Netzsatz [E].** Zwei ansteckende Stadien mit konstanten Raten lassen sich für frisch Angesteckte auch als **ein** Stadium schreiben, in dem Ansteckung und Genesung vom Infektionsalter abhängen. Erlauben Huo u. a. eine altersabhängige Genesung (Frage 1), könnte ihr Satz also auch Fälle mit zwei Stadien und verschiedenen Genesungsraten berühren, aber nur für ihre Art der Mischung.
+**Bemerkung zu zwei Stadien (vom Gegenleser nachgerechnet).** Sie betrifft den Netzsatz und in Eintrag 1 `threshold_stages` und `threshold_two_stages`. Zwei ansteckende Stadien mit konstanten Raten lassen sich für frisch Angesteckte auch als **ein** Stadium schreiben, in dem Ansteckung und Genesung vom Infektionsalter abhängen. Erlauben Huo u. a. eine altersabhängige Genesung (Frage 1), könnte ihr Satz also auch Fälle mit zwei Stadien und verschiedenen Genesungsraten berühren, aber nur für ihre Art der Mischung [E]. Sind die Kontaktmatrizen der beiden Stadien nicht proportional, hängt der Ansteckungsverlauf außerdem vom Städtepaar ab. Auch das müsste ihr Modell erlauben.
 
-**Einstufung je Eintrag, nach Dot:** (a) unser Satz folgt als Sonderfall, (b) nur ein echter Sonderfall unseres Satzes ist bekannt, (c) keine direkte Folgerung in eine der Richtungen, (d) offen. Bis zum Volltext gilt überall (d). Ist nur Mischung nach Knotengrad erlaubt, kommt (a) für beide Einträge nicht in Frage [E]. Die Texte der registrierten Einträge ändert nur Justus, falls er das will.
+**Einstufung je Eintrag, nach Dot:** (a) unser Satz folgt als Sonderfall, (b) nur ein echter Sonderfall unseres Satzes ist bekannt, (c) keine direkte Folgerung in eine der Richtungen, (d) offen. Bis zum Volltext gilt überall (d). Ist nur Mischung nach Knotengrad erlaubt, unkorreliert oder mit Kantenbilanz, kommt (a) für beide Einträge nicht in Frage [E]. Die Texte der registrierten Einträge ändert nur Justus, falls er das will.
 
 ## Wie das Ergebnis zu lesen ist (Satz für eine Bevölkerung)
 
