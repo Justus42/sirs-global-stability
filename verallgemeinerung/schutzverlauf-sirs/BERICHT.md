@@ -1,6 +1,6 @@
 # Das gewöhnliche SIRS pendelt sich bei jedem Verlauf der Ansteckungskraft ein
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Beweis von Hand, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Beweis: `SATZ.md`. Der Absatz zu Geburten und Todesfällen kam am 27.12.2026 dazu und ist in dieser Form noch nicht gelesen.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Beweis von Hand, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Beweis: `SATZ.md`. Der Absatz zu Geburten und Todesfällen kam am 27.12.2026 dazu (gelesen in `../../pruefungen/pr-362.md`, Befunde eingearbeitet).
 
 **Ergebnis.** Jeder ist nach der Ansteckung eine Zeit lang geschützt und verliert den Schutz dann auf einen Schlag. Die Infektion pendelt sich dann in jedem Netz von Städten, für jedes R0 über 1 und bei jedem Start mit Infektion ein, wenn die Zeit von der Ansteckung bis zum Ende des Schutzes
 
@@ -11,7 +11,7 @@
 
 In diesem Projekt war das beim gewöhnlichen SIRS bisher nur für Verläufe gezeigt, die langsamer als exponentiell abfallen oder zuerst steigen (Satz 2 aus Runde 15). Einzelne weitere Fälle für eine Stadt folgen aus Gripenberg 1981.
 
-**Mit Geburten und Todesfällen (behauptet).** Dasselbe gilt, wenn in jeder Stadt ständig Menschen sterben und empfängliche Kinder geboren werden. Die Sterberate muss für alle in einer Stadt gleich sein, von Stadt zu Stadt darf sie sich unterscheiden. Der Grund ist einfach: Stirbt jemand und kommt ein empfängliches Kind dazu, wirkt das im Modell so, als hätte dieser Mensch in dem Moment seinen Schutz verloren. Das ändert nur die Verteilung der Schutzdauer, und der Beweis verträgt diese Änderung. Die Idee stammt vom Prüfer des Neuheitsberichts (`../../pruefungen/pr-358.md`), eine dritte Sitzung hat sie genauer gefasst (`../../pruefungen/pr-360.md`).
+**Mit Geburten und Todesfällen (behauptet).** Dasselbe gilt, wenn in jeder Stadt ständig Menschen sterben und empfängliche Kinder geboren werden. Die Sterberate muss für alle in einer Stadt gleich sein, von Stadt zu Stadt darf sie sich unterscheiden. Sterberate und Zahl der Geburten bleiben über die Zeit gleich, die Bevölkerung ist also gleich groß oder nähert sich einem festen Wert. Der Grund ist einfach: Stirbt jemand und kommt ein empfängliches Kind dazu, wirkt das im Modell so, als hätte dieser Mensch in dem Moment seinen Schutz verloren. Das ändert nur, wie lange Schutz und Ansteckung dauern, und der Beweis verträgt diese Änderung. Die Idee stammt vom Prüfer des Neuheitsberichts (`../../pruefungen/pr-358.md`), eine dritte Sitzung hat sie genauer gefasst (`../../pruefungen/pr-360.md`).
 
 **Was gefehlt hatte.** Aus Runde 15 fehlte eine einzige Ungleichung (∗). Allgemein ist sie falsch (`../schutzverlauf-ungleichung/`). Für diese Schutzverläufe ist sie jetzt von Hand gezeigt (Status behauptet), der Beweis ist etwa eine Seite lang.
 

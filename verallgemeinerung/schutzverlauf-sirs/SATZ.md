@@ -1,6 +1,6 @@
 # (∗) gilt für das gewöhnliche SIRS und für Gammaverteilungen mit Form 1 bis 2
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Folgerung 3 und Abschnitt 6 kamen am 27.12.2026 dazu und sind in dieser Form noch nicht gelesen. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Folgerung 3 (Abschnitt 6) kam am 27.12.2026 dazu, gelesen in `../../pruefungen/pr-362.md`, die Befunde sind eingearbeitet. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
 
 Ganz-oder-gar-nicht, ζ > 0 die Zeit von der Ansteckung bis zur Rückkehr der Empfänglichkeit (die ansteckende Zeit zählt mit), P(t) = P(ζ > t), T = Eζ < ∞, S = 1 − P∗J, J = SF. ⟨·⟩ ist der Mittelwert unter einem invarianten Maß auf den Grenzverläufen, zum Beispiel über eine Periode. Dort sind J, S ≥ c0 > 0, beschränkt und gleichgradig stetig ([Q] 4).
 
@@ -132,7 +132,7 @@ Der letzte Schritt ist Lemma 2, denn m(r) = Q(1−Tr) fällt nicht. Also ⟨ln S
 2. ζ_i, die Zeit bis zum Ende des Schutzes **ohne** Sterblichkeit, erfüllt (C), oder 1/P̂_i ist eine Bernstein-Funktion ([Q] Satz 1). Es genügt, dass min(ζ_i, Exp(μ_i)) das erfüllt.
 3. Die Ansteckungskraft eines Menschen ist beschränkt und endet spätestens mit seinem Schutz oder Tod. λ̄_ij rechnet die Sterblichkeit der Stadt j ein. Jedes λ̄_ij, das nicht null ist, ist auf einem Intervall positiv (zum Beispiel, wenn es stetig oder von beschränkter Variation ist). (∫λ̄_ij) ist irreduzibel mit Spektralradius R0 > 1.
 4. J_i = S_iF_i.
-5. Start: F ist nicht für alle Zeiten null. S(0) = 0 und F(0) = 0 sind erlaubt, sonst wie in [Q].
+5. Start: F ist nicht fast überall null. (Ein einzelner Zeitpunkt mit F > 0 genügt nicht: Dann steckt sich niemand an, und die Infektion erlischt.) S(0) = 0 und F(0) = 0 sind erlaubt, sonst wie in [Q].
 
 > **Folgerung 3.** *Dann läuft jeder solche Verlauf ins endemische Gleichgewicht, und dieses ist lokal stabil.*
 
@@ -152,9 +152,9 @@ Dabei ist λ̄ der Verlauf ohne Sterblichkeit. Aus λ̄ ≤ c·P folgt λ̄_μ �
 
 Mit ψ ist auch z ↦ ψ(z+μ) eine Bernstein-Funktion, y ↦ y/(1+μy) ist eine, und Verkettungen sind wieder welche. ψ_μ(0) = ∫P_μ < ∞ ist der Mittelwert von ζ_μ. Also gilt (C) für ζ_μ. Ist 1/P̂ eine Bernstein-Funktion, dann auch 1/P̂_μ(z) = 1/P̂(z+μ).
 
-**(iii) Beschränkte Variation wird nicht gebraucht.** [Q] Abschnitt 4 benutzt sie an zwei Stellen. *Ein Intervall mit λ̄ > 0* steht hier in Voraussetzung 3. *Σ_k sup_{[kδ,(k+1)δ]} λ̄_ij < ∞ im Netz* gilt von selbst, weil λ̄_ij(a) ≤ const·e^{−μ_j a} ist. Die gleichgradige Stetigkeit von F und der letzte Schritt brauchen nur λ̄_ij ∈ L¹.
+**(iii) Beschränkte Variation wird nicht gebraucht.** [Q] Abschnitt 4 benutzt sie an zwei Stellen. *Ein Intervall mit λ̄ > 0* steht hier in Voraussetzung 3. *Σ_k sup_{[kδ,(k+1)δ]} λ̄_ij < ∞ im Netz* gilt von selbst, weil λ̄_ij(a) ≤ const·e^{−μ_j a} ist. Bei N(0) > 1 kann S anfangs über 1 liegen, dann gilt J ≤ max(N(0), 1)·F statt J ≤ F. Das genügt, denn die Grenzverläufe haben S ≤ 1. Die gleichgradige Stetigkeit von F und der letzte Schritt brauchen nur λ̄_ij ∈ L¹.
 
-**(iv) Start.** S' ≥ μ − (μ+F)S mit beschränktem F gibt S(t) > 0 für alle t > 0. Ist F(t0) > 0 in einer Stadt für ein t0 > 0, nimmt man t0 als neuen Anfang. Dort sind die Startbedingungen aus Folgerung 2 erfüllt, schon Genesene sind erlaubt, und die Anfangsterme klingen wie e^{−μt} ab.
+**(iv) Start.** S' ≥ μ − (μ+F)S mit beschränktem F gibt S(t) > 0 für alle t > 0. Nach Voraussetzung 5 ist F in einer Stadt auf einer Zeitmenge mit positivem Maß positiv. Dort ist auch S > 0, also J > 0. Weil λ̄ auf einem Intervall positiv ist, ist F = λ̄∗J + Startterm danach auf einem ganzen Intervall positiv (im Netz in jeder Stadt, die von dort angesteckt wird). Damit läuft [Q] Abschnitt 4 (iv) wie gehabt weiter: Die Positivität setzt sich vorwärts fort, bis F zu allen großen Zeiten positiv ist. Mehr wird vom Start nicht gebraucht, schon Genesene sind erlaubt, und die Anfangsterme klingen wie e^{−μt} ab.
 
 Folgerung 2, angewandt auf ζ_μ, gibt das Einpendeln, [Q] Satz 4 die lokale Stabilität, denn aus (C) wie aus der Bernstein-Eigenschaft von 1/P̂_μ folgt Re P̂_μ ≥ 0. ∎
 
@@ -168,12 +168,12 @@ Bei einer Stadt ist das Gleichgewicht S* = 1/R0, F* = (R0−1)/∫P_μ.
   ψ_μ = 1/μ − (e₃/μ²) / (y² + e₁y + e₂ + e₃/μ) .
   ```
   Das ist genau dann eine Bernstein-Funktion, wenn der Nenner reelle Nullstellen hat, also **e₁² − 4e₂ ≥ 4e₃/μ** (sonst ist die Umkehrtransformierte des Bruchs eine gedämpfte Schwingung mit Vorzeichenwechseln). Bei den Raten 3, 1 und 1/10 heißt das μ ≥ 0,374. Bei festen c₁, c₂, c₃ gilt es für genügend kleines μ nie. SEIRS ist damit im Allgemeinen **nicht** erfasst.
-- *Die offene Frage zu (5.1) bei Nakata u. a. 2014* (behauptet). Nach Angabe des Prüfers, der die Arbeit gelesen hat (S. 236/237), beginnt die Genesung dort mit der Ansteckung, und fest verzögert ist nur die Ansteckungsfähigkeit:
+- *Die 2014 offene Frage zu (5.1) bei Nakata u. a.* (behauptet). Ob sie seither jemand beantwortet hat, wurde nicht gesucht. Nach Angabe des Prüfers, der die Arbeit gelesen hat (S. 236/237), beginnt die Genesung dort mit der Ansteckung, und fest verzögert ist nur die Ansteckungsfähigkeit:
   ```
   (5.1b)  dÊ/dt = βS(t)Î(t) − βS(t−τ̂)Î(t−τ̂)F(τ̂) − (1+η+γ)Ê(t)
   (5.1d)  dR/dt = γ(Î(t)+Ê(t)) − (1+δ)R(t)
   ```
-  Ohne Krankheitstote (η = 0) ist das der Fall μ = 1, ζ = Exp(γ) + Exp(δ), λ̄_μ(a) = βe^{−(1+γ)a} für a ≥ τ̂ und 0 davor. (C) gilt für alle γ, δ > 0, und Folgerung 3 gibt das Einpendeln für jedes R0 > 1. Diese Sitzung konnte die Arbeit nicht abrufen und stützt sich auf die Wiedergabe. Mit Krankheitstoten sagt der Satz nichts. Er gilt auch **nicht** für Modelle, in denen die Genesung erst **nach** einer festen Latenz beginnt: Dort ist ζ ≥ τ̂, ohne Sterblichkeit ist (C) dann verletzt, und mit Sterblichkeit ist (C) nicht gezeigt.
+  Ohne Krankheitstote (η = 0) ist das der Fall μ = 1, ζ = Exp(γ) + Exp(δ), auf Bevölkerung 1 normiert (dort geht sie gegen den Zustrom B) λ̄_μ(a) = βB·e^{−(1+γ)a} für a ≥ τ̂ und 0 davor. (C) gilt für alle γ, δ > 0, und Folgerung 3 gibt das Einpendeln für jedes R0 > 1. Diese Sitzung konnte die Arbeit nicht abrufen, der Prüfer hat die Bemerkung am Original verglichen (`../../pruefungen/pr-362.md`). Mit Krankheitstoten sagt der Satz nichts. Er gilt auch **nicht** für Modelle, in denen die Genesung erst **nach** einer festen Latenz beginnt: Dort ist ζ ≥ τ̂, ohne Sterblichkeit ist (C) dann verletzt, und mit Sterblichkeit ist (C) nicht gezeigt.
 
 **Grenzen.** Nicht erfasst sind
 
