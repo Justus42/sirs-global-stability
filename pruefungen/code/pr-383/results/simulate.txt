@@ -1,0 +1,33 @@
+1. Waves of Satz 2 followed in time (gamma 3, 20% first harmonic): sup distance to the wave / J* (grows by a phase drift of the discretisation; the range of J is what matters)
+  R0=1.1547 steps/period 400: after 1,3,6,12 periods 1.1e-01 3.2e-01 3.9e-01 3.0e-01  J/J* in last period 0.819..1.205
+  R0=1.1547 steps/period 800: after 1,3,6,12 periods 3.8e-03 1.3e-02 2.6e-02 5.3e-02  J/J* in last period 0.819..1.207
+  R0=1.3001 steps/period 400: after 1,3,6,12 periods 8.0e-02 2.6e-01 4.0e-01 9.8e-02  J/J* in last period 0.813..1.214
+  R0=1.3001 steps/period 800: after 1,3,6,12 periods 2.9e-02 9.8e-02 2.0e-01 3.4e-01  J/J* in last period 0.813..1.213
+2. Lemma 6: max Q(g(F)) - Q(F) over 200000 random samples = 1.8e-15
+3. Satz 7: networks, start tiny (1e-6) or large (0.7); sup |J/J*-1| in the last 10% of the time
+   0 R0= 7.66 g=[kink] zeta=[mixture] dev tiny 2.1e-15 large 2.0e-15
+   1 R0= 7.97 g=[kink] zeta=[mixture] dev tiny 6.7e-16 large 7.8e-16
+   2 R0= 9.28 g=[log] zeta=[Exp+Exp] dev tiny 4.4e-16 large 4.4e-16
+   3 R0= 7.39 g=[log, plateau] zeta=[Weibull .7, gamma 1.13] dev tiny 0.0e+00 large 1.9e-15
+   4 R0= 7.40 g=[kink] zeta=[mixture] dev tiny 8.9e-16 large 8.9e-16
+   5 R0= 3.85 g=[1-exp, kink, plateau] zeta=[Weibull .7, Weibull .7, Exp+Exp] dev tiny 2.2e-16 large 1.7e-11
+   6 R0= 8.90 g=[1-exp, 1-exp, log] zeta=[Weibull .7, Exp+Exp, Weibull .7] dev tiny 3.3e-16 large 8.8e-15
+   7 R0= 8.47 g=[1-exp, plateau, log] zeta=[gamma 1.30, Weibull .7, gamma 1.09] dev tiny 1.1e-15 large 1.1e-15
+   8 R0= 7.14 g=[kink] zeta=[gamma 1.38] dev tiny 6.7e-16 large 6.7e-16
+   9 R0= 3.85 g=[log] zeta=[gamma 1.14] dev tiny 3.3e-16 large 3.3e-16
+  10 R0=10.99 g=[x/(1+ax)] zeta=[gamma 1.55] dev tiny 0.0e+00 large 0.0e+00
+  11 R0=11.13 g=[kink] zeta=[Exp+Exp] dev tiny 1.1e-15 large 1.1e-15
+  12 R0= 7.70 g=[1-exp, log, kink] zeta=[Weibull .7, mixture, mixture] dev tiny 1.4e-15 large 9.8e-10
+  13 R0=10.76 g=[x/(1+ax)] zeta=[mixture] dev tiny 2.2e-16 large 2.2e-16
+  14 R0= 4.17 g=[1-exp] zeta=[gamma 1.22] dev tiny 3.3e-16 large 1.1e-16
+  15 R0= 8.32 g=[1-exp] zeta=[gamma 1.17] dev tiny 1.1e-15 large 1.1e-15
+  16 R0= 9.04 g=[linear, x/(1+ax), kink] zeta=[Exp+Exp, Exp+Exp, Weibull .7] dev tiny 2.7e-15 large 1.1e-11
+  17 R0= 4.44 g=[linear, plateau] zeta=[Weibull .7, gamma 1.91] dev tiny 6.7e-16 large 6.7e-16
+  18 R0= 2.49 g=[x/(1+ax)] zeta=[gamma 1.14] dev tiny 4.4e-16 large 4.4e-16
+  19 R0= 7.74 g=[log, plateau] zeta=[gamma 1.25, gamma 1.53] dev tiny 4.4e-16 large 4.4e-16
+  20 R0= 2.42 g=[linear, x/(1+ax), 1-exp] zeta=[mixture, Exp+Exp, Exp+Exp] dev tiny 4.4e-16 large 4.4e-16
+  21 R0=10.40 g=[plateau] zeta=[gamma 1.73] dev tiny 6.7e-16 large 6.7e-16
+  22 R0= 9.49 g=[log, log, log] zeta=[mixture, mixture, Weibull .7] dev tiny 3.9e-15 large 2.3e-10
+  23 R0=12.00 g=[log, kink, linear] zeta=[Weibull .7, gamma 1.02, Weibull .7] dev tiny 2.4e-15 large 2.4e-15
+  runs not settled: 0
+  control, fixed protection (condition (b) violated), g = x/(1+.05x), R0=4: dev 4.52  (must not settle)

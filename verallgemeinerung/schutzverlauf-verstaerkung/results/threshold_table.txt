@@ -1,0 +1,12 @@
+infectious period gamma shape 1
+  protection/infection = 25  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:   <5%    27%    38%    38%    25%    15%
+  protection/infection = 50  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:   <5%    45%    45%    28%    16%    12%
+  protection/infection = 100  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    41%    50%    41%    19%    13%     9%
+  protection/infection = 200  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    50%    50%    20%    14%    10%     7%
+  protection/infection = 400  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    58%    24%    14%    11%     7%     5%
+infectious period gamma shape 4
+  protection/infection = 25  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:   <5%    43%    47%    39%    19%    14%
+  protection/infection = 50  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    37%    50%    50%    19%    17%    11%
+  protection/infection = 100  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    50%    53%    19%    19%    13%     8%
+  protection/infection = 200  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    58%    21%    23%    14%     9%     6%
+  protection/infection = 400  cv below which equilibrium unstable, R0=1.1,1.3,1.5,2,3,5:    58%    16%    16%    10%     7%   <5%

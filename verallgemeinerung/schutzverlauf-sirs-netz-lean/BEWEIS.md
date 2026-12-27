@@ -1,6 +1,6 @@
 # Beweisweg: die Ljapunow-Funktion im Netz
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet, ungelesen**: von einer Sitzung hergeleitet und in Lean ausgeführt (`lean/SIRS/InfectionNetwork/`), von niemandem gelesen. Aussage: `AUSSAGE.md`. Grundlage ist der Beweis für eine Bevölkerung, `../schutzverlauf-sirs-lean/BEWEIS.md`, dessen Abschnitte hier mit „E1“ bis „E5“ zitiert werden. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Von einer Sitzung hergeleitet und in Lean ausgeführt (`lean/SIRS/InfectionNetwork/`), von einer anderen von Hand nachgerechnet und mit Lean verglichen (PR 382, `../../pruefungen/schutzverlauf-sirs-netz-lean.md`). Status **behauptet**, bis der volle GitHub-Lauf grün ist. Aussage: `AUSSAGE.md`. Grundlage ist der Beweis für eine Bevölkerung, `../schutzverlauf-sirs-lean/BEWEIS.md`, dessen Abschnitte hier mit „E1“ bis „E5“ zitiert werden. Neuheit wird nicht behauptet.
 
 ## 1. Bezeichnungen
 
@@ -63,14 +63,14 @@ Sei A_i(t) = Σ_j ∫_0^t k_ij(t−s)J_j(s)ds, also F_i = F₀_i + A_i. Sei τ >
 - Ist K_ij > 0, speist A_j die Stadt i, mit k = k_ij und c = s₀.
 - „Speist“ ist transitiv: Zwei Kerne hintereinander sind die Faltung der Kerne.
 - Das Netz ist irreduzibel. Also speist jede Stadt jede andere und über einen Rundweg auch sich selbst.
-- Infektion am Start in Stadt i₀ gibt J_{i₀} > 0 auf einer Menge mit positivem Maß, also A_i > 0 zu einer Zeit in einer Stadt i mit K_{i,i₀} > 0, und damit in jeder Stadt.
+- Infektion am Start in Stadt i₀ gibt J_{i₀} > 0 auf einer Menge mit positivem Maß, also A_i > 0 zu einer Zeit in einer Stadt i mit K_{i,i₀} > 0, und damit in jeder Stadt. „Speist“ sieht nur Zeiten nach τ. Deshalb nimmt man erst eine Zeit p > 0 mit A_i(p) > 0 und wählt dann τ = p/2, so auch in Lean (`Regular.spread`).
 - Für jede Stadt einzeln gilt nun die Lage von E5 (iv) mit dem Kern des Rundwegs. Das gibt A_i > 0 ab einer Zeit und −ln A_i(t) ≤ C₁ + C₂t.
 
 Ob eine Stadt sich selbst ansteckt, spielt keine Rolle.
 
 ## 5. Gleichgewicht
 
-Existenz und Eindeutigkeit führt `endemicLevel` auf den vorhandenen Netzsatz zurück: γ_i = c_i+m_i, W_ij = K_ij(c_j+m_j), Immunitätsrate (c_i+m_i)(d_i+m_i)/c_i. Dieser Lean-Beweis stammt von der Sitzung, die die Aussage gelesen hat, ebenso `onePopulation` und `exampleTheorem`. Ihn muss deshalb eine dritte Sitzung lesen.
+Existenz und Eindeutigkeit führt `endemicLevel` auf den vorhandenen Netzsatz zurück: γ_i = c_i+m_i, W_ij = K_ij(c_j+m_j), Immunitätsrate (c_i+m_i)(d_i+m_i)/c_i. Dieser Lean-Beweis stammt von der Sitzung, die die Aussage gelesen hat, ebenso `onePopulation` und `exampleTheorem`. Alle drei hat eine dritte Sitzung gelesen (PR 382, Abschnitt 4 des Berichts).
 
 ## 6. Zuordnung zu den Lean-Dateien
 
@@ -88,10 +88,10 @@ Existenz und Eindeutigkeit führt `endemicLevel` auf den vorhandenen Netzsatz zu
 
 ## 7. Prüfläufe
 
-Selbst ausgeführt am 27.12.2026, Lean und Mathlib 4.37.1. Das ersetzt keine Prüfung durch eine andere Sitzung.
+Selbst ausgeführt am 27.12.2026, Lean und Mathlib 4.37.1. Der Prüfer hat sie wiederholt und auch die ganze Bibliothek gebaut (PR 382).
 
 - `lake build SIRS.InfectionNetwork.Controls` läuft ohne Fehler durch.
 - `source_check.py` meldet nichts, `sorry` kommt nicht vor.
 - Axiom-Audit über alle eingebundenen Module: nur `propext`, `Classical.choice`, `Quot.sound`.
 - `leanchecker` nimmt alle sieben Dateien an, jede einzeln geprüft.
-- Die ganze Bibliothek und `check.sh compare` sind nicht lokal gelaufen.
+- `check.sh compare` ist nicht lokal gelaufen, das macht GitHub.

@@ -1,0 +1,4 @@
+'FixedCheck.same_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCheck.only_of_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCheck.start_without_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCheck.wave_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

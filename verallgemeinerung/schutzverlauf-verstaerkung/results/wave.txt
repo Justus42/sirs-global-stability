@@ -1,0 +1,16 @@
+shape 4 cv 50% period/T 1.05
+   R0=1.7001 delay=0.0207 J/mean in [0.812,1.214] minS=0.574 residual=6.7e-16
+   R0=1.0065 delay=0.0002 J/mean in [0.812,1.214] minS=0.993 residual=5.3e-16
+shape 3 cv 58% period/T 0.79
+   R0=1.3017 delay=0.0049 J/mean in [0.903,1.103] minS=0.765 residual=6.0e-16
+   R0=1.0032 delay=0.0001 J/mean in [0.903,1.103] minS=0.997 residual=4.1e-16
+shape 2.5 cv 63% period/T 0.52
+   R0=1.1151 delay=0.0008 J/mean in [0.951,1.051] minS=0.896 residual=4.0e-16
+   R0=1.0017 delay=0.0000 J/mean in [0.951,1.051] minS=0.998 residual=5.0e-16
+shape 2.2 cv 67% period/T 0.21
+   R0=1.0281 delay=0.0000 J/mean in [0.980,1.020] minS=0.973 residual=5.1e-16
+   R0=1.0007 delay=0.0000 J/mean in [0.980,1.020] minS=0.999 residual=6.1e-16
+shape 2 cv 71% period/T 0.31
+   none (linear condition cannot be met)
+shape 1.5 cv 82% period/T 0.31
+   none (linear condition cannot be met)

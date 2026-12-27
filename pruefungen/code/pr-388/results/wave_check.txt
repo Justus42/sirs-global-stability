@@ -1,0 +1,5 @@
+R0=1.1683 period=1.30900 lag of infection 1.309428, sd 4.30e-04 = 3.28e-04 periods, Fourier residual 8.5e-17
+mean of P by quadrature 16.9175518748, closed form 16.9175518748
+time domain: max |J - S F| / J* = 1.3e-13,  J/J* in [0.728, 1.333],  S in [0.85539, 0.85646], F > 0: True
+(*) over one period: <J/S>exp<ln S>/<J> - 1 = -9.751e-08
+largest A/B over all w for this law: 2.12e-03
