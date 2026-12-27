@@ -1,6 +1,6 @@
 # (∗) gilt für das gewöhnliche SIRS und für Gammaverteilungen mit Form 1 bis 2
 
-26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
+26.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-355.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Folgerung 3 und Abschnitt 6 kamen am 27.12.2026 dazu und sind in dieser Form noch nicht gelesen. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell, (∗) und Vermutung A. Kurzfassung: `BERICHT.md`.
 
 Ganz-oder-gar-nicht, ζ > 0 die Zeit von der Ansteckung bis zur Rückkehr der Empfänglichkeit (die ansteckende Zeit zählt mit), P(t) = P(ζ > t), T = Eζ < ∞, S = 1 − P∗J, J = SF. ⟨·⟩ ist der Mittelwert unter einem invarianten Maß auf den Grenzverläufen, zum Beispiel über eine Periode. Dort sind J, S ≥ c0 > 0, beschränkt und gleichgradig stetig ([Q] 4).
 
@@ -18,6 +18,7 @@ Anders gesagt: (1/f̂ − 1)/z ist eine Bernstein-Funktion mit dem Wert T bei 0.
 |---|---|---|
 | **Satz 1** | Unter (C) gilt (∗): ⟨J/S⟩·exp⟨ln S⟩ ≥ ⟨J⟩, mit Gleichheit nur, wenn S und J konstant sind | behauptet |
 | **Folgerung 2** | Erfüllt in einem Netz jede Stadt (C) oder die Voraussetzung von [Q] Satz 1, dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, jedes R0 > 1 und jeden Start mit Infektion (S(0) > 0 in jeder Stadt, F(0) nicht überall 0) alles ins Gleichgewicht. Am Anfang dürfen auch schon Genesene und noch Geschützte da sein. Genau daran scheitert (b) ⇒ (a) für andere ζ (`../schutzverlauf-ungleichung/`). Für ζ aus (C) ist (b) ⇒ (a) in Vermutung A also von Hand gezeigt | behauptet |
+| **Folgerung 3** | Dasselbe gilt mit **Geburten und Todesfällen**, wenn in jeder Stadt alle mit derselben Rate μ_i > 0 sterben und Neugeborene empfänglich sind. Genaue Voraussetzungen und Grenzen: Abschnitt 6 | behauptet |
 | **Beispiele** | (C) gilt für 1. **ζ = I + D mit I ~ Exp(c), D ~ Exp(d) unabhängig, alle c, d > 0 (gewöhnliches SIRS)**, 2. Gammaverteilungen mit Form 1 ≤ k ≤ 2, 3. ζ = I + D mit I ~ Exp(c) und D aus zwei Exponentialzeiten gemischt, falls E I lang genug ist (Abschnitt 5) | behauptet |
 
 (C) enthält Re P̂ ≥ 0: P̂ = 1/(z + 1/ψ) mit der rechten Seite ψ aus (1), und Re ψ(iω) ≥ T > 0. Aus (C) folgt Var ζ ≤ T² (ψ'(0) ≥ 0, falls das zweite Moment endlich ist). [Q] Satz 1 verlangt umgekehrt ein nie steigendes Risiko, dort ist Var ζ ≥ T². Die Klassen berühren sich nur bei der Exponentialverteilung.
@@ -121,15 +122,80 @@ Der letzte Schritt ist Lemma 2, denn m(r) = Q(1−Tr) fällt nicht. Also ⟨ln S
 
 **Trägt der Weg für alle Verteilungen mit einem Gipfel?** So nicht. Lemma 1 gilt immer. Ohne (C) hat ⟨Q(X)(S−X)⟩ aber kein festes Vorzeichen: Bei nie steigendem Risiko (Var ζ > T²) ist es für monotones Q genau umgekehrt, obwohl (∗) dort nach [Q] Satz 1 auch gilt. Ein gemeinsamer Beweis müsste beide Fälle verbinden.
 
-## 6. Kontrollen (`check.py`, Gleitkomma, `results/check.txt`)
+## 6. Folgerung 3: Geburten und Todesfälle
+
+**Woher die Idee kommt.** Vom Prüfer des Neuheitsberichts (`../../pruefungen/pr-358.md`, Abschnitt 4). Eine dritte Sitzung hat sie gelesen, die Voraussetzungen genau gefasst und erweitert (`../../pruefungen/pr-360.md`: eigene Rate je Stadt, schwächere Bedingung an λ̄, Startbedingung, SEIRS). Hier ist alles neu nachgerechnet.
+
+**Voraussetzungen.** Für jede Stadt i:
+
+1. Jeder stirbt mit derselben konstanten Rate μ_i > 0, unabhängig von Alter, Infektion und Schutz. Von Stadt zu Stadt darf die Rate verschieden sein. Neugeborene sind empfänglich und bleiben in ihrer Stadt. Ihr Zustrom ist konstant, die Bevölkerung geht also gegen einen festen Wert, der auf 1 gesetzt ist (verschiedene Größen stecken in λ̄_ij).
+2. ζ_i, die Zeit bis zum Ende des Schutzes **ohne** Sterblichkeit, erfüllt (C), oder 1/P̂_i ist eine Bernstein-Funktion ([Q] Satz 1). Es genügt, dass min(ζ_i, Exp(μ_i)) das erfüllt.
+3. Die Ansteckungskraft eines Menschen ist beschränkt und endet spätestens mit seinem Schutz oder Tod. λ̄_ij rechnet die Sterblichkeit der Stadt j ein. Jedes λ̄_ij, das nicht null ist, ist auf einem Intervall positiv (zum Beispiel, wenn es stetig oder von beschränkter Variation ist). (∫λ̄_ij) ist irreduzibel mit Spektralradius R0 > 1.
+4. J_i = S_iF_i.
+5. Start: F ist nicht für alle Zeiten null. S(0) = 0 und F(0) = 0 sind erlaubt, sonst wie in [Q].
+
+> **Folgerung 3.** *Dann läuft jeder solche Verlauf ins endemische Gleichgewicht, und dieses ist lokal stabil.*
+
+*Beweis.* **(i) Zurück auf das alte Modell.** Stirbt ein Mensch und kommt ein empfänglicher dazu, ist das für S und F dasselbe, als würde dieser Mensch in dem Augenblick wieder empfänglich. Stirbt ein Empfänglicher, ändert sich nichts. Bei Bevölkerung 1 ist das Modell also genau das aus [Q] mit
+
+```
+ζ_μ = min(ζ, Exp(μ)) (unabhängig) ,   P_μ(a) = e^{−μa}P(a) ,   S = 1 − P_μ∗J ,   λ̄_μ(a) = e^{−μa}λ̄(a) .     (7)
+```
+
+Dabei ist λ̄ der Verlauf ohne Sterblichkeit. Aus λ̄ ≤ c·P folgt λ̄_μ ≤ c·P_μ, also Zulässigkeit. War die Bevölkerung am Anfang N(0) ≠ 1, kommt in S der Term (N(0)−1)e^{−μt} dazu. Er klingt ab und fehlt auf den Grenzverläufen, und nur dort wird gerechnet.
+
+**(ii) (C) bleibt erhalten.** Sei ψ = (1−f̂)/(zf̂) die linke Seite von (1). Aus zP̂ = 1 − f̂ folgt ψ = P̂/(1−zP̂), also 1/ψ(z) = 1/P̂(z) − z. Mit P̂_μ(z) = P̂(z+μ):
+
+```
+1/ψ_μ(z) = 1/P̂(z+μ) − z = μ + 1/ψ(z+μ) ,    ψ_μ(z) = ψ(z+μ) / (1 + μψ(z+μ)) .                           (8)
+```
+
+Mit ψ ist auch z ↦ ψ(z+μ) eine Bernstein-Funktion, y ↦ y/(1+μy) ist eine, und Verkettungen sind wieder welche. ψ_μ(0) = ∫P_μ < ∞ ist der Mittelwert von ζ_μ. Also gilt (C) für ζ_μ. Ist 1/P̂ eine Bernstein-Funktion, dann auch 1/P̂_μ(z) = 1/P̂(z+μ).
+
+**(iii) Beschränkte Variation wird nicht gebraucht.** [Q] Abschnitt 4 benutzt sie an zwei Stellen. *Ein Intervall mit λ̄ > 0* steht hier in Voraussetzung 3. *Σ_k sup_{[kδ,(k+1)δ]} λ̄_ij < ∞ im Netz* gilt von selbst, weil λ̄_ij(a) ≤ const·e^{−μ_j a} ist. Die gleichgradige Stetigkeit von F und der letzte Schritt brauchen nur λ̄_ij ∈ L¹.
+
+**(iv) Start.** S' ≥ μ − (μ+F)S mit beschränktem F gibt S(t) > 0 für alle t > 0. Ist F(t0) > 0 in einer Stadt für ein t0 > 0, nimmt man t0 als neuen Anfang. Dort sind die Startbedingungen aus Folgerung 2 erfüllt, schon Genesene sind erlaubt, und die Anfangsterme klingen wie e^{−μt} ab.
+
+Folgerung 2, angewandt auf ζ_μ, gibt das Einpendeln, [Q] Satz 4 die lokale Stabilität, denn aus (C) wie aus der Bernstein-Eigenschaft von 1/P̂_μ folgt Re P̂_μ ≥ 0. ∎
+
+Bei einer Stadt ist das Gleichgewicht S* = 1/R0, F* = (R0−1)/∫P_μ.
+
+**Drei Bemerkungen.**
+
+- *Lebenslanger Schutz* (ζ = ∞) ist enthalten: ζ_μ ist exponentiell, ψ_μ = 1/μ. Das ist das SIR-Modell mit Geburten und Todesfällen, für das solche Sätze bekannt sind.
+- *SEIRS* (ζ Summe dreier Exponentialzeiten mit Raten c₁, c₂, c₃) erfüllt (C) ohne Sterblichkeit nicht. Mit e₁, e₂, e₃ für Summe, Summe der Paarprodukte und Produkt ist ψ = (z²+e₁z+e₂)/e₃ und nach (8) mit y = z+μ
+  ```
+  ψ_μ = 1/μ − (e₃/μ²) / (y² + e₁y + e₂ + e₃/μ) .
+  ```
+  Das ist genau dann eine Bernstein-Funktion, wenn der Nenner reelle Nullstellen hat, also **e₁² − 4e₂ ≥ 4e₃/μ** (sonst ist die Umkehrtransformierte des Bruchs eine gedämpfte Schwingung mit Vorzeichenwechseln). Bei den Raten 3, 1 und 1/10 heißt das μ ≥ 0,374. Bei festen c₁, c₂, c₃ gilt es für genügend kleines μ nie. SEIRS ist damit im Allgemeinen **nicht** erfasst.
+- *Die offene Frage zu (5.1) bei Nakata u. a. 2014* (behauptet). Nach Angabe des Prüfers, der die Arbeit gelesen hat (S. 236/237), beginnt die Genesung dort mit der Ansteckung, und fest verzögert ist nur die Ansteckungsfähigkeit:
+  ```
+  (5.1b)  dÊ/dt = βS(t)Î(t) − βS(t−τ̂)Î(t−τ̂)F(τ̂) − (1+η+γ)Ê(t)
+  (5.1d)  dR/dt = γ(Î(t)+Ê(t)) − (1+δ)R(t)
+  ```
+  Ohne Krankheitstote (η = 0) ist das der Fall μ = 1, ζ = Exp(γ) + Exp(δ), λ̄_μ(a) = βe^{−(1+γ)a} für a ≥ τ̂ und 0 davor. (C) gilt für alle γ, δ > 0, und Folgerung 3 gibt das Einpendeln für jedes R0 > 1. Diese Sitzung konnte die Arbeit nicht abrufen und stützt sich auf die Wiedergabe. Mit Krankheitstoten sagt der Satz nichts. Er gilt auch **nicht** für Modelle, in denen die Genesung erst **nach** einer festen Latenz beginnt: Dort ist ζ ≥ τ̂, ohne Sterblichkeit ist (C) dann verletzt, und mit Sterblichkeit ist (C) nicht gezeigt.
+
+**Grenzen.** Nicht erfasst sind
+
+- Krankheitstote und jede andere Sterblichkeit, die vom Zustand abhängt,
+- verschiedene Sterberaten im selben Ort, auch nach Alter: Die Lebensdauer ist hier exponentiell verteilt,
+- nichtlineare Ansteckungsgesetze (J ≠ S·F),
+- Umzüge zwischen den Städten,
+- Neugeborene, die geschützt, geimpft oder infiziert sind.
+
+Über R0 ≤ 1 wird nichts gesagt.
+
+## 7. Kontrollen (`check.py`, Gleitkomma, `results/check.txt`)
 
 - Lemma 1: Q₋ < Q₊ auf einem Raster in ρ und x, beide nicht wachsend. (4) an 20000 zufälligen Punkten, immer negativ.
 - Lemma 2 und (∗) an je 3000 zufälligen periodischen Verläufen für SIRS (Raten 1 und 1, 1 und 1/30) und Gamma (Form 1,2, 1,5, 2): keine Verletzung über den Rundungsfehler hinaus. Beim SIRS ist Lemma 2 auf 10⁻⁸ eine Gleichung.
 - Gegenprobe Gamma mit Form 6: (∗) und Lemma 2 werden verletzt gefunden.
+- Zu Abschnitt 6: Formel (8) gegen die Definition, dazu (∗) und Lemma 2 für min(ζ, Exp(μ)) mit SIRS, Gamma 1,5, lebenslangem Schutz und SEIRS (μ = 0,5), ohne Verletzung. Gegenprobe SEIRS mit μ = 0,02: Lemma 2 wird verletzt gefunden.
 
-## 7. Schwache Stellen
+## 8. Schwache Stellen
 
 1. (6): Gleichheit über Laplace-Transformierte und das Abschneiden in der Vergangenheit.
 2. Lemma 1 (iii): die Zurückführung auf s = 1 über konkav/konvex.
 3. Folgerung 2 stützt sich ganz auf [Q] Abschnitt 4 bis 6 (gelesen in `../../pruefungen/pr-332.md`, kein Lean).
-4. Neuheit nicht gesucht, nicht behauptet.
+4. Folgerung 3 übernimmt [Q] Abschnitt 4 mit schwächeren Voraussetzungen an λ̄. Das ist hier nur an den zwei genannten Stellen begründet.
+5. Neuheit: `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`. Nicht behauptet.

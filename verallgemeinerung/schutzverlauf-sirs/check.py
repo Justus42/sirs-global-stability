@@ -3,7 +3,9 @@
 1. Lemma 1: G_x(p) > G_x(r) type separation, i.e. Q_minus(x) < Q_plus(x) on a grid, both nonincreasing.
 2. The quadratic identity and monotone function used in its proof.
 3. The mean value inequality <m(r)(Z - T r)> >= 0 and (*) for random periodic infection histories.
-4. Negative control: a gamma law of shape 6, where (*) must fail for some history.
+   Negative control: a gamma law of shape 6, where (*) must fail for some history.
+4. Births and deaths: formula (8) for psi_mu, and part 3 for min(zeta, Exp(mu)).
+   Negative control: three exponential stages (SEIRS) with small mu, where (C) fails.
 """
 import numpy as np
 
@@ -85,4 +87,37 @@ for name, f, T in (
     ("control: gamma, shape 6", lambda z: (1 + z) ** -6.0, 6.0),
 ):
     a, b = run(f, T, 3000)
+    print(f"   {name:32s} {a:12.3e} {b:28.3e}")
+
+
+def killed(P, mu):
+    """Laplace transform and mean of min(zeta, Exp(mu)), P the Laplace transform of the curve P(t)."""
+    return (lambda z: 1 - z * P(z + mu)), P(mu)
+
+
+def curve(fhat):
+    return lambda z: (1 - fhat(z)) / z
+
+
+def seirs(z):
+    return 0.3 / ((3 + z) * (1 + z) * (0.1 + z))
+
+
+err = 0
+for f in (lambda z: 1 / ((1 + z) * (1 + 30 * z)), lambda z: (1 + z) ** -1.5, seirs):
+    for mu in (0.02, 0.5):
+        z = np.geomspace(0.01, 100, 50)
+        fm = killed(curve(f), mu)[0](z)
+        psi = (1 - f(z + mu)) / ((z + mu) * f(z + mu))
+        err = max(err, np.abs((1 - fm) / (z * fm) / (psi / (1 + mu * psi)) - 1).max())
+print("4. largest relative error of formula (8):", f"{err:.1e}")
+for name, P, mu in (
+    ("exp + exp, 1 and 1/30, mu 0.02", curve(lambda z: 1 / ((1 + z) * (1 + 30 * z))), 0.02),
+    ("gamma, shape 1.5, mu 0.05", curve(lambda z: (1 + z) ** -1.5), 0.05),
+    ("lifelong immunity, mu 0.02", lambda z: 1 / z, 0.02),
+    ("SEIRS 3, 1, 1/10, mu 0.5", curve(seirs), 0.5),
+    ("control: SEIRS, mu 0.02", curve(seirs), 0.02),
+):
+    fm, Tm = killed(P, mu)
+    a, b = run(fm, Tm, 3000)
     print(f"   {name:32s} {a:12.3e} {b:28.3e}")
