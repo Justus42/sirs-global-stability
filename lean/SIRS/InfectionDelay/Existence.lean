@@ -218,13 +218,16 @@ theorem infectious_nonneg (H : Regular P A y z J M) (hP : P.Valid) (hA : A.Admis
   · rw [infectious, ite_eq_left h]; exact hA.past_nonneg hP θ
   · rw [H.infectious_eq hP h]; exact mul_nonneg hP.size_pos.le (H.y_nonneg θ h)
 
+theorem infectious_continuous (H : Regular P A y z J M) (hP : P.Valid) (hA : A.Admissible P) :
+    Continuous (infectious P A y) := by
+  refine Continuous.if_le (hA.past_continuous hP) (H.y_cont.const_mul _) continuous_id continuous_const fun θ hθ => ?_
+  have e : θ = 0 := hθ
+  rw [e, ← H.infectious_eq hP le_rfl, infectious, ite_eq_left le_rfl]
+
 /-- The rate at which a susceptible person is infected is continuous. -/
 theorem rate_continuous (H : Regular P A y z J M) (hP : P.Valid) (hA : A.Admissible P) :
     Continuous fun t => P.β * P.G (infectious P A y (t - P.h)) := by
-  have icont : Continuous (infectious P A y) := by
-    refine Continuous.if_le (hA.past_continuous hP) (H.y_cont.const_mul _) continuous_id continuous_const fun θ hθ => ?_
-    have e : θ = 0 := hθ
-    rw [e, ← H.infectious_eq hP le_rfl, infectious, ite_eq_left le_rfl]
+  have icont := H.infectious_continuous hP hA
   unfold Params.G
   refine continuous_const.mul (Continuous.div (by fun_prop) (by fun_prop) fun t => ?_)
   have := mul_nonneg hP.α_pos.le (H.infectious_nonneg hP hA (t - P.h))

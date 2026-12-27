@@ -23,6 +23,42 @@ open SIRS.AgeStructure SIRS.InfectionAge
 
 variable {P : Params} {A : Start} {y z J : ℝ → ℝ} {M : ℝ}
 
+/-- The comparison of the rates in the Lyapunov function, if the true susceptible part `s` is replaced by `T`. -/
+theorem rate_compare {g : ℝ → ℝ} {r ρ σ q x x₁ s T d s₀ L : ℝ} (hr : InfectionResponse.IsResponse g r) (hx : 0 < x)
+    (hx₁ : 0 < x₁) (hq : 0 < q) (hρ : 0 < ρ) (e1 : ρ * g x₁ = q) (e2 : σ * x₁ = q) (hL : g x ≤ L) (hs₀ : 0 < s₀)
+    (hs : s₀ ≤ s) (hT : s₀ / 2 ≤ T) (hd : |s - T| ≤ d) :
+    ρ * (g x * (s / T)) - q * Real.log (ρ * (g x * (s / T)) / q) ≤
+      σ * x - q * Real.log (σ * x / q) + (ρ * L / (s₀ / 2) + q / s₀) * d := by
+  have hf0 := hr.pos hx
+  have hs2 : 0 < s := hs₀.trans_le hs
+  have hT2 : 0 < T := (half_pos hs₀).trans_le hT
+  have hd0 : 0 ≤ d := (abs_nonneg _).trans hd
+  have hL0 : 0 ≤ L := hf0.le.trans hL
+  have h1 := hr.entropy' hx hx₁ hq e1 e2
+  have h2 : Real.log (ρ * (g x * (s / T)) / q) = Real.log (ρ * g x / q) - Real.log (T / s) := by
+    rw [show ρ * (g x * (s / T)) / q = ρ * g x / q / (T / s) by field_simp, Real.log_div (by positivity) (by positivity)]
+  have h3 : Real.log (T / s) ≤ d / s₀ := by
+    have h4 := Real.log_le_sub_one_of_pos (div_pos hT2 hs2)
+    have h5 : T / s - 1 = (T - s) / s := by field_simp
+    rw [h5] at h4
+    refine h4.trans ?_
+    have h6 : T - s ≤ d := (le_abs_self _).trans (by rwa [abs_sub_comm])
+    exact (div_le_div_of_nonneg_right h6 hs2.le).trans (div_le_div_of_nonneg_left hd0 hs₀ hs)
+  have h4 : ρ * (g x * (s / T)) ≤ ρ * g x + ρ * L / (s₀ / 2) * d := by
+    have h5 : g x * (s / T) - g x = g x * (s - T) / T := by field_simp
+    have h6 : g x * (s - T) / T ≤ L * d / (s₀ / 2) := by
+      have h7 : g x * (s - T) ≤ L * d :=
+        (mul_le_mul_of_nonneg_left ((le_abs_self _).trans hd) hf0.le).trans (mul_le_mul_of_nonneg_right hL hd0)
+      exact (div_le_div_of_nonneg_right h7 hT2.le).trans
+        (div_le_div_of_nonneg_left (mul_nonneg hL0 hd0) (half_pos hs₀) hT)
+    have h8 := mul_le_mul_of_nonneg_left (h5.trans_le h6) hρ.le
+    have e : ρ * (L * d / (s₀ / 2)) = ρ * L / (s₀ / 2) * d := by ring
+    linarith
+  have h5 := mul_le_mul_of_nonneg_left h3 hq.le
+  have e : (ρ * L / (s₀ / 2) + q / s₀) * d = ρ * L / (s₀ / 2) * d + q * (d / s₀) := by ring
+  rw [h2, e]
+  linarith
+
 namespace Regular
 
 /-- The rate at which a susceptible person is infected. -/
@@ -302,42 +338,15 @@ theorem state (H : Regular P A y z J M) (hP : P.Valid) (hδ : 0 < P.δ) (hA : A.
             Start.ratio_le (A := A) hP (show 0 ≤ t by linarith)]) (hr.le_slope h1.le) (hrpos t ht).1.le hn0.le
       _ = _ := by field_simp
   · -- the error in the comparison of the rates
-    set f := P.response (y (t - P.h)) with hf
-    obtain ⟨hf0, hfL⟩ := hrpos t ht
-    set s := A.ratio P t - y t - z t with hs'
-    set T := 1 - y t - z t with hT'
-    have hs1 : s₀ ≤ s := hS t (by linarith)
-    have hs2 : 0 < s := hs0.trans_le hs1
-    have hT1 : s₀ / 2 ≤ T := hT t ht
-    have hT2 : 0 < T := (half_pos hs0).trans_le hT1
-    have hd : |s - T| = ε t := by rw [← hεr t]; congr 1; ring
-    have h1 := hr.entropy' (x := y (t - P.h)) (x₁ := I₁ / P.size) (hypos _ (by linarith)) (by positivity) hq0 eq1 rfl
-    have eF : F t = f * (s / T) := by simp only [hF]; rw [hJ' t ht]; ring
-    have h2 : Real.log (ρ * F t / q) = Real.log (ρ * f / q) - Real.log (T / s) := by
-      rw [eF, show ρ * (f * (s / T)) / q = ρ * f / q / (T / s) by field_simp, Real.log_div (by positivity) (by positivity)]
-    have h3 : Real.log (T / s) ≤ ε t / s₀ := by
-      have h4 := Real.log_le_sub_one_of_pos (div_pos hT2 hs2)
-      have h5 : T / s - 1 = (T - s) / s := by field_simp
-      rw [h5] at h4
-      refine h4.trans ?_
-      have h6 : T - s ≤ ε t := by rw [← hd, abs_sub_comm]; exact le_abs_self _
-      exact (div_le_div_of_nonneg_right h6 hs2.le).trans (div_le_div_of_nonneg_left (hε0 t) hs0 hs1)
-    have h4 : ρ * F t ≤ ρ * f + ρ * L / (s₀ / 2) * ε t := by
-      have h5 : F t - f = f * (s - T) / T := by rw [eF]; field_simp
-      have h6 : f * (s - T) / T ≤ L * ε t / (s₀ / 2) := by
-        have h7 : f * (s - T) ≤ L * ε t :=
-          (mul_le_mul_of_nonneg_left (by rw [← hd]; exact le_abs_self _) hf0.le).trans
-            (mul_le_mul_of_nonneg_right hfL (hε0 t))
-        exact (div_le_div_of_nonneg_right h7 hT2.le).trans
-          (div_le_div_of_nonneg_left (mul_nonneg hL0.le (hε0 t)) (half_pos hs0) hT1)
-      have h8 := mul_le_mul_of_nonneg_left (h5.trans_le h6) hρ0.le
-      have e : ρ * (L * ε t / (s₀ / 2)) = ρ * L / (s₀ / 2) * ε t := by ring
-      linarith
-    have h5 := mul_le_mul_of_nonneg_left h3 hq0.le
-    have e : E₀ * |A.excess P| * Real.exp (-P.μ * t) = ρ * L / (s₀ / 2) * ε t + q * (ε t / s₀) := by
-      simp only [hE₀, hε]; ring
-    rw [h2, e]
-    linarith
+    obtain ⟨-, hfL⟩ := hrpos t ht
+    have hd : |A.ratio P t - y t - z t - (1 - y t - z t)| ≤ ε t := by
+      rw [← hεr t]; exact le_of_eq (congrArg _ (by ring))
+    have h1 := rate_compare (σ := P.μ + P.γ) hr (hypos _ (by linarith)) (div_pos hI₁ hN) hq0 hρ0 eq1 rfl hfL hs0
+      (hS t (by linarith)) (hT t ht) hd
+    have eF : F t = P.response (y (t - P.h)) * ((A.ratio P t - y t - z t) / (1 - y t - z t)) := by
+      simp only [hF]; rw [hJ' t ht]; ring
+    rw [eF, mul_assoc E₀]
+    exact h1
   · -- the infections decay at most exponentially
     have h1 : l * Real.exp (-((P.μ + P.γ) * t)) ≤ J t := by
       rw [hJ' t ht]
@@ -389,8 +398,9 @@ theorem exactlyOneCourseAnySize : ExactlyOneCourseAnySize := by
   ring
 
 /-- Every course with infection in the start tends to the equilibrium with infection, whatever the size of the population. -/
-theorem settlingAnySize : SettlingAnySize := by
-  intro P hP hδ _ S₁ I₁ R₁ hE A hA hAI S I R H'
+theorem tends {P : Params} (hP : P.Valid) (hδ : 0 < P.δ) {S₁ I₁ R₁ : ℝ} (hE : IsEndemic P S₁ I₁ R₁) {A : Start}
+    (hA : A.Admissible P) (hAI : A.Infected P) {S I R : ℝ → ℝ} (H' : IsCourse P A S I R) :
+    Tendsto S atTop (𝓝 S₁) ∧ Tendsto I atTop (𝓝 I₁) ∧ Tendsto R atTop (𝓝 R₁) := by
   have hN := hP.size_pos
   have hμ := hP.μ_pos
   have hsum : S₁ + I₁ + R₁ = P.size := by
@@ -426,14 +436,5 @@ theorem settlingAnySize : SettlingAnySize := by
     refine h2.congr' ?_
     filter_upwards [eventually_ge_atTop 0] with t ht
     rw [e3 ht]
-
-/-- The case in which both conditions fail, whatever the size of the population. -/
-theorem bothFailAnySize : BothFailAnySize := by
-  intro P hP hR S₁ I₁ R₁ hE _ C₁ C₂ hC hslow
-  refine settlingAnySize P hP ?_ hR S₁ I₁ R₁ hE
-  have h1 : lossBound P C₁ C₂ ≤ P.δ := by
-    by_contra! h
-    exact hslow ⟨hP.δ_nonneg, h⟩
-  exact (lossBound_pos hP hC.C₁_pos hC.C₂_pos).trans_le h1
 
 end SIRS.InfectionDelay
