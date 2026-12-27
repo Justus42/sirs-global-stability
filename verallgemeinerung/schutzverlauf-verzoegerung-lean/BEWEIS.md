@@ -1,6 +1,6 @@
 # Beweis: SIRS mit fester Verzögerung und Sättigung
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionDelay/`. Status **behauptet**: noch von niemand anderem geprüft. Aussage: `AUSSAGE.md`. Abschnitte 1 bis 4 beweisen Fassung 1 (Größe B/μ), Abschnitte 5 bis 7 Fassung 2 (beliebige Größe, global asymptotisch stabil). Der Beweis von Fassung 1 ist ein Einsetzen in den Satz zur Vorsicht (`../schutzverlauf-vorsicht-lean/`, `InfectionResponse.onePopulation`). Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/InfectionDelay/`. Status **behauptet**, bis der Bau in GitHub Actions grün ist. Eine andere Sitzung hat den Beweis geprüft und nichts am Lean-Code beanstandet (`pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md`). Aussage: `AUSSAGE.md`. Abschnitte 1 bis 4 beweisen Fassung 1 (Größe B/μ), Abschnitte 5 bis 7 Fassung 2 (beliebige Größe, global asymptotisch stabil). Der Beweis von Fassung 1 ist ein Einsetzen in den Satz zur Vorsicht (`../schutzverlauf-vorsicht-lean/`, `InfectionResponse.onePopulation`). Neuheit wird nicht behauptet.
 
 **Bezeichnungen.** N = B/μ, a = μ + γ, y = I/N, z = R/N. Weil die Bevölkerung mit N startet und (S+I+R)′ = B − μ(S+I+R) ist, gilt in Fassung 1 immer S/N = 1 − y − z.
 
@@ -54,7 +54,7 @@ Alles in `Stability.lean`. Seien ρ, y₁, z₁ die Gleichgewichtswerte von S/N,
 
 V(t) = gap(ρ, T) + K·gap(z₁, z) + gap(y₁, y) + ∫ von t−h bis t über gap(q, a·I(s)/N) ds, mit K = δ(1−ρ)/(γ+δ+μ).
 
-`Regular.balance`: **V(t) ≤ V(0) + E₀·|ε₀|/μ für alle t ≥ 0**, wenn auf ganz [−h, 0] Infektion da ist. Beim Ableiten heben sich die Glieder auf bis auf drei: den Verlust aus dem Altersmodell (`loss_nonneg`, nie positiv in V′), ein Glied q·(1 + log x − x) ≤ 0 mit x = J/(a·y), und den Fehler aus Abschnitt 6. In Lean steht der letzte Summand von V nicht als Funktion der Zeit, sondern wird über die Integrale umgerechnet.
+`Regular.balance`: **V(t) ≤ V(0) + E₀·|ε₀|/μ für alle t ≥ 0**, unter vier Bedingungen: Auf ganz [−h, 0] ist Infektion da, R(0) > 0, S/N ≥ s₀ > 0 für alle Zeiten t ≥ 0, und |ε₀| ≤ s₀/2. Für Starts nahe am Gleichgewicht sind alle vier erfüllt (`near_scaled`). Beim Ableiten heben sich die Glieder auf bis auf drei: den Verlust aus dem Altersmodell (`loss_nonneg`, nie positiv in V′), ein Glied q·(1 + log x − x) ≤ 0 mit x = J/(a·y), und den Fehler aus Abschnitt 6. In Lean steht der letzte Summand von V nicht als Funktion der Zeit, sondern wird über die Integrale umgerechnet. Links lässt Lean ihn weg, weil er nie negativ ist.
 
 E₀ hängt von einer unteren Schranke s₀ für S/N ab. Startet man nahe am Gleichgewicht, reicht s₀ = min(ρ/2, μ/(μ+β/α)) für alle Zeiten (`Regular.S_above`), also eine feste Zahl.
 
