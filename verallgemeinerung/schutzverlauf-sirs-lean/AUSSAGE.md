@@ -1,6 +1,6 @@
 # Aussage: Das gewöhnliche SIRS pendelt sich bei jedem Ansteckungsverlauf ein (eine Bevölkerung)
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionAge/Statement.lean`. Die Aussage ist von einer anderen Sitzung gelesen (`pruefungen/schutzverlauf-sirs-lean-aussage/`, PR 368). Der Beweis liegt in Lean vor, siehe „Stand des Beweises“ unten. Status **behauptet**, bis ihn eine andere Sitzung geprüft hat. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Beweisweg in Lean: `BEWEIS.md`. Neuheit wird nicht behauptet.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/InfectionAge/Statement.lean`. Die Aussage ist von einer anderen Sitzung gelesen (`pruefungen/schutzverlauf-sirs-lean-aussage/`, PR 368). Der Beweis liegt in Lean vor, siehe „Stand des Beweises“ unten. Eine weitere Sitzung hat ihn geprüft, samt `endemicLevel`: `pruefungen/pr-371.md`, Status **geprüft**. Handbeweis: `../schutzverlauf-sirs/SATZ.md`, Beweisweg in Lean: `BEWEIS.md`. Neuheit wird nicht behauptet.
 
 ## Modell
 
@@ -44,7 +44,9 @@ Dazu vier Kontrollen, die zeigen, dass die Definitionen meinen, was sie sollen:
 
 ## Nicht enthalten
 
-Lebenslanger Schutz mit Geburten (`d = 0`), R0 ≤ 1, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit, mehrere Bevölkerungen.
+SEIRS, also Modelle, in denen die Genesung erst nach der Latenz beginnt (hier läuft sie ab der Ansteckung, auch wenn `lam` eine Latenz hat). Außerdem: lebenslanger Schutz mit Geburten (`d = 0`), R0 ≤ 1, Geschwindigkeit des Einpendelns, Stabilität als eigene Aussage, allmählicher Verlust des Schutzes, andere Verteilungen der Schutzdauer, Tod durch die Krankheit, mehrere Bevölkerungen (dafür `../schutzverlauf-sirs-netz-lean/`).
+
+**Literatur:** Neuheit wird nicht behauptet. Die nächsten bekannten Sätze stehen in `../../literatur/2026-12-27_schutzverlauf-sirs-neuheit.md`, die nur aus Abstracts bekannten Arbeiten dort in Abschnitt 8.
 
 ## Stand des Beweises
 
@@ -53,7 +55,7 @@ Alle sieben Aussagen haben in `lean/SIRS/InfectionAge/` einen Beweis, den Lean 4
 | Aussage | Beweis |
 | --- | --- |
 | `ExactlyOneCourse` | `exactlyOneCourse` in `Main.lean`, Hauptarbeit in `Existence.lean` |
-| `EndemicLevel` | `endemicLevel` in `Main.lean`. **Herkunft:** unverändert übernommen von der Sitzung, die die Aussage gelesen hat (`pruefungen/schutzverlauf-sirs-lean-aussage/code/PrueferCheck.lean.txt`). Deshalb muss ihn eine dritte Sitzung prüfen |
+| `EndemicLevel` | `endemicLevel` in `Main.lean`. **Herkunft:** unverändert übernommen von der Sitzung, die die Aussage gelesen hat (`pruefungen/schutzverlauf-sirs-lean-aussage/code/PrueferCheck.lean.txt`). Eine dritte Sitzung hat ihn geprüft (`pruefungen/pr-371.md`, Abschnitt 4) |
 | `Settling` | `settling` in `Main.lean`, Hauptarbeit in `Core.lean` und `Convergence.lean` |
 | `MeanDuration`, `ProtectedFraction`, `ConstantCourse`, `ExampleTheorem` | gleichnamig in `Controls.lean` |
 

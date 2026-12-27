@@ -1,6 +1,6 @@
 # Aussage: Hält der Schutz bei allen gleich lang, gibt es Dauerwellen
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/FixedProtection/Statement.lean`. Alle fünf Aussagen sind in Lean bewiesen (`Main.lean`, `Compare.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Den Beweis hat noch keine andere Sitzung geprüft, deshalb Status **behauptet**. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen (PR 385). Ihre vier Hinweise zu den Erklärungstexten sind hier und in den Kommentaren der Lean-Datei eingearbeitet, der Lean-Code der gelesenen Aussage ist bis auf eine Zeile unverändert: `past_fits` in `IsWave` kam nach dem Lesen dazu. Beweis: `BEWEIS.md`.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Datei: `lean/SIRS/FixedProtection/Statement.lean`. Alle fünf Aussagen sind in Lean bewiesen (`Main.lean`, `Compare.lean`), ohne Lücken und nur mit den drei üblichen Axiomen. Eine andere Sitzung hat den Beweis geprüft, bestanden (`pruefungen/pr-393.md`). Status **geprüft**, sobald auch der GitHub-Lauf zu PR 393 grün ist, vorher kommt er nicht auf `main`. Die Aussage selbst hat eine andere Sitzung vor dem Beweis gelesen (PR 385). Ihre vier Hinweise zu den Erklärungstexten sind hier und in den Kommentaren der Lean-Datei eingearbeitet, der Lean-Code der gelesenen Aussage ist bis auf eine Zeile unverändert: `past_fits` in `IsWave` kam nach dem Lesen dazu. Beweis: `BEWEIS.md`.
 
 **Neuheit wird nicht behauptet** (Belege und Lesestand in `../../literatur/2026-12-27_feste-schutzdauer-wellen.md`):
 
@@ -46,7 +46,7 @@ Dazu zwei Kontrollen:
 
 - **Nicht künstlich:** Der Ansteckungsverlauf ist der einfachste denkbare, und R0 liegt in den gerechneten Fällen mit n = 1 zwischen 3,3 und 5.
 - **Künstlich:** Alle sind exakt gleich lang ansteckend und exakt gleich lang geschützt. Bei n = 1 hält die Immunität nur rund 1,3-mal so lange wie die Ansteckung. Bei längerem Schutz (n ≥ 2) ist R0 größer als r, in den gerechneten Fällen etwa r + 1 oder mehr.
-- Die Formel für die Welle passt nur zu bestimmten Paaren (r, R0). Bei benachbarten und ganz anderen Werten, etwa r = 5 und R0 = 3, zeigt die Simulation ebenfalls Dauerwellen (`code/results/neighbours.txt`), bewiesen ist das hier nicht.
+- Die Formel für die Welle passt nur zu bestimmten Paaren (r, R0). Bei drei von vier weiteren Wertepaaren, etwa r = 5 und R0 = 3, zeigt die Simulation ebenfalls Dauerwellen. Bei r = 2,2 und R0 = 3 pendelt sie sich ein (`code/results/neighbours.txt`). Bewiesen ist beides hier nicht.
 - **Stabilität sagt der Satz nicht.** In der Simulation zieht die Welle bei n = 1 benachbarte Verläufe an. Bei n = 2 und n = 3 ist sie instabil: Nach einer kleinen Störung wächst die Abweichung, bis die Infektion in der Rechnung fast verschwindet (`code/results/simulate.txt`). Für den Text eines Eintrags taugt deshalb vor allem n = 1.
 
 ## Nicht enthalten
