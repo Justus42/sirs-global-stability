@@ -1,0 +1,12 @@
+gamma, shape 3: variation 0.577, w 2.2, E sin -0.0203, bound 1.2352, R 1.1411, amplitude 0.125
+   S 0.87387..0.87884 (1/R 0.87635), F 0.04139..0.05316 (F* 0.04703), int ell 1.000000000000, min ell on support 37.8, last infectious time 0.026 < 1.457, Q there 0.820
+   largest |J - S F| = 5.8e-16 (control, shifted J: 2.8e-03), least |Lambda_n| 0.035
+gamma, shape 2.2: variation 0.674, w 8.0, E sin -0.0004, bound 1.0142, R 1.0085, amplitude 0.125
+   S 0.99150..0.99162 (1/R 0.99156), F 0.00340..0.00437 (F* 0.00387), int ell 1.000000000000, min ell on support 6.6e+03, last infectious time 0.000 < 0.401, Q there 0.958
+   largest |J - S F| = 1.4e-10 (control, shifted J: 5.0e-04), least |Lambda_n| 0.001
+atoms at 0, 2, 3.1: variation 0.406, w 1.9, E sin -0.4821, bound 3.7155, R 2.6293, amplitude 0.007812
+   S 0.37889..0.38176 (1/R 0.38033), F 0.75947..0.77043 (F* 0.76494), int ell 1.000000000000, min ell on support 12.7, last infectious time 0.444 < 1.687, Q there 0.900
+   largest |J - S F| = 5.6e-16 (control, shifted J: 1.1e-03), least |Lambda_n| 0.035
+always 2: variation 0.000, w 2.4, E sin -0.9962, bound 6.2401, R 4.1441, amplitude 0.003906
+   S 0.24048..0.24214 (1/R 0.24131), F 1.56780..1.57625 (F* 1.57203), int ell 1.000000000000, min ell on support 28.2, last infectious time 0.698 < 1.335, Q there 1.000
+   largest |J - S F| = 9.4e-16 (control, shifted J: 8.1e-04), least |Lambda_n| 0.121
