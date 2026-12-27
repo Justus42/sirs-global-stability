@@ -1,8 +1,8 @@
 # Beweisweg: eine Ljapunow-Funktion für das gewöhnliche SIRS mit beliebigem Ansteckungsverlauf
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet, ungelesen**: von einer Sitzung hergeleitet, von niemandem gelesen. In Lean ausgeführt in `lean/SIRS/InfectionAge/` (Zuordnung am Ende), diese Übertragung ist ebenfalls noch ungeprüft. Aussage: `AUSSAGE.md`. Neuheit wird nicht behauptet und wurde nicht geprüft.
+Stand 27.12.2026, Claude Opus 5.6 (KI). Status **geprüft**: Eine andere Sitzung hat die Abschnitte 1 bis 5 von Hand nachvollzogen und mit Lean verglichen (`pruefungen/pr-371.md`). In Lean ausgeführt in `lean/SIRS/InfectionAge/` (Zuordnung am Ende). Aussage: `AUSSAGE.md`. Neuheit wird nicht behauptet.
 
-Der Handbeweis (`../schutzverlauf-sirs/SATZ.md`) braucht Mittelwerte unter invarianten Maßen, eine nur abstrakt gewählte Funktion Q und am Ende einen Satz von Paley und Wiener. Für das gewöhnliche SIRS geht es ohne das. Q lässt sich hinschreiben, und aus den Ungleichungen wird eine Funktion, die entlang jedes Verlaufs bis auf abklingende Störungen fällt. Dauerhaftigkeit der Infektion und Einpendeln folgen beide daraus.
+Der Handbeweis (`../schutzverlauf-sirs/SATZ.md`) braucht Mittelwerte unter invarianten Maßen, eine nur abstrakt gewählte Funktion Q und am Ende einen Satz von Paley und Wiener. Für das gewöhnliche SIRS geht es ohne das. Q lässt sich hinschreiben, und aus den Ungleichungen wird eine Funktion, die entlang jedes Verlaufs bis auf abklingende Störungen fällt. Dauerhaftigkeit der Infektion und Einpendeln folgen beide daraus. Funktionen der Form x − x* ln x mit einem Speicherterm für die vergangenen Ansteckungen sind in diesem Gebiet üblich (aus dem Gedächtnis, nicht nachgeschlagen). Die Bauart ist also nicht eigen.
 
 ## 1. Bezeichnungen
 
@@ -106,9 +106,9 @@ S und z sind Lipschitz-stetig, D ist auf dem kompakten Wertebereich stetig und �
 
 Probe in Gleitkomma, nicht abgelegt, Hinweis und kein Beleg: (2) an 4 Millionen zufälligen Punkten nie verletzt, (4) mit D ≥ 0 an drei Verläufen mit Latenz und schmaler Ansteckungszeit bis auf den Diskretisierungsfehler bestätigt.
 
-## 7. Ausblick, nicht ausgeführt
+## 7. Netz
 
-Lemma B gilt für jeden Zustrom F, auch in einem Netz mit eigenen Raten je Stadt. Dort sollte die mit den üblichen Gewichten gebildete Summe dasselbe leisten (behauptet, nicht nachgerechnet).
+Lemma B gilt für jeden Zustrom F, auch in einem Netz mit eigenen Raten je Stadt. Ausgeführt ist das in `../schutzverlauf-sirs-netz-lean/BEWEIS.md`, dessen Status steht dort.
 
 ## 8. Zuordnung zu den Lean-Dateien
 
