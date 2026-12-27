@@ -18,18 +18,18 @@ Zeichen: [T] Quelltext der Aussage gelesen, [K] nur Kopftext der Datei und Satzn
 | Einpendeln, eine Bevölkerung, beliebiger Ansteckungsverlauf | nicht gefunden | (1), dort ausdrücklich ohne Stabilität; (4) nur bei konstanten Raten |
 | Dasselbe im Netz | nicht gefunden | die Funde in `2026-12-24_lean-repos.md`, alle ohne Infektionsalter |
 | Vorsicht bei hohen Fallzahlen (Reaktion g) | nicht gefunden | (4) und (5), eine Bevölkerung, lebenslange Immunität |
-| Dauerwellen bei fester Schutzdauer | nicht gefunden | (6), Verzögerungsgleichung ohne Epidemie, nur Näherung |
+| Dauerwellen bei fester Schutzdauer | nicht gefunden | (7), Epidemiemodell mit Auffrischung, nur ein Kriterium für Instabilität; (6), Verzögerungsgleichung ohne Epidemie, nur Näherung |
 | Dauerwellen bei wenig schwankender Schutzdauer | nicht gefunden | (3), nur Text, kein Lean |
 | Gammaverteilung, Grenze bei Form 2 | nicht gefunden | (3), nur Text, kein Lean |
 
 ## 2. Die nächsten Funde
 
-(1) bis (6) liegen in `facebookresearch/atlas-lean`. „Zielaussage“ heißt: in Lean ausgesprochen, dort nicht bewiesen.
+(1) bis (7) liegen in `facebookresearch/atlas-lean`. „Zielaussage“ heißt: in Lean ausgesprochen, dort nicht bewiesen.
 
 **(1) `WaningImmunityRecurrentVaccination.lean`, Hauptzweig [T]. Der nächste Fund.**
 - Quelle: Foutel-Rodier, Charpentier, Guérin, J. Math. Biol. 90 (2025), 10 ([arXiv 2306.13633](https://arxiv.org/abs/2306.13633)). 2310 Zeilen, kein `sorry`.
-- Modell: **beliebige zufällige Ansteckungskurve, beliebige zufällige Kurve der Empfänglichkeit seit der Genesung**, dazu wiederholte Impfung in zufälligen Abständen.
-- **Bewiesen:** Ist die Schutzdauer vom SIRS-Typ (danach voll empfänglich), gibt es genau dann ein Gleichgewicht mit Infektion, wenn R0·Σ > 1 ist, und dann nur eines. Σ ist die mittlere Empfänglichkeit ohne Infektion.
+- Modell: **beliebige zufällige Ansteckungskurve, zufällige Kurve der Empfänglichkeit seit der Genesung oder Impfung, die nicht fallen darf**, dazu wiederholte Impfung in zufälligen Abständen.
+- **Bewiesen:** Ist die Schutzdauer vom SIRS-Typ (danach voll empfänglich), gibt es genau dann ein Gleichgewicht mit Infektion, wenn R0·Σ > 1 ist, und dann nur eines. Σ ist die mittlere Empfänglichkeit ohne Infektion. Dasselbe gilt, wenn alle dieselbe feste Kurve haben.
 - **Nicht dort:** Einpendeln. Der Kopftext sagt selbst, dass die Stabilität der Gleichgewichte nicht formalisiert ist.
 - Verhältnis [E]: Nur mit `exactly_one_level` und der Eindeutigkeit des Gleichgewichts verwandt. Der Satz verlangt Impfabstände mit endlichem Mittel, der Fall ohne Impfung ist also nicht direkt enthalten. Geburten und Todesfälle fehlen dort.
 
@@ -56,6 +56,10 @@ Zeichen: [T] Quelltext der Aussage gelesen, [K] nur Kopftext der Datei und Satzn
 **(6) `DelayedLogisticHopf.lean`, Hauptzweig [K].**
 - Hutchinsons Gleichung mit fester Verzögerung. Bewiesen sind die Bedingungen für das Entstehen von Schwingungen und eine **angenäherte** Schwingung mit kleinem Fehler, keine exakte.
 
+**(7) `SIRWSImmunityPartition.lean`, Hauptzweig [K].**
+- Quelle: Opoku-Sarkodie, Bartha, Polner, Röst. SIRS mit nachlassendem Schutz, den ein Kontakt auffrischt, konstante Raten. Steht schon in `2026-12-24_lean-repos.md`.
+- Bewiesen ist unter anderem ein Kriterium, wann das Gleichgewicht mit Infektion linear stabil oder instabil ist. Eine Dauerwelle wird nicht bewiesen. Bei uns gibt es keine Auffrischung.
+
 **Weiter entfernt, atlas-lean [K]:** `StagedWaningImmunity.lean` (Immunstufen, konstante Raten), `ImmuneStatusSIRS.lean` (Immunstatus, Gleichgewicht ohne Infektion), `SIRIDistributedDelayRelapse.lean` (Verzögerung mit Rückfall, genau ein Gleichgewicht; die Stabilität nur als Zielaussage), `PulseVaccinationDelaySIR.lean` (Impfstöße, Aussterben).
 
 **Andere Sammlungen**
@@ -68,7 +72,7 @@ Zeichen: [T] Quelltext der Aussage gelesen, [K] nur Kopftext der Datei und Satzn
 
 In `formalization.yaml` steht bei `related_formalizations`, fremde Repos seien noch nicht durchsucht. Ersatz für diesen Satz:
 
-> In a limited search of public Lean repositories and of the Palomar registry on 27 December 2026 we found no Lean proof of these theorems by others. The closest work we found is in facebookresearch/atlas-lean: a proof that a model with arbitrary infectivity, waning immunity and recurrent vaccination (Foutel-Rodier, Charpentier and Guérin 2025) has at most one equilibrium with infection for protection of SIRS type, without a statement on convergence; and proofs of convergence for models with constant rates. We have read these statements or their documentation but not checked the proofs.
+> In a limited search of public Lean repositories and of the Palomar registry on 27 December 2026 we found no Lean proof of these theorems by others. The closest work we found is in facebookresearch/atlas-lean: a proof that, in a model with random infectivity, waning immunity and recurrent vaccination (Foutel-Rodier, Charpentier and Guérin 2025) and for protection of SIRS type, an equilibrium with infection exists exactly above a threshold and is then unique, without a statement on convergence; and proofs of convergence for models with constant rates. We have read these statements or their documentation but not checked the proofs.
 
 - Das Datum nach der Wiederholung anpassen.
 - **Nicht schreiben:** „first formalization“, „new“, oder dass es in Lean nichts zu nachlassender Immunität mit beliebiger Ansteckungsfähigkeit gebe. (1) ist genau das, nur ohne Einpendeln.
