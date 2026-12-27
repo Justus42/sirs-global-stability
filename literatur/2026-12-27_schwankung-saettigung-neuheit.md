@@ -120,11 +120,21 @@ sowohl (6.2) als auch (6.3) verletzt sind.
 - Offen ist also ein mittlerer Bereich von δ. Ein Zahlenbeispiel dort (α = 1,1, δ = 0,003) liegt darin, und die
   Simulation läuft ins Gleichgewicht.
 
+**Dieselbe Lücke in einer zweiten Arbeit [V, Autorenfassung].** Enatsu, Messina, Nakata, Muroya, Russo, Vecchio 2012,
+„Global dynamics of a delayed SIRS epidemic model with a wide class of nonlinear incidence rates“, J. Appl. Math.
+Comput. 39, 15–34, [10.1007/s12190-011-0507-y](https://doi.org/10.1007/s12190-011-0507-y), online 2011. SIRS mit
+verteilter Verzögerung, allgemeiner Ansteckung f(S, I) und gleicher Sterberate. Theorem 1.2: Einpendeln bei R0 > 1 für
+kleine Rate des Schutzverlusts, unter Zusatzbedingungen an f. Am Ende von Abschnitt 5 (Seite 10) nennen die Autoren
+die globale Stabilität auch dort ein offenes Problem, für δ ≥ δ* im Modell (5.1) mit fester Verzögerung. Mit α_S = 0
+ist (5.1) das Modell (6.1) von oben, auf Bevölkerung 1 normiert.
+
+**Lokal** war der offene Fall laut 2012b (Bild 1) schon durch Xu und Ma 2009 geklärt [Z].
+
 **Was seither dazu gefunden wurde.**
 
 | Quelle | Inhalt | Stand |
 |---|---|---|
-| **Enatsu, Nakata 2014**, Math. Biosci. Eng. 11, 785–805, [10.3934/mbe.2014.11.785](https://doi.org/10.3934/mbe.2014.11.785) | **Lokale** Stabilität für jede nie fallende gesättigte Ansteckung aus ihrer Klasse, jede (auch verteilte) Verzögerung und alle Raten (Satz 3.6 und Bemerkung 3.7). Lokal ist der offene Fall damit erledigt. Am Schluss nennen die Autoren die globale Frage weiter ungeklärt, **sogar für die Ansteckung ohne Sättigung**, und halten eine Vermutung zur globalen Stabilität für denkbar | [V] |
+| **Enatsu, Nakata 2014**, Math. Biosci. Eng. 11, 785–805, [10.3934/mbe.2014.11.785](https://doi.org/10.3934/mbe.2014.11.785) | **Lokale** Stabilität für jede nie fallende gesättigte Ansteckung aus ihrer Klasse, jede (auch verteilte) Verzögerung und alle Raten (Satz 3.6 und Bemerkung 3.7). Gegenüber Xu und Ma 2009 kommt damit die allgemeine Klasse dazu. Am Schluss nennen die Autoren die globale Frage weiter ungeklärt, **sogar für die Ansteckung ohne Sättigung**, und halten eine Vermutung zur globalen Stabilität für denkbar | [V] |
 | Muroya, Enatsu, Li 2013, Int. J. Comput. Math., [10.1080/00207160.2013.790534](https://doi.org/10.1080/00207160.2013.790534) | verwandtes Modell mit zwei Verzögerungen und ohne Sättigung, nur hinreichende Bedingungen | [V], Autorenfassung |
 | Muroya, Kuniya, Enatsu 2015 | mehrere Gruppen, zwei hinreichende Bedingungen, siehe Abschnitt 4 | [A] |
 | Elazzouzi u. a. 2019, [arXiv 1812.09626](https://arxiv.org/abs/1812.09626) | global für jedes R0 > 1 mit verteilter Verzögerung und Sättigung, aber für **Rückfall** (R nach I), nicht für Schutzverlust | [V] |
