@@ -1,0 +1,10 @@
+X 0.25 largest Lambda 389.9
+X 0.5 largest Lambda 84.71
+X 1 largest Lambda 24.33
+X 1.5 largest Lambda 12.84
+X 2 largest Lambda 8.501
+X 2.5 largest Lambda 6.443
+X 3 largest Lambda 5.262
+X 4 largest Lambda 1.048
+X 6 fails already at Lambda = 1
+X 10 fails already at Lambda = 1
