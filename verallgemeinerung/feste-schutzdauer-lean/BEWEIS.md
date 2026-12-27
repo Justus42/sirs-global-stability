@@ -1,6 +1,6 @@
-# Beweisskizze: Dauerwellen bei fester Schutzdauer
+# Beweis: Dauerwellen bei fester Schutzdauer
 
-Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**, Lean-Beweis folgt. Die Formeln sind numerisch geprüft (`code/check_formula.py`, Abweichung höchstens rund 10⁻¹⁴).
+Stand 27.12.2026, Claude Opus 5.6 (KI). In Lean vollständig ausgeführt (`lean/SIRS/FixedProtection/`), von keiner anderen Sitzung geprüft, deshalb Status **behauptet**. Die Formeln sind zusätzlich numerisch geprüft (`code/check_formula.py`, Abweichung höchstens rund 10⁻¹⁴).
 
 ## 1. Worauf es hinausläuft
 
@@ -22,6 +22,8 @@ S(t) = U(t)/R0,   F(t) = U(t−1),   J(t) = S(t)F(t) = U(t)U(t−1)/R0.
 S < 1, weil J > 0. R0 > 1, weil max F ≤ R0·max S·max F und max S < 1. Als Vergangenheit dient J auf (−r, 0), und ∫_{−r}^0 J = 1 − S(0) < 1.
 
 ## 2. Die Formel für U
+
+Die Formel ist nicht neu: Die letzte Gleichung dieses Abschnitts ist die Gleichung für wandernde Wellen des Volterra-Gitters, ihre Lösung mit elliptischen Funktionen ist bekannt (`../../literatur/2026-12-27_feste-schutzdauer-wellen.md`, Abschnitt 2). Benutzt wird hier davon nichts, alles wird aus dem Additionssatz hergeleitet.
 
 Sei 0 < m < 1, Δ(θ) = √(1 − m sin²θ), φ ∈ (0, π/2), und
 
@@ -62,11 +64,11 @@ Also gibt es m ∈ (0, 1) mit C = 0. Damit ist (1) erfüllt, zu jedem φ ∈ [1,
 
 Es ist U(0) = β(d + c − cd)²/(2scd) und U(K/β) = β(d − c + cd)²/(2scd), der Quotient also ((d + c − cd)/(d − c + cd))². Insbesondere ist U nicht konstant.
 
-Bei C = 0 ist α² − α = β·∫_0^φ m sin²θ/Δ ≤ β², also α ≤ β + 1. Mit 1 − m s⁴ = c² + d² − c²d² heißt das (d − c)² ≤ 2cd/β + c²d². Wegen c ≤ d und β ≥ 1 folgt d ≤ 4c, daraus Δ(θ) ≤ cos θ + 4c und β ≥ ln((π/2 + 4δ)/(5δ)) mit δ = π/2 − φ. Für φ → π/2 gehen also β → ∞ und (d − c)/d → 0, c → 0, und der Quotient wächst über jede Grenze.
+Bei C = 0 ist α² − α = β·∫_0^φ m sin²θ/Δ ≤ β², also α ≤ β + 1. Mit 1 − m s⁴ = c² + d² − c²d² heißt das (d − c)² ≤ 2cd/β + c²d². Jetzt zu d ≤ 4c. Aus α ≤ β + 1, s ≤ 1 und β ≥ 1 folgt c² + d² − c²d² ≤ 2cd(1 + 1/β) ≤ 4cd. Weil auch d ≤ 1 ist, gilt c² − c²d² = c²(1 − d²) ≥ 0, also d² ≤ 4cd und d ≤ 4c. (Der Lesebericht in PR 385 merkt an, dass c ≤ d und β ≥ 1 allein dafür nicht genügen. Das stimmt, d ≤ 1 fehlte hier. Der Weg stammt nicht aus dem Bericht.) Damit folgt Δ(θ) ≤ cos θ + 4c und β ≥ ln((π/2 + 4δ)/(5δ)) mit δ = π/2 − φ. Für φ → π/2 gehen also β → ∞ und (d − c)/d → 0, c → 0, und der Quotient wächst über jede Grenze. In Lean wird statt U(0) der Wert U(½) = α mit dem kleinsten Wert verglichen, das genügt.
 
 ## 5. Die Zahlen
 
-φ = π/3, also s² = 3/4, c = 1/2. Vorzeichen von C bei zwei Werten von m nahe 0,5 und 0,65 einschließen (C ≈ −0,036 und +0,036), mit Polynomschranken für 1/Δ. Dann r = 2K/β − 1 und R0 = pα² − 2β∫_0^{π/2} m sin²θ/Δ dθ abschätzen.
+φ = π/3, also s² = 3/4, c = 1/2. Bei m = 0,5632 ist C < 0, bei m = 7/12 ist C > 0, also liegt eine Nullstelle dazwischen (gerechnet m ≈ 0,57603). Dazu wird 1/Δ zwischen Polynomen vom Grad 6 und 7 in m sin²θ eingeschlossen. Ihre Integrale sind Kombinationen von π und √3. Dann werden r = 2K/β − 1 und R0 = pα² − 2β∫_0^{π/2} m sin²θ/Δ dθ abgeschätzt. Lean liefert r zwischen 2,28 und 2,34, R0 zwischen 3,2 und 3,6.
 
 ## 6. Die übrigen Aussagen
 
@@ -74,6 +76,18 @@ Bei C = 0 ist α² − α = β·∫_0^φ m sin²θ/Δ ≤ β², also α ≤ β +
 - `OrdinaryCase`: `ProtectedFraction` aus `SIRS.InfectionAge`, dazu stillProtected(t + a) = e^(−ca)·stillProtected(t) + (stillProtected(a) − e^(−ca))·e^(−dt).
 - `UniqueCourse`: Gronwall für die Differenz zweier Verläufe.
 
-## 7. Was in Lean zu bauen ist
+## 7. Wo es in Lean steht
 
-`sn` fehlt in Mathlib (Suche nach „Jacobi elliptic“ in Mathlib v4.37.1 ohne Treffer). Gebraucht werden nur: die Umkehrfunktion von φ ↦ ∫_0^φ dθ/Δ, ihre Ableitung, sn(u + 2K) = −sn u und (2). Der Rest ist Algebra, ein Zwischenwertsatz und Integrale. Ein Hindernis ist nicht zu sehen.
+`sn` fehlt in Mathlib (Suche nach „Jacobi elliptic“ in Mathlib v4.37.1 ohne Treffer) und ist hier als sin der Umkehrfunktion von φ ↦ ∫_0^φ dθ/Δ gebaut.
+
+| Datei | Inhalt | Abschnitt hier |
+|---|---|---|
+| `Elliptic.lean` | `sn`, Ableitungen, Additionssatz `sn_add`, halbe Periode `sn_add_half` | 2 |
+| `Profile.lean` | U = `profile`, C = `gap`, Produkt `profile_mul`, Ableitung `profile_deriv`, Gleichung bis auf C `profile_integral` | 2 |
+| `Root.lean` | C = 0 `exists_gap_eq_zero`, große Ausschläge `exists_large_swing` | 3, 4 |
+| `Numbers.lean` | φ = π/3: `numbers` | 5 |
+| `WaveFacts.lean` | Folgerungen aus (1), R0 = nM, S < 1 < R0 | 1 |
+| `Main.lean` | **`wavesExist`**, **`waveInNumbers`** | 1 |
+| `Compare.lean` | **`uniqueCourse`**, **`ordinaryCase`**, **`onlyTheDistributionMatters`** | 6 |
+
+Aus den Lean-Proben des Leseberichts (PR 385, `PrueferCheck.lean.txt`) ist nichts übernommen.
