@@ -60,7 +60,7 @@ Seit dem 27.12.2026 ist alles drin, was Justus festgelegt hat (Schwankung der Sc
 
 ## Offen
 
-- [ ] **Feste Verzögerung:** Prüfung des Lean-Beweises, dann Bericht in `EXPLAINER.md`, `review` und Tabelle oben eintragen. Gegenlese der neuen Textstellen. Die Lean-Dateien stammen unverändert aus dem Bündel des Verfassers (Commit `e08f851`), sein Pull Request muss vorher auf `main`.
+- [ ] **Feste Verzögerung:** Prüfung des Lean-Beweises, dann Bericht in `EXPLAINER.md`, `review` und Tabelle oben eintragen. Die neuen Textstellen und die fünf Aussagen im Eintrag sind gelesen (`pruefungen/eintrag-sirs-einpendeln.md`, Abschnitt 9), die Befunde eingearbeitet. Die Lean-Dateien stammen unverändert aus dem Bündel des Verfassers (Commit `e08f851`), sein Pull Request muss vorher auf `main`.
 - [ ] Pull Requests 392, 393, 395, 403 und der Sammel-PR zu Vorsicht und Gammaverteilungen (Commit `0bb3d00`) auf `main`. Dieser Zweig enthält sie schon, `GammaProtection` hat den geprüften Git-Baum `62548d95`.
 - [ ] `lake comparator` und voller Lauf auf GitHub. Der Build dauerte mit vier Einträgen 47 von erlaubten 75 Minuten, der fünfte Vergleich kommt dazu. Zeit ansehen.
 - [x] Gegenlese des Eintrags durch eine andere Sitzung (`pruefungen/eintrag-sirs-einpendeln.md`, Stand `c0108e9`), zehn Textbefunde eingearbeitet. Nachgelesen am Stand `96e6578` (Abschnitt 8 des Berichts), danach nur noch zwei Wortänderungen nach Vorschlag des Lesers.
