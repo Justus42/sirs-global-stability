@@ -1,34 +1,40 @@
 # Gemischte Schutzdauern und Krankheitstote: was herauskam
 
-27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**, Handbeweis, noch nicht gegengelesen, Neuheit weder gesucht noch behauptet. Herleitung: `SATZ.md`. Auftrag: Vermutung 8 aus `../schutzverlauf-verstaerkung/SATZ.md` beweisen oder widerlegen.
+27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**, Handbeweis. Die erste Fassung (R0 bis 2) hat eine andere Sitzung gelesen und ihren Rechenschritt mit einem eigenen Programm bestätigt (`../../pruefungen/pr-396.md`). Die stärkere Fassung hier (R0 bis 3) hat noch niemand gelesen. Herleitung: `SATZ.md`. Auftrag: Vermutung 8 aus `../schutzverlauf-verstaerkung/SATZ.md` beweisen oder widerlegen.
 
 **Ergebnis: ein Teilsatz, kein Gegenbeispiel.** Die volle Vermutung bleibt offen.
 
 ## Der Teilsatz
 
-Menschen sind nach der Infektion verschieden lange geschützt: manche kurz, manche lang, manche lebenslang, und manche sterben an der Krankheit. In jeder Gruppe ist die Dauer exponentiell verteilt. Dann pendelt sich die Infektion bei jedem Verlauf der Ansteckungskraft ein, wenn eine dieser Bedingungen gilt:
+Nach jeder Ansteckung entscheidet der Zufall neu, ob der Schutz kurz, lang oder lebenslang hält oder ob jemand an der Krankheit stirbt. Es gibt also keine festen Gruppen von Menschen. Bei jeder dieser Möglichkeiten ist die Dauer exponentiell verteilt. Dann pendelt sich die Infektion bei jedem zulässigen Verlauf der Ansteckungskraft ein, wenn eine dieser Bedingungen gilt:
 
-| R0 höchstens | längste mittlere Dauer höchstens … mal der Durchschnitt | sicher erfüllt, wenn in der am längsten geschützten Gruppe mindestens … landen |
+| R0 höchstens | längste mittlere Dauer höchstens … mal der Durchschnitt | sicher erfüllt, wenn auf die längste Dauer mindestens … entfallen |
 |---|---|---|
-| 2 | 8 | 1 von 8 Angesteckten |
-| 1,5 | 20 | 1 von 20 |
-| 1,25 | 50 | 1 von 50 |
+| 3 | 8 | 1 von 8 Ansteckungen |
+| 2 | 20 | 1 von 20 |
+| 1,5 | 80 | 1 von 80 |
+| 1,25 | 300 | 1 von 300 |
 
-Lebenslang Geschützte und Krankheitstote zählen dabei zusammen als eine Gruppe, ihre Dauer ist etwa die restliche Lebenszeit. Die Dauer schließt die ansteckende Zeit ein.
+Lebenslanger Schutz und Krankheitstod zählen dabei zusammen, ihre Dauer ist etwa die restliche Lebenszeit. Die Dauer schließt die ansteckende Zeit ein.
 
-**Grenzen:** nur eine Bevölkerung, kein Netz. Nicht erfasst sind R0 über 2 und seltene Gruppen mit sehr langem Schutz, etwa eine Krankheit mit kurzem Schutz, an der einer von 200 stirbt.
+**Grenzen:** nur eine Bevölkerung, kein Netz. Offen sind R0 über 3, seltene Fälle mit sehr langem Schutz bei größerem R0 (etwa 1 Prozent Krankheitstote bei R0 = 2) und Mischungen ohne eine längste mittlere Dauer.
+
+## Was schon bekannt ist
+
+Bleibt die Ansteckungskraft während der ansteckenden Zeit gleich, ist **mehr** bekannt als hier: Aus Thieme und van den Driessche 1999 folgt das Einpendeln dann für jedes R0 über 1, ohne Bedingung an die Dauern. Diese Folgerung ist eine eigene Rechnung und am Original noch nicht geprüft. Der Teilsatz hier betrifft den beliebigen Verlauf der Ansteckungskraft. Neuheit wird nicht behauptet (`../../literatur/2026-12-27_schutzmischungen-neuheit.md`).
 
 ## Beweisidee
 
-Verglichen wird die Infektion mit ihren eigenen gleitenden Mittelwerten, für jede Gruppe über deren Schutzdauer. Daraus entsteht eine Größe, die im Zeitmittel null ist. Zieht man sie ab, bleibt ein Ausdruck, der zu jedem Zeitpunkt mindestens null ist, und das genügt. Der letzte Schritt ist eine Ungleichung in zwei Veränderlichen, die `lemma_check.py` mit exakten Brüchen nachweist.
+Verglichen wird die Infektion mit ihren eigenen gleitenden Mittelwerten, für jede Schutzdauer über deren Länge. Daraus entsteht eine Größe, die im Zeitmittel null ist. Zieht man sie ab, bleibt ein Ausdruck, der zu jedem Zeitpunkt mindestens null ist, und das genügt. Am Ende stehen zwei Ungleichungen in je zwei Veränderlichen, die `lemma_check.py` mit exakten Brüchen nachweist. Neu gegenüber der ersten Fassung ist eine besser gewählte Größe.
 
 ## Spricht etwas gegen die volle Vermutung?
 
-Nein, nur gerechnet:
+Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
-- 5 000 zufällige Fälle ohne die Zusatzannahme (Mischungen, auch mit Krankheitstoten), auch bei kurzen Perioden: keine Verletzung. Dieselbe Suche findet im falschen Kontrollfall (Gammaform 1,5) 80 Verletzungen, fast alle mit sehr kleiner Schwankung. Bei langen Perioden ist das Gitter grob.
-- Verdächtig war eine kleine Gruppe mit sehr langem Schutz, während alle anderen fast sofort wieder ansteckbar sind. 4 500 gezielte Fälle und der Grenzfall sehr langsamer Wellen: keine Verletzung.
+- 5 000 zufällige Fälle ohne die Zusatzannahme (Mischungen, auch mit Krankheitstoten), auch bei kurzen Perioden: keine Verletzung. Dieselbe Suche findet im falschen Kontrollfall (Gammaform 1,5) nur 80 Verletzungen in 2 500 Läufen. Bei langen Perioden ist das Gitter grob.
+- Verdächtig war seltener sehr langer Schutz, während alle anderen fast sofort wieder ansteckbar sind. 4 500 gezielte Fälle und der Grenzfall sehr langsamer Wellen: keine Verletzung.
+- Auch die eigene Suche des Prüfers fand keine.
 
 ## Wie weiter
 
-Für größeres R0 braucht es eine andere Hilfsgröße. Mit derselben scheint nach der Rechnung noch etwas zu gehen (R0 ≤ 3 bei Faktor 4, R0 ≤ 4 bei Faktor 2), ab R0 = 5 nichts mehr. Zuerst sollte eine andere Sitzung den Beweis lesen und Lemma 5 mit einem eigenen Programm prüfen.
+R0 bis 4 scheint mit derselben Größe noch zu gehen (Faktor etwa 5), ab R0 = 5 nicht mehr. Für alles darüber und für sehr seltene lange Dauern fehlt eine neue Idee. Zuerst sollte eine andere Sitzung die neue Fassung lesen und Lemma 5 und 6 mit einem eigenen Programm prüfen.
