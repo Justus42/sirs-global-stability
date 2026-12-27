@@ -5,9 +5,9 @@ Stand 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**. Neuheit wird nicht
 Es gibt zwei Fassungen:
 
 - **Fassung 1**, `lean/SIRS/InfectionDelay/Statement.lean`: Die Bevölkerung hat am Start die Größe B/μ, und das Ergebnis ist, dass jeder Verlauf ins Gleichgewicht läuft. Die Aussage ist gelesen (`pruefungen/schutzverlauf-verzoegerung-lean-aussage/BERICHT.md`), seitdem ist diese Lean-Datei unverändert.
-- **Fassung 2**, `lean/SIRS/InfectionDelay/AnySize.lean`: Die Bevölkerung darf am Start beliebig groß sein, und zum Ergebnis gehört auch, dass nahe Starts nahe bleiben. Diese Aussage hat noch niemand anderes gelesen.
+- **Fassung 2**, `lean/SIRS/InfectionDelay/AnySize.lean`: Die Bevölkerung darf am Start beliebig groß sein, und zum Ergebnis gehört auch, dass nahe Starts nahe bleiben. Auch diese Aussage ist gelesen (`pruefungen/schutzverlauf-verzoegerung-lean-aussage-2/BERICHT.md`), die Lean-Datei ist seitdem unverändert.
 
-Zu beiden gibt es einen Lean-Beweis (`BEWEIS.md`), der noch nicht als geprüft gilt.
+Beide sind in Lean bewiesen (`BEWEIS.md`). Eine dritte Sitzung hat den Beweis geprüft und nichts am Lean-Code beanstandet (`pruefungen/schutzverlauf-verzoegerung-lean/BERICHT.md`). „Geprüft“ gilt laut diesem Bericht erst, wenn der Bau in GitHub Actions mit diesem Stand grün ist.
 
 ## Worum es geht
 
@@ -57,7 +57,7 @@ Gelesen in der [Autorenfassung](https://www.rs.tus.ac.jp/yenatsu/achievement/ams
 
 Fassung 1 deckt außerdem andere Anfangsgrößen und das Nahebleiben nicht ab.
 
-**Für den Eintrag:** Solange Fassung 2 nicht gelesen und geprüft ist, darf dort nicht stehen, die offene Frage sei beantwortet. Danach wäre richtig: In System (6.1), also bei fester Verzögerung, ist das Gleichgewicht auch in dem dort offengelassenen Fall global asymptotisch stabil. Für die verteilte Verzögerung (1.1) sagt das nichts.
+**Für den Eintrag:** Solange der Status nicht „geprüft“ ist, darf dort nicht stehen, die offene Frage sei beantwortet. Danach ist richtig: In System (6.1), also bei fester Verzögerung, ist das Gleichgewicht auch in dem dort offengelassenen Fall global asymptotisch stabil. Für die verteilte Verzögerung (1.1) sagt das nichts.
 
 ## Unstimmigkeiten im Zahlenbeispiel des Originals
 
@@ -70,6 +70,8 @@ Selbst nachgerechnet am 27.12.2026 und von der lesenden Sitzung bestätigt (Beri
 Der Punkt (1,1; 0,003) taugt also nicht als Beispiel für den offenen Fall. `BothFailExample` nimmt darum andere Werte: B = 10, μ = 0,02, β = 0,05, γ = 0,077, h = 0,1 wie dort, aber α = 0,1 und δ = 0,03. Dort ist die Grenze aus (6.2) 0,0445 und δ₂ höchstens 0,0044. Mit B = 30 bleibt es ein Beispiel für den offenen Fall (δ₂ höchstens 0,0025).
 
 ## Fragen an die lesende Sitzung zu Fassung 2
+
+Beantwortet im Bericht zur Aussage, Fassung 2.
 
 1. Ist `GloballyAsymptoticallyStable` die übliche Bedeutung, und passt sie zum Original? Ist es richtig, dass `stays_near` die Infektion am Start nicht eigens verlangt (sie folgt, weil I₁ > 0 ist)?
 2. Enthält `Start.Admissible` wirklich alle Starts des Originals?
