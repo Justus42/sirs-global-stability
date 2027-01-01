@@ -1,0 +1,29 @@
+planted-sorry: Convergence ok; Main ok; Controls ok; Plain ok;
+   'SIRS.PartialProtectionNetwork.settling' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+   'PrueferZwei.settles' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wrong-limit: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:209:24: error: Application type mismatch: The argument
+infectivity-transposed: Statement ok; Existence FAILS: Existence.lean:64:2: error: Tactic `rfl` failed: The left-hand side
+unchanged: Statement ok; Existence ok; Spread ok; Convergence ok; Main ok; Controls ok; Plain ok;
+   'SIRS.PartialProtectionNetwork.settling' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'PrueferZwei.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+susceptibility-of-the-wrong-city: Statement ok; Existence FAILS: Existence.lean:64:2: error: Tactic `rfl` failed: The left-hand side
+force-always-positive: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:32:30: error: Application type mismatch: The argument
+rates-of-the-infected-city: Statement ok; Existence FAILS: Existence.lean:31:31: error: Application type mismatch: The argument
+settling-without-irreducible: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:192:58: error: Application type mismatch: The argument
+negative-matrices: Statement ok; Existence ok; Spread ok; Convergence ok; Main ok; Controls FAILS: nonzeroness
+zero-state-is-endemic: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:155:60: error: Application type mismatch: The argument
+R0-at-least-1: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:126:102: error: Type mismatch
+partially-protected-never-infected: Statement ok; Existence FAILS: Existence.lean:53:92: error: Type mismatch
+negative-fractions-allowed: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:43:52: error: Application type mismatch: The argument
+equilibrium-without-partial-infections: Statement ok; Existence ok; Spread ok; Convergence FAILS: Convergence.lean:32:2: error: ring failed, ring expressions not equal
+settling-without-infection: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:196:27: error: Application type mismatch: The argument
+constant-course-without-decay: Statement ok; Existence ok; Spread ok; Convergence ok; Main ok; Controls FAILS: Controls.lean:88:4: error: 'change' tactic failed, pattern
+settling-without-valid-data: Statement ok; Existence ok; Spread ok; Convergence ok; Main FAILS: Main.lean:189:46: error: Application type mismatch: The argument
+weights-transposed: Convergence FAILS: Convergence.lean:68:42: error: unsolved goals
+one-city-other-R0: Statement ok; Existence ok; Spread ok; Convergence ok; Main ok; Controls FAILS: Controls.lean:58:2: error: unsolved goals
+response-with-equal-rates: Main FAILS: Main.lean:110:88: error: Application type mismatch: The argument
+latency-for-ever: Statement ok; Existence ok; Spread ok; Convergence ok; Main ok; Controls FAILS: Controls.lean:195:17: error: Application type mismatch: The argument
+
+real	1m53.897s
+user	4m40.657s
+sys	1m0.423s

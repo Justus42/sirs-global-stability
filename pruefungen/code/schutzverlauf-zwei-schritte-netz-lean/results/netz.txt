@@ -1,0 +1,15 @@
+2 cities, R0 =  1.70, distance to the equilibrium at t = 400: 1.6e-15
+3 cities, R0 =  2.80, distance to the equilibrium at t = 400: 3.1e-15
+4 cities, R0 =  7.81, distance to the equilibrium at t = 400: 3.6e-15
+2 cities, R0 =  2.15, distance to the equilibrium at t = 400: 1.1e-15
+3 cities, R0 = 11.84, distance to the equilibrium at t = 400: 1.4e-14
+4 cities, R0 =  6.91, distance to the equilibrium at t = 400: 8.9e-15
+2 cities, R0 =  3.33, distance to the equilibrium at t = 400: 3.1e-15
+3 cities, R0 =  2.02, distance to the equilibrium at t = 400: 6.9e-15
+4 cities, R0 = 14.47, distance to the equilibrium at t = 400: 1.1e-14
+2 cities, R0 =  2.17, distance to the equilibrium at t = 400: 8.9e-15
+3 cities, R0 =  3.03, distance to the equilibrium at t = 400: 4.0e-15
+4 cities, R0 =  5.16, distance to the equilibrium at t = 400: 2.9e-15
+largest distance 1.4e-14, two first guesses differ by 3.3e-15, smallest fraction 1.5e-07
+control, no infection at the start: distance 0.66
+control, city 0 cut off and infection only in city 1: F in city 0 = 0.0e+00, elsewhere 7.7e-01
