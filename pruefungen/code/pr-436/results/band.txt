@@ -1,0 +1,5 @@
+sigma in (0,1): 6000 curves, l >= u: 0, band misses [0,1/eta]: 0, smallest relative gap 3.2e-06
+   largest d(q) for |q| = {0.1: 0.048, 0.01: 0.00476, 0.001: 0.000476}
+control sigma in (1,20), l >= u must occur: 3600 curves, l >= u: 767, band misses [0,1/eta]: 770, smallest relative gap -1.0e+00
+   largest d(q) for |q| = {0.1: 1290000000.0, 0.01: 2190000.0, 0.001: 32600.0}
+q = 0: largest phi(1)/(b-1)^2 = -6.38e-04 (must be < 0)
