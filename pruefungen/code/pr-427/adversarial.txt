@@ -1,0 +1,5 @@
+A F: 0.0362   control K=25: -9526222.6028   control kappa_2=0: -46.0000
+B 2 groups: 0.0362
+B 3 groups: 0.0364
+B 5 groups: 0.0362
+B controls: K=25 -0.3609, kappa=1 -0.7504
