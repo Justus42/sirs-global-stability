@@ -1,0 +1,71 @@
+module
+
+import SIRS.MixedProtection.Main
+
+open Set Filter Topology MeasureTheory
+open SIRS SIRS.MixedProtection
+
+-- Checks by the reviewer of pull request 435. Run in lean/ with: lake env lean <this file>.
+-- 1. the main theorem with every definition of the order written out; no name of Statement.lean except the structures of the courses
+example (n : ℕ) (c m : ℝ) (w γ : Fin n → ℝ) (hc : 0 < c) (hm : 0 ≤ m) (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i ≤ 1) (hγ : ∀ i, 0 ≤ γ i)
+    (he : ∀ i, 0 < γ i + m) (Q lam J S F : ℝ → ℝ) (T R : ℝ)
+    (hQ : ∀ a, Q a = Real.exp (-m * a) * ((1 - ∑ i, w i) * Real.exp (-c * a) +
+      ∑ i, w i * (Real.exp (-c * a) + ∫ s in 0..a, c * Real.exp (-c * s) * Real.exp (-γ i * (a - s)))))
+    (hT : T = ∫ a in Ioi 0, Q a) (hR : R = ∫ a in Ioi 0, lam a) (h1 : 1 < R) (h10 : R ≤ 10)
+    (hcond : ∀ i, 0 < w i → ((1 / (c + m) + 1 / (γ i + m)) / T - 1) * (R - 1) ≤ 9)
+    (l1 : Measurable lam) (l2 : ∀ a, 0 ≤ a → 0 ≤ lam a) (l3 : ∃ C, ∀ a, 0 ≤ a → lam a ≤ C * Q a)
+    (j1 : Measurable J) (j2 : ∀ u < 0, 0 ≤ J u) (j3 : ∃ C, ∀ u < 0, J u ≤ C) (j4 : ∫ u in Iio 0, Q (-u) * J u ≤ 1)
+    (hinf : ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J u = 0)
+    (c1 : ContinuousOn S (Ici 0)) (c2 : Measurable F) (c3 : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, |F t| ≤ C)
+    (c4 : ∀ t, 0 ≤ t → S t = 1 - (∫ u in Iio 0, Q (t - u) * J u) - ∫ s in 0..t, Q (t - s) * (S s * F s))
+    (c5 : ∀ t, 0 ≤ t → F t = (∫ u in Iio 0, lam (t - u) * J u) + ∫ s in 0..t, lam (t - s) * (S s * F s)) :
+    Tendsto S atTop (𝓝 (1 / R)) ∧ Tendsto F atTop (𝓝 ((R - 1) / T)) := by
+  let P : Params n := ⟨c, m, w, γ⟩
+  have hP : P.Valid := ⟨hc, hm, hw, hs, hγ, he⟩
+  have eQ : Q = P.stillProtected := funext fun a => hQ a
+  have eT : T = P.duration := by rw [hT, eQ]; exact (meanDurations n P hP).2.1
+  subst eQ hR eT
+  exact settling n P hP lam ⟨l1, l2, l3⟩ h1 h10 hcond J ⟨j1, j2, j3, j4⟩ hinf S F ⟨c1, c2, c3, c4, c5⟩
+
+-- 2. all assumptions together, for the example in numbers at R0 = 5, with nobody infectious during the first 3 weeks
+example : ∃ lam J S F : ℝ → ℝ, GammaProtection.R0 lam = 5 ∧ (∀ a ∈ Ico 0 3, lam a = 0) ∧
+    FixedProtection.IsCourse example₁.stillProtected lam J S F ∧ Tendsto S atTop (𝓝 (1 / 5)) ∧
+      Tendsto F atTop (𝓝 ((5 - 1) / example₁.duration)) := by
+  obtain ⟨hV, hL⟩ := exampleInNumbers
+  obtain ⟨lam, h1, h2, h3, J, h4, h5, -⟩ := exampleTheorem 2 _ hV 5 (by norm_num) 3 (by norm_num)
+  obtain ⟨S, F, h6, -, -⟩ := exactlyOneCourse 2 _ hV lam h1 J h4
+  have := settling 2 _ hV lam h1 (by rw [h2]; norm_num) (by rw [h2]; norm_num) (by rw [h2]; exact hL 5 (by norm_num) le_rfl) J h4 h5 S F h6
+  rw [h2] at this
+  exact ⟨lam, J, S, F, h2, h3, h6, this⟩
+
+-- 3. one type without births: the condition always holds (ordinary SIRS with any infectivity)
+example (c g R : ℝ) (hc : 0 < c) (hg : 0 < g) : (⟨c, 0, ![1], ![g]⟩ : Params 1).LongestBounded R := by
+  intro i _
+  have : (1 / c + 1 / g) ≠ 0 := by positivity
+  fin_cases i
+  simp [Params.groupDuration, Params.duration, hc.ne']
+  have : c⁻¹ + g⁻¹ ≠ 0 := by positivity
+  rw [div_self this]; norm_num
+
+-- 4. death from the disease: c = r + α, one type with γ = 0, no immunity afterwards; 40 percent die, R0 = 2
+example : (⟨1, 1 / 4000, ![2 / 5], ![0]⟩ : Params 1).Valid ∧ (⟨1, 1 / 4000, ![2 / 5], ![0]⟩ : Params 1).LongestBounded 2 := by
+  refine ⟨⟨by norm_num, by norm_num, by simp; norm_num, by simp; norm_num, by simp, by simp⟩, ?_⟩
+  intro i _; fin_cases i; norm_num [Params.groupDuration, Params.duration]
+
+-- 5. rare type with very long protection: the condition fails (so this case is really not covered)
+example : ¬ (⟨1, 1 / 4000, ![1 / 100], ![0]⟩ : Params 1).LongestBounded 2 := by
+  intro h
+  have := h 0 (by norm_num)
+  norm_num [Params.groupDuration, Params.duration] at this
+
+-- 6. lifelong protection without births is excluded
+example (w : Fin 1 → ℝ) : ¬ (⟨1, 0, w, ![0]⟩ : Params 1).Valid := fun h => by simpa using h.ends 0
+
+#print axioms settling
+#print axioms exactlyOneCourse
+#print axioms oneEquilibrium
+#print axioms meanDurations
+#print axioms ordinaryEquations
+#print axioms shareSuffices
+#print axioms exampleInNumbers
+#print axioms exampleTheorem
