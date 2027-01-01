@@ -1,0 +1,125 @@
+import SIRS.PartialProtectionNetwork.Statement
+import SIRS.PartialProtection.Controls
+
+/-! Checks by the reader of `SIRS/PartialProtectionNetwork/Statement.lean` (sha256 8460facc...). Not part of the project.
+The proofs of `onePopulation` and `exampleTheorem` follow those in `SIRS/InfectionNetwork/Controls.lean`. -/
+
+open Set Filter Topology MeasureTheory
+
+namespace SIRS.PartialProtectionNetwork
+
+/-- `N.susceptibility` is the one of the model for one population. -/
+example {ι : Type*} (N : Net ι) (i j : ι) (p z : ℝ) : N.susceptibility j p z = (N.link i j).susceptibility p z := rfl
+
+theorem nextGen_nonneg {n : ℕ} {N : Net (Fin n)} (hN : N.Valid) (i j : Fin n) : 0 ≤ N.nextGen i j :=
+  setIntegral_nonneg measurableSet_Ioi fun a ha => (hN i j).lam_nonneg a (le_of_lt ha)
+
+/-- In an endemic state no force of infection is negative, without asking for it: the fractions are not negative. -/
+theorem IsEndemic.F_nonneg {n : ℕ} {N : Net (Fin n)} (hN : N.Valid) {p z F : Fin n → ℝ} (h : IsEndemic N p z F) (i : Fin n) :
+    0 ≤ F i := by
+  rw [h.F_eq i]
+  refine Finset.sum_nonneg fun j _ => mul_nonneg (nextGen_nonneg hN i j) ?_
+  rw [h.z_eq j]; exact mul_nonneg (hN i j).c_pos.le (h.z_nonneg j)
+
+/-- So the same holds with `0 < F i` for some city and `0 ≤ F i` for all. -/
+theorem IsEndemic.exists_pos {n : ℕ} {N : Net (Fin n)} (hN : N.Valid) {p z F : Fin n → ℝ} (h : IsEndemic N p z F) :
+    ∃ i, 0 < F i := by
+  by_contra! h0
+  exact h.F_ne_zero (funext fun i => le_antisymm (h0 i) (h.F_nonneg hN i))
+
+/-- In every city with `0 < F i` all three fractions are positive, also in a network that is not irreducible. -/
+theorem IsEndemic.pos {n : ℕ} {N : Net (Fin n)} (hN : N.Valid) {p z F : Fin n → ℝ} (h : IsEndemic N p z F) {i : Fin n}
+    (hF : 0 < F i) : 0 < p i ∧ 0 < z i ∧ 0 < 1 - p i - z i := by
+  have hc := (hN i i).c_pos; have hd := (hN i i).d_pos; have hσ := (hN i i).σ_pos; have hσ1 := (hN i i).σ_lt_one
+  change 0 < N.c i at hc; change 0 < N.d i at hd; change 0 < N.σ i at hσ; change N.σ i < 1 at hσ1
+  have h1 := h.p_eq i; have h2 := h.z_eq i
+  have hz0 := h.z_nonneg i; have hp0 := h.p_nonneg i; have hs := h.sum_le_one i
+  unfold Net.susceptibility at h2
+  have hz : 0 < z i := by
+    rcases hz0.lt_or_eq with hz | hz
+    · exact hz
+    rw [← hz] at h1 h2
+    have hp : p i = 0 := by nlinarith [mul_nonneg hd.le hp0, mul_nonneg (mul_pos hσ hF).le hp0]
+    rw [hp] at h2; simp at h2; exact absurd h2 hF.ne'
+  have hp : 0 < p i := by
+    rcases hp0.lt_or_eq with hp | hp
+    · exact hp
+    rw [← hp] at h1; simp at h1; rcases h1 with h1 | h1 <;> linarith
+  have e : (1 - p i - z i) * F i = N.d i * p i := by linear_combination h2 + h1
+  exact ⟨hp, hz, pos_of_mul_pos_left (by rw [e]; exact mul_pos hd hp) hF.le⟩
+
+/-- The last part of `OnePopulation`, and it holds for every `R0`: the assumption `1 < P.R0` is not needed. -/
+theorem single_endemic_iff (P : PartialProtection.Params) (hP : P.Valid) (p z F : ℝ) :
+    IsEndemic (single P) (fun _ => p) (fun _ => z) (fun _ => F) ↔ PartialProtection.IsEquilibrium P p z F ∧ 0 < F := by
+  have hN : (single P).Valid := fun _ _ => hP
+  constructor
+  · intro h
+    obtain ⟨i, hi⟩ := h.exists_pos hN
+    exact ⟨⟨h.p_eq 0, h.z_eq 0, (h.F_eq 0).trans (Fin.sum_univ_one _)⟩, hi⟩
+  · rintro ⟨⟨h1, h2, h3⟩, hF⟩
+    have hc := hP.c_pos; have hd := hP.d_pos; have hσ := hP.σ_pos
+    have hS : P.R0 * P.susceptibility p z = 1 := mul_right_cancel₀ hF.ne' (by linarith)
+    have hR : 0 ≤ P.R0 := setIntegral_nonneg measurableSet_Ioi fun a ha => hP.lam_nonneg a (le_of_lt ha)
+    have hS0 : 0 < P.susceptibility p z := by
+      by_contra! h; nlinarith [mul_nonneg hR (neg_nonneg.2 h)]
+    have hz : 0 < z := pos_of_mul_pos_right (by rw [← h2]; exact mul_pos hS0 hF) hc.le
+    have hp : 0 < p := by
+      refine pos_of_mul_pos_right (a := P.d + P.σ * F) ?_ (by positivity)
+      have := mul_pos hc hz; linarith
+    have hx : 0 < 1 - p - z := by
+      refine pos_of_mul_pos_left (b := F) ?_ hF.le
+      have e : (1 - p - z) * F = P.d * p := by
+        unfold PartialProtection.Params.susceptibility at h2; linear_combination h2 + h1
+      rw [e]; exact mul_pos hd hp
+    exact ⟨fun _ => hp.le, fun _ => hz.le, fun _ => by linarith, fun _ => h1, fun _ => h2, fun _ => h3.trans (Fin.sum_univ_one (fun _ : Fin 1 => P.R0 * (P.susceptibility p z * F))).symm,
+      fun h0 => hF.ne' (congrFun h0 0)⟩
+
+/-- The statement `OnePopulation` is true. -/
+theorem onePopulation : OnePopulation := by
+  intro P
+  have hK : ∀ i j, (single P).nextGen i j = P.R0 := fun _ _ => rfl
+  refine ⟨⟨fun h => h 0 0, fun h _ _ => h⟩, ?_, fun h => ⟨fun _ _ => h.le, fun i j => ?_⟩, fun A p z F => ⟨fun h => ?_, fun h => ?_⟩,
+    fun hP _ p z F => single_endemic_iff P hP p z F⟩
+  · have hM : (single P).nextGen.map (algebraMap ℝ ℂ) = algebraMap ℂ (Matrix (Fin 1) (Fin 1) ℂ) (P.R0 : ℂ) := by
+      ext i j
+      rw [Subsingleton.elim i j]
+      simp [hK, Matrix.algebraMap_matrix_apply]
+    rw [Net.R0, hM, spectralRadius_eq_of_unital, spectrum.scalar_eq]
+    simp [← ofReal_norm]
+  · let _ := Matrix.toQuiver (single P).nextGen
+    rw [Subsingleton.elim j i]
+    exact ⟨(Quiver.Path.nil : Quiver.Path i i).cons ⟨h⟩, Nat.succ_pos _⟩
+  · exact ⟨h.p_continuous 0, h.z_continuous 0, h.F_measurable 0, h.F_bounded 0, h.p_eq 0, h.z_eq 0,
+      fun t ht => (h.F_eq 0 t ht).trans (congrArg (A.F₀ t + ·) (Fin.sum_univ_one _))⟩
+  · exact ⟨fun _ => h.p_continuous, fun _ => h.z_continuous, fun _ => h.F_measurable, fun _ => h.F_bounded,
+      fun _ => h.p_eq, fun _ => h.z_eq, fun _ t ht => (h.F_eq t ht).trans (congrArg (A.F₀ t + ·)
+        (Fin.sum_univ_one (fun _ : Fin 1 => ∫ s in 0..t, P.lam (t - s) * (P.susceptibility (p s) (z s) * F s))).symm)⟩
+
+/-- The statement `ExampleTheorem` is true: scale the example for one population. -/
+theorem exampleTheorem : ExampleTheorem := by
+  intro n c d σ hc hd hσ K hK τ hτ
+  choose P hP h1 h2 h3 h4 h5 _ using fun i j : Fin n =>
+    PartialProtection.exampleTheorem (c j) (hc j) (d j) (hd j) (σ j) (hσ j).1 (hσ j).2 2 one_lt_two (τ i j) (hτ i j)
+  refine ⟨⟨⟨c, d, σ, fun i j a => K i j / 2 * (P i j).lam a⟩, fun i j => ?_, rfl, rfl, rfl, ?_, fun i j a ha => ?_⟩, fun hn => ?_⟩
+  · obtain ⟨C, hC⟩ := (hP i j).lam_le
+    have hk : 0 ≤ K i j / 2 := by have := hK i j; positivity
+    refine ⟨hc j, hd j, (hσ j).1, (hσ j).2, (hP i j).lam_measurable.const_mul _,
+      fun a ha => mul_nonneg hk ((hP i j).lam_nonneg a ha), K i j / 2 * C, fun a ha => ?_⟩
+    have h6 := mul_le_mul_of_nonneg_left (hC a ha) hk
+    rw [← mul_assoc, h1] at h6
+    exact h6
+  · ext i j
+    show ∫ a in Ioi 0, K i j / 2 * (P i j).lam a = K i j
+    have h6 : ∫ a in Ioi 0, (P i j).lam a = 2 := h4 i j
+    rw [integral_const_mul, h6]; ring
+  · show K i j / 2 * (P i j).lam a = 0
+    rw [h5 i j a ha, mul_zero]
+  · obtain ⟨-, -, -, -, -, -, -, A, hA, hI, hp, hz, hs⟩ :=
+      PartialProtection.exampleTheorem 1 one_pos 1 one_pos (1 / 2) (by norm_num) (by norm_num) 2 one_lt_two 0 le_rfl
+    exact ⟨fun _ => A, fun _ => ⟨hA, hp, hz, hs⟩, ⟨0, hn⟩, hI⟩
+
+#print axioms onePopulation
+#print axioms exampleTheorem
+#print axioms IsEndemic.pos
+
+end SIRS.PartialProtectionNetwork
