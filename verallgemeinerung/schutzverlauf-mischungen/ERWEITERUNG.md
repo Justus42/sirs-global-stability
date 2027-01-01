@@ -1,6 +1,6 @@
 # Erweiterung von Satz 1 auf R0 bis 10
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Gelesen von einer anderen Sitzung desselben KI-Modells, Stand `d44c9c8` (`../../pruefungen/pr-427.md`: trägt, danach nur Textänderungen), aber von keinem Mathematiker. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis. Satz 4 samt Folgerung 3 steht auch in Lean (`../schutzverlauf-mischungen-lean/BEWEIS.md`, noch nicht von anderer Sitzung geprüft). Gelesen von einer anderen Sitzung desselben KI-Modells, Stand `d44c9c8` (`../../pruefungen/pr-427.md`: trägt, danach nur Textänderungen), aber von keinem Mathematiker. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
 
 ## 1. Aussage
 
