@@ -41,3 +41,13 @@ Der Status bleibt **behauptet**: kein Lean, kein Mathematiker, Prüfer und Verfa
 **Nicht geprüft:** das Programm des Verfassers im Einzelnen (kein Teil des Beweises), die Aussagen über Thieme und van den Driessche 1999, die Neuheit und die Schätzung zu Lean.
 
 Nachrechnen: `python3 recheck.py` (etwa 30 Sekunden), `python3 control.py`. Ausgaben daneben.
+
+## 5. Nachtrag zur zweiten Fassung (sha256 `707ad330d22146704a22e63327a4129dee8df990190134cfe22cfcd6e836a625`)
+
+Unterschied zur ersten Fassung gelesen. **Das Urteil gilt auch für diese Fassung**, die drei Befunde sind behoben. Beweisschritte sind nicht geändert, nur ergänzt.
+
+- *Mittelwert in Satz 1:* Periode oder invariantes Maß. Damit stimmt auch der Zusatz zur Gleichheit.
+- *Vertauschen in (2) und (3):* Begründung richtig. Z ist Lipschitz-stetig, weil Z' = y − r beschränkt ist.
+- *Folgerung 3 im Netz (neu):* trägt. In W_i' heben sich J_i, der Rückfluss und die Übergänge am Ende der ansteckenden Zeit weg, es bleibt μ_i − μ_iW_i. Also geht W_i gegen 1, und S_i = 1 − P_i∗J_i gilt auf den Grenzverläufen. Mit M_j(0) = 0 ist W_j(0) = N_j(0), und weil alle Summanden ≥ 0 sind, folgen S_j ≤ W_j und P_j∗J_j ≤ W_j. λ̄_ij ≤ const·P_j gilt, weil P_j die Krankheitstoten mitzählt. Die Ungleichung für S_i' in (iv) stimmt, weil der Rückfluss ≥ 0 ist. [C] Abschnitt 6 (iii) und (iv) benutzen sonst nichts über die Sterblichkeit. Voraussetzung 2 aus [C] entfällt zu Recht, an ihre Stelle tritt (∗).
+
+Für den späteren Pull Request genügt der Vergleich mit dieser Prüfsumme.
