@@ -1,0 +1,11 @@
+one partial stage, 300 random: 5.231082234047335e-11
+two partial stages: gaps d1(s1-0), d2(s2-s1)... rule "slope falls": s1*c? tested below
+two partial stages: unstable for some profile 6 of 1500
+ c s1 s2 d1 d2 margin
+[[ 3.61   0.005  0.126  3.913  6.627 -0.   ]
+ [ 0.178  0.03   0.056  0.164  0.324 -0.   ]
+ [ 0.124  0.008  0.188  0.243  0.384 -0.   ]
+ [ 0.587  0.034  0.104  3.631  2.91  -0.   ]
+ [ 0.381  0.039  0.104  2.166  2.07  -0.   ]
+ [ 0.712  0.01   0.11   0.183  0.732 -0.   ]]
+largest s1 among bad 0.038779099627476055  largest s2-s1.. 0.5395143458378372

@@ -1,6 +1,6 @@
 # Allmählich nachlassender Schutz: Herleitungen
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**, von keiner anderen Sitzung gelesen, kein Lean. Kurzfassung: `BERICHT.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell (1), (∗), Bedingung (8) und Vermutung B.
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-420.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Kurzfassung: `BERICHT.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, dort Modell (1), (∗), Bedingung (8) und Vermutung B.
 
 ## 1. Modell und Abgrenzung
 
@@ -36,11 +36,13 @@ Das ist der Grenzfall c → ∞ von Abschnitt 4. Wörtlich genommen müsste man 
 
 ## 3. Kleine Störungen
 
-Für festes F sei v = g(z)·u die relative Antwort der Neuansteckungen J auf eine relative Störung u von F. Im Gleichgewicht lautet die charakteristische Gleichung g(z)·λ̄̂(z)/R0 = 1. Bei festem F ist die Kette ein Markow-Prozess, g also analytisch für Re z ≥ 0, und g → 1 für z → ∞. Ist |g(iω)| ≤ 1 für alle ω, folgt |g| ≤ 1 für Re z ≥ 0. Weil |λ̄̂(z)| < R0 für alle z ≠ 0 mit Re z ≥ 0 ist (λ̄ ist eine Dichte), gibt es dann keine Nullstelle mit Re z ≥ 0, auch nicht bei 0, denn |g(0)| < 1. Das ist (8) in [Q].
+Für festes F sei v = g(z)·u die relative Antwort der Neuansteckungen J auf eine relative Störung u von F. Im Gleichgewicht lautet die charakteristische Gleichung g(z)·λ̄̂(z)/R0 = 1. Bei festem F ist die Kette ein Markow-Prozess, g also analytisch für Re z ≥ 0 (bei z = 0 heben sich die Nullstellen von Zähler und Nenner weg, weil die Gesamtzahl 1 bleibt), und g → 1 für z → ∞. Ist |g(iω)| ≤ 1 für alle ω, folgt |g| ≤ 1 für Re z ≥ 0. Weil |λ̄̂(z)| < R0 für alle z ≠ 0 mit Re z ≥ 0 ist (λ̄ ist eine Dichte), gibt es dann keine Nullstelle mit Re z ≥ 0, auch nicht bei 0, denn |g(0)| < 1. Das ist (8) in [Q].
+
+*Von der Linearisierung zu kleinen Störungen.* Die Kette hat endlich viele Zustände, bei festem F klingt jede Störung mit Summe 0 exponentiell ab. Also ist δF = K∗δF + (abklingende Terme) + (quadratischer Rest) mit K ∈ L¹, und 1 − K̂(z) = 1 − g(z)λ̄̂(z)/R0 hat keine Nullstelle mit Re z ≥ 0. Damit gehen Paley-Wiener und „klein bleibt klein“ aus [Q] Abschnitt 5 durch.
 
 **Satz 2.** *(i) Kette c, δ mit Empfänglichkeiten 0, σ, 1: |g(iω)| ≤ 1 für alle c, δ, F > 0, ω und jedes σ ∈ (0,1). (ii) Kette a, b, d mit 0, 0, σ, 1: dasselbe für σ ≥ d/(a+b+d).*
 
-*Beweis.* g = N/D mit Polynomen in z. `local_proof.py` rechnet |D(iω)|² − |N(iω)|² exakt aus. Nach Multiplikation mit einem positiven Nenner ist es ein Polynom in den Raten, F, ω² und e, mit σ = e/(1+e) in (i) und σ = (d+e)/(a+b+d+e), e ≥ 0, in (ii). **Alle 64 bzw. 685 Koeffizienten sind ≥ 0.** ∎
+*Beweis (exakte Computeralgebra, (i) auch von Hand).* g = N/D mit Polynomen in z. `local_proof.py` rechnet |D(iω)|² − |N(iω)|² exakt aus. Nach Multiplikation mit einem positiven Nenner ist es ein Polynom in den Raten, F, ω² und e, mit σ = e/(1+e) in (i) und σ = (d+e)/(a+b+d+e), e ≥ 0, in (ii). **Alle 64 bzw. 685 Koeffizienten sind ≥ 0.** Bei ω = 0 bleiben positive Terme, also |g(0)| < 1. ∎
 
 Von Hand für (i): Mit k = 1−σ, D = δ+σF, E = F²kσ/D ist der Koeffizient von ω² gleich F²(1−2kσ) + 2cFσ − E² ≥ F²σ² + 2cFσ, weil E ≤ kF und 1 − 2kσ − k² = σ² ist. Das konstante Glied ist ≥ 0, weil F(D+kc) ≥ cE ist.
 
@@ -56,9 +58,9 @@ Von Hand für (i): Mit k = 1−σ, D = δ+σF, E = F²kσ/D ist der Koeffizient 
 Re ŵ(iω) = c·[ c(1−cos ω) + ω sin ω ] / ( ω²(c²+ω²) ) .
 ```
 
-Für ω = 2π − η mit kleinem η > 0 ist die Klammer cη²/2 − 2πη + O(η²) < 0, **für jedes c**. Satz 3 gibt die Instabilität des Gleichgewichts. Dass auch ein erlaubter Start nicht einläuft, ist damit nicht gezeigt, aber zu erwarten. Wie stark: Bei c = 1, F = 0,3, ω = 4,53 ist |g| − 1 ≈ 0,0013 (`linear_counterexample.py`), die Ansteckungskraft müsste also fast vollkommen im Takt liegen.
+Für ω = 2π − η mit kleinem η > 0 ist die Klammer cη²/2 − 2πη + O(η²) < 0, **für jedes c**. Satz 3 gibt die Instabilität des Gleichgewichts. Dass auch ein erlaubter Start nicht einläuft, ist damit nicht gezeigt, aber zu erwarten. Wie stark: Bei c = 1, F = 0,3, ω = 4,53 ist |g| − 1 ≈ 0,0013 (`linear_counterexample.py`), die Ansteckungskraft müsste also fast vollkommen im Takt liegen. Satz 3 deckt nur kleines F ab, also R0 nahe 1. Der Prüfer fand die Verletzung streng gerechnet bei c = 1 auch für R0 = 1,45 und 2,46, auf einem Gleitkomma-Raster bis R0 ≈ 4,0 (c = 0,2), 2,6 (c = 1), 1,8 (c = 5) und 1,08 (c = 30).
 
-*Allgemein:* Steigt γ nach der Schutzphase konkav mit Dichte γ', ist Re ŵ ≥ 0 für alle c genau dann, wenn ∫γ'(a)cos(ωa)da ≥ 0 ist für alle ω. Hinreichend ist γ' fallend **und konvex**. Konkav allein heißt nur fallend. Eine berichtigte Vermutung wäre also: γ' fallend und konvex. Das deckt 1 − e^{−a} und a/(1+a) ab. Für größere F ist das nur an Beispielen gerechnet (`results/local.txt`).
+*Allgemein:* Steigt γ nach der Schutzphase konkav mit Dichte γ', ist Re ŵ ≥ 0 für alle c genau dann, wenn ∫γ'(a)cos(ωa)da ≥ 0 ist für alle ω. Hinreichend ist γ' fallend **und konvex**. Konkav allein heißt nur fallend. Eine berichtigte Vermutung wäre also: γ' fallend und konvex, mittlere Schutzdauer endlich. Das deckt 1 − e^{−a} ab. (Für a/(1+a) ist die mittlere Dauer unendlich, Satz 3 gilt dort nicht.) Für größere F ist das nur an Beispielen gerechnet (`results/local.txt`).
 
 *Zweite volle Phase und exponentielles Nachlassen:* Für γ = 1 − e^{−da} nach zwei Phasen mit Raten a, b ist ŵ dieselbe wie bei drei vollen Stufen. Dann ist Re ŵ < 0 für große ω, und die Stabilität für jeden Ansteckungsverlauf geht immer verloren.
 
@@ -77,9 +79,9 @@ F kommt nur noch in −F(S−ρ) vor, und dessen Mittelwert ist 0. Also ⟨L + K
 (U)   L + κ(q)·M ≤ C·ln(S/ρ)     für alle x, p > 0 mit x + p ≤ 1 .
 ```
 
-C ist durch das Gleichgewicht festgelegt (Gradientenvergleich). Für jedes q verlangt (U) nur, dass die größte untere Schranke für κ nicht über der kleinsten oberen liegt. Das ist die Bauform von Lemma 1 in `../schutzverlauf-sirs/SATZ.md`.
+C ist durch das Gleichgewicht festgelegt (Gradientenvergleich). Für den Schluss auf (∗) muss C > 0 sein. In 40 Fällen des Prüfers war es das, gezeigt ist es nicht. Für jedes q verlangt (U) nur, dass die größte untere Schranke für κ nicht über der kleinsten oberen liegt. Das ist die Bauform von Lemma 1 in `../schutzverlauf-sirs/SATZ.md`.
 
-**Gerechnet** (`certificate.py`): In 340 zufälligen Fällen (σ von 0,005 bis 0,995, c/δ von 10⁻³ bis 10³, ρ fast von 0 bis 1) war das Intervall für jedes geprüfte q nicht leer. Nahe am Gleichgewicht wächst seine Länge wie das Quadrat des Abstands, mit positivem Faktor (4 Fälle). In den knappsten Fällen ist der relative Abstand nur etwa 10⁻⁷. **Gegenprobe** (`control.py`): Mit σ = 3 auf dem Ast, auf dem S mit F wächst, kann (∗) nicht gelten, und (U) wird dort verletzt gefunden.
+**Gerechnet** (`certificate.py`): In 340 zufälligen Fällen (σ von 0,005 bis 0,995, c/δ von 10⁻³ bis 10³, ρ fast von 0 bis 1) war das Intervall für jedes geprüfte q nicht leer. Nahe am Gleichgewicht wächst seine Länge wie das Quadrat des Abstands, mit positivem Faktor (4 Fälle). Die Schranken sind Maxima und Minima und werden auf einem Gitter immer zu günstig geschätzt. Der Prüfer hat deshalb alle 340 Fälle mit verfeinerten Grenzen neu gerechnet (54 400 Kurven): kein leeres Intervall. In den zwei knappsten Fällen beträgt der Abstand genau gerechnet 0,64 und 1,6 Prozent der Schranken. (Die 10⁻⁷ in `results/certificate.txt` sind geteilt durch 1 + |oben| + |unten|, also praktisch absolut.) Eine gezielte Suche des Prüfers läuft in die Ecken (c/δ groß, ρ nahe 0 oder 1), dort sinkt der relative Abstand auf 2·10⁻⁶, bleibt aber positiv. **Gegenprobe** (`control.py`, außerhalb des untersuchten Bereichs): Mit σ = 3 auf dem Ast, auf dem S mit F wächst, kann (∗) nicht gelten, und (U) wird dort verletzt gefunden.
 
 **Was zum Beweis fehlt:**
 1. (U) selbst. M wechselt entlang einer Kurve bis zu zweimal das Vorzeichen, und die Schranken werden je nach Fall am Rand z = 0 oder im Innern angenommen (`structure.py`). Der Beweis von Lemma 1 überträgt sich also nicht wörtlich.
@@ -95,8 +97,8 @@ C ist durch das Gleichgewicht festgelegt (Gradientenvergleich). Für jedes q ver
 | Programm | Frage | Ergebnis |
 |---|---|---|
 | `local_proof.py` | Satz 1 (Ableitung), Satz 2 | exakt, keine negativen Koeffizienten |
-| `local.py` | (8) für feste Kurven γ nach Schutzphase Exp(c) | 1−e^{−a}, a/(1+a), gekappte Wurzel: hält. min(a,1): verletzt für c = 5, 1, 0,2. Zwei Geraden (konkav, steil dann flach): für eine von zwei verletzt. Die beiden Kontrollen (anfangs konvex) verletzt für jedes endliche c |
-| `chain_local.py` | Ketten mit ein oder zwei teilweisen Stufen | eine: 300 Fälle, nie verletzt. Zwei, beliebige Raten: 6 von 1500 verletzt, alle mit kleiner erster Empfänglichkeit (Ausgabe nicht abgelegt) |
+| `local.py` | (8) für feste Kurven γ nach Schutzphase Exp(c) | 1−e^{−a}, a/(1+a), gekappte Wurzel: hält auf dem Raster. min(a,1): verletzt für c = 5, 1, 0,2. Zwei Geraden (konkav, steil dann flach): für eine von zwei verletzt. **Das Raster (F ≥ 0,05, ω ≤ 55) übersieht bekannte Verletzungen:** Nach Abschnitt 3 ist (8) bei min(a,1) für jedes endliche c verletzt, auch c = 30, und bei beiden Kurven aus zwei Geraden. „Hält“ ist deshalb nur ein schwacher Hinweis. Die beiden Kontrollen (anfangs konvex) verletzt für jedes endliche c |
+| `chain_local.py` | Ketten mit ein oder zwei teilweisen Stufen | eine: 300 Fälle, nie verletzt. Zwei, beliebige Raten: 6 von 1500 verletzt, alle mit kleiner erster Empfänglichkeit |
 | `four_states.py` | Grenze d/(a+b+d) | an der Grenze 40 von 40 stabil, 30 Prozent darunter 40 von 40 instabil |
 | `certificate.py`, `control.py`, `structure.py` | (U) | Abschnitt 4 |
 | `star_chain.py` | direkte Suche nach Verletzungen von (∗) mit periodischem F | drei volle Stufen (Kontrolle): gefunden. Eine teilweise Stufe, 7 Fälle: keine. Exponentielles Nachlassen in 4 oder 8 Schritten: keine. **Schwach:** Bei vier Zuständen unterhalb der Grenze, wo nach Folgerung 4 kleine Verletzungen existieren, fand die Suche keine (`results/four_states.txt`) |
@@ -104,6 +106,6 @@ C ist durch das Gleichgewicht festgelegt (Gradientenvergleich). Für jedes q ver
 
 ## 6. Schwache Stellen
 
-1. Die Instabilität in Abschnitt 3 ist eine Skizze und betrifft nur die Linearisierung.
-2. Satz 2 hängt an der Herleitung von g im Programm. `chain_local.py` rechnet g getrennt mit Matrizen aus, stammt aber vom selben Verfasser.
+1. Die Instabilität in Abschnitt 3 betrifft nur die Linearisierung und ist als Skizze aufgeschrieben.
+2. Satz 2 hängt an der Herleitung von g im Programm. `chain_local.py` rechnet g getrennt mit Matrizen aus, stammt aber vom selben Verfasser. Der Prüfer hat die Koeffizienten mit einer eigenen Herleitung bestätigt.
 3. Neuheit nicht belegt, siehe `BERICHT.md`. Für konstante Ansteckungskraft könnte Thieme und Yang 2002 den Teilfall enthalten.
