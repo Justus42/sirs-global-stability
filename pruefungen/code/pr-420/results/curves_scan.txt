@@ -1,0 +1,9 @@
+part 1: curves with empty interval 0; smallest relative gap / min(1,dq^2): 9.858e-05 9.464e-05 0.9798 0.004679 0.004679 0.2886 481.9 0.004679
+part 2: curves with empty interval 0; smallest relative gap / min(1,dq^2): 0.000444 0.0004263 0.9798 0.01714 0.01715 0.4569 243.4 0.01715
+curves 54400 (relative gap, dq, lower, upper, sigma, c, rho)
+directed search, 24 starts, smallest values (scaled gap, sigma, c, rho, dq) and 50-digit check of the relative gap:
+  1.621e-06  0.4868 8102 0.000911055 1.945  check 1.992e-06
+  8.293e-05  0.002561 8103 0.999089 -0.729  check 4.408e-05
+  8.346e-05  0.009384 7555 0.999089 -1  check 8.346e-05
+  8.362e-05  0.003315 2863 0.999088 -0.5027  check 2.113e-05
+  8.382e-05  0.04328 8103 0.999089 0.9999  check 8.38e-05

@@ -1,0 +1,5 @@
+(i)  0,sigma,1 terms 64 negative 0 | denominator (e + 1)**4 | terms with w^0 and e^0: 5 | degree of g in z: 2
+(ii) 0,0,sigma,1 terms 685 negative 0 | denominator (a + b + d + e)**4 | terms with w^0 and e^0: 117 | degree of g in z: 3
+coefficient of w^2 as in the text: True
+constant term / [F(D+kc) - cE]: (F**3*sigma**2 + 2*F**2*c*sigma + 2*F**2*d*sigma + 3*F*c*d*sigma + F*c*d + F*d**2 + 2*c*d**2)/(F*sigma + d)
+no higher powers: True

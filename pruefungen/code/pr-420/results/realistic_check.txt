@@ -1,0 +1,5 @@
+T=20 R0=3 m=1 gradual: zeros with Re z > 0: {4: 0, 5: 2, 6: 2}
+T=20 R0=3 m=1 jump: zeros with Re z > 0: {12: 0, 15: 2, 17: 2, 20: 2}
+T=100 R0=1.5 m=4 gradual: zeros with Re z > 0: {2: 0, 3: 2, 6: 2, 8: 0, 20: 0, 40: 4}
+T=50 R0=2 m=4 gradual: zeros with Re z > 0: {3: 0, 4: 2, 5: 2, 6: 0, 12: 0, 16: 0, 20: 2}
+T=50 R0=5 m=4 gradual: zeros with Re z > 0: {40: 0, 80: 4}
