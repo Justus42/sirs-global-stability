@@ -5,7 +5,9 @@
 
 ## 1. Urteil
 
-**Bestanden.** Die Lean-Sätze sagen, was der Klartext sagt, und sind lückenlos bewiesen. Kein Befund, der geändert werden muss. Für den Status „geprüft“ fehlt nur der volle grüne GitHub-Lauf dieses Kopfes.
+**Bestanden.** Die Lean-Sätze sagen, was der Klartext sagt, und sind lückenlos bewiesen. Kein Befund, der geändert werden muss. Für den Status „geprüft“ fehlt nur der volle grüne GitHub-Lauf des Kopfes, der nach `main` kommt.
+
+**Das Urteil gilt auch für den neueren Kopf** `fc55457e82e69fcb01222244314ebeb657064b3d`. Er verbindet den geprüften Stand mit Pull Request 435 (Kopf `51958bd`, geprüft in `../pr-435.md`), weil beide eine Zeile in `lean/SIRS.lean` anfügen. Gelesen habe ich den ganzen Unterschied: Beide Lean-Ordner sind Byte für Byte die geprüften (Git-Bäume `73363a7d` und `94dca958`), ebenso die Texte. Von beiden Ständen weichen nur `lean/SIRS.lean` und `lean/README.md` ab, dort stehen die Zeilen beider Seiten. Die ganze Bibliothek baut (19369 Schritte). Wer diesen Kopf nach `main` bringt, bringt 435 mit.
 
 ## 2. Aussage gegen Klartext
 
