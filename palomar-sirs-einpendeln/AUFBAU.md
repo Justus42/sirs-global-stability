@@ -1,6 +1,6 @@
 # Eintrag 4: gemeinsamer Aufbau
 
-> **PLAN, umgesetzt.** Stand 27.12.2026, Claude Opus 5.6 (KI). Alle vier Teile sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus. Teil 4 steht im Abstract und in der Lesefassung bei Punkt 1. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte.
+> **PLAN, umgesetzt.** Stand 27.12.2026, Claude Opus 5.6 (KI). Alle vier Teile sind in Lean bewiesen, geprüft und im Eintrag, der volle GitHub-Lauf steht aus. Teil 4 steht im Abstract und in der Lesefassung bei Punkt 1. Wo dieser Plan und die fertigen Texte sich unterscheiden, gelten die Texte. Seit dem 1.1.2027 enthält der Eintrag außerdem gemischten Schutz mit Krankheitstoten und Schutz in zwei Schritten, als Punkte 2 und 3 im Abstract. Dieser Plan kennt beide noch nicht.
 
 Justus hat am 27.12.2026 entschieden: Die Schwankung der Schutzdauer (Punkt 1 der Rangliste) und die Vorsicht bei hohen Fallzahlen (Punkt 3) kommen in den Eintrag. Kurz und lang Geschützte gemischt, mit Krankheitstoten (Punkt 2), wird getrennt versucht und kommt vorerst nicht hinein.
 

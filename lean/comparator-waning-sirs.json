@@ -27,7 +27,13 @@
     "WaningSIRS.gamma_waves",
     "WaningSIRS.gamma_exactly_one_course",
     "WaningSIRS.gamma_settles",
-    "WaningSIRS.gamma_exact_limit"
+    "WaningSIRS.gamma_exact_limit",
+    "WaningSIRS.mixed_exactly_one_course",
+    "WaningSIRS.mixed_exactly_one_level",
+    "WaningSIRS.mixed_settles",
+    "WaningSIRS.mixed_ordinary_equations",
+    "WaningSIRS.mixed_example",
+    "WaningSIRS.partial_protection_settles"
   ],
   "definition_names": [],
   "permitted_axioms": [

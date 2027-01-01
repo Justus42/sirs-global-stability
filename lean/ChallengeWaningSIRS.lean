@@ -55,6 +55,15 @@ constant rate `R`, `lam = oneUnit R`. The two stages above are the case `Q = sti
 **Protection with an arbitrary distribution.** The same equations, with `Q a` the probability that the time of protection is
 longer than `a`. This time counts from the infection. Its variation is the standard deviation divided by the mean.
 
+**Mixed protection and deaths from the disease.** The same equations again. After the infectious stage chance decides, anew at
+every infection, which of finitely many types of protection follows; type `i` ends at the rate `γ i`. With births and deaths
+`Q a` counts those who are still protected and not yet replaced. Lifelong protection and death from the disease are types
+with `γ i = 0`.
+
+**Protection that is lost in two steps.** The model for one population, closed, with two changes: in the second stage
+people are only partially protected and are infected at `σ` times the usual rate, `0 < σ < 1`, and only people in the first stage
+infect others.
+
 **The results.**
 
 * `exactly_one_course`, `network_exactly_one_course`: every start has exactly one course.
@@ -79,6 +88,10 @@ longer than `a`. This time counts from the infection. Its variation is the stand
 * `gamma_settles`: for gamma distributions of shape at most 2, that is, with a variation of at least 71 percent, every infection
   with `1 < R0` settles, whatever the infectivity.
 * `gamma_exact_limit`: so for gamma distributions shape 2 is the exact limit.
+* `mixed_exactly_one_course`, `mixed_exactly_one_level`: the first two statements for mixed protection.
+* `mixed_settles`: with mixed protection every infection with `1 < R0` settles, whatever the infectivity. `mixed_ordinary_equations`
+  gives the usual differential equations, `mixed_example` an example.
+* `partial_protection_settles`: if protection is lost in two steps, every infection with `1 < R0` settles at the only level.
 * `past_determines_course`, `ordinary_case`: the wave is the only course with its past, and both parts are about the same
   model.
 
@@ -87,9 +100,10 @@ equilibrium, about stability as a statement of its own except in the model with 
 saturation or other laws of infection there, about models in which recovery begins only after the latent period
 (SEIRS), about caution that comes with a delay, follows the number of cases or deaths instead of the present force of
 infection, or is so strong that more infectious people infect fewer, about which other distributions of the time of
-protection make every infection settle, gradual loss of immunity or lifelong immunity, about the stability of the waves,
-their smallest period, other pasts, or for which `r` and `R` there are waves, about deaths caused by the disease, seasons,
-chance, or people who move. Nothing follows for real diseases.
+protection make every infection settle, other kinds of gradual loss of immunity, about mixed protection in networks
+or with infinitely many types, about the stability of the waves, their smallest period, other pasts, or for which `r` and `R`
+there are waves, about seasons, chance, or people who move. Deaths caused by the disease are only in `mixed_*`. Nothing
+follows for real diseases.
 
 It is not claimed that these results were unknown. Special cases and related theorems are known, and there are papers of
 which only the abstracts were available. That there are waves with protection of fixed length has long been known, and so has
@@ -579,6 +593,76 @@ noncomputable def basicNumber (lam : ℝ → ℝ) : ℝ := ∫ a in Ioi 0, lam a
 later time. If it is, there are no infections from time `0` on. -/
 def PastInfected (lam J₀ : ℝ → ℝ) : Prop := ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J₀ u = 0
 
+/-! ## Mixed protection, lifelong protection and deaths from the disease -/
+
+/-- What can happen after an infection. The infectious stage ends with rate `c`. After it, protection of type `i` follows with
+probability `w i` and ends with rate `γ i`; with the remaining probability there is no protection after this stage. This is
+drawn anew at every infection, there are no fixed groups of people. `m` is the rate of births and of natural deaths.
+
+`γ i = 0` means protected for life. Deaths from the disease are such a type, too: `w i` is the probability to die of it at the end
+of the infectious stage. The dead are missing until births have replaced them, which happens with rate `m`. -/
+structure MixedParams (n : ℕ) where
+  c : ℝ
+  m : ℝ
+  w : Fin n → ℝ
+  γ : Fin n → ℝ
+
+namespace MixedParams
+
+variable {n : ℕ}
+
+/-- The assumptions on the data. -/
+structure Valid (P : MixedParams n) : Prop where
+  c_pos : 0 < P.c
+  m_nonneg : 0 ≤ P.m
+  w_nonneg : ∀ i, 0 ≤ P.w i
+  w_sum : ∑ i, P.w i ≤ 1
+  γ_nonneg : ∀ i, 0 ≤ P.γ i
+  /-- Without births nobody is protected for life, and nobody dies of the disease. -/
+  ends : ∀ i, 0 < P.γ i + P.m
+
+/-- The share of those infected time `a` ago who have protection of type `i` after the infectious stage, or who are missing after
+death from the disease, if this type follows every infection. -/
+noncomputable def laterProtected (P : MixedParams n) (i : Fin n) (a : ℝ) : ℝ :=
+  Real.exp (-P.m * a) * ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))
+
+/-- The share of those infected time `a` ago who are not susceptible and not replaced by a susceptible newborn: the infectious
+stage still lasts, or protection of some type has followed and still lasts. -/
+noncomputable def stillProtected (P : MixedParams n) (a : ℝ) : ℝ :=
+  Real.exp (-P.m * a) * Real.exp (-P.c * a) + ∑ i, P.w i * P.laterProtected i a
+
+/-- The mean time of protection from the infection on. `c / (c + m) * w i` is the share of all infections that lead to
+type `i`. -/
+noncomputable def duration (P : MixedParams n) : ℝ :=
+  1 / (P.c + P.m) + ∑ i, P.c / (P.c + P.m) * P.w i * (1 / (P.γ i + P.m))
+
+/-- An example, with time in weeks: the infectious stage has mean one week, people live for 3900 weeks on average. After the
+infection a third is protected for life, the others for one year on average. -/
+noncomputable def example₁ : MixedParams 2 := ⟨1, 1 / 3900, ![1 / 3, 2 / 3], ![0, 1 / 52]⟩
+
+end MixedParams
+
+/-! ## Protection that is lost in two steps -/
+
+/-- In a closed population, `y` is fully protected as before, but in the second stage, `z`, people are only partially
+protected: they are infected at `σ` times the rate of the others, and every infection leads back to the first stage.
+So there are `(1 - y - z + σ * z) * F` infections per unit of time. -/
+structure Params.IsPartialCourse (P : Params) (σ : ℝ) (A : Start) (y z F : ℝ → ℝ) : Prop where
+  y_continuous : ContinuousOn y (Ici 0)
+  z_continuous : ContinuousOn z (Ici 0)
+  F_measurable : Measurable F
+  F_bounded : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, |F t| ≤ C
+  /-- `y' = (1 - y - z + σ * z) * F - c * y` -/
+  y_eq : ∀ t, 0 ≤ t → y t = A.y₀ + ∫ s in 0..t, ((1 - y s - z s + σ * z s) * F s - P.c * y s)
+  /-- `z' = c * y - d * z - σ * F * z` -/
+  z_eq : ∀ t, 0 ≤ t → z t = A.z₀ + ∫ s in 0..t, (P.c * y s - P.d * z s - σ * F s * z s)
+  F_eq : ∀ t, 0 ≤ t → F t = A.F₀ t + ∫ s in 0..t, P.lam (t - s) * ((1 - y s - z s + σ * z s) * F s)
+
+/-- The sum over all infections before time `t`, those of the past `J₀` and those of the course. Each counts with the share `q a` of
+those to whom something applies time `a` after the infection. -/
+noncomputable def sumOver (q J₀ S F : ℝ → ℝ) (t : ℝ) : ℝ :=
+  (∫ u in Iio 0, q (t - u) * J₀ u) + ∫ s in 0..t, q (t - s) * (S s * F s)
+
 /-! ## The statements for one population -/
 
 /-- **Every start has exactly one course**, for all times `0 ≤ t`. In it the three fractions and the force of infection are
@@ -833,6 +917,77 @@ theorem gamma_exact_limit (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) :
         ∀ S F : ℝ → ℝ, IsCourseAfter (protectedBy (gammaMeasure k r)) lam J₀ S F →
           Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / (k / r)))) ∧
     (k ≤ 2 ↔ ∀ R > 1, ∀ p, ¬ HasWave (gammaMeasure k r) R p) := by
+  sorry
+
+/-! ## The statements for mixed protection, lifelong protection and deaths from the disease -/
+
+/-- **Every admissible past has exactly one course**, and in it `S` and `F` are never negative. -/
+theorem mixed_exactly_one_course (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) :
+    ∃ S F : ℝ → ℝ, IsCourseAfter P.stillProtected lam J₀ S F ∧ (∀ t, 0 ≤ t → 0 ≤ S t ∧ S t ≤ 1 ∧ 0 ≤ F t) ∧
+      ∀ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected lam J₀ S' F' → EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  sorry
+
+/-- **Exactly one equilibrium with infection**, if `1 < R0`: `S = 1 / R0`, `F = (R0 - 1) / T` with the mean time `T` of protection. The
+constant past at this level is admissible and contains infection, and the course after it is constant. -/
+theorem mixed_exactly_one_level (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (above : 1 < basicNumber lam) (S₁ F₁ : ℝ)
+    (S₁_eq : S₁ = 1 / basicNumber lam) (F₁_eq : F₁ = (basicNumber lam - 1) / P.duration) :
+    0 < S₁ ∧ 0 < F₁ ∧ ∫ a in Ioi 0, P.stillProtected a = P.duration ∧
+      (∀ S F : ℝ, (S = 1 - P.duration * (S * F) ∧ F = basicNumber lam * (S * F) ∧ F ≠ 0) ↔ S = S₁ ∧ F = F₁) ∧
+      IsPast P.stillProtected (fun _ => S₁ * F₁) ∧ PastInfected lam (fun _ => S₁ * F₁) ∧
+      IsCourseAfter P.stillProtected lam (fun _ => S₁ * F₁) (fun _ => S₁) (fun _ => F₁) := by
+  sorry
+
+/-- **The infection always settles for `1 < R0`**, whatever the types of protection, for every admissible infectivity: every course
+whose past contains infection tends to the equilibrium. Births, natural deaths, lifelong protection and deaths from the disease
+are allowed, under two assumptions: the number of births does not depend on the number of the living, and infection is by
+numbers, `S * F`, not by shares of the living. `lam a` is the mean infectivity of all who were infected time `a` ago, those who
+have died included. -/
+theorem mixed_settles (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (above : 1 < basicNumber lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀)
+    (infected : PastInfected lam J₀) (S F : ℝ → ℝ) (course : IsCourseAfter P.stillProtected lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / P.duration)) := by
+  sorry
+
+/-- **The usual equations.** In every course let `y` be the number of those in the infectious stage and `z i` the number of those
+with protection of type `i`, or missing after death from the disease. They satisfy the usual differential equations. -/
+theorem mixed_ordinary_equations (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) (S F : ℝ → ℝ)
+    (course : IsCourseAfter P.stillProtected lam J₀ S F) (y : ℝ → ℝ) (z : Fin n → ℝ → ℝ)
+    (y_eq : y = sumOver (fun a => Real.exp (-(P.c + P.m) * a)) J₀ S F)
+    (z_eq : z = fun i => sumOver (fun a => P.w i * P.laterProtected i a) J₀ S F) (t : ℝ) (t_pos : 0 < t) :
+    0 ≤ y t ∧ (∀ i, 0 ≤ z i t) ∧ S t = 1 - y t - ∑ i, z i t ∧
+      HasDerivAt y (S t * F t - (P.c + P.m) * y t) t ∧
+      (∀ i, HasDerivAt (z i) (P.c * P.w i * y t - (P.γ i + P.m) * z i t) t) ∧
+      HasDerivAt S (P.m - P.m * S t - S t * F t + P.c * (1 - ∑ i, P.w i) * y t + ∑ i, P.γ i * z i t) t := by
+  sorry
+
+/-- **An example**: a third protected for life, the others for a year on average. For every `R > 1` as `R0` there are an infectivity
+and a past that satisfy all assumptions of `mixed_settles`. -/
+theorem mixed_example :
+    MixedParams.example₁.Valid ∧ ∀ R, 1 < R →
+      ∃ lam J₀ : ℝ → ℝ, IsInfectivity MixedParams.example₁.stillProtected lam ∧ basicNumber lam = R ∧
+        IsPast MixedParams.example₁.stillProtected J₀ ∧ PastInfected lam J₀ := by
+  sorry
+
+/-! ## The statements for protection that is lost in two steps -/
+
+/-- **Partial protection.** Let nobody infect others after the first stage, and `1 < R0`. Then there is exactly one
+equilibrium with infection, all three groups are present there, every start has exactly one course, and every course whose
+start contains infection tends to the equilibrium. -/
+theorem partial_protection_settles (P : Params) (valid : P.Valid) (closed : P.m = 0) (σ : ℝ) (σ_pos : 0 < σ)
+    (σ_lt : σ < 1) (first_stage : ∃ C, ∀ a, 0 ≤ a → P.lam a ≤ C * Real.exp (-P.c * a)) (above : 1 < P.R0) :
+    ∃ y₁ z₁ F₁ : ℝ, (0 < y₁ ∧ 0 < z₁ ∧ 0 < 1 - y₁ - z₁) ∧
+      (∀ y z F : ℝ, (0 < F ∧ (1 - y - z + σ * z) * F = P.c * y ∧ P.c * y = P.d * z + σ * F * z ∧
+        F = P.R0 * ((1 - y - z + σ * z) * F)) ↔ y = y₁ ∧ z = z₁ ∧ F = F₁) ∧
+      ∀ A : Start, A.Valid →
+        (∃ y z F : ℝ → ℝ, P.IsPartialCourse σ A y z F ∧
+          (∀ t, 0 ≤ t → 0 ≤ y t ∧ 0 ≤ z t ∧ 0 ≤ 1 - y t - z t ∧ 0 ≤ F t) ∧
+          ∀ y' z' F' : ℝ → ℝ, P.IsPartialCourse σ A y' z' F' →
+            EqOn y' y (Ici 0) ∧ EqOn z' z (Ici 0) ∧ EqOn F' F (Ici 0)) ∧
+        (A.Infected → ∀ y z F : ℝ → ℝ, P.IsPartialCourse σ A y z F →
+          Tendsto y atTop (𝓝 y₁) ∧ Tendsto z atTop (𝓝 z₁) ∧ Tendsto F atTop (𝓝 F₁)) := by
   sorry
 
 end WaningSIRS

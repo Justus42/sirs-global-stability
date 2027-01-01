@@ -9,21 +9,27 @@ public import SIRS.FixedProtection.Main
 public import SIRS.FixedProtection.Compare
 public import SIRS.ProtectionSpread.Main
 public import SIRS.GammaProtection.Border
+public import SIRS.MixedProtection.Main
+public import SIRS.MixedProtection.MainAll
+public import SIRS.PartialProtection.Main
 
 /-!
 # The proofs for `ChallengeWaningSIRS.lean`
 
 The proof development is in the folders `SIRS/InfectionAge/` (one population), `SIRS/InfectionNetwork/` (networks),
 `SIRS/InfectionResponse/` (caution at high case numbers), `SIRS/FixedProtection/` (protection of fixed length),
-`SIRS/ProtectionSpread/` (arbitrary distributions), `SIRS/GammaProtection/` (gamma distributions) and
-`SIRS/InfectionDelay/` (a fixed delay and saturation) of this project. This file repeats the definitions of
+`SIRS/ProtectionSpread/` (arbitrary distributions), `SIRS/GammaProtection/` (gamma distributions), `SIRS/InfectionDelay/` (a
+fixed delay and saturation), `SIRS/MixedProtection/` (mixed protection and deaths from the disease) and
+`SIRS/PartialProtection/` (protection that is lost in two steps) of this project. This file repeats the definitions of
 `ChallengeWaningSIRS.lean` word for word and translates: `Params.lib`, `Start.lib`, `Net.lib`, `CautiousNet.lib`,
-`DelayParams.lib` and `DelayStart.lib` turn the data of this file into the data of the library, and every notion here is the
+`DelayParams.lib`, `DelayStart.lib`, `MixedParams.lib`, `Params.partialLib` and `Start.partialLib` turn the data of this file into the data of the library, and every notion here is the
 notion there. The theorems then are `exactlyOneCourse`, `endemicLevel` and `settling` of the first three folders,
 `onePopulation` and `exampleResponses` of the third, `wavesExist`, `waveInNumbers`, `uniqueCourse`, `ordinaryCase` and
 `onlyTheDistributionMatters` of the fourth, `littleVariationGivesWaves` and `gammaWaves` of the fifth, `exactlyOneCourse`,
 `settling` and `exactBorder` of the sixth, and `exactlyOneCourseAnySize`, `endemicLevel`, `stableAnySize`, `bothFailAnySize`
-and `bothFailExample` of the last one.
+and `bothFailExample` of the seventh, and `exactlyOneCourse`, `oneEquilibrium`, `meanDurations`, `settlingAlways`,
+`ordinaryEquations`, `exampleInNumbers` and `exampleTheorem` of the eighth, and `exactlyOneCourse`, `endemicLevel` and `settling` of the
+last one.
 -/
 
 @[expose] public section
@@ -674,6 +680,120 @@ noncomputable def basicNumber (lam : ℝ → ℝ) : ℝ := ∫ a in Ioi 0, lam a
 later time. If it is, there are no infections from time `0` on. -/
 def PastInfected (lam J₀ : ℝ → ℝ) : Prop := ¬ ∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J₀ u = 0
 
+/-! ## Mixed protection, lifelong protection and deaths from the disease -/
+
+/-- What can happen after an infection. The infectious stage ends with rate `c`. After it, protection of type `i` follows with
+probability `w i` and ends with rate `γ i`; with the remaining probability there is no protection after this stage. This is
+drawn anew at every infection, there are no fixed groups of people. `m` is the rate of births and of natural deaths.
+
+`γ i = 0` means protected for life. Deaths from the disease are such a type, too: `w i` is the probability to die of it at the end
+of the infectious stage. The dead are missing until births have replaced them, which happens with rate `m`. -/
+structure MixedParams (n : ℕ) where
+  c : ℝ
+  m : ℝ
+  w : Fin n → ℝ
+  γ : Fin n → ℝ
+
+namespace MixedParams
+
+variable {n : ℕ}
+
+/-- The assumptions on the data. -/
+structure Valid (P : MixedParams n) : Prop where
+  c_pos : 0 < P.c
+  m_nonneg : 0 ≤ P.m
+  w_nonneg : ∀ i, 0 ≤ P.w i
+  w_sum : ∑ i, P.w i ≤ 1
+  γ_nonneg : ∀ i, 0 ≤ P.γ i
+  /-- Without births nobody is protected for life, and nobody dies of the disease. -/
+  ends : ∀ i, 0 < P.γ i + P.m
+
+/-- The share of those infected time `a` ago who have protection of type `i` after the infectious stage, or who are missing after
+death from the disease, if this type follows every infection. -/
+noncomputable def laterProtected (P : MixedParams n) (i : Fin n) (a : ℝ) : ℝ :=
+  Real.exp (-P.m * a) * ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))
+
+/-- The share of those infected time `a` ago who are not susceptible and not replaced by a susceptible newborn: the infectious
+stage still lasts, or protection of some type has followed and still lasts. -/
+noncomputable def stillProtected (P : MixedParams n) (a : ℝ) : ℝ :=
+  Real.exp (-P.m * a) * Real.exp (-P.c * a) + ∑ i, P.w i * P.laterProtected i a
+
+/-- The mean time of protection from the infection on. `c / (c + m) * w i` is the share of all infections that lead to
+type `i`. -/
+noncomputable def duration (P : MixedParams n) : ℝ :=
+  1 / (P.c + P.m) + ∑ i, P.c / (P.c + P.m) * P.w i * (1 / (P.γ i + P.m))
+
+/-- An example, with time in weeks: the infectious stage has mean one week, people live for 3900 weeks on average. After the
+infection a third is protected for life, the others for one year on average. -/
+noncomputable def example₁ : MixedParams 2 := ⟨1, 1 / 3900, ![1 / 3, 2 / 3], ![0, 1 / 52]⟩
+
+end MixedParams
+
+/-! ### Mixed protection -/
+
+namespace MixedParams
+
+variable {n : ℕ}
+
+/-- The same data for the library. -/
+def lib (P : MixedParams n) : SIRS.MixedProtection.Params n := ⟨P.c, P.m, P.w, P.γ⟩
+
+theorem valid_iff {P : MixedParams n} : P.Valid ↔ P.lib.Valid :=
+  ⟨fun ⟨a, b, c, d, e, f⟩ => ⟨a, b, c, d, e, f⟩, fun ⟨a, b, c, d, e, f⟩ => ⟨a, b, c, d, e, f⟩⟩
+
+theorem stillProtected_lib (P : MixedParams n) : P.stillProtected = P.lib.stillProtected := by
+  funext a
+  rw [SIRS.MixedProtection.Params.stillProtected]
+  simp only [stillProtected, laterProtected, SIRS.MixedProtection.Params.groupProtected, lib]
+  simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, Finset.mul_sum]
+  have e : ∀ i, Real.exp (-P.m * a) * (P.w i * ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))) =
+      P.w i * (Real.exp (-P.m * a) * ∫ s in 0..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))) :=
+    fun i => by ring
+  rw [Finset.sum_congr rfl fun i _ => e i]
+  ring
+
+end MixedParams
+
+/-! ## Protection that is lost in two steps -/
+
+/-- In a closed population, `y` is fully protected as before, but in the second stage, `z`, people are only partially
+protected: they are infected at `σ` times the rate of the others, and every infection leads back to the first stage.
+So there are `(1 - y - z + σ * z) * F` infections per unit of time. -/
+structure Params.IsPartialCourse (P : Params) (σ : ℝ) (A : Start) (y z F : ℝ → ℝ) : Prop where
+  y_continuous : ContinuousOn y (Ici 0)
+  z_continuous : ContinuousOn z (Ici 0)
+  F_measurable : Measurable F
+  F_bounded : ∀ T, ∃ C, ∀ t ∈ Icc 0 T, |F t| ≤ C
+  /-- `y' = (1 - y - z + σ * z) * F - c * y` -/
+  y_eq : ∀ t, 0 ≤ t → y t = A.y₀ + ∫ s in 0..t, ((1 - y s - z s + σ * z s) * F s - P.c * y s)
+  /-- `z' = c * y - d * z - σ * F * z` -/
+  z_eq : ∀ t, 0 ≤ t → z t = A.z₀ + ∫ s in 0..t, (P.c * y s - P.d * z s - σ * F s * z s)
+  F_eq : ∀ t, 0 ≤ t → F t = A.F₀ t + ∫ s in 0..t, P.lam (t - s) * ((1 - y s - z s + σ * z s) * F s)
+
+/-! Translation: in the library `p` is the partially and `z` the fully protected fraction. -/
+
+/-- The data of the library. -/
+def Params.partialLib (P : Params) (σ : ℝ) : SIRS.PartialProtection.Params := ⟨P.c, P.d, σ, P.lam⟩
+
+/-- The start of the library. -/
+def Start.partialLib (A : Start) : SIRS.PartialProtection.Start := ⟨A.z₀, A.y₀, A.F₀⟩
+
+theorem Params.isPartialCourse_iff {P : Params} {σ : ℝ} {A : Start} {y z F : ℝ → ℝ} :
+    P.IsPartialCourse σ A y z F ↔ SIRS.PartialProtection.IsCourse (P.partialLib σ) A.partialLib z y F := by
+  have e : ∀ y z : ℝ, (P.partialLib σ).susceptibility z y = 1 - y - z + σ * z := fun y z => by
+    change 1 - z - y + σ * z = _; ring
+  refine ⟨fun h => ⟨h.z_continuous, h.y_continuous, h.F_measurable, h.F_bounded, h.z_eq, ?_, ?_⟩,
+    fun h => ⟨h.z_continuous, h.p_continuous, h.F_measurable, h.F_bounded, ?_, h.p_eq, ?_⟩⟩
+  · simp only [e]; exact h.y_eq
+  · simp only [e]; exact h.F_eq
+  · have := h.z_eq; simp only [e] at this; exact this
+  · have := h.F_eq; simp only [e] at this; exact this
+
+/-- The sum over all infections before time `t`, those of the past `J₀` and those of the course. Each counts with the share `q a` of
+those to whom something applies time `a` after the infection. -/
+noncomputable def sumOver (q J₀ S F : ℝ → ℝ) (t : ℝ) : ℝ :=
+  (∫ u in Iio 0, q (t - u) * J₀ u) + ∫ s in 0..t, q (t - s) * (S s * F s)
+
 /-! ## The statements for one population -/
 
 /-- **Every start has exactly one course**, for all times `0 ≤ t`. In it the three fractions and the force of infection are
@@ -966,5 +1086,125 @@ theorem gamma_exact_limit (k : ℝ) (k_pos : 0 < k) (r : ℝ) (r_pos : 0 < r) :
     (k ≤ 2 ↔ ∀ R > 1, ∀ p, ¬ HasWave (gammaMeasure k r) R p) := by
   simp only [isInfectivity_iff, isPast_iff, isCourseAfter_iff, hasWave_iff]
   exact SIRS.GammaProtection.exactBorder k k_pos r r_pos
+
+/-! ## The statements for mixed protection, lifelong protection and deaths from the disease -/
+
+/-- **Every admissible past has exactly one course**, and in it `S` and `F` are never negative. -/
+theorem mixed_exactly_one_course (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) :
+    ∃ S F : ℝ → ℝ, IsCourseAfter P.stillProtected lam J₀ S F ∧ (∀ t, 0 ≤ t → 0 ≤ S t ∧ S t ≤ 1 ∧ 0 ≤ F t) ∧
+      ∀ S' F' : ℝ → ℝ, IsCourseAfter P.stillProtected lam J₀ S' F' → EqOn S' S (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  simp only [isCourseAfter_iff, MixedParams.stillProtected_lib] at *
+  exact SIRS.MixedProtection.exactlyOneCourse n P.lib (MixedParams.valid_iff.1 valid) lam (isInfectivity_iff.1 infectivity)
+    J₀ (isPast_iff.1 past)
+
+/-- **Exactly one equilibrium with infection**, if `1 < R0`: `S = 1 / R0`, `F = (R0 - 1) / T` with the mean time `T` of protection. The
+constant past at this level is admissible and contains infection, and the course after it is constant. -/
+theorem mixed_exactly_one_level (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (above : 1 < basicNumber lam) (S₁ F₁ : ℝ)
+    (S₁_eq : S₁ = 1 / basicNumber lam) (F₁_eq : F₁ = (basicNumber lam - 1) / P.duration) :
+    0 < S₁ ∧ 0 < F₁ ∧ ∫ a in Ioi 0, P.stillProtected a = P.duration ∧
+      (∀ S F : ℝ, (S = 1 - P.duration * (S * F) ∧ F = basicNumber lam * (S * F) ∧ F ≠ 0) ↔ S = S₁ ∧ F = F₁) ∧
+      IsPast P.stillProtected (fun _ => S₁ * F₁) ∧ PastInfected lam (fun _ => S₁ * F₁) ∧
+      IsCourseAfter P.stillProtected lam (fun _ => S₁ * F₁) (fun _ => S₁) (fun _ => F₁) := by
+  subst S₁_eq F₁_eq
+  simp only [isCourseAfter_iff, isPast_iff, isInfectivity_iff, MixedParams.stillProtected_lib] at *
+  have valid' := MixedParams.valid_iff.1 valid
+  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := SIRS.MixedProtection.oneEquilibrium n P.lib valid' lam infectivity above
+  exact ⟨h₁, h₂, (SIRS.MixedProtection.meanDurations n P.lib valid').2.1, h₃, h₄, h₅, h₆⟩
+
+/-- **The infection always settles for `1 < R0`**, whatever the types of protection, for every admissible infectivity: every course
+whose past contains infection tends to the equilibrium. Births, natural deaths, lifelong protection and deaths from the disease
+are allowed, under two assumptions: the number of births does not depend on the number of the living, and infection is by
+numbers, `S * F`, not by shares of the living. `lam a` is the mean infectivity of all who were infected time `a` ago, those who
+have died included. -/
+theorem mixed_settles (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (above : 1 < basicNumber lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀)
+    (infected : PastInfected lam J₀) (S F : ℝ → ℝ) (course : IsCourseAfter P.stillProtected lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / basicNumber lam)) ∧ Tendsto F atTop (𝓝 ((basicNumber lam - 1) / P.duration)) := by
+  rw [MixedParams.stillProtected_lib] at infectivity past course
+  exact SIRS.MixedProtection.settlingAlways n P.lib (MixedParams.valid_iff.1 valid) lam (isInfectivity_iff.1 infectivity) above
+    J₀ (isPast_iff.1 past) infected S F (isCourseAfter_iff.1 course)
+
+/-- **The usual equations.** In every course let `y` be the number of those in the infectious stage and `z i` the number of those
+with protection of type `i`, or missing after death from the disease. They satisfy the usual differential equations. -/
+theorem mixed_ordinary_equations (n : ℕ) (P : MixedParams n) (valid : P.Valid) (lam : ℝ → ℝ)
+    (infectivity : IsInfectivity P.stillProtected lam) (J₀ : ℝ → ℝ) (past : IsPast P.stillProtected J₀) (S F : ℝ → ℝ)
+    (course : IsCourseAfter P.stillProtected lam J₀ S F) (y : ℝ → ℝ) (z : Fin n → ℝ → ℝ)
+    (y_eq : y = sumOver (fun a => Real.exp (-(P.c + P.m) * a)) J₀ S F)
+    (z_eq : z = fun i => sumOver (fun a => P.w i * P.laterProtected i a) J₀ S F) (t : ℝ) (t_pos : 0 < t) :
+    0 ≤ y t ∧ (∀ i, 0 ≤ z i t) ∧ S t = 1 - y t - ∑ i, z i t ∧
+      HasDerivAt y (S t * F t - (P.c + P.m) * y t) t ∧
+      (∀ i, HasDerivAt (z i) (P.c * P.w i * y t - (P.γ i + P.m) * z i t) t) ∧
+      HasDerivAt S (P.m - P.m * S t - S t * F t + P.c * (1 - ∑ i, P.w i) * y t + ∑ i, P.γ i * z i t) t := by
+  subst y_eq z_eq
+  rw [MixedParams.stillProtected_lib] at infectivity past course
+  exact SIRS.MixedProtection.ordinaryEquations n P.lib (MixedParams.valid_iff.1 valid) lam
+    (isInfectivity_iff.1 infectivity) J₀ (isPast_iff.1 past) S F (isCourseAfter_iff.1 course) t t_pos
+
+/-- **An example**: a third protected for life, the others for a year on average. For every `R > 1` as `R0` there are an infectivity
+and a past that satisfy all assumptions of `mixed_settles`. -/
+theorem mixed_example :
+    MixedParams.example₁.Valid ∧ ∀ R, 1 < R →
+      ∃ lam J₀ : ℝ → ℝ, IsInfectivity MixedParams.example₁.stillProtected lam ∧ basicNumber lam = R ∧
+        IsPast MixedParams.example₁.stillProtected J₀ ∧ PastInfected lam J₀ := by
+  have h₁ := SIRS.MixedProtection.exampleInNumbers.1
+  refine ⟨MixedParams.valid_iff.2 h₁, fun R hR => ?_⟩
+  obtain ⟨lam, hl, hR0, -, J₀, hJ, hI, -⟩ :=
+    SIRS.MixedProtection.exampleTheorem 2 SIRS.MixedProtection.example₁ h₁ R (by linarith) 0 le_rfl
+  rw [MixedParams.stillProtected_lib]
+  exact ⟨lam, J₀, isInfectivity_iff.2 hl, hR0, isPast_iff.2 hJ, hI⟩
+
+/-! ## The statements for protection that is lost in two steps -/
+
+/-- **Partial protection.** Let nobody infect others after the first stage, and `1 < R0`. Then there is exactly one
+equilibrium with infection, all three groups are present there, every start has exactly one course, and every course whose
+start contains infection tends to the equilibrium. -/
+theorem partial_protection_settles (P : Params) (valid : P.Valid) (closed : P.m = 0) (σ : ℝ) (σ_pos : 0 < σ)
+    (σ_lt : σ < 1) (first_stage : ∃ C, ∀ a, 0 ≤ a → P.lam a ≤ C * Real.exp (-P.c * a)) (above : 1 < P.R0) :
+    ∃ y₁ z₁ F₁ : ℝ, (0 < y₁ ∧ 0 < z₁ ∧ 0 < 1 - y₁ - z₁) ∧
+      (∀ y z F : ℝ, (0 < F ∧ (1 - y - z + σ * z) * F = P.c * y ∧ P.c * y = P.d * z + σ * F * z ∧
+        F = P.R0 * ((1 - y - z + σ * z) * F)) ↔ y = y₁ ∧ z = z₁ ∧ F = F₁) ∧
+      ∀ A : Start, A.Valid →
+        (∃ y z F : ℝ → ℝ, P.IsPartialCourse σ A y z F ∧
+          (∀ t, 0 ≤ t → 0 ≤ y t ∧ 0 ≤ z t ∧ 0 ≤ 1 - y t - z t ∧ 0 ≤ F t) ∧
+          ∀ y' z' F' : ℝ → ℝ, P.IsPartialCourse σ A y' z' F' →
+            EqOn y' y (Ici 0) ∧ EqOn z' z (Ici 0) ∧ EqOn F' F (Ici 0)) ∧
+        (A.Infected → ∀ y z F : ℝ → ℝ, P.IsPartialCourse σ A y z F →
+          Tendsto y atTop (𝓝 y₁) ∧ Tendsto z atTop (𝓝 z₁) ∧ Tendsto F atTop (𝓝 F₁)) := by
+  have hP : (P.partialLib σ).Valid :=
+    ⟨valid.c_pos, valid.d_pos, σ_pos, σ_lt, valid.lam_measurable, valid.lam_nonneg, first_stage⟩
+  have hR : (P.partialLib σ).R0 = P.R0 := by
+    simp [Params.R0, Params.kernel, closed, SIRS.PartialProtection.Params.R0, Params.partialLib]
+  have hE : ∀ y z F : ℝ, SIRS.PartialProtection.IsEquilibrium (P.partialLib σ) z y F ↔
+      (1 - y - z + σ * z) * F = P.c * y ∧ P.c * y = P.d * z + σ * F * z ∧ F = P.R0 * ((1 - y - z + σ * z) * F) := by
+    intro y z F
+    have e : (P.partialLib σ).susceptibility z y = 1 - y - z + σ * z := by change 1 - z - y + σ * z = _; ring
+    refine ⟨fun h => ?_, fun h => ⟨h.2.1, ?_, ?_⟩⟩
+    · have h1 := h.z_eq
+      have h2 := h.F_eq
+      rw [e] at h1 h2
+      rw [hR] at h2
+      exact ⟨h1, h.p_eq, h2⟩
+    · rw [e]; exact h.1
+    · rw [e, hR]; exact h.2.2
+  rw [← hR] at above
+  obtain ⟨p, z, F, h, hp, hz, hx, hF, -, hu⟩ := SIRS.PartialProtection.endemicLevel _ hP above
+  refine ⟨z, p, F, ⟨hz, hp, by linarith⟩, fun y' z' F' => ?_, fun A hA => ?_⟩
+  · rw [← hE]
+    exact ⟨fun h' => ⟨(hu _ _ _ h'.2 h'.1).2.1, (hu _ _ _ h'.2 h'.1).1, (hu _ _ _ h'.2 h'.1).2.2⟩,
+      by rintro ⟨rfl, rfl, rfl⟩; exact ⟨hF, h⟩⟩
+  · have hA' : A.partialLib.Valid := ⟨hA.z₀_nonneg, hA.y₀_nonneg, by rw [add_comm]; exact hA.sum_le_one, hA.F₀_measurable,
+      hA.F₀_nonneg, hA.F₀_bounded, hA.F₀_integrable, hA.F₀_tendsto⟩
+    simp only [Params.isPartialCourse_iff]
+    refine ⟨?_, fun hI y' z' F' hc => ?_⟩
+    · obtain ⟨p', z', F', h1, h2, h3⟩ := SIRS.PartialProtection.exactlyOneCourse _ hP _ hA'
+      refine ⟨z', p', F', h1, fun t ht => ?_, fun y₂ z₂ F₂ h4 => ?_⟩
+      · obtain ⟨g1, g2, g3, g4⟩ := h2 t ht
+        exact ⟨g2, g1, by linarith, g4⟩
+      · obtain ⟨g1, g2, g3⟩ := h3 _ _ _ h4
+        exact ⟨g2, g1, g3⟩
+    · obtain ⟨g1, g2, g3⟩ := SIRS.PartialProtection.settling _ hP above _ _ _ h hF _ hA' hI _ _ _ hc
+      exact ⟨g2, g1, g3⟩
 
 end WaningSIRS
