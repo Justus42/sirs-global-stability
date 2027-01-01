@@ -338,3 +338,15 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6, Schwankung und allmählicher Verlust auf high, die übrigen Stufen sind hier nicht belegt.
 - **Eingriffe von Justus, 3:** Pause; Registrierung von Eintrag 3 angestoßen; Vorprüfungen ausgewählt. Zusammen sind es 100.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts. **Sicherheitsfilter:** am 1.1. eine Websuche des Koordinators zu gemessenen Verteilungen der Schutzdauer gestoppt, nicht umformuliert, bleibt als Lücke.
+
+## 1.1.2027, Runde 17, Erweiterungen zu Eintrag 4
+
+- **Auftrag:** Justus stimmte um 18:45 Uhr Berliner Zeit dem Vorschlag zu: gemischte Schutzdauern bis R0 = 10 von Hand, dann Lean; eine Runde zum Schutz in zwei Schritten; zur Schwankung der Schutzdauer nur ein Absatz.
+- **Gemischte Schutzdauern bis R0 = 10** (427, `pr-427` aus 428): Handbeweis, **behauptet**. Lean-Aussage vorab gelesen (430, Nachtrag 432), der Lean-Beweis läuft noch.
+- **Schutz in zwei Schritten, jeder Start** (429, `pr-429` aus 431): Handbeweis, auch für Netze, **behauptet**, kein Lean. Gescheiterte Ansätze in `versuche/schutzverlauf-zwei-schritte.md`. Die Vorprüfung sagte zu Unrecht, das gewöhnliche SIRS sei enthalten, berichtigt in 433.
+- **Gefundene Fehler:** keiner, der einen Satz umwirft. In 429 war eine nicht gebrauchte Zwischenaussage falsch und eine Definition für Netze zu eng. In 427 vier geringe Textbefunde. In der Lean-Aussage war ein Kommentar falsch, und zwei Aussagen waren schwächer als nötig. Berichtigt und nachgelesen.
+- **Literatur:** Im Bericht zur Schwankung der Schutzdauer zwei Aufsätze von Carr ergänzt (426). Der von 2017 ist nur als Abstract gelesen, der andere gar nicht.
+- **Eintrag 3:** Nummer steht weiter aus, Dateien gesperrt. **Eintrag 4:** 416 und 417 bleiben offen.
+- **Aufträge:** Opus 5.6, die Stufen sind hier nicht belegt.
+- **Eingriffe von Justus, 1:** die Zustimmung oben. Zusammen sind es 101. Kein eigener Beweisschritt von ihm.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts.
