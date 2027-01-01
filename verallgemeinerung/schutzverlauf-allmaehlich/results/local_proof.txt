@@ -1,0 +1,5 @@
+one partly protected stage, any sigma: terms 64 negative 0  denominator 1
+two full + one partial, sigma = (d+e)/(a+b+d+e): terms 685 negative 0  denominator 1
+one state without full protection: (S - rho)*(S**2*rho - S**2*sigma - 3*S*rho*sigma + S*rho + 2*S*sigma**2 + rho*sigma**2 - sigma**2)/(S*(S - sigma)**2*(rho - sigma))
+(i) positive at w = 0 (|g(0)| < 1): True
+(ii) positive at w = 0 (|g(0)| < 1): True
