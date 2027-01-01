@@ -160,7 +160,7 @@ Keines davon ist durch [C] oder [Q] Satz 1 erfasst: Dort müsste die ansteckende
 
 - **Was gegenüber der ersten Fassung neu ist.** Dort stand in (3) überall ln u_γ, mit Gewicht 1 + 1/γ. Hier steht beim Anteil 1/γ stattdessen u_γ − 1. In (4) wird dadurch aus (1/γ)(v·a + b) der Term (1/γ)(u_γ−1)², der nahe am Gleichgewicht doppelt so groß ist wie b und nicht von v abhängt.
 - **Λ ist fast ausgereizt.** Mit dieser Größe N trägt der Weg nach der Rechnung (`reach.py`, Raster) bis etwa Λ = 8,5 bei R0 = 3, 24 bei R0 = 2, 84 bei R0 = 1,5.
-- **R0 bis 4** scheint noch zu gehen, mit Λ um 5. Dafür müsste (Λ) auch in Fall B benutzt werden. Nicht bewiesen. Ab R0 = 5 geht es mit dieser Größe nicht.
+- **Über R0 = 3 hinaus** (berichtigt am 1.1.2027): Mit genau dieser Größe endet der Weg bei R0 ≈ 3,76, die Zahl zu R0 = 4 in `results/reach.txt` ist zu günstig (Raster). Mit einem Vorfaktor vor dem Anteil mit ln u_γ reicht er nach der Rechnung bis R0 = 10, mit kleinerem Λ. Nicht bewiesen, siehe `VORPRUEFUNG.md`.
 - **Die Hürde bei seltenen Gruppen mit sehr langem Schutz:** Fast alle sind in dieser Gruppe, kaum jemand ist infiziert, S ist winzig. Dann ist −ln s in (4) groß, und nichts gleicht es aus. Weitere Versuche: `../../versuche/schutzverlauf-mischungen.md`.
 
 ## 6. Rechnungen (`sh run_all.sh`, etwa acht Minuten Rechenzeit, auf vier Kernen drei)
@@ -174,6 +174,7 @@ Nur `lemma_check.py` gehört zum Beweis, es rechnet exakt. Alles andere ist Glei
 | `reach.py` | Reichweite von (4) | siehe Abschnitt 5 |
 | `mixsearch.py` | Suche nach Verletzungen von (∗) ohne (Λ) und mit R0 weit über 3, auch kurze Perioden | keine in 5 000 Fällen. Wenig empfindlich: Im falschen Kontrollfall findet sie nur 80 von 2 500 |
 | `focus.py` | gezielte Suche: kleine Gruppe mit sehr langem Schutz, alle anderen fast sofort wieder empfänglich, F bis 10 000 | keine Verletzung. Eine Scheinverletzung auf dem groben Gitter verschwindet beim Nachrechnen mit der Differentialgleichung |
+| `extend_check.py` | Wege über R0 = 3 hinaus (`VORPRUEFUNG.md`), nicht Teil des Beweises | hält bis R0 = 10 mit kleinerem Λ, Kontrollen schlagen fehl |
 | `slow_limit.py` | Grenzfall: seltene Gruppe mit sehr langem Schutz, sehr langsame Wellen | keine Verletzung |
 
 ## 7. Schwache Stellen

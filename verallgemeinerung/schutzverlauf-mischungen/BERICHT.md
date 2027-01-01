@@ -37,4 +37,4 @@ Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
 ## Wie weiter
 
-R0 bis 4 scheint mit derselben Größe noch zu gehen (Faktor etwa 5), ab R0 = 5 nicht mehr. Für alles darüber und für sehr seltene lange Dauern fehlt eine neue Idee. Ob der Teilsatz in Lean und in einen Eintrag kommt, entscheidet Justus.
+Mit einem zusätzlichen Vorfaktor scheint es bis R0 = 10 zu gehen, dann mit strengerer Bedingung an die längste Gruppe (gerechnet, nicht bewiesen, `VORPRUEFUNG.md`, 1.1.2027). Für sehr seltene lange Dauern fehlt eine neue Idee. Ob der Teilsatz in Lean und in einen Eintrag kommt, entscheidet Justus.
