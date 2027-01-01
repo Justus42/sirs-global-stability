@@ -1,0 +1,31 @@
+Part 1
+  ok: (2)
+  ok: (3)
+  ok: (5) without the square
+  ok: B0 at Y = 9-beta
+  ok: (6) derivative
+  ok: (7)
+  ok: case 3 form of (3)
+  ok: ln bound, case 3
+  ok: ln bound, case 2
+Part 2
+  proved (Sturm): G > 0
+  proved (Sturm): beta < 2G
+  proved (Sturm): 10.24 beta < (2+0.7 beta)G
+  proved (Sturm): kappa >= (1-a)^2, divided by beta^2
+  case 2, q in [0,2]: proved, 1 boxes
+  case 2, q in [2,9]: proved, 1 boxes
+    values at the corners of [0,2]x[0,5/7]: [0, 47589120/7, 61529220, 653281758354240/5764801]
+  case 3, 0<=h<=d (after division by (1-t)^3): proved, 7 boxes
+  proved (Sturm): case 3, h<0 (after division by (1-t)^3)
+  proved (Sturm): case 3, h>d (after division by (1-t)^2)
+  controls
+  case 2 with 12 instead of 9: NOT proved
+  case 2 with kappa_2 = 1/4: NOT proved
+  case 3 with kappa_2 = 1/10: NOT proved
+Part 3
+  same polynomial up to the factor 1/5 : 2a
+  same polynomial up to the factor 1/625 : 2b
+  same polynomial up to the factor 1/518400 : 3a
+  same polynomial up to the factor 1/4900 : 3b
+  same polynomial up to the factor 1/9 : 3c
