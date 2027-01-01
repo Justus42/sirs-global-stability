@@ -2,7 +2,7 @@
 
 27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Teilergebnis zu Vermutung 8 in [V] = `../schutzverlauf-verstaerkung/SATZ.md`, die offen bleibt. Neuheit nicht behauptet, Suche: `../../literatur/2026-12-27_schutzmischungen-neuheit.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`. Kurzfassung: `BERICHT.md`.
 
-**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. Auch sie hat eine andere Sitzung desselben KI-Modells gelesen, Stand `f56e645` (`../../pruefungen/pr-400.md`: trägt), aber kein Mathematiker. Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert.
+**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. Auch sie hat eine andere Sitzung desselben KI-Modells gelesen, Stand `f56e645` (`../../pruefungen/pr-400.md`: trägt), aber kein Mathematiker. Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert. *Nachtrag 1.1.2027:* `ERWEITERUNG.md` enthält mit anderer Hilfsgröße eine Fassung bis R0 = 10 (behauptet).
 
 ## 1. Modell und Aussage
 
