@@ -1,0 +1,15 @@
+1. closed form of h(iw) vs quadrature, 20 random cases: largest difference 3.8e-07
+2. criterion satisfied in 10872 of 20000 random cases, of these with a root in Re z>=0: 0; largest T*Re z = -0.010
+   control k=11 (cv 30.2%) T=50 R0=2: max Re z = -0.00108, criterion False
+   control k=12 (cv 28.9%) T=50 R0=2: max Re z = -0.00018, criterion False
+   control k=36 (cv 16.7%) T=50 R0=3: max Re z = -0.00101, criterion False
+   control k=39 (cv 16.0%) T=50 R0=3: max Re z = -0.00023, criterion False
+   control k=40 (cv 15.8%) T=50 R0=3: max Re z = +0.00001, criterion False
+3. T0=50, R0=2: criterion proved by intervals for all c in [.35,0.7072], 4000 pieces (smallest margin in the second inequality 3.2e-04)
+3. T0=50, R0=3: criterion proved by intervals for all c in [.25,0.7072], 4000 pieces (smallest margin in the second inequality 2.8e-02)
+3. T0=100, R0=2: criterion proved by intervals for all c in [.25,0.7072], 4000 pieces (smallest margin in the second inequality 1.2e-03)
+   control:   T0=50 R0=2: NOT shown at c in [0.329999,0.330093]
+4. T*c^2 at the largest cv (percent) of the table, generation-time shape 1; exp(-t) is admissible iff T*c^2 > 1 (or =1 for c<=1)
+   T=20: R0=2: 2.45, 2.18, 2.18 | R0=3: 1.46, 1.46, 1.46 | R0=5: 0.58, 0.58, 0.58
+   T=50: R0=2: 4.21, 5.45, 5.12 | R0=3: 1.28, 2.42, 2.00 | R0=5: 0.72, 0.85, 0.72
+   T=100: R0=2: 3.24, 10.24, 4.84 | R0=3: 1.69, 4.41, 2.25 | R0=5: 0.81, 1.21, 0.81
