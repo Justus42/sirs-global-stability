@@ -12,7 +12,7 @@ public import SIRS.MixedProtection.Statement
 `conv K x` has the derivative `A * x - conv k x` (`Ker.deriv`), for every bounded `x` with any past.
 
 `expo κ` is the exponential kernel, `later κ g` the one for what comes after an exponential time with rate `κ` and ends with rate `g`.
-`law` shows that the probability of being still protected, for admissible parameters, is a `GammaProtection.Law`.
+`Params.Valid.law` in `Protection.lean` shows that the probability of being still protected, for admissible parameters, is a `GammaProtection.Law`.
 -/
 
 open Set Filter Topology MeasureTheory
