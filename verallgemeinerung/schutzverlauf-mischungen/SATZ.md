@@ -174,6 +174,7 @@ Nur `lemma_check.py` gehört zum Beweis, es rechnet exakt. Alles andere ist Glei
 | `reach.py` | Reichweite von (4) | siehe Abschnitt 5 |
 | `mixsearch.py` | Suche nach Verletzungen von (∗) ohne (Λ) und mit R0 weit über 3, auch kurze Perioden | keine in 5 000 Fällen. Wenig empfindlich: Im falschen Kontrollfall findet sie nur 80 von 2 500 |
 | `focus.py` | gezielte Suche: kleine Gruppe mit sehr langem Schutz, alle anderen fast sofort wieder empfänglich, F bis 10 000 | keine Verletzung. Eine Scheinverletzung auf dem groben Gitter verschwindet beim Nachrechnen mit der Differentialgleichung |
+| `extend_check.py` | Wege über R0 = 3 hinaus (`VORPRUEFUNG.md`), nicht Teil des Beweises | hält bis R0 = 10 mit kleinerem Λ, Kontrollen schlagen fehl |
 | `slow_limit.py` | Grenzfall: seltene Gruppe mit sehr langem Schutz, sehr langsame Wellen | keine Verletzung |
 
 ## 7. Schwache Stellen

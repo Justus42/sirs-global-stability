@@ -37,18 +37,34 @@ def part2(X,lam,eta=.2,n=34,rounds=7):
         pts=(p[i][:,None,:]+off).reshape(-1,4); pts[:,3]=np.maximum(pts[:,3],0)
     return best,tuple(float('%.3g'%t) for t in arg)
 def lemma5(X,lam,n=400001,logn=0):
+    """largest left/right of (b) where s L > d/Lambda; must be < 1"""
     s=np.r_[np.geomspace(1e-30,.5,n),1-np.geomspace(1e-3,.5,n)]; d=1-s; L=-np.log(s)
     if logn: t=s**(.5/logn); L=logn*(1-t)*(1+5*t)/(t*(2+t))      # an upper bound of -ln s
-    return (4*s*(d-s*L)*(s+d/lam)/X-np.maximum(s*L-d/lam,0)**2).min()
+    m=s*L>d/lam; s,d,L=s[m],d[m],L[m]; r=4*s*(d-s*L)*(s+d/lam)/X
+    return 9. if (r<=0).any() else ((s*L-d/lam)**2/r).max()
+def worst_X(Xmax,lam,eta=.2):
+    """smallest value of part2 over all X = 1/rho-1 in a grid from 2 to Xmax (below 2 Satz 1 applies)"""
+    return min((part2(X,lam,eta)[0],round(float(X),3)) for X in np.linspace(2,Xmax,9))
+def limit(X,eta=.2):
+    lo,hi=1.001,12.
+    if part2(X,lo,eta)[0]<0: return None
+    for _ in range(11):
+        m=(lo*hi)**.5; lo,hi=(m,hi) if part2(X,m,eta)[0]>0 else (lo,m)
+    return round(lo,2)
 if __name__=='__main__':
     print('PART 1 (mixtures of 4 groups): points, largest error of (4k), smallest R-LB, smallest R, largest umin/u (must be <=1)')
     for R0,lam in PAIRS: print(R0,lam,'%d  %.1e  %.1e  %.2e  %.4f'%part1(R0-1,lam,2000000))
     print('PART 2: smallest normalised LB, where (beta,s,c,u)')
     for R0,lam in PAIRS: print(R0,lam,*part2(R0-1,lam))
+    print('the same, smallest over 9 values of X from 2 to R0-1, and where')
+    for R0,lam in PAIRS: print(R0,lam,*worst_X(R0-1,lam))
+    print('largest Lambda (bisection, None: fails at every Lambda > 1)')
+    for R0 in (4,5,7,10): print(R0,limit(R0-1))
+    for eta in (.16,.2): print(20,'k=1/(1+%g beta)'%eta,limit(19,eta))
+    print('k = 1, Lambda = 1.5: R0 and smallest value')
+    for R0 in (3.7,3.75,3.77,3.8): print(R0,'%.1e'%part2(R0-1,1.5,0)[0])
     print('controls, must be negative')
     for R0,lam,eta in ((4,5,0),(4,5.6,.2),(5,4.3,.2),(7,3.1,.2),(10,2.4,.2)): print(R0,lam,eta,*part2(R0-1,lam,eta))
-    print('PART 3: one-variable form of Lemma 5, smallest slack of (b)')
-    for X,lam in ((2,8),(1,20),(.5,80),(.25,300)): print(X,lam,'%.1e'%lemma5(X,lam))
-    for X,lam in ((2,9),(1,26),(.5,90)): print('control',X,lam,'%.1e'%lemma5(X,lam))
-    print('(b) with -ln s replaced by n(1-t)(1+5t)/(t(2+t)), t = s^(1/2n): smallest n that works')
-    for X,lam in ((2,8),(1,20),(.5,80),(.25,300)): print(X,lam,next((n for n in (1,2,4,8) if lemma5(X,lam,logn=n)>=0),None))
+    print('PART 3: one-variable form (b) of Lemma 5, largest left/right (must be < 1), exact and with -ln s replaced, n as given')
+    for X,lam,n in ((2,8,1),(1,20,2),(.5,80,4),(.25,300,4)): print(X,lam,'%.3f'%lemma5(X,lam),'n=%d %.3f'%(n,lemma5(X,lam,logn=n)))
+    for X,lam in ((2,9),(1,26),(.5,90)): print('control',X,lam,'%.3f'%lemma5(X,lam))
