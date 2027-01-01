@@ -1,0 +1,25 @@
+N(b, xi, r) of Lemma B
+  b <= 1                                         points  4000000  violated      0  min 3.3e-06
+  b >= M(xi)                                     points  4000000  violated      0  min 1.0e-05
+  control 1 < b < M(xi), must fail               points  4000000  violated 980419  min -2.5e-01
+pairs, k > 1
+  l(later) <= u(earlier)                         points   350882  violated      0  min 2.2e-06
+  l(earlier) <= u(later)                         points    64439  violated      0  min 2.0e-05
+  A1 points: 0
+ A2
+  (4) w1 >= W                                    points    69529  violated      0  min 1.4e-12
+  (6)                                            points    69529  violated      0  min 7.6e-13
+  (7)                                            points    69529  violated      0  min -2.0e-17
+  (9) left >= its bound                          points     5711  violated      0  min 4.2e-08
+  (9) bound >= bound                             points     5711  violated      0  min 7.8e-06
+  (9) bound >= right                             points     5711  violated      0  min 5.6e-08
+ B2 with u < b1
+  W >= w1                                        points      925  violated      0  min 2.3e-06
+  W >= b1                                        points      925  violated      0  min 1.2e-04
+  b2 >= M(X2)                                    points      925  violated      0  min 1.2e-04
+  G(beta*, b1) >= 0                              points      925  violated      0  min 4.0e-07
+  (10) left >= bound                             points      837  violated      0  min 6.5e-02
+  (10) bound >= right                            points      837  violated      0  min 2.8e-03
+control k < 1 (sigma > 1), must fail
+  l(later) <= u(earlier)                         points   589404  violated  10550  min -1.0e+00
+  l(earlier) <= u(later)                         points        0  violated      0  min nan

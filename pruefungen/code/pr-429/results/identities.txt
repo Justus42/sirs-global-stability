@@ -1,0 +1,17 @@
+(2),(3): H' = -f(S-rho) + C(phi + ln X)              True
+n/m = k eta/theta                                    True
+kappa bound: sigma p*/eta = rho                      True
+(4)                                                  True
+bhat is the zero of f                                True
+G(bhat,b) in terms of v, v0                          True
+N                                                    True
+R decreases                                          True
+B'': (b-om)(bhat-M)                                  True
+B'': f(q,q)                                          True
+(5)                                                  True
+(6)                                                  True
+(1-t)b = t(a-b)                                      True
+b/X - t                                              True
+W - X1                                               True
+1/S at rest                                          True
+1/J falls                                            True
