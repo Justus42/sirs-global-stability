@@ -334,7 +334,7 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Gemischte Schutzdauern** (422, von anderer Sitzung gelesen, ohne eigenen Prüfbericht): Über R0 = 3 hinaus nur gerechnet. Die Bemerkung „R0 bis 4 scheint noch zu gehen“ war falsch und ist berichtigt, Satz 1 ist nicht betroffen.
 - **Allmählich nachlassender Schutz** (420, `pr-420` aus 423 und 424): Zwei Stufen sind für kleine Störungen stabil, für jeden Start ist es offen. Vermutung B scheitert schon an kleinen Störungen, **behauptet**.
 - **Gefundene Fehler:** in den Beweisen keiner. In 419 war eine Ergebnisdatei unvollständig, und der Text sagte an drei Stellen mehr als belegt. In 420 fehlten Voraussetzungen, und ein Gitter war zu grob. Berichtigt und nachgelesen.
-- **Eintrag 3:** Gutachten laut Koordinator ohne Beanstandung, Registrierung von Justus am 1.1. um 18:06 Uhr angestoßen, Nummer steht noch aus. Dateien weiter gesperrt. **Eintrag 4:** 416 und 417 sind vollständig grün und bleiben offen, bis Justus über den Inhalt entschieden hat.
+- **Eintrag 3:** Gutachten ohne Beanstandung, Registrierung von Justus am 1.1. um 18:06 Uhr angestoßen (beides laut seinen Bildschirmfotos), Nummer steht noch aus. Dateien weiter gesperrt. **Eintrag 4:** 416 und 417 sind vollständig grün und bleiben offen, bis Justus über den Inhalt entschieden hat.
 - **Aufträge:** Opus 5.6, Schwankung und allmählicher Verlust auf high, die übrigen Stufen sind hier nicht belegt.
 - **Eingriffe von Justus, 3:** Pause; Registrierung von Eintrag 3 angestoßen; Vorprüfungen ausgewählt. Zusammen sind es 100.
-- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts. **Sicherheitsfilter:** am 1.1. eine Websuche des Koordinators zu gemessenen Verteilungen der Schutzdauer gestoppt, nicht umformuliert, bleibt als Lücke.
