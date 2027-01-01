@@ -1,0 +1,196 @@
+import SIRS.MixedProtection.Statement
+import Mathlib
+
+/-! Checks by the reader of `SIRS/MixedProtection/Statement.lean`. Not part of the project. -/
+
+open SIRS SIRS.MixedProtection MeasureTheory
+
+variable {n : ℕ}
+
+/-- The mean duration is at least (share of all types with the smallest rate) * (their duration). -/
+theorem share_le (P : Params n) (hP : P.Valid) (k : Fin n) :
+    (∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i) * P.groupDuration k ≤ P.duration := by
+  obtain ⟨hc, hm, hw, hs, hγ, he⟩ := hP
+  have hcm : 0 < P.c + P.m := by linarith
+  have hp1 : P.c / (P.c + P.m) ≤ 1 := by rw [div_le_one hcm]; linarith
+  have hp0 : 0 ≤ P.c / (P.c + P.m) := by positivity
+  have hW : ∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i ≤ 1 := by
+    calc _ ≤ ∑ i, P.c / (P.c + P.m) * P.w i :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun i _ _ => mul_nonneg hp0 (hw i)
+      _ = P.c / (P.c + P.m) * ∑ i, P.w i := by rw [Finset.mul_sum]
+      _ ≤ 1 := by nlinarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => hw i]
+  have h2 : (∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i) * (1 / (P.γ k + P.m)) ≤
+      ∑ i, P.c / (P.c + P.m) * P.w i * (1 / (P.γ i + P.m)) := by
+    rw [Finset.sum_mul]
+    calc _ = ∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i * (1 / (P.γ i + P.m)) :=
+          Finset.sum_congr rfl fun i hi => by rw [(Finset.mem_filter.1 hi).2]
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun i _ _ =>
+          mul_nonneg (mul_nonneg hp0 (hw i)) (one_div_pos.2 (he i)).le
+  have hA : 0 < 1 / (P.c + P.m) := by positivity
+  unfold Params.groupDuration Params.duration
+  nlinarith
+
+/-- Stronger than `ShareSuffices`: all types with the smallest rate count together, for instance those protected for life
+and those who have died of the disease. -/
+theorem shareSuffices_grouped (P : Params n) (hP : P.Valid) (R : ℝ) (hR : 1 < R) (k : Fin n)
+    (hk : ∀ i, 0 < P.w i → P.γ k ≤ P.γ i)
+    (h : (R - 1) / (R + 8) ≤ ∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i) : P.LongestBounded R := by
+  intro i hi
+  have hs := share_le P hP k
+  obtain ⟨hc, hm, hw, -, hγ, he⟩ := hP
+  have hcm : 0 < P.c + P.m := by linarith
+  set q := ∑ i with P.γ i = P.γ k, P.c / (P.c + P.m) * P.w i
+  have hτk : 0 < P.groupDuration k := add_pos (one_div_pos.2 hcm) (one_div_pos.2 (he k))
+  have hq : 0 < q := lt_of_lt_of_le (div_pos (by linarith) (by linarith)) h
+  have hT : 0 < P.duration := lt_of_lt_of_le (mul_pos hq hτk) hs
+  have hτ : P.groupDuration i ≤ P.groupDuration k := by
+    unfold Params.groupDuration
+    have := one_div_le_one_div_of_le (he k) (add_le_add_left (hk i hi) P.m)
+    linarith
+  have h1 : P.groupDuration i / P.duration ≤ 1 / q := by
+    rw [div_le_div_iff₀ hT hq]; nlinarith
+  have h2 : 1 / q ≤ (R + 8) / (R - 1) := by
+    rw [div_le_iff₀ (by linarith)] at h
+    rw [div_le_div_iff₀ hq (by linarith)]; linarith
+  have h3 : ((R + 8) / (R - 1) - 1) * (R - 1) = 9 := by field_simp [show R - 1 ≠ 0 by linarith]; ring
+  nlinarith
+
+theorem shareSuffices : ShareSuffices := by
+  intro n P hP R hR k hk h
+  refine shareSuffices_grouped P hP R hR k (fun i _ => hk i) (h.trans ?_)
+  exact Finset.single_le_sum (f := fun i => P.c / (P.c + P.m) * P.w i)
+    (fun i _ => mul_nonneg (div_nonneg hP.c_pos.le (by linarith [hP.c_pos, hP.m_nonneg])) (hP.w_nonneg i))
+    (Finset.mem_filter.2 ⟨Finset.mem_univ k, rfl⟩)
+
+theorem exampleInNumbers : ExampleInNumbers := by
+  refine ⟨⟨by norm_num [example₁], by norm_num [example₁], ?_, ?_, ?_, ?_⟩, ?_⟩
+  · intro i; fin_cases i <;> norm_num [example₁]
+  · norm_num [example₁, Fin.sum_univ_two]
+  · intro i; fin_cases i <;> norm_num [example₁]
+  · intro i; fin_cases i <;> norm_num [example₁]
+  · intro R h1 h5 i _
+    fin_cases i <;> norm_num [example₁, Params.groupDuration, Params.duration, Fin.sum_univ_two] <;> linarith
+
+/-- The condition is not empty: it fails for `example₁` at `R = 6`. -/
+example : ¬ example₁.LongestBounded 6 := by
+  intro h
+  have := h 0 (by norm_num [example₁])
+  norm_num [example₁, Params.groupDuration, Params.duration, Fin.sum_univ_two] at this
+
+/-- `groupDuration` is NOT the integral in `MeanDurations` as soon as there are natural deaths. -/
+theorem groupDuration_ne (P : Params n) (hP : P.Valid) (hm : 0 < P.m) (i : Fin n) :
+    1 / (P.c + P.m) + P.c / (P.c + P.m) * (1 / (P.γ i + P.m)) < P.groupDuration i := by
+  have h1 : P.c / (P.c + P.m) < 1 := by rw [div_lt_one (by linarith [hP.c_pos])]; linarith
+  have h2 := one_div_pos.2 (hP.ends i)
+  unfold Params.groupDuration; nlinarith
+
+/-- `duration` is the mean of the durations of the types, each with its share of all infections; the rest, who get no protection or
+die of natural causes before, have the mean `1 / (c + m)`. -/
+theorem duration_eq_mean (P : Params n) :
+    P.duration = (1 - ∑ i, P.c / (P.c + P.m) * P.w i) * (1 / (P.c + P.m)) +
+      ∑ i, P.c / (P.c + P.m) * P.w i * P.groupDuration i := by
+  simp only [Params.duration, Params.groupDuration, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul]
+  ring
+
+/-- No protection type lasts longer than the average alone by being the only one: for `n = 1`, `w = 1`, `m = 0` the condition
+always holds, so for `R0 ≤ 10` the ordinary SIRS model is contained. -/
+example (c γ R : ℝ) (hc : 0 < c) (hγ : 0 < γ) : (⟨c, 0, ![1], ![γ]⟩ : Params 1).LongestBounded R := by
+  intro i _
+  fin_cases i
+  have : 1 / c + 1 / γ ≠ 0 := by positivity
+  simp [Params.groupDuration, Params.duration, hc.ne'] at *
+  rw [div_self this]; norm_num
+
+theorem stillProtected_zero (P : Params n) : P.stillProtected 0 = 1 := by
+  simp [Params.stillProtected, Params.groupProtected]
+
+/-- The part of the protection after the infectious stage: inflow `c * exp (-(c + m) a)`, outflow with rate `γ i + m`. -/
+theorem later_deriv (P : Params n) (i : Fin n) (a : ℝ) :
+    HasDerivAt (fun a => Real.exp (-P.m * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s)))
+      (P.c * Real.exp (-(P.c + P.m) * a) - (P.γ i + P.m) *
+        (Real.exp (-P.m * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s)))) a := by
+  have key : ∀ a : ℝ, ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s)) =
+      Real.exp (-P.γ i * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (P.γ i * s) := by
+    intro a
+    rw [← intervalIntegral.integral_const_mul]
+    congr 1; ext s
+    rw [show -P.γ i * (a - s) = -P.γ i * a + P.γ i * s by ring, Real.exp_add]; ring
+  simp_rw [key]
+  have hcont : Continuous fun s : ℝ => P.c * Real.exp (-P.c * s) * Real.exp (P.γ i * s) := by fun_prop
+  have hI := intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable 0 a)
+    (hcont.stronglyMeasurableAtFilter _ _) hcont.continuousAt
+  have e (b : ℝ) : HasDerivAt (fun a => Real.exp (b * a)) (Real.exp (b * a) * b) a := by
+    simpa using ((hasDerivAt_id a).const_mul b).exp
+  refine ((e (-P.m)).mul ((e (-P.γ i)).mul hI)).congr_deriv ?_
+  rw [show -(P.c + P.m) * a = -P.m * a + -P.γ i * a + (-P.c * a + P.γ i * a) by ring, Real.exp_add, Real.exp_add, Real.exp_add]
+  simp only [Pi.mul_apply]
+  ring
+
+/-- `stillProtected` is the sum of the infectious stage and these parts. -/
+theorem stillProtected_eq (P : Params n) (a : ℝ) :
+    P.stillProtected a = Real.exp (-(P.c + P.m) * a) + ∑ i, P.w i *
+      (Real.exp (-P.m * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))) := by
+  have : ∑ i, P.w i * (Real.exp (-P.m * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s))) =
+      Real.exp (-P.m * a) * ∑ i, P.w i * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.γ i * (a - s)) := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  rw [this, show -(P.c + P.m) * a = -P.m * a + -P.c * a by ring, Real.exp_add]
+  simp only [Params.stillProtected, Params.groupProtected, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul]
+  ring
+
+/-- The equation for `S` in `OrdinaryEquations` follows from the ones for `y` and `z` and `S = 1 - y - ∑ z`. -/
+example (P : Params n) (S F y : ℝ) (z : Fin n → ℝ) (h : S = 1 - y - ∑ i, z i) :
+    -(S * F - (P.c + P.m) * y) - ∑ i, (P.c * P.w i * y - (P.γ i + P.m) * z i) =
+      P.m - P.m * S - S * F + P.c * (1 - ∑ i, P.w i) * y + ∑ i, P.γ i * z i := by
+  simp only [Finset.sum_sub_distrib, add_mul, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
+  rw [show ∑ i, z i = 1 - y - S by linarith]; ring
+
+/-- Deaths from the disease: `D` deaths per unit of time, `M` missing, `1 - M` alive. -/
+example (m M D : ℝ) : -(m - m * (1 - M) - D) = D - m * M := by ring
+
+/-- `OrdinaryEquations` does not fix the split between two types with the same rate, for instance death and lifelong protection:
+adding `δ * exp (-(γ + m) t)` to one and taking it from the other changes neither their equations nor the sums. -/
+example (a k δ t : ℝ) (f z₁ z₂ : ℝ → ℝ) (h₁ : HasDerivAt z₁ (f t - k * z₁ t) t) (h₂ : HasDerivAt z₂ (a * f t - k * z₂ t) t) :
+    HasDerivAt (fun t => z₁ t + δ * Real.exp (-k * t)) (f t - k * (z₁ t + δ * Real.exp (-k * t))) t ∧
+    HasDerivAt (fun t => z₂ t - δ * Real.exp (-k * t)) (a * f t - k * (z₂ t - δ * Real.exp (-k * t))) t := by
+  have e : HasDerivAt (fun t => δ * Real.exp (-k * t)) (δ * (Real.exp (-k * t) * (-k))) t := by
+    simpa using (((hasDerivAt_id t).const_mul (-k)).exp).const_mul δ
+  exact ⟨(h₁.add e).congr_deriv (by ring), (h₂.sub e).congr_deriv (by ring)⟩
+
+/-- Death and lifelong protection as two types of share 6 % each, `R = 2`: `ShareSuffices` does not apply to any type `k` with the
+longest protection, the grouped version does. -/
+noncomputable def twoTypes : Params 3 := ⟨1, 1 / 3900, ![6 / 100, 6 / 100, 88 / 100], ![0, 0, 1 / 52]⟩
+
+example : ∀ k, (∀ i, twoTypes.γ k ≤ twoTypes.γ i) →
+    ¬ ((2 : ℝ) - 1) / (2 + 8) ≤ twoTypes.c / (twoTypes.c + twoTypes.m) * twoTypes.w k := by
+  intro k hk
+  have := hk 0
+  fin_cases k <;> norm_num [twoTypes] at this <;> norm_num [twoTypes]
+
+example : twoTypes.LongestBounded 2 := by
+  refine shareSuffices_grouped twoTypes ⟨by norm_num [twoTypes], by norm_num [twoTypes], ?_, ?_, ?_, ?_⟩ 2 (by norm_num) 0 ?_ ?_
+  · intro i; fin_cases i <;> norm_num [twoTypes]
+  · norm_num [twoTypes, Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [twoTypes]
+  · intro i; fin_cases i <;> norm_num [twoTypes]
+  · intro i _; fin_cases i <;> norm_num [twoTypes]
+  · rw [Finset.sum_filter, Fin.sum_univ_three]; norm_num [twoTypes]
+
+/-- The constant states with infection. -/
+example (T R S F : ℝ) (hT : 0 < T) (hR : 1 < R) :
+    (S = 1 - T * (S * F) ∧ F = R * (S * F) ∧ F ≠ 0) ↔ S = 1 / R ∧ F = (R - 1) / T := by
+  have hR0 : R ≠ 0 := by linarith
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    have hRS : R * S = 1 := mul_right_cancel₀ h3 (by linarith)
+    have hS : S = 1 / R := by field_simp; linarith
+    refine ⟨hS, ?_⟩
+    rw [eq_div_iff hT.ne']
+    linear_combination R * h1 - (1 + T * F) * hRS
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨by field_simp; ring, by field_simp, (div_pos (by linarith) hT).ne'⟩
+
+#print axioms shareSuffices
+#print axioms shareSuffices_grouped
+#print axioms exampleInNumbers
+#print axioms later_deriv
+#print axioms stillProtected_eq
