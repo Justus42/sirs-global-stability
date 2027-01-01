@@ -1,0 +1,6 @@
+at the threshold: smallest margin (np.float64(2.5013324744804777e-13), np.float64(0.48842304478405807))
+30% below: unstable in 40 of 40, least negative (np.float64(-1.9834635711646342e-08), np.float64(0.01670632761674936))
+rates [0.26 0.43 2.64] threshold 0.793  (*) at threshold: 0.04077651611926313  at 0.3*threshold: 0.048682335017301535
+rates [1.3  0.27 0.81] threshold 0.339  (*) at threshold: 0.2866552623815846  at 0.3*threshold: 0.0625005003599979
+rates [0.93 0.33 2.13] threshold 0.627  (*) at threshold: 0.051451878391005214  at 0.3*threshold: 0.050832879647984615
+rates [0.29 0.7  1.06] threshold 0.515  (*) at threshold: 0.2769726940492305  at 0.3*threshold: 0.05763095272301757
