@@ -1,6 +1,6 @@
 # Schutz, der in zwei Schritten nachlässt: jeder Start pendelt sich ein
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von niemandem gelesen. Kurzfassung: `BERICHT.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [A] = `../schutzverlauf-allmaehlich/SATZ.md` (dort Abschnitt 4: der Plan, von dem hier die drei fehlenden Teile ausgeführt sind).
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-429.md`, ihre Befunde sind eingearbeitet), von keinem Mathematiker. Kurzfassung: `BERICHT.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [A] = `../schutzverlauf-allmaehlich/SATZ.md` (dort Abschnitt 4: der Plan, von dem hier die drei fehlenden Teile ausgeführt sind).
 
 ## 1. Aussage
 
@@ -62,7 +62,7 @@ Mit κ = σp*·β und C = ρF* = cz* > 0 ist (L + κM̃)/C − ln(S/ρ) = φ(β)
 
 *(W1):* w > 1 heißt (a−1) + (kη/θ)(b−1) < 0, X ≥ 1 heißt (a−1) + (η/θ)(b−1) ≥ 0. Die Differenz gibt b < 1, dann a > 1. (W2) ebenso. *(W3):* X liegt zwischen a und b, also bX < a bzw. bX > a.
 
-**Folgerung: An jedem Punkt ist φ(b) ≤ 0 oder φ(b/X) ≤ 0.** Ist X ≥ 1, dann w ≤ 1 (V3) oder a > 1 > b (V2). Ist X ≤ 1, dann w ≥ 1 (V3) oder a < 1 < b (V2). Insbesondere ist φ ≤ 0 (für jedes β), wo tX = w ist.
+**Folgerung: An jedem Punkt ist φ(b) ≤ 0 oder φ(b/X) ≤ 0.** Ist X ≥ 1, dann w ≤ 1 (V3) oder nach (W1) a > 1 > b (V2 mit W3). Ist X ≤ 1, dann w ≥ 1 (V3) oder nach (W2) a < 1 < b (V2 mit W3). Insbesondere ist φ ≤ 0 (für jedes β), wo tX = w ist.
 
 Ein β, das an einem Punkt passt, ist dort ≥ l bzw. ≤ u. Passt dasselbe β an zwei Punkten, kann dort nicht l > u sein.
 
@@ -74,7 +74,7 @@ Ein β, das an einem Punkt passt, ist dort ≥ l bzw. ≤ u. Passt dasselbe β a
 β(q) = max( l(q), min(u(q), 1) ) .
 ```
 
-Dann ist l(q) ≤ β(q) ≤ u(q), also φ(β(q)) ≤ 0 auf der ganzen Kurve. *Schranken:* An jedem oberen Punkt ist u ≥ b oder u ≥ b/X, also u > 0, und u(q) ≥ 0. Ist l > 1 an einem unteren Punkt, ist (V1) dort verletzt. b < 1 und w < 1 scheidet aus: Nach (W2) wäre X > 1, also a > 1, und (V2) gäbe l ≤ b < 1. Also ist b > 1, w > 1, nach (W1) X < 1, also a < 1, und (V2) gibt l ≤ b < X/η < 1/η. Also 0 ≤ β(q) ≤ 1/η. *Messbar:* Der Randpunkt w = 0 der Kurve hängt stetig von q ab, die Kurve ist also durch (q, s), s ≥ 0, stetig beschrieben. l ist stetig auf der offenen Menge {tX < w}. Das Supremum l(q) ist daher von unten halbstetig, u(q) ebenso von oben. Also ist β Borel. ∎
+Dann ist l(q) ≤ β(q) ≤ u(q), also φ(β(q)) ≤ 0 auf der ganzen Kurve. *Schranken:* An jedem oberen Punkt ist u ≥ b oder u ≥ b/X, also u > 0, und u(q) ≥ 0. Ist l > 1 an einem unteren Punkt, ist (V1) dort verletzt. b < 1 und w < 1 scheidet aus: Nach (W2) wäre X > 1, also a > 1, und (W3), (V2) gäben l ≤ b < 1. Also ist b > 1, w > 1, nach (W1) X < 1, also a < 1, und (W3), (V2) geben l ≤ b < X/η < 1/η (X = θa + ηb > ηb). Also 0 ≤ β(q) ≤ 1/η. *Messbar:* Der Randpunkt w = 0 der Kurve hängt stetig von q ab, die Kurve ist also durch (q, s), s ≥ 0, stetig beschrieben. l ist stetig auf der offenen Menge {tX < w}. Das Supremum l(q) ist daher von unten halbstetig, u(q) ebenso von oben. Also ist β Borel. ∎
 
 ## 3. Zwei Hilfssätze
 
@@ -237,7 +237,7 @@ das letzte wegen Λ ≤ X₂−1. Und (1−ω)/(t₂X₂−ω) ≤ (1−ω)/(X�
 
 ## 6. Die Ungleichung für Mittelwerte
 
-⟨·⟩ ist wie in [Q] 3 der Erwartungswert unter einem invarianten Wahrscheinlichkeitsmaß auf einer kompakten Menge Ω von Verläufen auf ganz ℝ, die (1) ohne Anfangsterm erfüllen, mit stetigem F.
+⟨·⟩ ist wie in [Q] 3 der Erwartungswert unter einem invarianten Wahrscheinlichkeitsmaß auf einer kompakten, unter Zeitverschiebung invarianten Menge Ω von Verläufen (x, p, z, F) auf ganz ℝ, die die drei Differentialgleichungen aus (1) erfüllen, mit J = SF und **beliebigem** stetigem F ≥ 0. F = λ̄∗J wird hier nicht gebraucht. Im Netz gilt Satz 2 deshalb für jede Stadt einzeln.
 
 > **Satz 2.** *Sind x, p, z, F auf Ω durch positive Konstanten nach unten beschränkt, dann ist ⟨ln S⟩ ≥ ln(⟨J⟩/⟨F⟩).* (∗)
 
@@ -257,7 +257,10 @@ Für (∗) selbst wird der Fall der Gleichheit nicht gebraucht, siehe 7 (v).
 
 Ich folge [Q] 4 und 5 und führe nur aus, was hier anders ist. δ_i ist wieder beliebig.
 
-**(i) Beschränkt, kompakt.** Aus z_j' = J_j − c_jz_j folgt ∫_s^{s+1}J_j ≤ 1 + c_j. Mit λ̄_ij ≤ Ce^{−c_ju} ist F beschränkt, also auch J ≤ F. x, p, z sind Lipschitz-stetig, F − F₀ ist gleichgradig stetig (Verschieben ist stetig in L¹). Also ist die Menge Ω der Grenzverläufe (lokal gleichmäßige Limites von (x,p,z,F)(t_k + ·), t_k → ∞) nicht leer, kompakt, invariant, und ihre Elemente erfüllen auf ℝ (1) mit F₀ = 0. Zur Zeit t > 0 sind x, p > 0 in jeder Stadt, unabhängig vom Start: F ist beschränkt, und x' ≥ −Cx + δp, p' ≥ cz − C'p, z' ≥ −cz.
+*Zeiteinheit:* Satz 2 steht für δ = 1. Jede Stadt rechnet man dafür in ihrer eigenen Zeit δ_it. J_i und F_i bekommen dabei denselben Faktor, S_i keinen, (∗) bleibt also dieselbe Aussage.
+*Beschränkte Variation:* [Q] verlangt sie von λ̄ und benutzt sie an zwei Stellen: F ist beschränkt, und λ̄ ist auf einem Intervall positiv. Das erste folgt hier aus λ̄_ij ≤ Ce^{−c_ju}, siehe (i), das zweite ist in Abschnitt 1 vorausgesetzt.
+
+**(i) Beschränkt, kompakt.** Aus z_j' = J_j − c_jz_j folgt ∫_s^{s+1}J_j ≤ 1 + c_j. Mit λ̄_ij ≤ Ce^{−c_ju} ist F beschränkt, also auch J ≤ F. x, p, z sind Lipschitz-stetig, F − F₀ ist gleichgradig stetig (Verschieben ist stetig in L¹). Also ist die Menge Ω der Grenzverläufe (lokal gleichmäßige Limites von (x,p,z,F)(t_k + ·), t_k → ∞) nicht leer, kompakt, invariant, und ihre Elemente erfüllen auf ℝ (1) mit F₀ = 0. Zur Zeit t > 0 ist x_i > 0, also S_i > 0, in jeder Stadt und unabhängig vom Start: F ist beschränkt, also x' ≥ −Cx + δp, p' ≥ cz − C'p, z' ≥ −cz, und einer der drei Anfangswerte ist positiv. (p_i kann anfangs eine Zeit lang 0 sein, solange die Infektion die Stadt nicht erreicht hat.)
 
 **(ii) S > 0 auf Ω.** Sogar x > 0: Ist x_i(t₀) = 0, dann x_i = 0 auf (−∞, t₀], weil x_i' ≥ −Cx_i ist. Dort ist dann nach (1) p_i = 0, damit z_i = 0, im Widerspruch zu x+p+z = 1.
 
@@ -270,7 +273,7 @@ Auf Ω sind also alle F_i ≥ const > 0, nach (ii) und Kompaktheit auch x_i, S_i
 1/S = (δ+F)/(δ+σF) + F/c ,      1/J = (δ+F)/(F(δ+σF)) + 1/c .
 ```
 
-1/S wächst streng in F (σ < 1), 1/J fällt streng, denn F(δ+σF) − (δ+F)(δ+2σF) = −δ² − 2σδF − σF² < 0. J = h_i(F) wächst also streng, und h_i(sF) > s·h_i(F) für 0 < s < 1. Seien F, G > 0 zwei Lösungen von F_i = Σ_jR_ijh_j(F_j), s = min F_i/G_i < 1, angenommen bei i. Dann F_i ≥ ΣR_ijh_j(sG_j) > sΣR_ijh_j(G_j) = sG_i, Widerspruch. Also gibt es höchstens eines. Dass es eines gibt, folgt aus (v).
+1/S wächst streng in F (σ < 1), 1/J fällt streng, denn F(δ+σF) − (δ+F)(δ+2σF) = −δ² − 2σδF − σF² < 0. J = h_i(F) wächst also streng, und h_i(sF) > s·h_i(F) für 0 < s < 1. Ein Gleichgewicht mit Infektion löst F_i = Σ_jR_ijh_j(F_j), und weil (R_ij) irreduzibel ist, sind alle F_i > 0. Seien F ≠ G zwei Lösungen. Nach Vertauschen ist s = min F_i/G_i < 1 (sonst wäre F ≥ G und G ≥ F), angenommen bei i. Dann F_i ≥ ΣR_ijh_j(sG_j) > sΣR_ijh_j(G_j) = sG_i, Widerspruch. Also gibt es höchstens eines. Dass es eines gibt, folgt aus (v), sobald es überhaupt einen Verlauf nach Abschnitt 1 gibt. Den gibt es: Zu x(0) = 1 und einem stetigen F₀ ≥ 0 mit kompaktem Träger, nicht null, ist (1) ein Volterra-System mit beschränktem Kern und lokal Lipschitz-stetiger rechter Seite, und x, p, z bleiben in [0,1]. Es hat also eine Lösung für alle t ≥ 0.
 
 **(v) Jedes invariante Maß auf Ω sitzt auf dem Gleichgewicht.** Es gibt ein solches Maß (Krylov, Bogoliubov). Für positive Größen sei Q(f) = ln⟨f⟩ − ⟨ln f⟩ ≥ 0. (∗) heißt wegen ln S_i = ln J_i − ln F_i
 

@@ -1,6 +1,6 @@
 # Schutz, der in zwei Schritten nachlässt: pendelt sich jeder Start ein?
 
-1.1.2027, Claude Opus 5.6 (KI). **Status behauptet:** Handbeweis, kein Lean, noch von niemandem gegengelesen. Beweis: `SATZ.md`. Vorprüfung: `../schutzverlauf-allmaehlich/`. Gescheitertes: `../../versuche/schutzverlauf-zwei-schritte.md`.
+1.1.2027, Claude Opus 5.6 (KI). **Status behauptet:** Handbeweis, kein Lean, von einer anderen Sitzung desselben KI-Modells gegengelesen (`../../pruefungen/pr-429.md`, kein Fehler, der den Satz umwirft, Befunde eingearbeitet), von keinem Mathematiker. Beweis: `SATZ.md`. Vorprüfung: `../schutzverlauf-allmaehlich/`. Gescheitertes: `../../versuche/schutzverlauf-zwei-schritte.md`.
 
 ## Antwort
 
@@ -24,6 +24,6 @@ Jede Ungleichung des Beweises wurde einzeln an sehr vielen Zufallspunkten geprü
 
 ## Offen
 
-- **Gegenlesen.** Der Beweis hat viele Fälle, ein Fehler ist gut möglich. Am knappsten sind die Ungleichungen (9) und (10).
+- **Weitere Gegenlese.** Der Beweis hat viele Fälle. Bisher hat ihn nur dasselbe KI-Modell in einer anderen Sitzung gelesen. Am knappsten sind die Ungleichungen (9) und (10).
 - **Neuheit ist nicht belegt.** In dieser Runde wurde nicht neu gesucht. Für konstante Ansteckungskraft könnte **Thieme und Yang 2002** den Satz enthalten (nur Abstract gelesen). Li und Guo 2017 sowie Magal und Ruan 2010 waren nicht erreichbar, siehe Vorprüfung.
 - **Lean:** nicht begonnen.
