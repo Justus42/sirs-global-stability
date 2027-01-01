@@ -1,0 +1,28 @@
+logconvexity-reversed: Shape FAILS: Shape.lean:75:45: error: linarith failed to find a contradiction
+planted-sorry: EnergyAll ok; MainAll ok; Plain ok;
+   'SIRS.MixedProtection.settlingAlways' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+   'PrueferMix.settles' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+negative-shares: Shape FAILS: Shape.lean:158:49: error: Application type mismatch: The argument
+nobody-protected-later: Shape FAILS: Shape.lean:158:56: error(lean.invalidField): Invalid field notation: Field projection oper
+statement-without-valid-data: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:24:22: error(lean.invalidField): Invalid field notation: Field projection ope
+shares-above-1: EnergyAll FAILS: EnergyAll.lean:157:23: error: Tactic `rewrite` failed: Did not find an occurrence of the p
+jensen-reversed: EnergyAll FAILS: EnergyAll.lean:64:2: error: linarith failed to find a contradiction
+statement-without-infection: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:28:35: error: Application type mismatch: The argument
+unchanged: Pointwise ok; Shape ok; StatementAll ok; EnergyAll ok; MainAll ok; Plain ok;
+   'SIRS.MixedProtection.settlingAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'PrueferMix.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+statement-R0-at-least-1: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:26:57: error: Application type mismatch: The argument
+energy-other-sign: EnergyAll FAILS: EnergyAll.lean:81:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeat
+no-equilibrium: EnergyAll FAILS: EnergyAll.lean:171:67: error: linarith failed to find a contradiction
+statement-any-infectivity: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:28:26: error: Application type mismatch: The argument
+susceptibles-may-reach-0: EnergyAll FAILS: EnergyAll.lean:129:74: error: Application type mismatch: The argument
+factor-8-instead-of-1-8: Pointwise FAILS: Pointwise.lean:100:2: error: linarith failed to find a contradiction
+statement-any-past: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:28:32: error: Application type mismatch: The argument
+statement-wrong-limit-of-S: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:28:2: error: Type mismatch
+statement-wrong-limit-of-F: StatementAll ok; EnergyAll ok; MainAll FAILS: MainAll.lean:28:2: error: Type mismatch
+equilibrium-not-assumed: Pointwise FAILS: Pointwise.lean:62:33: error: Invalid rewrite argument: Expected an equality or iff proof o
+Z-free-if-theta-is-0: Pointwise FAILS: Pointwise.lean:60:17: error(lean.unknownIdentifier): Unknown identifier `hZθ`
+
+real	1m44.459s
+user	3m58.448s
+sys	0m34.335s

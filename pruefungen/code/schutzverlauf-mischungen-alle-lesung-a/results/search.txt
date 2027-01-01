@@ -1,0 +1,10 @@
+mixture of 1 rates: 40 minimisations, 70775 courses, negative at 8x finer grid: 0, largest 1/rho 3.8e+04
+   smallest excess/var(ln S) 0.3029 at excess 1.721e+00, var 5.68e+00, 1/rho 712.61, parameters (array([1.38]), array([1.])) 1.697852290051129
+mixture of 2 rates: 40 minimisations, 82824 courses, negative at 8x finer grid: 0, largest 1/rho 3.3e+04
+   smallest excess/var(ln S) 0.2726 at excess 1.641e+00, var 6.02e+00, 1/rho 25771.51, parameters (array([1.000e-04, 4.881e+01]), array([9.999e-01, 1.380e-04])) 357.7814458322246
+mixture of 4 rates: 40 minimisations, 88625 courses, negative at 8x finer grid: 0, largest 1/rho 3.0e+04
+   smallest excess/var(ln S) 0.2952 at excess 2.268e+00, var 7.68e+00, 1/rho 25320.11, parameters (array([4.452e+01, 3.196e+01, 1.000e-04, 2.710e-03]), array([6.207e-06, 3.902e-06, 9.999e-01, 7.029e-05])) 556.1080164089346
+control, D gamma with shape 3: 40 minimisations, 71136 courses, negative at 8x finer grid: 16, largest 1/rho 3.3e+04
+   smallest excess/var(ln S) -3.3429 at excess -1.087e-03, var 3.25e-04, 1/rho 1.09, parameters (np.float64(0.9976343829320309),) 4.0981284362871095
+control, D gamma with shape 2.5: 40 minimisations, 65268 courses, negative at 8x finer grid: 12, largest 1/rho 4.4e+03
+   smallest excess/var(ln S) -2.1872 at excess -6.194e-04, var 2.83e-04, 1/rho 1.09, parameters (np.float64(1.0003678416464064),) 3.2515346654617248
