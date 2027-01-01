@@ -104,3 +104,18 @@ Textvorschlag für beide Kommentare: „`duration` is the integral of the probab
 ## 7. Was nicht geprüft ist
 
 Der Handbeweis von Satz 4, `SATZ.md` ab Abschnitt 2, die Neuheit und ob das Modell zu einer bestimmten Krankheit passt.
+
+## 8. Nachtrag: zweite Fassung
+
+1.1.2027, dieselbe Sitzung. Gelesen wurde nur der Unterschied zur ersten Fassung: `Statement.lean`, sha256 `f544596945f39256f1e246ae383e684658ff3a8e40cc2c8f7a325363aff59615`, übersetzt auf main nach PR 430. Lean-Proben: `code/Check2.lean.txt`, nur die drei üblichen Axiome.
+
+**Urteil: So beweisen. Nichts mehr zu ändern.** Alle Punkte aus Abschnitt 1 bis 6 sind richtig übernommen. `Params`, `Valid`, `groupProtected`, `stillProtected`, `groupDuration`, `duration`, `LongestBounded`, `ExactlyOneCourse`, `Settling`, `OneEquilibrium`, `example₁`, `ExampleInNumbers` und `ExampleTheorem` sind in den Formeln unverändert.
+
+| Neu | Befund | Art |
+|---|---|---|
+| `ShareSuffices`, alle Typen mit der kleinsten Rate zusammen | richtig, genau die in Abschnitt 3 bewiesene Fassung | L |
+| `MeanDurations`, `duration` als Mittel | richtig, auch der Text über die vorher natürlich Gestorbenen: Ihre mittlere Dauer ist ebenfalls 1/(c+m) | L, Text H |
+| `laterProtected` | richtig. `stillProtected` = e^{−(c+m)a} + Σ w_i·`laterProtected i`, die Ableitung passt zur Gleichung für z_i | L |
+| `sumOver` | richtig: Mit ihm sind S = 1 − `sumOver stillProtected` und F = `sumOver lam` genau die Gleichungen von `IsCourse` | L |
+| `OrdinaryEquations`, y und z als Formeln | richtig und jetzt eindeutig. y und z_i hängen nur noch von Vergangenheit und Verlauf ab. Die Integrale über die Vergangenheit sind endlich, weil J₀ beschränkt ist und c+m, γ_i+m > 0 sind | H |
+| Kommentar zu Krankheitstoten, c = r + α, w = α/(r + α) | richtig | L |
