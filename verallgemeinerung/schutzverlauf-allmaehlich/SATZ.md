@@ -83,7 +83,9 @@ C ist durch das Gleichgewicht festgelegt (Gradientenvergleich). Für den Schluss
 
 **Gerechnet** (`certificate.py`): In 340 zufälligen Fällen (σ von 0,005 bis 0,995, c/δ von 10⁻³ bis 10³, ρ fast von 0 bis 1) war das Intervall für jedes geprüfte q nicht leer. Nahe am Gleichgewicht wächst seine Länge wie das Quadrat des Abstands, mit positivem Faktor (4 Fälle). Die Schranken sind Maxima und Minima und werden auf einem Gitter immer zu günstig geschätzt. Der Prüfer hat deshalb alle 340 Fälle mit verfeinerten Grenzen neu gerechnet (54 400 Kurven): kein leeres Intervall. In den zwei knappsten Fällen beträgt der Abstand genau gerechnet 0,64 und 1,6 Prozent der Schranken. (Die 10⁻⁷ in `results/certificate.txt` sind geteilt durch 1 + |oben| + |unten|, also praktisch absolut.) Eine gezielte Suche des Prüfers läuft in die Ecken (c/δ groß, ρ nahe 0 oder 1), dort sinkt der relative Abstand auf 2·10⁻⁶, bleibt aber positiv. **Gegenprobe** (`control.py`, außerhalb des untersuchten Bereichs): Mit σ = 3 auf dem Ast, auf dem S mit F wächst, kann (∗) nicht gelten, und (U) wird dort verletzt gefunden.
 
-**Was zum Beweis fehlt:**
+**Nachtrag, 1.1.2027:** Alle drei Teile sind in `../schutzverlauf-zwei-schritte/SATZ.md` ausgeführt (Status behauptet, von einer anderen KI-Sitzung gegengelesen). Dort ist auch C = ρF* > 0 gezeigt.
+
+**Was zum Beweis fehlte:**
 1. (U) selbst. M wechselt entlang einer Kurve bis zu zweimal das Vorzeichen, und die Schranken werden je nach Fall am Rand z = 0 oder im Innern angenommen (`structure.py`). Der Beweis von Lemma 1 überträgt sich also nicht wörtlich.
 2. Messbarkeit und Beschränktheit von κ, damit K zulässig ist, und der Fall der Gleichheit.
 3. Der Übertragungsschritt aus [Q] (Kompaktheit, Netz) für dieses Modell.

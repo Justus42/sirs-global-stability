@@ -1,0 +1,7 @@
+normal form of L + kappa M        : True
+theta+eta=1, n=m*eta/(theta*sigma): True True
+S/rho = theta a + eta b           : True
+(x+p-rho ln x)', q'               : True True
+(U) with kappa = max(l, min(u, sigma p*)): 4800 curves, violated 0, smallest relative slack -9.4e-17, 0<=kappa<=rho: True
+two steps 60 runs, still waving by >1% at the end: 0  largest 4.3e-12
+control (20 full stages, mean 20) 8 runs, still waving by >1% at the end: 8  largest 2.4e+04
