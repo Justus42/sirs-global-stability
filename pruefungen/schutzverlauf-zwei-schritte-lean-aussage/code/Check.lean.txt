@@ -1,0 +1,199 @@
+import SIRS.PartialProtection.Statement
+import Mathlib
+
+/-! Checks by the reader of `SIRS/PartialProtection/Statement.lean` (sha256 6889ec41...). Not part of the project. -/
+
+open Set Filter Topology MeasureTheory SIRS.PartialProtection
+
+/-- The quadratic equation for the force of infection in an equilibrium. -/
+noncomputable def quad (P : Params) (F : ℝ) : ℝ :=
+  P.σ * F ^ 2 + (P.d + P.c * (1 - P.σ) - P.c * P.σ * (P.R0 - 1)) * F - P.c * P.d * (P.R0 - 1)
+
+/-- The equilibria with `F ≠ 0`, of either sign, are exactly the roots of `quad`. -/
+theorem equilibrium_iff (P : Params) (hP : P.Valid) (hR : 1 < P.R0) (p z F : ℝ) (hF : F ≠ 0) :
+    IsEquilibrium P p z F ↔
+      P.d + P.σ * F ≠ 0 ∧ quad P F = 0 ∧ z = F / (P.c * P.R0) ∧ p = F / (P.R0 * (P.d + P.σ * F)) := by
+  have hc := hP.c_pos
+  have hR0 : P.R0 ≠ 0 := by linarith
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    have hS : P.R0 * P.susceptibility p z = 1 := mul_right_cancel₀ hF (by linarith)
+    have hz : z = F / (P.c * P.R0) := by
+      rw [eq_div_iff (by positivity)]
+      linear_combination (-P.R0) * h2 + F * hS
+    have hdF : P.d + P.σ * F ≠ 0 := by
+      intro h0
+      have : P.c * z = 0 := by rw [h1]; linear_combination p * h0
+      rw [hz] at this
+      exact hF (by simpa [hc.ne', hR0] using this)
+    have hp : p = F / (P.R0 * (P.d + P.σ * F)) := by
+      rw [eq_div_iff (mul_ne_zero hR0 hdF)]
+      have : P.c * z * P.R0 = F := by rw [hz]; field_simp
+      linear_combination (-P.R0) * h1 + this
+    refine ⟨hdF, ?_, hz, hp⟩
+    have hz' : P.c * P.R0 * z = F := by rw [hz]; field_simp
+    have hp' : p * (P.R0 * (P.d + P.σ * F)) = F := by rw [hp]; exact div_mul_cancel₀ _ (mul_ne_zero hR0 hdF)
+    unfold Params.susceptibility at hS
+    unfold quad
+    linear_combination (-(P.c * (P.d + P.σ * F))) * hS - (P.d + P.σ * F) * hz' - P.c * (1 - P.σ) * hp'
+  · rintro ⟨hdF, hq, hz, hp⟩
+    have hz' : P.c * P.R0 * z = F := by rw [hz]; exact mul_div_cancel₀ _ (mul_ne_zero hc.ne' hR0)
+    have hp' : p * (P.R0 * (P.d + P.σ * F)) = F := by rw [hp]; exact div_mul_cancel₀ _ (mul_ne_zero hR0 hdF)
+    have hS : P.R0 * P.susceptibility p z = 1 := by
+      refine mul_left_cancel₀ (mul_ne_zero hc.ne' hdF) ?_
+      unfold quad at hq
+      unfold Params.susceptibility
+      linear_combination (-1) * hq - (P.d + P.σ * F) * hz' - P.c * (1 - P.σ) * hp'
+    refine ⟨?_, ?_, by linear_combination (-F) * hS⟩
+    · refine mul_left_cancel₀ hR0 ?_
+      linear_combination hz' - hp'
+    · refine mul_left_cancel₀ hR0 ?_
+      linear_combination F * hS - hz'
+
+/-- There is always one root of each sign. -/
+theorem roots (P : Params) (hP : P.Valid) (hR : 1 < P.R0) :
+    ∃ F₁ F₂, F₁ < 0 ∧ 0 < F₂ ∧ ∀ F, quad P F = 0 ↔ F = F₁ ∨ F = F₂ := by
+  obtain ⟨hc, hd, hσ, -, -, -, -⟩ := hP
+  set b := P.d + P.c * (1 - P.σ) - P.c * P.σ * (P.R0 - 1)
+  set q := P.c * P.d * (P.R0 - 1)
+  have hq : 0 < q := by have : 0 < P.R0 - 1 := by linarith
+                        positivity
+  have hD : 0 ≤ b ^ 2 + 4 * P.σ * q := by positivity
+  set s := √(b ^ 2 + 4 * P.σ * q)
+  have hs : s ^ 2 = b ^ 2 + 4 * P.σ * q := Real.sq_sqrt hD
+  have hsb : |b| < s := Real.lt_sqrt_of_sq_lt (by rw [sq_abs]; nlinarith [mul_pos hσ hq])
+  obtain ⟨h1, h2⟩ := abs_lt.1 hsb
+  refine ⟨(-b - s) / (2 * P.σ), (-b + s) / (2 * P.σ), div_neg_of_neg_of_pos (by linarith) (by linarith),
+    div_pos (by linarith) (by linarith), fun F => ?_⟩
+  have e : quad P F = P.σ * (F - (-b - s) / (2 * P.σ)) * (F - (-b + s) / (2 * P.σ)) := by
+    have : quad P F = P.σ * F ^ 2 + b * F - q := rfl
+    rw [this]; field_simp; linear_combination hs
+  rw [e, mul_eq_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+  simp [hσ.ne']
+
+/-- The statement `EndemicLevel` is true. -/
+theorem endemicLevel : EndemicLevel := by
+  intro P hP hR
+  obtain ⟨F₁, F, h1, hF, hr⟩ := roots P hP hR
+  have hd := hP.d_pos; have hσ := hP.σ_pos; have hc := hP.c_pos; have hσ1 := hP.σ_lt_one
+  have hdF : 0 < P.d + P.σ * F := by positivity
+  have hR0 : 0 < P.R0 := by linarith
+  have hE := (equilibrium_iff P hP hR (F / (P.R0 * (P.d + P.σ * F))) (F / (P.c * P.R0)) F hF.ne').2
+    ⟨hdF.ne', (hr F).2 (Or.inr rfl), rfl, rfl⟩
+  have hS : P.susceptibility (F / (P.R0 * (P.d + P.σ * F))) (F / (P.c * P.R0)) = 1 / P.R0 := by
+    rw [eq_div_iff hR0.ne']
+    exact mul_right_cancel₀ hF.ne' (by linarith [hE.F_eq])
+  refine ⟨_, _, F, hE, by positivity, by positivity, ?_, hF, hS, ?_⟩
+  · have : 1 - F / (P.R0 * (P.d + P.σ * F)) - F / (P.c * P.R0) = P.d / (P.R0 * (P.d + P.σ * F)) := by
+      unfold Params.susceptibility at hS
+      have e : P.d / (P.R0 * (P.d + P.σ * F)) = 1 / P.R0 - P.σ * (F / (P.R0 * (P.d + P.σ * F))) := by field_simp; ring
+      rw [e, ← hS]; ring
+    rw [this]; positivity
+  · intro p' z' F' h hF'
+    obtain ⟨-, hq, hz, hp⟩ := (equilibrium_iff P hP hR p' z' F' hF'.ne').1 h
+    have : F' = F := ((hr F').1 hq).resolve_left (by linarith)
+    subst this; exact ⟨hp, hz, rfl⟩
+
+/-- `0 < F` cannot be replaced by `F ≠ 0`, for no admissible data: there is always a solution with `F < 0`. -/
+theorem negative_solution (P : Params) (hP : P.Valid) (hR : 1 < P.R0) : ∃ p z F, IsEquilibrium P p z F ∧ F < 0 := by
+  obtain ⟨F, F₂, hF, -, hr⟩ := roots P hP hR
+  have hq := (hr F).2 (Or.inl rfl)
+  refine ⟨_, _, F, (equilibrium_iff P hP hR _ _ F hF.ne).2 ⟨?_, hq, rfl, rfl⟩, hF⟩
+  intro h0
+  unfold quad at hq
+  have h1 : P.c * (1 - P.σ) * F = 0 := by
+    linear_combination hq - (F - P.c * (P.R0 - 1)) * h0
+  have : P.c * (1 - P.σ) ≠ 0 := (mul_pos hP.c_pos (by linarith [hP.σ_lt_one])).ne'
+  exact hF.ne ((mul_eq_zero.1 h1).resolve_left this)
+
+/-- The third fraction: the equation for the fully susceptible follows, with infection of the partially protected counted once. -/
+example (P : Params) (p z F : ℝ) :
+    -(P.c * z - P.d * p - P.σ * F * p) - (P.susceptibility p z * F - P.c * z) = P.d * p - F * (1 - p - z) := by
+  unfold Params.susceptibility; ring
+
+/-- The statement `ExampleTheorem` is true, and with a jump at `τ`. -/
+theorem exampleTheorem_jump : ∀ c > 0, ∀ d > 0, ∀ σ > 0, σ < 1 → ∀ r > 1, ∀ τ ≥ 0, ∃ P : Params, P.Valid ∧ P.c = c ∧ P.d = d ∧
+    P.σ = σ ∧ P.R0 = r ∧ (∀ a ∈ Ico 0 τ, P.lam a = 0) ∧ (∃ ε > 0, ∃ η > 0, ∀ a ∈ Ico τ (τ + η), ε ≤ P.lam a) ∧
+    ∃ A : Start, A.Valid ∧ A.Infected ∧ 0 < A.p₀ ∧ 0 < A.z₀ ∧ A.p₀ + A.z₀ < 1 := by
+  intro c hc d hd σ hσ hσ1 r hr τ hτ
+  set K := r * c * Real.exp (c * τ)
+  have hK : 0 < K := by have : 0 < r := by linarith
+                        positivity
+  refine ⟨⟨c, d, σ, (Ici τ).indicator fun a => K * Real.exp (-c * a)⟩, ⟨hc, hd, hσ, hσ1, ?_, ?_, K, ?_⟩, rfl, rfl, rfl, ?_, ?_, ?_, ?_⟩
+  · exact Measurable.indicator (by fun_prop) measurableSet_Ici
+  · intro a _
+    show 0 ≤ (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a
+    exact indicator_nonneg (fun x _ => by positivity) a
+  · intro a _
+    show (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a ≤ K * Real.exp (-c * a)
+    exact indicator_le_self' (fun x _ => by positivity) a
+  · show ∫ a in Ioi 0, (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a = r
+    have h1 : ∀ᵐ a ∂volume.restrict (Ioi (0 : ℝ)), (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a =
+        (Ioi τ).indicator (fun a => K * Real.exp (-c * a)) a := by
+      filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume τ)] with a ha
+      by_cases h : τ < a
+      · rw [indicator_of_mem (show a ∈ Ici τ from h.le), indicator_of_mem (show a ∈ Ioi τ from h)]
+      · rw [indicator_of_notMem (show a ∉ Ici τ from fun h' => h (lt_of_le_of_ne h' ha.symm)), indicator_of_notMem (show a ∉ Ioi τ from h)]
+    rw [integral_congr_ae h1, setIntegral_indicator measurableSet_Ioi, Ioi_inter_Ioi, max_eq_right hτ, integral_const_mul,
+      integral_exp_mul_Ioi (by linarith) τ]
+    have : Real.exp (c * τ) * Real.exp (-c * τ) = 1 := by rw [← Real.exp_add]; simp
+    have e : K * (-Real.exp (-c * τ) / -c) = r * (c / c) * (Real.exp (c * τ) * Real.exp (-c * τ)) := by simp only [K]; ring
+    rw [e, this, div_self hc.ne']; ring
+  · intro a ha
+    show (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a = 0
+    exact indicator_of_notMem (show a ∉ Ici τ from not_le.2 ha.2) _
+  · refine ⟨K * Real.exp (-c * (τ + 1)), by positivity, 1, one_pos, fun a ha => ?_⟩
+    show _ ≤ (Ici τ).indicator (fun a => K * Real.exp (-c * a)) a
+    rw [indicator_of_mem (show a ∈ Ici τ from ha.1)]
+    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by nlinarith [ha.2])) hK.le
+  · refine ⟨⟨1 / 4, 1 / 4, fun t => Real.exp (-1 * t)⟩, ⟨by norm_num, by norm_num, by norm_num, by fun_prop,
+      fun t _ => (Real.exp_pos _).le, ⟨1, fun t ht => Real.exp_le_one_iff.2 (by linarith)⟩,
+      integrableOn_exp_mul_Ioi (by norm_num) 0, ?_⟩, ?_, by norm_num, by norm_num, by norm_num⟩
+    · simpa using Real.tendsto_exp_neg_atTop_nhds_zero
+    · intro h
+      have h2 : ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), False := h.mono fun t ht => (Real.exp_pos _).ne' ht
+      rw [ae_iff] at h2; simp at h2
+
+theorem exampleTheorem : ExampleTheorem := by
+  intro c hc d hd σ hσ hσ1 r hr τ hτ
+  obtain ⟨P, h1, h2, h3, h4, h5, h6, -, h7⟩ := exampleTheorem_jump c hc d hd σ hσ hσ1 r hr τ hτ
+  exact ⟨P, h1, h2, h3, h4, h5, h6, h7⟩
+
+/-- The statement `WaningAlone` is true. -/
+theorem waningAlone : WaningAlone := by
+  intro P hP
+  have e (b a : ℝ) : HasDerivAt (fun a => Real.exp (b * a)) (Real.exp (b * a) * b) a := by
+    simpa using ((hasDerivAt_id a).const_mul b).exp
+  have key : ∀ a : ℝ, ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s)) =
+      Real.exp (-P.d * a) * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (P.d * s) := by
+    intro a
+    rw [← intervalIntegral.integral_const_mul]
+    congr 1; ext s
+    rw [show -P.d * (a - s) = -P.d * a + P.d * s by ring, Real.exp_add]; ring
+  have hcont : Continuous fun s : ℝ => P.c * Real.exp (-P.c * s) * Real.exp (P.d * s) := by fun_prop
+  have hp (a : ℝ) : HasDerivAt (fun a => ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s)))
+      (P.c * Real.exp (-P.c * a) - P.d * ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s))) a := by
+    simp_rw [key]
+    have hI := intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable 0 a)
+      (hcont.stronglyMeasurableAtFilter _ _) hcont.continuousAt
+    refine ((e (-P.d) a).mul hI).congr_deriv ?_
+    have : Real.exp (-P.d * a) * Real.exp (P.d * a) = 1 := by rw [← Real.exp_add]; simp
+    linear_combination (P.c * Real.exp (-P.c * a)) * this
+  have hpc : Continuous fun a => ∫ s in (0 : ℝ)..a, P.c * Real.exp (-P.c * s) * Real.exp (-P.d * (a - s)) :=
+    continuous_iff_continuousAt.2 fun a => (hp a).continuousAt
+  have hz (a : ℝ) : HasDerivAt (fun a => Real.exp (-P.c * a)) (-(P.c * Real.exp (-P.c * a))) a :=
+    (e (-P.c) a).congr_deriv (by ring)
+  refine ⟨hpc.continuousOn, by fun_prop, measurable_const, fun T => ⟨0, by simp⟩, fun t _ => ?_, fun t _ => ?_, by simp⟩
+  · simp only [mul_zero, zero_mul, sub_zero, zero_add]
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun a _ => hp a)
+      (Continuous.intervalIntegrable (by fun_prop) 0 t)]
+    simp
+  · simp only [mul_zero, zero_sub]
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun a _ => hz a)
+      (Continuous.intervalIntegrable (by fun_prop) 0 t)]
+    simp
+
+#print axioms endemicLevel
+#print axioms waningAlone
+#print axioms negative_solution
+#print axioms exampleTheorem
