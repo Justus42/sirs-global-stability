@@ -9,3 +9,4 @@ python3 reach.py > results/reach.txt
 python3 slow_limit.py > results/slow_limit.txt
 python3 mixsearch.py 2500 100 > results/mixsearch.txt
 python3 focus.py 1500 > results/focus.txt
+python3 extend_check.py > results/extend_check.txt

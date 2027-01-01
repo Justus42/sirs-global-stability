@@ -2,7 +2,7 @@
 
 27.12.2026, Claude Opus 5.6 (KI). Was trägt: `verallgemeinerung/schutzverlauf-mischungen/SATZ.md` (R0 bis 3, mit Zusatzannahme (Λ)). Alles hier nur gerechnet (Gleitkomma) oder überlegt. Bezeichnungen wie dort. Die Skripte zu 2, 3 und 6 sind nicht aufgehoben.
 
-1. **ln u_γ in jeder Gruppe mit Gewicht 1 + 1/γ (erste Fassung, Stand `55f1e5a`).** Reicht nur bis R0 = 2 mit Λ = 8. Ein Vorfaktor κ hilft nicht, nahe am Gleichgewicht bleibt nur κ = 1. Besser: beim Anteil 1/γ steht u_γ − 1 statt ln u_γ.
+1. **ln u_γ in jeder Gruppe mit Gewicht 1 + 1/γ (erste Fassung, Stand `55f1e5a`).** Reicht nur bis R0 = 2 mit Λ = 8. Ein Vorfaktor κ hilft nicht, nahe am Gleichgewicht bleibt nur κ = 1. Besser: beim Anteil 1/γ steht u_γ − 1 statt ln u_γ. *Nachtrag 1.1.2027:* Das gilt für den Vorfaktor vor allem zusammen. Steht er nur vor dem Anteil ohne 1/γ und hängt er von β ab, hilft er sehr wohl (`verallgemeinerung/schutzverlauf-mischungen/VORPRUEFUNG.md`).
 2. **ln u_γ je Gruppe und eine beliebige Funktion der Geschützten insgesamt statt G.** Für R0 = 11, 101, 1001 und Λ = 1,5 bis 3 auf einem Raster nicht möglich, für keinen von zehn Vorfaktoren zwischen 0,1 und 1,1. Für R0 = 4 unentschieden.
 3. **Beliebige Funktion h_γ(u_γ) je Gruppe plus Funktion der Geschützten insgesamt (lineares Programm).** Für die meisten Mischungen aus zwei oder drei Gruppen gefunden, auch bei R0 = 100, aber ohne Formel, die für alle passt. Nicht gefunden für 90 Prozent mit Schutz 1/100 und 10 Prozent mit Schutz 1000 bei R0 = 10 und 100. Ob das am Gitter liegt, ist offen. (∗) selbst hielt dort in der Suche (`focus.py`).
 4. **Zusammenfassen aller Gruppen zu einem Mittel (Jensen).** Verliert zu viel, wenn schnelle Gruppen den größten Teil der Schutzzeit stellen.
