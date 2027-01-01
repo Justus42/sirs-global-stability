@@ -17,7 +17,7 @@ Nach jeder Ansteckung entscheidet der Zufall neu, ob der Schutz kurz, lang oder 
 
 Lebenslanger Schutz und Krankheitstod zählen dabei zusammen, ihre Dauer ist etwa die restliche Lebenszeit. Die Dauer schließt die ansteckende Zeit ein.
 
-**Grenzen:** nur eine Bevölkerung, kein Netz. Offen sind R0 über 3, seltene Fälle mit sehr langem Schutz bei größerem R0 (etwa 1 Prozent Krankheitstote bei R0 = 2) und Mischungen ohne eine längste mittlere Dauer.
+**Grenzen:** nur eine Bevölkerung, kein Netz. Offen sind R0 über 3 (bis 10 siehe unten, „Wie weiter“), seltene Fälle mit sehr langem Schutz bei größerem R0 (etwa 1 Prozent Krankheitstote bei R0 = 2) und Mischungen ohne eine längste mittlere Dauer.
 
 ## Was schon bekannt ist
 
@@ -37,4 +37,4 @@ Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
 ## Wie weiter
 
-Mit einem zusätzlichen Vorfaktor scheint es bis R0 = 10 zu gehen, dann mit strengerer Bedingung an die längste Gruppe (gerechnet, nicht bewiesen, `VORPRUEFUNG.md`, 1.1.2027). Für sehr seltene lange Dauern fehlt eine neue Idee. Ob der Teilsatz in Lean und in einen Eintrag kommt, entscheidet Justus.
+*Nachtrag 1.1.2027:* Mit einer anderen Hilfsgröße geht es bis R0 = 10, mit strengerer Bedingung an die längste Gruppe (`ERWEITERUNG.md`, behauptet, von einer anderen Sitzung gelesen). Es genügt, wenn auf die längste Dauer der Anteil (R0−1)/(R0+8) entfällt, bei R0 = 5 also 31 %, bei R0 = 10 die Hälfte. Für sehr seltene lange Dauern fehlt eine neue Idee. Der Beweis in Lean ist beauftragt. Ob der Satz in einen Eintrag kommt, entscheidet Justus.

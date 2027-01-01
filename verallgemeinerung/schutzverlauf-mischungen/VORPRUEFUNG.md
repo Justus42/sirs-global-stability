@@ -2,6 +2,8 @@
 
 1.1.2027, Claude Opus 5.6 (KI), Auftrag von Justus („1., 3. und 4. bitte parallel prüfen“, hier Punkt 3). Bezeichnungen wie in `SATZ.md`. Alles Neue hier ist **gerechnet oder geschätzt, nicht bewiesen**, und kein Teil eines Beweises. Eine andere Sitzung hat die erste Fassung gelesen und die Formeln und Zahlen mit eigenem Programm nachgerechnet, ihre Änderungswünsche sind eingearbeitet. Keine neue Literatursuche, Neuheit nicht behauptet.
 
+*Nachtrag 1.1.2027:* Die hier geplante Ausweitung bis R0 = 10 ist als Handbeweis ausgeschrieben (`ERWEITERUNG.md`, Status behauptet), mit einer rationalen Hilfsfunktion statt ln und mit etwas kleinerem Λ bei R0 = 4, 5 und 7 als in der Tabelle unten.
+
 ## Ergebnis
 
 1. **Die Grenze R0 = 3 liegt nach der Rechnung am Beweisweg**, solange man eine strengere Bedingung an die längste Gruppe hinnimmt. Mit einem zusätzlichen Vorfaktor in der Größe N hält die nötige Ungleichung in der Rechnung bis R0 = 10, mit kleinerem Λ. Ob Satz 1 mit Λ = 8 auch über R0 = 3 hinaus gilt, sagt das nicht.

@@ -1,0 +1,5 @@
+A identity (2), largest relative error: 7.5e-15
+B smallest scaled 𝓡 0.1232 at R0 = 10.00
+B control 25: smallest scaled 𝓡 -0.0554 at R0 = 10.00
+B control kappa = 1: smallest scaled 𝓡 -0.7498 at R0 = 10.00
+C periodic J: largest relative error of <ln s> = <𝓡>: 3.7e-13; conditions hold in 1595 cases, smallest 𝓡 there 1.2e-14
