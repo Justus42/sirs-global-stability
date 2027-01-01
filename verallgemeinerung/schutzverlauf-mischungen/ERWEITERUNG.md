@@ -1,6 +1,6 @@
 # Erweiterung von Satz 1 auf R0 bis 10
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von keiner anderen Sitzung gelesen. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Gelesen von einer anderen Sitzung desselben KI-Modells, Stand `d44c9c8` (`../../pruefungen/pr-427.md`: trägt, danach nur Textänderungen), aber von keinem Mathematiker. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
 
 ## 1. Aussage
 
@@ -58,10 +58,10 @@ Wie in `SATZ.md` ist ⟨𝓡⟩ = ⟨ln(S/ρ)⟩, und Satz 5 folgt aus 𝓡 ≥ 
 
 ```
 c = β − q − h ≥ 0 ,     −1 < q ≤ X ≤ 9 (wegen 0 < S ≤ 1) ,     β, Y ≥ 0, β + Y ≤ 9 ,     h ≥ −Y ,
-Y·i ≤ 9u − h .                                                                                          (4)
+Y·i ≤ 9u − h ,     und: aus Y = 0 folgt h = 0 .                                                         (4)
 ```
 
-(4) ist (Λ'): 1/γ ≤ ΛT − 1 gibt G + θ = ∫u_γ/γ dπ ≤ (ΛT−1)u, mal β also h + Y ≤ (ΛX−β)u = (Y+9)u. Und h ≥ −Y ist G + θ ≥ 0.
+(4) ist (Λ'): 1/γ ≤ ΛT − 1 gibt G + θ = ∫u_γ/γ dπ ≤ (ΛT−1)u, mal β also h + Y ≤ (ΛX−β)u = (Y+9)u. Und h ≥ −Y ist G + θ ≥ 0. Y = 0 heißt θ = 0, dann ist auch G = 0. Die letzte Bedingung wird in Fall 2 und 3 gebraucht, wo aus h ≠ 0 auf Y > 0 geschlossen wird.
 
 > **Lemma 7.** *𝓕 > 0 für s ≠ 1. Für s = 1 ist 𝓕 ≥ 0, und 𝓕 = 0 nur für u = 1.*
 
@@ -110,7 +110,7 @@ Das ist > 0 für alle i, wenn M² < 4a1(κ1β + 9a²). Darin stehen nur noch q u
 - q ≤ 2: ln(1+q) ≥ 3q(2+q)/(6+6q+q²) (`SATZ.md`, Beweis von Lemma 6),
 - q ≥ 2: ln(1+q) = ln 3 + ln(1+z) ≥ 1,098 + 3z(2+z)/(6+6z+z²) mit z = (q−2)/3.
 
-Nach Malnehmen mit den positiven Nennern und Teilen durch eine Potenz von q bleibt je eine Polynomungleichung in q und β/q auf [0,2]×[0,5/7] und [2,9]×[0,5/7]. In beiden sind alle Bernstein-Koeffizienten ≥ 0, und auf keiner Kante sind alle null. Der Wert 0 kommt auch in keiner Ecke vor (`extended_check.py`). ∎
+Nach Malnehmen mit den positiven Nennern und Teilen durch eine Potenz von q bleibt je eine Polynomungleichung in q und β/q auf [0,2]×[0,5/7] und [2,9]×[0,5/7]. In beiden sind alle Bernstein-Koeffizienten ≥ 0, und auf keiner Kante sind alle null. Der Wert 0 kommt nur in der Ecke q = β/q = 0 des ersten Kastens vor, und q > 0 schließt sie aus (`extended_check.py`). ∎
 
 ### Fall 3: u < 1 und s < 1
 
