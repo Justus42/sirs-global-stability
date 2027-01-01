@@ -1,0 +1,478 @@
+module
+
+public import SIRS.PartialProtectionNetwork.Controls
+
+/-!
+Independent check of `SIRS/PartialProtectionNetwork/`. The model is written down again without any definition of `SIRS/`:
+with the susceptible as an unknown of their own, infections counted by the age of the infection, the infectivity `q` of
+somebody who is still fully protected, multiplied by the probability `exp (-(c * a))` of still being so, irreducibility as
+chains of infections, and `R0 > 1` as an eigenvalue outside the unit circle. Then the statements are derived from the
+theorems of the repository. `ordinary` is the network with constant rates, stated with derivatives.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory
+
+namespace PrueferZwei
+
+variable {n : ℕ}
+
+/-- Admissible data. `q i j a`: infectivity towards city `i` of someone from city `j`, `a` after the infection, who is
+still fully protected. Everybody else infects nobody. -/
+structure Data (c d σ : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) : Prop where
+  c_pos : ∀ i, 0 < c i
+  d_pos : ∀ i, 0 < d i
+  σ_pos : ∀ i, 0 < σ i
+  σ_lt : ∀ i, σ i < 1
+  meas : ∀ i j, Measurable (q i j)
+  nonneg : ∀ i j a, 0 ≤ a → 0 ≤ q i j a
+  bound : ∃ C, ∀ i j a, 0 ≤ a → q i j a ≤ C
+
+/-- Mean number of infections. -/
+noncomputable def K (c : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) (i j : Fin n) : ℝ :=
+  ∫ a in Ioi 0, q i j a * Real.exp (-(c j * a))
+
+/-- From every city the infection can reach every city, over finitely many steps. -/
+def Connected (c : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) : Prop :=
+  ∀ i j, Relation.TransGen (fun a b => 0 < K c q b a) i j
+
+/-- The matrix `K` has an eigenvalue `w` with `|w| > 1`. -/
+def Supercritical (c : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) : Prop :=
+  ∃ (w : ℂ) (v : Fin n → ℂ), v ≠ 0 ∧ 1 < ‖w‖ ∧ ∀ i, ∑ j, (K c q i j : ℂ) * v j = w * v i
+
+/-- Admissible starts. -/
+structure Begin (x₀ p₀ z₀ : Fin n → ℝ) (F₀ : Fin n → ℝ → ℝ) : Prop where
+  nonneg : ∀ i, 0 ≤ x₀ i ∧ 0 ≤ p₀ i ∧ 0 ≤ z₀ i
+  sum : ∀ i, x₀ i + p₀ i + z₀ i = 1
+  meas : ∀ i, Measurable (F₀ i)
+  F_nonneg : ∀ i t, 0 ≤ t → 0 ≤ F₀ i t
+  F_bound : ∃ C, ∀ i t, 0 ≤ t → F₀ i t ≤ C
+  F_int : ∀ i, IntegrableOn (F₀ i) (Ioi 0)
+  F_lim : ∀ i, Tendsto (F₀ i) atTop (𝓝 0)
+
+/-- A course: `x` susceptible, `z` fully, `p` partially protected. -/
+structure Course (c d σ : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) (x₀ p₀ z₀ : Fin n → ℝ) (F₀ : Fin n → ℝ → ℝ)
+    (x p z F : Fin n → ℝ → ℝ) : Prop where
+  cont : ∀ i, ContinuousOn (x i) (Ici 0) ∧ ContinuousOn (p i) (Ici 0) ∧ ContinuousOn (z i) (Ici 0)
+  meas : ∀ i, Measurable (F i)
+  bdd : ∀ i T, ∃ B, ∀ t, 0 ≤ t → t ≤ T → |F i t| ≤ B
+  x_eq : ∀ i t, 0 ≤ t → x i t = x₀ i + ∫ s in 0..t, (d i * p i s - x i s * F i s)
+  z_eq : ∀ i t, 0 ≤ t → z i t = z₀ i + ∫ s in 0..t, (x i s * F i s + σ i * (p i s * F i s) - c i * z i s)
+  p_eq : ∀ i t, 0 ≤ t → p i t = p₀ i + ∫ s in 0..t, (c i * z i s - d i * p i s - σ i * (p i s * F i s))
+  /-- those infected `a` ago who are still fully protected -/
+  F_eq : ∀ i t, 0 ≤ t → F i t = F₀ i t +
+    ∑ j, ∫ a in 0..t, q i j a * Real.exp (-(c j * a)) * ((x j (t - a) + σ j * p j (t - a)) * F j (t - a))
+
+/-- Equilibria with infection. -/
+structure Rest (c d σ : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) (x p z F : Fin n → ℝ) : Prop where
+  nonneg : ∀ i, 0 ≤ x i ∧ 0 ≤ p i ∧ 0 ≤ z i
+  sum : ∀ i, x i + p i + z i = 1
+  x_eq : ∀ i, d i * p i = x i * F i
+  z_eq : ∀ i, x i * F i + σ i * (p i * F i) = c i * z i
+  p_eq : ∀ i, c i * z i = d i * p i + σ i * (p i * F i)
+  F_eq : ∀ i, F i = ∑ j, K c q i j * ((x j + σ j * p j) * F j)
+  infected : ∃ i, 0 < z i
+
+section translate
+
+/-- The infectivity of the repository. -/
+noncomputable abbrev lam (c : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) (i j : Fin n) (a : ℝ) : ℝ :=
+  q i j a * Real.exp (-(c j * a))
+
+noncomputable abbrev net (c d σ : Fin n → ℝ) (q : Fin n → Fin n → ℝ → ℝ) : SIRS.PartialProtectionNetwork.Net (Fin n) :=
+  ⟨c, d, σ, lam c q⟩
+
+abbrev start (p₀ z₀ : Fin n → ℝ) (F₀ : Fin n → ℝ → ℝ) : SIRS.PartialProtectionNetwork.Start (Fin n) :=
+  fun i => ⟨p₀ i, z₀ i, F₀ i⟩
+
+variable {c d σ : Fin n → ℝ} {q : Fin n → Fin n → ℝ → ℝ} {x₀ p₀ z₀ : Fin n → ℝ} {F₀ : Fin n → ℝ → ℝ}
+
+theorem Data.valid (h : Data c d σ q) : (net c d σ q).Valid := fun i j =>
+  ⟨h.c_pos j, h.d_pos j, h.σ_pos j, h.σ_lt j, (h.meas i j).mul (by fun_prop),
+    fun a ha => mul_nonneg (h.nonneg i j a ha) (Real.exp_pos _).le, h.bound.imp fun C hC a ha => by
+      change q i j a * Real.exp (-(c j * a)) ≤ C * Real.exp (-c j * a)
+      rw [neg_mul]
+      exact mul_le_mul_of_nonneg_right (hC i j a ha) (Real.exp_pos _).le⟩
+
+/-- Conversely every admissible network of the repository is of this kind. -/
+theorem exists_data {N : SIRS.PartialProtectionNetwork.Net (Fin n)} (hN : N.Valid) :
+    ∃ q, Data N.c N.d N.σ q ∧ net N.c N.d N.σ q = N := by
+  refine ⟨fun i j a => N.lam i j a * Real.exp (N.c j * a), ⟨fun i => (hN i i).c_pos, fun i => (hN i i).d_pos,
+    fun i => (hN i i).σ_pos, fun i => (hN i i).σ_lt_one, fun i j => (hN i j).lam_measurable.mul (by fun_prop),
+    fun i j a ha => mul_nonneg ((hN i j).lam_nonneg a ha) (Real.exp_pos _).le, ?_⟩, ?_⟩
+  · choose C hC using fun i j => (hN i j).lam_le
+    refine ⟨∑ i, ∑ j, |C i j|, fun i j a ha => ?_⟩
+    have h1 : N.lam i j a ≤ C i j * Real.exp (-N.c j * a) := hC i j a ha
+    have h2 := mul_le_mul_of_nonneg_right h1 (Real.exp_pos (N.c j * a)).le
+    rw [mul_assoc, ← Real.exp_add, neg_mul, neg_add_cancel, Real.exp_zero, mul_one] at h2
+    exact h2.trans ((le_abs_self _).trans ((Finset.single_le_sum (f := fun j => |C i j|) (fun _ _ => abs_nonneg _)
+      (Finset.mem_univ j)).trans (Finset.single_le_sum (f := fun i => ∑ j, |C i j|)
+        (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (Finset.mem_univ i))))
+  · have e : lam N.c (fun i j a => N.lam i j a * Real.exp (N.c j * a)) = N.lam := by
+      funext i j a
+      unfold lam
+      rw [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
+    unfold net
+    rw [e]
+
+theorem K_eq (i j : Fin n) : (net c d σ q).nextGen i j = K c q i j := rfl
+
+theorem Data.irreducible (h : Data c d σ q) (hc : Connected c q) : (net c d σ q).nextGen.IsIrreducible := by
+  refine ⟨SIRS.PartialProtectionNetwork.nextGen_nonneg h.valid, ?_⟩
+  let _ := Matrix.toQuiver (net c d σ q).nextGen
+  have key : ∀ i j, Relation.TransGen (fun a b => 0 < K c q b a) i j → ∃ p : Quiver.Path j i, 0 < p.length := by
+    intro i j hij
+    induction hij with
+    | single h => exact ⟨Quiver.Path.nil.cons ⟨by rw [K_eq]; exact h⟩, by simp [Quiver.Path.length_cons]⟩
+    | @tail b e _ h ih =>
+      obtain ⟨p, hp⟩ := ih
+      refine ⟨(Quiver.Path.nil.cons (⟨by rw [K_eq]; exact h⟩ : e ⟶ b)).comp p, ?_⟩
+      rw [Quiver.Path.length_comp]; omega
+  exact fun i j => key j i (hc j i)
+
+theorem supercritical_iff : Supercritical c q ↔ 1 < (net c d σ q).R0 := by
+  have hs : ∀ w : ℂ, w ∈ spectrum ℂ ((net c d σ q).nextGen.map (algebraMap ℝ ℂ)) ↔
+      ∃ x : Fin n → ℂ, x ≠ 0 ∧ ∀ i, ∑ j, (K c q i j : ℂ) * x j = w * x i := by
+    intro w
+    rw [← Matrix.spectrum_mulVecLin, ← Module.End.hasEigenvalue_iff_mem_spectrum]
+    constructor
+    · intro h
+      obtain ⟨x, hx⟩ := h.exists_hasEigenvector
+      refine ⟨x, hx.2, fun i => ?_⟩
+      have := congrFun hx.apply_eq_smul i
+      simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, K_eq] using this
+    · rintro ⟨x, hx, h⟩
+      refine Module.End.hasEigenvalue_of_hasEigenvector (x := x) (Module.End.hasEigenvector_iff.2
+        ⟨Module.End.mem_eigenspace_iff.2 (funext fun i => ?_), hx⟩)
+      simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, K_eq] using h i
+  unfold Supercritical SIRS.PartialProtectionNetwork.Net.R0
+  rw [spectralRadius_eq_of_unital]
+  simp only [lt_iSup_iff]
+  constructor
+  · rintro ⟨w, x, hx, h1, h⟩
+    exact ⟨w, (hs w).2 ⟨x, hx, h⟩, by rw [← ofReal_norm]; exact ENNReal.one_lt_ofReal.2 h1⟩
+  · rintro ⟨w, hw, h1⟩
+    obtain ⟨x, hx, h⟩ := (hs w).1 hw
+    exact ⟨w, x, hx, by rw [← ofReal_norm] at h1; exact ENNReal.one_lt_ofReal.1 h1, h⟩
+
+theorem Begin.valid (h : Begin x₀ p₀ z₀ F₀) (i : Fin n) : (start p₀ z₀ F₀ i).Valid :=
+  ⟨(h.nonneg i).2.1, (h.nonneg i).2.2, by have := h.sum i; have := (h.nonneg i).1; change p₀ i + z₀ i ≤ 1; linarith,
+    h.meas i, h.F_nonneg i, h.F_bound.imp fun _ hC => hC i, h.F_int i, h.F_lim i⟩
+
+theorem force_eq {t : ℝ} {i j : Fin n} {x p z F : Fin n → ℝ → ℝ} (ht : 0 ≤ t)
+    (hx : ∀ s, 0 ≤ s → x j s = 1 - p j s - z j s) :
+    ∫ a in 0..t, q i j a * Real.exp (-(c j * a)) * ((x j (t - a) + σ j * p j (t - a)) * F j (t - a)) =
+      ∫ s in 0..t, lam c q i j (t - s) * ((1 - p j s - z j s + σ j * p j s) * F j s) := by
+  have h1 := intervalIntegral.integral_comp_sub_left (a := 0) (b := t)
+    (fun s => lam c q i j (t - s) * ((1 - p j s - z j s + σ j * p j s) * F j s)) t
+  rw [sub_self, sub_zero] at h1
+  rw [← h1]
+  refine intervalIntegral.integral_congr fun a ha => ?_
+  rw [uIcc_of_le ht] at ha
+  rw [hx _ (by linarith [ha.2]), sub_sub_cancel]
+
+theorem int_of {S F : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (hS : ContinuousOn S (Ici 0)) (hF : Measurable F)
+    (hb : ∃ B, ∀ s, 0 ≤ s → s ≤ t → |F s| ≤ B) : IntervalIntegrable (fun s => S s * F s) volume 0 t := by
+  obtain ⟨B, hB⟩ := hb
+  refine IntervalIntegrable.continuousOn_mul ?_ (hS.mono (by rw [uIcc_of_le ht]; exact Icc_subset_Ici_self))
+  rw [intervalIntegrable_iff_integrableOn_Icc_of_le ht]
+  exact Measure.integrableOn_of_bounded (M := B) (by simp) hF.aestronglyMeasurable
+    ((ae_restrict_iff' measurableSet_Icc).2 (ae_of_all _ fun s hs => hB s hs.1 hs.2))
+
+theorem course_iff (h : Begin x₀ p₀ z₀ F₀) {x p z F : Fin n → ℝ → ℝ} :
+    Course c d σ q x₀ p₀ z₀ F₀ x p z F ↔
+      SIRS.PartialProtectionNetwork.IsCourse (net c d σ q) (start p₀ z₀ F₀) p z F ∧
+        ∀ i t, 0 ≤ t → x i t = 1 - p i t - z i t := by
+  have ii : ∀ {f : ℝ → ℝ} {t : ℝ}, 0 ≤ t → ContinuousOn f (Ici 0) → IntervalIntegrable f volume 0 t := fun ht hf =>
+    (hf.mono (by rw [uIcc_of_le ht]; exact Icc_subset_Ici_self)).intervalIntegrable
+  constructor
+  · intro H
+    have hx : ∀ i t, 0 ≤ t → x i t = 1 - p i t - z i t := fun i t ht => by
+      have ip := ii ht (H.cont i).2.1
+      have iz := ii ht (H.cont i).2.2
+      have iF := int_of ht (H.cont i).1 (H.meas i) (H.bdd i t)
+      have iG := int_of ht (H.cont i).2.1 (H.meas i) (H.bdd i t)
+      have e : (∫ s in 0..t, (d i * p i s - x i s * F i s)) +
+          (∫ s in 0..t, (x i s * F i s + σ i * (p i s * F i s) - c i * z i s)) +
+          (∫ s in 0..t, (c i * z i s - d i * p i s - σ i * (p i s * F i s))) = 0 := by
+        have i1 := (ip.const_mul (d i)).sub iF
+        have i2 := (iF.add (iG.const_mul (σ i))).sub (iz.const_mul (c i))
+        have i3 := ((iz.const_mul (c i)).sub (ip.const_mul (d i))).sub (iG.const_mul (σ i))
+        rw [← intervalIntegral.integral_add i1 i2, ← intervalIntegral.integral_add (i1.add i2) i3]
+        rw [intervalIntegral.integral_congr (g := fun _ => 0) fun s _ => by ring]
+        simp
+      have h1 := H.x_eq i t ht
+      have h2 := H.z_eq i t ht
+      have h3 := H.p_eq i t ht
+      have h4 := h.sum i
+      linarith
+    refine ⟨⟨fun i => (H.cont i).2.1, fun i => (H.cont i).2.2, H.meas, fun i T => (H.bdd i T).imp fun B hB t ht =>
+      hB t ht.1 ht.2, fun i t ht => ?_, fun i t ht => ?_, fun i t ht => ?_⟩, hx⟩
+    · rw [H.p_eq i t ht]
+      congr 1
+      exact intervalIntegral.integral_congr fun s _ => by simp only []; ring
+    · rw [H.z_eq i t ht]
+      congr 1
+      refine intervalIntegral.integral_congr fun s hs => ?_
+      rw [uIcc_of_le ht] at hs
+      unfold SIRS.PartialProtectionNetwork.Net.susceptibility
+      simp only []
+      rw [hx i s hs.1]; ring
+    · rw [H.F_eq i t ht]
+      congr 1
+      exact Finset.sum_congr rfl fun j _ => force_eq ht (hx j)
+  · rintro ⟨H, hx⟩
+    have hxc : ∀ i, ContinuousOn (x i) (Ici 0) := fun i =>
+      ((continuousOn_const.sub (H.p_continuous i)).sub (H.z_continuous i)).congr fun t ht => hx i t ht
+    have hb : ∀ i T, ∃ B, ∀ t, 0 ≤ t → t ≤ T → |F i t| ≤ B := fun i T =>
+      (H.F_bounded i T).imp fun B hB t h0 hT => hB t ⟨h0, hT⟩
+    have hz : ∀ i t, 0 ≤ t → z i t = z₀ i + ∫ s in 0..t, (x i s * F i s + σ i * (p i s * F i s) - c i * z i s) :=
+      fun i t ht => by
+        rw [H.z_eq i t ht]
+        congr 1
+        refine intervalIntegral.integral_congr fun s hs => ?_
+        rw [uIcc_of_le ht] at hs
+        unfold SIRS.PartialProtectionNetwork.Net.susceptibility
+        simp only []
+        rw [hx i s hs.1]; ring
+    have hp : ∀ i t, 0 ≤ t → p i t = p₀ i + ∫ s in 0..t, (c i * z i s - d i * p i s - σ i * (p i s * F i s)) :=
+      fun i t ht => by
+        rw [H.p_eq i t ht]
+        congr 1
+        exact intervalIntegral.integral_congr fun s _ => by simp only []; ring
+    refine ⟨fun i => ⟨hxc i, H.p_continuous i, H.z_continuous i⟩, H.F_measurable, hb, fun i t ht => ?_, hz, hp,
+      fun i t ht => ?_⟩
+    · have ip := ii ht (H.p_continuous i)
+      have iz := ii ht (H.z_continuous i)
+      have iF := int_of ht (hxc i) (H.F_measurable i) (hb i t)
+      have iG := int_of ht (H.p_continuous i) (H.F_measurable i) (hb i t)
+      have i2 := (iF.add (iG.const_mul (σ i))).sub (iz.const_mul (c i))
+      have i3 := ((iz.const_mul (c i)).sub (ip.const_mul (d i))).sub (iG.const_mul (σ i))
+      have e : ∫ s in 0..t, (d i * p i s - x i s * F i s) =
+          -((∫ s in 0..t, (x i s * F i s + σ i * (p i s * F i s) - c i * z i s)) +
+            ∫ s in 0..t, (c i * z i s - d i * p i s - σ i * (p i s * F i s))) := by
+        rw [← intervalIntegral.integral_add i2 i3, ← intervalIntegral.integral_neg]
+        exact intervalIntegral.integral_congr fun s _ => by ring
+      have := h.sum i
+      rw [hx i t ht, e]
+      linarith [hz i t ht, hp i t ht]
+    · rw [H.F_eq i t ht]
+      congr 1
+      exact Finset.sum_congr rfl fun j _ => (force_eq ht (hx j)).symm
+
+theorem rest_iff (h : Data c d σ q) {x p z F : Fin n → ℝ} : Rest c d σ q x p z F ↔
+    SIRS.PartialProtectionNetwork.IsEndemic (net c d σ q) p z F ∧ ∀ i, x i = 1 - p i - z i := by
+  constructor
+  · intro H
+    have hx : ∀ i, x i = 1 - p i - z i := fun i => by linarith [H.sum i]
+    refine ⟨⟨fun i => (H.nonneg i).2.1, fun i => (H.nonneg i).2.2, fun i => by linarith [H.sum i, (H.nonneg i).1],
+      fun i => ?_, fun i => ?_, fun i => ?_, fun h0 => ?_⟩, hx⟩
+    · change c i * z i = d i * p i + σ i * F i * p i
+      rw [H.p_eq i]; ring
+    · change (1 - p i - z i + σ i * p i) * F i = c i * z i
+      rw [← hx i, ← H.z_eq i]; ring
+    · rw [H.F_eq i]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hx j]; rfl
+    · obtain ⟨i, hi⟩ := H.infected
+      have h1 := H.z_eq i
+      rw [h0] at h1
+      have h2 := mul_pos (h.c_pos i) hi
+      simp only [Pi.zero_apply, mul_zero, add_zero] at h1
+      linarith
+  · rintro ⟨H, hx⟩
+    have hz : ∀ i, x i * F i + σ i * (p i * F i) = c i * z i := fun i => by
+      have : (1 - p i - z i + σ i * p i) * F i = c i * z i := H.z_eq i
+      rw [hx i, ← this]; ring
+    have hp : ∀ i, c i * z i = d i * p i + σ i * (p i * F i) := fun i => by
+      have : c i * z i = d i * p i + σ i * F i * p i := H.p_eq i
+      rw [this]; ring
+    refine ⟨fun i => ⟨by linarith [hx i, H.sum_le_one i], H.p_nonneg i, H.z_nonneg i⟩, fun i => by rw [hx i]; ring,
+      fun i => by linarith [hz i, hp i], hz, hp, fun i => ?_, ?_⟩
+    · rw [H.F_eq i]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hx j]; rfl
+    · by_contra! h0
+      refine H.F_ne_zero (funext fun i => ?_)
+      rw [H.F_eq i]
+      refine Finset.sum_eq_zero fun j _ => ?_
+      rw [H.z_eq j, le_antisymm (h0 j) (H.z_nonneg j), mul_zero, mul_zero]
+
+end translate
+
+variable {c d σ : Fin n → ℝ} {q : Fin n → Fin n → ℝ → ℝ} {x₀ p₀ z₀ : Fin n → ℝ} {F₀ : Fin n → ℝ → ℝ}
+
+/-- Every admissible start has exactly one course, and nothing becomes negative. -/
+theorem one_course (h : Data c d σ q) (hA : Begin x₀ p₀ z₀ F₀) :
+    ∃ x p z F : Fin n → ℝ → ℝ, Course c d σ q x₀ p₀ z₀ F₀ x p z F ∧
+      (∀ i t, 0 ≤ t → 0 ≤ x i t ∧ 0 ≤ p i t ∧ 0 ≤ z i t ∧ 0 ≤ F i t ∧ x i t + p i t + z i t = 1) ∧
+      ∀ x' p' z' F', Course c d σ q x₀ p₀ z₀ F₀ x' p' z' F' →
+        ∀ i t, 0 ≤ t → x' i t = x i t ∧ p' i t = p i t ∧ z' i t = z i t ∧ F' i t = F i t := by
+  obtain ⟨p, z, F, h1, h2, h3⟩ := SIRS.PartialProtectionNetwork.exactlyOneCourse n _ h.valid _ hA.valid
+  refine ⟨fun i t => 1 - p i t - z i t, p, z, F, (course_iff hA).2 ⟨h1, fun _ _ _ => rfl⟩, fun i t ht => ?_,
+    fun x' p' z' F' h' i t ht => ?_⟩
+  · obtain ⟨a, b, e, f⟩ := h2 i t ht
+    exact ⟨e, a, b, f, by ring⟩
+  · obtain ⟨h4, h5⟩ := (course_iff hA).1 h'
+    obtain ⟨a, b, e⟩ := h3 _ _ _ h4 i
+    exact ⟨by rw [h5 i t ht, a ht, b ht], a ht, b ht, e ht⟩
+
+/-- The main result in one piece: one equilibrium with infection, and everything tends to it. -/
+theorem settles (h : Data c d σ q) (hc : Connected c q) (hs : Supercritical c q) :
+    ∃ x p z F : Fin n → ℝ, Rest c d σ q x p z F ∧ (∀ i, 0 < x i ∧ 0 < p i ∧ 0 < z i ∧ 0 < F i) ∧
+      (∀ x' p' z' F', Rest c d σ q x' p' z' F' → x' = x ∧ p' = p ∧ z' = z ∧ F' = F) ∧
+      ∀ (x₀ p₀ z₀ : Fin n → ℝ) (F₀ : Fin n → ℝ → ℝ), Begin x₀ p₀ z₀ F₀ → (∃ i, 0 < ∫ t in Ioi 0, F₀ i t) →
+        ∀ x' p' z' F', Course c d σ q x₀ p₀ z₀ F₀ x' p' z' F' → ∀ i,
+          Tendsto (x' i) atTop (𝓝 (x i)) ∧ Tendsto (p' i) atTop (𝓝 (p i)) ∧
+          Tendsto (z' i) atTop (𝓝 (z i)) ∧ Tendsto (F' i) atTop (𝓝 (F i)) := by
+  have hI := h.irreducible hc
+  have hR := (supercritical_iff (c := c) (d := d) (σ := σ)).1 hs
+  obtain ⟨p, z, F, h1, h2, h3⟩ := SIRS.PartialProtectionNetwork.endemicLevel n _ h.valid hI hR
+  refine ⟨fun i => 1 - p i - z i, p, z, F, (rest_iff h).2 ⟨h1, fun _ => rfl⟩,
+    fun i => ⟨(h2 i).2.2.1, (h2 i).1, (h2 i).2.1, (h2 i).2.2.2⟩, fun x' p' z' F' h' => ?_,
+    fun x₀ p₀ z₀ F₀ hA hinf x' p' z' F' h' i => ?_⟩
+  · obtain ⟨h4, h5⟩ := (rest_iff h).1 h'
+    obtain ⟨rfl, rfl, rfl⟩ := h3 _ _ _ h4
+    exact ⟨funext h5, rfl, rfl, rfl⟩
+  · obtain ⟨h4, h5⟩ := (course_iff hA).1 h'
+    have hinf' : ∃ i, (start p₀ z₀ F₀ i).Infected := hinf.imp fun i hi h0 => by
+      rw [integral_congr_ae (g := fun _ => 0) h0] at hi
+      simp at hi
+    obtain ⟨a, b, e⟩ := SIRS.PartialProtectionNetwork.settling n _ h.valid hI hR p z F h1 _ hA.valid hinf' _ _ _ h4 i
+    refine ⟨((tendsto_const_nhds.sub a).sub b).congr' ?_, a, b, e⟩
+    filter_upwards [eventually_ge_atTop 0] with t ht using (h5 i t ht).symm
+
+/-! ## The network with constant rates -/
+
+section ordinary
+
+variable {β : Fin n → Fin n → ℝ}
+
+theorem const_K (hc : ∀ i, 0 < c i) (i j : Fin n) : K c (fun i j _ => β i j) i j = β i j / c j := by
+  unfold K
+  simp only [← neg_mul]
+  rw [integral_const_mul, integral_exp_mul_Ioi (by linarith [hc j])]
+  simp only [mul_zero, Real.exp_zero]
+  have := (hc j).ne'
+  field_simp
+
+/-- Infectious exactly while fully protected, with constant rates: `z_i' = (x_i + σ_i p_i) Σ_j β_ij z_j - c_i z_i`,
+`p_i' = c_i z_i - d_i p_i - σ_i p_i Σ_j β_ij z_j`, `x_i = 1 - p_i - z_i`. If `β` connects all cities and `β_ij / c_j` has
+an eigenvalue outside the unit circle, all solutions with somebody infected tend to one and the same equilibrium. -/
+theorem ordinary (hc : ∀ i, 0 < c i) (hd : ∀ i, 0 < d i) (hσ : ∀ i, 0 < σ i ∧ σ i < 1) (hβ : ∀ i j, 0 ≤ β i j)
+    (hcon : ∀ i j, Relation.TransGen (fun a b => 0 < β b a) i j)
+    (hR : ∃ (w : ℂ) (v : Fin n → ℂ), v ≠ 0 ∧ 1 < ‖w‖ ∧ ∀ i, ∑ j, ((β i j / c j : ℝ) : ℂ) * v j = w * v i) :
+    ∃ p₁ z₁ : Fin n → ℝ, (∀ i, 0 < p₁ i ∧ 0 < z₁ i ∧ p₁ i + z₁ i < 1) ∧
+      ∀ p z : Fin n → ℝ → ℝ,
+        (∀ i t, 0 ≤ t → HasDerivWithinAt (z i)
+          ((1 - p i t - z i t + σ i * p i t) * ∑ j, β i j * z j t - c i * z i t) (Ici 0) t) →
+        (∀ i t, 0 ≤ t → HasDerivWithinAt (p i)
+          (c i * z i t - d i * p i t - σ i * (p i t * ∑ j, β i j * z j t)) (Ici 0) t) →
+        (∀ i, 0 ≤ p i 0 ∧ 0 ≤ z i 0 ∧ p i 0 + z i 0 ≤ 1) → (∃ i, 0 < z i 0) →
+        ∀ i, Tendsto (p i) atTop (𝓝 (p₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) := by
+  have hK := const_K (β := β) hc
+  have hD : Data c d σ (fun i j _ => β i j) := ⟨hc, hd, fun i => (hσ i).1, fun i => (hσ i).2, fun _ _ => measurable_const,
+    fun i j _ _ => hβ i j, ⟨∑ i, ∑ j, β i j, fun i j _ _ => (Finset.single_le_sum (f := fun j => β i j)
+      (fun j _ => hβ i j) (Finset.mem_univ j)).trans (Finset.single_le_sum (f := fun i => ∑ j, β i j)
+        (fun i _ => Finset.sum_nonneg fun j _ => hβ i j) (Finset.mem_univ i))⟩⟩
+  have hcon' : Connected c (fun i j _ => β i j) := fun i j =>
+    Relation.TransGen.mono (r := fun a b => 0 < β b a) (p := fun a b => 0 < K c (fun i j _ => β i j) b a)
+      (fun a b h => (div_pos h (hc a)).trans_eq (hK b a).symm) i j (hcon i j)
+  have hR' : Supercritical c (fun i j _ => β i j) := by
+    obtain ⟨w, x, h1, h2, h3⟩ := hR
+    exact ⟨w, x, h1, h2, fun i => by simp only [hK]; exact h3 i⟩
+  obtain ⟨x₁, p₁, z₁, F₁, hE, hpos, -, H⟩ := settles hD hcon' hR'
+  refine ⟨p₁, z₁, fun i => ⟨(hpos i).2.1, (hpos i).2.2.1, by linarith [(hpos i).1, hE.sum i]⟩, ?_⟩
+  intro p z hz hp h0 hinf
+  have cp : ∀ i, ContinuousOn (p i) (Ici 0) := fun i t ht => (hp i t ht).continuousWithinAt
+  have cz : ∀ i, ContinuousOn (z i) (Ici 0) := fun i t ht => (hz i t ht).continuousWithinAt
+  -- the force of infection, continued to the left by a constant
+  set F : Fin n → ℝ → ℝ := fun i t => ∑ j, β i j * z j (max t 0) with hF
+  have cF : ∀ i, Continuous (F i) := fun i => continuous_finsetSum _ fun j _ => continuous_const.mul
+    ((cz j).comp_continuous (continuous_id.max continuous_const) fun t => le_max_right _ _)
+  have eF : ∀ i t, 0 ≤ t → F i t = ∑ j, β i j * z j t := fun i t ht => by simp only [hF, max_eq_left ht]
+  have cS : ∀ i, ContinuousOn (fun s => 1 - p i s - z i s + σ i * p i s) (Ici 0) := fun i =>
+    ((continuousOn_const.sub (cp i)).sub (cz i)).add (continuousOn_const.mul (cp i))
+  have cSF : ∀ i t, ContinuousOn (fun s => (1 - p i s - z i s + σ i * p i s) * F i s) (Icc 0 t) := fun i t =>
+    ((cS i).mul (cF i).continuousOn).mono Icc_subset_Ici_self
+  have ftc : ∀ {f f' : ℝ → ℝ} {t : ℝ}, 0 ≤ t → ContinuousOn f (Ici 0) → ContinuousOn f' (Icc 0 t) →
+      (∀ s, 0 ≤ s → HasDerivWithinAt f (f' s) (Ici 0) s) → f t = f 0 + ∫ s in 0..t, f' s := by
+    intro f f' t ht hf hf' hd
+    rw [intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le ht (hf.mono Icc_subset_Ici_self)
+      (fun s hs => (hd s hs.1.le).mono (Ioi_subset_Ici hs.1.le))
+      (by rw [← uIcc_of_le ht] at hf'; exact hf'.intervalIntegrable)]
+    ring
+  have hz' : ∀ i t, 0 ≤ t → HasDerivWithinAt (z i) ((1 - p i t - z i t + σ i * p i t) * F i t - c i * z i t) (Ici 0) t :=
+    fun i t ht => by rw [eF i t ht]; exact hz i t ht
+  have hp' : ∀ i t, 0 ≤ t → HasDerivWithinAt (p i) (c i * z i t - d i * p i t - σ i * F i t * p i t) (Ici 0) t :=
+    fun i t ht => by rw [eF i t ht]; exact (hp i t ht).congr_deriv (by ring)
+  -- those infected at the start, and those infected later
+  have split : ∀ j t, 0 ≤ t → z j t = z j 0 * Real.exp (-c j * t) +
+      ∫ s in 0..t, Real.exp (-c j * (t - s)) * ((1 - p j s - z j s + σ j * p j s) * F j s) := by
+    intro j t ht
+    have h1 := ftc (f := fun s => Real.exp (-c j * (t - s)) * z j s)
+      (f' := fun s => Real.exp (-c j * (t - s)) * ((1 - p j s - z j s + σ j * p j s) * F j s)) ht
+      ((by fun_prop : Continuous fun s => Real.exp (-c j * (t - s))).continuousOn.mul (cz j))
+      ((by fun_prop : Continuous fun s => Real.exp (-c j * (t - s))).continuousOn.mul (cSF j t)) fun s hs => by
+        have h2 : HasDerivAt (fun s => Real.exp (-c j * (t - s))) (Real.exp (-c j * (t - s)) * c j) s := by
+          refine ((((hasDerivAt_id s).const_sub t).const_mul (-c j)).exp).congr_deriv ?_
+          simp
+        refine (h2.hasDerivWithinAt.mul (hz' j s hs)).congr_deriv ?_
+        ring
+    simp only [sub_self, mul_zero, Real.exp_zero, one_mul, sub_zero] at h1
+    rw [h1]; ring
+  set F₀ : Fin n → ℝ → ℝ := fun i t => ∑ j, β i j * z j 0 * Real.exp (-c j * t) with hF₀
+  have ht0 : ∀ i j, 0 ≤ β i j * z j 0 := fun i j => mul_nonneg (hβ i j) (h0 j).2.1
+  have int1 : ∀ i j, IntegrableOn (fun t => β i j * z j 0 * Real.exp (-c j * t)) (Ioi 0) := fun i j =>
+    (integrableOn_exp_mul_Ioi (by linarith [hc j]) 0).const_mul _
+  have hB : Begin (fun i => 1 - p i 0 - z i 0) (fun i => p i 0) (fun i => z i 0) F₀ := by
+    refine ⟨fun i => ⟨by linarith [(h0 i).2.2], (h0 i).1, (h0 i).2.1⟩, fun i => by ring, fun i => by fun_prop,
+      fun i t _ => Finset.sum_nonneg fun j _ => mul_nonneg (ht0 i j) (Real.exp_pos _).le,
+      ⟨∑ i, ∑ j, β i j * z j 0, fun i t ht => ?_⟩, fun i => integrable_finsetSum _ fun j _ => int1 i j, fun i => ?_⟩
+    · refine le_trans (Finset.sum_le_sum fun j _ => mul_le_of_le_one_right (ht0 i j) (Real.exp_le_one_iff.2 ?_))
+        (Finset.single_le_sum (f := fun i => ∑ j, β i j * z j 0) (fun i _ => Finset.sum_nonneg fun j _ => ht0 i j)
+          (Finset.mem_univ i))
+      have := mul_nonneg (hc j).le ht
+      linarith
+    · have : Tendsto (F₀ i) atTop (𝓝 (∑ j : Fin n, β i j * z j 0 * 0)) := tendsto_finsetSum _ fun j _ =>
+        (Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by linarith [hc j]))).const_mul _
+      simpa using this
+  have hinf' : ∃ i, 0 < ∫ t in Ioi 0, F₀ i t := by
+    obtain ⟨j, hj⟩ := hinf
+    obtain ⟨i, hi⟩ : ∃ i, 0 < β i j := by
+      obtain h | ⟨h, -⟩ := (Relation.TransGen.head'_iff.1 (hcon j j)).imp fun b h => h.1
+      all_goals exact ⟨_, by assumption⟩
+    refine ⟨i, ?_⟩
+    rw [integral_finsetSum _ fun j _ => int1 i j]
+    have e : ∀ j, ∫ t in Ioi 0, β i j * z j 0 * Real.exp (-c j * t) = β i j * z j 0 / c j := fun j => by
+      have := (hc j).ne'
+      rw [integral_const_mul, integral_exp_mul_Ioi (by linarith [hc j])]
+      simp only [mul_zero, Real.exp_zero]
+      field_simp
+    simp only [e]
+    exact Finset.sum_pos' (fun j _ => div_nonneg (ht0 i j) (hc j).le) ⟨j, Finset.mem_univ j, div_pos (mul_pos hi hj) (hc j)⟩
+  have hC : Course c d σ (fun i j _ => β i j) (fun i => 1 - p i 0 - z i 0) (fun i => p i 0) (fun i => z i 0) F₀
+      (fun i t => 1 - p i t - z i t) p z F := by
+    refine (course_iff hB).2 ⟨⟨cp, cz, fun i => (cF i).measurable, fun i T => ?_, fun i t ht => ?_, fun i t ht => ?_,
+      fun i t ht => ?_⟩, fun _ _ _ => rfl⟩
+    · obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (cF i).continuousOn (s := Icc 0 T)
+      exact ⟨B, hB⟩
+    · have m1 : ∀ {f : ℝ → ℝ}, ContinuousOn f (Ici 0) → ContinuousOn f (Icc 0 t) := fun h => h.mono Icc_subset_Ici_self
+      exact ftc ht (cp i) ((((m1 (cz i)).const_mul _).sub ((m1 (cp i)).const_mul _)).sub
+        ((continuousOn_const.mul (cF i).continuousOn).mul (m1 (cp i)))) (hp' i)
+    · exact ftc ht (cz i) ((cSF i t).sub (((cz i).mono Icc_subset_Ici_self).const_mul _)) (hz' i)
+    · rw [eF i t ht]
+      change _ = F₀ i t + _
+      rw [hF₀, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [split j t ht, mul_add, mul_assoc, ← intervalIntegral.integral_const_mul]
+      congr 1
+      refine intervalIntegral.integral_congr fun s _ => ?_
+      change _ = β i j * Real.exp (-(c j * (t - s))) * ((1 - p j s - z j s + σ j * p j s) * F j s)
+      rw [neg_mul]; ring
+  exact fun i => ⟨(H _ _ _ _ hB hinf' _ _ _ _ hC i).2.1, (H _ _ _ _ hB hinf' _ _ _ _ hC i).2.2.1⟩
+
+end ordinary
+
+end PrueferZwei
