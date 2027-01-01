@@ -1,6 +1,6 @@
 # Gemischte Schutzdauern und Krankheitstote: Einpendeln für jedes R0 und jede Mischung
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von keinem Mathematiker gelesen. Eine andere Sitzung desselben KI-Modells hat die erste Fassung (sha256 `d6ec42d9…`) gelesen (`../../pruefungen/schutzverlauf-mischungen-alle.md`: trägt). Ihre drei Hinweise sind eingearbeitet: der Mittelwert in Satz 1, das Vertauschen in (2) und (3), der Netzfall in Folgerung 3. Der Text beweist Vermutung 8 aus [V] und ersetzt die Zusatzannahmen in [M] (R0 ≤ 3 mit (Λ)) und [E] (R0 ≤ 10 mit (Λ')). Neuheit wird nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, von keinem Mathematiker gelesen. Zwei andere Sitzungen desselben KI-Modells haben die erste Fassung (sha256 `d6ec42d9…`) unabhängig gelesen (`../../pruefungen/schutzverlauf-mischungen-alle.md` und `../../pruefungen/schutzverlauf-mischungen-alle-lesung-a.md`): Beide sagen, der Beweis trägt. Ihre Hinweise betreffen den Wortlaut und sind eingearbeitet. Ein Teil ist auch in Lean bewiesen (Abschnitt 7). Der Text beweist Vermutung 8 aus [V] und ersetzt die Zusatzannahmen in [M] (R0 ≤ 3 mit (Λ)) und [E] (R0 ≤ 10 mit (Λ')). Neuheit wird nicht behauptet.
 [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`, [V] = `../schutzverlauf-verstaerkung/SATZ.md`, [K] = `../schutzkurven-logkonvex/SATZ.md`, [M] = `../schutzverlauf-mischungen/SATZ.md`, [E] = `../schutzverlauf-mischungen/ERWEITERUNG.md`.
 
 ## 1. Aussage
@@ -14,9 +14,9 @@ Modell wie in [Q] 1: ζ ist die Zeit von der Ansteckung bis zur Rückkehr der Em
 > (∗)     ⟨J/S⟩ · e^{⟨ln S⟩} ≥ ⟨J⟩ ,     mit Gleichheit nur für konstantes S und J.
 > ```
 
-> **Satz 2 (Einpendeln).** *Die Schutzdauer sei aus der Klasse, im Netz in jeder Stadt mit eigener Rate der ansteckenden Zeit und eigener Verteilung π_i. Dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, **jedes** R0 > 1 und jedes Netz wie in [Q] jeder Start mit Infektion (wie in [Q] 4, „Start“) ins Gleichgewicht. Dasselbe gilt mit Sättigung J = S·g(F) wie in [V] Satz 7.*
+> **Satz 2 (Einpendeln).** *Die Schutzdauer sei aus der Klasse, im Netz in jeder Stadt mit eigener Rate der ansteckenden Zeit und eigener Verteilung π_i. Der Verlauf der Ansteckungskraft sei zulässig und von beschränkter Variation wie in [Q], im Netz sei die Matrix irreduzibel. Dann läuft für **jeden** solchen Verlauf und **jedes** R0 > 1 jeder Start mit Infektion (wie in [Q] 4, „Start“) ins Gleichgewicht. Dasselbe gilt mit Sättigung J = S·g(F) unter den Voraussetzungen 2 bis 6 aus [V] Abschnitt 3. An die Stelle der Voraussetzung 1 dort treten (∗) und Re P̂ ≥ 0 (Abschnitt 6).*
 
-> **Folgerung 3 (Geburten, Todesfälle, lebenslanger Schutz, Krankheitstote).** *Im Modell aus [M] Folgerung 3 (konstanter Zustrom, natürliche Sterberate μ > 0, Ansteckung nach Anzahl) gilt das Einpendeln für jedes R0 > 1, gleich wie klein der Anteil der Krankheitstoten oder der lebenslang Geschützten ist. Es gilt auch im Netz, wenn jede Stadt ihren eigenen konstanten Zustrom, ihre eigenen Raten und Anteile hat, niemand umzieht und im Übrigen die Voraussetzungen 1, 3, 4 und 5 aus [C] Abschnitt 6 gelten (die Sterberate aus 1 ist hier die natürliche).*
+> **Folgerung 3 (Geburten, Todesfälle, lebenslanger Schutz, Krankheitstote).** *Im Modell aus [M] Folgerung 3 (konstanter Zustrom, natürliche Sterberate μ > 0, Ansteckung nach Anzahl) gilt das Einpendeln für jedes R0 > 1, gleich wie klein der Anteil der Krankheitstoten oder der lebenslang Geschützten ist. Ohne natürliche Todesfälle (μ = 0) sind beide nicht erlaubt, weil T dann unendlich ist. Es gilt auch im Netz, wenn jede Stadt ihren eigenen konstanten Zustrom, ihre eigenen Raten und Anteile hat, niemand umzieht und im Übrigen die Voraussetzungen 1, 3, 4 und 5 aus [C] Abschnitt 6 gelten (die Sterberate aus 1 ist hier die natürliche).*
 
 Was nicht erfasst ist: Schutz, der in einer Gruppe nicht exponentiell endet (bei D gammaverteilt mit Form über 1 gibt es Dauerwellen, [V] Folgerung 4), Ansteckung nach Anteilen der Lebenden, ein Zustrom, der von der Zahl der Lebenden abhängt, und allmählich nachlassender Schutz.
 
@@ -123,11 +123,11 @@ Alle drei Teile sind ≥ 0, nach (4), (2) und (3). Also ⟨ln S⟩ ≥ ln ρ, da
 
 ## 7. Bemerkungen
 
-- **Das gewöhnliche SIRS** ist der Fall einer einzigen Rate. Dann sind (2) und (3) Gleichungen, und der Beweis ist kürzer als der in [C], der dafür auch Gammaverteilungen mit Form bis 2 erfasst. Beide Klassen enthalten einander nicht.
+- **Das gewöhnliche SIRS** ist der Fall einer einzigen Rate. Dann sind (2) und (3) Gleichungen, und der Beweis ist kürzer als der in [C], der dafür auch gammaverteilte ganze Schutzdauern ζ mit Form bis 2 erfasst (in Abschnitt 1 geht es dagegen um die Form von D, der Zeit nach der ansteckenden Phase). Beide Klassen enthalten einander nicht.
 - **Warum es jetzt ohne (Λ) geht.** [M] und [E] benutzen je Gruppe eine eigene Hilfsgröße aus u_γ. Hier sind es nur drei, und sie hängen vom Rückfluss r und von den Geschützten Z insgesamt ab: 1 − 1/r mit (2), 1/B mit (3) und 1/B mit (b). Der Faktor 1/B fängt den Fall auf, an dem [M] scheiterte (fast alle lange geschützt, S winzig).
 - **Was von Thieme und van den Driessche 1999 trägt.** Ihr Weg (Re P̂ ≥ 0 und Cauchy-Schwarz) gibt bei beliebigem Verlauf der Ansteckungskraft nur ⟨J/S⟩⟨S⟩ ≥ ⟨J⟩, und das ist schwächer als (∗) ([Q] 6). Er reicht nur bei konstanter Ansteckungskraft, wo ⟨S⟩ = 1/R0 von selbst gilt.
 - **Passt zum Gegenbeispiel** in [V] Abschnitt 4 (nie steigendes Risiko, aber keine Mischung): Dort gilt (3), aber (2) ist verletzt.
-- **Lean** (Schätzung, nicht begonnen): (4) ist eine kurze Rechnung ohne Computerhilfe. (2) braucht nur ln u_i je Typ. Für (3) gibt es in `lean/SIRS/GammaProtection/` den Weg über ein Zeitgitter für log-konvexe Schutzkurven (`../schutzverlauf-gamma-lean/BEWEIS.md`, Abschnitt 5).
+- **Lean:** Die Fassung für eine Bevölkerung und endlich viele Raten, mit Geburten, Todesfällen, lebenslangem Schutz und Krankheitstoten, steht in `../schutzverlauf-mischungen-alle-lean/BEWEIS.md`. Das Netz, unendlich viele Raten, die Sättigung und Satz 1 selbst sind nur hier bewiesen. Für endlich viele Raten geht (3) auch ohne das Lemma von Mao und Tian, über die Partialbruchzerlegung von 1/Q̂ (Hinweis aus der zweiten Gegenlese).
 
 ## 8. Rechnungen (`check.py`, Gleitkomma, `results/check.txt`, nur Hinweis)
 
