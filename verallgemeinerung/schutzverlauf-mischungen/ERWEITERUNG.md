@@ -1,6 +1,8 @@
 # Erweiterung von Satz 1 auf R0 bis 10
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis. Satz 4 samt Folgerung 3 steht auch in Lean (`../schutzverlauf-mischungen-lean/BEWEIS.md`, noch nicht von anderer Sitzung geprüft). Gelesen von einer anderen Sitzung desselben KI-Modells, Stand `d44c9c8` (`../../pruefungen/pr-427.md`: trägt, danach nur Textänderungen), aber von keinem Mathematiker. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
+*Nachtrag 1.1.2027:* Ohne Schranke für R0 und ohne (Λ') geht es mit anderen Hilfsgrößen und ohne Rechnerhilfe, `../schutzverlauf-mischungen-alle/SATZ.md`.
+
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis. Satz 4 samt Folgerung 3 ist auch in Lean bewiesen und **geprüft** (`../schutzverlauf-mischungen-lean/BEWEIS.md`). „Behauptet“ bleibt, was nur hier steht, also Satz 5 und die Bemerkungen. Gelesen von einer anderen Sitzung desselben KI-Modells, Stand `d44c9c8` (`../../pruefungen/pr-427.md`: trägt, danach nur Textänderungen), aber von keinem Mathematiker. Modell, Bezeichnungen und alles nicht neu Erklärte wie in `SATZ.md`. Neuheit nicht behauptet.
 
 ## 1. Aussage
 

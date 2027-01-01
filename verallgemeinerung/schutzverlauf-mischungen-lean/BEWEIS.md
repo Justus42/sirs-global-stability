@@ -1,10 +1,12 @@
 # Gemischter Schutz: Einpendeln bis R0 = 10, der Beweis in Lean
 
-1.1.2027, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/MixedProtection/`. Status **behauptet**, bis eine unbeteiligte Sitzung Beweis und Text geprüft hat und der volle GitHub-Lauf grün ist. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen und freigegeben (`../../pruefungen/schutzverlauf-mischungen-lean-aussage/BERICHT.md`, zweite Fassung), sie ist seitdem unverändert. Handbeweis: `../schutzverlauf-mischungen/ERWEITERUNG.md` (Satz 4) und `SATZ.md` (Modell). Neuheit wird nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/MixedProtection/`. Eine dritte, unbeteiligte Sitzung desselben KI-Modells hat Beweis und Text geprüft (`../../pruefungen/pr-435.md`, bestanden). Status **geprüft**: Der volle GitHub-Lauf zu PR 435 ist grün, gemergt als `26414fbbb19112f98136f90e4dcb82f5605c227a`. Kein Mathematiker hat ihn gelesen. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen und freigegeben (`../../pruefungen/schutzverlauf-mischungen-lean-aussage/BERICHT.md`, zweite Fassung), sie ist seitdem unverändert. Handbeweis: `../schutzverlauf-mischungen/ERWEITERUNG.md` (Satz 4) und `SATZ.md` (Modell). Neuheit wird nicht behauptet.
 
 ## 1. Was bewiesen ist
 
 Nach der Ansteckung folgt die ansteckende Phase, danach mit Wahrscheinlichkeit w_i ein Schutz vom Typ i, der mit Rate γ_i endet. Es gibt endlich viele Typen, dazu Geburten und natürliche Todesfälle mit Rate m ≥ 0. Lebenslanger Schutz und Tod an der Krankheit sind Typen mit γ_i = 0, dafür muss m > 0 sein. Wann im Verlauf jemand wie ansteckend ist, bleibt beliebig.
+
+τ_i = 1/(c + m) + 1/(γ_i + m) ist die mittlere Schutzdauer ab der Ansteckung für jemanden, der die ansteckende Phase übersteht und Typ i bekommt. c ist die Rate, mit der diese Phase endet, T die mittlere Schutzdauer über alle Ansteckungen.
 
 | Satz in `Main.lean`, `Protection.lean` | Inhalt |
 |---|---|
@@ -17,7 +19,7 @@ Nach der Ansteckung folgt die ansteckende Phase, danach mit Wahrscheinlichkeit w
 
 Alle hängen nur an `propext`, `Classical.choice` und `Quot.sound`.
 
-**Nicht enthalten:** Satz 1 aus `SATZ.md`, der bei kleinem R0 stellenweise längeren Schutz erlaubt, R0 > 10, sehr seltene Typen mit sehr langem Schutz, unendlich viele Typen, mehrere Städte, Ansteckung nach Anteilen der Lebenden und die Geschwindigkeit des Einpendelns.
+**Nicht enthalten:** Satz 1 aus `SATZ.md`, der bei kleinem R0 stellenweise längeren Schutz erlaubt, R0 > 10, sehr seltene Typen mit sehr langem Schutz, unendlich viele Typen, mehrere Städte, Ansteckung nach Anteilen der Lebenden und die Geschwindigkeit des Einpendelns. Die Fassung ohne die Bedingungen an R0 und den längsten Schutz steht in `../schutzverlauf-mischungen-alle-lean/BEWEIS.md`.
 
 ## 2. Abweichungen vom Handbeweis
 
@@ -45,4 +47,4 @@ Alle hängen nur an `propext`, `Classical.choice` und `Quot.sound`.
 
 1. `Params.Valid`, `LongestBounded` und `Settling` in `Statement.lean`: Sagt der Satz, was er sagen soll?
 2. Zulässig ist ein Ansteckungsverlauf nur, wenn er höchstens ein festes Vielfaches der Schutzwahrscheinlichkeit ist (`ProtectionSpread.IsInfectivity`). Wer ansteckt, ist also noch geschützt, wie in den früheren Sätzen.
-3. Vier Hilfssätze in `Main.lean` stammen aus dem Prüfbericht zur Aussage (dort `code/Check2.lean.txt`). Deshalb sollte den Beweis eine dritte Sitzung prüfen.
+3. Vier Hilfssätze in `Main.lean` stammen aus dem Prüfbericht zur Aussage (dort `code/Check2.lean.txt`). Die dritte Sitzung hat sie mitgeprüft.
