@@ -1,0 +1,181 @@
+module
+
+public import Plain
+
+/-!
+Second look: uniqueness of the equilibrium by a direct argument that uses no theorem of the repository, a concrete network of
+two cities that satisfies all assumptions of `PrueferZwei.settles`, and the course without infection, which shows that
+infection at the start has to be assumed.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory
+
+namespace PrueferZwei
+
+variable {n : ℕ} {c d σ : Fin n → ℝ} {q : Fin n → Fin n → ℝ → ℝ}
+
+theorem K_nonneg (h : Data c d σ q) (i j : Fin n) : 0 ≤ K c q i j :=
+  setIntegral_nonneg measurableSet_Ioi fun a ha => mul_nonneg (h.nonneg i j a (le_of_lt ha)) (Real.exp_pos _).le
+
+/-- New infections per unit of time at equilibrium as a function of the force of infection. -/
+noncomputable def rate (c d σ F : ℝ) : ℝ := c * F * (d + σ * F) / (c * (d + F) + F * (d + σ * F))
+
+theorem rate_mono {c d σ F G : ℝ} (hc : 0 < c) (hd : 0 < d) (hσ : 0 < σ) (hF : 0 ≤ F) (h : F ≤ G) :
+    rate c d σ F ≤ rate c d σ G := by
+  have hG := hF.trans h
+  unfold rate
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  have h1 : 0 ≤ G - F := sub_nonneg.2 h
+  have h2 : 0 ≤ c * c * ((G - F) * (d * d + σ * d * (F + G) + σ * (F * G))) := by positivity
+  have e : c * G * (d + σ * G) * (c * (d + F) + F * (d + σ * F)) - c * F * (d + σ * F) * (c * (d + G) + G * (d + σ * G)) =
+      c * c * ((G - F) * (d * d + σ * d * (F + G) + σ * (F * G))) := by ring
+  linarith
+
+/-- `t` times the force gives less than `t` times the infections. This is where `σ < 1` is used. -/
+theorem rate_mul {c d σ F t : ℝ} (hc : 0 < c) (hd : 0 < d) (hσ : 0 < σ) (hσ1 : σ < 1) (hF : 0 < F) (ht : 1 < t) :
+    rate c d σ (t * F) < t * rate c d σ F := by
+  have ht0 : 0 < t := by linarith
+  unfold rate
+  rw [mul_div_assoc', div_lt_div_iff₀ (by positivity) (by positivity)]
+  have h1 : 0 < t - 1 := sub_pos.2 ht
+  have h3 : 0 < 1 - σ := sub_pos.2 hσ1
+  have h2 : 0 < c * (t * F) * ((t - 1) * F) * (c * d * (1 - σ) + d * d + σ * d * (F + t * F) + σ * σ * (F * (t * F))) := by
+    positivity
+  have e : t * (c * F * (d + σ * F)) * (c * (d + t * F) + t * F * (d + σ * (t * F))) -
+      c * (t * F) * (d + σ * (t * F)) * (c * (d + F) + F * (d + σ * F)) =
+      c * (t * F) * ((t - 1) * F) * (c * d * (1 - σ) + d * d + σ * d * (F + t * F) + σ * σ * (F * (t * F))) := by ring
+  linarith
+
+theorem Rest.F_nonneg (h : Data c d σ q) {x p z F : Fin n → ℝ} (H : Rest c d σ q x p z F) (i : Fin n) : 0 ≤ F i := by
+  rw [H.F_eq i]
+  refine Finset.sum_nonneg fun j _ => mul_nonneg (K_nonneg h i j) ?_
+  have := H.z_eq j
+  have := mul_nonneg (h.c_pos j).le (H.nonneg j).2.2
+  nlinarith
+
+/-- Everything at the equilibrium is determined by `F`. -/
+theorem Rest.reduced (h : Data c d σ q) {x p z F : Fin n → ℝ} (H : Rest c d σ q x p z F) (i : Fin n) :
+    (x i + σ i * p i) * F i = rate (c i) (d i) (σ i) (F i) ∧ z i = rate (c i) (d i) (σ i) (F i) / c i ∧
+      p i = rate (c i) (d i) (σ i) (F i) / (d i + σ i * F i) := by
+  have hF := H.F_nonneg h i
+  have hc := h.c_pos i; have hd := h.d_pos i; have hσ := h.σ_pos i
+  have h1 : 0 < d i + σ i * F i := by positivity
+  have h2 := H.x_eq i; have h3 := H.z_eq i; have h4 := H.p_eq i; have h5 := H.sum i
+  have e1 : c i * z i = rate (c i) (d i) (σ i) (F i) := by
+    unfold rate
+    rw [eq_div_iff (by positivity)]
+    have hx : x i = 1 - p i - z i := by linarith
+    rw [hx] at h2
+    linear_combination c i * (d i + F i) * h4 + c i * (d i + σ i * F i) * h2
+  refine ⟨by rw [← e1, ← h3]; ring, by rw [eq_div_iff hc.ne', ← e1]; ring, ?_⟩
+  rw [eq_div_iff h1.ne', ← e1, h4]; ring
+
+/-- Uniqueness of the equilibrium with infection, without theorems of the repository. `1 < R0` is not needed. -/
+theorem rest_unique (h : Data c d σ q) (hc : Connected c q) {x p z F x' p' z' F' : Fin n → ℝ}
+    (H : Rest c d σ q x p z F) (H' : Rest c d σ q x' p' z' F') : x = x' ∧ p = p' ∧ z = z' ∧ F = F' := by
+  have r0 : ∀ i {G : ℝ}, 0 ≤ G → 0 ≤ rate (c i) (d i) (σ i) G := fun i G hG => by
+    have := h.c_pos i; have := h.d_pos i; have := h.σ_pos i
+    unfold rate; positivity
+  have feq : ∀ {x p z F : Fin n → ℝ}, Rest c d σ q x p z F →
+      ∀ i, F i = ∑ j, K c q i j * rate (c j) (d j) (σ j) (F j) := fun H i => by
+    conv_lhs => rw [H.F_eq i]
+    exact Finset.sum_congr rfl fun j _ => by rw [(H.reduced h j).1]
+  have pos : ∀ {x p z F : Fin n → ℝ}, Rest c d σ q x p z F → ∀ i, 0 < F i := by
+    intro x p z F H
+    by_contra! hno
+    obtain ⟨i, hi⟩ := hno
+    have hi0 : F i = 0 := le_antisymm hi (H.F_nonneg h i)
+    have step : ∀ a b, 0 < K c q b a → F b = 0 → F a = 0 := by
+      intro a b hab hb
+      rw [feq H b] at hb
+      have h2 := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => mul_nonneg (K_nonneg h b j) (r0 j (H.F_nonneg h j))).1 hb a
+        (Finset.mem_univ a)
+      by_contra hne
+      have hFa : 0 < F a := lt_of_le_of_ne (H.F_nonneg h a) (Ne.symm hne)
+      have := h.c_pos a; have := h.d_pos a; have := h.σ_pos a
+      have h3 : 0 < rate (c a) (d a) (σ a) (F a) := by unfold rate; positivity
+      exact (mul_pos hab h3).ne' h2
+    obtain ⟨j, hj⟩ := H.infected
+    have key : ∀ a, Relation.TransGen (fun a b => 0 < K c q b a) a i → F a = 0 := fun a ha => by
+      induction ha using Relation.TransGen.head_induction_on with
+      | single hr => exact step _ _ hr hi0
+      | head hr _ ih => exact step _ _ hr ih
+    have h1 := (H.reduced h j).2.1
+    rw [key j (hc j i)] at h1
+    simp [rate] at h1
+    exact hj.ne' h1
+  have le : ∀ {x p z F x' p' z' F' : Fin n → ℝ}, Rest c d σ q x p z F → Rest c d σ q x' p' z' F' → ∀ i, F i ≤ F' i := by
+    intro x p z F x' p' z' F' H H' i₀
+    have : Nonempty (Fin n) := ⟨i₀⟩
+    obtain ⟨i, hi⟩ := Finite.exists_max fun i => F i / F' i
+    set t := F i / F' i with ht
+    have ht0 : 0 < t := div_pos (pos H i) (pos H' i)
+    have hle : ∀ j, F j ≤ t * F' j := fun j => (div_le_iff₀ (pos H' j)).1 (hi j)
+    have ht1 : t ≤ 1 := by
+      by_contra! hlt
+      have e : F i = t * F' i := by rw [ht, div_mul_cancel₀ _ (pos H' i).ne']
+      have hj : ∀ j, rate (c j) (d j) (σ j) (F j) < t * rate (c j) (d j) (σ j) (F' j) := fun j =>
+        (rate_mono (h.c_pos j) (h.d_pos j) (h.σ_pos j) (pos H j).le (hle j)).trans_lt
+          (rate_mul (h.c_pos j) (h.d_pos j) (h.σ_pos j) (h.σ_lt j) (pos H' j) hlt)
+      have hsome : ∃ j, 0 < K c q i j := by
+        by_contra! h0
+        refine (pos H i).ne' ?_
+        rw [feq H i]
+        exact Finset.sum_eq_zero fun j _ => by rw [le_antisymm (h0 j) (K_nonneg h i j), zero_mul]
+      obtain ⟨j₀, hj₀⟩ := hsome
+      have : F i < t * F' i := by
+        rw [feq H i, feq H' i, Finset.mul_sum]
+        refine Finset.sum_lt_sum (fun j _ => ?_) ⟨j₀, Finset.mem_univ _, ?_⟩
+        · have := mul_le_mul_of_nonneg_left (hj j).le (K_nonneg h i j); linarith
+        · have := mul_lt_mul_of_pos_left (hj j₀) hj₀; linarith
+      linarith
+    exact (hle i₀).trans (mul_le_of_le_one_left (pos H' i₀).le ht1)
+  have e : ∀ i, F i = F' i := fun i => le_antisymm (le H H' i) (le H' H i)
+  have ep : ∀ i, p i = p' i := fun i => by rw [(H.reduced h i).2.2, (H'.reduced h i).2.2, e]
+  have ez : ∀ i, z i = z' i := fun i => by rw [(H.reduced h i).2.1, (H'.reduced h i).2.1, e]
+  exact ⟨funext fun i => by linarith [H.sum i, H'.sum i, ep i, ez i], funext ep, funext ez, funext e⟩
+
+/-- Two cities with different rates and different partial protection, nobody infects people of the own city, `R0 = 2`. All
+solutions of the differential equations with somebody infected tend to one equilibrium: the assumptions are not empty. -/
+theorem two_cities : ∃ p₁ z₁ : Fin 2 → ℝ, (∀ i, 0 < p₁ i ∧ 0 < z₁ i ∧ p₁ i + z₁ i < 1) ∧
+    ∀ p z : Fin 2 → ℝ → ℝ,
+      (∀ i t, 0 ≤ t → HasDerivWithinAt (z i) ((1 - p i t - z i t + (![1 / 2, 1 / 4] : Fin 2 → ℝ) i * p i t) *
+        ∑ j, (!![0, 4; 2, 0] : Matrix _ _ ℝ) i j * z j t - (![1, 2] : Fin 2 → ℝ) i * z i t) (Ici 0) t) →
+      (∀ i t, 0 ≤ t → HasDerivWithinAt (p i) ((![1, 2] : Fin 2 → ℝ) i * z i t - (![1, 3] : Fin 2 → ℝ) i * p i t -
+        (![1 / 2, 1 / 4] : Fin 2 → ℝ) i * (p i t * ∑ j, (!![0, 4; 2, 0] : Matrix _ _ ℝ) i j * z j t)) (Ici 0) t) →
+      (∀ i, 0 ≤ p i 0 ∧ 0 ≤ z i 0 ∧ p i 0 + z i 0 ≤ 1) → (∃ i, 0 < z i 0) →
+      ∀ i, Tendsto (p i) atTop (𝓝 (p₁ i)) ∧ Tendsto (z i) atTop (𝓝 (z₁ i)) := by
+  have h01 : (0 : ℝ) < (!![0, 4; 2, 0] : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by norm_num
+  have h10 : (0 : ℝ) < (!![0, 4; 2, 0] : Matrix (Fin 2) (Fin 2) ℝ) 1 0 := by norm_num
+  refine ordinary (β := fun i j => (!![0, 4; 2, 0] : Matrix _ _ ℝ) i j) ?_ ?_ ?_ ?_ ?_ ⟨2, fun _ => 1, ?_, ?_, ?_⟩
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num
+  · let r : Fin 2 → Fin 2 → Prop := fun a b => 0 < (!![0, 4; 2, 0] : Matrix (Fin 2) (Fin 2) ℝ) b a
+    have r01 : r 0 1 := h10
+    have r10 : r 1 0 := h01
+    change ∀ i j, Relation.TransGen r i j
+    have t01 := Relation.TransGen.single r01
+    have t10 := Relation.TransGen.single r10
+    intro i j
+    fin_cases i <;> fin_cases j
+    exacts [t01.trans t10, t01, t10, t10.trans t01]
+  · intro h; simpa using congrFun h 0
+  · norm_num
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_two]
+
+/-- Without infection at the start everybody may stay susceptible for ever, whatever the network. So the assumption on `F₀`
+in `settles` cannot be dropped. -/
+theorem healthy : Begin (fun _ : Fin n => 1) (fun _ => 0) (fun _ => 0) (fun _ _ => 0) ∧
+    Course c d σ q (fun _ => 1) (fun _ => 0) (fun _ => 0) (fun _ _ => 0) (fun _ _ => 1) (fun _ _ => 0) (fun _ _ => 0)
+      (fun _ _ => 0) :=
+  ⟨⟨fun _ => ⟨zero_le_one, le_rfl, le_rfl⟩, fun _ => by norm_num, fun _ => measurable_const, fun _ _ _ => le_rfl,
+      ⟨0, fun _ _ _ => le_rfl⟩, fun _ => integrableOn_zero, fun _ => tendsto_const_nhds⟩,
+    ⟨fun _ => ⟨continuousOn_const, continuousOn_const, continuousOn_const⟩, fun _ => measurable_const,
+      fun _ _ => ⟨0, fun _ _ _ => by simp⟩, fun _ _ _ => by simp, fun _ _ _ => by simp, fun _ _ _ => by simp,
+      fun _ _ _ => by simp⟩⟩
+
+end PrueferZwei
