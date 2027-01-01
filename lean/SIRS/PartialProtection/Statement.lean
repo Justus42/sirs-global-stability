@@ -27,7 +27,8 @@ is `susceptibility P p z * F`, and
 `z' = susceptibility P p z * F - c * z`,   `p' = c * z - d * p - σ * F * p`,
 `F t = F₀ t + ∫ s in 0..t, lam (t - s) * (susceptibility P (p s) (z s) * F s)`.
 
-`lam` and `F₀` are only measurable, so `F` may jump and the equations for `z` and `p` are written as integral equations.
+`lam` and `F₀` are only measurable. `F` may jump (where `F₀` does), so the equations for `z` and `p` are written as integral
+equations.
 
 **Start.** `z₀`, `p₀` are the fully and the partially protected fraction at time `0`, and `F₀ t` is the force of infection
 that those infected before time `0` exert at time `t`. How `F₀` arises from the past does not matter, it only has to be
@@ -43,9 +44,9 @@ bounded, integrable, and to tend to `0`.
 * `ExampleTheorem`: the assumptions can be satisfied, also with latency.
 
 Nothing is said about `R0 ≤ 1`, about the speed of convergence, about births and deaths, about `σ = 0` (which would be the
-ordinary SIRS model with two stages, see `SIRS.InfectionAge`), about people who infect others while partially protected,
-about a milder course of repeated infections, about more steps or other distributions of the time of protection, or about
-more than one population.
+ordinary SIRS model with two stages, see `SIRS.InfectionAge`) or `1 ≤ σ`, about people who infect others while partially
+protected, about a milder course of repeated infections, about more steps or other distributions of the time of protection,
+or about more than one population.
 -/
 
 open Set Filter Topology MeasureTheory
@@ -174,8 +175,8 @@ def ConstantCourse : Prop :=
     A.Valid ∧ A.Infected ∧ IsCourse P A (fun _ => pE) (fun _ => zE) (fun _ => FE)
 
 /-- The assumptions of `Settling` can be satisfied together, for all rates `0 < c`, `0 < d`, every `0 < σ < 1` and every
-`1 < r` as `R0`, by an infectivity that is zero up to any given time `τ` after the infection and jumps there, and by a start
-with people in all three groups. -/
+`1 < r` as `R0`, by an infectivity that is zero up to any given time `τ` after the infection, and by a start with people in
+all three groups. -/
 def ExampleTheorem : Prop :=
   ∀ c > 0, ∀ d > 0, ∀ σ > 0, σ < 1 → ∀ r > 1, ∀ τ ≥ 0, ∃ P : Params, P.Valid ∧ P.c = c ∧ P.d = d ∧ P.σ = σ ∧
     P.R0 = r ∧ (∀ a ∈ Ico 0 τ, P.lam a = 0) ∧
