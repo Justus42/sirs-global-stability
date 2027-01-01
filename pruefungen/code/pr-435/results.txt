@@ -1,0 +1,32 @@
+base: BUILT
+nine10: fails  error: SIRS/MixedProtection/Energy.lean:279:6: linarith failed to find a contradiction
+R11: fails  error: SIRS/MixedProtection/Main.lean:47:37: Application type mismatch: The argument
+R1: fails  error: SIRS/MixedProtection/Main.lean:39:57: Application type mismatch: The argument
+noinf: fails  error: SIRS/MixedProtection/Main.lean:41:35: Application type mismatch: The argument
+nocond: fails  error: SIRS/MixedProtection/Main.lean:47:42: Application type mismatch: The argument
+limit: fails  error: SIRS/MixedProtection/Main.lean:41:2: Type mismatch
+ends: fails  error: SIRS/MixedProtection/Protection.lean:78:50: failed to prove strict positivity, but it would be possible
+wsum: fails  error: SIRS/MixedProtection/Protection.lean:119:107: Application type mismatch: The argument
+share: fails  error: SIRS/MixedProtection/Main.lean:202:104: Application type mismatch: The argument
+ex6: fails  error: SIRS/MixedProtection/Main.lean:211:101: linarith failed to find a contradiction
+ode: fails  error: SIRS/MixedProtection/Main.lean:140:39: Application type mismatch: The argument
+group: fails  error: SIRS/MixedProtection/Protection.lean:197:2: unsolved goals
+mix9: fails  error: SIRS/MixedProtection/Key.lean:462:80: Application type mismatch: The argument
+mixr9: fails  error: SIRS/MixedProtection/Key.lean:438:68: Application type mismatch: The argument
+poly: fails  error: SIRS/MixedProtection/Poly.lean:26:37: invalid `▸` notation, expected result type of cast is 
+
+ineq.py
+X<=9, bound 9: 125127 points, smallest 8.5e-08
+control, bound 200: 189505 points, smallest -0.338
+
+sim.py
+control, fixed protection, swings: [2.8345, 2.8345, 2.8345]
+R0=8.34 cond=3.05 [3.6327, 0.0, 0.0] S_end*R0= 1.0
+R0=9.78 cond=5.81 [4.1928, 0.0, 0.0] S_end*R0= 1.0
+R0=2.02 cond=2.23 [0.5714, 0.0, 0.0] S_end*R0= 1.0
+R0=2.77 cond=0.45 [1.095, 0.0, 0.0] S_end*R0= 1.0
+R0=8.30 cond=4.20 [3.6821, 0.0, 0.0] S_end*R0= 1.0
+R0=5.44 cond=5.98 [2.1508, 0.0, 0.0] S_end*R0= 1.0
+R0=4.92 cond=0.46 [1.7333, 0.0, 0.0] S_end*R0= 1.0
+R0=4.28 cond=8.31 [1.5853, 0.0, 0.0] S_end*R0= 1.0
+R0=2.12 cond=0.10 [0.7479, 0.0, 0.0] S_end*R0= 1.0
