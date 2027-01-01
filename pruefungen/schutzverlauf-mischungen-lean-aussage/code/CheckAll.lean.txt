@@ -1,0 +1,70 @@
+import SIRS.MixedProtection.StatementAll
+import SIRS.GammaProtection.Main
+
+/-! Checks by the reader of `SIRS/MixedProtection/StatementAll.lean` (sha256 7b432b72...). Not part of the project. -/
+
+open Set Filter Topology MeasureTheory ProbabilityTheory SIRS SIRS.MixedProtection SIRS.FixedProtection SIRS.ProtectionSpread
+
+/-- `Settling` is `SettlingAlways` with two more assumptions. -/
+example (h : SettlingAlways) : Settling := fun n P hP lam hl hR _ _ => h n P hP lam hl hR
+
+/-- `SettlingAlways` is not empty: for all admissible parameters and every `R > 1` all its assumptions can be satisfied together. -/
+example (h₁ : ExactlyOneCourse) (h₂ : ExampleTheorem) (n : ℕ) (P : Params n) (hP : P.Valid) (R : ℝ) (hR : 1 < R) :
+    ∃ lam J₀ S F : ℝ → ℝ, IsInfectivity P.stillProtected lam ∧ GammaProtection.R0 lam = R ∧ IsPast P.stillProtected J₀ ∧
+      GammaProtection.Infected lam J₀ ∧ IsCourse P.stillProtected lam J₀ S F := by
+  obtain ⟨lam, hl, hr, -, J₀, hJ, hI, -⟩ := h₂ n P hP R (by linarith) 0 le_rfl
+  obtain ⟨S, F, hc, -⟩ := h₁ n P hP lam hl J₀ hJ
+  exact ⟨lam, J₀, S, F, hl, hr, hJ, hI, hc⟩
+
+/-- If `Q` agrees for `0 ≤ a` with the protection of a gamma distribution of shape `k ≤ 2`, courses settle for every `R0 > 1`. -/
+theorem of_gamma {Q : ℝ → ℝ} {k r T : ℝ} (hk : 0 < k) (hk2 : k ≤ 2) (hr : 0 < r) (hT : T = k / r)
+    (hQ : ∀ a, 0 ≤ a → Q a = stillProtected (gammaMeasure k r) a) {lam : ℝ → ℝ} (hl : IsInfectivity Q lam)
+    (hR : 1 < GammaProtection.R0 lam) {J₀ : ℝ → ℝ} (hJ : IsPast Q J₀) (hI : GammaProtection.Infected lam J₀)
+    {S F : ℝ → ℝ} (hc : IsCourse Q lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / GammaProtection.R0 lam)) ∧ Tendsto F atTop (𝓝 ((GammaProtection.R0 lam - 1) / T)) := by
+  rw [hT]
+  refine GammaProtection.settling k hk hk2 r hr lam ⟨hl.measurable, hl.nonneg, ?_⟩ hR J₀
+    ⟨hJ.measurable, hJ.nonneg, hJ.bounded, ?_⟩ hI S F (GammaProtection.isCourse_congr hQ hc)
+  · obtain ⟨C, hC⟩ := hl.le
+    exact ⟨C, fun a ha => by rw [← hQ a ha]; exact hC a ha⟩
+  · rw [← setIntegral_congr_fun (f := fun u => Q (-u) * J₀ u) measurableSet_Iio fun u hu => by
+      show Q (-u) * J₀ u = _
+      rw [hQ (-u) (by linarith [mem_Iio.1 hu])]]
+    exact hJ.protected_le_one
+
+/-- **No type, or all types with probability 0**, with and without births and deaths: `SettlingAlways` is true there. -/
+theorem no_type {n : ℕ} (P : Params n) (hP : P.Valid) (hw : ∀ i, P.w i = 0) {lam : ℝ → ℝ} (hl : IsInfectivity P.stillProtected lam)
+    (hR : 1 < GammaProtection.R0 lam) {J₀ : ℝ → ℝ} (hJ : IsPast P.stillProtected J₀) (hI : GammaProtection.Infected lam J₀)
+    {S F : ℝ → ℝ} (hc : IsCourse P.stillProtected lam J₀ S F) :
+    Tendsto S atTop (𝓝 (1 / GammaProtection.R0 lam)) ∧ Tendsto F atTop (𝓝 ((GammaProtection.R0 lam - 1) / P.duration)) := by
+  have hr : 0 < P.c + P.m := by linarith [hP.c_pos, hP.m_nonneg]
+  refine of_gamma one_pos one_le_two hr (by simp [Params.duration, hw]) (fun a ha => ?_) hl hR hJ hI hc
+  rw [(GammaProtection.specialShapes _ hr a ha).1]
+  simp only [Params.stillProtected, hw, Finset.sum_const_zero, sub_zero, one_mul, zero_mul, add_zero]
+  rw [← Real.exp_add]; congr 1; ring
+
+/-- **No births and deaths, one certain type with the rate `c`** is the ordinary model with two equal stages: also true. -/
+theorem two_equal_stages (c : ℝ) (hc0 : 0 < c) {lam : ℝ → ℝ} :
+    let P : Params 1 := ⟨c, 0, ![1], ![c]⟩
+    IsInfectivity P.stillProtected lam → 1 < GammaProtection.R0 lam → ∀ J₀ : ℝ → ℝ, IsPast P.stillProtected J₀ →
+      GammaProtection.Infected lam J₀ → ∀ S F : ℝ → ℝ, IsCourse P.stillProtected lam J₀ S F →
+        Tendsto S atTop (𝓝 (1 / GammaProtection.R0 lam)) ∧ Tendsto F atTop (𝓝 ((GammaProtection.R0 lam - 1) / P.duration)) := by
+  intro P hl hR J₀ hJ hI S F hc
+  refine of_gamma two_pos le_rfl hc0 (by simp [P, Params.duration, hc0.ne']; ring) (fun a ha => ?_) hl hR hJ hI hc
+  rw [(GammaProtection.specialShapes c hc0 a ha).2 0 0]
+  simp [P, Params.stillProtected, Params.groupProtected, InfectionAge.Params.stillProtected]
+
+/-- A rare type with very long protection violates `LongestBounded` but is admissible, so `SettlingAlways` really says more. -/
+noncomputable def rare : Params 2 := ⟨1, 1 / 3900, ![1 / 1000, 999 / 1000], ![0, 1 / 52]⟩
+
+example : rare.Valid ∧ ¬ rare.LongestBounded 2 := by
+  refine ⟨⟨by norm_num [rare], by norm_num [rare], ?_, ?_, ?_, ?_⟩, fun h => ?_⟩
+  · intro i; fin_cases i <;> norm_num [rare]
+  · norm_num [rare, Fin.sum_univ_two]
+  · intro i; fin_cases i <;> norm_num [rare]
+  · intro i; fin_cases i <;> norm_num [rare]
+  · have := h 0 (by norm_num [rare])
+    norm_num [rare, Params.groupDuration, Params.duration, Fin.sum_univ_two] at this
+
+#print axioms no_type
+#print axioms two_equal_stages
