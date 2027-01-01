@@ -1,0 +1,73 @@
+module
+
+public import Plain
+
+/-! Further checks on `SettlingAlways`: it contains the earlier theorem, its assumptions can hold together for every admissible
+mixture and every `R > 1`, also where the earlier condition fails, one case in numbers, and it is false without the infection. -/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory
+
+namespace PrueferMix
+
+open SIRS.MixedProtection SIRS.FixedProtection SIRS.ProtectionSpread
+
+/-- The definition in the repository, spelled out. Nothing but the model is assumed. -/
+example : SettlingAlways ↔ ∀ (n : ℕ) (P : Params n), (0 < P.c ∧ 0 ≤ P.m ∧ (∀ i, 0 ≤ P.w i) ∧ ∑ i, P.w i ≤ 1 ∧ (∀ i, 0 ≤ P.γ i) ∧
+    ∀ i, 0 < P.γ i + P.m) → ∀ lam : ℝ → ℝ, IsInfectivity P.stillProtected lam → 1 < ∫ a in Ioi 0, lam a → ∀ J₀ : ℝ → ℝ,
+    IsPast P.stillProtected J₀ → ¬ (∀ᵐ t ∂volume.restrict (Ioi 0), ∫ u in Iio 0, lam (t - u) * J₀ u = 0) → ∀ S F : ℝ → ℝ,
+    IsCourse P.stillProtected lam J₀ S F → Tendsto S atTop (𝓝 (1 / ∫ a in Ioi 0, lam a)) ∧
+      Tendsto F atTop (𝓝 (((∫ a in Ioi 0, lam a) - 1) / P.duration)) :=
+  ⟨fun h n P hP => h n P ⟨hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, hP.2.2.2.2.1, hP.2.2.2.2.2⟩,
+    fun h n P hP => h n P ⟨hP.c_pos, hP.m_nonneg, hP.w_nonneg, hP.w_sum, hP.γ_nonneg, hP.ends⟩⟩
+
+theorem contains_settling (h : SettlingAlways) : Settling := fun n P hP lam hl hR _ _ => h n P hP lam hl hR
+
+/-- For every admissible mixture and every `R > 1` there is a course to which the theorem applies. -/
+theorem not_empty {n : ℕ} (P : Params n) (hP : P.Valid) {R : ℝ} (hR : 1 < R) : ∃ lam J₀ S F : ℝ → ℝ,
+    IsInfectivity P.stillProtected lam ∧ SIRS.GammaProtection.R0 lam = R ∧ IsPast P.stillProtected J₀ ∧
+    SIRS.GammaProtection.Infected lam J₀ ∧ IsCourse P.stillProtected lam J₀ S F ∧
+    Tendsto S atTop (𝓝 (1 / R)) ∧ Tendsto F atTop (𝓝 ((R - 1) / P.duration)) := by
+  obtain ⟨lam, hl, hl0, -, J₀, hJ, hI, -⟩ := exampleTheorem n P hP R (one_pos.trans hR) 1 zero_le_one
+  obtain ⟨S, F, hc, -, -⟩ := exactlyOneCourse n P hP lam hl J₀ hJ
+  have h := settlingAlways n P hP lam hl (by rw [hl0]; exact hR) J₀ hJ hI S F hc
+  rw [hl0] at h
+  exact ⟨lam, J₀, S, F, hl, hl0, hJ, hI, hc, h⟩
+
+/-- Time in weeks: infectious for one week, a life of 3900 weeks, one in a hundred is protected for life, one in a hundred dies,
+the others are protected for a year. -/
+noncomputable def rare : Params 3 := ⟨1, 1 / 3900, ![1 / 100, 1 / 100, 98 / 100], ![0, 0, 1 / 52]⟩
+
+theorem rare_valid : rare.Valid := by
+  refine ⟨one_pos, by norm_num [rare], fun i => ?_, ?_, fun i => ?_, fun i => ?_⟩
+  · fin_cases i <;> norm_num [rare]
+  · norm_num [rare, Fin.sum_univ_three]
+  · fin_cases i <;> norm_num [rare]
+  · fin_cases i <;> norm_num [rare]
+
+/-- The earlier condition fails there for `R = 2` already, so the theorem says more. -/
+theorem rare_new : ¬ rare.LongestBounded 2 := fun h => by
+  have h1 := h 0 (by norm_num [rare])
+  norm_num [Params.groupDuration, Params.duration, rare, Fin.sum_univ_three] at h1
+
+example : ∃ lam J₀ S F : ℝ → ℝ, IsInfectivity rare.stillProtected lam ∧ SIRS.GammaProtection.R0 lam = 50 ∧
+    IsPast rare.stillProtected J₀ ∧ SIRS.GammaProtection.Infected lam J₀ ∧ IsCourse rare.stillProtected lam J₀ S F ∧
+    Tendsto S atTop (𝓝 (1 / 50)) ∧ Tendsto F atTop (𝓝 ((50 - 1) / rare.duration)) := not_empty rare rare_valid (by norm_num)
+
+/-- Without earlier infections nobody is ever infected, and the limits are wrong. So `Infected` is needed. -/
+theorem infected_needed {n : ℕ} (P : Params n) {lam : ℝ → ℝ} (hR : 1 < SIRS.GammaProtection.R0 lam) :
+    IsPast P.stillProtected (fun _ => 0) ∧ IsCourse P.stillProtected lam (fun _ => 0) (fun _ => 1) (fun _ => 0) ∧
+      ¬ Tendsto (fun _ : ℝ => (1 : ℝ)) atTop (𝓝 (1 / SIRS.GammaProtection.R0 lam)) := by
+  refine ⟨⟨measurable_const, fun _ _ => le_rfl, ⟨0, fun _ _ => le_rfl⟩, by simp⟩,
+    ⟨continuousOn_const, measurable_const, fun _ => ⟨0, by simp⟩, by simp, by simp⟩, fun h => ?_⟩
+  have h1 := tendsto_nhds_unique h tendsto_const_nhds
+  have h2 : 1 / SIRS.GammaProtection.R0 lam < 1 := (div_lt_one (one_pos.trans hR)).2 hR
+  linarith
+
+/-- With a single type of probability one and no births and deaths this is the ordinary model with two stages. -/
+theorem ordinary_protection {c g : ℝ} (hc : 0 < c) (hg : 0 < g) : (⟨c, 0, ![1], ![g]⟩ : Params 1).Valid :=
+  ⟨hc, le_rfl, fun i => by fin_cases i; norm_num, by simp, fun i => by fin_cases i; simpa using hg.le,
+    fun i => by fin_cases i; simpa using hg⟩
+
+end PrueferMix
