@@ -119,3 +119,23 @@ Der Handbeweis von Satz 4, `SATZ.md` ab Abschnitt 2, die Neuheit und ob das Mode
 | `sumOver` | richtig: Mit ihm sind S = 1 − `sumOver stillProtected` und F = `sumOver lam` genau die Gleichungen von `IsCourse` | L |
 | `OrdinaryEquations`, y und z als Formeln | richtig und jetzt eindeutig. y und z_i hängen nur noch von Vergangenheit und Verlauf ab. Die Integrale über die Vergangenheit sind endlich, weil J₀ beschränkt ist und c+m, γ_i+m > 0 sind | H |
 | Kommentar zu Krankheitstoten, c = r + α, w = α/(r + α) | richtig | L |
+
+## 9. Nachtrag: `SettlingAlways`, jedes R0 und jede Mischung
+
+Geprüft: `StatementAll.lean` (sha256 `7b432b720a5ad6534b79bfd616eef494d5df998a640a5c6fc591f597df7ad4ec`, noch nicht im Repo), zusammen mit `Statement.lean` (sha256 `f544596945f39256f1e246ae383e684658ff3a8e40cc2c8f7a325363aff59615`, die Fassung aus Abschnitt 8), übersetzt auf `83ea6b2`. Einen Lean-Beweis habe ich nicht gesehen, der Satz bleibt „behauptet“.
+
+**Die Definition sagt genau das Gewollte und kann so bewiesen werden.** (L) heißt: in Lean bewiesen, `code/CheckAll.lean.txt`, nur propext, Classical.choice, Quot.sound.
+
+- **Unterschied zu `Settling`:** Zeile für Zeile verglichen, es fehlen nur `R0 ≤ 10` und `LongestBounded`. `SettlingAlways → Settling` (L).
+- **Nicht leer:** Aus `ExactlyOneCourse` und `ExampleTheorem` folgt für alle zulässigen Parameter und jedes R > 1, dass alle Annahmen zugleich erfüllbar sind (L).
+- **n = 0 oder alle w = 0:** Das ist das gewöhnliche Modell mit einer Phase der Rate c+m. Der Satz gilt dort, abgeleitet aus dem schon vorhandenen Lean-Satz `GammaProtection.settling` (L).
+- **m = 0:** `Valid` verlangt dann γ_i > 0 für jeden Typ, auch für Typen mit w_i = 0. Alle Dauern sind endlich. Für einen Typ mit w = 1 und γ = c (zwei gleiche Stufen) gilt der Satz (L).
+- **Sehr seltene, sehr lange Art:** Ein Beispiel mit 1 Promille lebenslangem Schutz ist zulässig und verletzt `LongestBounded` mit R = 2 (L). Der neue Satz sagt dort also wirklich mehr.
+- **Zahlenprobe** (`code/check_all.py`, Gleitkomma, nur ein Hinweis): 24 zufällige Mischungen mit 1 bis 3 Arten, R0 von 2,2 bis 54, Ansteckung als kurzer Puls. In 18 davon ist R0 > 10 oder (τ/T−1)(R0−1) > 9, der größte Wert ist 1605. Alle klingen ab, im letzten Zehntel schwankt R0·S noch um höchstens 1,5·10⁻⁷. Die Endwerte von R0·S liegen zwischen 1,0007 und 1,051 statt bei 1. Das kommt von der Schrittweite: Sie stimmen auf 2,5·10⁻⁷ mit dem Gleichgewicht des Rechenschemas überein, und mit gröberer Schrittweite (überall 0,05) lagen sie bis 2,58.
+
+**Kopftext:** stimmt, auch jeder Punkt der Liste. Zwei kleine Ergänzungen, beide kein Muss:
+
+1. Nach „speed of convergence“ noch „or about local stability“. Der Satz sagt nur, dass jeder Verlauf ankommt, nicht, dass kleine Störungen klein bleiben.
+2. „about infinitely many types“ ist eine Grenze der Lean-Fassung. Der Handbeweis behandelt nach `schutzverlauf-mischungen-alle.md` auch unendlich viele Raten. Im Text zum Eintrag sollte nur die Lean-Fassung „in Lean bewiesen“ heißen.
+
+Nicht geprüft: der Handbeweis und der Lean-Beweis.
