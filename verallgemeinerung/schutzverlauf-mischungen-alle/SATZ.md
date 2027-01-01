@@ -1,6 +1,6 @@
 # Gemischte Schutzdauern und Krankheitstote: Einpendeln für jedes R0 und jede Mischung
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, noch von keiner anderen Sitzung und von keinem Mathematiker gelesen. Er beweist Vermutung 8 aus [V] und ersetzt die Zusatzannahmen in [M] (R0 ≤ 3 mit (Λ)) und [E] (R0 ≤ 10 mit (Λ')). Neuheit wird nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean, von keinem Mathematiker gelesen. Eine andere Sitzung desselben KI-Modells hat die erste Fassung (sha256 `d6ec42d9…`) gelesen (`../../pruefungen/schutzverlauf-mischungen-alle.md`: trägt). Ihre drei Hinweise sind eingearbeitet: der Mittelwert in Satz 1, das Vertauschen in (2) und (3), der Netzfall in Folgerung 3. Der Text beweist Vermutung 8 aus [V] und ersetzt die Zusatzannahmen in [M] (R0 ≤ 3 mit (Λ)) und [E] (R0 ≤ 10 mit (Λ')). Neuheit wird nicht behauptet.
 [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`, [V] = `../schutzverlauf-verstaerkung/SATZ.md`, [K] = `../schutzkurven-logkonvex/SATZ.md`, [M] = `../schutzverlauf-mischungen/SATZ.md`, [E] = `../schutzverlauf-mischungen/ERWEITERUNG.md`.
 
 ## 1. Aussage
@@ -9,20 +9,20 @@ Modell wie in [Q] 1: ζ ist die Zeit von der Ansteckung bis zur Rückkehr der Em
 
 **Klasse.** ζ = I + D, I exponentiell mit Mittel 1 (das legt die Zeiteinheit fest). Unabhängig davon wird eine Rate γ ∈ (0, ∞] nach einer Verteilung π gezogen, und D ist exponentiell mit Rate γ (γ = ∞ heißt D = 0). Einzige Voraussetzung: **T = 1 + θ < ∞ mit θ = ∫dπ/γ.** Endlich und unendlich viele Raten sind erlaubt, auch beliebig nahe bei 0.
 
-> **Satz 1 (die Ungleichung).** *Sei J messbar auf ganz ℝ, 0 < c0 ≤ J ≤ C, c0 ≤ S = 1 − P∗J, und ζ aus der Klasse. Dann gilt*
+> **Satz 1 (die Ungleichung).** *Sei J messbar auf ganz ℝ, 0 < c0 ≤ J ≤ C, c0 ≤ S = 1 − P∗J, und ζ aus der Klasse. ⟨·⟩ sei der Mittelwert über eine Periode, falls J periodisch ist, oder der Erwartungswert unter einem invarianten Maß auf einer Menge solcher Verläufe wie in [Q] 3. Dann gilt*
 > ```
 > (∗)     ⟨J/S⟩ · e^{⟨ln S⟩} ≥ ⟨J⟩ ,     mit Gleichheit nur für konstantes S und J.
 > ```
 
 > **Satz 2 (Einpendeln).** *Die Schutzdauer sei aus der Klasse, im Netz in jeder Stadt mit eigener Rate der ansteckenden Zeit und eigener Verteilung π_i. Dann läuft für **jeden** zulässigen Verlauf der Ansteckungskraft, **jedes** R0 > 1 und jedes Netz wie in [Q] jeder Start mit Infektion (wie in [Q] 4, „Start“) ins Gleichgewicht. Dasselbe gilt mit Sättigung J = S·g(F) wie in [V] Satz 7.*
 
-> **Folgerung 3 (Geburten, Todesfälle, lebenslanger Schutz, Krankheitstote).** *Im Modell aus [M] Folgerung 3 (konstanter Zustrom, natürliche Sterberate μ > 0, Ansteckung nach Anzahl) gilt das Einpendeln für jedes R0 > 1, gleich wie klein der Anteil der Krankheitstoten oder der lebenslang Geschützten ist.*
+> **Folgerung 3 (Geburten, Todesfälle, lebenslanger Schutz, Krankheitstote).** *Im Modell aus [M] Folgerung 3 (konstanter Zustrom, natürliche Sterberate μ > 0, Ansteckung nach Anzahl) gilt das Einpendeln für jedes R0 > 1, gleich wie klein der Anteil der Krankheitstoten oder der lebenslang Geschützten ist. Es gilt auch im Netz, wenn jede Stadt ihren eigenen konstanten Zustrom, ihre eigenen Raten und Anteile hat, niemand umzieht und im Übrigen die Voraussetzungen 1, 3, 4 und 5 aus [C] Abschnitt 6 gelten (die Sterberate aus 1 ist hier die natürliche).*
 
 Was nicht erfasst ist: Schutz, der in einer Gruppe nicht exponentiell endet (bei D gammaverteilt mit Form über 1 gibt es Dauerwellen, [V] Folgerung 4), Ansteckung nach Anteilen der Lebenden, ein Zustrom, der von der Zahl der Lebenden abhängt, und allmählich nachlassender Schutz.
 
 ## 2. Größen
 
-⟨·⟩ ist der Mittelwert wie in [Q] 3 und [C]. Setze
+Setze
 
 ```
 y = e^{−·}∗J              (die Zahl derer in der ansteckenden Zeit),     y' = J − y ,
@@ -54,7 +54,7 @@ Zu zeigen ist ⟨ln(S/ρ)⟩ ≥ 0, das ist (∗).
 ⟨y/r⟩ ≤ ∫⟨y/u_γ⟩ dπ = 1 .                                                                            (2)
 ```
 
-*Denn* 1/r ≤ ∫(1/u_γ)dπ (Jensen für 1/x), und für γ < ∞ ist (ln u_γ)' = γ(y/u_γ − 1) mit Mittelwert 0, also ⟨y/u_γ⟩ = 1. Für γ = ∞ ist y/u_γ = 1.
+*Denn* 1/r ≤ ∫(1/u_γ)dπ (Jensen für 1/x), und für γ < ∞ ist (ln u_γ)' = γ(y/u_γ − 1) mit Mittelwert 0, also ⟨y/u_γ⟩ = 1. Für γ = ∞ ist y/u_γ = 1. Vertauschen darf man nach Fubini, weil y/u_γ gleichmäßig in γ beschränkt ist.
 
 **(d)** Ist θ > 0, dann gilt
 
@@ -68,7 +68,7 @@ Zu zeigen ist ⟨ln(S/ρ)⟩ ≥ 0, das ist (∗).
 y = Z/θ + Z'/Q(0+) + ∫_0^∞ (Z(t) − Z(t−a)) m(da) ,     m ≥ 0 , ∫min(1,a) m(da) < ∞ .
 ```
 
-Φ(x) = −ln(1−x) ist konvex mit Φ'(Z) = 1/B. Also ist (1/B(t))·(Z(t) − Z(t−a)) ≥ Φ(Z(t)) − Φ(Z(t−a)), rechts mit Mittelwert 0, und ⟨Z'/B⟩ = ⟨Φ(Z)'⟩ = 0. Das gibt (3). ∎
+Φ(x) = −ln(1−x) ist konvex mit Φ'(Z) = 1/B. Also ist (1/B(t))·(Z(t) − Z(t−a)) ≥ Φ(Z(t)) − Φ(Z(t−a)), rechts mit Mittelwert 0 für jedes a, und ⟨Z'/B⟩ = ⟨Φ(Z)'⟩ = 0. Beide Seiten sind höchstens const·min(1,a), weil Z beschränkt und Lipschitz-stetig und B ≥ c0 ist, also darf man ⟨·⟩ und ∫m(da) vertauschen. Das gibt (3). ∎
 
 ## 4. Die Ungleichung zu jedem Zeitpunkt
 
@@ -113,7 +113,13 @@ Alle drei Teile sind ≥ 0, nach (4), (2) und (3). Also ⟨ln S⟩ ≥ ln ρ, da
 
 **Satz 2.** (∗) ist die einzige Stelle, an der [Q] Abschnitt 5 die besondere Form der Schutzkurve benutzt, für eine Stadt und für das Netz (so auch [C] Folgerung 2). (∗) hängt nicht von der Zeiteinheit ab, jede Stadt darf also ihre eigene haben. Auf den Grenzverläufen sind J und S durch positive Konstanten nach unten beschränkt ([Q] 4). Der letzte Schritt in [Q] 5 braucht nur Re P̂_i(iω) ≥ 0 ([Q] Satz 4). Das gilt hier: Für jede Rate ist Re P̂_γ(iω) = (1 + 1/γ)/((1+ω²)(1+ω²/γ²)) > 0 (für γ = ∞: 1/(1+ω²)), und P̂ ist das Mittel über π. Mit Sättigung benutzt [V] Satz 7 die Voraussetzung an P_i auch nur für (∗) und für Re P̂_i ≥ 0. ∎
 
-**Folgerung 3.** In [M] Folgerung 3 steht die Zurückführung auf die Klasse: Die ansteckende Zeit endet mit Rate c + μ, danach ist D exponentiell mit Rate γ_k + μ, für lebenslang Geschützte und Krankheitstote mit Rate μ, und für den Rest ist D = 0. Alle Raten sind mindestens μ, also θ < ∞. (Λ) wurde dort nur für Satz 1 gebraucht. ∎
+**Folgerung 3, eine Bevölkerung.** In [M] Folgerung 3 steht die Zurückführung auf die Klasse: Die ansteckende Zeit endet mit Rate c + μ, danach ist D exponentiell mit Rate γ_k + μ, für lebenslang Geschützte und Krankheitstote mit Rate μ, und für den Rest ist D = 0. Alle Raten sind mindestens μ, also θ < ∞. (Λ) wurde dort nur für Satz 1 gebraucht. ∎
+
+**Folgerung 3, Netz.** Die Rechnung in [M] gilt in jeder Stadt für sich, denn sie benutzt von der Ansteckung nur die Zahl J_i der Neuansteckungen. Zählt man den Fehlbestand M_i durch Krankheitstote mit, dann ist W_i = S_i + y_i + Σ_k z_{k,i} + M_i eine Größe mit W_i' = μ_i − μ_iW_i. Also ist S_i = 1 − P_i∗J_i bis auf Anfangsterme, die wie e^{−μ_it} abklingen. Auf den Grenzverläufen gilt das genau, und dort wird gerechnet. Die übrigen Schritte aus [C] Abschnitt 6 gehen je Stadt wie dort:
+
+- *(iii):* λ̄_ij(a) ≤ const·P_j(a), und P_j klingt exponentiell ab, weil alle Raten mindestens μ_j sind und die ansteckende Zeit mit Rate c_j + μ_j endet. Mit M_j(0) = 0 ist S_j ≤ W_j ≤ max(N_j(0), 1) und für die Ansteckungen ab der Zeit 0 auch P_j∗J_j ≤ W_j.
+- *(iv):* S_i' ≥ μ_i − (μ_i + F_i)S_i gilt weiter, der Zustrom ist ja konstant.
+- Danach wie Satz 2, mit (∗) für jedes P_i. ∎
 
 ## 7. Bemerkungen
 
