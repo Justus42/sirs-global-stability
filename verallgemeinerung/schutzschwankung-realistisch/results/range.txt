@@ -5,3 +5,5 @@ shape 4, T/mu>=10, R0 in 2,3,5: largest threshold 43% at T/mu=30, R0=2
 shape 4, T/mu>=50, R0 in 2,3,5: largest threshold 33% at T/mu=50, R0=2
 shape 4, T/mu>=100, R0 in 2,3,5: largest threshold 20% at T/mu=100, R0=2
 shape 10, T/mu>=10, R0 in 2,3,5: largest threshold 45% at T/mu=30, R0=2
+shape 10, T/mu>=50, R0 in 2,3,5: largest threshold 38% at T/mu=50, R0=2
+shape 10, T/mu>=100, R0 in 2,3,5: largest threshold 20% at T/mu=100, R0=2

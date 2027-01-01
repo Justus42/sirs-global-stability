@@ -1,17 +1,17 @@
 # Wie stark muss der Schutz schwanken, damit Wellen bei realistischer Ansteckung abklingen?
 
-1.1.2027, Claude Opus 5.6 (KI). Vorprüfung. Satz A ist **behauptet** (Handbeweis, von niemandem gelesen), alle Zahlen sind Gleitkommarechnung, also Hinweise. Neuheit nicht behauptet. Kein Lean.
+1.1.2027, Claude Opus 5.6 (KI). Vorprüfung. Satz A ist **behauptet** (Handbeweis, kein Lean, von keinem Mathematiker gelesen). Eine andere Sitzung desselben KI-Modells hat ihn und die Tabellen am Stand `40142c3` gelesen (`../../pruefungen/pr-419.md`), ihre Befunde sind eingearbeitet. Alle Zahlen sind Gleitkommarechnung, also Hinweise. Neuheit nicht behauptet. Kein Lean.
 
 Bezeichnungen: T ist die mittlere Zeit von der Ansteckung bis zur Rückkehr der Empfänglichkeit, gemessen in Generationszeiten μ (mittlerer Abstand zwischen Ansteckung und Weitergabe). „Schwankung“ ist Standardabweichung durch Mittelwert dieser Zeit. Der Schutz endet auf einen Schlag.
 
 ## Ergebnis
 
 1. **Für kleine Störungen ist die Frage im Kern seit 2011 beantwortet.** Gonçalves, Abramson und Gomes haben dieselbe Gleichung und rechnen die Grenze numerisch aus, allerdings nur bis zum 20-Fachen der ansteckenden Zeit und nicht als Faustregel.
-2. **Die Größenordnung aus PR 383 (10 bis 30 %) stimmt für kleine Störungen**, wenn der Schutz lang ist gegen die Generationszeit. Die größten Werte für R0 = 2, 3, 5: ab T = 100 bis 20 %, ab T = 50 bis 38 %, ab T = 10 bis 45 %.
-3. **Als Faustregel für Epidemien taugen sie nicht.** Nach einem echten Ausbruch, also von fast null Infizierten aus, bleiben große Wellen in der Rechnung auch dort bestehen, wo kleine Störungen längst abklingen, etwa bei 21 statt 13 % oder 30 statt 14 %. In den Wellentälern ist dann aber weniger als ein Infizierter unter Milliarden übrig. In Wirklichkeit wäre die Infektion erloschen oder neu eingeschleppt.
-4. **Mit wenig Einschleppung** (Infektionsrisiko eins zu einer Million je Generationszeit) rückt die Grenze wieder in die Nähe der Werte für kleine Störungen: höchstens 41 % bei T = 20 und 50, höchstens 24 % bei T = 100 (R0 = 2, 3, 5).
+2. **Die Größenordnung aus PR 383 (10 bis 30 %) stimmt für kleine Störungen**, wenn der Schutz lang ist gegen die Generationszeit. Die größten Werte für R0 = 2, 3, 5: ab T = 100 bis 20 %, ab T = 50 bis 38 %, ab T = 10 bis 45 % (`results/range.txt`). Die 38 und 45 % gehören zu einer sehr schmalen Generationszeit (Form 10), die in der Tabelle unten nicht vorkommt. Für Form 1 und 4 sind es ab T = 50 bis 33 %.
+3. **Als Faustregel für Epidemien taugen sie nicht.** Nach einem echten Ausbruch, also von fast null Infizierten aus, bleiben große Wellen in der Rechnung auch dort bestehen, wo kleine Störungen längst abklingen, etwa bei 21 statt 13 % oder 30 statt 14 % (beide T = 100, R0 = 3). In diesen zwei Beispielen ist in den Wellentälern weniger als ein Infizierter unter Milliarden übrig, in Wirklichkeit wäre die Infektion erloschen oder neu eingeschleppt. Allgemein gilt das nicht: Bei T = 50, R0 = 2, Form 1 (33 statt 29 %) sinken die Neuansteckungen nur auf etwa 6 von 10 Millionen je Generationszeit.
+4. **Mit wenig Einschleppung** (Infektionsrisiko eins zu einer Million je Generationszeit) rückt die Grenze bei T = 100 wieder in die Nähe der Werte für kleine Störungen, höchstens 4 Punkte darüber. Bei T = 50 kann der Abstand größer bleiben, etwa 25 statt 17 % (R0 = 3, Form 4). Über beide gerechneten Starts sind es höchstens 41 % bei T = 20 und 50 und höchstens 24 % bei T = 100 (R0 = 2, 3, 5).
 5. **Die Schwankung allein entscheidet nicht.** Bei zwei scharfen Schutzdauern, je zur Hälfte, ist das Gleichgewicht noch bei 56 % instabil (Ende der Suche). Bei Gleichverteilung gibt es neben der Grenze von 15 % ein zweites instabiles Fenster bei 27 bis 31 % (T = 100, R0 = 2).
-6. **Ein Satz für kleine Störungen ist erreichbar** (Satz A). **Ein Satz für jeden Verlauf bei denselben Prozentwerten ist nach Punkt 3 falsch.**
+6. **Ein Satz für kleine Störungen ist erreichbar** (Satz A). **Ein Satz für jeden Verlauf bei denselben Prozentwerten wäre nach der Rechnung in Punkt 3 falsch.** Bewiesen ist das nicht.
 
 **Empfehlung:** nicht als Satz in Eintrag 4. Dort höchstens ein Absatz, der sagt: Für realistische Verläufe liegt die Grenze nach Rechnungen deutlich unter 71 %, das ist seit 2011 im Grundsatz bekannt, gilt so nur für kleine Störungen und für glockenförmige Verteilungen. Satz A wäre ein eigener kleiner Baustein.
 
@@ -41,12 +41,13 @@ Modell J = S·F, F = R0·(Dichte der Generationszeit)∗J, S = 1 − P∗J. Gene
 | T = 50, Form 4 | 33 → 33 → 38 % | 17 → 29 → 25 % | 13 → 24 → 13 % |
 | T = 100, Form 4 | 20 → 38 → 24 % | 14 → 30 → 16 % | 10 → 24 → 11 % |
 
-- Der erste Wert ist stufenlos gerechnet, die beiden anderen nur für ganzzahlige Formen und einen Start, sie können um eine Stufe danebenliegen. Ein anderer Start gibt zum Teil etwas höhere Werte (`results/large.txt`).
+- Der erste Wert ist stufenlos gerechnet, die beiden anderen nur für ganzzahlige Formen und einen Start, sie können um eine Stufe danebenliegen. Der andere Start gibt zum Teil höhere Werte, am deutlichsten bei T = 50, R0 = 2, Form 4: 41 statt 33 % (`results/large.txt`).
+- **Außerhalb der Modellklasse:** Bei Form 1 verlangt das Modell Tc² > 1 (c ist die Schwankung als Zahl), sonst wären manche noch ansteckend, wenn sie schon wieder empfänglich sind. Bei Form 1 und R0 = 5 ist das in acht von neun Einträgen verletzt, nur die 11 % bei T = 100 erfüllen es. Auch in Punkt 5 oben passt die Ansteckungskraft e^{−t} nicht streng zu Verteilungen mit einer Höchstdauer. Gerechnet ist dort die Gleichung, ohne diese Bedingung.
 - **Nachvollzogen:** Die Werte für Form 1 decken sich mit der Tabelle aus PR 383 bis auf einen Prozentpunkt. Dort zählt die ansteckende Zeit nicht zur Schwankung.
 - **Positivkontrolle:** Der Fall von Scarabel u. a. mit zwei möglichen Ausgängen wird gefunden (`results/control_scarabel.txt`).
 - **Gegenprobe:** zweites Verfahren (scipy, logarithmische Variable) und halbierte Schrittweite bestätigen die großen Wellen (`check_wave.txt`, `check_step.txt`). Bei T = 100, R0 = 3, Form 4 ergibt die halbierte Schrittweite 32 statt 30 %.
 - **R0 unter 2:** Bei R0 = 1,5 reichen die Werte bis 51 %. Die Faustregel gilt dort nicht.
-- **Näherung [nicht bewiesen]:** Die Grenze ist ungefähr √(2·ln(2μ/(m₂ω)))/(ωT) mit ω = √((R0−1)/(μT)) und m₂ dem zweiten Moment der Generationszeit. Für T ab 50 und R0 ab 2 liegt sie höchstens 4 Prozentpunkte neben dem genauen Wert. In Worten: Die Standardabweichung des Schutzes muss etwa ein Viertel bis gut ein Drittel der natürlichen Wellenlänge 2π/ω erreichen.
+- **Näherung [nicht bewiesen]:** Die Grenze ist ungefähr √(2·ln(2μ/(m₂ω)))/(ωT) mit ω = √((R0−1)/(μT)) und m₂ dem zweiten Moment der Generationszeit. Für die gerechneten T von 50 bis 200 und R0 von 2 bis 5 liegt sie höchstens 4 Prozentpunkte neben dem genauen Wert. In Worten, für diesen Bereich: Die Standardabweichung des Schutzes muss etwa ein Viertel bis gut ein Drittel der natürlichen Wellenlänge 2π/ω erreichen.
 
 ## Satz A (behauptet): ausdrückliches Kriterium für kleine Störungen
 
@@ -73,7 +74,7 @@ Angenommen, h(iω) liegt in (−∞, 0]. Dann ist F(1 − Re f) = ω²/(1+ω²) 
 
 ρ ist als Funktion von s = ω² konvex und fallend mit ρ = 1 bei s = 0, also wächst s/(1−ρ). Für ω ≤ ω₁ ist daher ω²/(1−ρ(ω)) ≤ ω₁²/(1−ρ(ω₁)) ≤ F, gegen (1). Für ω > ω₁ ist ρ(ω)/√(1−ρ(ω)²) < ρ(ω₁)/√(1−ρ(ω₁)²) ≤ ω₁ < ω, gegen (2). Also trifft h(iω) die Halbachse (−∞, 0] für kein ω > 0, für ω < 0 wegen h(−iω) = h(iω)‾ auch nicht, und h(0) = R0 − 1 > 0. In der rechten Halbebene geht h gegen 1 für |z| → ∞. Die Randkurve läuft also nicht um 0, nach dem Argumentprinzip hat h dort keine Nullstelle. Größeres R0 vergrößert nur F. ∎
 
-Von der Gammaverteilung wird nur benutzt, dass |f| ≤ ρ ist mit einem solchen ρ.
+Von der Gammaverteilung wird nur zweierlei benutzt: λ̄ ist zulässig (P fällt nicht schneller als e^{−t}), und für ω > 0 ist |f| ≤ ρ mit einem ρ < 1, das streng fällt und für das (1 − ρ(ω))/ω² nicht wächst.
 
 **Was er in Zahlen gibt** (Kriterium auf einem Gitter ausgewertet, T von der Untergrenze bis 10⁶, Schwankung bis 71 %, `results/explicit.txt`):
 
@@ -83,11 +84,11 @@ Von der Gammaverteilung wird nur benutzt, dass |f| ≤ ρ ist mit einem solchen 
 | 50 Generationszeiten | 3 | 25 % (16 %) |
 | 100 Generationszeiten | 2 | 25 % (18 %) |
 
-Beispiel: Generationszeit 5 Tage, Schutz im Mittel 12 Monate, R0 mindestens 3. Dann genügt für kleine Störungen eine Standardabweichung von 3 Monaten.
+Beispiel: Generationszeit im Mittel 5 Tage und exponentiell verteilt, Schutz gammaverteilt mit Mittel 12 Monate ab der Ansteckung, R0 mindestens 3. Dann genügt für kleine Störungen eine Standardabweichung von 3 Monaten, sofern Satz A stimmt (Status behauptet).
 
 ## Was ein Satz kosten würde
 
-- **Kleine Störungen, Satz A:** Handbeweis steht, muss gelesen werden. Lean: Das Kriterium selbst ist klein. Statt des Argumentprinzips genügt wohl ein Maximumsprinzip für 1/(h+s), s von groß nach 0. Teurer ist der Schritt von „keine Nullstelle“ zu „der Verlauf bleibt nahe und läuft hinein“ (Paley-Wiener). Den habe ich in unserem Lean-Code bei einer Stichwortsuche nicht gefunden. Grobe Schätzung, nicht belegt: mittlerer bis großer Aufwand, ähnlich wie `GammaProtection` (rund 3 700 Zeilen). Die Zahlentabelle müsste zusätzlich für ganze Bereiche bewiesen werden.
+- **Kleine Störungen, Satz A:** Handbeweis steht und ist von einer anderen Sitzung gelesen. Lean: Das Kriterium selbst ist klein. Statt des Argumentprinzips genügt wohl ein Maximumsprinzip für 1/(h+s), s von groß nach 0. Teurer ist der Schritt von „keine Nullstelle“ zu „der Verlauf bleibt nahe und läuft hinein“ (Paley-Wiener). Den habe ich in unserem Lean-Code bei einer Stichwortsuche nicht gefunden. Grobe Schätzung, nicht belegt: mittlerer bis großer Aufwand, ähnlich wie `GammaProtection` (rund 3 700 Zeilen). Die Zahlentabelle müsste zusätzlich für ganze Bereiche bewiesen werden.
 - **Andere Generationszeiten** als die exponentielle: dieselbe Rechnung, aber noch nicht ausgeführt.
 - **Jeder Verlauf:** Nach der Rechnung bei T = 100, R0 = 3 und Form 4 unter rund 32 % falsch, also erst darüber möglich. Die Methode für die 71 % nutzt nicht, wie die Ansteckung verläuft, und hilft darunter nicht. Ich sehe keinen Beweisweg.
 - **Mit Einschleppung:** anderes Modell, kein Beweisweg geprüft.

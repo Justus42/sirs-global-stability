@@ -1,10 +1,9 @@
-T/mu=20 R0>=1.5: from  71% (exact at this R0  31%) | R0>=2: from  71% (exact at this R0  35%) | R0>=3: from  33% (exact at this R0  27%) | R0>=5: from  21% (exact at this R0  17%)
+T/mu=20 R0>=1.5: from  71% (exact at this R0  31%) | R0>=2: from  71% (exact at this R0  35%) | R0>=3: from  32% (exact at this R0  27%) | R0>=5: from  22% (exact at this R0  17%)
 T/mu=30 R0>=1.5: from  71% (exact at this R0  40%) | R0>=2: from  47% (exact at this R0  37%) | R0>=3: from  27% (exact at this R0  22%) | R0>=5: from  18% (exact at this R0  14%)
-T/mu=50 R0>=1.5: from  71% (exact at this R0  45%) | R0>=2: from  35% (exact at this R0  29%) | R0>=3: from  22% (exact at this R0  16%) | R0>=5: from  14% (exact at this R0  12%)
-T/mu=100 R0>=1.5: from  71% (exact at this R0  42%) | R0>=2: from  25% (exact at this R0  18%) | R0>=3: from  16% (exact at this R0  13%) | R0>=5: from  11% (exact at this R0   9%)
+T/mu=50 R0>=1.5: from  71% (exact at this R0  45%) | R0>=2: from  35% (exact at this R0  29%) | R0>=3: from  21% (exact at this R0  16%) | R0>=5: from  14% (exact at this R0  12%)
+T/mu=100 R0>=1.5: from  71% (exact at this R0  42%) | R0>=2: from  25% (exact at this R0  18%) | R0>=3: from  16% (exact at this R0  13%) | R0>=5: from  10% (exact at this R0   9%)
 T/mu=200 R0>=1.5: from  29% (exact at this R0  20%) | R0>=2: from  18% (exact at this R0  14%) | R0>=3: from  12% (exact at this R0  10%) | R0>=5: from   8% (exact at this R0   7%)
-T/mu=1000 R0>=1.5: from  13% (exact at this R0  11%) | R0>=2: from   9% (exact at this R0   8%) | R0>=3: from   6% (exact at this R0   5%) | R0>=5: from   0% (exact at this R0   4%)
+T/mu=1000 R0>=1.5: from  13% (exact at this R0  11%) | R0>=2: from   9% (exact at this R0   8%) | R0>=3: from   6% (exact at this R0   5%) | R0>=5: from   4% (exact at this R0   4%)
 R0=2, c from 0.35 to .7071, T from 50 to 1e6: criterion holds on the grid: True
 R0=3, c from 0.25 to .7071, T from 50 to 1e6: criterion holds on the grid: True
-R0=2, c from 0.45 to .7071, T from 30 to 1e6: criterion holds on the grid: False
 R0=2, c from 0.25 to .7071, T from 100 to 1e6: criterion holds on the grid: True
