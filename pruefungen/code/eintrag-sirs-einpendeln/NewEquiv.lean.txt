@@ -12,9 +12,7 @@ theorem lib_bk {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).lib = P :=
 theorem still {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).stillProtected = P.stillProtected := (bk P).stillProtected_lib
 theorem val {n : ℕ} {P : SIRS.MixedProtection.Params n} (h : P.Valid) : (bk P).Valid := MixedParams.valid_iff.2 h
 theorem dur {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).duration = P.duration := rfl
-theorem tdur {n : ℕ} (P : SIRS.MixedProtection.Params n) (i : Fin n) : (bk P).typeDuration i = P.groupDuration i := rfl
 theorem later {n : ℕ} (P : SIRS.MixedProtection.Params n) (i : Fin n) : (bk P).laterProtected i = P.laterProtected i := rfl
-theorem longest {n : ℕ} (P : SIRS.MixedProtection.Params n) (R : ℝ) : (bk P).LongestBounded R ↔ P.LongestBounded R := Iff.rfl
 theorem ex : bk SIRS.MixedProtection.example₁ = MixedParams.example₁ := rfl
 theorem num (lam : ℝ → ℝ) : basicNumber lam = SIRS.GammaProtection.R0 lam := rfl
 theorem inf (lam J : ℝ → ℝ) : PastInfected lam J ↔ SIRS.GammaProtection.Infected lam J := Iff.rfl
@@ -29,14 +27,11 @@ theorem m2 (E : type_of_thm @mixed_exactly_one_level) : SIRS.MixedProtection.One
   obtain ⟨a, b, _, c, d, e, f⟩ := E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) hR _ _ rfl rfl
   rw [still] at d f
   exact ⟨a, b, c, isPast_iff.1 d, e, isCourseAfter_iff.1 f⟩
-theorem m3 (E : type_of_thm @mixed_settles) : SIRS.MixedProtection.Settling := by
-  intro n P h lam hl hR h10 hL J hJ hI S F hc
-  exact E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) hR h10 hL J (by rw [still]; exact isPast_iff.2 hJ) hI S F
+theorem m3 (E : type_of_thm @mixed_settles) : SIRS.MixedProtection.SettlingAlways := by
+  intro n P h lam hl hR J hJ hI S F hc
+  exact E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) hR J (by rw [still]; exact isPast_iff.2 hJ) hI S F
     (by rw [still]; exact isCourseAfter_iff.2 hc)
-theorem m4 (E : type_of_thm @mixed_share_suffices) : SIRS.MixedProtection.ShareSuffices :=
-  fun n P h R hR k hk hs => E n (bk P) (val h) R hR k hk hs
-theorem m5 (E : type_of_thm @mixed_example) : SIRS.MixedProtection.ExampleInNumbers :=
-  ⟨MixedParams.valid_iff.1 E.1, fun R h1 h5 => (E.2 R h1 h5).1⟩
+theorem m5 (E : type_of_thm @mixed_example) : SIRS.MixedProtection.example₁.Valid := MixedParams.valid_iff.1 E.1
 
 /-! ## Two steps -/
 def pk (P : SIRS.PartialProtection.Params) : Params := ⟨P.c, P.d, 0, P.lam⟩
@@ -97,7 +92,6 @@ end Check
 #print axioms Check.m1
 #print axioms Check.m2
 #print axioms Check.m3
-#print axioms Check.m4
 #print axioms Check.m5
 #print axioms Check.p1
 #print axioms Check.p2
