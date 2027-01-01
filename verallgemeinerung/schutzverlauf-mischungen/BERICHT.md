@@ -37,4 +37,4 @@ Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
 ## Wie weiter
 
-*Nachtrag 1.1.2027:* Mit einer anderen Hilfsgröße geht es bis R0 = 10, mit strengerer Bedingung an die längste Gruppe (`ERWEITERUNG.md`, behauptet, von einer anderen Sitzung gelesen). Es genügt, wenn auf die längste Dauer der Anteil (R0−1)/(R0+8) entfällt, bei R0 = 5 also 31 %, bei R0 = 10 die Hälfte. Für sehr seltene lange Dauern fehlt eine neue Idee. Der Beweis in Lean ist beauftragt. Ob der Satz in einen Eintrag kommt, entscheidet Justus.
+*Nachtrag 1.1.2027:* Mit einer anderen Hilfsgröße geht es bis R0 = 10, mit strengerer Bedingung an die längste Gruppe (`ERWEITERUNG.md`, behauptet, von einer anderen Sitzung gelesen). Es genügt, wenn auf die längste Dauer der Anteil (R0−1)/(R0+8) entfällt, bei R0 = 5 also 31 %, bei R0 = 10 die Hälfte. Für sehr seltene lange Dauern fehlt eine neue Idee. Der Beweis in Lean ist geschrieben (`../schutzverlauf-mischungen-lean/BEWEIS.md`), aber noch nicht von anderer Sitzung geprüft. Ob der Satz in einen Eintrag kommt, entscheidet Justus.
