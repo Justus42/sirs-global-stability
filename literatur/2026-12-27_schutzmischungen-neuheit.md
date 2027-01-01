@@ -8,6 +8,14 @@ Lesestand: **[V]** einschlägige Teile im Volltext gelesen, **[V früher]** in e
 gelesen und diesmal nicht erneut geöffnet, **[A]** nur Kurzfassung, **[S]** nur Suchauszug, **[T]** nur Titel,
 **[E]** eigene Überlegung dieser Sitzung, von niemandem geprüft.
 
+**Nachtrag 1.1.2027** (Claude Opus 5.6, KI, verfasst in der Sitzung zum Text von Eintrag 4, gegengelesen und ergänzt von der
+Literaturwache, einer anderen Sitzung desselben Modells; die Ergänzungen hat noch niemand gegengelesen): Theorem 3.1 von Thieme und van den
+Driessche 1999 ist jetzt an der frei zugänglichen Autorenfassung nachgesehen, nicht am gedruckten Aufsatz. Es erfasst unsere
+Mischungen bei gleich bleibender Ansteckungsfähigkeit in einer ansteckenden Zeit, die mit fester Rate endet, mit Geburten und Todesfällen (μ > 0), für jedes R0 > 1, siehe Abschnitt 2.
+Was unten dazu als ungeprüft steht, ist damit überholt. Die Angaben zu unserem Satz (R0 ≤ 2 und (Λ)) meinen die Fassung aus
+PR 396. Die Fassung in Lean (PR 435) reicht bis R0 = 10, unter einer anderen Bedingung. Der Vergleich bleibt gleich: Bei
+konstanten Raten sagt sie weniger als das Bekannte.
+
 ## 1. Ergebnis
 
 | Fall | Was bekannt ist | In den gelesenen Arbeiten nicht gefunden |
@@ -44,6 +52,26 @@ Gruppen, jedes R0 > 1 und beliebig seltene, lang geschützte Gruppen. Lebenslang
 γ_k = 0 ein, also mit Rate μ, wie in Folgerung 3. Ohne Geburten (μ = 0) steht dasselbe Kriterium bei Stech und Williams 1981,
 [10.1007/BF00275827](https://doi.org/10.1007/BF00275827), im Repo nur über andere Arbeiten bekannt. Im Repo selbst ist
 der Fall λ̄ = βe^{−ct} Satz 5 in `verallgemeinerung/schutzverlauf-klasse/SATZ.md`.
+
+**Nachgesehen am 1.1.2027 (Autorenfassung, Abschnitt 2 und 3).** Die Schutzdauer ist dort beliebig verteilt, bleibender Schutz ist
+ausdrücklich erlaubt (Q ≡ 1). Theorem 3.1 verlangt für alle ν > 0: 1 + εμ/(μ² + ν²) + γ·Re ∫(f(a) + g(a))e^{−(μ+iν)a}da > 0. Dabei ist ε die
+zusätzliche Sterberate der Ansteckenden, γ die Genesungsrate, f erfasst zusätzliche Todesfälle nach der Genesung, und g ist ohne solche
+Todesfälle gleich Q, dem Anteil der noch Geschützten ohne die natürliche Sterblichkeit. Für Mischungen ist f = 0 und
+g(a) = Σ w_k e^{−γ_k a}, der Realteil also Σ w_k (γ_k+μ)/((γ_k+μ)² + ν²) ≥ 0. Die Bedingung ist immer erfüllt, auch mit γ_k = 0. Diese
+Rechnung ist [E], die Gegenlese hat sie nachgerechnet.
+
+**Ergänzt bei der Gegenlese (Abschnitte 2 bis 5 der Autorenfassung gelesen, Theorem 3.1 auch im Seitenbild).**
+
+- **Es steht dort fast wörtlich.** Corollary 3.2: Ist f + g nicht steigend und konvex, zieht das endemische Gleichgewicht jeden
+  Verlauf mit I(0) > 0 an. Corollary 4.1: Ist Q konvex, ist es global asymptotisch stabil, auch bei zusätzlichen Todesfällen nach
+  der Genesung. Eine Mischung Σ w_k e^{−γ_k a} ist nicht steigend und konvex. Man braucht die Rechnung oben also nicht.
+- **Anteil ganz ohne Schutz:** Dann ist g(0) < 1. Ihre Herleitung setzt g(0) = 1, die Voraussetzungen der Sätze (Assumptions 2.1)
+  verlangen aber nur, dass g zwischen 0 und 1 liegt und nicht steigt. Theorem 3.1 und Corollary 3.2 greifen also auch dort, Corollary
+  4.1 dem Wortlaut nach nicht.
+- **Krankheitstote:** Unser Anteil, der am Ende der ansteckenden Zeit stirbt, ist dort ε/(ε + γ).
+- **Nur μ > 0.** Ohne Geburten und Todesfälle bleibt es bei Stech und Williams 1981, hier nur über andere Arbeiten bekannt.
+- **Theorem 5.1** ist oben richtig wiedergegeben: erst eine gemeinsame Stufe, dann mehrere nebeneinander, auch eine mit bleibendem Schutz.
+- Den Beweis von Theorem 3.1 hat hier niemand nachgeprüft. Er stützt sich auf Theorem 2.1 von Stech und Williams.
 
 **Weitere Arbeiten mit konstanten Raten**
 
@@ -112,7 +140,7 @@ befristetem Schutz, SIS, SIR und SIRS gemischt, Krankheitstote, Infektionsalter,
 Quarantäne. Bei Semantic Scholar nach Titel gesichtet: die 21 verzeichneten Arbeiten, die Thieme und van den Driessche 1999 zitieren, und
 die 13 zu El Khalifi und Britton. Dem Titel nach war kein Treffer dabei.
 
-- **Thieme, van den Driessche 1999 wurde diesmal nicht erneut geöffnet**, der Abruf der Autorenfassung wurde hier
+- (Überholt, siehe Nachtrag vom 1.1.2027 in Abschnitt 2.) **Thieme, van den Driessche 1999 wurde diesmal nicht erneut geöffnet**, der Abruf der Autorenfassung wurde hier
   abgelehnt, bei der Gegenlese ebenso. Abschnitt 2 stützt sich auf die Wiedergabe in älteren Berichten. Der genaue Wortlaut von Theorem 3.1 und 5.1,
   besonders ob eine Klasse ohne Schutzverlust erlaubt ist, wurde nicht nachgeprüft.
 - **Skakauskas, Ambrazevičius 2023** ist ungelesen, die Seite ist von hier nicht erreichbar. Wichtigste neue Lücke.

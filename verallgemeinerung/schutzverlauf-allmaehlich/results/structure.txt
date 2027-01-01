@@ -1,0 +1,2 @@
+sign changes of M along a curve {2: 566, 0: 135, 1: 739}
+(upper, lower) attained at {('edge z=0', 'inside'): 648, ('inside', 'inside'): 329, ('inside', 'deep'): 258, ('edge z=0', 'deep'): 120, ('deep', 'inside'): 57, ('deep', 'deep'): 12, ('edge z=0', 'edge z=0'): 1, ('inside', 'edge z=0'): 2, ('deep', 'edge z=0'): 13}

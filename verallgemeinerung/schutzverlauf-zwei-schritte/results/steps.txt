@@ -1,0 +1,192 @@
+Lemma B, b<=1                                              points  1373474  violated      0  min 5.5e-11
+Lemma B, b>=M(X2)                                          points  1001012  violated      0  min 5.4e-11
+  control: 1<b<M(X2) must fail                             points  1668934  violated 776340  min -4.1e+00
+  R decreasing: 2rM'(r)<=1+M(r)                            points  2889155  violated      0  min 4.9e-01
+Lemma B' (b1<=b2<=1)                                       points  1373474  violated      0  min 4.2e-10
+Lemma B'' (1<b1<=b2, b2>=M, W>=b1)                         points   144119  violated      0  min 2.8e-10
+A1 inequality: 1/y<=X<=1/t                                 points  1500140  violated      0  min 6.8e-07
+--- pairs, edge
+(W1) X>=1, w>1 => a>1>b                                    points     6778  violated      0  min 1.4e-07
+(W2) X<=1, w<1 => a<1<b                                    points    67373  violated      0  min 1.1e-07
+(V1)                                                       points  1102403  violated      0  min 0.0e+00
+(V2)                                                       points   615613  violated      0  min 3.7e-12
+(V3)                                                       points  1255540  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points        0  violated      0  min nan
+(W2) X<=1, w<1 => a<1<b                                    points    67666  violated      0  min 5.0e-05
+(V1)                                                       points  1079876  violated      0  min 5.0e-09
+(V2)                                                       points   571407  violated      0  min 8.5e-13
+(V3)                                                       points  1290370  violated      0  min 9.1e-11
+l(later) <= u(earlier)                                     points   504325  violated      0  min 1.9e-07
+l(earlier) <= u(later)                                     points     7564  violated      0  min 1.0e-05
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points   111280  violated      0  min 9.6e-12
+A2: u>=beta*>=b2                                           points   111280  violated      0  min 1.8e-12
+A2, a1>b1: gain >= loss                                    points     8578  violated      0  min 3.4e-12
+A2: phi1(u)<=0                                             points    70655  violated      0  min 2.3e-08
+B2: W >= w1                                                points    27372  violated      0  min 2.6e-08
+B2: b2>=M(X2)                                              points    27372  violated      0  min 1.7e-06
+B2: u>=1                                                   points    27372  violated      0  min 5.1e-05
+B2, t2>1: gain >= loss                                     points      473  violated      0  min 3.1e-10
+--- pairs, free
+(W1) X>=1, w>1 => a>1>b                                    points    21398  violated      0  min 5.5e-07
+(W2) X<=1, w<1 => a<1<b                                    points    42202  violated      0  min 4.5e-07
+(V1)                                                       points  1952827  violated      0  min 0.0e+00
+(V2)                                                       points   979613  violated      0  min 3.5e-14
+(V3)                                                       points  2115888  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points    73120  violated      0  min 5.0e-05
+(W2) X<=1, w<1 => a<1<b                                    points    51125  violated      0  min 5.0e-05
+(V1)                                                       points  1750411  violated      0  min 1.0e-09
+(V2)                                                       points  1001149  violated      0  min 1.9e-15
+(V3)                                                       points  2100117  violated      0  min 1.1e-15
+l(later) <= u(earlier)                                     points   297171  violated      0  min 1.3e-06
+l(earlier) <= u(later)                                     points   212487  violated      0  min 7.4e-06
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points    28382  violated      0  min 3.0e-11
+A2: u>=beta*>=b2                                           points    28382  violated      0  min 2.2e-12
+A2, a1>b1: gain >= loss                                    points     1415  violated      0  min 1.1e-11
+A2: phi1(u)<=0                                             points    14990  violated      0  min 1.5e-08
+B2: W >= w1                                                points     7025  violated      0  min 1.5e-10
+B2: b2>=M(X2)                                              points     7025  violated      0  min 5.1e-06
+B2: u>=1                                                   points     7025  violated      0  min 4.9e-05
+B2, t2>1: gain >= loss                                     points      322  violated      0  min 3.9e-11
+--- pairs, control k<1, i.e. sigma>1
+(W1) X>=1, w>1 => a>1>b                                    points    33054  violated  33054  min -7.4e+01
+(W2) X<=1, w<1 => a<1<b                                    points    42741  violated  42741  min -4.1e+03
+(V1)                                                       points  1857626  violated      0  min 2.5e-12
+(V2)                                                       points   423021  violated      0  min 3.0e-13
+(V3)                                                       points  2083047  violated      0  min 4.5e-14
+(W1) X>=1, w>1 => a>1>b                                    points    96733  violated  96733  min -7.4e+01
+(W2) X<=1, w<1 => a<1<b                                    points    61887  violated  61887  min -3.4e+03
+(V1)                                                       points  1503142  violated      0  min 1.0e-09
+(V2)                                                       points   949505  violated      0  min 2.8e-13
+(V3)                                                       points  2062893  violated      0  min 5.2e-16
+l(later) <= u(earlier)                                     points   511252  violated   2037  min -1.0e+00
+l(earlier) <= u(later)                                     points        0  violated      0  min nan
+Lemma B, b<=1                                              points  1373622  violated      0  min 5.4e-11
+Lemma B, b>=M(X2)                                          points  1000072  violated      0  min 5.4e-11
+  control: 1<b<M(X2) must fail                             points  1667438  violated 775679  min -4.1e+00
+  R decreasing: 2rM'(r)<=1+M(r)                            points  2888937  violated      0  min 4.9e-01
+Lemma B' (b1<=b2<=1)                                       points  1373622  violated      0  min 1.5e-09
+Lemma B'' (1<b1<=b2, b2>=M, W>=b1)                         points   144530  violated      0  min 5.8e-10
+A1 inequality: 1/y<=X<=1/t                                 points  1500512  violated      0  min 3.6e-07
+--- pairs, edge
+(W1) X>=1, w>1 => a>1>b                                    points     6772  violated      0  min 2.0e-06
+(W2) X<=1, w<1 => a<1<b                                    points    66857  violated      0  min 1.9e-07
+(V1)                                                       points  1101836  violated      0  min 0.0e+00
+(V2)                                                       points   615757  violated      0  min 1.3e-12
+(V3)                                                       points  1255389  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points        0  violated      0  min nan
+(W2) X<=1, w<1 => a<1<b                                    points    67692  violated      0  min 5.0e-05
+(V1)                                                       points  1078964  violated      0  min 9.6e-09
+(V2)                                                       points   572012  violated      0  min 6.3e-12
+(V3)                                                       points  1289750  violated      0  min 7.4e-13
+l(later) <= u(earlier)                                     points   502548  violated      0  min 1.9e-07
+l(earlier) <= u(later)                                     points     7748  violated      0  min 1.0e-05
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points   110915  violated      0  min 6.3e-13
+A2: u>=beta*>=b2                                           points   110915  violated      0  min 5.3e-13
+A2, a1>b1: gain >= loss                                    points     8581  violated      0  min 1.7e-12
+A2: phi1(u)<=0                                             points    70447  violated      0  min 1.6e-08
+B2: W >= w1                                                points    27151  violated      0  min 8.3e-09
+B2: b2>=M(X2)                                              points    27151  violated      0  min 9.1e-07
+B2: u>=1                                                   points    27151  violated      0  min 5.2e-05
+B2, t2>1: gain >= loss                                     points      500  violated      0  min 3.7e-10
+--- pairs, free
+(W1) X>=1, w>1 => a>1>b                                    points    21140  violated      0  min 7.1e-09
+(W2) X<=1, w<1 => a<1<b                                    points    42329  violated      0  min 2.5e-07
+(V1)                                                       points  1951943  violated      0  min 0.0e+00
+(V2)                                                       points   977968  violated      0  min 4.0e-14
+(V3)                                                       points  2115354  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points    72748  violated      0  min 5.0e-05
+(W2) X<=1, w<1 => a<1<b                                    points    51172  violated      0  min 5.0e-05
+(V1)                                                       points  1749677  violated      0  min 1.0e-09
+(V2)                                                       points   999040  violated      0  min 1.4e-15
+(V3)                                                       points  2099785  violated      0  min 1.4e-14
+l(later) <= u(earlier)                                     points   298528  violated      0  min 7.1e-07
+l(earlier) <= u(later)                                     points   212042  violated      0  min 2.7e-06
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points    28552  violated      0  min 2.5e-11
+A2: u>=beta*>=b2                                           points    28552  violated      0  min 4.0e-12
+A2, a1>b1: gain >= loss                                    points     1497  violated      0  min 1.9e-11
+A2: phi1(u)<=0                                             points    15000  violated      0  min 2.6e-08
+B2: W >= w1                                                points     7078  violated      0  min 2.7e-10
+B2: b2>=M(X2)                                              points     7078  violated      0  min 3.8e-06
+B2: u>=1                                                   points     7078  violated      0  min 3.7e-05
+B2, t2>1: gain >= loss                                     points      273  violated      0  min 5.7e-11
+--- pairs, control k<1, i.e. sigma>1
+(W1) X>=1, w>1 => a>1>b                                    points    33064  violated  33064  min -7.4e+01
+(W2) X<=1, w<1 => a<1<b                                    points    42625  violated  42625  min -2.7e+03
+(V1)                                                       points  1856817  violated      0  min 3.4e-13
+(V2)                                                       points   422830  violated      0  min 7.4e-13
+(V3)                                                       points  2081828  violated      0  min 7.2e-15
+(W1) X>=1, w>1 => a>1>b                                    points    97406  violated  97406  min -7.5e+01
+(W2) X<=1, w<1 => a<1<b                                    points    62325  violated  62325  min -8.1e+03
+(V1)                                                       points  1502363  violated      0  min 1.0e-09
+(V2)                                                       points   948088  violated      0  min 6.5e-13
+(V3)                                                       points  2060345  violated      0  min 1.7e-15
+l(later) <= u(earlier)                                     points   510802  violated   1983  min -1.0e+00
+l(earlier) <= u(later)                                     points        0  violated      0  min nan
+Lemma B, b<=1                                              points  1373072  violated      0  min 5.3e-11
+Lemma B, b>=M(X2)                                          points  1001197  violated      0  min 5.5e-11
+  control: 1<b<M(X2) must fail                             points  1666900  violated 775012  min -4.1e+00
+  R decreasing: 2rM'(r)<=1+M(r)                            points  2888931  violated      0  min 4.9e-01
+Lemma B' (b1<=b2<=1)                                       points  1373072  violated      0  min 9.9e-10
+Lemma B'' (1<b1<=b2, b2>=M, W>=b1)                         points   144827  violated      0  min 3.5e-10
+A1 inequality: 1/y<=X<=1/t                                 points  1500212  violated      0  min 7.3e-08
+--- pairs, edge
+(W1) X>=1, w>1 => a>1>b                                    points     6840  violated      0  min 5.6e-08
+(W2) X<=1, w<1 => a<1<b                                    points    67060  violated      0  min 2.1e-07
+(V1)                                                       points  1102383  violated      0  min 0.0e+00
+(V2)                                                       points   615294  violated      0  min 6.8e-12
+(V3)                                                       points  1255300  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points        0  violated      0  min nan
+(W2) X<=1, w<1 => a<1<b                                    points    67970  violated      0  min 5.0e-05
+(V1)                                                       points  1079827  violated      0  min 4.5e-09
+(V2)                                                       points   570560  violated      0  min 1.8e-11
+(V3)                                                       points  1289488  violated      0  min 8.8e-11
+l(later) <= u(earlier)                                     points   503013  violated      0  min 2.0e-07
+l(earlier) <= u(later)                                     points     7532  violated      0  min 2.2e-05
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points   110816  violated      0  min 7.1e-12
+A2: u>=beta*>=b2                                           points   110816  violated      0  min 1.2e-12
+A2, a1>b1: gain >= loss                                    points     8526  violated      0  min 9.8e-13
+A2: phi1(u)<=0                                             points    70798  violated      0  min 3.2e-08
+B2: W >= w1                                                points    27060  violated      0  min 2.9e-09
+B2: b2>=M(X2)                                              points    27060  violated      0  min 3.7e-06
+B2: u>=1                                                   points    27060  violated      0  min 5.2e-05
+B2, t2>1: gain >= loss                                     points      508  violated      0  min 2.0e-11
+--- pairs, free
+(W1) X>=1, w>1 => a>1>b                                    points    21008  violated      0  min 1.1e-06
+(W2) X<=1, w<1 => a<1<b                                    points    42294  violated      0  min 2.4e-07
+(V1)                                                       points  1952783  violated      0  min 0.0e+00
+(V2)                                                       points   977580  violated      0  min 8.2e-15
+(V3)                                                       points  2116028  violated      0  min -2.2e-16
+(W1) X>=1, w>1 => a>1>b                                    points    72039  violated      0  min 5.0e-05
+(W2) X<=1, w<1 => a<1<b                                    points    51084  violated      0  min 5.0e-05
+(V1)                                                       points  1749888  violated      0  min 1.0e-09
+(V2)                                                       points   999011  violated      0  min 3.7e-15
+(V3)                                                       points  2100929  violated      0  min 1.8e-16
+l(later) <= u(earlier)                                     points   297265  violated      0  min 4.3e-07
+l(earlier) <= u(later)                                     points   212344  violated      0  min 5.2e-06
+A1: phi at earlier point, beta=b(later)                    points        0  violated      0  min nan
+A2: W <= w1                                                points    28459  violated      0  min 2.0e-11
+A2: u>=beta*>=b2                                           points    28459  violated      0  min 2.4e-12
+A2, a1>b1: gain >= loss                                    points     1489  violated      0  min 7.6e-12
+A2: phi1(u)<=0                                             points    15002  violated      0  min 8.3e-09
+B2: W >= w1                                                points     7089  violated      0  min 3.4e-10
+B2: b2>=M(X2)                                              points     7089  violated      0  min 1.4e-06
+B2: u>=1                                                   points     7089  violated      0  min 4.2e-05
+B2, t2>1: gain >= loss                                     points      317  violated      0  min 1.3e-10
+--- pairs, control k<1, i.e. sigma>1
+(W1) X>=1, w>1 => a>1>b                                    points    33319  violated  33319  min -7.4e+01
+(W2) X<=1, w<1 => a<1<b                                    points    42566  violated  42566  min -3.4e+03
+(V1)                                                       points  1859099  violated      0  min 1.0e-11
+(V2)                                                       points   422942  violated      0  min 3.8e-12
+(V3)                                                       points  2084024  violated      0  min 5.8e-14
+(W1) X>=1, w>1 => a>1>b                                    points    97245  violated  97245  min -7.5e+01
+(W2) X<=1, w<1 => a<1<b                                    points    62278  violated  62278  min -3.5e+03
+(V1)                                                       points  1504302  violated      0  min 1.0e-09
+(V2)                                                       points   948787  violated      0  min 5.3e-13
+(V3)                                                       points  2063562  violated      0  min 1.1e-15
+l(later) <= u(earlier)                                     points   511233  violated   1962  min -1.0e+00
+l(earlier) <= u(later)                                     points        0  violated      0  min nan

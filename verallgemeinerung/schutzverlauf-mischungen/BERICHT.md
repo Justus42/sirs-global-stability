@@ -17,11 +17,11 @@ Nach jeder Ansteckung entscheidet der Zufall neu, ob der Schutz kurz, lang oder 
 
 Lebenslanger Schutz und Krankheitstod zählen dabei zusammen, ihre Dauer ist etwa die restliche Lebenszeit. Die Dauer schließt die ansteckende Zeit ein.
 
-**Grenzen:** nur eine Bevölkerung, kein Netz. Offen sind R0 über 3, seltene Fälle mit sehr langem Schutz bei größerem R0 (etwa 1 Prozent Krankheitstote bei R0 = 2) und Mischungen ohne eine längste mittlere Dauer.
+**Grenzen:** nur eine Bevölkerung, kein Netz. Offen sind R0 über 3 (bis 10 siehe unten, „Wie weiter“), seltene Fälle mit sehr langem Schutz bei größerem R0 (etwa 1 Prozent Krankheitstote bei R0 = 2) und Mischungen ohne eine längste mittlere Dauer.
 
 ## Was schon bekannt ist
 
-Bleibt die Ansteckungskraft während der ansteckenden Zeit gleich, ist **mehr** bekannt als hier: Aus Thieme und van den Driessche 1999 folgt das Einpendeln dann für jedes R0 über 1, ohne Bedingung an die Dauern. Diese Folgerung ist eine eigene Rechnung und am Original noch nicht geprüft. Der Teilsatz hier betrifft den beliebigen Verlauf der Ansteckungskraft. Neuheit wird nicht behauptet (`../../literatur/2026-12-27_schutzmischungen-neuheit.md`).
+Bleibt die Ansteckungskraft während der ansteckenden Zeit gleich, ist **mehr** bekannt als hier: Aus Thieme und van den Driessche 1999 folgt das Einpendeln dann für jedes R0 über 1, ohne Bedingung an die Dauern. Das gilt mit Geburten und Todesfällen und ist an der frei zugänglichen Autorenfassung nachgesehen (1.1.2027). Der Teilsatz hier betrifft den beliebigen Verlauf der Ansteckungskraft. Neuheit wird nicht behauptet (`../../literatur/2026-12-27_schutzmischungen-neuheit.md`).
 
 ## Beweisidee
 
@@ -37,4 +37,4 @@ Nein, nur gerechnet und mit wenig empfindlichen Suchen:
 
 ## Wie weiter
 
-R0 bis 4 scheint mit derselben Größe noch zu gehen (Faktor etwa 5), ab R0 = 5 nicht mehr. Für alles darüber und für sehr seltene lange Dauern fehlt eine neue Idee. Ob der Teilsatz in Lean und in einen Eintrag kommt, entscheidet Justus.
+*Nachtrag 1.1.2027:* Mit einer anderen Hilfsgröße geht es bis R0 = 10, mit strengerer Bedingung an die längste Gruppe (`ERWEITERUNG.md`). Es genügt, wenn auf die längste Dauer der Anteil (R0−1)/(R0+8) entfällt, bei R0 = 5 also 31 %, bei R0 = 10 die Hälfte. Dieser Satz ist in Lean bewiesen und geprüft (`../schutzverlauf-mischungen-lean/BEWEIS.md`). Inzwischen gibt es einen Beweis für jedes R0 und ohne Bedingung an die längste Gruppe, also auch für sehr seltene lange Dauern (`../schutzverlauf-mischungen-alle/SATZ.md`, Stand dort). Ob der Satz in einen Eintrag kommt, entscheidet Justus.

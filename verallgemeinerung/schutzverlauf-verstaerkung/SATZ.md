@@ -113,6 +113,8 @@ y_i = S_i*g_i'(F_i*)φ_i + g_i(F_i*)σ_i + Rest_i ,     Rest_i = S_i*( g_i(F_i) 
 
 ## 4. Offen: verschieden lange geschützte Menschen und Krankheitstote
 
+*Nachtrag 1.1.2027:* Für Vermutung 8 liegt ein Handbeweis vor, `../schutzverlauf-mischungen-alle/SATZ.md` (behauptet, von zwei anderen Sitzungen gelesen).
+
 **Vermutung 8.** ζ = I + D mit T = E ζ < ∞, I exponentiell mit Rate c, D ≥ 0 unabhängig davon und eine **Mischung aus Exponentialzeiten** (endlich oder unendlich viele Raten, D = 0 mit positiver Wahrscheinlichkeit erlaubt). Dann gilt (∗), also Einpendeln für jedes zulässige λ̄, jedes R0 > 1 und jedes Netz. Mit Sterblichkeit (konstanter Zustrom, siehe unten) ist auch D = ∞ erlaubt, also ein lebenslang geschützter Anteil.
 
 **Bedingung (b) gilt hier immer**, das Gleichgewicht ist also stets lokal stabil ([Q] Satz 4). Es ist nämlich

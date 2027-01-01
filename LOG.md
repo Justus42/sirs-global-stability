@@ -326,3 +326,27 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6, Verfasser und Prüfer zum SIRS-Satz in Lean high, die übrigen Stufen sind hier nicht belegt.
 - **Eingriffe von Justus, bisher 9:** Hauptziel gesetzt; fremde Gegenlese; Karte „Korrigieren, dann einreichen“; Eintrag 3 eingereicht; Angaben zu drei Arbeiten beschafft; „Ja zu 374“; Eintrag 4 trotz ungelesenem Huo; Verstärkungen ausgewählt; Ja zur Folgerung zu Enatsu u. a. Zusammen sind es 97.
 - **Prüfläufe:** 2 überholte abgebrochen, zusammen 48. **Verweigert:** der Merge von 408, einmal automatisch blockiert. Mit der angehängten Merge-Freigabe von Justus ging der zweite Versuch durch. **Sicherheitsfilter:** eine Suche zur Schwankung der Immunitätsdauer gestoppt, nicht umformuliert.
+
+## 1.1.2027, Runde 17, Vorprüfungen zu Eintrag 4
+
+- **Pause:** Justus ließ die Arbeit am 27.12. nach den laufenden Threads ruhen. Am 1.1. um 18:10 Uhr Berliner Zeit gab er drei Vorprüfungen parallel frei, nur dafür. Kein Lean.
+- **Schwankung der Schutzdauer bei realistischer Ansteckung** (419, `pr-419` aus 421): Für kleine Störungen im Kern seit 2011 bekannt, als Faustregel für Epidemien untauglich. Satz A, ein Kriterium für kleine Störungen, ist **behauptet**. Abschnitt 4 des Prüfberichts ist ein eigener Vorschlag des Prüfers, ungelesen und vorerst nicht verwendet.
+- **Gemischte Schutzdauern** (422, von anderer Sitzung gelesen, ohne eigenen Prüfbericht): Über R0 = 3 hinaus nur gerechnet. Die Bemerkung „R0 bis 4 scheint noch zu gehen“ war falsch und ist berichtigt, Satz 1 ist nicht betroffen.
+- **Allmählich nachlassender Schutz** (420, `pr-420` aus 423 und 424): Zwei Stufen sind für kleine Störungen stabil, für jeden Start ist es offen. Vermutung B scheitert schon an kleinen Störungen, **behauptet**.
+- **Gefundene Fehler:** in den Beweisen keiner. In 419 war eine Ergebnisdatei unvollständig, und der Text sagte an drei Stellen mehr als belegt. In 420 fehlten Voraussetzungen, und ein Gitter war zu grob. Berichtigt und nachgelesen.
+- **Eintrag 3:** Gutachten ohne Beanstandung, Registrierung von Justus am 1.1. um 18:06 Uhr angestoßen (beides laut seinen Bildschirmfotos), Nummer steht noch aus. Dateien weiter gesperrt. **Eintrag 4:** 416 und 417 sind vollständig grün und bleiben offen, bis Justus über den Inhalt entschieden hat.
+- **Aufträge:** Opus 5.6, Schwankung und allmählicher Verlust auf high, die übrigen Stufen sind hier nicht belegt.
+- **Eingriffe von Justus, 3:** Pause; Registrierung von Eintrag 3 angestoßen; Vorprüfungen ausgewählt. Zusammen sind es 100.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts. **Sicherheitsfilter:** am 1.1. eine Websuche des Koordinators zu gemessenen Verteilungen der Schutzdauer gestoppt, nicht umformuliert, bleibt als Lücke.
+
+## 1.1.2027, Runde 17, Erweiterungen zu Eintrag 4
+
+- **Auftrag:** Justus stimmte um 18:45 Uhr Berliner Zeit dem Vorschlag zu: gemischte Schutzdauern bis R0 = 10 von Hand, dann Lean; eine Runde zum Schutz in zwei Schritten; zur Schwankung der Schutzdauer nur ein Absatz.
+- **Gemischte Schutzdauern bis R0 = 10** (427, `pr-427` aus 428): Handbeweis, **behauptet**. Lean-Aussage vorab gelesen (430, Nachtrag 432), der Lean-Beweis läuft noch.
+- **Schutz in zwei Schritten, jeder Start** (429, `pr-429` aus 431): Handbeweis, auch für Netze, **behauptet**, kein Lean. Gescheiterte Ansätze in `versuche/schutzverlauf-zwei-schritte.md`. Die Vorprüfung sagte zu Unrecht, das gewöhnliche SIRS sei enthalten, berichtigt in 433.
+- **Gefundene Fehler:** keiner, der einen Satz umwirft. In 429 war eine nicht gebrauchte Zwischenaussage falsch und eine Definition für Netze zu eng. In 427 vier geringe Textbefunde. In der Lean-Aussage war ein Kommentar falsch, und zwei Aussagen waren schwächer als nötig. Berichtigt und nachgelesen.
+- **Literatur:** Im Bericht zur Schwankung der Schutzdauer zwei Aufsätze von Carr ergänzt (426). Der von 2017 ist nur als Abstract gelesen, der andere gar nicht.
+- **Eintrag 3:** Nummer steht weiter aus, Dateien gesperrt. **Eintrag 4:** 416 und 417 bleiben offen.
+- **Aufträge:** Opus 5.6, die Stufen sind hier nicht belegt.
+- **Eingriffe von Justus, 1:** die Zustimmung oben. Zusammen sind es 101. Kein eigener Beweisschritt von ihm.
+- **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts.

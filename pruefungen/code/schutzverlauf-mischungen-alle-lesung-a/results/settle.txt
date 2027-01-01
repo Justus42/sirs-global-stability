@@ -1,0 +1,8 @@
+R0 3, 99.9% rate 2, 0.1% rate 0.001                                S range over the last fifth / S*: 1.000000 .. 1.000000
+R0 3, 50% rate 0.5, 50% rate 0.002                                 S range over the last fifth / S*: 1.000000 .. 1.000000
+R0 50, 99.9% rate 2, 0.1% rate 0.001                               S range over the last fifth / S*: 1.000000 .. 1.000000
+R0 50, 50% rate 0.5, 50% rate 0.002                                S range over the last fifth / S*: 1.000000 .. 1.000000
+R0 1000, 99.9% rate 2, 0.1% rate 0.001                             S range over the last fifth / S*: 1.000000 .. 1.000000
+R0 1000, 50% rate 0.5, 50% rate 0.002                              S range over the last fifth / S*: 1.000000 .. 1.000000
+two towns (R0 20, symmetric), 1% rate 0.001                        S range over the last fifth / S*: 1.000000 .. 1.000000
+control, D in 20 steps with mean 20, R0 3                          S range over the last fifth / S*: 0.483600 .. 1.780343

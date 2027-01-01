@@ -1,0 +1,13 @@
+Lemma 2: bracket                                           True
+Lemma 2: case x <= b                                       True
+Lemma 2: case x > b, collected                             True
+Lemma 2: case x > b, square                                True
+Lemma 3: G - G'                                            True
+Lemma 3: endpoint X = 1                                    True
+Lemma 4: b f(beta, b) factors                              True
+Lemma 4: -v0/(X2-1)                                        True
+A2: P                                                      True
+A2: last identity                                          True
+(9), i.e. U' + J - rho F = J*(phi + ln X)                  True
+rest state: c z* = sigma F* p* + delta p*                  True
+(1)                                                        True

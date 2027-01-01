@@ -1,0 +1,10 @@
+balance (6)                                                ok
+balance (6), theta = 0                                     ok
+y/(SB) = 1/S - 1/B                                         ok
+Cauchy term: product = y^2 rho/(b S B)                     ok
+g(tau) = 0                                                 ok
+g'(t)                                                      ok
+lower bound = g                                            ok
+Re P(i w) for one rate                                     ok
+1/Q^ for two rates                                         ok
+   k = p*q*(a - c)**2/((p + q)**2*(a*q + c*p)) (>= 0, zero only for equal rates)

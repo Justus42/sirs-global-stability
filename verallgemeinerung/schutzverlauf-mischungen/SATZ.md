@@ -1,8 +1,8 @@
 # Gemischte Schutzdauern und Krankheitstote: Einpendeln bei R0 bis 3, wenn keine Gruppe im Mittel über achtmal so lange braucht wie der Durchschnitt
 
-27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Teilergebnis zu Vermutung 8 in [V] = `../schutzverlauf-verstaerkung/SATZ.md`, die offen bleibt. Neuheit nicht behauptet, Suche: `../../literatur/2026-12-27_schutzmischungen-neuheit.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`. Kurzfassung: `BERICHT.md`.
+27.12.2026, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, kein Lean. Teilergebnis zu Vermutung 8 in [V] = `../schutzverlauf-verstaerkung/SATZ.md`. Die ganze Vermutung hat seit dem 1.1.2027 einen Handbeweis ohne Schranke für R0 (`../schutzverlauf-mischungen-alle/SATZ.md`), dieser Text wird dafür nicht gebraucht. Neuheit nicht behauptet, Suche: `../../literatur/2026-12-27_schutzmischungen-neuheit.md`. [Q] = `../schutzverlauf-klasse/SATZ.md`, [C] = `../schutzverlauf-sirs/SATZ.md`. Kurzfassung: `BERICHT.md`.
 
-**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. Auch sie hat eine andere Sitzung desselben KI-Modells gelesen, Stand `f56e645` (`../../pruefungen/pr-400.md`: trägt), aber kein Mathematiker. Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert.
+**Zwei Fassungen.** Die erste (Stand `55f1e5a`: R0 ≤ 2 mit Λ = 8, 3/2 mit 20, 5/4 mit 50) hat eine andere Sitzung gelesen (`../../pruefungen/pr-396.md`: trägt). Diese zweite ist stärker und enthält die erste. Neu sind (3), (4), Lemma 4 bis 6 und die Zahlen in Satz 1. Auch sie hat eine andere Sitzung desselben KI-Modells gelesen, Stand `f56e645` (`../../pruefungen/pr-400.md`: trägt), aber kein Mathematiker. Modell, Folgerung 3 und Abschnitt 4 sind bis auf Zahlen und erläuternde Sätze unverändert. *Nachtrag 1.1.2027:* `ERWEITERUNG.md` enthält mit anderer Hilfsgröße eine Fassung bis R0 = 10. Sie ist in Lean bewiesen und geprüft (`../schutzverlauf-mischungen-lean/BEWEIS.md`), Satz 1 in dieser Datei nicht.
 
 ## 1. Modell und Aussage
 
@@ -39,7 +39,7 @@ die übrigen Gruppen haben Rate γ_k + μ und Anteil c·w_k/(c+μ), und der Ante
 - **Mischungen ohne längste Gruppe** (Raten γ beliebig nahe bei 0): Sie erfüllen (Λ) für kein Λ und bleiben für jedes R0 > 1 offen. Mit Sterblichkeit kommt das nicht vor, dort sind alle Raten mindestens μ,
 - Netze: Dort ist ρ_i = ⟨J_i⟩/⟨F_i⟩ nicht 1/R0. Satz 2 gilt je Stadt, solange 1/ρ_i ≤ 1 + X ist. Eine einfache Bedingung, die das sichert, habe ich nicht.
 
-**Konstante Raten: dort ist mehr bekannt.** Bei gleich bleibender Ansteckungskraft während I folgt die Aussage samt Krankheitstoten für **jedes** R0 > 1 und ohne (Λ) aus dem Kriterium von Thieme und van den Driessche 1999 (Theorem 3.1), siehe auch Stech und Williams 1981 und [Q] Satz 5. Dass das Kriterium alle Mischungen erfasst, ist eine eigene kurze Rechnung des Literaturberichts, am Original noch nicht geprüft. Satz 1 ist dort also schwächer als das Bekannte. Er betrifft den beliebigen Verlauf von λ̄. Unter anderen Bedingungen gibt es dazu Gripenberg 1981 und Enatsu, Nakata, Muroya 2012 (Einzelheiten im Literaturbericht).
+**Konstante Raten: dort ist mehr bekannt.** Bei gleich bleibender Ansteckungskraft während I folgt die Aussage samt Krankheitstoten für **jedes** R0 > 1 und ohne (Λ) aus dem Kriterium von Thieme und van den Driessche 1999 (Theorem 3.1), siehe auch Stech und Williams 1981 und [Q] Satz 5. Dass das Kriterium mit Geburten und Todesfällen alle Mischungen erfasst, ist seit dem 1.1.2027 an der frei zugänglichen Autorenfassung nachgesehen (Literaturbericht, Abschnitt 2). Satz 1 ist dort also schwächer als das Bekannte. Er betrifft den beliebigen Verlauf von λ̄. Unter anderen Bedingungen gibt es dazu Gripenberg 1981 und Enatsu, Nakata, Muroya 2012 (Einzelheiten im Literaturbericht).
 
 *Sättigung:* Mit J = S·g(F) wie in [V] Abschnitt 3 und einer Bevölkerung ist ⟨J/S⟩ = ⟨g(F)⟩ ≤ g'(0)⟨F⟩, also 1/ρ ≤ g'(0)∫λ̄ = R0. Satz 2 greift also ebenso, und der Beweis von [V] Satz 7 geht damit für eine Bevölkerung durch (dort Voraussetzungen 2 bis 6).
 
@@ -160,7 +160,7 @@ Keines davon ist durch [C] oder [Q] Satz 1 erfasst: Dort müsste die ansteckende
 
 - **Was gegenüber der ersten Fassung neu ist.** Dort stand in (3) überall ln u_γ, mit Gewicht 1 + 1/γ. Hier steht beim Anteil 1/γ stattdessen u_γ − 1. In (4) wird dadurch aus (1/γ)(v·a + b) der Term (1/γ)(u_γ−1)², der nahe am Gleichgewicht doppelt so groß ist wie b und nicht von v abhängt.
 - **Λ ist fast ausgereizt.** Mit dieser Größe N trägt der Weg nach der Rechnung (`reach.py`, Raster) bis etwa Λ = 8,5 bei R0 = 3, 24 bei R0 = 2, 84 bei R0 = 1,5.
-- **R0 bis 4** scheint noch zu gehen, mit Λ um 5. Dafür müsste (Λ) auch in Fall B benutzt werden. Nicht bewiesen. Ab R0 = 5 geht es mit dieser Größe nicht.
+- **Über R0 = 3 hinaus** (berichtigt am 1.1.2027): Mit genau dieser Größe endet der Weg bei R0 ≈ 3,76, die Zahl zu R0 = 4 in `results/reach.txt` ist zu günstig (Raster). Mit einem Vorfaktor vor dem Anteil mit ln u_γ reicht er nach der Rechnung bis R0 = 10, mit kleinerem Λ. Nicht bewiesen, siehe `VORPRUEFUNG.md`.
 - **Die Hürde bei seltenen Gruppen mit sehr langem Schutz:** Fast alle sind in dieser Gruppe, kaum jemand ist infiziert, S ist winzig. Dann ist −ln s in (4) groß, und nichts gleicht es aus. Weitere Versuche: `../../versuche/schutzverlauf-mischungen.md`.
 
 ## 6. Rechnungen (`sh run_all.sh`, etwa acht Minuten Rechenzeit, auf vier Kernen drei)
@@ -174,6 +174,7 @@ Nur `lemma_check.py` gehört zum Beweis, es rechnet exakt. Alles andere ist Glei
 | `reach.py` | Reichweite von (4) | siehe Abschnitt 5 |
 | `mixsearch.py` | Suche nach Verletzungen von (∗) ohne (Λ) und mit R0 weit über 3, auch kurze Perioden | keine in 5 000 Fällen. Wenig empfindlich: Im falschen Kontrollfall findet sie nur 80 von 2 500 |
 | `focus.py` | gezielte Suche: kleine Gruppe mit sehr langem Schutz, alle anderen fast sofort wieder empfänglich, F bis 10 000 | keine Verletzung. Eine Scheinverletzung auf dem groben Gitter verschwindet beim Nachrechnen mit der Differentialgleichung |
+| `extend_check.py` | Wege über R0 = 3 hinaus (`VORPRUEFUNG.md`), nicht Teil des Beweises | hält bis R0 = 10 mit kleinerem Λ, Kontrollen schlagen fehl |
 | `slow_limit.py` | Grenzfall: seltene Gruppe mit sehr langem Schutz, sehr langsame Wellen | keine Verletzung |
 
 ## 7. Schwache Stellen
@@ -182,4 +183,4 @@ Nur `lemma_check.py` gehört zum Beweis, es rechnet exakt. Alles andere ist Glei
 2. Fall A: die Schranke u ≥ (1 + x/X')/Λ und das Ersetzen von X' durch X.
 3. Fall B: die Aufteilung nach β und das Vorzeichen −βG = q − β + c.
 4. Satz 1 stützt sich ganz auf [Q] 4 und 5, Folgerung 3 zusätzlich auf [C] Folgerung 3.
-5. Die Literatursuche hat Lücken (Abschnitt 6 dort), Thieme und van den Driessche 1999 wurde für den Vergleich nicht erneut geöffnet.
+5. Die Literatursuche hat Lücken (Abschnitt 6 dort), Thieme und van den Driessche 1999 ist an der Autorenfassung nachgesehen, nicht am gedruckten Aufsatz, und der Beweis dort ist nicht nachgeprüft.

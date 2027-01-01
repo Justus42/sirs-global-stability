@@ -1,0 +1,2 @@
+two steps (theorem)                2972 forces, smallest excess 2.31e-07, negative beyond 1e-7: 0
+control: three stages, sigma<0.02  1477 forces, smallest excess -1.77e-04, negative beyond 1e-7: 27

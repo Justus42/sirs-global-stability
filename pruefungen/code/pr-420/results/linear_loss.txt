@@ -1,0 +1,11 @@
+rigorous: |G|/(F|K|) - 1 < 0 means |g(iw)| > 1, unstable for a suitable infectivity
+  c=1 F=0.3 w=4.525: [-0.0012588052 +/- 2.57e-11]  negative: True  R0 = [1.4463596 +/- 4.45e-8]
+  c=1 F=1 w=5.3: [-0.00044529499 +/- 4.81e-12]  negative: True  R0 = [2.4621551 +/- 4.84e-8]
+  c=1 F=2 w=5.7: [0.0082710502 +/- 2.30e-11]  negative: False  R0 = [3.8615277 +/- 6.80e-9]
+  c=30 F=0.005 w=6.1: [-2.2970144e-6 +/- 3.07e-14]  negative: True  R0 = [1.0026656 +/- 2.56e-8]
+  c=0.2 F=0.05 w=4.2: [-9.0825343e-5 +/- 1.23e-13]  negative: True  R0 = [1.2748964 +/- 4.82e-8]
+floating scan: largest R0 on the grid with a violation
+  c=0.2: R0, F, margin, w = 3.991 0.546 -6.257e-05 5.5
+  c=1: R0, F, margin, w = 2.604 1.099 -0.0003235 5.7
+  c=5: R0, F, margin, w = 1.796 1.215 -0.0001171 11.8
+  c=30: R0, F, margin, w = 1.078 0.1488 -4.401e-07 12.2

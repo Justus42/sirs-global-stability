@@ -1,0 +1,15 @@
+steps of (5), smallest (scaled) difference and smallest g: 5.5e-06 9.8e-12
+pointwise, smallest value of (4): 1.30e-06  near the equilibrium: 3.15e-10
+control, y* replaced by 1.2 y* and 0.8 y* in (4): -0.093 -131.098
+mixtures: 4000 courses, 1/rho from 1.07 to 9.16e+03
+   smallest <ln(S/rho)> 6.25e-13, (2) violated 0, smallest -6.46e-14; (3) violated 0, smallest -6.66e-16
+   smallest value of (4) -5.71e-17, largest error in the balance (6), courses with S > 0.02: 2.7e-09
+control: D gamma, shape 1.5: 1000 courses, 1/rho from 1.05 to 828
+   smallest <ln(S/rho)> 2.92e-08, (2) violated 997, smallest -7.79e-01; (3) violated 992, smallest -8.04e-03
+   smallest value of (4) 8.73e-12, largest error in the balance (6), courses with S > 0.02: 5.6e-15
+control: D gamma, shape 3: 1000 courses, 1/rho from 1.06 to 1.59e+03
+   smallest <ln(S/rho)> -3.53e-06, (2) violated 961, smallest -6.95e+00; (3) violated 990, smallest -3.97e-02
+   smallest value of (4) 2.59e-11, largest error in the balance (6), courses with S > 0.02: 1.1e-09
+control: falling hazard: 1000 courses, 1/rho from 1.08 to 3.97e+03
+   smallest <ln(S/rho)> 2.77e-09, (2) violated 120, smallest -3.77e-04; (3) violated 0, smallest 2.27e-11
+   smallest value of (4) 7.56e-11, largest error in the balance (6), courses with S > 0.02: 1.3e-11
