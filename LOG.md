@@ -350,3 +350,18 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6, die Stufen sind hier nicht belegt.
 - **Eingriffe von Justus, 1:** die Zustimmung oben. Zusammen sind es 101. Kein eigener Beweisschritt von ihm.
 - **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 48. **Verweigert:** nichts.
+
+## 1.1.2027, Runde 17, gemischter Schutz und Schutz in zwei Schritten in Lean
+
+- **Auftrag:** Justus stimmte um 19:27 Uhr Berliner Zeit zu, auch den Schutz in zwei Schritten in Lean zu beweisen. Die Bedingungen beim gemischten Schutz zu streichen war eine Runde des Koordinators.
+- **Gemischter Schutz bis R0 = 10** (435, `pr-435` aus 439): in Lean bewiesen, **geprüft**.
+- **Gemischter Schutz ohne Bedingung, jedes R0 > 1** (452): in Lean bewiesen, **geprüft** (448, Aussage vorab 447). Der Handbeweis reicht weiter und bleibt **behauptet** (442, 443, Nachtrag 449). Gemergt ist seine vierte Fassung (sha256 `7a8ada72…`), gegenüber der dritten, gelesenen ist nur der Kopf geändert, der Prüfer hat das verglichen.
+- **Schutz in zwei Schritten, eine Bevölkerung** (436, mit 452 auf `main`): in Lean bewiesen, **geprüft** (445, Nachtrag 446, Beweisweg 437, Aussage 438). Für Netze hat der Lean-Beweis die Prüfung am Patch bestanden (444, Aussage 441), der Pull Request steht noch aus.
+- **Warum 436 nicht einzeln kam:** GitHub meldete nach dem Merge von 435 einen Konflikt. 452 enthält 436 unverändert. 436 war für sich ebenfalls vollständig grün.
+- **Literatur** (440, 450, `pr-450` aus 451): bei konstanten Raten mit Geburten und Todesfällen ist der gemischte Schutz seit Thieme und van den Driessche 1999 bekannt. Kein fremder Lean-Beweis dieser Sätze gefunden. Neuheit wird nicht behauptet.
+- **Gefundene Fehler:** keiner in einem Beweis. In 450 eine falsche Quellenangabe und ein übersehener früherer Fund, berichtigt. Sonst nur Wortlaut.
+- **Eintrag 3** ist registriert als PALOMAR-2027-01-01-000229 (1.1., 19:20 Uhr Berliner Zeit, Commit `dcd99fe8c4ce425f7c98b6308a7e54262e7a1cd1`). Sperre beendet. **Eintrag 4:** nimmt die starke Fassung des gemischten Schutzes, 416 und 417 bleiben offen.
+- **Ein Lauf auf `main` war rot** (`34fca24`, Merge von 420): GitHub konnte beim Laden von Mathlib github.com nicht auflösen. Kein Beweisfehler, spätere Commits sind grün. Nicht wiederholt.
+- **Aufträge:** Opus 5.6. Nachtrag zum Abschnitt davor: Schutz in zwei Schritten (429) lief laut Koordinator auf high. Die übrigen Stufen sind hier nicht belegt.
+- **Eingriffe von Justus, 2:** Lean für zwei Schritte; erst nur Eintrag 4, der Rest auf die Ideenliste in `STATUS.md`. Zusammen sind es 103. Kein eigener Beweisschritt von ihm.
+- **Prüfläufe:** zwei überholte Läufe zu 436 abgebrochen, zusammen 50. **Verweigert:** nichts.
