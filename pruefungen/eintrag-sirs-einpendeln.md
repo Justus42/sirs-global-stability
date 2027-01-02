@@ -243,3 +243,60 @@ Die Prüfung des Beweises zu `delay_*`. Bis dahin bleiben die Stellen „OFFEN�
 | Eintrag zur Altersstruktur | **unberührt**, gleich dem eingereichten Commit `dcd99fe` und `main`: Texte, Lean-Dateien, Comparator, `lean/SIRS/AgeStructure/`, Lean- und Mathlib-Version. In den gemeinsamen Dateien (`lakefile.toml`, `SIRS.lean`, Skripte, `lean/README.md`) kommt nur das fünfte Paar dazu, keine Prüfung fällt weg |
 
 Offen: der volle Lauf samt Comparator lief beim Lesen noch.
+
+## 11. Nachlese zu gemischtem Schutz, Krankheitstoten und Schutz in zwei Schritten, Stand `74a50b6` (PR 417)
+
+2.1.2027, Claude Opus 5.6 (KI), dieselbe Sitzung, an Aussagen, Beweisen und Texten nicht beteiligt. Gelesen ist jede Änderung gegenüber `7c3dc32` im Ordner des Eintrags, in `ChallengeWaningSIRS.lean`, `SolutionWaningSIRS.lean`, `comparator-waning-sirs.json` und `lean/README.md`. Dazu der noch nicht gepushte Nachtrag `gesammelt-nach-74a50b6.patch` (sha256 `16c508bc2576bc53ed6a4ed3a1c0aedf9f7403df8f868717ac252d4d05fbe2dc`, drei Textstellen). Entwürfe hatte ich vorab dreimal gelesen, diese Befunde sind eingearbeitet.
+
+### Urteil
+
+**Die Lean-Dateien sind ohne Befund. Titel und Abstract sind vorlagereif.** Drei Kleinigkeiten betreffen andere Texte und ändern an keiner Aussage etwas.
+
+1. **EXPLAINER, Abschnitt zu den KI-Modellen:** Bei den Lesungen der Aussagen vor dem Beweis fehlt die zum Schutz in zwei Schritten (`schutzverlauf-zwei-schritte-lean-aussage/BERICHT.md`). In `formalization.yaml` steht sie.
+2. **`verallgemeinerung/schutzverlauf-mischungen-alle-lean/BEWEIS.md`:** Dort steht noch „behauptet, bis auch der volle GitHub-Lauf grün ist“. Der Lauf zu PR 452 ist grün, gemergt als `0de250c`. Der EXPLAINER verlinkt die Datei.
+3. **Die drei Stellen im Nachtrag** sind richtig und sollten hinein. Ohne ihn zeigt „follows that one“ bei der festen Verzögerung auf den falschen Beweis.
+
+### Was die sechs neuen Sätze sagen
+
+Alle für R0 > 1, soweit nichts anderes dasteht.
+
+- **`mixed_exactly_one_course`, `mixed_exactly_one_level`, `mixed_settles`:** eine Bevölkerung. Nach einer ersten Phase mit Rate c wird bei jeder Ansteckung neu gezogen, welche von endlich vielen Schutzarten folgt. Jede endet mit konstanter Rate γ_i ≥ 0. Zu jeder zulässigen Vergangenheit gibt es genau einen Verlauf (ohne Bedingung an R0), es gibt genau ein Gleichgewicht mit Infektion, und jeder Verlauf mit Infektion in der Vergangenheit läuft dorthin. Keine Schranke an R0 und keine Bedingung an Zahl, Länge oder Häufigkeit der Arten.
+- **Lebenslanger Schutz und Krankheitstote** sind Arten mit γ_i = 0 und verlangen natürliche Todesfälle, m > 0. Die Zahl der Geburten ist konstant, angesteckt wird nach Anzahl.
+- **`mixed_ordinary_equations`:** Der Verlauf erfüllt die üblichen Differentialgleichungen, für jedes R0.
+- **`mixed_example`:** Ein Zahlenbeispiel ist zulässig, und zu jedem R0 > 1 gibt es dort einen Ansteckungsverlauf und eine Vergangenheit, die alle Voraussetzungen erfüllen. Der Hauptsatz ist also nicht leer.
+- **`partial_protection_settles`:** eine geschlossene Bevölkerung, erst voller, dann teilweiser Schutz mit fester Empfänglichkeit 0 < σ < 1, ansteckend nur bei vollem Schutz. Genau ein Gleichgewicht, genau ein Verlauf, jeder Verlauf mit Infektion läuft ins Gleichgewicht.
+
+### Lean, am Commit `74a50b6` gebaut
+
+| Geprüft | Ergebnis |
+|---|---|
+| Bau von Challenge und Solution | **ohne Fehler**, Lücken nur in Challenge, wie vorgesehen |
+| Eigener Vergleich (`Compare.lean`, Abschnitt 7) | 32 Sätze, **164 Deklarationen, kein Unterschied**. Die CHECKLISTE nennt 496, das ist eine andere Zählweise der Verfasser |
+| Axiome | nur propext, Classical.choice, Quot.sound |
+| `leanchecker SolutionWaningSIRS`, `source_check.py`, Kopfzeile `module` in jeder Lean-Datei | **in Ordnung** |
+| **Gegenrichtung**, `code/eintrag-sirs-einpendeln/NewEquiv.lean.txt` und `OdeEquiv.lean.txt` | In Lean bewiesen: Aus den Sätzen des Eintrags folgen die Bibliotheksaussagen `ExactlyOneCourse`, `OneEquilibrium`, `SettlingAlways` und `OrdinaryEquations` zum gemischten Schutz und die drei zum Schutz in zwei Schritten, der Verlauf dort nur für R0 > 1. Der Eintrag ist also nicht schwächer als das Geprüfte, mit dieser einen Ausnahme |
+| Beweise in der Bibliothek | **nicht erneut geprüft**, siehe `pr-435.md`, `schutzverlauf-mischungen-alle-lean.md`, `schutzverlauf-zwei-schritte-lean-beweis/BERICHT.md`. Die fünf Dateien zu `settlingAlways` haben die dort genannten Prüfsummen |
+| Namen in Comparator, Challenge, `alignment`, EXPLAINER, CHECKLISTE | **gleich**, je 32 |
+
+sha256: Challenge `575d1403c2e5c0e58bab5341f759c9f0ecd345c6191baa19e19fae456faf179e` (993 Zeilen), Solution `99721a910479a443a869e0a02b9282fd6b009d42e5ed445c4770cbbfe90c90a5`.
+
+### Texte
+
+| Geprüft | Ergebnis |
+|---|---|
+| Abstract gegen die Sätze, englisch und deutsch | **stimmt.** Alle Grenzen stehen da: feste Raten, eine Bevölkerung, jedes Mal neu gezogen, Geburten und Todesfälle für lebenslangen Schutz und Krankheitstote, bei zwei Schritten geschlossen und ansteckend nur bei vollem Schutz |
+| Abstract in `formalization.yaml` und `KURZFASSUNG.md` | **wortgleich**, 5689 Zeichen |
+| Neuheit | **wird nirgends behauptet.** Bei konstanter Ansteckungsfähigkeit nennt der Text den Satz zum gemischten Schutz ausdrücklich bekannt (Thieme und van den Driessche 1999, Theorem 3.1 und Corollary 3.2, an der Autorenfassung verglichen). Zum Schutz in zwei Schritten steht da, dass Thieme und Yang 2002 den Fall enthalten könnten und nur das Abstract gelesen ist |
+| Wirklichkeitsnähere Ansteckungsverläufe | als **gerechnet, nicht bewiesen** gekennzeichnet, nicht im Abstract. Die Zahlen stimmen mit dem Bericht überein |
+| Beweisidee zum gemischten Schutz, mit Nachtrag | **richtig beschrieben.** Die erste der drei Ungleichungen ist `pointwise`, die zweite `later_bound`, die dritte `div_mean_le` mit der Energie. Dass die letzten beiden „nur begrenzt viel ausgeben lassen“, ist für Laien vereinfacht, aber zutreffend. Die festen Raten braucht man dort |
+| Kemppainen und Zacher, Feng und Li | Abschnitt 2.2 und Lemma 2.1, 2.2 **nachgelesen**, richtig wiedergegeben. Die Herleitung selbst steht in `pr-450.md` |
+| Netze, unendlich viele Arten, zwei Schritte im Netz | überall als **nicht Teil des Eintrags** gekennzeichnet |
+| Stand der Suche vom 1.1.2027 und das Malaria-Modell | stimmt mit dem Literaturbericht, `pr-450.md` und `palomar-netzsatz/formalization.yaml` überein. Den fremden Pull Request habe ich nicht geöffnet |
+| Links und genannte Dateien | **alle vorhanden** im Stand `74a50b6`, keine offene Markierung |
+| `lean/README.md`, `SIRS.lean`, Prüfskripte | In den gemeinsamen Dateien kommt nur der Eintrag dazu, `main` ist enthalten, keine Prüfung fällt weg |
+
+### Offen
+
+- Der volle GitHub-Lauf mit `lake comparator` lief beim Lesen noch. Im Container läuft der Comparator nicht.
+- Titel und Abstract brauchen Justus' Freigabe. Ein Modell einer anderen Familie und ein Mathematiker haben den neuen Teil nicht gelesen.
+- Dieser Abschnitt gilt für `74a50b6` mit dem genannten Nachtrag. Ändert sich mehr, ist der Unterschied noch einmal zu lesen.
