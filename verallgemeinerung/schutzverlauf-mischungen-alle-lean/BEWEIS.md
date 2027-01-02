@@ -1,6 +1,6 @@
 # Gemischter Schutz: Einpendeln für jedes R0, der Beweis in Lean
 
-1.1.2027, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/MixedProtection/`. Eine unbeteiligte Sitzung desselben KI-Modells hat Beweis und Text geprüft (`../../pruefungen/schutzverlauf-mischungen-alle-lean.md`, bestanden). Status **behauptet**, bis auch der volle GitHub-Lauf grün ist. Kein Mathematiker hat ihn gelesen. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen und freigegeben, danach kam nur im Kopftext „or about local stability“ hinzu. Handbeweis: `../schutzverlauf-mischungen-alle/SATZ.md`. Neuheit wird nicht behauptet.
+1.1.2027, Claude Opus 5.6 (KI). In Lean ausgeführt in `lean/SIRS/MixedProtection/`. Eine unbeteiligte Sitzung desselben KI-Modells hat Beweis und Text geprüft (`../../pruefungen/schutzverlauf-mischungen-alle-lean.md`, bestanden). Status **geprüft**: Der volle GitHub-Lauf zu Pull Request 452 ist grün, gemergt als `0de250ce9c24581b23ea8b4c13d9ec1c7422ee1c`. Kein Mathematiker hat ihn gelesen. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen und freigegeben, danach kam nur im Kopftext „or about local stability“ hinzu. Handbeweis: `../schutzverlauf-mischungen-alle/SATZ.md`. Neuheit wird nicht behauptet.
 
 ## 1. Was bewiesen ist
 
