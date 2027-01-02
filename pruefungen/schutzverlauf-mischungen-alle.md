@@ -41,3 +41,15 @@ Der Status bleibt **behauptet**: kein Lean, kein Mathematiker, Prüfer und Verfa
 **Nicht geprüft:** das Programm des Verfassers im Einzelnen (kein Teil des Beweises), die Aussagen über Thieme und van den Driessche 1999, die Neuheit und die Schätzung zu Lean.
 
 Nachrechnen: `python3 recheck.py` (etwa 30 Sekunden), `python3 control.py`. Ausgaben daneben.
+
+## 5. Nachtrag zur zweiten Fassung (sha256 `707ad330d22146704a22e63327a4129dee8df990190134cfe22cfcd6e836a625`)
+
+Unterschied zur ersten Fassung gelesen. **Das Urteil gilt auch für diese Fassung**, die drei Befunde sind behoben. Beweisschritte sind nicht geändert, nur ergänzt.
+
+- *Mittelwert in Satz 1:* Periode oder invariantes Maß. Damit stimmt auch der Zusatz zur Gleichheit.
+- *Vertauschen in (2) und (3):* Begründung richtig. Z ist Lipschitz-stetig, weil Z' = y − r beschränkt ist.
+- *Folgerung 3 im Netz (neu):* trägt. In W_i' heben sich J_i, der Rückfluss und die Übergänge am Ende der ansteckenden Zeit weg, es bleibt μ_i − μ_iW_i. Also geht W_i gegen 1, und S_i = 1 − P_i∗J_i gilt auf den Grenzverläufen. Mit M_j(0) = 0 ist W_j(0) = N_j(0), und weil alle Summanden ≥ 0 sind, folgen S_j ≤ W_j und P_j∗J_j ≤ W_j. λ̄_ij ≤ const·P_j gilt, weil P_j die Krankheitstoten mitzählt. Die Ungleichung für S_i' in (iv) stimmt, weil der Rückfluss ≥ 0 ist. [C] Abschnitt 6 (iii) und (iv) benutzen sonst nichts über die Sterblichkeit. Voraussetzung 2 aus [C] entfällt zu Recht, an ihre Stelle tritt (∗).
+
+**Dritte Fassung** (sha256 `b4ea5b04d41d8de0e7f603a489f3dc5ac99d3dacec730e4894b2aeac30855f51`): Unterschied gelesen, das Urteil gilt auch für sie. Am Beweis ist nichts geändert. Satz 2 nennt jetzt seine Voraussetzungen ausdrücklich, sie stimmen mit [Q] und [V] Abschnitt 3 überein. Der Zusatz zu μ = 0 in Folgerung 3 stimmt (T wäre unendlich). Die Sätze zu Lean im Kopf und in Abschnitt 7 habe ich nicht geprüft.
+
+**Zusammengefasst:** Gelesen sind alle drei Fassungen von `SATZ.md`, die erste (`d6ec42d9…`) ganz, die zweite (`707ad330…`) und die dritte (`b4ea5b04…`) im Unterschied zur jeweils vorigen. Folgerung 3 im Netz steht mit Beweis ab der zweiten Fassung darin, in der dritten ist der Beweis wörtlich gleich. Aussage und Beweis sind hier geprüft: trägt, gestützt auf [C] Abschnitt 6 und [Q] 4 bis 6, die hier nicht erneut geprüft sind. Status behauptet.

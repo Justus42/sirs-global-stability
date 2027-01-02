@@ -1,0 +1,352 @@
+module
+
+public import SIRS.MixedProtection.MainAll
+
+/-!
+Independent check of `settlingAlways`. The model is written down again without any definition of `SIRS/`: deaths from the
+disease have a share `α` of their own, the probability of still being protected is a closed formula, the infections `J` are one
+function on the whole time axis, and all sums over infections run over the time `a` since the infection. `settles` then follows
+from the theorem of the repository. `ordinary` is the classical case of constant infectivity, with derivatives, the living and
+the dead counted separately.
+-/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory
+
+namespace PrueferMix
+
+/-- Probability that the first stage (rate `c`) is over and the second (rate `g`) is not, time `a` after the start. -/
+noncomputable def second (c g a : ℝ) : ℝ :=
+  if g = c then c * a * Real.exp (-(c * a)) else c * (Real.exp (-(g * a)) - Real.exp (-(c * a))) / (c - g)
+
+variable {n : ℕ}
+
+/-- `c`: end of the first stage, `m`: births and natural deaths, `α`: share of deaths from the disease at the end of the first
+stage, `w i`: share of type `i`, `g i`: rate at which protection of type `i` ends (`0`: never). -/
+structure Data (c m α : ℝ) (w g : Fin n → ℝ) : Prop where
+  c_pos : 0 < c
+  m_nonneg : 0 ≤ m
+  α_nonneg : 0 ≤ α
+  w_nonneg : ∀ i, 0 ≤ w i
+  sum_le : α + ∑ i, w i ≤ 1
+  g_nonneg : ∀ i, 0 ≤ g i
+  /-- Without births there are no deaths from the disease and no lifelong protection. -/
+  closed : m = 0 → α = 0 ∧ ∀ i, 0 < g i
+
+/-- Share of those infected time `a` ago who are not susceptible, or dead of the disease and not yet replaced. -/
+noncomputable def prot (c m α : ℝ) (w g : Fin n → ℝ) (a : ℝ) : ℝ :=
+  Real.exp (-(m * a)) * (Real.exp (-(c * a)) + ∑ i, w i * second c (g i) a + α * (1 - Real.exp (-(c * a))))
+
+/-- Its mean. -/
+noncomputable def mean (c m α : ℝ) (w g : Fin n → ℝ) : ℝ := (1 + c * (∑ i, w i / (g i + m) + α / m)) / (c + m)
+
+/-- Infectivity time `a` after the infection, bounded, and `0` when the protection is over. -/
+structure Infectivity (P lam : ℝ → ℝ) : Prop where
+  meas : Measurable lam
+  nonneg : ∀ a, 0 ≤ a → 0 ≤ lam a
+  le : ∃ C, ∀ a, 0 ≤ a → lam a ≤ C * P a
+
+/-- `J t` infections per unit of time at time `t`, given for `t < 0`; `x` susceptible; `F` force of infection. -/
+structure Course (P lam J x F : ℝ → ℝ) : Prop where
+  J_meas : Measurable J
+  past_nonneg : ∀ t < 0, 0 ≤ J t
+  past_bdd : ∃ C, ∀ t < 0, J t ≤ C
+  start : 0 ≤ x 0
+  x_cont : ContinuousOn x (Ici 0)
+  F_meas : Measurable F
+  F_bdd : ∀ T, ∃ C, ∀ t, 0 ≤ t → t ≤ T → |F t| ≤ C
+  J_eq : ∀ t, 0 ≤ t → J t = x t * F t
+  x_eq : ∀ t, 0 ≤ t → x t = 1 - ∫ a in Ioi 0, P a * J (t - a)
+  F_eq : ∀ t, 0 ≤ t → F t = ∫ a in Ioi 0, lam a * J (t - a)
+
+section translate
+
+open SIRS.MixedProtection
+
+/-- Deaths from the disease become a type. Its rate is `0`; without births, where there are none, any positive number. -/
+noncomputable def par (c m α : ℝ) (w g : Fin n → ℝ) : Params (n + 1) :=
+  ⟨c, m, Fin.cons α w, Fin.cons (if m = 0 then 1 else 0) g⟩
+
+variable {c m α : ℝ} {w g : Fin n → ℝ}
+
+theorem Data.valid (h : Data c m α w g) : (par c m α w g).Valid := by
+  refine ⟨h.c_pos, h.m_nonneg, fun i => ?_, ?_, fun i => ?_, fun i => ?_⟩
+  · refine Fin.cases ?_ (fun i => ?_) i
+    · exact h.α_nonneg
+    · exact h.w_nonneg i
+  · rw [Fin.sum_univ_succ]; exact h.sum_le
+  · refine Fin.cases ?_ (fun i => ?_) i
+    · change 0 ≤ if m = 0 then (1 : ℝ) else 0
+      split_ifs <;> norm_num
+    · exact h.g_nonneg i
+  · refine Fin.cases ?_ (fun i => ?_) i
+    · change 0 < (if m = 0 then (1 : ℝ) else 0) + m
+      split_ifs with h0
+      · rw [h0]; norm_num
+      · rw [zero_add]; exact lt_of_le_of_ne h.m_nonneg (Ne.symm h0)
+    · change 0 < g i + m
+      rcases h.m_nonneg.eq_or_lt with h0 | h0
+      · rw [← h0, add_zero]; exact (h.closed h0.symm).2 i
+      · exact add_pos_of_nonneg_of_pos (h.g_nonneg i) h0
+
+theorem second_eq (c g a : ℝ) :
+    ∫ s in 0..a, c * Real.exp (-c * s) * Real.exp (-g * (a - s)) = second c g a := by
+  unfold second
+  split_ifs with h
+  · subst h
+    have e : ∀ s, g * Real.exp (-g * s) * Real.exp (-g * (a - s)) = g * Real.exp (-(g * a)) := fun s => by
+      rw [mul_assoc, ← Real.exp_add]; congr 2; ring
+    simp only [e, intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+    ring
+  · have h' : c - g ≠ 0 := sub_ne_zero.2 (Ne.symm h)
+    have hd : ∀ s ∈ uIcc 0 a, HasDerivAt (fun s => -(c / (c - g)) * Real.exp (-(c - g) * s - g * a))
+        (c * Real.exp (-c * s) * Real.exp (-g * (a - s))) s := fun s _ => by
+      have h1 := ((((hasDerivAt_id s).const_mul (-(c - g))).sub_const (g * a)).exp).const_mul (-(c / (c - g)))
+      refine h1.congr_deriv ?_
+      rw [mul_assoc c, ← Real.exp_add]
+      simp only [id, mul_one]
+      rw [show -c * s + -g * (a - s) = -(c - g) * s - g * a by ring]
+      field_simp
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+      ((by fun_prop : Continuous fun s => c * Real.exp (-c * s) * Real.exp (-g * (a - s))).intervalIntegrable _ _)]
+    rw [show -(c - g) * a - g * a = -(c * a) by ring, show -(c - g) * 0 - g * a = -(g * a) by ring]
+    field_simp
+    ring
+
+/-- The closed formula is the share in the repository. -/
+theorem prot_eq (h : Data c m α w g) (a : ℝ) : (par c m α w g).stillProtected a = prot c m α w g a := by
+  have hg : ∀ i, (par c m α w g).groupProtected i a = Real.exp (-(c * a)) + second c ((par c m α w g).γ i) a := fun i => by
+    rw [← second_eq, Params.groupProtected]; simp [par]
+  have h0 : α * second c (if m = 0 then (1 : ℝ) else 0) a = α * (1 - Real.exp (-(c * a))) := by
+    by_cases hm : m = 0
+    · rw [(h.closed hm).1]; ring
+    · have hc := h.c_pos.ne'
+      rw [ite_eq_right hm, second, ite_eq_right (Ne.symm hc)]
+      simp only [zero_mul, neg_zero, Real.exp_zero, sub_zero]
+      field_simp
+  unfold Params.stillProtected prot
+  simp only [hg, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul]
+  rw [Fin.sum_univ_succ (fun i => (par c m α w g).w i * second c ((par c m α w g).γ i) a)]
+  change Real.exp (-m * a) * ((1 - ∑ i, (par c m α w g).w i) * Real.exp (-c * a)) +
+    (Real.exp (-m * a) * ((∑ i, (par c m α w g).w i) * Real.exp (-(c * a))) + Real.exp (-m * a) * (α *
+      second c (if m = 0 then (1 : ℝ) else 0) a + ∑ i, w i * second c (g i) a)) = _
+  rw [h0, neg_mul, neg_mul]
+  ring
+
+theorem mean_eq (h : Data c m α w g) : (par c m α w g).duration = mean c m α w g := by
+  have hκ : 0 < c + m := by linarith [h.c_pos, h.m_nonneg]
+  have h0 : α * (1 / ((if m = 0 then (1 : ℝ) else 0) + m)) = α / m := by
+    by_cases hm : m = 0
+    · rw [(h.closed hm).1]; simp
+    · rw [ite_eq_right hm, zero_add]; ring
+  have h1 : ∑ i, c / (c + m) * w i * (1 / (g i + m)) = c / (c + m) * ∑ i, w i / (g i + m) := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  unfold Params.duration mean
+  rw [Fin.sum_univ_succ]
+  change 1 / (c + m) + (c / (c + m) * α * (1 / ((if m = 0 then (1 : ℝ) else 0) + m)) +
+    ∑ i, c / (c + m) * w i * (1 / (g i + m))) = _
+  rw [mul_assoc (c / (c + m)), h0, h1]
+  field_simp
+  ring
+
+/-- Sums over the time since the infection are sums over the time of the infection. -/
+theorem sum_split {q J : ℝ → ℝ} {t B : ℝ} (ht : 0 ≤ t) (hq : IntegrableOn q (Ioi 0)) (hJ : Measurable J)
+    (hB : ∀ u ≤ t, |J u| ≤ B) :
+    ∫ a in Ioi 0, q a * J (t - a) = (∫ u in Iio 0, q (t - u) * J u) + ∫ s in 0..t, q (t - s) * J s := by
+  have i1 : IntegrableOn (fun a => q a * J (t - a)) (Ioi 0) := by
+    refine hq.mul_bdd (c := B) (hJ.comp (measurable_const.sub measurable_id)).aestronglyMeasurable
+      ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun a ha => ?_))
+    have : (0 : ℝ) < a := ha
+    exact hB _ (by linarith)
+  have e1 : ∫ a in Ioi 0, q a * J (t - a) = ∫ u in Iio t, q (t - u) * J u := by
+    have h := (Measure.measurePreserving_sub_left volume t).setIntegral_preimage_emb
+      (Homeomorph.subLeft t).measurableEmbedding (fun a => q a * J (t - a)) (Ioi 0)
+    rw [← h]
+    have : (fun u => t - u) ⁻¹' Ioi (0 : ℝ) = Iio t := by ext u; simp
+    rw [this]
+    exact integral_congr_ae (ae_of_all _ fun u => by simp)
+  have i2 : IntegrableOn (fun u => q (t - u) * J u) (Iio t) := by
+    have h := (Measure.measurePreserving_sub_left volume t).integrableOn_comp_preimage
+      (Homeomorph.subLeft t).measurableEmbedding (f := fun a => q a * J (t - a)) (s := Ioi 0)
+    have e : (fun u => t - u) ⁻¹' Ioi (0 : ℝ) = Iio t := by ext u; simp
+    rw [e] at h
+    refine (h.2 i1).congr (ae_of_all _ fun u => by simp)
+  rw [e1, ← Iio_union_Ico_eq_Iio ht, setIntegral_union (Iio_disjoint_Ici le_rfl |>.mono_right Ico_subset_Ici_self)
+    measurableSet_Ico (i2.mono_set (Iio_subset_Iio ht)) (i2.mono_set Ico_subset_Iio_self),
+    intervalIntegral.integral_of_le ht, integral_Ico_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+
+variable {lam J x F : ℝ → ℝ}
+
+theorem bound_J (H : Course (prot c m α w g) lam J x F) (t : ℝ) : ∃ B, ∀ u ≤ t, |J u| ≤ B := by
+  obtain ⟨C, hC⟩ := H.past_bdd
+  obtain ⟨D, hD⟩ := H.F_bdd t
+  obtain ⟨E, hE⟩ := isCompact_Icc.exists_bound_of_continuousOn (H.x_cont.mono fun u (hu : u ∈ Icc 0 t) => hu.1)
+  refine ⟨max C (E * D), fun u hu => ?_⟩
+  rcases lt_or_ge u 0 with h | h
+  · rw [abs_of_nonneg (H.past_nonneg u h)]; exact (hC u h).trans (le_max_left _ _)
+  · rw [H.J_eq u h, abs_mul]
+    exact (mul_le_mul (hE u ⟨h, hu⟩) (hD u h hu) (abs_nonneg _) ((abs_nonneg _).trans (hE u ⟨h, hu⟩))).trans (le_max_right _ _)
+
+theorem integrable (h : Data c m α w g) (hl : Infectivity (prot c m α w g) lam) :
+    IntegrableOn (prot c m α w g) (Ioi 0) ∧ IntegrableOn lam (Ioi 0) := by
+  have h1 : IntegrableOn (prot c m α w g) (Ioi 0) := by
+    have := (meanDurations _ _ h.valid).1
+    exact this.congr (ae_of_all _ fun a => prot_eq h a)
+  refine ⟨h1, ?_⟩
+  obtain ⟨C, hC⟩ := hl.le
+  refine (h1.const_mul C).mono' hl.meas.aestronglyMeasurable ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun a ha => ?_))
+  rw [Real.norm_eq_abs, abs_of_nonneg (hl.nonneg a (le_of_lt ha))]
+  exact hC a (le_of_lt ha)
+
+theorem infectivity (h : Data c m α w g) (hl : Infectivity (prot c m α w g) lam) :
+    SIRS.ProtectionSpread.IsInfectivity (par c m α w g).stillProtected lam :=
+  ⟨hl.meas, hl.nonneg, hl.le.imp fun C hC a ha => by rw [prot_eq h]; exact hC a ha⟩
+
+theorem Course.repo (h : Data c m α w g) (hl : Infectivity (prot c m α w g) lam)
+    (H : Course (prot c m α w g) lam J x F) :
+    SIRS.FixedProtection.IsPast (par c m α w g).stillProtected J ∧
+      SIRS.FixedProtection.IsCourse (par c m α w g).stillProtected lam J x F := by
+  have hP : (par c m α w g).stillProtected = prot c m α w g := funext (prot_eq h)
+  obtain ⟨iP, iL⟩ := integrable h hl
+  have hx : ∀ t, 0 ≤ t → x t = 1 - (∫ u in Iio 0, prot c m α w g (t - u) * J u) -
+      ∫ s in 0..t, prot c m α w g (t - s) * (x s * F s) := fun t ht => by
+    obtain ⟨B, hB⟩ := bound_J H t
+    rw [H.x_eq t ht, sum_split ht iP H.J_meas hB, ← sub_sub]
+    congr 1
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [uIcc_of_le ht] at hs
+    simp only [H.J_eq s hs.1]
+  rw [hP]
+  refine ⟨⟨H.J_meas, H.past_nonneg, H.past_bdd, ?_⟩, ⟨H.x_cont, H.F_meas, fun T => (H.F_bdd T).imp fun C hC t ht => hC t ht.1 ht.2,
+    hx, fun t ht => ?_⟩⟩
+  · have h1 := hx 0 le_rfl
+    have h2 := H.start
+    simp only [zero_sub, intervalIntegral.integral_same, sub_zero] at h1
+    linarith
+  · obtain ⟨B, hB⟩ := bound_J H t
+    rw [H.F_eq t ht, sum_split ht iL H.J_meas hB]
+    congr 1
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [uIcc_of_le ht] at hs
+    simp only [H.J_eq s hs.1]
+
+end translate
+
+variable {c m α : ℝ} {w g : Fin n → ℝ} {lam J x F : ℝ → ℝ}
+
+/-- **The main result in plain terms.** If one person infects more than one other on average and those infected before time `0` can
+still infect, everything settles at the equilibrium. There is no condition on the sizes of `R`, `α`, `w`, `g`. -/
+theorem settles (h : Data c m α w g) (hl : Infectivity (prot c m α w g) lam) (hR : 1 < ∫ a in Ioi 0, lam a)
+    (H : Course (prot c m α w g) lam J x F) (hI : 0 < ∫ t in Ioi 0, ∫ u in Iio 0, lam (t - u) * J u) :
+    Tendsto x atTop (𝓝 (1 / ∫ a in Ioi 0, lam a)) ∧
+      Tendsto F atTop (𝓝 (((∫ a in Ioi 0, lam a) - 1) / mean c m α w g)) := by
+  obtain ⟨h1, h2⟩ := H.repo h hl
+  rw [← mean_eq h]
+  refine SIRS.MixedProtection.settlingAlways _ _ h.valid lam (infectivity h hl) hR J h1 (fun h0 => ?_) x F h2
+  rw [integral_congr_ae (g := fun _ => 0) h0] at hI
+  simp at hI
+
+/-- **The classical equations.** Infectious exactly in the first stage, at the constant rate `β`. For every admissible past `J₀` with
+infections there are `x`, `y`, `z i`, `M` (susceptible, infectious, protected of type `i`, dead of the disease and not replaced) that
+solve the usual differential equations, with `x + y + ∑ z i` living people, and for `β > c + m` they settle. -/
+theorem ordinary (h : Data c m α w g) {β : ℝ} (hβ : c + m < β) {J₀ : ℝ → ℝ} (hm : Measurable J₀) (h0 : ∀ u < 0, 0 ≤ J₀ u)
+    (hb : ∃ C, ∀ u < 0, J₀ u ≤ C) (h1 : ∫ u in Iio 0, prot c m α w g (-u) * J₀ u ≤ 1)
+    (hpos : 0 < ∫ u in Iio 0, Real.exp ((c + m) * u) * J₀ u) :
+    ∃ (x y M : ℝ → ℝ) (z : Fin n → ℝ → ℝ),
+      (∀ t > 0, 0 ≤ x t ∧ 0 ≤ y t ∧ 0 ≤ M t ∧ (∀ i, 0 ≤ z i t) ∧ x t + y t + ∑ i, z i t = 1 - M t ∧
+        HasDerivAt x (m - m * x t - β * x t * y t + c * (1 - α - ∑ i, w i) * y t + ∑ i, g i * z i t) t ∧
+        HasDerivAt y (β * x t * y t - (c + m) * y t) t ∧
+        (∀ i, HasDerivAt (z i) (c * w i * y t - (g i + m) * z i t) t) ∧
+        HasDerivAt (fun s => x s + y s + ∑ i, z i s) (m - m * (x t + y t + ∑ i, z i t) - c * α * y t) t) ∧
+      Tendsto x atTop (𝓝 ((c + m) / β)) ∧
+      Tendsto y atTop (𝓝 ((1 / (c + m) - 1 / β) / mean c m α w g)) := by
+  have hκ : 0 < c + m := by linarith [h.c_pos, h.m_nonneg]
+  have hβ0 : 0 < β := hκ.trans hβ
+  have hP : (par c m α w g).stillProtected = prot c m α w g := funext (prot_eq h)
+  set lam : ℝ → ℝ := fun a => β * Real.exp (-(c + m) * a) with hlam
+  have hsec : ∀ i {a : ℝ}, 0 ≤ a → 0 ≤ second c (g i) a := fun i a ha => by
+    rw [← second_eq]
+    exact intervalIntegral.integral_nonneg ha fun s _ => by have := h.c_pos; positivity
+  have hl : Infectivity (prot c m α w g) lam := by
+    refine ⟨by fun_prop, fun a _ => by positivity, β, fun a ha => mul_le_mul_of_nonneg_left ?_ hβ0.le⟩
+    have e : Real.exp (-(c + m) * a) = Real.exp (-(m * a)) * Real.exp (-(c * a)) := by rw [← Real.exp_add]; congr 1; ring
+    rw [e, prot]
+    refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
+    have h2 : 0 ≤ ∑ i, w i * second c (g i) a := Finset.sum_nonneg fun i _ => mul_nonneg (h.w_nonneg i) (hsec i ha)
+    have h3 : Real.exp (-(c * a)) ≤ 1 := Real.exp_le_one_iff.2 (by have := mul_nonneg h.c_pos.le ha; linarith)
+    have h4 := mul_nonneg h.α_nonneg (sub_nonneg.2 h3)
+    linarith
+  have hRe : SIRS.GammaProtection.R0 lam = β / (c + m) := by
+    unfold SIRS.GammaProtection.R0
+    rw [hlam, integral_const_mul, integral_exp_mul_Ioi (by linarith)]
+    simp only [mul_zero, Real.exp_zero]
+    field_simp
+  have hpast : SIRS.FixedProtection.IsPast (par c m α w g).stillProtected J₀ := ⟨hm, h0, hb, by rw [hP]; exact h1⟩
+  obtain ⟨x, F, hc, hnn, -⟩ := SIRS.MixedProtection.exactlyOneCourse _ _ h.valid lam (infectivity h hl) J₀ hpast
+  have hode := SIRS.MixedProtection.ordinaryEquations _ _ h.valid lam (infectivity h hl) J₀ hpast x F hc
+  set y := SIRS.MixedProtection.sumOver (fun a => Real.exp (-((par c m α w g).c + (par c m α w g).m) * a)) J₀ x F with hy
+  set Z : Fin (n + 1) → ℝ → ℝ := fun i =>
+    SIRS.MixedProtection.sumOver (fun a => (par c m α w g).w i * (par c m α w g).laterProtected i a) J₀ x F with hZ
+  have hFy : ∀ t, 0 ≤ t → F t = β * y t := fun t ht => by
+    rw [hc.F_eq t ht, hy, SIRS.MixedProtection.sumOver, mul_add, ← integral_const_mul, ← intervalIntegral.integral_const_mul]
+    congr 1
+    · exact integral_congr_ae (ae_of_all _ fun u => by simp only [hlam, par]; ring)
+    · exact intervalIntegral.integral_congr fun u _ => by simp only [hlam, par]; ring
+  have hI : SIRS.GammaProtection.Infected lam J₀ := fun h2 => by
+    have e : ∀ t, ∫ u in Iio 0, lam (t - u) * J₀ u = β * Real.exp (-(c + m) * t) * ∫ u in Iio 0, Real.exp ((c + m) * u) * J₀ u :=
+      fun t => by
+        rw [← integral_const_mul]
+        refine integral_congr_ae (ae_of_all _ fun u => ?_)
+        simp only [hlam]
+        rw [show -(c + m) * (t - u) = -(c + m) * t + (c + m) * u by ring, Real.exp_add]; ring
+    have h3 : ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), False := by
+      filter_upwards [h2] with t ht
+      rw [e t] at ht
+      exact (by positivity : 0 < β * Real.exp (-(c + m) * t) * ∫ u in Iio 0, Real.exp ((c + m) * u) * J₀ u).ne' ht
+    have h4 := ae_iff.1 h3
+    simp at h4
+  have hlim := SIRS.MixedProtection.settlingAlways _ _ h.valid lam (infectivity h hl)
+    (by rw [hRe]; exact (one_lt_div hκ).2 hβ) J₀ hpast hI x F hc
+  rw [hRe, mean_eq h] at hlim
+  refine ⟨x, y, Z 0, fun i => Z i.succ, fun t ht => ?_, by simpa [one_div_div] using hlim.1, ?_⟩
+  · obtain ⟨a1, a2, a3, a4, a5, a6⟩ := hode t ht
+    have a2' : ∀ i, 0 ≤ Z i t := a2
+    have a3' : x t = 1 - y t - ∑ i, Z i t := a3
+    have a5' : ∀ i, HasDerivAt (Z i) ((par c m α w g).c * (par c m α w g).w i * y t -
+      ((par c m α w g).γ i + (par c m α w g).m) * Z i t) t := a5
+    have d0 := a5' 0
+    have a6' : HasDerivAt x ((par c m α w g).m - (par c m α w g).m * x t - x t * F t +
+      (par c m α w g).c * (1 - ∑ i, (par c m α w g).w i) * y t + ∑ i, (par c m α w g).γ i * Z i t) t := a6
+    rw [Fin.sum_univ_succ] at a3'
+    rw [Fin.sum_univ_succ, Fin.sum_univ_succ, hFy t ht.le] at a6'
+    rw [hFy t ht.le] at a4
+    -- the rate of the added type does not matter: it is `0`, or nobody has it
+    have hz0 : (if m = 0 then (1 : ℝ) else 0) * Z 0 t = 0 := by
+      by_cases hm0 : m = 0
+      · have : Z 0 t = 0 := by
+          simp only [hZ, SIRS.MixedProtection.sumOver]
+          have : (par c m α w g).w 0 = 0 := (h.closed hm0).1
+          simp [this]
+        rw [this, mul_zero]
+      · rw [ite_eq_right hm0, zero_mul]
+    have b6 : HasDerivAt x (m - m * x t - β * x t * y t + c * (1 - α - ∑ i, w i) * y t + ∑ i, g i * Z i.succ t) t := by
+      refine a6'.congr_deriv ?_
+      change m - m * x t - x t * (β * y t) + c * (1 - (α + ∑ i, w i)) * y t +
+        ((if m = 0 then (1 : ℝ) else 0) * Z 0 t + ∑ i, g i * Z i.succ t) = _
+      rw [hz0]; ring
+    have b4 : HasDerivAt y (β * x t * y t - (c + m) * y t) t := a4.congr_deriv (by
+      change x t * (β * y t) - (c + m) * y t = _; ring)
+    have b5 : ∀ i, HasDerivAt (Z i.succ) (c * w i * y t - (g i + m) * Z i.succ t) t := fun i => a5' i.succ
+    refine ⟨(hnn t ht.le).1, a1, a2' 0, fun i => a2' i.succ, by linarith, b6, b4, b5, ?_⟩
+    refine ((b6.add b4).add (HasDerivAt.fun_sum fun i _ => b5 i)).congr_deriv ?_
+    simp only [Finset.sum_sub_distrib, add_mul, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
+    ring
+  · have h2 := hlim.2.div_const β
+    have e : (β / (c + m) - 1) / mean c m α w g / β = (1 / (c + m) - 1 / β) / mean c m α w g := by field_simp
+    rw [e] at h2
+    refine h2.congr' ?_
+    filter_upwards [eventually_ge_atTop 0] with t ht
+    rw [hFy t ht]; field_simp
+
+end PrueferMix
