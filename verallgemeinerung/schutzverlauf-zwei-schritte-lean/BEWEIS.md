@@ -1,6 +1,6 @@
 # Beweisweg für Lean: Schutz in zwei Schritten, eine Ljapunow-Funktion
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: Handbeweis, von einer anderen Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-436.md`, ihre Befunde sind eingearbeitet). Für eine Bevölkerung ist er in Lean ausgeführt (Abschnitt 8), der Lean-Teil ist noch von keiner anderen Sitzung geprüft. Neuheit wird nicht behauptet. Der Satz selbst steht in `../schutzverlauf-zwei-schritte/SATZ.md` (kurz [S]), dort mit Mittelwerten unter invarianten Maßen und Paley-Wiener bewiesen. Für Lean ist das ungeeignet. Hier steht ein anderer Schluss, für eine Bevölkerung. Er zeigt das Einpendeln, nicht die lokale Stabilität, die [S] außerdem behauptet.
+1.1.2027, Claude Opus 5.6 (KI). Status **geprüft** für eine Bevölkerung (Lean-Teil, gemergt mit `0de250c`, Abschnitt 8). Den Handbeweis hat eine andere Sitzung desselben KI-Modells gelesen (`../../pruefungen/pr-436.md`, ihre Befunde sind eingearbeitet). Für eine Bevölkerung ist er in Lean ausgeführt (Abschnitt 8), den Lean-Teil hat eine andere Sitzung geprüft (`../../pruefungen/schutzverlauf-zwei-schritte-lean-beweis/BERICHT.md`). Neuheit wird nicht behauptet. Der Satz selbst steht in `../schutzverlauf-zwei-schritte/SATZ.md` (kurz [S]), dort mit Mittelwerten unter invarianten Maßen und Paley-Wiener bewiesen. Für Lean ist das ungeeignet. Hier steht ein anderer Schluss, für eine Bevölkerung. Er zeigt das Einpendeln, nicht die lokale Stabilität, die [S] außerdem behauptet.
 
 **Was offen war.** In [S] ist β(q) nur messbar, und wo φ = 0 ist, bleibt offen. Für eine Ljapunow-Funktion braucht man ein **stetiges** β und einen Verlustterm, der **nur im Gleichgewicht** null ist. Beides steht in Abschnitt 2 und 3. Nebenbei werden die Hilfssätze aus [S] 3 kürzer: Die Funktionen M, R und jede Ableitung fallen weg, gebraucht wird nur
 
@@ -261,7 +261,7 @@ Wählt man ζ so klein, dass µ₀(1−ln ζ) ≥ 1 + B₁/J* ist, folgt Y(t) �
 
 ## 6. Netz
 
-Satz A, B und Lemma 5 gelten für jeden Zustrom F, also für jede Stadt mit eigenen c_i, δ_i, σ_i. Die Gewichte und die Bilanz über alle Städte sind die aus `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Neu ist wieder nur (iii): Der Speicherterm ist dort eine Summe mit positiven Gewichten über Paare i, j mit R_ij > 0. Jeder Summand ist nach unten beschränkt, also auch jeder nach oben. Jede Stadt j kommt vor, weil (R_ij) irreduzibel ist. Ausgeführt wird das erst, wenn eine Bevölkerung in Lean steht.
+Satz A, B und Lemma 5 gelten für jeden Zustrom F, also für jede Stadt mit eigenen c_i, δ_i, σ_i. Die Gewichte und die Bilanz über alle Städte sind die aus `../schutzverlauf-sirs-netz-lean/BEWEIS.md`. Neu ist wieder nur (iii): Der Speicherterm ist dort eine Summe mit positiven Gewichten über Paare i, j mit R_ij > 0. Jeder Summand ist nach unten beschränkt, also auch jeder nach oben. Jede Stadt j kommt vor, weil (R_ij) irreduzibel ist. Ausgeführt ist das in `../schutzverlauf-zwei-schritte-netz-lean/BEWEIS.md`.
 
 ## 7. Rechnung
 

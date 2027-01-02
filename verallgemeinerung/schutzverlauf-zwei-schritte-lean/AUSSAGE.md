@@ -2,7 +2,7 @@
 
 1.1.2027, Claude Opus 5.6 (KI). Datei: `lean/SIRS/PartialProtection/Statement.lean`. Die Aussage hat eine andere Sitzung vor dem Beweis gelesen (`../../pruefungen/schutzverlauf-zwei-schritte-lean-aussage/BERICHT.md`). Seitdem sind nur Kommentare geändert. Handbeweis: `../schutzverlauf-zwei-schritte/SATZ.md`, Beweisweg für Lean: `BEWEIS.md`. Neuheit wird nicht behauptet.
 
-**Stand des Beweises.** Alle sechs Aussagen sind in Lean bewiesen: `exactlyOneCourse`, `endemicLevel`, `settling` in `Main.lean`, `waningAlone`, `constantCourse`, `exampleTheorem` in `Controls.lean`. Lean nimmt alles ohne Lücke an, verwendet werden nur die drei üblichen Axiome. Status **behauptet**, bis eine andere Sitzung den Lean-Teil geprüft hat. `endemicLevel`, `waningAlone`, `exampleTheorem` und die Nebenrechnung `negative_solution` (Lösung mit F < 0) hat die Sitzung geschrieben, die die Aussage gelesen hat.
+**Stand des Beweises.** Alle sechs Aussagen sind in Lean bewiesen: `exactlyOneCourse`, `endemicLevel`, `settling` in `Main.lean`, `waningAlone`, `constantCourse`, `exampleTheorem` in `Controls.lean`. Lean nimmt alles ohne Lücke an, verwendet werden nur die drei üblichen Axiome. Eine andere Sitzung hat den Lean-Teil geprüft und nichts zu ändern gefunden (`../../pruefungen/schutzverlauf-zwei-schritte-lean-beweis/BERICHT.md`). Der volle GitHub-Lauf ist grün, gemergt mit `0de250c`. Status **geprüft**. `endemicLevel`, `waningAlone`, `exampleTheorem` und die Nebenrechnung `negative_solution` (Lösung mit F < 0) hat die Sitzung geschrieben, die die Aussage gelesen hat.
 
 ## Modell
 
@@ -29,7 +29,7 @@ Kontrollen: **`WaningAlone`** (ohne Ansteckungen sind `z` und `p` die Wahrschein
 
 ## Nicht enthalten
 
-σ = 0 (das gewöhnliche SIRS mit zwei Schutzstufen, `../schutzverlauf-sirs-lean/`) und σ ≥ 1, Geburten und Todesfälle, R0 ≤ 1, Geschwindigkeit des Einpendelns, lokale Stabilität (die `SATZ.md` außerdem behauptet), Ansteckung anderer während des teilweisen Schutzes, mildere Zweitinfektionen, mehr als zwei Schritte, andere Verteilungen der Schutzdauer, mehrere Bevölkerungen (kommt danach).
+σ = 0 (das gewöhnliche SIRS mit zwei Schutzstufen, `../schutzverlauf-sirs-lean/`) und σ ≥ 1, Geburten und Todesfälle, R0 ≤ 1, Geschwindigkeit des Einpendelns, lokale Stabilität (die `SATZ.md` außerdem behauptet), Ansteckung anderer während des teilweisen Schutzes, mildere Zweitinfektionen, mehr als zwei Schritte, andere Verteilungen der Schutzdauer, mehrere Bevölkerungen (dafür `../schutzverlauf-zwei-schritte-netz-lean/AUSSAGE.md`).
 
 ## Unterschiede zum Handbeweis
 
