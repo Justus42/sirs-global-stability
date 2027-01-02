@@ -300,3 +300,14 @@ sha256: Challenge `575d1403c2e5c0e58bab5341f759c9f0ecd345c6191baa19e19fae456faf1
 - Der volle GitHub-Lauf mit `lake comparator` lief beim Lesen noch. Im Container läuft der Comparator nicht.
 - Titel und Abstract brauchen Justus' Freigabe. Ein Modell einer anderen Familie und ein Mathematiker haben den neuen Teil nicht gelesen.
 - Dieser Abschnitt gilt für `74a50b6` mit dem genannten Nachtrag. Ändert sich mehr, ist der Unterschied noch einmal zu lesen.
+
+### Nachtrag: Stand `d50d6ce` (PR 417)
+
+2.1.2027, dieselbe Sitzung. Gelesen ist jede Änderung gegenüber `74a50b6`. **Das Urteil gilt auch für `d50d6ce3ce337ef1557a0243dd1dc5077b83b8de`, kein Befund ist offen.**
+
+- Außer diesem Bericht und seinen Gegenproben sind nur drei Dateien geändert: `EXPLAINER.md`, `lean/README.md` und `verallgemeinerung/schutzverlauf-mischungen-alle-lean/BEWEIS.md`.
+- Die Befunde 1 bis 3 sind richtig umgesetzt. Der Link auf die Lesung der Aussage zum Schutz in zwei Schritten führt zum richtigen Bericht, die Statuszeile nennt PR 452 und `0de250c`.
+- Lean-Dateien, `formalization.yaml`, `KURZFASSUNG.md`, Titel und Abstract sind unverändert. Neu gebaut habe ich deshalb nicht.
+- `gesammelt-nach-74a50b6.patch` enthält inzwischen auch Befund 1 und hat eine andere Prüfsumme als oben. Maßgeblich ist der Commit.
+
+Offen bleiben der volle GitHub-Lauf zu diesem Commit und die Freigabe durch Justus.
