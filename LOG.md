@@ -365,3 +365,12 @@ Repo angelegt. Protokoll, Ziel und Vorarbeit stammen aus einem Chat von Justus m
 - **Aufträge:** Opus 5.6. Nachtrag zum Abschnitt davor: Schutz in zwei Schritten (429) lief laut Koordinator auf high. Die übrigen Stufen sind hier nicht belegt.
 - **Eingriffe von Justus, 2:** Lean für zwei Schritte; erst nur Eintrag 4, der Rest auf die Ideenliste in `STATUS.md`. Zusammen sind es 103. Kein eigener Beweisschritt von ihm.
 - **Prüfläufe:** zwei überholte Läufe zu 436 abgebrochen, zusammen 50. **Verweigert:** nichts.
+
+## 2.1.2027, Runde 17, Schutz in zwei Schritten für Netze in Lean
+
+- **Schutz in zwei Schritten, zusammenhängende Städtenetze** (454): in Lean bewiesen, **geprüft** (444, Aussage vorab 441). Die sechs Lean-Dateien stimmen mit den geprüften überein (sha256), der Prüfer hat den gemergten Kopf `301055b` freigegeben, der volle Lauf war grün. Nicht enthalten sind unter anderem Geburten und Todesfälle und lokale Stabilität. Neuheit wird nicht behauptet.
+- **Gefundene Fehler:** keiner im Beweis, nur Wortlaut.
+- **Noch nachzuziehen:** In `AUSSAGE.md` und `BEWEIS.md` des Ordners `schutzverlauf-zwei-schritte-netz-lean` steht noch „behauptet, bis der Lauf grün und gemergt ist“.
+- **Eintrag 4:** Titel und Abstract hat der Koordinator am 1.1. um 21:09 Uhr Berliner Zeit neu vorgelegt, die Antwort von Justus steht aus. 416 und 417 bleiben offen.
+- **Aufträge:** Opus 5.6, die Stufen sind hier nicht belegt.
+- **Eingriffe von Justus:** keine, es bleibt bei 103. **Prüfläufe:** keine weiteren abgebrochen, es bleibt bei 50. **Verweigert:** nichts.
