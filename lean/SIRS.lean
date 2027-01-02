@@ -57,5 +57,6 @@ public import SIRS.FixedProtection.Compare
 public import SIRS.ProtectionSpread.Main
 public import SIRS.GammaProtection.Border
 public import SIRS.PartialProtection.Controls
+public import SIRS.PartialProtectionNetwork.Controls
 public import SIRS.MixedProtection.Main
 public import SIRS.MixedProtection.MainAll
