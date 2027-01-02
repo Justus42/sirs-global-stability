@@ -1,0 +1,7 @@
+module
+public import SolutionWaningSIRS
+open WaningSIRS
+example : SIRS.MixedProtection.OrdinaryEquations := by
+  intro n P h lam hl J hJ S F hc y z t ht
+  exact mixed_ordinary_equations n ⟨P.c,P.m,P.w,P.γ⟩ (MixedParams.valid_iff.2 h) lam (by rw [MixedParams.stillProtected_lib]; exact isInfectivity_iff.2 hl) J
+    (by rw [MixedParams.stillProtected_lib]; exact isPast_iff.2 hJ) S F (by rw [MixedParams.stillProtected_lib]; exact isCourseAfter_iff.2 hc) y z rfl rfl t ht
