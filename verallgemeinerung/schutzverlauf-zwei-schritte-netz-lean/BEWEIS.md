@@ -1,6 +1,6 @@
 # Beweisweg: Schutz in zwei Schritten im Netz
 
-1.1.2027, Claude Opus 5.6 (KI). Status **behauptet**: in Lean ausgeführt und von einer anderen Sitzung geprüft (`../../pruefungen/schutzverlauf-zwei-schritte-netz-lean.md`), es fehlen noch der volle GitHub-Lauf und der Merge. Der Kern (Zahlenungleichung, stetiges β, Ljapunow-Funktion einer Stadt) steht in `../schutzverlauf-zwei-schritte-lean/BEWEIS.md` und wird unverändert benutzt. Hier steht nur, was im Netz dazukommt. Alle Dateien ohne Ordner liegen in `lean/SIRS/PartialProtectionNetwork/`.
+1.1.2027, Claude Opus 5.6 (KI). Status **geprüft**: in Lean ausgeführt und von einer anderen Sitzung geprüft (`../../pruefungen/schutzverlauf-zwei-schritte-netz-lean.md`), der volle GitHub-Lauf zu Pull Request 454 ist grün, gemergt als `4f77c208bf312ef7a99d21fd6b9984f05f7ac5f4`. Der Kern (Zahlenungleichung, stetiges β, Ljapunow-Funktion einer Stadt) steht in `../schutzverlauf-zwei-schritte-lean/BEWEIS.md` und wird unverändert benutzt. Hier steht nur, was im Netz dazukommt. Alle Dateien ohne Ordner liegen in `lean/SIRS/PartialProtectionNetwork/`.
 
 ## 1. Genau ein Verlauf (`Existence.lean`)
 
