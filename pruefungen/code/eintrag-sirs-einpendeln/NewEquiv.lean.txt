@@ -1,0 +1,99 @@
+module
+public import SolutionWaningSIRS
+public import SIRS.PartialProtection.Controls
+/-! Reviewer check: the theorems `mixed_*` and `partial_protection_settles` of the entry give back the library statements.
+The direction library → entry is `SolutionWaningSIRS.lean`. Here only the statements of the entry are used (as hypotheses `E…`). -/
+open Set Filter Topology MeasureTheory
+namespace Check
+open WaningSIRS
+/-! ## Mixed protection -/
+def bk {n : ℕ} (P : SIRS.MixedProtection.Params n) : MixedParams n := ⟨P.c, P.m, P.w, P.γ⟩
+theorem lib_bk {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).lib = P := rfl
+theorem still {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).stillProtected = P.stillProtected := (bk P).stillProtected_lib
+theorem val {n : ℕ} {P : SIRS.MixedProtection.Params n} (h : P.Valid) : (bk P).Valid := MixedParams.valid_iff.2 h
+theorem dur {n : ℕ} (P : SIRS.MixedProtection.Params n) : (bk P).duration = P.duration := rfl
+theorem later {n : ℕ} (P : SIRS.MixedProtection.Params n) (i : Fin n) : (bk P).laterProtected i = P.laterProtected i := rfl
+theorem ex : bk SIRS.MixedProtection.example₁ = MixedParams.example₁ := rfl
+theorem num (lam : ℝ → ℝ) : basicNumber lam = SIRS.GammaProtection.R0 lam := rfl
+theorem inf (lam J : ℝ → ℝ) : PastInfected lam J ↔ SIRS.GammaProtection.Infected lam J := Iff.rfl
+
+def type_of_thm {p : Prop} (_ : p) : Prop := p
+theorem m1 (E : type_of_thm @mixed_exactly_one_course) : SIRS.MixedProtection.ExactlyOneCourse := by
+  intro n P h lam hl J hJ
+  have := E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) J (by rw [still]; exact isPast_iff.2 hJ)
+  simpa only [still, isCourseAfter_iff] using this
+theorem m2 (E : type_of_thm @mixed_exactly_one_level) : SIRS.MixedProtection.OneEquilibrium := by
+  intro n P h lam hl hR
+  obtain ⟨a, b, _, c, d, e, f⟩ := E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) hR _ _ rfl rfl
+  rw [still] at d f
+  exact ⟨a, b, c, isPast_iff.1 d, e, isCourseAfter_iff.1 f⟩
+theorem m3 (E : type_of_thm @mixed_settles) : SIRS.MixedProtection.SettlingAlways := by
+  intro n P h lam hl hR J hJ hI S F hc
+  exact E n (bk P) (val h) lam (by rw [still]; exact isInfectivity_iff.2 hl) hR J (by rw [still]; exact isPast_iff.2 hJ) hI S F
+    (by rw [still]; exact isCourseAfter_iff.2 hc)
+theorem m5 (E : type_of_thm @mixed_example) : SIRS.MixedProtection.example₁.Valid := MixedParams.valid_iff.1 E.1
+
+/-! ## Two steps -/
+def pk (P : SIRS.PartialProtection.Params) : Params := ⟨P.c, P.d, 0, P.lam⟩
+def sk (A : SIRS.PartialProtection.Start) : Start := ⟨A.z₀, A.p₀, A.F₀⟩
+theorem plib (P : SIRS.PartialProtection.Params) : (pk P).partialLib P.σ = P := rfl
+theorem slib (A : SIRS.PartialProtection.Start) : (sk A).partialLib = A := rfl
+theorem pR0 (P : SIRS.PartialProtection.Params) : (pk P).R0 = P.R0 := by
+  simp [Params.R0, Params.kernel, SIRS.PartialProtection.Params.R0, pk]
+theorem sval {A : SIRS.PartialProtection.Start} (h : A.Valid) : (sk A).Valid :=
+  ⟨h.z₀_nonneg, h.p₀_nonneg, by have := h.sum_le_one; change A.z₀ + A.p₀ ≤ 1; linarith, h.F₀_measurable, h.F₀_nonneg, h.F₀_bounded,
+    h.F₀_integrable, h.F₀_tendsto⟩
+/-- `valid` of the entry asks for nothing beyond the library: `lam_le` there follows from `first_stage`. -/
+theorem pval {P : SIRS.PartialProtection.Params} (h : P.Valid) : (pk P).Valid := by
+  refine ⟨h.c_pos, h.d_pos, le_rfl, h.lam_measurable, h.lam_nonneg, ?_⟩
+  obtain ⟨C, hC⟩ := h.lam_le
+  refine ⟨max C 0, fun a ha => (hC a ha).trans ?_⟩
+  have h1 : Real.exp (-P.c * a) ≤ (pk P).stillProtected a := by
+    refine le_add_of_nonneg_right (intervalIntegral.integral_nonneg ha fun s _ => ?_)
+    have := h.c_pos
+    exact mul_nonneg (mul_nonneg this.le (Real.exp_pos _).le) (Real.exp_pos _).le
+  exact (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le).trans (mul_le_mul_of_nonneg_left h1 (le_max_right _ _))
+
+theorem p1 (E : type_of_thm @partial_protection_settles) : SIRS.PartialProtection.Settling := by
+  intro P h hR pE zE FE hE hF A hA hI p z F hc
+  obtain ⟨y₁, z₁, F₁, -, he, hx⟩ := E (pk P) (pval h) rfl P.σ h.σ_pos h.σ_lt_one h.lam_le (by rw [pR0]; exact hR)
+  have e : 1 - zE - pE + P.σ * pE = P.susceptibility pE zE := by unfold SIRS.PartialProtection.Params.susceptibility; ring
+  obtain ⟨rfl, rfl, rfl⟩ := (he zE pE FE).1 ⟨hF, by rw [e]; exact hE.z_eq, hE.p_eq, by rw [e, pR0]; exact hE.F_eq⟩
+  obtain ⟨a, b, c⟩ := (hx (sk A) (sval hA)).2 hI z p F (Params.isPartialCourse_iff.2 hc)
+  exact ⟨b, a, c⟩
+theorem p2 (E : type_of_thm @partial_protection_settles) : SIRS.PartialProtection.EndemicLevel := by
+  intro P h hR
+  obtain ⟨y₁, z₁, F₁, ⟨a, b, c⟩, he, -⟩ := E (pk P) (pval h) rfl P.σ h.σ_pos h.σ_lt_one h.lam_le (by rw [pR0]; exact hR)
+  have e : ∀ y z : ℝ, 1 - y - z + P.σ * z = P.susceptibility z y := fun y z => by unfold SIRS.PartialProtection.Params.susceptibility; ring
+  simp only [e, pR0] at he
+  obtain ⟨hF, h1, h2, h3⟩ := (he y₁ z₁ F₁).2 ⟨rfl, rfl, rfl⟩
+  refine ⟨z₁, y₁, F₁, ⟨h2, h1, h3⟩, b, a, by linarith, hF, ?_, fun p' z' F' h' hF' => ?_⟩
+  · have hR0 : P.R0 ≠ 0 := by linarith
+    rw [eq_div_iff hR0]; exact mul_right_cancel₀ hF.ne' (by linarith)
+  · obtain ⟨i, j, k⟩ := (he z' p' F').1 ⟨hF', h'.z_eq, h'.p_eq, h'.F_eq⟩; exact ⟨j, i, k⟩
+/-- Existence and uniqueness, here only for `1 < R0` (the library has it without this condition). -/
+theorem p3 (E : type_of_thm @partial_protection_settles) : ∀ P : SIRS.PartialProtection.Params, P.Valid → 1 < P.R0 →
+    ∀ A : SIRS.PartialProtection.Start, A.Valid → ∃ p z F : ℝ → ℝ, SIRS.PartialProtection.IsCourse P A p z F ∧
+    (∀ t, 0 ≤ t → 0 ≤ p t ∧ 0 ≤ z t ∧ 0 ≤ 1 - p t - z t ∧ 0 ≤ F t) ∧
+    ∀ p' z' F' : ℝ → ℝ, SIRS.PartialProtection.IsCourse P A p' z' F' → EqOn p' p (Ici 0) ∧ EqOn z' z (Ici 0) ∧ EqOn F' F (Ici 0) := by
+  intro P h hR A hA
+  obtain ⟨_, _, _, _, _, hx⟩ := E (pk P) (pval h) rfl P.σ h.σ_pos h.σ_lt_one h.lam_le (by rw [pR0]; exact hR)
+  obtain ⟨y, z, F, hc, hn, hu⟩ := (hx (sk A) (sval hA)).1
+  refine ⟨z, y, F, Params.isPartialCourse_iff.1 hc, fun t ht => ?_, fun p' z' F' h' => ?_⟩
+  · obtain ⟨a, b, c, d⟩ := hn t ht; exact ⟨b, a, by linarith, d⟩
+  · obtain ⟨a, b, c⟩ := hu z' p' F' (Params.isPartialCourse_iff.2 h'); exact ⟨b, a, c⟩
+/-- All hypotheses of `partial_protection_settles` can hold together, also with infection at the start. -/
+theorem p4 (c d σ r τ : ℝ) (hc : 0 < c) (hd : 0 < d) (hσ : 0 < σ) (h1 : σ < 1) (hr : 1 < r) (hτ : 0 ≤ τ) :
+    ∃ P : Params, P.Valid ∧ P.m = 0 ∧ P.c = c ∧ P.d = d ∧ (∃ C, ∀ a, 0 ≤ a → P.lam a ≤ C * Real.exp (-P.c * a)) ∧ P.R0 = r ∧
+      (∀ a ∈ Ico 0 τ, P.lam a = 0) ∧ ∃ A : Start, A.Valid ∧ A.Infected := by
+  obtain ⟨P, hP, e1, e2, -, e4, hz, A, hA, hI, -⟩ := SIRS.PartialProtection.exampleTheorem c hc d hd σ hσ h1 r hr τ hτ
+  exact ⟨pk P, pval hP, rfl, e1, e2, hP.lam_le, by rw [pR0]; exact e4, hz, sk A, sval hA, hI⟩
+end Check
+#print axioms Check.m1
+#print axioms Check.m2
+#print axioms Check.m3
+#print axioms Check.m5
+#print axioms Check.p1
+#print axioms Check.p2
+#print axioms Check.p3
+#print axioms Check.p4
